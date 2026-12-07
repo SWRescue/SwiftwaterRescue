@@ -61,7 +61,7 @@ jobs:
         with:
           global-json-file: global.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: ${{ !inputs.nurInfrastruktur }}
         with:
           node-version: 22
