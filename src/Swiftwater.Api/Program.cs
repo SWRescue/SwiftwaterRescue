@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Swiftwater.Api.Anmeldung;
@@ -19,6 +20,8 @@ builder.Services.AddPlattformModul();
 builder.Services.AddIdentitaetModul();
 builder.Services.AddSwiftwaterAnmeldung();
 
+// Aufzählungen als Text («Browser», «App»), nicht als Zahl: lesbarer und stabil gegen Umsortieren.
+builder.Services.ConfigureHttpJsonOptions(optionen => optionen.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<UnerwarteterFehlerHandler>();
 // /api/health prüft nur den Prozess und berührt die Datenbank nie: Azure ruft ihn jede Minute auf,

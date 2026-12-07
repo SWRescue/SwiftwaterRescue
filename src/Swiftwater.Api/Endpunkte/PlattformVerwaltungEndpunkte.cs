@@ -48,7 +48,7 @@ internal static class PlattformVerwaltungEndpunkte
                 SystemadministratorAnfrage daten,
                 IMandantKatalog katalog,
                 IMandantKontextSetzen kontext,
-                IHandler<SystemadministratorEinsetzenBefehl, MitgliedDto> handler,
+                HttpContext http,
                 CancellationToken ct) =>
             {
                 // Auch für gesperrte Organisationen: Die Plattform-Administration richtet sie vor dem Freischalten ein.
@@ -57,7 +57,9 @@ internal static class PlattformVerwaltungEndpunkte
                     return ResultAntworten.AlsProblem(MandantAufloesung.NichtGefunden);
                 }
 
+                // Handler erst nach dem Setzen holen: Der DbContext der Rollen braucht den Mandanten schon beim Erzeugen.
                 kontext.Setzen(mandant.Id, mandant.Verbindungsname);
+                var handler = http.RequestServices.GetRequiredService<IHandler<SystemadministratorEinsetzenBefehl, MitgliedDto>>();
                 return (await handler.Handle(new SystemadministratorEinsetzenBefehl(daten), ct)).AlsAntwort();
             })
             .WithName("SystemadministratorEinsetzen")

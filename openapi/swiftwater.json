@@ -1905,7 +1905,10 @@
         "description": "Neuer Zugriffstoken mit dem Erneuerungstoken der Sitzung."
       },
       "GeraeteartDto": {
-        "type": "integer",
+        "enum": [
+          "Browser",
+          "App"
+        ],
         "description": "Art des Geräts einer Anmeldung: Browser verfallen nach 90, Apps nach 180 Tagen ohne Verwendung (KO-13)."
       },
       "IchDto": {
@@ -2388,7 +2391,14 @@
         "description": "Ein Recht im Katalog."
       },
       "Rechtebereich": {
-        "type": "integer",
+        "enum": [
+          "EinsatzApp",
+          "Uebungen",
+          "Verwaltung",
+          "Auswertung",
+          "System",
+          "Datenschutz"
+        ],
         "description": "Bereich eines Rechts, für die Gruppierung in der Oberfläche."
       },
       "RichtlinieDto": {

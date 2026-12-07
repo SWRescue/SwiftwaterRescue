@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Identitaet\Swiftwater.Identitaet.Application\Swiftwater.Identitaet.Application.csproj" />
+  </ItemGroup>
+</Project>

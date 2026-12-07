@@ -20,7 +20,8 @@ public sealed class KontoAnlage(IKatalogSpeicher katalog, IPasswortHasher hasher
         bool wechselNoetig = true)
     {
         ArgumentNullException.ThrowIfNull(regeln);
-        var angelegt = Konto.Anlegen(anmeldename, name, email, Jetzt);
+        // Ohne Name gilt der Anmeldename; die Person kann ihn später ergänzen.
+        var angelegt = Konto.Anlegen(anmeldename, string.IsNullOrWhiteSpace(name) ? anmeldename : name, email, Jetzt);
         if (!angelegt.IstErfolg)
         {
             return angelegt.Fehler;

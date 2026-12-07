@@ -111,8 +111,8 @@ internal static class OrganisationEndpunkte
             .Produces<RichtlinieDto>()
             .RequireAuthorization(benutzer);
 
-        gruppe.MapPut("/richtlinie", async (RichtlinieDto daten, IHandler<RichtlinieSpeichernBefehl, RichtlinieDto> handler, CancellationToken ct) =>
-                (await handler.Handle(new RichtlinieSpeichernBefehl(daten), ct)).AlsAntwort())
+        gruppe.MapPut("/richtlinie", async (RichtlinieDto daten, HttpContext http, IHandler<RichtlinieSpeichernBefehl, RichtlinieDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RichtlinieSpeichernBefehl(http.User.KontoId(), daten), ct)).AlsAntwort())
             .WithName("RichtlinieSpeichern")
             .WithSummary("Passwortregeln und Zwei-Faktor-Pflicht speichern.")
             .Produces<RichtlinieDto>()

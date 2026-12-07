@@ -20,6 +20,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Swiftwater.Api.IntegrationTests/Swiftwater.Api.IntegrationTests.csproj" />
     <Project Path="tests/Swiftwater.Architecture.Tests/Swiftwater.Architecture.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Identitaet.Tests/Swiftwater.Identitaet.Tests.csproj" />
     <Project Path="tests/Swiftwater.Plattform.Tests/Swiftwater.Plattform.Tests.csproj" />
     <Project Path="tests/Swiftwater.SharedKernel.Tests/Swiftwater.SharedKernel.Tests.csproj" />
   </Folder>
