@@ -30,10 +30,10 @@ jobs:
     if: vars.AZURE_CLIENT_ID != ''
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Anmeldung an Azure
-        uses: azure/login@v2
+        uses: azure/login@v3
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}
@@ -56,12 +56,12 @@ jobs:
           echo "apiAdresse=$(jq -r .apiAdresse.value <<< "$ausgabe")" >> "$GITHUB_OUTPUT"
           echo "webName=$(jq -r .webName.value <<< "$ausgabe")" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         if: ${{ !inputs.nurInfrastruktur }}
         with:
           global-json-file: global.json
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: ${{ !inputs.nurInfrastruktur }}
         with:
           node-version: 22
