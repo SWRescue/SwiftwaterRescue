@@ -93,7 +93,7 @@ jobs:
       - name: Paket erstellen
         shell: pwsh
         run: ./deploy/iis/paket.ps1 -Version "0.1.0-ci.${{ github.run_number }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: iis-paket
           path: artifacts/swiftwater-iis.zip
