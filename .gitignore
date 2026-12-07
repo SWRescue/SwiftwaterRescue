@@ -12,6 +12,7 @@ artifacts/
 # Lokale Einstellungen mit Geheimnissen nie einchecken
 appsettings.*.local.json
 **/appsettings.Production.json
+deploy/iis/dev/*.local.json
 
 # Editoren und System
 .idea/

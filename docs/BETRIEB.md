@@ -59,6 +59,8 @@ Für Tests auf dem eigenen Rechner liefert `deploy/iis/dev/deploy-dev.ps1` gepus
 - `deploy-dev.ps1 -Pr <n>`: PR n auf `http://localhost:<9000+n>`
 - `deploy-dev.ps1 -All`: testbase und alle offenen PRs; `-Entfernen` löscht Site, App-Pool, Ordner und Datenbank eines Stands
 - Datenbank: je Stand `SwiftwaterDev_<stand>` auf dem lokalen SQL Server (`-SqlServer`, Standard `localhost`, für Express `localhost\SQLEXPRESS`), Anmeldung mit dem Konto des App-Pools. Das Skript gibt diesem mit `sqlcmd` die Serverrolle `dbcreator`; die Anwendung legt die Datenbank beim ersten Start an. Start-Mandant `dev`.
+- Ein PR ohne eigene Datenbank startet mit einer Kopie der testbase-Datenbank (Sicherung und Wiederherstellung auf demselben Server); bestehende PR-Datenbanken bleiben unberührt.
+- Lokale Einstellungen in `deploy/iis/dev/dev.local.json` (Vorlage `dev.example.json`, nie einchecken, per `.gitignore` ausgeschlossen): `SqlServer`, `DatenbankPraefix`, `Umgebung`, Ports, `StartMandanten`, `PrDatenbankAusTestbase` und unter `Umgebungsvariablen` beliebige weitere Einstellungen der Anwendung (z. B. `"Datenbank__MigrationenBeimStart": "true"`). Sie gelten für testbase und alle PR-Installationen; Werte auf der Befehlszeile gehen vor.
 
 Beide Skripte brauchen Administratorrechte. Sperrt der IIS die Abschnitte `handlers`, `webSocket` oder `requestFiltering` auf Serverebene (sonst Fehler 500.19, 0x80070021), entsperrt das Skript sie nur für die eigene Site.
 
