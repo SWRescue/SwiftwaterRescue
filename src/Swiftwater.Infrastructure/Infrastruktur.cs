@@ -2,6 +2,7 @@ using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Infrastructure.Datenbank;
+using Swiftwater.Infrastructure.EMail;
 using Swiftwater.Infrastructure.Mandanten;
 using Swiftwater.SharedKernel;
 
@@ -20,6 +21,7 @@ public static class Infrastruktur
     {
         services.AddSingleton(TimeProvider.System);
         services.AddMemoryCache();
+        services.AddSingleton<IMailVersand, MailVersand>();
 
         services.AddScoped<MandantKontext>();
         services.AddScoped<IMandantKontext>(sp => sp.GetRequiredService<MandantKontext>());

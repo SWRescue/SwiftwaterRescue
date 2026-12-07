@@ -7,6 +7,8 @@ public interface IMandantenSpeicher
 {
     Task<Mandant?> NachKennungAsync(MandantKennung kennung, CancellationToken ct);
 
+    Task<IReadOnlyList<Mandant>> AlleAsync(CancellationToken ct);
+
     Task<bool> KennungVergebenAsync(MandantKennung kennung, CancellationToken ct);
 
     void Hinzufuegen(Mandant mandant);

@@ -60,6 +60,9 @@ public sealed class MandantAnlegenHandlerTests
         public Task<bool> KennungVergebenAsync(MandantKennung kennung, CancellationToken ct) =>
             Task.FromResult(Mandanten.Any(m => m.Kennung == kennung));
 
+        public Task<IReadOnlyList<Mandant>> AlleAsync(CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<Mandant>>(Mandanten);
+
         public void Hinzufuegen(Mandant mandant) => Mandanten.Add(mandant);
 
         public Task SpeichernAsync(CancellationToken ct)

@@ -4,6 +4,7 @@ using Swiftwater.Infrastructure.Datenbank;
 using Swiftwater.Plattform.Contracts;
 using Swiftwater.Plattform.Domain.Mandanten;
 using Swiftwater.Plattform.Infrastructure.Persistenz;
+using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Plattform.Infrastructure.Mandanten;
 
@@ -31,12 +32,34 @@ internal sealed class MandantKatalog(PlattformDbContext db, IMemoryCache cache) 
         }
 
         var mandant = await db.Mandanten.AsNoTracking().SingleOrDefaultAsync(m => m.Kennung == gelesen.Wert, ct);
-        eintrag = mandant is null
-            ? null
-            : new MandantEintrag(mandant.Id, mandant.Kennung.Wert, mandant.Name, mandant.IstAktiv, mandant.Verbindungsname);
+        eintrag = Eintrag(mandant);
         cache.Set(schluessel, eintrag, eintrag is null ? Unbekannt : Gefunden);
         return eintrag;
     }
+
+    public async Task<MandantEintrag?> NachIdAsync(MandantId id, CancellationToken ct)
+    {
+        var schluessel = $"mandant-id:{id}";
+        if (cache.TryGetValue(schluessel, out MandantEintrag? eintrag))
+        {
+            return eintrag;
+        }
+
+        eintrag = Eintrag(await db.Mandanten.AsNoTracking().SingleOrDefaultAsync(m => m.Id == id, ct));
+        cache.Set(schluessel, eintrag, eintrag is null ? Unbekannt : Gefunden);
+        return eintrag;
+    }
+
+    public void Vergessen(MandantEintrag eintrag)
+    {
+        ArgumentNullException.ThrowIfNull(eintrag);
+        cache.Remove($"mandant:{eintrag.Kennung}");
+        cache.Remove($"mandant-id:{eintrag.Id}");
+    }
+
+    internal static MandantEintrag? Eintrag(Mandant? mandant) => mandant is null
+        ? null
+        : new MandantEintrag(mandant.Id, mandant.Kennung.Wert, mandant.Name, mandant.IstAktiv, mandant.Verbindungsname);
 
     public async Task<IReadOnlyCollection<string>> VerbindungsnamenAsync(CancellationToken ct) =>
         await db.Mandanten.AsNoTracking()

@@ -9,6 +9,9 @@ internal sealed class MandantenSpeicher(PlattformDbContext db) : IMandantenSpeic
     public Task<Mandant?> NachKennungAsync(MandantKennung kennung, CancellationToken ct) =>
         db.Mandanten.SingleOrDefaultAsync(m => m.Kennung == kennung, ct);
 
+    public async Task<IReadOnlyList<Mandant>> AlleAsync(CancellationToken ct) =>
+        await db.Mandanten.OrderBy(m => m.Name).ToListAsync(ct);
+
     public Task<bool> KennungVergebenAsync(MandantKennung kennung, CancellationToken ct) =>
         db.Mandanten.AnyAsync(m => m.Kennung == kennung, ct);
 

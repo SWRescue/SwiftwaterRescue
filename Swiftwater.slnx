@@ -5,6 +5,12 @@
     <Project Path="src/Swiftwater.SharedKernel/Swiftwater.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Identitaet/">
+    <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Application/Swiftwater.Identitaet.Application.csproj" />
+    <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Contracts/Swiftwater.Identitaet.Contracts.csproj" />
+    <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Domain/Swiftwater.Identitaet.Domain.csproj" />
+    <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Infrastructure/Swiftwater.Identitaet.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Plattform/">
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Application/Swiftwater.Plattform.Application.csproj" />
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Contracts/Swiftwater.Plattform.Contracts.csproj" />

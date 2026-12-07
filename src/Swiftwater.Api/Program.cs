@@ -1,8 +1,11 @@
 using System.Reflection;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Swiftwater.Api.Anmeldung;
 using Swiftwater.Api.Endpunkte;
 using Swiftwater.Api.Fehlerbehandlung;
+using Swiftwater.Api.Mandanten;
+using Swiftwater.Identitaet.Infrastructure;
 using Swiftwater.Infrastructure;
 using Swiftwater.Plattform.Infrastructure;
 using Swiftwater.Plattform.Infrastructure.Persistenz;
@@ -13,6 +16,8 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddSwiftwaterInfrastruktur(builder.Configuration);
 builder.Services.AddPlattformModul();
+builder.Services.AddIdentitaetModul();
+builder.Services.AddSwiftwaterAnmeldung();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<UnerwarteterFehlerHandler>();
@@ -45,15 +50,25 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+app.UseRouting();
 app.UseCors();
+// Mandant vor Anmeldung und Berechtigung: Die Policies prüfen Mitgliedschaft und Rechte im Mandanten der Route.
+app.UseMiddleware<MandantAufloesung>();
+app.UseAuthentication();
+app.UseAuthorization();
 
-app.MapOpenApi("/api/openapi/{documentName}.json");
-app.MapHealthChecks("/api/health", new HealthCheckOptions { Predicate = _ => false });
-app.MapHealthChecks("/api/health/bereit", new HealthCheckOptions { Predicate = check => check.Tags.Contains(BereitTag) });
+// Ohne Angabe verlangt jeder Endpunkt eine Anmeldung (Fallback-Policy); offene Endpunkte sind ausdrücklich markiert.
+app.MapOpenApi("/api/openapi/{documentName}.json").AllowAnonymous();
+app.MapHealthChecks("/api/health", new HealthCheckOptions { Predicate = _ => false }).AllowAnonymous();
+app.MapHealthChecks("/api/health/bereit", new HealthCheckOptions { Predicate = check => check.Tags.Contains(BereitTag) }).AllowAnonymous();
 app.MapPlattformEndpunkte();
+app.MapKontoEndpunkte();
+app.MapOrganisationEndpunkte();
+app.MapPlattformVerwaltungEndpunkte();
 
 // Alles unter /api, das keine Route trifft, ist ein 404 als ProblemDetails, nie die Angular-Seite.
 app.Map("/api/{**rest}", () => Results.Problem(statusCode: StatusCodes.Status404NotFound))
+    .AllowAnonymous()
     .ExcludeFromDescription();
 
 // On-Premise (IIS) liefert dieselbe Anwendung auch die Angular-Oberfläche aus wwwroot aus.
@@ -61,6 +76,6 @@ app.Map("/api/{**rest}", () => Results.Problem(statusCode: StatusCodes.Status404
 // beim Paketieren bzw. vor Ort dazu und sind beim Build der API noch nicht bekannt.
 app.UseDefaultFiles();
 app.UseStaticFiles();
-app.MapFallbackToFile("index.html");
+app.MapFallbackToFile("index.html").AllowAnonymous();
 
 await app.RunAsync();

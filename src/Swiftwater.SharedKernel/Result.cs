@@ -50,3 +50,9 @@ public sealed class Result<T> : Result
 
     public static implicit operator Result<T>(Fehler fehler) => Fehlschlag(fehler);
 }
+
+/// <summary>Antwort eines Anwendungsfalls ohne Rückgabewert (die API antwortet mit 204).</summary>
+public readonly record struct Erledigt
+{
+    public static Erledigt Wert => default;
+}

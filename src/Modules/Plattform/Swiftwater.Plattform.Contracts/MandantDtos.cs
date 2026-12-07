@@ -13,3 +13,13 @@ public sealed record MandantInfoDto(string Kennung, string Name);
 /// <param name="EigeneDatenbank">Ob die Daten in einer eigenen Datenbank liegen.</param>
 /// <param name="ErstelltAm">Zeitpunkt der Erfassung (UTC).</param>
 public sealed record MandantDto(Guid Id, string Kennung, string Name, bool Aktiv, bool EigeneDatenbank, DateTimeOffset ErstelltAm);
+
+/// <summary>Neue Organisation (Plattform-Administration).</summary>
+/// <param name="Kennung">Kennung in Adressen, z. B. «sgb»; danach nicht mehr änderbar.</param>
+/// <param name="Name">Name der Organisation.</param>
+public sealed record MandantAnlegenAnfrage(string Kennung, string Name);
+
+/// <summary>Name und Status einer Organisation ändern (Plattform-Administration).</summary>
+/// <param name="Name">Neuer Name.</param>
+/// <param name="Aktiv">false = gesperrt: Die Organisation ist für niemanden mehr erreichbar.</param>
+public sealed record MandantAendernAnfrage(string Name, bool Aktiv);

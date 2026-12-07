@@ -12,4 +12,9 @@ public sealed record MandantEintrag(MandantId Id, string Kennung, string Name, b
 public interface IMandantKatalog
 {
     Task<MandantEintrag?> NachKennungAsync(string kennung, CancellationToken ct);
+
+    Task<MandantEintrag?> NachIdAsync(MandantId id, CancellationToken ct);
+
+    /// <summary>Vergisst zwischengespeicherte Einträge eines Mandanten, z. B. nach dem Sperren.</summary>
+    void Vergessen(MandantEintrag eintrag);
 }
