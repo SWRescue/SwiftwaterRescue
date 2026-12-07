@@ -177,4 +177,27 @@ public sealed class BerechtigungTests(SwiftwaterApi api) : IClassFixture<Swiftwa
 
         Assert.Equal(HttpStatusCode.Unauthorized, (await client.HolenAsync("/api/konto/ich")).StatusCode);
     }
+
+    [Fact]
+    public async Task Passwortwechsel_meldet_andere_Geraete_ab_ausser_dem_eigenen()
+    {
+        var (hier, _, passwort) = await MitgliedAsync("geraete");
+        var dort = await _client.AnmeldenAsync("geraete", passwort);
+
+        (await hier.SendenAsync("/api/konto/passwort", new PasswortAendernAnfrage(passwort, "Geraete-Neu-2026!"))).EnsureSuccessStatusCode();
+
+        Assert.Equal(HttpStatusCode.OK, (await hier.HolenAsync("/api/konto/ich")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await _client.SendenAsync("/api/konto/erneuern", new ErneuernAnfrage(dort.Erneuerungstoken))).StatusCode);
+    }
+
+    [Fact]
+    public async Task Passwortwechsel_ohne_Abmelden_laesst_andere_Geraete_angemeldet()
+    {
+        var (hier, _, passwort) = await MitgliedAsync("bleiben");
+        var dort = await _client.AnmeldenAsync("bleiben", passwort);
+
+        (await hier.SendenAsync("/api/konto/passwort", new PasswortAendernAnfrage(passwort, "Bleiben-Neu-2026!", AndereAbmelden: false))).EnsureSuccessStatusCode();
+
+        Assert.Equal(HttpStatusCode.OK, (await _client.SendenAsync("/api/konto/erneuern", new ErneuernAnfrage(dort.Erneuerungstoken))).StatusCode);
+    }
 }

@@ -43,6 +43,8 @@ export class Konto {
   protected readonly aktuell = signal('');
   protected readonly neu = signal('');
   protected readonly wiederholung = signal('');
+  /** Andere Browser und Apps abmelden (KO-08); die eigene Sitzung bleibt. */
+  protected readonly andereAbmelden = signal(true);
   protected readonly meldung = signal<{ text: string; fehler: boolean } | null>(null);
   protected readonly laeuft = signal(false);
 
@@ -54,7 +56,11 @@ export class Konto {
     const warErzwungen = this.sitzung.ich()?.passwortWechselNoetig === true;
     await this.ausfuehren(async () => {
       await this.api.invoke(passwortAendern, {
-        body: { aktuell: this.aktuell(), neu: this.neu() },
+        body: {
+          aktuell: this.aktuell(),
+          neu: this.neu(),
+          andereAbmelden: this.andereAbmelden(),
+        },
       });
       this.aktuell.set('');
       this.neu.set('');

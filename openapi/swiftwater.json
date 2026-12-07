@@ -2351,10 +2351,17 @@
         "type": "object",
         "properties": {
           "aktuell": {
-            "type": "string"
+            "type": "string",
+            "description": "Aktuelles Passwort."
           },
           "neu": {
-            "type": "string"
+            "type": "string",
+            "description": "Neues Passwort."
+          },
+          "andereAbmelden": {
+            "type": "boolean",
+            "description": "Alle anderen Browser und Apps abmelden (KO-08, Standard ja); die eigene Sitzung bleibt.",
+            "default": true
           }
         },
         "description": "Eigenes Passwort ändern; das aktuelle ist nötig (KO-02)."

@@ -133,10 +133,13 @@ public sealed class KontoDienste(
         return new TokenDto(token, gueltigBis, erneuerungstoken, sitzung.Id);
     }
 
-    /// <summary>Beendet alle Sitzungen eines Kontos, z. B. nach dem Zurücksetzen des Passworts (KO-03).</summary>
-    public async Task AlleSitzungenBeendenAsync(KontoId kontoId, CancellationToken ct)
+    /// <summary>
+    /// Beendet alle Sitzungen eines Kontos, z. B. nach dem Zurücksetzen des Passworts (KO-03), auf Wunsch ohne
+    /// die eigene (eigenes Passwort ändern, KO-08).
+    /// </summary>
+    public async Task AlleSitzungenBeendenAsync(KontoId kontoId, CancellationToken ct, Guid? ausser = null)
     {
-        foreach (var sitzung in await speicher.OffeneSitzungenAsync(kontoId, ct))
+        foreach (var sitzung in (await speicher.OffeneSitzungenAsync(kontoId, ct)).Where(s => s.Id != ausser))
         {
             sitzung.Beenden(Jetzt);
         }

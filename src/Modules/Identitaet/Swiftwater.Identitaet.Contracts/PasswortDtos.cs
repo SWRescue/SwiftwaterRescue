@@ -1,7 +1,10 @@
 namespace Swiftwater.Identitaet.Contracts;
 
 /// <summary>Eigenes Passwort ändern; das aktuelle ist nötig (KO-02).</summary>
-public sealed record PasswortAendernAnfrage(string Aktuell, string Neu);
+/// <param name="Aktuell">Aktuelles Passwort.</param>
+/// <param name="Neu">Neues Passwort.</param>
+/// <param name="AndereAbmelden">Alle anderen Browser und Apps abmelden (KO-08, Standard ja); die eigene Sitzung bleibt.</param>
+public sealed record PasswortAendernAnfrage(string Aktuell, string Neu, bool AndereAbmelden = true);
 
 /// <summary>«Passwort vergessen»: Link per E-Mail, falls das Konto eine Adresse hat. Die Antwort verrät nicht, ob es das Konto gibt.</summary>
 /// <param name="AnmeldenameOderEmail">Anmeldename oder E-Mail-Adresse.</param>

@@ -60,7 +60,8 @@
     "regel_zeichenarten": "At least {{anzahl}} of the four character types (lower case, upper case, digits, special characters)",
     "regel_benutzername": "Contains neither username nor name",
     "regel_haeufig": "Not a commonly used password",
-    "regel_begriffe": "No terms banned by the organisation"
+    "regel_begriffe": "No terms banned by the organisation",
+    "andere_abmelden": "Sign out other browsers and apps"
   },
   "konto": {
     "titel": "My account",

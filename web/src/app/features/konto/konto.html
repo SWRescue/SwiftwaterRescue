@@ -106,6 +106,12 @@
             required
           />
         </label>
+        @if (!ich.passwortWechselNoetig) {
+          <label class="feld zeile">
+            <input name="andereAbmelden" type="checkbox" [(ngModel)]="andereAbmelden" />
+            {{ t('passwort.andere_abmelden') }}
+          </label>
+        }
         <button class="haupt" type="submit" [disabled]="laeuft()">
           {{ t('passwort.aendern') }}
         </button>

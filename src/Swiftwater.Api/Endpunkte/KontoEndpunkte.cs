@@ -73,7 +73,7 @@ internal static class KontoEndpunkte
             .Produces<PasswortregelnDto>();
 
         konto.MapPost("/passwort", async (PasswortAendernAnfrage daten, HttpContext http, IHandler<PasswortAendernBefehl, Erledigt> handler, CancellationToken ct) =>
-                (await handler.Handle(new PasswortAendernBefehl(http.User.KontoId(), daten, http.Ip()), ct)).AlsAntwort())
+                (await handler.Handle(new PasswortAendernBefehl(http.User.KontoId(), http.User.SitzungId(), daten, http.Ip()), ct)).AlsAntwort())
             .WithName("PasswortAendern")
             .WithSummary("Eigenes Passwort ändern.")
             .Produces(StatusCodes.Status204NoContent)

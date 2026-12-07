@@ -20,7 +20,7 @@ public sealed class PasswortregelnAbfrageHandler(KontoDienste dienste) : IHandle
 }
 
 /// <summary>Eigenes Passwort ändern mit dem aktuellen (KO-02); falsche Eingaben zählen als Fehlversuch (KO-12).</summary>
-public sealed record PasswortAendernBefehl(KontoId KontoId, PasswortAendernAnfrage Daten, string? Ip);
+public sealed record PasswortAendernBefehl(KontoId KontoId, Guid SitzungId, PasswortAendernAnfrage Daten, string? Ip);
 
 public sealed class PasswortAendernHandler(IKatalogSpeicher speicher, KontoDienste dienste, IPasswortHasher hasher)
     : IHandler<PasswortAendernBefehl, Erledigt>
@@ -59,6 +59,11 @@ public sealed class PasswortAendernHandler(IKatalogSpeicher speicher, KontoDiens
         }
 
         konto.PasswortSetzen(hasher.Hashen(anfrage.Daten.Neu), wechselNoetig: false, dienste.Jetzt);
+        if (anfrage.Daten.AndereAbmelden)
+        {
+            await dienste.AlleSitzungenBeendenAsync(konto.Id, ct, ausser: anfrage.SitzungId);
+        }
+
         await speicher.SpeichernAsync(ct);
         return Erledigt.Wert;
     }

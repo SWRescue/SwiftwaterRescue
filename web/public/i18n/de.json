@@ -60,7 +60,8 @@
     "regel_zeichenarten": "Mindestens {{anzahl}} der vier Zeichenarten (Kleinbuchstaben, Grossbuchstaben, Ziffern, Sonderzeichen)",
     "regel_benutzername": "Enthält weder Anmeldename noch Name",
     "regel_haeufig": "Kein häufig verwendetes Passwort",
-    "regel_begriffe": "Keine von der Organisation verbotenen Begriffe"
+    "regel_begriffe": "Keine von der Organisation verbotenen Begriffe",
+    "andere_abmelden": "Andere Browser und Apps abmelden"
   },
   "konto": {
     "titel": "Mein Konto",

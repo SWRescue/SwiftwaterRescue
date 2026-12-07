@@ -60,7 +60,8 @@
     "regel_zeichenarten": "Au moins {{anzahl}} des quatre types de caractères (minuscules, majuscules, chiffres, caractères spéciaux)",
     "regel_benutzername": "Ne contient ni le nom d’utilisateur ni le nom",
     "regel_haeufig": "Pas un mot de passe courant",
-    "regel_begriffe": "Aucun terme interdit par l’organisation"
+    "regel_begriffe": "Aucun terme interdit par l’organisation",
+    "andere_abmelden": "Déconnecter les autres navigateurs et applications"
   },
   "konto": {
     "titel": "Mon compte",
