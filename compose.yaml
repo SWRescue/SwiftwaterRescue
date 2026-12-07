@@ -1,0 +1,16 @@
+# Lokale Datenbank zum Entwickeln: «docker compose up -d sql»
+# Das Passwort gilt nur für diesen lokalen Container (siehe appsettings.Development.json), nie für echte Systeme.
+services:
+  sql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Entwicklung-2026!"
+      MSSQL_PID: Developer
+    ports:
+      - "1433:1433"
+    volumes:
+      - swiftwater-sql:/var/opt/mssql
+
+volumes:
+  swiftwater-sql:

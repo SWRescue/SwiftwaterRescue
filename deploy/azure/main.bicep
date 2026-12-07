@@ -97,6 +97,9 @@ resource api 'Microsoft.Web/sites@2024-04-01' = {
         { name: 'ASPNETCORE_ENVIRONMENT', value: 'Test' }
         { name: 'APPLICATIONINSIGHTS_CONNECTION_STRING', value: appInsights.properties.ConnectionString }
         { name: 'Cors__Urspruenge__0', value: 'https://${web.properties.defaultHostname}' }
+        { name: 'Identitaet__WebAdresse', value: 'https://${web.properties.defaultHostname}' }
+        // Client-Adresse aus X-Forwarded-For, sonst teilen sich alle die Bremse je IP-Adresse (ADR 0016).
+        { name: 'ASPNETCORE_FORWARDEDHEADERS_ENABLED', value: 'true' }
         { name: 'Ablage__BlobEndpunkt', value: speicher.properties.primaryEndpoints.blob }
       ]
       connectionStrings: [

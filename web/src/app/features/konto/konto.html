@@ -1,0 +1,122 @@
+<main *transloco="let t" class="seite">
+  @if (sitzung.ich(); as ich) {
+    <h1>{{ t('konto.titel') }}</h1>
+    <dl class="profil">
+      <dt>{{ t('konto.name') }}</dt>
+      <dd translate="no">{{ ich.name }}</dd>
+      <dt>{{ t('konto.anmeldename') }}</dt>
+      <dd translate="no">{{ ich.anmeldename }}</dd>
+      <dt>{{ t('konto.email') }}</dt>
+      <dd translate="no">{{ ich.email ?? '–' }}</dd>
+    </dl>
+
+    @if (meldung(); as meldung) {
+      <sw-meldung [art]="meldung.fehler ? 'fehler' : 'erfolg'" data-test="meldung">
+        {{ t(meldung.text) }}
+      </sw-meldung>
+    }
+
+    @if (einladungen().length) {
+      <sw-karte data-test="einladungen" [titel]="t('konto.einladungen')">
+        @for (einladung of einladungen(); track einladung.kennung) {
+          <div class="knoepfe">
+            <span translate="no">{{ einladung.name }}</span>
+            <button
+              class="haupt"
+              type="button"
+              [disabled]="laeuft()"
+              (click)="beantworten(einladung.kennung, true)"
+            >
+              {{ t('konto.annehmen') }}
+            </button>
+            <button
+              type="button"
+              [disabled]="laeuft()"
+              (click)="beantworten(einladung.kennung, false)"
+            >
+              {{ t('konto.ablehnen') }}
+            </button>
+          </div>
+        }
+      </sw-karte>
+    }
+
+    <sw-karte [titel]="t('konto.organisationen')">
+      @for (organisation of organisationen(); track organisation.kennung) {
+        <p>
+          <a [routerLink]="['/o', organisation.kennung]" translate="no">{{ organisation.name }}</a>
+          @if (organisation.zweiFaktorNoetig && !ich.zweiFaktorAktiv) {
+            <span class="fehler"> – {{ t('konto.zwei_faktor_verlangt') }}</span>
+          }
+        </p>
+      } @empty {
+        <p class="hinweis">{{ t('konto.keine_organisation') }}</p>
+      }
+    </sw-karte>
+
+    <sw-karte id="passwort" [titel]="t('passwort.aendern_titel')">
+      @if (ich.passwortWechselNoetig) {
+        <sw-meldung data-test="wechsel-noetig">
+          {{ t('passwort.wechsel_noetig') }}
+        </sw-meldung>
+      }
+      @if (regeln.hasValue()) {
+        <sw-passwortregeln [regeln]="regeln.value()" />
+      }
+      <form (ngSubmit)="passwortAendern()" data-test="passwort-aendern">
+        <!-- Für Passwortmanager: zu welchem Konto das Passwort gehört -->
+        <input
+          type="text"
+          name="benutzer"
+          [value]="ich.anmeldename"
+          autocomplete="username"
+          hidden
+          readonly
+        />
+        <label class="feld">
+          {{ t('passwort.aktuell') }}
+          <input
+            name="aktuell"
+            type="password"
+            [(ngModel)]="aktuell"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <label class="feld">
+          {{ t('passwort.neu') }}
+          <input
+            name="neu"
+            type="password"
+            [(ngModel)]="neu"
+            autocomplete="new-password"
+            required
+          />
+        </label>
+        <label class="feld">
+          {{ t('passwort.wiederholen') }}
+          <input
+            name="wiederholung"
+            type="password"
+            [(ngModel)]="wiederholung"
+            autocomplete="new-password"
+            required
+          />
+        </label>
+        @if (!ich.passwortWechselNoetig) {
+          <label class="feld zeile">
+            <input name="andereAbmelden" type="checkbox" [(ngModel)]="andereAbmelden" />
+            {{ t('passwort.andere_abmelden') }}
+          </label>
+        }
+        <button class="haupt" type="submit" [disabled]="laeuft()">
+          {{ t('passwort.aendern') }}
+        </button>
+      </form>
+    </sw-karte>
+
+    @if (!ich.passwortWechselNoetig) {
+      <sw-zwei-faktor />
+    }
+  }
+</main>

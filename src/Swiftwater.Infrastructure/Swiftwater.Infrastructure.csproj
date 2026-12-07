@@ -1,10 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Gemeinsame Technik aller Module: Zeit, Telemetrie; später EF-Basis, Mandanten-Katalog, Ablage, Push -->
+  <!-- Gemeinsame Technik aller Module: Zeit, Telemetrie, Datenbank und Mandantenkontext; später Ablage, Push -->
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Azure.Monitor.OpenTelemetry.AspNetCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Swiftwater.SharedKernel\Swiftwater.SharedKernel.csproj" />

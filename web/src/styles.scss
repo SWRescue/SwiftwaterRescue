@@ -1,24 +1,358 @@
-// Grundstil; Farben als Variablen, hell und dunkel nach Systemeinstellung
+// Grundgestaltung nach dem Aussehen der PHP-Version (web/common.css und admin.html dort).
+// Die Variablen tragen bewusst die Namen von common.css, damit spätere Bereiche (Einsatz-App)
+// deren Stile ohne Umbenennen übernehmen können.
+
+// Dunkles Schema (Standard der PHP-Version)
 :root {
-  color-scheme: light dark;
-  --sw-rand: #c8d0d8;
-  --sw-fehler: #b3261e;
-  font-family:
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
-  line-height: 1.5;
+  --bg: #0f2430; // Seitenhintergrund
+  --panel: #16323f; // Karten, Knöpfe
+  --line: #2c4f60; // Rahmen, Trennlinien
+  --tx: #eaf3f6; // Text
+  --mut: #8fb0bd; // gedämpfter Text
+  --alarm: #ff4d2e; // Hauptknopf, Fehlerrahmen
+  --ok: #35c27a; // Erfolg
+  --ex: #1d7fd1; // Akzent (Übung, Auswahl)
+  --in: #0c1c25; // Eingabefelder
+  --lk: #8ec5ff; // Links
+  --hov: #ffffff0d; // Hervorhebung beim Überfahren
+  --errtx: #ffb4a6; // Fehlertext
+  --oktx: #8fe0b4; // Erfolgstext
+  --fo: #fff; // Fokusrahmen
+  --card: #0c1c2566; // Fläche in Karten
+  --schatten: #000a;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --sw-rand: #3a4652;
-    --sw-fehler: #f2b8b5;
+// Helles Schema: nach Einstellung des Geräts oder fest über <html data-theme="light|dark">
+@mixin hell {
+  --bg: #eef3f6;
+  --panel: #fff;
+  --line: #c4d3db;
+  --tx: #10232d;
+  --mut: #4e6976;
+  --alarm: #e0401f;
+  --ok: #1f9d5c;
+  --ex: #1d70c4;
+  --in: #f8fbfc;
+  --lk: #0a5fb4;
+  --hov: #0000000a;
+  --errtx: #b3261e;
+  --oktx: #17663a;
+  --fo: #10232d;
+  --card: #f3f7f9;
+  --schatten: #10232d26;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    @include hell;
   }
+}
+
+:root[data-theme='light'] {
+  @include hell;
+}
+
+:root {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+h1 {
+  margin: 0.4rem 0 1rem;
+  font-size: 1.4rem;
+}
+
+h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.1rem;
+}
+
+h3 {
+  margin: 1rem 0 0.3rem;
+  font-size: 1rem;
+}
+
+a {
+  color: var(--lk);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+// Seitenrahmen
+.seite {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.seite.breit {
+  max-width: 1300px;
+}
+
+// Schmale Seiten (Anmeldung) als Karte in der Mitte, wie die Anmeldung der PHP-Version
+.seite.schmal {
+  max-width: 420px;
+  margin: 8vh auto 2rem;
+  padding: 1.2rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  @media (max-width: 460px) {
+    margin: 1rem;
+  }
+}
+
+// Eingabefelder und Knöpfe
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  font-size: 16px; // am Handy nie kleiner, sonst zoomt iOS
+  color: inherit;
+  background: var(--in);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+}
+
+select {
+  padding-block: 0.5rem;
+}
+
+input[type='checkbox'],
+input[type='radio'] {
+  width: 1.2rem;
+  height: 1.2rem;
+  padding: 0;
+  margin: 0.15rem 0 0;
+  flex: 0 0 auto;
+  accent-color: var(--ex);
+}
+
+button,
+a.knopf {
+  display: inline-block;
+  background: var(--panel);
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.7rem;
+  line-height: 1.2;
+
+  &:hover:not(:disabled) {
+    background-image: linear-gradient(var(--hov), var(--hov));
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+}
+
+button.haupt {
+  background-color: var(--alarm);
+  border-color: var(--alarm);
+  color: #fff;
+  font-weight: 600;
+}
+
+button.gefahr {
+  color: var(--errtx);
+  border-color: var(--alarm);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--fo);
+  outline-offset: 2px;
+}
+
+.feld {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.3rem;
+  margin-block: 0.7rem;
+
+  &.zeile {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+label.recht {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-block: 0.4rem;
+}
+
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-block: 0.7rem;
+  padding: 0.3rem 0.8rem 0.6rem;
+
+  legend {
+    padding-inline: 0.3rem;
+    font-weight: 600;
+  }
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.8rem;
+
+  // Titel eines Bereichs mit Knöpfen rechts daneben
+  > h2 {
+    margin: 0 auto 0 0;
+  }
+}
+
+// Reiter einer Verwaltung (Bereiche einer Organisation)
+nav.reiter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0 0 1.2rem;
+  border-bottom: 1px solid var(--line);
+
+  a {
+    padding: 0.45rem 0.8rem;
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -1px;
+    border-radius: 6px 6px 0 0;
+
+    &:hover {
+      background: var(--hov);
+    }
+
+    &.aktiv {
+      border-bottom-color: var(--ex);
+      font-weight: 600;
+    }
+  }
+}
+
+// Texte
+.fehler {
+  color: var(--errtx);
+}
+
+.erfolg {
+  color: var(--oktx);
+}
+
+.hinweis {
+  color: var(--mut);
+  font-size: 0.9rem;
+}
+
+// Tabellen; breite Tabellen scrollen in .tabelle statt die Seite zu verbreitern
+// (als Karte wie die Abschnitte der Verwaltung der PHP-Version).
+.tabelle {
+  overflow-x: auto;
+  margin-block: 1rem;
+  padding: 0.4rem 0.8rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+
+  table.liste tbody tr:last-child > td {
+    border-bottom: 0;
+  }
+}
+
+table.liste {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    text-align: start;
+    padding: 0.45rem 0.4rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--mut);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  tbody tr:hover {
+    background: var(--hov);
+  }
+}
+
+dl.profil {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.3rem 1.2rem;
+  margin: 0 0 1rem;
+
+  dt {
+    color: var(--mut);
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.codes {
+  font-family: ui-monospace, Consolas, monospace;
+  columns: 2;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.6rem 0.6rem 0.6rem 2rem;
+}
+
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Zuletzt, damit es die Abstände oben überschreibt: Inhalt einer Karte (sw-karte) schliesst
+// ohne Aussenabstand unten ab; als globale Regel,
+// weil projizierter Inhalt die gekapselten Stile der Karte nicht erhält.
+sw-karte > :last-child,
+sw-karte > form > :last-child {
+  margin-bottom: 0;
 }

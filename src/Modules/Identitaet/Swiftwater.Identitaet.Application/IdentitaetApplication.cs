@@ -1,0 +1,48 @@
+using Microsoft.Extensions.DependencyInjection;
+using Swiftwater.Identitaet.Application.Gemeinsam;
+using Swiftwater.Identitaet.Application.Konten;
+using Swiftwater.Identitaet.Application.Organisation;
+using Swiftwater.Identitaet.Contracts;
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Identitaet.Application;
+
+public static class IdentitaetApplication
+{
+    /// <summary>Registriert die Anwendungsfälle des Moduls Identität.</summary>
+    public static IServiceCollection AddIdentitaetApplication(this IServiceCollection services)
+    {
+        services.AddScoped<KontoDienste>();
+        services.AddScoped<KontoAnlage>();
+        services.AddScoped<BerechtigungenDienst>();
+        services.AddScoped<IBerechtigungen>(sp => sp.GetRequiredService<BerechtigungenDienst>());
+
+        services.AddScoped<IHandler<AnmeldenBefehl, AnmeldungDto>, AnmeldenHandler>();
+        services.AddScoped<IHandler<ZweiFaktorAnmeldenBefehl, TokenDto>, ZweiFaktorAnmeldenHandler>();
+        services.AddScoped<IHandler<ErneuernBefehl, TokenDto>, ErneuernHandler>();
+        services.AddScoped<IHandler<AbmeldenBefehl, Erledigt>, AbmeldenHandler>();
+        services.AddScoped<IHandler<IchAbfrage, IchDto>, IchAbfrageHandler>();
+        services.AddScoped<IHandler<EinladungBeantwortenBefehl, Erledigt>, EinladungBeantwortenHandler>();
+        services.AddScoped<IHandler<PasswortregelnAbfrage, PasswortregelnDto>, PasswortregelnAbfrageHandler>();
+        services.AddScoped<IHandler<PasswortAendernBefehl, Erledigt>, PasswortAendernHandler>();
+        services.AddScoped<IHandler<PasswortVergessenBefehl, Erledigt>, PasswortVergessenHandler>();
+        services.AddScoped<IHandler<PasswortNeuBefehl, Erledigt>, PasswortNeuHandler>();
+        services.AddScoped<IHandler<ZweiFaktorEinrichtenBefehl, ZweiFaktorSchluesselDto>, ZweiFaktorEinrichtenHandler>();
+        services.AddScoped<IHandler<ZweiFaktorBestaetigenBefehl, WiederherstellungscodesDto>, ZweiFaktorBestaetigenHandler>();
+        services.AddScoped<IHandler<ZweiFaktorAendernBefehl, WiederherstellungscodesDto>, ZweiFaktorAendernHandler>();
+
+        services.AddScoped<IHandler<MeineRechteAbfrage, MeineRechteDto>, MeineRechteAbfrageHandler>();
+        services.AddScoped<IHandler<RollenAbfrage, IReadOnlyList<RolleDto>>, RollenAbfrageHandler>();
+        services.AddScoped<IHandler<RolleSpeichernBefehl, RolleDto>, RolleSpeichernHandler>();
+        services.AddScoped<IHandler<RolleEntfernenBefehl, Erledigt>, RolleEntfernenHandler>();
+        services.AddScoped<IHandler<MitgliederAbfrage, IReadOnlyList<MitgliedDto>>, MitgliederAbfrageHandler>();
+        services.AddScoped<IHandler<MitgliedAufnehmenBefehl, MitgliedDto>, MitgliedAufnehmenHandler>();
+        services.AddScoped<IHandler<RollenZuweisenBefehl, Erledigt>, RollenZuweisenHandler>();
+        services.AddScoped<IHandler<PasswortZuruecksetzenBefehl, Erledigt>, PasswortZuruecksetzenHandler>();
+        services.AddScoped<IHandler<ZweiFaktorZuruecksetzenBefehl, Erledigt>, ZweiFaktorZuruecksetzenHandler>();
+        services.AddScoped<IHandler<RichtlinieAbfrage, RichtlinieDto>, RichtlinieAbfrageHandler>();
+        services.AddScoped<IHandler<RichtlinieSpeichernBefehl, RichtlinieDto>, RichtlinieSpeichernHandler>();
+        services.AddScoped<IHandler<SystemadministratorEinsetzenBefehl, MitgliedDto>, SystemadministratorEinsetzenHandler>();
+        return services;
+    }
+}

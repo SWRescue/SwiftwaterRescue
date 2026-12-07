@@ -18,3 +18,5 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0012](0012-migration.md) | Migration | angenommen |
 | [0013](0013-kostenrahmen-testsystem.md) | Kostenrahmen des Testsystems | angenommen |
 | [0014](0014-grundgeruest-technik.md) | Technische Entscheide des Grundgerüsts | vorgeschlagen |
+| [0015](0015-datenbankzugriff.md) | Datenbankzugriff, Mandantenfilter und Migrationen | vorgeschlagen |
+| [0016](0016-identitaet-umsetzung.md) | Umsetzung der Identität (Anmeldung, Sitzungen, Rechte) | vorgeschlagen |

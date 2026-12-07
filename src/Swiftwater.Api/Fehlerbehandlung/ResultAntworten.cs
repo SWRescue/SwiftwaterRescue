@@ -8,6 +8,9 @@ internal static class ResultAntworten
     public static IResult AlsAntwort<T>(this Result<T> ergebnis) =>
         ergebnis.IstErfolg ? TypedResults.Ok(ergebnis.Wert) : AlsProblem(ergebnis.Fehler);
 
+    public static IResult AlsAntwort(this Result<Erledigt> ergebnis) =>
+        ergebnis.IstErfolg ? TypedResults.NoContent() : AlsProblem(ergebnis.Fehler);
+
     public static IResult AlsAntwort(this Result ergebnis) =>
         ergebnis.IstErfolg ? TypedResults.NoContent() : AlsProblem(ergebnis.Fehler);
 
@@ -23,6 +26,7 @@ internal static class ResultAntworten
         FehlerArt.Verboten => StatusCodes.Status403Forbidden,
         FehlerArt.NichtGefunden => StatusCodes.Status404NotFound,
         FehlerArt.Konflikt => StatusCodes.Status409Conflict,
+        FehlerArt.ZuViele => StatusCodes.Status429TooManyRequests,
         _ => StatusCodes.Status500InternalServerError,
     };
 }

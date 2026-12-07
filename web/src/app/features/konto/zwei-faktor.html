@@ -1,0 +1,121 @@
+<sw-karte *transloco="let t" data-test="zwei-faktor" [titel]="t('zwei_faktor.titel')">
+  @let aktiv = sitzung.ich()?.zweiFaktorAktiv;
+
+  @switch (schritt()) {
+    @case ('ruhe') {
+      <p data-test="status">
+        {{ t(aktiv ? 'zwei_faktor.aktiv' : 'zwei_faktor.nicht_aktiv') }}
+      </p>
+      <div class="knoepfe">
+        @if (aktiv) {
+          <button type="button" (click)="zu('erneuern')">
+            {{ t('zwei_faktor.codes_erneuern') }}
+          </button>
+          <button type="button" (click)="zu('ausschalten')">
+            {{ t('zwei_faktor.ausschalten') }}
+          </button>
+        } @else {
+          <button class="haupt" type="button" (click)="zu('einrichten')" data-test="einrichten">
+            {{ t('zwei_faktor.einrichten') }}
+          </button>
+        }
+      </div>
+    }
+    @case ('einrichten') {
+      <form (ngSubmit)="einrichten()">
+        <p>{{ t('zwei_faktor.passwort_bestaetigen') }}</p>
+        <label class="feld">
+          {{ t('anmeldung.passwort') }}
+          <input
+            name="passwort"
+            type="password"
+            [(ngModel)]="passwort"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <div class="knoepfe">
+          <button class="haupt" type="submit" [disabled]="laeuft()">
+            {{ t('allgemein.weiter') }}
+          </button>
+          <button type="button" (click)="zu('ruhe')">{{ t('allgemein.abbrechen') }}</button>
+        </div>
+      </form>
+    }
+    @case ('scannen') {
+      @if (schluessel(); as schluessel) {
+        <p>{{ t('zwei_faktor.scannen') }}</p>
+        <sw-qr-code [inhalt]="schluessel.uri" [beschreibung]="t('zwei_faktor.qr_beschreibung')" />
+        <p class="hinweis">
+          {{ t('zwei_faktor.schluessel_manuell') }}
+          <code translate="no" data-test="schluessel">{{ schluessel.schluessel }}</code>
+        </p>
+        <form (ngSubmit)="bestaetigen()">
+          <label class="feld">
+            {{ t('anmeldung.code') }}
+            <input
+              name="code"
+              [(ngModel)]="code"
+              autocomplete="one-time-code"
+              inputmode="numeric"
+              required
+            />
+          </label>
+          <div class="knoepfe">
+            <button class="haupt" type="submit" [disabled]="laeuft()">
+              {{ t('zwei_faktor.einschalten') }}
+            </button>
+            <button type="button" (click)="zu('ruhe')">{{ t('allgemein.abbrechen') }}</button>
+          </div>
+        </form>
+      }
+    }
+    @case ('codes') {
+      <sw-meldung art="erfolg">{{ t('zwei_faktor.codes_erklaerung') }}</sw-meldung>
+      <ul class="codes" translate="no" data-test="codes">
+        @for (wiederherstellungscode of codes(); track wiederherstellungscode) {
+          <li>{{ wiederherstellungscode }}</li>
+        }
+      </ul>
+      <button type="button" (click)="zu('ruhe')">{{ t('zwei_faktor.codes_notiert') }}</button>
+    }
+    @default {
+      <form (ngSubmit)="schritt() === 'erneuern' ? erneuern() : ausschalten()">
+        <p>
+          {{
+            t(
+              schritt() === 'erneuern'
+                ? 'zwei_faktor.erneuern_erklaerung'
+                : 'zwei_faktor.ausschalten_erklaerung'
+            )
+          }}
+        </p>
+        <label class="feld">
+          {{ t('anmeldung.passwort') }}
+          <input
+            name="passwort"
+            type="password"
+            [(ngModel)]="passwort"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <label class="feld">
+          {{ t('zwei_faktor.code_oder_wiederherstellung') }}
+          <input name="code" [(ngModel)]="code" autocomplete="one-time-code" required />
+        </label>
+        <div class="knoepfe">
+          <button class="haupt" type="submit" [disabled]="laeuft()">
+            {{
+              t(schritt() === 'erneuern' ? 'zwei_faktor.codes_erneuern' : 'zwei_faktor.ausschalten')
+            }}
+          </button>
+          <button type="button" (click)="zu('ruhe')">{{ t('allgemein.abbrechen') }}</button>
+        </div>
+      </form>
+    }
+  }
+  @if (fehler(); as fehler) {
+    <sw-meldung data-test="fehler">{{ t(fehler) }}</sw-meldung>
+  }
+</sw-karte>

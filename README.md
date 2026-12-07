@@ -3,7 +3,13 @@
 Plattform für Einsatzgruppen der Wasserrettung: Alarmierung, Koordination und Lageübersicht bei Einsätzen. Dieses Repository ist der **Neubau auf ASP.NET Core und Angular** (Issue #315 im Repository `freakinChuck/SwiftwaterRescueApp`). Die bisherige PHP-Version bleibt dort, bis der Neubau die vollständige Parität erreicht.
 
 ## Stand
-**Etappe 0 – Grundgerüst**: Lösungsstruktur, Muster eines Moduls (`Plattform`), Architektur- und Integrationstests, Angular-Hülle mit Übersetzung, CI, Azure-Umgebung (Bicep) und IIS-Paket. Fortschritt je Anforderung in [docs/PARITAET.md](docs/PARITAET.md).
+**Etappe 0 – Grundgerüst**: Lösungsstruktur, Muster eines Moduls (`Plattform`), Architektur- und Integrationstests, Angular-Hülle mit Übersetzung, CI, Azure-Umgebung (Bicep) und IIS-Paket. 
+
+**Etappe 1 – Plattform und Identität** (umgesetzt, Abnahme offen; [docs/etappen/etappe-1.md](docs/etappen/etappe-1.md)): Datenbank und Mandantentrennung, Konten mit Anmeldung, Sitzungen je Gerät, Passwort und Zwei-Faktor-Anmeldung, Benutzerrollen und Rechte, Plattform-Administration, Weboberfläche dazu.
+
+Übersicht aller Etappen in [docs/etappen/README.md](docs/etappen/README.md).
+
+Fortschritt je Anforderung in [docs/PARITAET.md](docs/PARITAET.md).
 
 ## Aufbau
 ```
@@ -25,9 +31,11 @@ docs/                          ADRs, Paritätsliste, Entwicklung, Betrieb
 ```
 
 ## Schnellstart
-Voraussetzungen: .NET SDK 10, Node.js 22.
+Voraussetzungen: .NET SDK 10, Node.js 22, Docker.
 
 ```bash
+docker compose up -d sql           # lokale Datenbank
+dotnet tool restore                # dotnet ef
 dotnet build                       # baut alles und erzeugt openapi/swiftwater.json
 dotnet test                        # alle Tests
 dotnet run --project src/Swiftwater.Api   # API auf http://localhost:5080

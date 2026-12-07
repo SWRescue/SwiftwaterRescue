@@ -2,7 +2,11 @@
   "allgemein": {
     "anwendung": "Swiftwater Rescue",
     "sprache": "Language",
-    "laedt": "Loading …"
+    "laedt": "Loading …",
+    "abbrechen": "Cancel",
+    "speichern": "Save",
+    "weiter": "Next",
+    "zurueck": "Back"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -11,10 +15,363 @@
     "it": "Italiano"
   },
   "start": {
-    "einleitung": "New build of the platform on ASP.NET Core and Angular. This page shows the basic framework.",
+    "einleitung": "Alerting, coordination and situational overview for water rescue teams. Please sign in.",
     "system": "System",
     "version": "Version",
     "umgebung": "Environment",
-    "api_nicht_erreichbar": "The server cannot be reached."
+    "api_nicht_erreichbar": "The server cannot be reached.",
+    "organisationen": "Your organisations",
+    "offene_einladungen": "Open invitations: {{anzahl}}"
+  },
+  "kopf": {
+    "navigation": "Main navigation",
+    "plattform": "Platform",
+    "anmelden": "Sign in",
+    "abmelden": "Sign out"
+  },
+  "anmeldung": {
+    "titel": "Sign in",
+    "anmeldename": "Username or e-mail",
+    "passwort": "Password",
+    "anmelden": "Sign in",
+    "passwort_vergessen": "Forgot password?",
+    "zwei_faktor_erklaerung": "Enter the code from your authenticator app or a recovery code.",
+    "code": "Code",
+    "bestaetigen": "Confirm",
+    "zur_anmeldung": "Go to sign-in"
+  },
+  "passwort": {
+    "vergessen_titel": "Forgot password",
+    "vergessen_erklaerung": "We will send a link to the e-mail address on file. Without an e-mail address, an administrator of your organisation can reset the password.",
+    "link_senden": "Send link",
+    "vergessen_gesendet": "If an account with an e-mail address exists, the link is on its way. It is valid for one hour.",
+    "neu_titel": "New password",
+    "neu": "New password",
+    "wiederholen": "Repeat new password",
+    "setzen": "Set password",
+    "neu_gesetzt": "The password has been set. You can now sign in.",
+    "nicht_gleich": "The two passwords do not match.",
+    "aendern_titel": "Change password",
+    "aendern": "Change password",
+    "aktuell": "Current password",
+    "geaendert": "The password has been changed.",
+    "wechsel_noetig": "Please choose your own password first.",
+    "regel_laenge": "At least {{anzahl}} characters",
+    "regel_zeichenarten": "At least {{anzahl}} of the four character types (lower case, upper case, digits, special characters)",
+    "regel_benutzername": "Contains neither username nor name",
+    "regel_haeufig": "Not a commonly used password",
+    "regel_begriffe": "No terms banned by the organisation",
+    "andere_abmelden": "Sign out other browsers and apps"
+  },
+  "konto": {
+    "titel": "My account",
+    "name": "Name",
+    "email": "E-mail",
+    "einladungen": "Invitations",
+    "annehmen": "Accept",
+    "ablehnen": "Decline",
+    "organisationen": "Organisations",
+    "keine_organisation": "You do not belong to any organisation yet.",
+    "zwei_faktor_verlangt": "requires two-factor sign-in",
+    "anmeldename": "Username"
+  },
+  "zwei_faktor": {
+    "titel": "Two-factor sign-in",
+    "aktiv": "On: signing in also requires a code from the authenticator app.",
+    "nicht_aktiv": "Off. An authenticator app protects your account better.",
+    "einrichten": "Set up",
+    "passwort_bestaetigen": "First confirm your password.",
+    "scannen": "Scan the QR code with your authenticator app and enter the code shown.",
+    "qr_beschreibung": "QR code for the authenticator app",
+    "schluessel_manuell": "Or enter the key manually:",
+    "einschalten": "Turn on",
+    "codes_erklaerung": "Keep these recovery codes safe. Each works once if you cannot access the app. They are shown only now.",
+    "codes_notiert": "Noted",
+    "codes_erneuern": "New recovery codes",
+    "ausschalten": "Turn off",
+    "erneuern_erklaerung": "The previous recovery codes become invalid.",
+    "ausschalten_erklaerung": "After that, the password alone is enough again. Organisations that require two-factor sign-in will then lock you out.",
+    "code_oder_wiederherstellung": "Code from the app or recovery code"
+  },
+  "organisation": {
+    "bereiche": "Organisation sections",
+    "uebersicht": "Overview",
+    "mitglieder": "People",
+    "rollen": "User roles",
+    "richtlinie": "Sign-in & password",
+    "meine_rechte": "My permissions",
+    "systemadministrator": "You are a system administrator and have all permissions.",
+    "keine_rechte": "No special permissions",
+    "aufnehmen": "Add person",
+    "aufnehmen_erklaerung": "New people receive a temporary password that they change when they first sign in. If the person already has an account (also with another organisation), they are invited and must accept.",
+    "anmeldename_oder_email": "Username (existing account: username or e-mail)",
+    "vorlaeufiges_passwort": "Temporary password (new accounts only)",
+    "aufgenommen": "The person has been added.",
+    "eingeladen_meldung": "The person already has an account and has been invited. They will appear as a member once they accept.",
+    "status": "Status",
+    "aktionen": "Actions",
+    "status_eingeladen": "Invited",
+    "status_passwort": "Must change password",
+    "status_zwei_faktor": "Two-factor on",
+    "letzte_anmeldung": "Last signed in",
+    "bearbeiten": "Edit",
+    "gespeichert": "Saved.",
+    "passwort_zuruecksetzen": "New temporary password",
+    "passwort_zuruecksetzen_erklaerung": "The person must change it at the next sign-in; their sessions are ended. Two-factor sign-in remains in place.",
+    "passwort_gesetzt": "The temporary password has been set.",
+    "zwei_faktor_zuruecksetzen": "Turn off two-factor sign-in",
+    "zwei_faktor_wirklich": "Really turn off?",
+    "zwei_faktor_zurueckgesetzt": "The person’s two-factor sign-in has been turned off.",
+    "rolle_neu": "New role",
+    "rolle_name": "Role",
+    "rolle_rechte": "Permissions",
+    "rolle_vorausgewaehlt": "Preselected for new people",
+    "rolle_entfernen": "Remove role",
+    "rolle_wirklich_entfernen": "Really remove?",
+    "alle_rechte": "All"
+  },
+  "richtlinie": {
+    "min_laenge": "Minimum password length",
+    "zeichenarten": "Required character types (out of four)",
+    "keine_vorgabe": "No requirement",
+    "nicht_benutzername": "Username and name must not appear in the password",
+    "kein_haeufiges": "Reject commonly used passwords",
+    "bei_anmeldung_pruefen": "Check at sign-in and require a change if violated",
+    "verbotene_begriffe": "Banned terms",
+    "verbotene_begriffe_hinweis": "One term per line, e.g. name of the organisation or the town.",
+    "zwei_faktor_verlangt": "Require two-factor sign-in",
+    "zwei_faktor_hinweis": "People without two-factor sign-in can then only access their account to set it up. Turn it on for yourself first."
+  },
+  "plattform": {
+    "titel": "Platform administration",
+    "anlegen": "Create organisation",
+    "kennung": "Identifier",
+    "kennung_hinweis": "Lower-case letters, digits and hyphens; appears in the address and cannot be changed later.",
+    "angelegt": "The organisation has been created.",
+    "aktiv": "Active",
+    "gesperrt": "Locked",
+    "eigene_datenbank": "Own database",
+    "sperren": "Lock",
+    "entsperren": "Unlock",
+    "admin_einsetzen": "Appoint system administrator",
+    "admin_erklaerung": "Creates an account with a temporary password or invites an existing one, and gives it the system administrator role.",
+    "admin_eingesetzt": "The system administrator has been appointed."
+  },
+  "rechtebereich": {
+    "EinsatzApp": "Operations app",
+    "Uebungen": "Exercises",
+    "Verwaltung": "Administration",
+    "Auswertung": "Analysis",
+    "System": "System",
+    "Datenschutz": "Data protection"
+  },
+  "fehler": {
+    "allgemein": {
+      "unerwartet": "Something went wrong. Please try again.",
+      "offline": "The server cannot be reached."
+    },
+    "anmeldung": {
+      "fehlgeschlagen": "Username or password is incorrect.",
+      "gesperrt": "Too many attempts. Please wait a few minutes.",
+      "noetig": "Please sign in."
+    },
+    "berechtigung": {
+      "fehlt": "You do not have permission for this."
+    },
+    "einladung": {
+      "nicht_gefunden": "The invitation no longer exists."
+    },
+    "konto": {
+      "anmeldename_ungueltig": "The username must be 2 to 100 characters long.",
+      "anmeldename_vergeben": "The username is already taken.",
+      "email_ungueltig": "The e-mail address is invalid.",
+      "email_vergeben": "The e-mail address already belongs to another account.",
+      "name_ungueltig": "The name is invalid.",
+      "passwort_wechsel_noetig": "Please choose your own password first.",
+      "zwei_faktor_noetig": "This organisation requires two-factor sign-in. Set it up under “My account”."
+    },
+    "mandant": {
+      "kein_mitglied": "You do not belong to this organisation.",
+      "kennung_reserviert": "This identifier is reserved.",
+      "kennung_ungueltig": "The identifier is invalid (2 to 40 characters: lower-case letters, digits, hyphens).",
+      "kennung_vergeben": "The identifier is already taken.",
+      "name_ungueltig": "The name is invalid.",
+      "nicht_gefunden": "This organisation does not exist or is locked.",
+      "verbindung_ungueltig": "The database connection is invalid."
+    },
+    "mitglied": {
+      "bereits_mitglied": "This person already belongs to the organisation.",
+      "geschuetzt": "This person cannot be edited here.",
+      "nicht_gefunden": "The person does not belong to the organisation.",
+      "rechte_zu_hoch": "This person has more permissions than you."
+    },
+    "passwort": {
+      "aktuell_falsch": "The current password is incorrect.",
+      "benutzername": "The password must not contain the username or name.",
+      "haeufig": "This password is too common. Please choose another one.",
+      "leer": "Please enter a password.",
+      "link_ungueltig": "The link is invalid or has expired. Please request a new one.",
+      "unveraendert": "The new password must differ from the previous one.",
+      "verbotener_begriff": "The password contains a banned term.",
+      "zeichenarten": "The password contains too few character types.",
+      "zu_kurz": "The password is too short.",
+      "zu_lang": "The password is too long."
+    },
+    "richtlinie": {
+      "zwei_faktor_selbst_noetig": "Turn on two-factor sign-in for yourself first, otherwise you will lock yourself out."
+    },
+    "rolle": {
+      "letzter_systemadministrator": "At least one active person must remain system administrator.",
+      "name_ungueltig": "The role name is invalid.",
+      "name_vergeben": "A role with this name already exists.",
+      "nicht_gefunden": "The role no longer exists.",
+      "recht_unbekannt": "A permission is unknown.",
+      "rechte_zu_hoch": "You can only grant permissions you have yourself.",
+      "systemadministrator_fest": "The system administrator role cannot be changed or removed."
+    },
+    "sitzung": {
+      "bereits_erneuert": "The session has expired. Please sign in again.",
+      "ungueltig": "The session has expired. Please sign in again."
+    },
+    "sprache": {
+      "unbekannt": "This language is not available."
+    },
+    "zwei_faktor": {
+      "bereits_aktiv": "Two-factor sign-in is already on.",
+      "code_falsch": "The code is incorrect or has expired.",
+      "nicht_aktiv": "Two-factor sign-in is not on.",
+      "nicht_vorbereitet": "Please start the setup again.",
+      "vorgang_abgelaufen": "Sign-in took too long. Please sign in again."
+    }
+  },
+  "recht": {
+    "inc_lead": {
+      "name": "Lead any operation",
+      "erklaerung": "Operation lead rights in every operation the person takes part in"
+    },
+    "veh_home": {
+      "name": "See vehicles outside operations",
+      "erklaerung": "Locations of the vehicles (BLE beacons) on the map even without a running operation, if the administration has set this under “Vehicles”"
+    },
+    "ex_plan": {
+      "name": "Prepare exercises",
+      "erklaerung": "Administration → Exercises; during the operation see and release the prepared elements"
+    },
+    "groups": {
+      "name": "Manage response groups",
+      "erklaerung": "Create, change and deactivate groups and determine their members"
+    },
+    "skills": {
+      "name": "Manage training",
+      "erklaerung": "Set up the skills of the training control (validity, advance warning, groups) and record and remove the entries of all people (everyone may record their own for skills enabled for this)"
+    },
+    "avail": {
+      "name": "Manage absences",
+      "erklaerung": "Record and remove absences and suspended availability of all people (everyone may set their own)"
+    },
+    "users": {
+      "name": "Manage users",
+      "erklaerung": "Create, edit, reset password, deactivate, delete never-logged-in, assign user roles"
+    },
+    "uroles": {
+      "name": "Manage user roles",
+      "erklaerung": "Create, change and remove roles"
+    },
+    "cfg_inc": {
+      "name": "Configure operation",
+      "erklaerung": "Operation types (alarm level, response groups that can be called out), response options, special roles, messages, templates for external responders"
+    },
+    "cfg_func": {
+      "name": "Configure functions",
+      "erklaerung": "Functions and recording per operation type, river distance, navigation"
+    },
+    "cfg_map": {
+      "name": "Configure map & data",
+      "erklaerung": "Coordinates, geodata sources (PostGIS, Overpass), helicopters, water level & discharge, fixed locations, vehicles (BLE beacons)"
+    },
+    "cfg_ai": {
+      "name": "Configure AI assistant",
+      "erklaerung": "Provider, API key, allowed modes per user role, privacy and limits of the AI assistant; view usage"
+    },
+    "stats": {
+      "name": "Evaluate all operations",
+      "erklaerung": "Operation statistics, log and replay of all operations"
+    },
+    "anon": {
+      "name": "Anonymise and delete recordings",
+      "erklaerung": "Configure anonymisation (stages, automatically after days) and apply it, also for several operations; final stages cannot be undone"
+    },
+    "cfg_my": {
+      "name": "Configure view for responders",
+      "erklaerung": "What participants see of their own operations (My operations)"
+    },
+    "aar": {
+      "name": "Create After Action Reviews",
+      "erklaerung": "In the operation statistics, record the details per finished operation, mark as not relevant, view and download (without “Evaluate all operations” only list and key figures, without log and replay)"
+    },
+    "aar_rel": {
+      "name": "Release After Action Reviews",
+      "erklaerung": "Release as completed (then locked and visible to the participants under “My operations”) and withdraw releases"
+    },
+    "aar_cfg": {
+      "name": "Set up After Action Review",
+      "erklaerung": "Fields, document title, organisation, logo, included sections and allowed formats"
+    },
+    "legal": {
+      "name": "Configure legal notice & privacy",
+      "erklaerung": "Details of the operating organisation, contact and additional texts of the page “Legal notice, licences & privacy”"
+    },
+    "aar_arch": {
+      "name": "Retrieve saved After Action Reviews",
+      "erklaerung": "Retrieve the complete PDF of a released review saved before anonymisation, with all names"
+    },
+    "archive": {
+      "name": "Export incident archive",
+      "erklaerung": "Export an ended incident completely as ZIP (data, log, after action review, location tracks, announcements), also from the backup before anonymisation with all names"
+    },
+    "cfg_conn": {
+      "name": "Configure connectivity",
+      "erklaerung": "E-mail alarm: mailbox, keywords and allowed senders per operation type, retrieval via cron job or webhook; view the history of received e-mails. Radio & conference: media server (LiveKit), channels, transcription, retention and links for external parties per operation type. Partner organisations: agreements with other installations (address, key, shared response groups, mapping of operation types)"
+    },
+    "docs": {
+      "name": "Manage document repository",
+      "erklaerung": "Create folders with sharing and editors, edit all entries, configure read confirmations and suggestions of all folders, file types, storage, display and passing on to external parties"
+    },
+    "checks": {
+      "name": "Manage checklists and defects",
+      "erklaerung": "Create and change checklist templates for equipment and vehicles, record defects and mark them as fixed, mark vehicles as not ready for deployment; fill in periodic inspections without their own groups"
+    },
+    "concepts": {
+      "name": "Manage operation concepts",
+      "erklaerung": "Create and change prepared situations for stretches of water (posts with assignment, markers, areas, lines, external responders, message, documents, river barriers, radio channels, call-outs), set the scope and the behaviour per operation type"
+    },
+    "geo": {
+      "name": "Take over and compare geodata",
+      "erklaerung": "Take over objects on the water (weirs, power plants, bridges …) from OpenStreetMap as fixed locations, also into prepared exercises, and check and take over deviations from the source"
+    },
+    "versions": {
+      "name": "View and configure versions",
+      "erklaerung": "Delivered server version, versions of the logged-in apps and minimum app version (notice “Please update the app”)"
+    },
+    "applog": {
+      "name": "View application log",
+      "erklaerung": "Technical application log with events, warnings and errors of the server and devices; configure retention"
+    },
+    "dsar": {
+      "name": "Create data protection extract per person",
+      "erklaerung": "Information about all stored data of a person (data subject access request under the data protection act) as PDF and as ZIP with the data in machine-readable form, with names and locations"
+    },
+    "purge": {
+      "name": "Delete permanently",
+      "erklaerung": "Also delete what is otherwise only deactivated or cannot be deleted: finished operations, users with operation data, response options, special roles, templates of external responders, skills with entries, vehicle types and vehicles; only together with the right of the respective area, irreversible"
+    },
+    "reach": {
+      "name": "Check device reachability",
+      "erklaerung": "Traffic light per person and device (push, permissions, silent test, last opened); configure and trigger the silent test and the drill alarm"
+    },
+    "dsar_org": {
+      "name": "Create organisation data export",
+      "erklaerung": "All data of the organisation as ZIP (JSON and CSV per table, optionally with voice recordings and saved After Action Reviews) and an overview as PDF; without passwords, keys and access tokens"
+    }
   }
 }

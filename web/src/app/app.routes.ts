@@ -1,10 +1,62 @@
 import { Routes } from '@angular/router';
+import { abgemeldet, angemeldet, plattformAdministration } from './core/anmeldung/waechter';
 
 // Bereiche werden nachgeladen (ADR 0010): einsatz, verwaltung, kalender, meine-einsaetze, oeffentlich, gast, hilfe
 export const routes: Routes = [
   {
     path: '',
+    pathMatch: 'full',
     loadComponent: () => import('./features/start/start').then((m) => m.Start),
+  },
+  {
+    path: 'anmelden',
+    canMatch: [abgemeldet],
+    loadComponent: () => import('./features/anmeldung/anmelden').then((m) => m.Anmelden),
+  },
+  {
+    path: 'passwort-vergessen',
+    canMatch: [abgemeldet],
+    loadComponent: () =>
+      import('./features/anmeldung/passwort-vergessen').then((m) => m.PasswortVergessen),
+  },
+  {
+    // Ohne Wächter: Der Link aus der E-Mail gilt auch, wenn im Browser noch jemand angemeldet ist.
+    path: 'passwort-neu',
+    loadComponent: () => import('./features/anmeldung/passwort-neu').then((m) => m.PasswortNeu),
+  },
+  {
+    path: 'konto',
+    canMatch: [angemeldet],
+    loadComponent: () => import('./features/konto/konto').then((m) => m.Konto),
+  },
+  {
+    path: 'plattform',
+    canMatch: [angemeldet, plattformAdministration],
+    loadComponent: () => import('./features/plattform/plattform').then((m) => m.Plattform),
+  },
+  {
+    path: 'o/:mandant',
+    canMatch: [angemeldet],
+    loadComponent: () => import('./features/organisation/organisation').then((m) => m.Organisation),
+    children: [
+      {
+        path: '',
+        loadComponent: () =>
+          import('./features/organisation/uebersicht').then((m) => m.OrganisationUebersicht),
+      },
+      {
+        path: 'mitglieder',
+        loadComponent: () => import('./features/organisation/mitglieder').then((m) => m.Mitglieder),
+      },
+      {
+        path: 'rollen',
+        loadComponent: () => import('./features/organisation/rollen').then((m) => m.Rollen),
+      },
+      {
+        path: 'richtlinie',
+        loadComponent: () => import('./features/organisation/richtlinie').then((m) => m.Richtlinie),
+      },
+    ],
   },
   { path: '**', redirectTo: '' },
 ];

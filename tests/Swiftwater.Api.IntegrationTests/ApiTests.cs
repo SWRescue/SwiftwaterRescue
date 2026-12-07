@@ -1,14 +1,13 @@
 using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Swiftwater.Plattform.Contracts;
 
 namespace Swiftwater.Api.IntegrationTests;
 
-public sealed class ApiTests(WebApplicationFactory<Program> fabrik) : IClassFixture<WebApplicationFactory<Program>>
+public sealed class ApiTests(SwiftwaterApi api) : IClassFixture<SwiftwaterApi>
 {
-    private readonly HttpClient _client = fabrik.CreateClient();
+    private readonly HttpClient _client = api.CreateClient();
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
@@ -16,6 +15,14 @@ public sealed class ApiTests(WebApplicationFactory<Program> fabrik) : IClassFixt
     public async Task Health_antwortet_mit_200()
     {
         var antwort = await _client.GetAsync(new Uri("/api/health", UriKind.Relative), Ct);
+
+        Assert.Equal(HttpStatusCode.OK, antwort.StatusCode);
+    }
+
+    [Fact]
+    public async Task Bereit_prueft_die_Datenbank()
+    {
+        var antwort = await _client.GetAsync(new Uri("/api/health/bereit", UriKind.Relative), Ct);
 
         Assert.Equal(HttpStatusCode.OK, antwort.StatusCode);
     }

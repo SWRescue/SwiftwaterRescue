@@ -55,5 +55,10 @@ dotnet_diagnostic.CA1848.severity = suggestion
 # IDE0005: unnötige usings als Warnung (braucht GenerateDocumentationFile, gesetzt)
 dotnet_diagnostic.IDE0005.severity = warning
 
+# Von «dotnet ef» erzeugte Migrationen nicht nach Codestil prüfen
+[**/Migrationen/*.cs]
+generated_code = true
+dotnet_analyzer_diagnostic.severity = none
+
 [*.{json,yml,yaml,bicep,props,targets,csproj,slnx,xml,config}]
 indent_size = 2

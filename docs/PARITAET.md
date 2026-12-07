@@ -34,29 +34,29 @@ Regeln:
 | RB-14 | Plattform | 1 | offen | Alle Seiten und Antworten der API senden Sicherheits-Header: kein Einbetten in fremde Seiten … |  |
 | RB-15 | Plattform | 1 | offen | Der Server ruft Adressen aus der Verwaltung, von Partnern oder aus Push-Abos nur auf öffentlichen … |  |
 | RB-16 | Plattform | 1 | offen | Ein Gerät kann nur ein Gewässernetz in den Zwischenspeicher laden, das der Server kurz zuvor für dieselbe … |  |
-| KO-01 | Identitaet | 1 | offen | Anmeldung mit Benutzername und Passwort (Spec). |  |
-| KO-02 | Identitaet | 1 | offen | Jede Person kann ihr eigenes Passwort ändern (aktuelles Passwort nötig) (AG). |  |
-| KO-03 | Identitaet | 1 | offen | Administratoren setzen Passwörter zurück; die Person wird abgemeldet und muss beim nächsten Login ein … |  |
-| KO-04 | Identitaet | 1 | offen | Persönliche Einstellungen auf einer eigenen Seite «Profil»: Profilbild, Passwort, Abmelden, … |  |
-| KO-05 | Identitaet | 1 | offen | Abmelden löscht den auf dem Gerät gemerkten Stand |  |
-| KO-06 | Identitaet | 1 | offen | Das Profil ist in Karten gegliedert (Konto, Alarmierung, Anzeige, AI-Assistent, Rechtliches), je Thema mit … |  |
-| KO-07 | Identitaet | 1 | offen | Abmelden meldet auch auf dem Server ab: Der Anmeldeschlüssel des Browsers bzw. die Sitzung der App ist … |  |
-| KO-08 | Identitaet | 1 | offen | Die nativen Apps erhalten je Gerät eine eigene Anmeldung: Eine Anmeldung in der App meldet weder den … |  |
-| KO-09 | Identitaet | 1 | offen | Geschwindigkeiten (Fliessgeschwindigkeit, Flussdistanz, Helikopter) erscheinen wahlweise in m/s, in km/h … |  |
-| KO-10 | Identitaet | 1 | offen | Passwortregeln, in der Verwaltung einstellbar (Personen → «Passwortregeln»): Mindestlänge (Standard 10 … |  |
-| KO-11 | Identitaet | 1 | offen | Profilbilder nimmt der Server nur als Bild (PNG, JPEG, WebP, GIF als Data-URL) an; Farben der … |  |
-| KO-12 | Identitaet | 1 | offen | Nach 5 Fehlversuchen für einen Benutzernamen bzw. 30 Fehlversuchen von einer IP-Adresse innert 15 Minuten … |  |
-| KO-13 | Identitaet | 1 | offen | Anmeldeschlüssel werden auf dem Server nur als Hash gespeichert. Eine Anmeldung im Browser verfällt nach … |  |
-| KO-14 | Identitaet | 1 | offen | Zwei-Faktor-Anmeldung mit einer Authenticator-App (TOTP, RFC 6238): Jede Person kann sie im Profil … |  |
-| BE-01 | Identitaet | 1 | offen | Frei definierbare Benutzerrollen mit einer Auswahl an Rechten; eine Person kann mehrere Rollen haben und … |  |
-| BE-02 | Identitaet | 1 | offen | Rechte: Einsätze starten, Übungen starten, jeden Einsatz leiten, Übungen vorbereiten, Benutzer verwalten, … |  |
-| BE-03 | Identitaet | 1 | offen | Die Rolle Systemadministrator hat immer alle Rechte, auch künftige, und ist weder änderbar noch … |  |
-| BE-04 | Identitaet | 1 | offen | Niemand kann Rechte vergeben oder Personen bearbeiten, deren Rechte über die eigenen hinausgehen |  |
-| BE-05 | Identitaet | 1 | offen | Eine Rolle kann bei neuen Benutzern vorausgewählt sein |  |
-| BE-06 | Identitaet | 1 | offen | Benutzer entfernen = deaktivieren: abgemeldet, aus dem laufenden Einsatz ausgetragen, Daten bleiben, … |  |
-| BE-07 | Identitaet | 1 | offen | Löschen nur für Konten, die sich nie angemeldet haben und in keinen Einsatz- oder Übungsdaten vorkommen … |  |
-| BE-08 | Identitaet | 1 | offen | Die Verwaltung zeigt jeder Person nur die Bereiche, für die sie ein Recht hat |  |
-| BE-09 | Identitaet | 1 | offen | Die Benutzerkarten in der Verwaltung zeigen Status, letzte Anmeldung und Passwort (gesetzt bzw. Wechsel … |  |
+| KO-01 | Identitaet | 1 | umgesetzt | Anmeldung mit Benutzername und Passwort (Spec). | Anmeldename oder E-Mail-Adresse (Entscheid 07.12.2026) |
+| KO-02 | Identitaet | 1 | umgesetzt | Jede Person kann ihr eigenes Passwort ändern (aktuelles Passwort nötig) (AG). |  |
+| KO-03 | Identitaet | 1 | umgesetzt | Administratoren setzen Passwörter zurück; die Person wird abgemeldet und muss beim nächsten Login ein … | Zusätzlich «Passwort vergessen» per E-Mail-Link (Entscheid 07.12.2026) |
+| KO-04 | Identitaet | 2 | offen | Persönliche Einstellungen auf einer eigenen Seite «Profil»: Profilbild, Passwort, Abmelden, … | Aus Etappe 1 verschoben (Profil) |
+| KO-05 | Identitaet | 1 | umgesetzt | Abmelden löscht den auf dem Gerät gemerkten Stand |  |
+| KO-06 | Identitaet | 2 | offen | Das Profil ist in Karten gegliedert (Konto, Alarmierung, Anzeige, AI-Assistent, Rechtliches), je Thema mit … | Aus Etappe 1 verschoben (Profil) |
+| KO-07 | Identitaet | 1 | umgesetzt | Abmelden meldet auch auf dem Server ab: Der Anmeldeschlüssel des Browsers bzw. die Sitzung der App ist … |  |
+| KO-08 | Identitaet | 1 | offen | Die nativen Apps erhalten je Gerät eine eigene Anmeldung: Eine Anmeldung in der App meldet weder den … | Sitzung je Gerät umgesetzt, eigener Passwortwechsel meldet andere Geräte ab; Liste der angemeldeten Geräte im Profil folgt in Etappe 2 |
+| KO-09 | Identitaet | 2 | offen | Geschwindigkeiten (Fliessgeschwindigkeit, Flussdistanz, Helikopter) erscheinen wahlweise in m/s, in km/h … | Aus Etappe 1 verschoben (Profil) |
+| KO-10 | Identitaet | 1 | umgesetzt | Passwortregeln, in der Verwaltung einstellbar (Personen → «Passwortregeln»): Mindestlänge (Standard 10 … | Seite «Passwortregeln» unter Organisation |
+| KO-11 | Identitaet | 2 | offen | Profilbilder nimmt der Server nur als Bild (PNG, JPEG, WebP, GIF als Data-URL) an; Farben der … | Aus Etappe 1 verschoben (Profil) |
+| KO-12 | Identitaet | 1 | umgesetzt | Nach 5 Fehlversuchen für einen Benutzernamen bzw. 30 Fehlversuchen von einer IP-Adresse innert 15 Minuten … | Bremse je IP-Adresse im Speicher der Instanz (ADR 0016) |
+| KO-13 | Identitaet | 1 | umgesetzt | Anmeldeschlüssel werden auf dem Server nur als Hash gespeichert. Eine Anmeldung im Browser verfällt nach … |  |
+| KO-14 | Identitaet | 1 | umgesetzt | Zwei-Faktor-Anmeldung mit einer Authenticator-App (TOTP, RFC 6238): Jede Person kann sie im Profil … | Abweichung: Organisation kann die Zwei-Faktor-Anmeldung verlangen statt das Einrichten auszuschalten (Entscheid 07.12.2026); native App folgt in Etappe 5 |
+| BE-01 | Identitaet | 1 | umgesetzt | Frei definierbare Benutzerrollen mit einer Auswahl an Rechten; eine Person kann mehrere Rollen haben und … |  |
+| BE-02 | Identitaet | 1 | umgesetzt | Rechte: Einsätze starten, Übungen starten, jeden Einsatz leiten, Übungen vorbereiten, Benutzer verwalten, … | 32 Rechte aus `PERMS` |
+| BE-03 | Identitaet | 1 | umgesetzt | Die Rolle Systemadministrator hat immer alle Rechte, auch künftige, und ist weder änderbar noch … |  |
+| BE-04 | Identitaet | 1 | umgesetzt | Niemand kann Rechte vergeben oder Personen bearbeiten, deren Rechte über die eigenen hinausgehen |  |
+| BE-05 | Identitaet | 1 | umgesetzt | Eine Rolle kann bei neuen Benutzern vorausgewählt sein |  |
+| BE-06 | Identitaet | 2 | offen | Benutzer entfernen = deaktivieren: abgemeldet, aus dem laufenden Einsatz ausgetragen, Daten bleiben, … | Aus Etappe 1 verschoben |
+| BE-07 | Identitaet | 2 | offen | Löschen nur für Konten, die sich nie angemeldet haben und in keinen Einsatz- oder Übungsdaten vorkommen … | Aus Etappe 1 verschoben |
+| BE-08 | Identitaet | 1 | umgesetzt | Die Verwaltung zeigt jeder Person nur die Bereiche, für die sie ein Recht hat | Web: Bereiche der Organisation nach Rechten |
+| BE-09 | Identitaet | 1 | offen | Die Benutzerkarten in der Verwaltung zeigen Status, letzte Anmeldung und Passwort (gesetzt bzw. Wechsel … | Liste mit Status, letzter Anmeldung, Passwort und Zwei-Faktor vorhanden; Karten mit Chips und Profilbild folgen in Etappe 2 |
 | BE-10 | Identitaet | 1 | offen | Die Benutzerliste ist nach aktiven und deaktivierten Personen getrennt (deaktivierte eingeklappt) und ab … |  |
 | BE-11 | Identitaet | 1 | offen | Eigenes Recht «Geodaten übernehmen und abgleichen»: Objekte aus OpenStreetMap als feste Standorte … |  |
 | BE-12 | Identitaet | 1 | offen | Recht «Fahrzeuge ausserhalb von Einsätzen sehen», wirksam, wenn die Verwaltung die Sichtbarkeit ohne … |  |

@@ -8,6 +8,7 @@ public enum FehlerArt
     Konflikt,
     NichtAngemeldet,
     Verboten,
+    ZuViele,
     Unerwartet,
 }
 
@@ -26,6 +27,8 @@ public sealed record Fehler(string Code, string Beschreibung, FehlerArt Art)
     public static Fehler NichtAngemeldet(string code, string beschreibung) => new(code, beschreibung, FehlerArt.NichtAngemeldet);
 
     public static Fehler Verboten(string code, string beschreibung) => new(code, beschreibung, FehlerArt.Verboten);
+
+    public static Fehler ZuViele(string code, string beschreibung) => new(code, beschreibung, FehlerArt.ZuViele);
 
     public static Fehler Unerwartet(string code, string beschreibung) => new(code, beschreibung, FehlerArt.Unerwartet);
 }

@@ -1,0 +1,129 @@
+<main *transloco="let t" class="seite breit">
+  <h1>{{ t('plattform.titel') }}</h1>
+
+  @if (meldung(); as meldung) {
+    <sw-meldung [art]="meldung.fehler ? 'fehler' : 'erfolg'" data-test="meldung">
+      {{ t(meldung.text) }}
+    </sw-meldung>
+  }
+
+  <sw-karte [titel]="t('plattform.anlegen')">
+    <form (ngSubmit)="anlegen()" data-test="mandant-anlegen">
+      <label class="feld">
+        {{ t('plattform.kennung') }}
+        <input
+          name="kennung"
+          [(ngModel)]="neu.kennung"
+          pattern="[a-z0-9]([a-z0-9\-]{0,38}[a-z0-9])"
+          autocapitalize="none"
+          required
+        />
+        <span class="hinweis">{{ t('plattform.kennung_hinweis') }}</span>
+      </label>
+      <label class="feld">
+        {{ t('konto.name') }}
+        <input name="name" [(ngModel)]="neu.name" required />
+      </label>
+      <button class="haupt" type="submit" [disabled]="laeuft()">
+        {{ t('plattform.anlegen') }}
+      </button>
+    </form>
+  </sw-karte>
+
+  <div class="tabelle">
+    <table class="liste" data-test="mandanten">
+      <thead>
+        <tr>
+          <th>{{ t('konto.name') }}</th>
+          <th>{{ t('plattform.kennung') }}</th>
+          <th>{{ t('organisation.status') }}</th>
+          <th>
+            <span class="unsichtbar">{{ t('organisation.aktionen') }}</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (mandant of mandanten.value() ?? []; track mandant.id) {
+          <tr>
+            <td translate="no">{{ mandant.name }}</td>
+            <td translate="no">
+              <code>{{ mandant.kennung }}</code>
+            </td>
+            <td class="hinweis">
+              {{ t(mandant.aktiv ? 'plattform.aktiv' : 'plattform.gesperrt') }}
+              @if (mandant.eigeneDatenbank) {
+                <br />{{ t('plattform.eigene_datenbank') }}
+              }
+              <br />{{ mandant.erstelltAm | date: 'dd.MM.yyyy' }}
+            </td>
+            <td>
+              <button
+                type="button"
+                (click)="oeffnen(mandant)"
+                [attr.aria-expanded]="offen() === mandant.kennung"
+              >
+                {{ t('organisation.bearbeiten') }}
+              </button>
+            </td>
+          </tr>
+          @if (offen() === mandant.kennung) {
+            <tr>
+              <td colspan="4" data-test="mandant-bearbeiten">
+                <form class="knoepfe" (ngSubmit)="aendern(mandant, mandant.aktiv)">
+                  <label class="feld">
+                    {{ t('konto.name') }}
+                    <input name="name" [(ngModel)]="name" required />
+                  </label>
+                  <button type="submit" [disabled]="laeuft()">
+                    {{ t('allgemein.speichern') }}
+                  </button>
+                  <button
+                    type="button"
+                    [class.gefahr]="mandant.aktiv"
+                    [disabled]="laeuft()"
+                    (click)="aendern(mandant, !mandant.aktiv)"
+                  >
+                    {{ t(mandant.aktiv ? 'plattform.sperren' : 'plattform.entsperren') }}
+                  </button>
+                </form>
+                <form (ngSubmit)="adminEinsetzen(mandant.kennung)" data-test="admin-einsetzen">
+                  <h3>{{ t('plattform.admin_einsetzen') }}</h3>
+                  <p class="hinweis">{{ t('plattform.admin_erklaerung') }}</p>
+                  <label class="feld">
+                    {{ t('organisation.anmeldename_oder_email') }}
+                    <input
+                      name="anmeldename"
+                      [(ngModel)]="admin.anmeldename"
+                      autocapitalize="none"
+                      required
+                    />
+                  </label>
+                  <label class="feld">
+                    {{ t('konto.name') }}
+                    <input name="adminName" [(ngModel)]="admin.name" autocomplete="off" />
+                  </label>
+                  <label class="feld">
+                    {{ t('konto.email') }}
+                    <input name="email" type="email" [(ngModel)]="admin.email" autocomplete="off" />
+                  </label>
+                  <label class="feld">
+                    {{ t('organisation.vorlaeufiges_passwort') }}
+                    <input
+                      name="passwort"
+                      type="password"
+                      [(ngModel)]="admin.passwort"
+                      autocomplete="new-password"
+                    />
+                  </label>
+                  <button class="haupt" type="submit" [disabled]="laeuft()">
+                    {{ t('plattform.admin_einsetzen') }}
+                  </button>
+                </form>
+              </td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</main>

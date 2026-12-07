@@ -1,0 +1,9 @@
+{
+  "SqlServer": "localhost",
+  "DatenbankPraefix": "SwiftwaterDev",
+  "StartMandanten": [
+    { "Kennung": "dev", "Name": "Entwicklung" }
+  ],
+  "PrDatenbankAusTestbase": true,
+  "Umgebungsvariablen": {}
+}

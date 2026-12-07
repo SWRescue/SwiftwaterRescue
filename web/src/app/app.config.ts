@@ -1,7 +1,14 @@
-import { provideHttpClient, withFetch } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
+import {
+  ApplicationConfig,
+  inject,
+  provideAppInitializer,
+  provideBrowserGlobalErrorListeners,
+} from '@angular/core';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
+import { SitzungService } from './core/anmeldung/sitzung.service';
+import { tokenInterceptor } from './core/anmeldung/token.interceptor';
 import { provideApiConfiguration } from './core/api/generiert/api-configuration';
 import { provideI18n } from './core/i18n/i18n.providers';
 import { LaufzeitKonfiguration } from './core/konfiguration/laufzeit-konfiguration';
@@ -11,9 +18,13 @@ export function createAppConfig(konfiguration: LaufzeitKonfiguration): Applicati
     providers: [
       provideBrowserGlobalErrorListeners(),
       provideRouter(routes, withComponentInputBinding()),
-      provideHttpClient(withFetch()),
+      provideHttpClient(withFetch(), withInterceptors([tokenInterceptor])),
       provideApiConfiguration(konfiguration.apiBasis),
       provideI18n(),
+      // Gespeicherte Sitzung im Hintergrund aufnehmen; die Wächter warten darauf.
+      provideAppInitializer(() => {
+        void inject(SitzungService).starten();
+      }),
     ],
   };
 }

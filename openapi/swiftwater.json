@@ -26,10 +26,2677 @@
           }
         }
       }
+    },
+    "/api/t/{mandant}/info": {
+      "get": {
+        "tags": [
+          "Plattform"
+        ],
+        "summary": "Öffentliche Angaben einer Organisation (Name), z. B. für die Anmeldeseite; ohne Anmeldung.",
+        "operationId": "MandantInfoAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MandantInfoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/anmelden": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Anmelden mit Anmeldename oder E-Mail und Passwort; mit Zwei-Faktor-Anmeldung folgt ein zweiter Schritt.",
+        "operationId": "Anmelden",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnmeldenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnmeldungDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/anmelden/zwei-faktor": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Zweiter Anmeldeschritt: Code aus der Authenticator-App oder Wiederherstellungscode.",
+        "operationId": "ZweiFaktorAnmelden",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZweiFaktorAnmeldenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/erneuern": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Neues Zugriffstoken; das Erneuerungstoken wird dabei ersetzt.",
+        "operationId": "Erneuern",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErneuernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/passwort-vergessen": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Schickt einen Link zum Setzen eines neuen Passworts, falls das Konto eine E-Mail-Adresse hat. Antwortet immer gleich.",
+        "operationId": "PasswortVergessen",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswortVergessenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/konto/passwort-neu": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Neues Passwort mit dem Link aus der E-Mail; beendet alle Sitzungen.",
+        "operationId": "PasswortNeu",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswortNeuAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/abmelden": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Beendet die Sitzung dieses Geräts.",
+        "operationId": "Abmelden",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/konto/ich": {
+      "get": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Eigenes Konto mit Organisationen und offenen Einladungen.",
+        "operationId": "IchAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IchDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/passwortregeln": {
+      "get": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Regeln für das eigene Passwort (die strengsten aller eigenen Organisationen).",
+        "operationId": "PasswortregelnAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PasswortregelnDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/passwort": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Eigenes Passwort ändern.",
+        "operationId": "PasswortAendern",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswortAendernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/einladungen/{kennung}": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Einladung einer Organisation annehmen (annehmen=true) oder ablehnen.",
+        "operationId": "EinladungBeantworten",
+        "parameters": [
+          {
+            "name": "kennung",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "annehmen",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/rechte": {
+      "get": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Alle Rechte mit Bereich, für die Rollenverwaltung.",
+        "operationId": "RechteAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RechtDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/zwei-faktor/einrichten": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Neuer Schlüssel für die Authenticator-App; gilt erst nach der Bestätigung mit einem Code.",
+        "operationId": "ZweiFaktorEinrichten",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZweiFaktorEinrichtenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ZweiFaktorSchluesselDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/zwei-faktor/bestaetigen": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Schaltet die Zwei-Faktor-Anmeldung ein; liefert einmalig die Wiederherstellungscodes.",
+        "operationId": "ZweiFaktorBestaetigen",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZweiFaktorBestaetigenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WiederherstellungscodesDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/zwei-faktor/codes": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Neue Wiederherstellungscodes; die alten verfallen.",
+        "operationId": "WiederherstellungscodesErneuern",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZweiFaktorPruefenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WiederherstellungscodesDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/zwei-faktor/ausschalten": {
+      "post": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Schaltet die Zwei-Faktor-Anmeldung aus (Passwort und Code nötig).",
+        "operationId": "ZweiFaktorAusschalten",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZweiFaktorPruefenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WiederherstellungscodesDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine-rechte": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Eigene Rechte in dieser Organisation; die Oberfläche blendet danach aus, geprüft wird im Server.",
+        "operationId": "MeineRechteAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeineRechteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/rollen": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Benutzerrollen der Organisation.",
+        "operationId": "RollenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/RolleDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Neue Benutzerrolle; nur mit Rechten, die man selbst hat (BE-04).",
+        "operationId": "RolleAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RolleSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RolleDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/rollen/{id}": {
+      "put": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Benutzerrolle ändern; die Rolle Systemadministrator ist fest (BE-03).",
+        "operationId": "RolleAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RolleSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RolleDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Benutzerrolle löschen; Zuweisungen fallen weg.",
+        "operationId": "RolleEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mitglieder": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Mitglieder und offene Einladungen der Organisation.",
+        "operationId": "MitgliederAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MitgliedDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Neues Konto anlegen oder ein bestehendes einladen (es muss die Einladung annehmen).",
+        "operationId": "MitgliedAufnehmen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MitgliedAufnehmenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MitgliedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mitglieder/{kontoId}/rollen": {
+      "put": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Rollen eines Mitglieds setzen (BE-02, BE-04).",
+        "operationId": "RollenZuweisen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RollenZuweisenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mitglieder/{kontoId}/passwort": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Vorläufiges Passwort setzen; beim nächsten Anmelden ist ein eigenes nötig (KO-03).",
+        "operationId": "PasswortZuruecksetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswortZuruecksetzenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mitglieder/{kontoId}/zwei-faktor": {
+      "delete": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Zwei-Faktor-Anmeldung eines Mitglieds ausschalten, z. B. bei verlorenem Handy.",
+        "operationId": "ZweiFaktorZuruecksetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/richtlinie": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Passwortregeln und Zwei-Faktor-Pflicht der Organisation.",
+        "operationId": "RichtlinieAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RichtlinieDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Passwortregeln und Zwei-Faktor-Pflicht speichern.",
+        "operationId": "RichtlinieSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RichtlinieDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RichtlinieDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plattform/mandanten": {
+      "get": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Alle Organisationen, auch gesperrte.",
+        "operationId": "MandantenAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MandantDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Neue Organisation; danach die erste Systemadministration einsetzen.",
+        "operationId": "MandantAnlegen",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MandantAnlegenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MandantDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plattform/mandanten/{kennung}": {
+      "put": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Name ändern, sperren oder entsperren.",
+        "operationId": "MandantAendern",
+        "parameters": [
+          {
+            "name": "kennung",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MandantAendernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MandantDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plattform/mandanten/{kennung}/systemadministratoren": {
+      "post": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Neues oder bestehendes Konto als Systemadministrator der Organisation einsetzen.",
+        "operationId": "SystemadministratorEinsetzen",
+        "parameters": [
+          {
+            "name": "kennung",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SystemadministratorAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MitgliedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "AnmeldenAnfrage": {
+        "required": [
+          "anmeldename",
+          "passwort",
+          "geraeteart",
+          "geraet",
+          "appVersion"
+        ],
+        "type": "object",
+        "properties": {
+          "anmeldename": {
+            "type": "string",
+            "description": "Anmeldename oder E-Mail-Adresse."
+          },
+          "passwort": {
+            "type": "string",
+            "description": "Passwort."
+          },
+          "geraeteart": {
+            "description": "Browser oder App; je Gerät eine eigene Sitzung (KO-08).",
+            "$ref": "#/components/schemas/GeraeteartDto"
+          },
+          "geraet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezeichnung des Geräts, z. B. «iPhone von Anna» (optional)."
+          },
+          "appVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Version der App (optional)."
+          }
+        },
+        "description": "Anmeldung mit Anmeldename oder E-Mail und Passwort (KO-01)."
+      },
+      "AnmeldungDto": {
+        "required": [
+          "token",
+          "zweiFaktorVorgang"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Token, wenn keine Zwei-Faktor-Anmeldung eingerichtet ist.",
+                "$ref": "#/components/schemas/TokenDto"
+              }
+            ]
+          },
+          "zweiFaktorVorgang": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kennung für den zweiten Schritt, wenn ein Code nötig ist."
+          }
+        },
+        "description": "Ergebnis des ersten Anmeldeschritts: Token oder Aufforderung zum zweiten Faktor."
+      },
+      "ErneuernAnfrage": {
+        "required": [
+          "erneuerungstoken"
+        ],
+        "type": "object",
+        "properties": {
+          "erneuerungstoken": {
+            "type": "string",
+            "description": "Zuletzt erhaltener Erneuerungstoken; wird dabei ersetzt."
+          }
+        },
+        "description": "Neuer Zugriffstoken mit dem Erneuerungstoken der Sitzung."
+      },
+      "GeraeteartDto": {
+        "enum": [
+          "Browser",
+          "App"
+        ],
+        "description": "Art des Geräts einer Anmeldung: Browser verfallen nach 90, Apps nach 180 Tagen ohne Verwendung (KO-13)."
+      },
+      "IchDto": {
+        "required": [
+          "id",
+          "anmeldename",
+          "name",
+          "email",
+          "passwortWechselNoetig",
+          "zweiFaktorAktiv",
+          "istPlattformAdministrator",
+          "organisationen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung des Kontos.",
+            "format": "uuid"
+          },
+          "anmeldename": {
+            "type": "string",
+            "description": "Anmeldename."
+          },
+          "name": {
+            "type": "string",
+            "description": "Angezeigter Name."
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "E-Mail-Adresse, falls hinterlegt."
+          },
+          "passwortWechselNoetig": {
+            "type": "boolean",
+            "description": "Vor allem anderen muss ein neues Passwort gesetzt werden (KO-03, KO-10)."
+          },
+          "zweiFaktorAktiv": {
+            "type": "boolean",
+            "description": "Ob die Zwei-Faktor-Anmeldung eingerichtet ist."
+          },
+          "istPlattformAdministrator": {
+            "type": "boolean",
+            "description": "Darf Organisationen verwalten."
+          },
+          "organisationen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeineOrganisationDto"
+            },
+            "description": "Aktive Mitgliedschaften und offene Einladungen."
+          }
+        },
+        "description": "Das angemeldete Konto mit seinen Organisationen."
+      },
+      "MandantAendernAnfrage": {
+        "required": [
+          "name",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Neuer Name."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "false = gesperrt: Die Organisation ist für niemanden mehr erreichbar."
+          }
+        },
+        "description": "Name und Status einer Organisation ändern (Plattform-Administration)."
+      },
+      "MandantAnlegenAnfrage": {
+        "required": [
+          "kennung",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kennung": {
+            "type": "string",
+            "description": "Kennung in Adressen, z. B. «sgb»; danach nicht mehr änderbar."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation."
+          }
+        },
+        "description": "Neue Organisation (Plattform-Administration)."
+      },
+      "MandantDto": {
+        "required": [
+          "id",
+          "kennung",
+          "name",
+          "aktiv",
+          "eigeneDatenbank",
+          "erstelltAm"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung des Mandanten in der Datenbank.",
+            "format": "uuid"
+          },
+          "kennung": {
+            "type": "string",
+            "description": "Kennung in Adressen."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Ob der Mandant aktiv ist; gesperrte Mandanten sind für niemanden erreichbar."
+          },
+          "eigeneDatenbank": {
+            "type": "boolean",
+            "description": "Ob die Daten in einer eigenen Datenbank liegen."
+          },
+          "erstelltAm": {
+            "type": "string",
+            "description": "Zeitpunkt der Erfassung (UTC).",
+            "format": "date-time"
+          }
+        },
+        "description": "Mandant im Katalog, für die Verwaltung der Plattform."
+      },
+      "MandantInfoDto": {
+        "required": [
+          "kennung",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kennung": {
+            "type": "string",
+            "description": "Kennung in Adressen (`/api/t/{kennung}`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation."
+          }
+        },
+        "description": "Öffentliche Angaben eines Mandanten, z. B. für die Anmeldeseite; ohne Anmeldung abrufbar."
+      },
+      "MeineOrganisationDto": {
+        "required": [
+          "kennung",
+          "name",
+          "eingeladen",
+          "zweiFaktorNoetig"
+        ],
+        "type": "object",
+        "properties": {
+          "kennung": {
+            "type": "string",
+            "description": "Kennung in Adressen."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation."
+          },
+          "eingeladen": {
+            "type": "boolean",
+            "description": "Einladung, die noch angenommen werden muss."
+          },
+          "zweiFaktorNoetig": {
+            "type": "boolean",
+            "description": "Die Organisation verlangt die Zwei-Faktor-Anmeldung, sie ist aber nicht eingerichtet."
+          }
+        },
+        "description": "Eine Organisation des angemeldeten Kontos."
+      },
+      "MeineRechteDto": {
+        "required": [
+          "kennung",
+          "name",
+          "istSystemadministrator",
+          "rechte"
+        ],
+        "type": "object",
+        "properties": {
+          "kennung": {
+            "type": "string",
+            "description": "Kennung der Organisation."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation."
+          },
+          "istSystemadministrator": {
+            "type": "boolean",
+            "description": "Hat alle Rechte."
+          },
+          "rechte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Wirksame Rechte."
+          }
+        },
+        "description": "Rechte des angemeldeten Kontos in einer Organisation; die Oberfläche blendet danach aus (BE-08)."
+      },
+      "MitgliedAufnehmenAnfrage": {
+        "required": [
+          "anmeldename",
+          "name",
+          "email",
+          "passwort",
+          "rollen"
+        ],
+        "type": "object",
+        "properties": {
+          "anmeldename": {
+            "type": "string",
+            "description": "Anmeldename (neu oder bestehend)."
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name (nur bei neuem Konto)."
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "E-Mail (nur bei neuem Konto, optional)."
+          },
+          "passwort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Vorläufiges Passwort (nur bei neuem Konto)."
+          },
+          "rollen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Benutzerrollen; leer = die vorausgewählten."
+          }
+        },
+        "description": "Person aufnehmen: Gibt es den Anmeldenamen schon, wird das Konto eingeladen (es muss annehmen);\nsonst entsteht ein neues Konto mit dem vorläufigen Passwort."
+      },
+      "MitgliedDto": {
+        "required": [
+          "kontoId",
+          "anmeldename",
+          "name",
+          "email",
+          "eingeladen",
+          "rollen",
+          "passwortWechselNoetig",
+          "zweiFaktorAktiv",
+          "letzteAnmeldungAm"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Kennung des Kontos.",
+            "format": "uuid"
+          },
+          "anmeldename": {
+            "type": "string",
+            "description": "Anmeldename."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "E-Mail-Adresse."
+          },
+          "eingeladen": {
+            "type": "boolean",
+            "description": "Bestehendes Konto, das die Einladung noch nicht angenommen hat."
+          },
+          "rollen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Kennungen der Benutzerrollen."
+          },
+          "passwortWechselNoetig": {
+            "type": "boolean",
+            "description": "Muss beim nächsten Anmelden ein eigenes Passwort setzen."
+          },
+          "zweiFaktorAktiv": {
+            "type": "boolean",
+            "description": "Zwei-Faktor-Anmeldung eingerichtet."
+          },
+          "letzteAnmeldungAm": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte Anmeldung (UTC).",
+            "format": "date-time"
+          }
+        },
+        "description": "Person einer Organisation."
+      },
+      "PasswortAendernAnfrage": {
+        "required": [
+          "aktuell",
+          "neu"
+        ],
+        "type": "object",
+        "properties": {
+          "aktuell": {
+            "type": "string",
+            "description": "Aktuelles Passwort."
+          },
+          "neu": {
+            "type": "string",
+            "description": "Neues Passwort."
+          },
+          "andereAbmelden": {
+            "type": "boolean",
+            "description": "Alle anderen Browser und Apps abmelden (KO-08, Standard ja); die eigene Sitzung bleibt.",
+            "default": true
+          }
+        },
+        "description": "Eigenes Passwort ändern; das aktuelle ist nötig (KO-02)."
+      },
+      "PasswortNeuAnfrage": {
+        "required": [
+          "token",
+          "neu"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "neu": {
+            "type": "string"
+          }
+        },
+        "description": "Neues Passwort mit dem Token aus dem Link der E-Mail."
+      },
+      "PasswortregelnDto": {
+        "required": [
+          "minLaenge",
+          "zeichenarten",
+          "nichtBenutzername",
+          "keinHaeufiges",
+          "hatVerboteneBegriffe"
+        ],
+        "type": "object",
+        "properties": {
+          "minLaenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Mindestlänge.",
+            "format": "int32"
+          },
+          "zeichenarten": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Nötige Zeichenarten (0 bis 4).",
+            "format": "int32"
+          },
+          "nichtBenutzername": {
+            "type": "boolean",
+            "description": "Nicht der Anmeldename."
+          },
+          "keinHaeufiges": {
+            "type": "boolean",
+            "description": "Keine häufigen Passwörter."
+          },
+          "hatVerboteneBegriffe": {
+            "type": "boolean",
+            "description": "Es gibt verbotene Begriffe."
+          }
+        },
+        "description": "Geltende Passwortregeln (KO-10), ohne die verbotenen Begriffe selbst."
+      },
+      "PasswortVergessenAnfrage": {
+        "required": [
+          "anmeldenameOderEmail"
+        ],
+        "type": "object",
+        "properties": {
+          "anmeldenameOderEmail": {
+            "type": "string",
+            "description": "Anmeldename oder E-Mail-Adresse."
+          }
+        },
+        "description": "«Passwort vergessen»: Link per E-Mail, falls das Konto eine Adresse hat. Die Antwort verrät nicht, ob es das Konto gibt."
+      },
+      "PasswortZuruecksetzenAnfrage": {
+        "required": [
+          "passwort"
+        ],
+        "type": "object",
+        "properties": {
+          "passwort": {
+            "type": "string",
+            "description": "Vorläufiges Passwort."
+          }
+        },
+        "description": "Administrator setzt ein Passwort zurück; die Person muss beim nächsten Anmelden ein eigenes setzen (KO-03)."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RechtDto": {
+        "required": [
+          "schluessel",
+          "bereich"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string",
+            "description": "Stabiler Schlüssel, z. B. «users»."
+          },
+          "bereich": {
+            "description": "Gruppe in der Oberfläche.",
+            "$ref": "#/components/schemas/Rechtebereich"
+          }
+        },
+        "description": "Ein Recht im Katalog."
+      },
+      "Rechtebereich": {
+        "enum": [
+          "EinsatzApp",
+          "Uebungen",
+          "Verwaltung",
+          "Auswertung",
+          "System",
+          "Datenschutz"
+        ],
+        "description": "Bereich eines Rechts, für die Gruppierung in der Oberfläche."
+      },
+      "RichtlinieDto": {
+        "required": [
+          "minLaenge",
+          "zeichenarten",
+          "nichtBenutzername",
+          "keinHaeufiges",
+          "beiAnmeldungPruefen",
+          "verboteneBegriffe",
+          "zweiFaktorVerlangt"
+        ],
+        "type": "object",
+        "properties": {
+          "minLaenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Mindestlänge (4 bis 128).",
+            "format": "int32"
+          },
+          "zeichenarten": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Nötige Zeichenarten (0 bis 4).",
+            "format": "int32"
+          },
+          "nichtBenutzername": {
+            "type": "boolean",
+            "description": "Nicht der Anmeldename."
+          },
+          "keinHaeufiges": {
+            "type": "boolean",
+            "description": "Keine häufigen Passwörter."
+          },
+          "beiAnmeldungPruefen": {
+            "type": "boolean",
+            "description": "Bestehende Passwörter bei der Anmeldung prüfen und bei Bedarf Wechsel verlangen."
+          },
+          "verboteneBegriffe": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eigene verbotene Begriffe (je mindestens 3 Zeichen)."
+          },
+          "zweiFaktorVerlangt": {
+            "type": "boolean",
+            "description": "Mitglieder müssen die Zwei-Faktor-Anmeldung einrichten."
+          }
+        },
+        "description": "Regeln einer Organisation für die Anmeldung ihrer Mitglieder (KO-10, KO-14)."
+      },
+      "RolleDto": {
+        "required": [
+          "id",
+          "name",
+          "rechte",
+          "istSystemadministrator",
+          "vorausgewaehlt",
+          "anzahlMitglieder"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung der Rolle.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "rechte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Rechte; beim Systemadministrator alle."
+          },
+          "istSystemadministrator": {
+            "type": "boolean",
+            "description": "Feste Rolle mit allen Rechten (BE-03)."
+          },
+          "vorausgewaehlt": {
+            "type": "boolean",
+            "description": "Bei neuen Benutzern vorausgewählt (BE-05)."
+          },
+          "anzahlMitglieder": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "So viele Personen haben die Rolle.",
+            "format": "int32"
+          }
+        },
+        "description": "Benutzerrolle einer Organisation (BE-01)."
+      },
+      "RollenZuweisenAnfrage": {
+        "required": [
+          "rollen"
+        ],
+        "type": "object",
+        "properties": {
+          "rollen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        },
+        "description": "Benutzerrollen einer Person setzen."
+      },
+      "RolleSpeichernAnfrage": {
+        "required": [
+          "name",
+          "rechte",
+          "vorausgewaehlt"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "rechte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "vorausgewaehlt": {
+            "type": "boolean"
+          }
+        },
+        "description": "Rolle anlegen oder ändern."
+      },
+      "SystemadministratorAnfrage": {
+        "required": [
+          "anmeldename",
+          "name",
+          "email",
+          "passwort"
+        ],
+        "type": "object",
+        "properties": {
+          "anmeldename": {
+            "type": "string",
+            "description": "Anmeldename (neu oder bestehend; ein bestehendes Konto wird direkt Mitglied)."
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name (nur bei neuem Konto)."
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "E-Mail (nur bei neuem Konto, optional)."
+          },
+          "passwort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Vorläufiges Passwort (nur bei neuem Konto)."
+          }
+        },
+        "description": "Erste Person mit der Rolle Systemadministrator einer Organisation (Plattform-Administration)."
+      },
       "SysteminfoDto": {
         "required": [
           "name",
@@ -66,12 +2733,142 @@
           }
         },
         "description": "Angaben zum laufenden System, ohne Anmeldung abrufbar (heute Route `version`)."
+      },
+      "TokenDto": {
+        "required": [
+          "zugriffstoken",
+          "zugriffstokenGueltigBis",
+          "erneuerungstoken",
+          "sitzungId"
+        ],
+        "type": "object",
+        "properties": {
+          "zugriffstoken": {
+            "type": "string",
+            "description": "JWT für den Header `Authorization: Bearer`, kurzlebig."
+          },
+          "zugriffstokenGueltigBis": {
+            "type": "string",
+            "description": "Ablauf des Zugriffstokens (UTC).",
+            "format": "date-time"
+          },
+          "erneuerungstoken": {
+            "type": "string",
+            "description": "Für `/api/konto/erneuern`; nur einmal verwendbar, sicher aufbewahren."
+          },
+          "sitzungId": {
+            "type": "string",
+            "description": "Kennung der Sitzung (Gerät).",
+            "format": "uuid"
+          }
+        },
+        "description": "Token einer Sitzung."
+      },
+      "WiederherstellungscodesDto": {
+        "required": [
+          "codes"
+        ],
+        "type": "object",
+        "properties": {
+          "codes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Zehn einmal gültige Wiederherstellungscodes; werden nur jetzt angezeigt."
+      },
+      "ZweiFaktorAnmeldenAnfrage": {
+        "required": [
+          "vorgang",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "vorgang": {
+            "type": "string",
+            "description": "Kennung aus dem ersten Schritt; gilt 5 Minuten."
+          },
+          "code": {
+            "type": "string",
+            "description": "Sechsstelliger Code oder Wiederherstellungscode."
+          }
+        },
+        "description": "Zweiter Schritt der Anmeldung mit Code der Authenticator-App oder Wiederherstellungscode (KO-14)."
+      },
+      "ZweiFaktorBestaetigenAnfrage": {
+        "required": [
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        },
+        "description": "Erster Code aus der Authenticator-App; schaltet die Zwei-Faktor-Anmeldung ein."
+      },
+      "ZweiFaktorEinrichtenAnfrage": {
+        "required": [
+          "passwort"
+        ],
+        "type": "object",
+        "properties": {
+          "passwort": {
+            "type": "string"
+          }
+        },
+        "description": "Zwei-Faktor-Anmeldung einrichten: zuerst das Passwort (KO-14)."
+      },
+      "ZweiFaktorPruefenAnfrage": {
+        "required": [
+          "passwort",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "passwort": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          }
+        },
+        "description": "Ausschalten bzw. neue Wiederherstellungscodes: nur mit Passwort und Code."
+      },
+      "ZweiFaktorSchluesselDto": {
+        "required": [
+          "schluessel",
+          "uri"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string",
+            "description": "Schlüssel zum Abtippen (Base32, in Vierergruppen)."
+          },
+          "uri": {
+            "type": "string",
+            "description": "otpauth-Adresse für den QR-Code."
+          }
+        },
+        "description": "Schlüssel für die Authenticator-App."
       }
     }
   },
   "tags": [
     {
       "name": "Plattform"
+    },
+    {
+      "name": "Konto"
+    },
+    {
+      "name": "Organisation"
+    },
+    {
+      "name": "Plattform-Administration"
     }
   ]
 }
