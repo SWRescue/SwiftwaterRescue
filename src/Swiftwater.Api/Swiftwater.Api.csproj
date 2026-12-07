@@ -23,5 +23,6 @@
     <ProjectReference Include="..\Modules\Plattform\Swiftwater.Plattform.Contracts\Swiftwater.Plattform.Contracts.csproj" />
     <ProjectReference Include="..\Modules\Identitaet\Swiftwater.Identitaet.Infrastructure\Swiftwater.Identitaet.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Organisation\Swiftwater.Organisation.Infrastructure\Swiftwater.Organisation.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Einsatzkonfiguration\Swiftwater.Einsatzkonfiguration.Infrastructure\Swiftwater.Einsatzkonfiguration.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

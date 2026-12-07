@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Übernahme der Daten aus dem PHP-System (Etappe 3, ADR 0018): prüfen, Konten zuordnen, importieren -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>swr-migration</AssemblyName>
+    <RootNamespace>Swiftwater.Migration</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="BCrypt.Net-Next" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Swiftwater.Infrastructure\Swiftwater.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Plattform\Swiftwater.Plattform.Infrastructure\Swiftwater.Plattform.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Identitaet\Swiftwater.Identitaet.Infrastructure\Swiftwater.Identitaet.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Organisation\Swiftwater.Organisation.Infrastructure\Swiftwater.Organisation.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Einsatzkonfiguration\Swiftwater.Einsatzkonfiguration.Infrastructure\Swiftwater.Einsatzkonfiguration.Infrastructure.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Swiftwater.Api.IntegrationTests" />
+  </ItemGroup>
+</Project>

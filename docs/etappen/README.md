@@ -7,7 +7,7 @@ Reihenfolge aus dem Konzept zu Issue #315 (`FACHGEBIETE.md`, Abschnitt «Reihenf
 | 0 | **Grundgerüst**: Repository, Lösungsstruktur, CI/CD, Azure-Umgebung (Bicep) und IIS-Paket, SharedKernel, Architekturtests, Angular-Hülle mit Übersetzung | leere Anwendung läuft auf Azure und IIS | abgeschlossen |
 | 1 | **Plattform und Identität**: Mandanten-Katalog, Anmeldung, Sitzungen, Rechte als Policies, Mandantenwahl ([Details](etappe-1.md)) | Anmeldung und Wechsel zwischen Organisationen | abgeschlossen |
 | 2 | **Organisation**: Mitgliedschaften, Benutzerrollen, Einsatzgruppen, Abwesenheiten, Ausbildung, Kalender ([Details](etappe-2.md)) | Verwaltung der Personen | umgesetzt, Abnahme offen |
-| 3 | **Einsatzkonfiguration** und Beginn **Migrationswerkzeug** | Einsatztypen einstellbar, erste Migration einer echten Organisation | offen |
+| 3 | **Einsatzkonfiguration** und Beginn **Migrationswerkzeug** ([Details](etappe-3.md)) | Einsatztypen einstellbar, erste Migration einer echten Organisation | umgesetzt, Abnahme offen |
 | 4 | **Einsatz-Kern**: Alarm, Teilnahme, Einsatzleitung, Nachrichten, Log, Echtzeit über SignalR, Push | Einsatz von Alarm bis Ende im Web | offen |
 | 5 | **Lage und Geodaten**: Karte, Markierungen, PLS, Suchgebiet, Flussdistanz, abgesuchte Strecken; Start **Flutter-Umstellung** | Einsatz mit Karte im Web und in der App | offen |
 | 6 | **Sicherheit**, **Mittel**, **Standorte**, **Umwelt** | SOS, Totmann, Wasserzeit, Fahrzeuge, Helikopter, Pegel | offen |

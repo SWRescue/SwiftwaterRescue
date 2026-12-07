@@ -50,6 +50,16 @@ import { Meldung } from '../../shared/meldung/meldung';
               t('einstellungen.titel')
             }}</a>
           }
+          @if (einsatz()) {
+            <a routerLink="einsatztypen" routerLinkActive="aktiv">{{ t('einsatztyp.titel') }}</a>
+            <a routerLink="einsatzkraefte" routerLinkActive="aktiv">{{
+              t('einsatzkraefte.titel')
+            }}</a>
+            <a routerLink="vorlagen-externe" routerLinkActive="aktiv">{{ t('vorlage.titel') }}</a>
+          }
+          @if (einsatz() || einstellungen()) {
+            <a routerLink="funktionen" routerLinkActive="aktiv">{{ t('funktion.titel') }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -72,6 +82,7 @@ export class Organisation {
   protected readonly ausbildung = this.kontext.darf('skills');
   protected readonly einstellungen = this.kontext.darf('cfg_func');
   protected readonly applog = this.kontext.darf('applog');
+  protected readonly einsatz = this.kontext.darf('cfg_inc');
 
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();

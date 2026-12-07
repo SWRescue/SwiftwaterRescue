@@ -17,6 +17,7 @@ public static class IdentitaetApplication
         services.AddScoped<BerechtigungenDienst>();
         services.AddScoped<IBerechtigungen>(sp => sp.GetRequiredService<BerechtigungenDienst>());
         services.AddScoped<IMitgliederVerzeichnis, MitgliederVerzeichnis>();
+        services.AddScoped<IRollenVerzeichnis, RollenVerzeichnis>();
 
         services.AddScoped<IHandler<AnmeldenBefehl, AnmeldungDto>, AnmeldenHandler>();
         services.AddScoped<IHandler<ZweiFaktorAnmeldenBefehl, TokenDto>, ZweiFaktorAnmeldenHandler>();

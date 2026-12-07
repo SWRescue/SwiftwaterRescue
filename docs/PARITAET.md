@@ -196,9 +196,9 @@ Regeln:
 | HE-03 | Mittel | 6 | offen | Konfigurierbar: Quellen (nur gratis und ohne Schlüssel), Filter (Rettungshelikopter, Helikopter, alle), … |  |
 | HE-04 | Mittel | 6 | offen | Abfrage nur in der Relevanzzone um PLS, Einsatzkräfte, Rettlinge, Markierungen und Bereiche (#73); weit … |  |
 | HE-05 | Mittel | 6 | offen | Auch ohne Einsatz: Helikopter im einstellbaren Umkreis um die aktiven permanenten festen Standorte, für … |  |
-| FU-01 | Einsatzkonfiguration | 3 | offen | In der Verwaltung je Einsatztyp ein- und ausschaltbar: Suchgebiet, Rettlinge, Nachrichten, Markierungen & … |  |
-| FU-02 | Einsatzkonfiguration | 3 | offen | Gilt sofort, auch im laufenden Einsatz; der Server liefert keine Daten ausgeschalteter Funktionen und … |  |
-| FU-03 | Einsatzkonfiguration | 3 | offen | Neue Funktionen sind standardmässig eingeschaltet |  |
+| FU-01 | Einsatzkonfiguration | 3 | umgesetzt | In der Verwaltung je Einsatztyp ein- und ausschaltbar: Suchgebiet, Rettlinge, Nachrichten, Markierungen & … | Seite «Funktionen» (Matrix je Einsatztyp), `FunktionenAus` am Typ |
+| FU-02 | Einsatzkonfiguration | 3 | umgesetzt | Gilt sofort, auch im laufenden Einsatz; der Server liefert keine Daten ausgeschalteter Funktionen und … | Speichern wirkt sofort; Wirkung auf die Routen des laufenden Einsatzes mit Etappe 4 |
+| FU-03 | Einsatzkonfiguration | 3 | umgesetzt | Neue Funktionen sind standardmässig eingeschaltet | Liste der ausgeschalteten Funktionen, neue sind damit eingeschaltet (ADR 0018) |
 | LO-01 | Auswertung | 9 | offen | Einsatzlog mit Beitritt, Rollen, Fahrten, Suchgebiet erreicht, Nachrichten im Volltext, Markierungen, … |  |
 | LO-02 | Auswertung | 9 | offen | Einsatzstatistik in der Verwaltung mit Filter nach Einsatztyp (gemerkt), Kennzahlen je Typ getrennt (AG, #90). |  |
 | LO-03 | Auswertung | 9 | offen | Anonymisierte Anzeige von Log und Replay sowie endgültiges Anonymisieren beendeter Einsätze (getrennt für … |  |

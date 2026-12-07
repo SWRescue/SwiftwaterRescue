@@ -4618,6 +4618,1295 @@
         }
       }
     },
+    "/api/t/{mandant}/einsatzkonfiguration": {
+      "get": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Einsatztypen, Einrückoptionen, Spezialrollen, Einstellungen und Kataloge (Funktionen, Töne).",
+        "operationId": "EinsatzkonfigurationAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzkonfigurationDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsatztypen": {
+      "get": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Aktive Einsatztypen mit Startrecht und eingeschalteten Funktionen (FU-02), für die Einsatz-App.",
+        "operationId": "MeineEinsatztypenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EinsatztypKurzDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Neuer Einsatztyp; mit Vorlage übernimmt er deren Funktionen, Gruppen und Startrollen.",
+        "operationId": "EinsatztypAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinsatztypSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatztypDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsatztypen/{id}": {
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Einsatztyp ändern; fehlende Listen bleiben unverändert.",
+        "operationId": "EinsatztypAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinsatztypSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatztypDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Einsatztyp löschen; bisherige Einsätze behalten Name und Farbe.",
+        "operationId": "EinsatztypEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsatztypen/{id}/funktionen": {
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Ausgeschaltete Funktionen eines Einsatztyps (FU-03).",
+        "operationId": "FunktionenSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatztypDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsatztypen/reihenfolge": {
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Reihenfolge der Einsatztypen.",
+        "operationId": "EinsatztypenOrdnen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReihenfolgeAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einrueckoptionen": {
+      "post": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Neue Einrückoption (EI-05).",
+        "operationId": "EinrueckoptionAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinrueckoptionSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinrueckoptionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einrueckoptionen/{id}": {
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Einrückoption ändern; je Kategorie bleibt eine aktiv.",
+        "operationId": "EinrueckoptionAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinrueckoptionSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinrueckoptionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/spezialrollen": {
+      "post": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Neue Spezialrolle (EI-09).",
+        "operationId": "SpezialrolleAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpezialrolleSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpezialrolleDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/spezialrollen/{id}": {
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Spezialrolle ändern oder deaktivieren.",
+        "operationId": "SpezialrolleAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpezialrolleSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpezialrolleDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsatzeinstellungen": {
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Vorgabe-Ton und Rechte für Nachrichten in allen Einsätzen.",
+        "operationId": "EinsatzeinstellungenSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinsatzeinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzeinstellungenDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/vorlagen-externe": {
+      "get": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Vorlagen für externe Einsatzkräfte, auch deaktivierte (EX-02).",
+        "operationId": "VorlagenExterneAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VorlageExterneDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Neue Vorlage für externe Einsatzkräfte.",
+        "operationId": "VorlageExterneAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VorlageExterneSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VorlageExterneDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/vorlagen-externe/{id}": {
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Vorlage ändern oder deaktivieren.",
+        "operationId": "VorlageExterneAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VorlageExterneSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VorlageExterneDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Vorlage löschen.",
+        "operationId": "VorlageExterneEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -5207,6 +6496,135 @@
         },
         "description": "Übersicht Personen × Fähigkeiten (AU-05)."
       },
+      "BenutzerrolleKurzDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          }
+        },
+        "description": "Benutzerrolle für Auswahllisten."
+      },
+      "EinrueckoptionDto": {
+        "required": [
+          "id",
+          "code",
+          "name",
+          "kategorie",
+          "standortTeilen",
+          "leitungsrechte",
+          "zaehlt",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "description": "Stabiler Schlüssel."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "standortTeilen": {
+            "type": "boolean",
+            "description": "Teilt den Standort."
+          },
+          "leitungsrechte": {
+            "type": "boolean",
+            "description": "Erhält die Rechte der Einsatzleitung."
+          },
+          "zaehlt": {
+            "type": "boolean",
+            "description": "Zählt in der Zahl der Einsatzkräfte."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Einrückoption (EI-05)."
+      },
+      "EinrueckoptionSpeichernAnfrage": {
+        "required": [
+          "name",
+          "kategorie",
+          "standortTeilen",
+          "leitungsrechte",
+          "zaehlt",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name, höchstens 60 Zeichen."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "standortTeilen": {
+            "type": "boolean",
+            "description": "Teilt den Standort."
+          },
+          "leitungsrechte": {
+            "type": "boolean",
+            "description": "Leitungsrechte."
+          },
+          "zaehlt": {
+            "type": "boolean",
+            "description": "Zählt."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv (beim Anlegen immer)."
+          }
+        },
+        "description": "Einrückoption anlegen oder ändern."
+      },
+      "EinsatzeinstellungenDto": {
+        "required": [
+          "standardTon",
+          "nachrichtenOhneRolle",
+          "alleNachrichtenLesen"
+        ],
+        "type": "object",
+        "properties": {
+          "standardTon": {
+            "type": "string",
+            "description": "Ton kritischer Alarme ohne eigenen Ton des Typs."
+          },
+          "nachrichtenOhneRolle": {
+            "type": "boolean",
+            "description": "Personen ohne Spezialrolle dürfen Nachrichten senden."
+          },
+          "alleNachrichtenLesen": {
+            "type": "boolean",
+            "description": "Alle angemeldeten Personen dürfen Nachrichten laufender Einsätze lesen."
+          }
+        },
+        "description": "Einstellungen für alle Einsätze der Organisation."
+      },
       "EinsatzfaehigkeitDto": {
         "required": [
           "kontoId",
@@ -5242,6 +6660,415 @@
           }
         },
         "description": "Stand der Einsatzfähigkeit einer Person in dieser Organisation."
+      },
+      "EinsatzkonfigurationDto": {
+        "required": [
+          "einsatztypen",
+          "einrueckoptionen",
+          "spezialrollen",
+          "einstellungen",
+          "funktionen",
+          "toene",
+          "benutzerrollen"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatztypDto"
+            },
+            "description": "Einsatztypen ohne gelöschte, nach Reihenfolge."
+          },
+          "einrueckoptionen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinrueckoptionDto"
+            },
+            "description": "Einrückoptionen."
+          },
+          "spezialrollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpezialrolleDto"
+            },
+            "description": "Spezialrollen."
+          },
+          "einstellungen": {
+            "description": "Einstellungen.",
+            "$ref": "#/components/schemas/EinsatzeinstellungenDto"
+          },
+          "funktionen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Schlüssel aller Funktionen."
+          },
+          "toene": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TonDto"
+            },
+            "description": "Töne."
+          },
+          "benutzerrollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BenutzerrolleKurzDto"
+            },
+            "description": "Benutzerrollen für die Auswahl der Startrollen (ohne Systemadministrator, er darf immer)."
+          }
+        },
+        "description": "Alles für die Verwaltung der Einsatzkonfiguration auf einmal."
+      },
+      "EinsatztypDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe",
+          "kategorie",
+          "alarmstufe",
+          "stufeNachrichten",
+          "stufeEnde",
+          "wirksameStufeNachrichten",
+          "wirksameStufeEnde",
+          "uebungsmodusKritisch",
+          "aufzeichnung",
+          "helikopter",
+          "einzelpersonen",
+          "fuerAlleSichtbar",
+          "planungen",
+          "bezug",
+          "ton",
+          "wirksamerTon",
+          "funktionenAus",
+          "gruppenAus",
+          "gruppenVorauswahl",
+          "startrollen",
+          "reihenfolge",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe als #rrggbb."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "alarmstufe": {
+            "type": "string",
+            "description": "Stufe des Alarms beim Start."
+          },
+          "stufeNachrichten": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eingestellte Stufe neuer Nachrichten; leer = abgeleitet."
+          },
+          "stufeEnde": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eingestellte Stufe der Meldung «Einsatz beendet»; leer = abgeleitet."
+          },
+          "wirksameStufeNachrichten": {
+            "type": "string",
+            "description": "Stufe neuer Nachrichten, wie sie gilt."
+          },
+          "wirksameStufeEnde": {
+            "type": "string",
+            "description": "Stufe «Einsatz beendet», wie sie gilt."
+          },
+          "uebungsmodusKritisch": {
+            "type": "boolean",
+            "description": "Im Übungsmodus trotzdem kritisch alarmieren."
+          },
+          "aufzeichnung": {
+            "type": "boolean",
+            "description": "Vorauswahl «Aufzeichnen»."
+          },
+          "helikopter": {
+            "type": "boolean",
+            "description": "Vorauswahl «Helikopter anzeigen»."
+          },
+          "einzelpersonen": {
+            "type": "boolean",
+            "description": "Einzelne Personen aufbietbar."
+          },
+          "fuerAlleSichtbar": {
+            "type": "boolean",
+            "description": "Für alle Mitglieder der zugelassenen Gruppen sichtbar."
+          },
+          "planungen": {
+            "type": "boolean",
+            "description": "Übung mit vorbereiteten Planungen."
+          },
+          "bezug": {
+            "type": "string",
+            "description": "Bezug auf einen früheren Einsatz."
+          },
+          "ton": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eigener Ton; leer = Vorgabe der Organisation."
+          },
+          "wirksamerTon": {
+            "type": "string",
+            "description": "Ton, wie er gilt."
+          },
+          "funktionenAus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ausgeschaltete Funktionen."
+          },
+          "gruppenAus": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Nicht aufbietbare Einsatzgruppen."
+          },
+          "gruppenVorauswahl": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Vorausgewählte Einsatzgruppen."
+          },
+          "startrollen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Benutzerrollen, die den Typ starten dürfen."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Position in Listen.",
+            "format": "int32"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Einsatztyp (EI-03, FU-03). Kategorie: «Primaer», «Sekundaer», «FreiesEreignis»; Stufen: «Kritisch», «Hoch», «Normal», «Leise», «Keine»; Bezug: «Kein», «Optional», «Pflicht»."
+      },
+      "EinsatztypKurzDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe",
+          "kategorie",
+          "darfStarten",
+          "funktionen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "darfStarten": {
+            "type": "boolean",
+            "description": "Die Person darf ihn starten."
+          },
+          "funktionen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eingeschaltete Funktionen."
+          }
+        },
+        "description": "Einsatztyp für die Einsatz-App: was die Person damit tun darf und welche Funktionen an sind (FU-02)."
+      },
+      "EinsatztypSpeichernAnfrage": {
+        "required": [
+          "name",
+          "farbe",
+          "kategorie",
+          "alarmstufe",
+          "stufeNachrichten",
+          "stufeEnde",
+          "uebungsmodusKritisch",
+          "aufzeichnung",
+          "helikopter",
+          "einzelpersonen",
+          "fuerAlleSichtbar",
+          "planungen",
+          "bezug",
+          "ton",
+          "funktionenAus",
+          "gruppenAus",
+          "gruppenVorauswahl",
+          "startrollen",
+          "aktiv",
+          "vorlageId"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name, höchstens 60 Zeichen."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe als #rrggbb."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "alarmstufe": {
+            "type": "string",
+            "description": "Alarmstufe (Sekundäreinsatz: immer «Keine»)."
+          },
+          "stufeNachrichten": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Stufe neuer Nachrichten; leer = abgeleitet."
+          },
+          "stufeEnde": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Stufe «Einsatz beendet»; leer = abgeleitet."
+          },
+          "uebungsmodusKritisch": {
+            "type": "boolean",
+            "description": "Im Übungsmodus kritisch."
+          },
+          "aufzeichnung": {
+            "type": "boolean",
+            "description": "Vorauswahl «Aufzeichnen»."
+          },
+          "helikopter": {
+            "type": "boolean",
+            "description": "Vorauswahl «Helikopter»."
+          },
+          "einzelpersonen": {
+            "type": "boolean",
+            "description": "Einzelpersonen aufbietbar."
+          },
+          "fuerAlleSichtbar": {
+            "type": "boolean",
+            "description": "Für alle sichtbar."
+          },
+          "planungen": {
+            "type": "boolean",
+            "description": "Übung mit Planungen."
+          },
+          "bezug": {
+            "type": "string",
+            "description": "Bezug (Primäreinsatz: immer «Kein»)."
+          },
+          "ton": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eigener Ton oder leer."
+          },
+          "funktionenAus": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Ausgeschaltete Funktionen."
+          },
+          "gruppenAus": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Nicht aufbietbare Gruppen."
+          },
+          "gruppenVorauswahl": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Vorausgewählte Gruppen."
+          },
+          "startrollen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Benutzerrollen mit Startrecht."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "vorlageId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nur beim Anlegen: Funktionen, Ton und Gruppen dieses Typs übernehmen, Felder der Anfrage gehen vor.",
+            "format": "uuid"
+          }
+        },
+        "description": "Einsatztyp anlegen oder ändern; Werte wie in EinsatztypDto."
       },
       "EinstellungenDto": {
         "required": [
@@ -6569,6 +8396,23 @@
         },
         "description": "Regel erfassen oder ändern."
       },
+      "ReihenfolgeAnfrage": {
+        "required": [
+          "ids"
+        ],
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alle Einsatztypen in der gewünschten Reihenfolge."
+          }
+        },
+        "description": "Neue Reihenfolge der Einsatztypen."
+      },
       "RichtlinieDto": {
         "required": [
           "minLaenge",
@@ -6796,6 +8640,108 @@
         },
         "description": "Angemeldetes Gerät (KO-08)."
       },
+      "SpezialrolleDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe",
+          "kategorie",
+          "leitung",
+          "posten",
+          "nachrichtenSenden",
+          "funkSenden",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe als #rrggbb."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Rechte der Einsatzleitung."
+          },
+          "posten": {
+            "type": "boolean",
+            "description": "Gilt als Posten."
+          },
+          "nachrichtenSenden": {
+            "type": "boolean",
+            "description": "Darf Nachrichten senden."
+          },
+          "funkSenden": {
+            "type": "boolean",
+            "description": "Darf im Funk sprechen."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Spezialrolle im Einsatz (EI-09, KO-11)."
+      },
+      "SpezialrolleSpeichernAnfrage": {
+        "required": [
+          "name",
+          "farbe",
+          "kategorie",
+          "leitung",
+          "posten",
+          "nachrichtenSenden",
+          "funkSenden",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name, höchstens 60 Zeichen."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe als #rrggbb."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Leitung."
+          },
+          "posten": {
+            "type": "boolean",
+            "description": "Posten."
+          },
+          "nachrichtenSenden": {
+            "type": "boolean",
+            "description": "Nachrichten senden."
+          },
+          "funkSenden": {
+            "type": "boolean",
+            "description": "Im Funk sprechen."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv (beim Anlegen immer)."
+          }
+        },
+        "description": "Spezialrolle anlegen oder ändern."
+      },
       "StandDto": {
         "required": [
           "faehigkeitId",
@@ -6942,6 +8888,24 @@
         },
         "description": "Token einer Sitzung."
       },
+      "TonDto": {
+        "required": [
+          "schluessel",
+          "gruppe"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string",
+            "description": "Schlüssel, z. B. «horn2»."
+          },
+          "gruppe": {
+            "type": "string",
+            "description": "Gruppe: «horn», «siren», «tone»."
+          }
+        },
+        "description": "Ton für kritische Alarme."
+      },
       "VerfuegbarkeitDto": {
         "required": [
           "staende",
@@ -6973,6 +8937,158 @@
           }
         },
         "description": "Verfügbarkeit aller Personen für die Verwaltung (EI-20, EI-39)."
+      },
+      "VorlageExterneDto": {
+        "required": [
+          "id",
+          "name",
+          "beschreibung",
+          "spezialrolleId",
+          "kuerzel",
+          "farbe",
+          "breite",
+          "laenge",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle.",
+            "format": "uuid"
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel im Kartensymbol."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe als #rrggbb."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Breitengrad eines festen Standorts.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Längengrad eines festen Standorts.",
+            "format": "double"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Vorlage für eine externe Einsatzkraft (EX-02)."
+      },
+      "VorlageExterneSpeichernAnfrage": {
+        "required": [
+          "name",
+          "beschreibung",
+          "spezialrolleId",
+          "kuerzel",
+          "farbe",
+          "breite",
+          "laenge",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name, höchstens 80 Zeichen."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung, höchstens 500 Zeichen."
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle oder leer.",
+            "format": "uuid"
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel, höchstens 4 Zeichen."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe als #rrggbb oder leer."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Breitengrad oder leer.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Längengrad oder leer.",
+            "format": "double"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Vorlage anlegen oder ändern; Standort beide Werte oder keiner."
       },
       "WiederherstellungscodesDto": {
         "required": [
@@ -7079,6 +9195,9 @@
     },
     {
       "name": "Verwaltung"
+    },
+    {
+      "name": "Einsatzkonfiguration"
     },
     {
       "name": "Plattform-Administration"

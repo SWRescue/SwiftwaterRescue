@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Einsatzkonfiguration\Swiftwater.Einsatzkonfiguration.Application\Swiftwater.Einsatzkonfiguration.Application.csproj" />
+  </ItemGroup>
+</Project>
