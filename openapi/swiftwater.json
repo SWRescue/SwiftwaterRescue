@@ -1,0 +1,77 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Swiftwater Rescue API",
+    "description": "Vertrag für die Angular-Weboberfläche und die Flutter-App (ADR 0009).",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/plattform/systeminfo": {
+      "get": {
+        "tags": [
+          "Plattform"
+        ],
+        "summary": "Angaben zum laufenden System (Version, Umgebung, Sprachen); ohne Anmeldung.",
+        "operationId": "SysteminfoAbfragen",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SysteminfoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "SysteminfoDto": {
+        "required": [
+          "name",
+          "version",
+          "umgebung",
+          "serverzeit",
+          "sprachen"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name der Anwendung."
+          },
+          "version": {
+            "type": "string",
+            "description": "Version der Anwendung (SemVer, ohne Build-Kennung)."
+          },
+          "umgebung": {
+            "type": "string",
+            "description": "Umgebung, z. B. «Development», «Test», «Production»."
+          },
+          "serverzeit": {
+            "type": "string",
+            "description": "Aktuelle Zeit des Servers in UTC.",
+            "format": "date-time"
+          },
+          "sprachen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Unterstützte Sprachen der Oberfläche, die erste ist die Standardsprache."
+          }
+        },
+        "description": "Angaben zum laufenden System, ohne Anmeldung abrufbar (heute Route `version`)."
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "Plattform"
+    }
+  ]
+}

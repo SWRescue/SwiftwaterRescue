@@ -1,0 +1,115 @@
+# Bereitstellung des Testsystems auf Azure (ADR 0008, ADR 0013).
+# Läuft erst, wenn die Variablen des Repositorys gesetzt sind (docs/BETRIEB.md, «Azure einrichten»).
+name: Azure Testsystem
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      nurInfrastruktur:
+        description: 'Nur Bicep ausführen, keine Anwendung verteilen'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write # Anmeldung an Azure über OIDC, ohne gespeichertes Passwort
+
+concurrency:
+  group: deploy-azure-test
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  bereitstellen:
+    name: Testsystem bereitstellen
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Anmeldung an Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Infrastruktur (Bicep)
+        id: bicep
+        env:
+          SWR_KOSTENSTUFE: ${{ vars.SWR_KOSTENSTUFE }}
+          SWR_SQL_ADMIN_NAME: ${{ vars.SWR_SQL_ADMIN_NAME }}
+          SWR_SQL_ADMIN_OBJEKT_ID: ${{ vars.SWR_SQL_ADMIN_OBJEKT_ID }}
+          SWR_BUDGET_EMAIL: ${{ vars.SWR_BUDGET_EMAIL }}
+        run: |
+          ausgabe=$(az deployment group create \
+            --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}" \
+            --name "swr-${{ github.run_number }}" \
+            --parameters deploy/azure/test.bicepparam \
+            --query properties.outputs -o json)
+          echo "apiName=$(jq -r .apiName.value <<< "$ausgabe")" >> "$GITHUB_OUTPUT"
+          echo "apiAdresse=$(jq -r .apiAdresse.value <<< "$ausgabe")" >> "$GITHUB_OUTPUT"
+          echo "webName=$(jq -r .webName.value <<< "$ausgabe")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@v4
+        if: ${{ !inputs.nurInfrastruktur }}
+        with:
+          global-json-file: global.json
+
+      - uses: actions/setup-node@v4
+        if: ${{ !inputs.nurInfrastruktur }}
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: API veröffentlichen
+        if: ${{ !inputs.nurInfrastruktur }}
+        run: dotnet publish src/Swiftwater.Api -c Release -o artifacts/api -p:Version=0.1.0-test.${{ github.run_number }}
+
+      - name: API verteilen
+        if: ${{ !inputs.nurInfrastruktur }}
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ steps.bicep.outputs.apiName }}
+          package: artifacts/api
+
+      - name: Weboberfläche bauen
+        if: ${{ !inputs.nurInfrastruktur }}
+        working-directory: web
+        run: |
+          npm ci
+          npm run build
+          echo '{ "apiBasis": "${{ steps.bicep.outputs.apiAdresse }}" }' > dist/swiftwater-web/browser/config.json
+
+      - name: Token der Static Web App
+        if: ${{ !inputs.nurInfrastruktur }}
+        id: swa
+        run: |
+          token=$(az staticwebapp secrets list --name "${{ steps.bicep.outputs.webName }}" --query properties.apiKey -o tsv)
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+
+      - name: Weboberfläche verteilen
+        if: ${{ !inputs.nurInfrastruktur }}
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.swa.outputs.token }}
+          action: upload
+          app_location: web/dist/swiftwater-web/browser
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Rauchtest
+        if: ${{ !inputs.nurInfrastruktur }}
+        run: |
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "${{ steps.bicep.outputs.apiAdresse }}/api/plattform/systeminfo"; then exit 0; fi
+            sleep 20  # F1 startet nach dem Entladen langsam
+          done
+          exit 1

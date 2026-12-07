@@ -1,0 +1,20 @@
+# Architekturentscheide (ADR)
+
+Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Status, Kontext, Entscheid, Folgen und verworfenen Alternativen. ADR 0001 bis 0013 stammen aus dem Konzept zu Issue #315 im Repository `freakinChuck/SwiftwaterRescueApp` (`docs/konzepte/315/`) und sind mit Etappe 0 hierher umgezogen (Entscheid 19).
+
+| Nr. | Titel | Status |
+|---|---|---|
+| [0001](0001-neubau.md) | Neubau in neuem Repository statt Umbau | angenommen |
+| [0002](0002-modularer-monolith.md) | Modularer Monolith mit Clean Architecture | vorgeschlagen |
+| [0003](0003-datenhaltung.md) | Datenhaltung: MSSQL und PostGIS getrennt | angenommen |
+| [0004](0004-mandanten.md) | Mandantenfähigkeit mit wahlweiser Trennung | angenommen |
+| [0005](0005-identitaet.md) | Identität: ein Konto für mehrere Organisationen | angenommen |
+| [0006](0006-foederation.md) | Föderation | angenommen |
+| [0007](0007-echtzeit-signalr.md) | Echtzeit mit SignalR | angenommen |
+| [0008](0008-azure-und-iis.md) | Gleicher Code auf Azure und Windows/IIS | angenommen |
+| [0009](0009-api-vertrag.md) | OpenAPI als Vertrag | vorgeschlagen |
+| [0010](0010-angular.md) | Angular | vorgeschlagen |
+| [0011](0011-demo-modus.md) | Demo-Modus | angenommen |
+| [0012](0012-migration.md) | Migration | angenommen |
+| [0013](0013-kostenrahmen-testsystem.md) | Kostenrahmen des Testsystems | angenommen |
+| [0014](0014-grundgeruest-technik.md) | Technische Entscheide des Grundgerüsts | vorgeschlagen |

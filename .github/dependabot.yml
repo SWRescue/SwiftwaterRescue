@@ -1,0 +1,23 @@
+# Wöchentliche Updates der Abhängigkeiten; Hauptversionen von .NET und Angular nur von Hand (Entscheid 18)
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule: { interval: weekly, day: monday }
+    groups:
+      nuget: { patterns: ['*'] }
+    ignore:
+      - dependency-name: 'Microsoft.*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: weekly, day: monday }
+    groups:
+      angular: { patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint'] }
+      npm: { patterns: ['*'], exclude-patterns: ['@angular/*', '@angular-devkit/*', 'angular-eslint'] }
+    ignore:
+      - dependency-name: '@angular/*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday }

@@ -1,0 +1,20 @@
+{
+  "allgemein": {
+    "anwendung": "Swiftwater Rescue",
+    "sprache": "Sprache",
+    "laedt": "Wird geladen …"
+  },
+  "sprachen": {
+    "de": "Deutsch",
+    "en": "English",
+    "fr": "Français",
+    "it": "Italiano"
+  },
+  "start": {
+    "einleitung": "Neubau der Plattform auf ASP.NET Core und Angular. Diese Seite zeigt das Grundgerüst.",
+    "system": "System",
+    "version": "Version",
+    "umgebung": "Umgebung",
+    "api_nicht_erreichbar": "Der Server ist nicht erreichbar."
+  }
+}

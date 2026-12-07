@@ -1,0 +1,21 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+
+# Pakete und Ausgaben
+artifacts/
+
+# Lokale Einstellungen mit Geheimnissen nie einchecken
+appsettings.*.local.json
+**/appsettings.Production.json
+
+# Editoren und System
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db

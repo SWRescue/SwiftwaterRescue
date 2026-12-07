@@ -1,0 +1,526 @@
+# Paritätsliste
+
+Jede Anforderung der PHP-Version (`docs/REQUIREMENTS.md` im Repository `freakinChuck/SwiftwaterRescueApp`) bekommt hier einen Status. Die Umschaltung setzt voraus, dass keine ID mehr «offen» ist (Konzept #315, Abschnitt 13, Entscheid 9).
+
+Stand der Quelle: Commit `3401ebf` vom 2026-12-06, 506 IDs.
+
+| Status | Bedeutung |
+|---|---|
+| offen | noch nicht im Neubau |
+| umgesetzt | im Neubau vorhanden, mit Tests |
+| geprüft | vom Auftraggeber abgenommen |
+| entfällt | wird nicht übernommen; Begründung in der Spalte «Bemerkung» |
+
+Regeln:
+- Ändert sich in der PHP-Version eine Anforderung oder kommt eine dazu (Entscheid 8), wird sie hier im selben Zug nachgeführt.
+- Modul und Etappe sind die Zuordnung aus `FACHGEBIETE.md` des Konzepts; sie werden bei der Umsetzung des Moduls geprüft.
+- Kurztext gekürzt; massgebend ist der volle Text in `docs/REQUIREMENTS.md` der PHP-Version.
+
+| ID | Modul | Etappe | Status | Kurztext | Bemerkung |
+|---|---|---|---|---|---|
+| RB-01 | Plattform | 1 | offen | Die App läuft als Web-App im Browser und am Handy, ohne Installation aus einem App-Store (Spec). |  |
+| RB-02 | Plattform | 1 | entfällt | Betrieb auf cyon «Webhosting Single»: PHP und MySQL bzw. SQLite, keine WebSockets, kein Dauerprozess, kein … | ersetzt durch ADR 0008 (Azure und Windows/IIS) |
+| RB-03 | Plattform | 1 | entfällt | Aktualisierung der Lage per Polling (alle 4 s) statt Push-Verbindung (AG). | ersetzt durch ADR 0007 (SignalR mit Rückfall Long-Polling) |
+| RB-04 | Plattform | 1 | offen | Oberfläche, Texte und Meldungen auf Deutsch in Schweizer Rechtschreibung (AG). |  |
+| RB-05 | Plattform | 1 | entfällt | Die Datenbank wird beim ersten Aufruf automatisch angelegt und bei Updates automatisch migriert (AG). | ersetzt durch EF-Migrationen beim Start bzw. im Deployment (ADR 0003, ADR 0004) |
+| RB-06 | Plattform | 1 | offen | Berechtigungen werden immer auf dem Server geprüft; die Oberfläche blendet nur aus (AG). |  |
+| RB-07 | Plattform | 1 | entfällt | entfallen: Mehrere Einsätze können parallel laufen (EI-34) | in der PHP-Version entfallen |
+| RB-08 | Plattform | 1 | offen | Nach einem Update laden alle Geräte die neue Version (kein Mischstand aus alten und neuen Dateien) |  |
+| RB-09 | Plattform | 1 | offen | Zugangsdaten werden nie ins Repository eingecheckt (AG). |  |
+| RB-10 | Plattform | 1 | offen | Auslieferung per Skript aus einem eingecheckten Git-Stand, mit Syntaxprüfung auf dem Server; Konfiguration … |  |
+| RB-11 | Plattform | 1 | offen | Test-, Entwicklungs- und Produktivsystem sind an unterschiedlich umrandeten App-Symbolen erkennbar |  |
+| RB-12 | Plattform | 1 | offen | Übersichtliche Ordnerstruktur im Repository: Web-App und API in einem eigenen Ordner, der dem Webroot auf … |  |
+| RB-13 | Plattform | 1 | offen | Rückfragen erscheinen überall (Einsatz-App, Verwaltung, «Meine Einsätze») als eigener Dialog im Stil der … |  |
+| RB-14 | Plattform | 1 | offen | Alle Seiten und Antworten der API senden Sicherheits-Header: kein Einbetten in fremde Seiten … |  |
+| RB-15 | Plattform | 1 | offen | Der Server ruft Adressen aus der Verwaltung, von Partnern oder aus Push-Abos nur auf öffentlichen … |  |
+| RB-16 | Plattform | 1 | offen | Ein Gerät kann nur ein Gewässernetz in den Zwischenspeicher laden, das der Server kurz zuvor für dieselbe … |  |
+| KO-01 | Identitaet | 1 | offen | Anmeldung mit Benutzername und Passwort (Spec). |  |
+| KO-02 | Identitaet | 1 | offen | Jede Person kann ihr eigenes Passwort ändern (aktuelles Passwort nötig) (AG). |  |
+| KO-03 | Identitaet | 1 | offen | Administratoren setzen Passwörter zurück; die Person wird abgemeldet und muss beim nächsten Login ein … |  |
+| KO-04 | Identitaet | 1 | offen | Persönliche Einstellungen auf einer eigenen Seite «Profil»: Profilbild, Passwort, Abmelden, … |  |
+| KO-05 | Identitaet | 1 | offen | Abmelden löscht den auf dem Gerät gemerkten Stand |  |
+| KO-06 | Identitaet | 1 | offen | Das Profil ist in Karten gegliedert (Konto, Alarmierung, Anzeige, AI-Assistent, Rechtliches), je Thema mit … |  |
+| KO-07 | Identitaet | 1 | offen | Abmelden meldet auch auf dem Server ab: Der Anmeldeschlüssel des Browsers bzw. die Sitzung der App ist … |  |
+| KO-08 | Identitaet | 1 | offen | Die nativen Apps erhalten je Gerät eine eigene Anmeldung: Eine Anmeldung in der App meldet weder den … |  |
+| KO-09 | Identitaet | 1 | offen | Geschwindigkeiten (Fliessgeschwindigkeit, Flussdistanz, Helikopter) erscheinen wahlweise in m/s, in km/h … |  |
+| KO-10 | Identitaet | 1 | offen | Passwortregeln, in der Verwaltung einstellbar (Personen → «Passwortregeln»): Mindestlänge (Standard 10 … |  |
+| KO-11 | Identitaet | 1 | offen | Profilbilder nimmt der Server nur als Bild (PNG, JPEG, WebP, GIF als Data-URL) an; Farben der … |  |
+| KO-12 | Identitaet | 1 | offen | Nach 5 Fehlversuchen für einen Benutzernamen bzw. 30 Fehlversuchen von einer IP-Adresse innert 15 Minuten … |  |
+| KO-13 | Identitaet | 1 | offen | Anmeldeschlüssel werden auf dem Server nur als Hash gespeichert. Eine Anmeldung im Browser verfällt nach … |  |
+| KO-14 | Identitaet | 1 | offen | Zwei-Faktor-Anmeldung mit einer Authenticator-App (TOTP, RFC 6238): Jede Person kann sie im Profil … |  |
+| BE-01 | Identitaet | 1 | offen | Frei definierbare Benutzerrollen mit einer Auswahl an Rechten; eine Person kann mehrere Rollen haben und … |  |
+| BE-02 | Identitaet | 1 | offen | Rechte: Einsätze starten, Übungen starten, jeden Einsatz leiten, Übungen vorbereiten, Benutzer verwalten, … |  |
+| BE-03 | Identitaet | 1 | offen | Die Rolle Systemadministrator hat immer alle Rechte, auch künftige, und ist weder änderbar noch … |  |
+| BE-04 | Identitaet | 1 | offen | Niemand kann Rechte vergeben oder Personen bearbeiten, deren Rechte über die eigenen hinausgehen |  |
+| BE-05 | Identitaet | 1 | offen | Eine Rolle kann bei neuen Benutzern vorausgewählt sein |  |
+| BE-06 | Identitaet | 1 | offen | Benutzer entfernen = deaktivieren: abgemeldet, aus dem laufenden Einsatz ausgetragen, Daten bleiben, … |  |
+| BE-07 | Identitaet | 1 | offen | Löschen nur für Konten, die sich nie angemeldet haben und in keinen Einsatz- oder Übungsdaten vorkommen … |  |
+| BE-08 | Identitaet | 1 | offen | Die Verwaltung zeigt jeder Person nur die Bereiche, für die sie ein Recht hat |  |
+| BE-09 | Identitaet | 1 | offen | Die Benutzerkarten in der Verwaltung zeigen Status, letzte Anmeldung und Passwort (gesetzt bzw. Wechsel … |  |
+| BE-10 | Identitaet | 1 | offen | Die Benutzerliste ist nach aktiven und deaktivierten Personen getrennt (deaktivierte eingeklappt) und ab … |  |
+| BE-11 | Identitaet | 1 | offen | Eigenes Recht «Geodaten übernehmen und abgleichen»: Objekte aus OpenStreetMap als feste Standorte … |  |
+| BE-12 | Identitaet | 1 | offen | Recht «Fahrzeuge ausserhalb von Einsätzen sehen», wirksam, wenn die Verwaltung die Sichtbarkeit ohne … |  |
+| BE-13 | Identitaet | 1 | offen | Spezialrecht «Endgültig löschen»: zusammen mit dem Recht des Bereichs lassen sich auch Elemente löschen, … |  |
+| EI-01 | Einsatz | 4 | offen | Einsatz bzw. Übung starten mit Alarmmeldung; getrennte Knöpfe «Einsatz starten» und «Übung starten», je … |  |
+| EI-02 | Einsatz | 4 | offen | Der Zeitpunkt des Alarmeingangs kann beim Start übersteuert werden (AG). |  |
+| EI-03 | Einsatz | 4 | offen | Die Alarmstufe stellt man je Einsatztyp ein: Kritisch (rote Benachrichtigung, bleibt bis zum Antippen, … |  |
+| EI-04 | Einsatz | 4 | offen | Annehmen mit einer Einrückoption (z. B. Basis, Anfahrt direkt, Logistik, Koordinator KP Rück); die … |  |
+| EI-05 | Einsatz | 4 | offen | Je Einrückoption einstellbar: Standort teilen, Leitungsrechte, Zählung im Zähler der Einsatzkräfte (AG, #30). |  |
+| EI-06 | Einsatz | 4 | offen | Ablehnen gibt es nicht mehr; ältere Ablehnungen bleiben in Log und Statistik (AG). |  |
+| EI-07 | Einsatz | 4 | offen | Austreten und Wiedereinstieg sind möglich (Spec). |  |
+| EI-08 | Einsatz | 4 | offen | Quittierte Alarme bleiben auf dem Gerät quittiert (AG). |  |
+| EI-09 | Einsatz | 4 | offen | Spezialrollen (z. B. Einsatzleitung, Sicherungsposten, Beobachtungsposten) in der Verwaltung definierbar, … |  |
+| EI-10 | Einsatz | 4 | offen | Einsatzleitung = Rolle Einsatzleitung, Einrückoption mit Leitungsrechten, Recht «Jeden Einsatz leiten» … |  |
+| EI-11 | Einsatz | 4 | offen | Die Einsatzleitung kann den Einsatz beenden, Einsatzkräfte entfernen und deren Spezialrollen ändern (AG). |  |
+| EI-12 | Einsatz | 4 | offen | Einsatztyp überall sichtbar und unterscheidbar, in seiner Farbe; angelegt «Einsatz» rot, «Übung» blau (AG, … |  |
+| EI-13 | Einsatz | 4 | offen | Einsatzgruppen in der Verwaltung: Name, Farbe, Mitglieder; deaktivieren oder löschen (bisherige Einsätze … |  |
+| EI-14 | Einsatz | 4 | offen | Beim Start werden Einsatzgruppen aufgeboten; nur ihre Mitglieder werden alarmiert. Bei Einsatztypen, die … |  |
+| EI-15 | Einsatz | 4 | offen | Welche Einsatzgruppen eine Person aufbieten darf, legen ihre Benutzerrollen fest; «Alle aufbietbaren … |  |
+| EI-16 | Einsatz | 4 | offen | Einsatztypen sind frei konfigurierbar und erweiterbar (Name, Farbe, Reihenfolge, aktiv); angelegt … |  |
+| EI-17 | Einsatz | 4 | offen | Nicht Aufgebotene sehen einen Einsatz nicht und können nicht beitreten. Ausnahmen: Beim Einsatztyp ist … |  |
+| EI-18 | Einsatz | 4 | offen | Die Einsatzleitung kann weitere Gruppen (bei Typen, die das erlauben, auch Personen) oder alle nachbieten; … |  |
+| EI-19 | Einsatz | 4 | offen | Jede Person kann sich selbst abwesend melden oder ihre Einsatzfähigkeit vorübergehend aussetzen (von–bis … |  |
+| EI-20 | Einsatz | 4 | offen | Personen mit dem Recht «Abwesenheiten verwalten» erfassen, ändern und beenden Abwesenheiten aller Personen … |  |
+| EI-21 | Einsatz | 4 | offen | Abwesenheiten sind bei der Zuteilung der Einsatzgruppen und beim Aufbieten ersichtlich (je Person und … |  |
+| EI-22 | Einsatz | 4 | entfällt | entfallen: Die Vorauswahl der Einsatzgruppen steht beim Einsatztyp (EI-16) | in der PHP-Version entfallen |
+| EI-23 | Einsatz | 4 | offen | Einzelpersonen fürs Aufgebot werden aus einer filterbaren Liste aller Personen gewählt, ohne Texteingabe |  |
+| EI-24 | Einsatz | 4 | offen | In der Verwaltung steht beim Namen einer Person ein Farbpunkt je Einsatzgruppe (Benutzer, Einsatzgruppen, … |  |
+| EI-25 | Einsatz | 4 | offen | Läuft ein Einsatz, den man sehen darf, aber nicht angenommen hat (auch nach dem Verlassen), steht oben auf … |  |
+| EI-26 | Einsatz | 4 | offen | Die Stufe der Meldungen stellt man je Einsatztyp und Meldungstyp ein: Alarm (EI-03), Nachrichten (auch … |  |
+| EI-27 | Einsatz | 4 | offen | Einsatztypen lassen sich als Sekundäreinsatz einstellen: Er startet ohne Alarm (kein Push, kein Alarm in … |  |
+| EI-28 | Einsatz | 4 | offen | Ein Sekundäreinsatz kann sich beim Start auf einen beendeten, nicht anonymisierten Einsatz der letzten 30 … |  |
+| EI-29 | Einsatz | 4 | offen | Einsatztypen gehören zu einer Kategorie: Primäreinsätze (mit Alarmierung) und Sekundäreinsätze (ohne … |  |
+| EI-30 | Einsatz | 4 | offen | Einrückoptionen und Spezialrollen gelten je für eine Kategorie. Sekundäreinsätze haben eigene (angelegt: … |  |
+| EI-31 | Einsatz | 4 | offen | Sekundäreinsätze lassen sich planen wie vorbereitete Übungen (Typ mit «Planung erlaubt»), mit Einsatzplan … |  |
+| EI-32 | Einsatz | 4 | offen | Dritte Kategorie «Freies Ereignis» (z. B. Veranstaltung, Bereitschaft): Alarmstufe frei wählbar wie bei … |  |
+| EI-33 | Einsatz | 4 | offen | Die Verwaltung nennt vorbereitete Übungen und geplante Einsätze gemeinsam «Planungen» (Kategorie und … |  |
+| EI-34 | Einsatz | 4 | offen | Mehrere Einsätze können parallel laufen; ein weiterer Einsatz (bzw. eine Planung) lässt sich auch starten, … |  |
+| EI-35 | Einsatz | 4 | offen | Laufen mehrere Einsätze, wählt man im Menü (Karte «Laufende Einsätze») den angezeigten; die Wahl bleibt … |  |
+| EI-36 | Einsatz | 4 | offen | Man nimmt höchstens an einem Einsatz gleichzeitig teil: Wer einen anderen annimmt, verlässt nach Rückfrage … |  |
+| EI-37 | Einsatz | 4 | offen | Die Lage der übrigen laufenden Einsätze (PLS, Markierungen, Bereiche, Linien, Rettlinge mit Standort, … |  |
+| EI-38 | Einsatz | 4 | offen | Jede Person kann regelmässige Einsatzzeiten festlegen, je Regel Wochentage, Uhrzeit von–bis (auch über … |  |
+| EI-39 | Einsatz | 4 | offen | Mit dem Recht «Abwesenheiten verwalten» erfasst, ändert und entfernt man die Regeln aller Personen in der … |  |
+| EI-40 | Einsatz | 4 | offen | Kalender (admin.html#kalender, ohne Verwaltungsrecht): Monatsansicht und Liste mit allen terminlichen … |  |
+| EI-41 | Einsatz | 4 | offen | Die Alarm-Meldung (Web-App rote Benachrichtigung, native App Vollbild) erscheint bei jedem Einsatztyp und … |  |
+| EI-42 | Einsatz | 4 | offen | Persönlicher Testalarm im Profil (Karte «Alarmierung»): Stufe wählen (Kritisch, Hoch, Normal, Leise), nach … |  |
+| KA-01 | Lage | 5 | offen | Karte im Vollbild; alle Bedienelemente in einem versteckten Menü (☰) (AG). |  |
+| KA-02 | Lage | 5 | offen | Grundkarte swisstopo Luftbild (Standard), umschaltbar auf die in der Verwaltung eingeschalteten … |  |
+| KA-03 | Lage | 5 | offen | Fenster «Ansicht»: Grundkarte und je Kategorie ein Häkchen (Einsatzkräfte, Externe, Rettlinge, PLS, … |  |
+| KA-04 | Lage | 5 | offen | Karte drehbar (zwei Finger, Shift + Mausrad, Kompass); Klick auf den Kompass richtet nach Norden aus (AG). |  |
+| KA-05 | Lage | 5 | offen | Startansicht beim Öffnen eines Einsatzes: Übersicht über alle aktiven Positionen (AG). |  |
+| KA-06 | Lage | 5 | offen | Kamerafokus: Suchgebiet (ganz und je Teilgebiet), Einsatzkräfte, Auto-Übersicht (hält alle sichtbaren … |  |
+| KA-07 | Lage | 5 | offen | Kartenknöpfe rechts unten einklappbar; eingeklappt zeigen sie die Summe der roten Zähler |  |
+| KA-08 | Lage | 5 | offen | Die Seite selbst scrollt und zoomt nie, nur die Karte |  |
+| KA-09 | Lage | 5 | offen | Am Handy decken Seitenfenster die Kartenknöpfe ab (AG). |  |
+| KA-10 | Lage | 5 | offen | Startansicht beim Öffnen der App ohne laufenden Einsatz: eigener Standort und alle eingeblendeten festen … |  |
+| KA-11 | Lage | 5 | offen | Das Menü (☰) zeigt im Einsatz oben den Einsatz mit Alarmzeit, Alarmstufe, PLS, Fliessgeschwindigkeit, … |  |
+| KA-12 | Lage | 5 | offen | Wird eine Benachrichtigung zum laufenden Einsatz geöffnet (Alarm, Nachricht, Entfernen; als … |  |
+| KA-13 | Lage | 5 | offen | Kartenanbieter (#106): Katalog freier Anbieter ohne Schlüssel mit Angabe von Abdeckung, Lizenz, … |  |
+| KA-14 | Lage | 5 | offen | Eigene OSM-Karte (#106): Vektorkarte aus OpenStreetMap als PMTiles-Datei auf dem eigenen Webserver, ohne … |  |
+| KA-15 | Lage | 5 | offen | Kartenanbieter in der Verwaltung einstellbar: ein/aus, Reihenfolge, Standard, Test einer Beispielkachel im … |  |
+| KA-16 | Lage | 5 | offen | Geodaten-Ebene: Objekte am Gewässer aus OpenStreetMap (Wehre, Staumauern, Kraftwerke, Schleusen, Brücken … |  |
+| KA-17 | Lage | 5 | offen | Richtungskegel am eigenen Standort (#317): Am blauen Punkt zeigt ein nach aussen verblassender blauer … |  |
+| EK-01 | Einsatz | 4 | offen | Teilnehmende teilen ihren Standort (sofern die Einrückoption es vorsieht) und können ihn manuell setzen … |  |
+| EK-02 | Einsatz | 4 | offen | Fenster «Einsatzkräfte»: Liste nach Spezialrolle gruppiert (Reihenfolge wie in der Verwaltung, ohne Rolle … |  |
+| EK-03 | Einsatz | 4 | offen | «Zentrieren» und «Folgen» je Person; Folgen endet über ✕, beim Verschieben von Hand und beim Austreten (AG). |  |
+| EK-04 | Einsatz | 4 | offen | «Mein Standort» unten im Menü immer in LV95 und WGS84 Grad/Min/Sek |  |
+| EK-05 | Einsatz | 4 | offen | Fahrten mit Fahrzeug werden erkannt und im Log festgehalten («fährt von A nach B, ca. X km Luftlinie, Ø Y … |  |
+| EK-06 | Einsatz | 4 | offen | «Suchgebiet erreicht» wird geloggt (AG). |  |
+| EK-07 | Einsatz | 4 | offen | Der eigene Standort ist immer gesondert auf der Karte sichtbar (blauer Punkt mit Genauigkeitskreis), auch … |  |
+| EK-08 | Einsatz | 4 | offen | Im Einsatz erscheint man selbst nur als blauer Punkt, nicht zusätzlich mit dem eigenen Personen-Icon; ohne … |  |
+| EK-09 | Einsatz | 4 | offen | Personeninfo: Antippen einer Einsatzkraft (auch Externe) auf der Karte öffnet ein Infofenster mit … |  |
+| EK-10 | Einsatz | 4 | offen | Direktanruf: Jede Person kann eine Telefonnummer hinterlegen (im Profil, sofern die Verwaltung das … |  |
+| EX-01 | Einsatz | 4 | offen | Einsatzkräfte ohne App-Konto mit festem Standort (z. B. Posten anderer Organisationen), erfasst, … |  |
+| EX-02 | Einsatz | 4 | offen | Vorlagen in der Verwaltung (Name, Beschreibung, Spezialrolle, Kürzel, Farbe, optional Standort in … |  |
+| EX-03 | Einsatz | 4 | offen | Eigene Darstellung auf der Karte (eckig, gestrichelt, Farbe, Kürzel); Posten-Rollen begrenzen das Suchgebiet |  |
+| EX-04 | Einsatz | 4 | offen | Ein- und ausschaltbar als Funktion |  |
+| SG-01 | Lage | 5 | offen | Point last seen (PLS) des Einsatzes optional; die Einsatzleitung setzt, verschiebt oder entfernt ihn |  |
+| SG-02 | Lage | 5 | offen | Jeder Rettling kann einen eigenen PLS mit Zeitpunkt haben |  |
+| SG-03 | Lage | 5 | offen | Ein PLS gilt immer mit Zeitpunkt (Beginn der Drift), Standard Alarmeingang |  |
+| SG-04 | Lage | 5 | offen | Fliessgeschwindigkeit: von allen Teilnehmenden manuell setzbar (AG; BAFU-Vorschlag auf Wunsch entfernt). |  |
+| SG-05 | Lage | 5 | offen | Das Suchgebiet folgt dem Flusslauf (OSM-Gewässernetz), Ufergebiet 30 m je Seite, Länge aus … |  |
+| SG-06 | Lage | 5 | offen | An Gabelungen folgt das Suchgebiet allen Armen |  |
+| SG-07 | Lage | 5 | offen | Das Suchgebiet endet am ersten Sicherungs- bzw. Beobachtungsposten auf dem jeweiligen Arm, auch wenn er … |  |
+| SG-08 | Lage | 5 | offen | Mehrere PLS ergeben die Vereinigung ihrer Gebiete; es zählen nur vermisste Rettlinge; Hinweis mit … |  |
+| SG-09 | Lage | 5 | offen | Rückfall ohne Gewässernetz: Kreis um den PLS (AG). |  |
+| SG-10 | Lage | 5 | offen | Gewässernetz über den Server mit Cache, Sperre gegen doppelte Abfragen, abgelaufene Daten als Rückfall, … |  |
+| SG-11 | Lage | 5 | offen | Statistik der Overpass-Abfragen je Server und Quelle, zurücksetzbar |  |
+| SG-12 | Lage | 5 | offen | Zugriff auf Overpass gesamt und je Server abschaltbar |  |
+| SG-13 | Lage | 5 | offen | Hauptquelle für das Gewässernetz ist eine eigene PostGIS-Datenbank mit dem OSM-Auszug der Schweiz … |  |
+| SG-14 | Lage | 5 | offen | PostGIS in der Verwaltung einstellbar (Verbindung, Tabelle, Verschlüsselung, Passwort nie sichtbar), mit … |  |
+| SG-15 | Lage | 5 | offen | Weitere Quelle für das Gewässernetz: die PostGIS-API … |  |
+| SG-16 | Lage | 5 | offen | Die Reihenfolge der Quellen (PostGIS direkt, PostGIS-API, Overpass-Server) ist in der Verwaltung … |  |
+| SG-17 | Lage | 5 | offen | Flusssperren: Feste Standorte mit einer Eigenschaft der Wirkung «begrenzt Suchgebiet» (z. B. … |  |
+| SG-18 | Lage | 5 | offen | Die Einsatzleitung schaltet die Flusssperren im laufenden Einsatz für alle oder für einzelne Standorte aus … |  |
+| SG-19 | Lage | 5 | offen | ETA des Suchgebiets: Bei Einsatzkräften mit Standort, externen Einsatzkräften, Markierungen, Bereichen, … |  |
+| SG-20 | Lage | 5 | offen | Abgesuchte Strecken (#243): Die Karte zeigt, welche Strecken des Suchgebiets schon abgesucht wurden. Das … |  |
+| SG-21 | Lage | 5 | offen | Kartenebene «Abgesuchte Strecken» (im Fenster «Ansicht» ein- und ausblendbar): grün = abgesucht, die Farbe … |  |
+| SG-22 | Lage | 5 | offen | Die Einsatzleitung kann Abschnitte und ganze zusammenhängende Strecken von Hand als «abgesucht», «nicht … |  |
+| SG-23 | Lage | 5 | offen | Der Hinweis zum Suchgebiet nennt den Anteil des Abgesuchten, die Gesamtlänge und die grösste Lücke mit … |  |
+| SG-24 | Lage | 5 | offen | Verwaltung → Funktionen → «Abgesuchte Strecken»: Sichtweite über das Ufergebiet hinaus und Zeit bis zum … |  |
+| SG-25 | Lage | 5 | offen | Das gespeicherte Standortraster (Zeitpunkt und wer) erscheint im Datenschutzauszug, wird mit dem Einsatz … |  |
+| SG-26 | Lage | 5 | offen | Offen: Abdeckung im Replay über die Zeit |  |
+| RE-01 | Einsatz | 4 | offen | Mehrere Rettlinge pro Einsatz mit Name und Beschreibung; ohne Namen «Unbekannter Rettling» fortlaufend … |  |
+| RE-02 | Einsatz | 4 | offen | Erfassen, bearbeiten, Fundort markieren (eigener Standort oder Karte) und «gerettet» melden bzw. … |  |
+| RE-03 | Einsatz | 4 | offen | Fenster «Rettlinge» gruppiert Vermisst → Standort bekannt → Gerettet (einklappbar), Zähler = nicht … |  |
+| RE-04 | Einsatz | 4 | offen | Je Rettling eine Knopfzeile (Fundort, Gerettet, Suchgebiet, Zeigen, Navigation, ⋯); unter ⋯ Fundort … |  |
+| NA-01 | Einsatz | 4 | offen | Nachrichten an Personen, die den Einsatz angenommen haben; alle Teilnehmenden sehen alle Nachrichten, … |  |
+| NA-02 | Einsatz | 4 | offen | Senden pro Spezialrolle berechtigbar; für Personen ohne Rolle über eine Einstellung; die Einsatzleitung … |  |
+| NA-03 | Einsatz | 4 | offen | Optional lesen auch nicht Teilnehmende alle Nachrichten (nur lesend, ohne Benachrichtigung) (AG). |  |
+| NA-04 | Einsatz | 4 | offen | Eigenes Seitenfenster mit Zähler für Ungelesenes; an einen selbst gerichtete sind markiert (AG). |  |
+| NA-05 | Einsatz | 4 | offen | Nachrichten speichern den Standort der sendenden Person und können eine Kartenmarkierung tragen (eigener … |  |
+| MB-01 | Lage | 5 | offen | Die Einsatzleitung setzt Markierungen (Punkt) und Bereiche (Polygon, 3–200 Eckpunkte) mit Bezeichnung und … |  |
+| MB-02 | Lage | 5 | offen | Fenster «Markierungen» in drei Gruppen: PLS, «Lage» (Markierungen, Bereiche und Linien der Einsatzleitung … |  |
+| MB-18 | Lage | 5 | offen | Im Fenster «Markierungen» stehen die festen Standorte während eines Einsatzes mit Suchgebiet getrennt «Im … |  |
+| MB-03 | Lage | 5 | offen | Feste Standorte: in der Verwaltung gepflegte Orte (Name, Beschreibung, Kürzel, Farbe, Standort, … |  |
+| MB-04 | Lage | 5 | offen | Vorbereitete Übungen wählen, welche festen Standorte gelten (alle aktiven oder eine Auswahl), und können … |  |
+| MB-05 | Lage | 5 | offen | Feste Standorte stehen auch ohne laufenden Einsatz auf der Karte der Einsatz-App (alle aktiven … |  |
+| MB-06 | Lage | 5 | offen | Auswahl- und Vorschaukarten der Verwaltung sind gross genug zum Wählen und bieten alle Kartenanbieter zur … |  |
+| MB-07 | Lage | 5 | offen | Kategorien fester Standorte (z. B. Bootseinwasserungen, Magazine): in der Verwaltung angelegt, je Standort … |  |
+| MB-10 | Lage | 5 | offen | Namen fester Standorte: Im Fenster «Ansicht» lässt sich unter «Feste Standorte» einstellen, ob die Namen … |  |
+| MB-09 | Lage | 5 | offen | Reihenfolge fester Standorte: In der Verwaltung lassen sich die Kategorien und innerhalb jeder Kategorie … |  |
+| MB-08 | Lage | 5 | offen | Feste Bereiche: Ein fester Standort kann statt eines Punkts eine Fläche sein (3–200 Eckpunkte, in der … |  |
+| MB-11 | Lage | 5 | offen | Feste Linien, z. B. Fahrrinnen: Ein fester Standort kann statt eines Punkts oder einer Fläche eine Linie … |  |
+| MB-12 | Lage | 5 | offen | Linien im Einsatz: Die Einsatzleitung zeichnet neben Markierungen und Bereichen auch Linien (2–200 Punkte … |  |
+| MB-13 | Lage | 5 | offen | Einsatzsymbole: Beim Setzen einer Markierung wählt die Einsatzleitung ein Symbol (Suche, «Zuletzt … |  |
+| MB-14 | Lage | 5 | offen | Eigenschaften fester Standorte: in der Verwaltung gepflegt (Name, Symbol, Farbe, Wirkung «nur Anzeige», … |  |
+| MB-15 | Lage | 5 | offen | Navigationspunkte: Ein fester Standort kann bis zu 10 Navigationspunkte mit Kommentar haben (z. B. … |  |
+| MB-16 | Lage | 5 | offen | Vorbereitungsansicht «Geodaten übernehmen» (Verwaltung → Karte & Daten): Objekte am Gewässer aus … |  |
+| MB-17 | Lage | 5 | offen | Abgleich mit der Quelle: Übernommene Standorte bleiben mit dem OSM-Objekt verknüpft und werden täglich … |  |
+| WZ-01 | Lage | 5 | offen | Flussdistanz: zwei Punkte antippen, Distanz entlang Gewässer und Luftlinie, Richtung, Koordinaten, … |  |
+| WZ-02 | Lage | 5 | offen | Navigation: Knopf 🧭 bei allen Positionen öffnet die Navigations-App (Google Maps, Apple Karten, Waze, … |  |
+| WZ-03 | Lage | 5 | offen | Koordinaten in allen Listen im gewählten System (LV95 Standard, LV03, WGS84 dezimal, WGS84 Grad/Min/Sek, … |  |
+| WZ-04 | Lage | 5 | offen | Die Flussdistanz nennt feste Standorte mit Wirkung «Warnung» oder «begrenzt Suchgebiet», die der Weg passiert |  |
+| HE-01 | Mittel | 6 | offen | Luftfahrzeuge aus offenen ADS-B-Daten auf der Karte, über den Server abgefragt |  |
+| HE-02 | Mittel | 6 | offen | Hauptschalter, Ein/Aus je Einsatz mit Vorauswahl je Art; die Einsatzleitung schaltet im Einsatz um |  |
+| HE-03 | Mittel | 6 | offen | Konfigurierbar: Quellen (nur gratis und ohne Schlüssel), Filter (Rettungshelikopter, Helikopter, alle), … |  |
+| HE-04 | Mittel | 6 | offen | Abfrage nur in der Relevanzzone um PLS, Einsatzkräfte, Rettlinge, Markierungen und Bereiche (#73); weit … |  |
+| HE-05 | Mittel | 6 | offen | Auch ohne Einsatz: Helikopter im einstellbaren Umkreis um die aktiven permanenten festen Standorte, für … |  |
+| FU-01 | Einsatzkonfiguration | 3 | offen | In der Verwaltung je Einsatztyp ein- und ausschaltbar: Suchgebiet, Rettlinge, Nachrichten, Markierungen & … |  |
+| FU-02 | Einsatzkonfiguration | 3 | offen | Gilt sofort, auch im laufenden Einsatz; der Server liefert keine Daten ausgeschalteter Funktionen und … |  |
+| FU-03 | Einsatzkonfiguration | 3 | offen | Neue Funktionen sind standardmässig eingeschaltet |  |
+| LO-01 | Auswertung | 9 | offen | Einsatzlog mit Beitritt, Rollen, Fahrten, Suchgebiet erreicht, Nachrichten im Volltext, Markierungen, … |  |
+| LO-02 | Auswertung | 9 | offen | Einsatzstatistik in der Verwaltung mit Filter nach Einsatztyp (gemerkt), Kennzahlen je Typ getrennt (AG, #90). |  |
+| LO-03 | Auswertung | 9 | offen | Anonymisierte Anzeige von Log und Replay sowie endgültiges Anonymisieren beendeter Einsätze (getrennt für … |  |
+| LO-04 | Auswertung | 9 | offen | «Meine Einsätze»: Teilnehmende sehen Log und Replay ihrer beendeten Einsätze, je nach Einstellung aus, … |  |
+| LO-05 | Auswertung | 9 | offen | Statistik pro Person: Filter nach Art, Zeitraum (gesamt, Kalenderjahr, von–bis) und Einsatz; je Person … |  |
+| LO-06 | Auswertung | 9 | offen | Meine Statistik: Jede Einsatzkraft sieht unter «Meine Einsätze» die eigene Statistik (Einsätze, Übungen, … |  |
+| LO-07 | Auswertung | 9 | offen | Anonymisierung in Stufen, einzeln in der Verwaltung einstellbar (angeboten ja/nein, automatisch nach N … |  |
+| LO-08 | Auswertung | 9 | offen | Massenanonymisierung: beendete Einsätze nach Art und Zeitraum filtern, mehrere oder alle wählen und … |  |
+| LO-09 | Auswertung | 9 | offen | Automatische Anonymisierung: fällige Stufen werden ohne Cron bei Aufrufen der App angewendet und im … |  |
+| LO-11 | Auswertung | 9 | offen | Vor der ersten Stufe der Anonymisierung (von Hand, als Masse oder automatisch) wird ein freigegebenes … |  |
+| LO-12 | Auswertung | 9 | offen | Die Verwaltung stellt ein, welche Knöpfe Einsatzkräfte unter «Meine Einsätze» sehen: Log, Replay, After … |  |
+| LO-13 | Auswertung | 9 | offen | Ob das Einsatzlog im After Action Review steht, legt allein die Einrichtung fest; Ansicht und … |  |
+| LO-14 | Auswertung | 9 | offen | Wer das Recht auf gesicherte After Action Reviews hat, kann das gesicherte PDF auch unter «Meine Einsätze» … |  |
+| LO-16 | Auswertung | 9 | offen | «Meine Einsätze» zeigt keine Stufen der Anonymisierung: Ein Einsatz ist für Einsatzkräfte entweder … |  |
+| LO-15 | Auswertung | 9 | offen | Ist ein Einsatz anonymisiert (jede Stufe ausser «Aufzeichnung löschen»), ist bei nicht freigegebenem … |  |
+| LO-10 | Auswertung | 9 | offen | Vorgegebene Fristen der automatischen Anonymisierung (Einsatz/Übung, Tage nach Ende): Anzeige 90/30, … |  |
+| LO-17 | Auswertung | 9 | offen | Einsatzfeedback für das After Action Review: Wer Reviews erstellt, fordert bei einem beendeten Einsatz … |  |
+| LO-18 | Auswertung | 9 | offen | Einsatzfeedback konfigurierbar (Auswertung → «After Action Review einrichten»): ein/aus, eigene Fragen mit … |  |
+| LO-19 | Auswertung | 9 | offen | AAR-Arbeitsplatz: Erfassen und Bearbeiten des Reviews auf einer Vollbildseite mit dem Formular und daneben … |  |
+| LO-20 | Auswertung | 9 | offen | Anonymisierung des Einsatzfeedbacks: «Freitexte entfernen» löscht die Antworten, «Teilnahmen lösen» löst … |  |
+| LO-21 | Auswertung | 9 | offen | Lagebild (PDF): Die Einsatzleitung erstellt im Register «Leitung» jederzeit einen festen Stand für die … |  |
+| LO-22 | Auswertung | 9 | offen | Einsatzarchiv (#250): Wer das Recht «Einsatzarchiv exportieren» hat, exportiert einen beendeten Einsatz in … |  |
+| LO-23 | Auswertung | 9 | offen | Sicherung vor dem Anonymisieren (#250): Vor der ersten endgültigen Stufe der Anonymisierung (alle ausser … |  |
+| AR-01 | Auswertung | 9 | offen | Aufzeichnung beim Start wählbar, Vorauswahl je Einsatztyp im Dialog des Einsatztyps (Standard: nur Übungen) |  |
+| AR-02 | Auswertung | 9 | offen | Die Einsatzleitung startet, pausiert, setzt fort und beendet die Aufzeichnung jederzeit; der Zustand ist … |  |
+| AR-03 | Auswertung | 9 | offen | Aufgezeichnet werden Standortmeldungen, Rettling-Standorte und Helikopter (AG, #73). |  |
+| AR-04 | Auswertung | 9 | offen | Replay in der Verwaltung: Karte mit Zeitregler, Abspielen 1–120×, Balken der aufgezeichneten Zeiträume, … |  |
+| AR-05 | Auswertung | 9 | offen | Aufzeichnung je Einsatz löschbar; Log und übrige Daten bleiben (AG). |  |
+| OE-01 | Oeffentlich | 10 | offen | Die Einsatzleitung schaltet eine öffentliche Ansicht ohne Login ein und aus; Ausschalten macht den Link … |  |
+| OE-02 | Oeffentlich | 10 | offen | Gezeigt werden PLS, Fliessgeschwindigkeit, Suchgebiet, Einsatzkräfte mit Standort, Markierungen & … |  |
+| OE-03 | Oeffentlich | 10 | offen | Standardmässig anonym (Spezialrolle bzw. Einrückoption statt Namen) |  |
+| OE-04 | Oeffentlich | 10 | offen | Fenster «Ansicht», Zentrieren/Folgen und Auto-Übersicht wie in der Einsatz-App |  |
+| OE-05 | Oeffentlich | 10 | offen | Nach dem Einsatzende zeigt der Link nur «beendet»; bei vorbereiteten Übungen vor dem Start eine Warteseite |  |
+| UE-01 | Vorbereitung | 8 | offen | Übungen in der Verwaltung vorbereiten: Titel, Aufgebotsmeldung, Übungsleitung, aufgebotene Personen, … |  |
+| UE-02 | Vorbereitung | 8 | offen | Elemente: PLS, neuer Rettling, Sichtung, neue externe Einsatzkraft, Entfernen einer externen Einsatzkraft; … |  |
+| UE-03 | Vorbereitung | 8 | offen | Freigabe von Hand oder automatisch nach Minuten ab Start; erst dann sichtbar; Meldung geht als Nachricht … |  |
+| UE-04 | Vorbereitung | 8 | offen | Die Übungsleitung hat die Rechte der Einsatzleitung, wird nicht alarmiert und kann zusätzlich teilnehmen |  |
+| UE-05 | Vorbereitung | 8 | offen | Nur Aufgebotene (Einsatzgruppen und Einzelpersonen) werden alarmiert; teilnehmen dürfen alle gemäss EI-17 |  |
+| UE-06 | Vorbereitung | 8 | offen | Gestartete Übungen sind gesperrt, können kopiert und nach dem Ende zurückgesetzt werden; alle … |  |
+| UE-07 | Vorbereitung | 8 | offen | Übungsplan: Vorbereitete Übungen können mit Beginn, optionalem Ende, Ort und Angaben im Übungsplan … |  |
+| UE-08 | Vorbereitung | 8 | offen | Anmeldung zu geplanten Übungen: je Übung ein-/ausschaltbar, für alle oder nur für Mitglieder gewählter … |  |
+| UE-09 | Vorbereitung | 8 | offen | Optional werden beim Start die Angemeldeten alarmiert (zusätzlich zum Aufgebot, ohne Auswahl nur sie); … |  |
+| PW-01 | Kommunikation | 7 | offen | Installierbar als App (Manifest, Service Worker, Symbole für alle Systeme) |  |
+| PW-02 | Kommunikation | 7 | offen | Web-Push für Alarme, Nachrichten an einen selbst und das Einsatzende, auch bei geschlossener App; ein/aus … |  |
+| PW-03 | Kommunikation | 7 | offen | Keine doppelten Benachrichtigungen zwischen App und Push |  |
+| PW-04 | Kommunikation | 7 | offen | Offline: letzter Stand mit Hinweis auf die letzte Verbindung, Start auch ohne Verbindung, Neuladen bei … |  |
+| PW-05 | Kommunikation | 7 | offen | Updates gelten sofort (eigene Dateien zuerst übers Netz) |  |
+| PW-04 | Kommunikation | 7 | offen | In der nativen App zeigt die Web-App keinen Web-Push und kein «App installieren»; Benachrichtigungen … |  |
+| PW-06 | Kommunikation | 7 | offen | Beim Einsatzende werden die Meldungen des Einsatzes (Alarm, Nachrichten, Durchsagen) auf den Geräten … |  |
+| VW-01 | Organisation | 2 | offen | Verwaltung ohne Karte, nach Kategorien gegliedert (Personen, Einsatz, Funktionen, Karte & Daten, … |  |
+| VW-02 | Organisation | 2 | offen | Neue Einstellungen erscheinen als Unterpunkt einer Kategorie mit eigenem Recht |  |
+| VW-03 | Organisation | 2 | offen | Hinweise verschwinden von selbst; nur Rückfragen brauchen einen Klick (AG). |  |
+| VW-04 | Organisation | 2 | offen | Navigation der Verwaltung: Kategorien mit Symbol und Anzahl einklappbar, die Kategorie des geöffneten … |  |
+| VW-05 | Organisation | 2 | offen | Passwort ändern, Abmelden und Impressum stehen in der Kopfzeile der Verwaltung in einem Konto-Menü mit dem … |  |
+| VW-06 | Organisation | 2 | offen | Technisches Applikationslog in der Verwaltung (Kategorie «System», eigenes Recht): Ereignisse … |  |
+| VW-07 | Organisation | 2 | offen | Das Applikationslog wird nach einer einstellbaren Frist gelöscht (1–365 Tage, Standard 30); die … |  |
+| VW-08 | Organisation | 2 | offen | Kopfzeile der Verwaltung und von «Meine Einsätze» mit Logo und Name der Organisation; Fusszeile mit … |  |
+| VW-09 | Organisation | 2 | offen | Einheitliche Gestaltung aller Bereiche (#95): Stammdaten (Einrückoptionen, Spezialrollen, Externe, Feste … |  |
+| VW-10 | Organisation | 2 | offen | Deaktivierte Einträge stehen getrennt in einer zugeklappten Gruppe «Deaktiviert (N)», auch bei Externen, … |  |
+| VW-11 | Organisation | 2 | offen | Einstellungsformulare haben je Karte genau einen Knopf «Speichern»; nach einer Änderung zeigt die Leiste … |  |
+| VW-12 | Organisation | 2 | offen | Zahlenwerte mit Einheit, erlaubtem Bereich und Standard; Fehler beim Laden eines Bereichs erscheinen … |  |
+| AI-01 | Assistent | 10 | offen | Optionaler AI-Assistent über einen externen Anbieter (OpenAI-kompatibel inkl. Mistral, oder Anthropic) … |  |
+| AI-02 | Assistent | 10 | offen | Funktionen: Entwürfe für leere Textfelder des After Action Review, Zusammenfassung des Einsatzlogs … |  |
+| AI-03 | Assistent | 10 | offen | Feste Aufgaben, optional mit einem zusätzlichen Wunsch, dazu freie Fragen (siehe AI-08); Vorschläge … |  |
+| AI-04 | Assistent | 10 | offen | Modi je Funktion: Aus, «Auf Abruf» (Knopf), «Begleitend» (Vorschlag beim Öffnen vorbereitet). Freigabe je … |  |
+| AI-05 | Assistent | 10 | offen | Datenschutz je Einsatztyp einstellbar: Namen vor dem Senden durch Bezeichnungen ersetzen (Standard ein), … |  |
+| AI-06 | Assistent | 10 | offen | Grenzen und Kontrolle: Wartezeit, Antwortlänge, Anfragen pro Tag gesamt und je Person, Verbindungstest und … |  |
+| AI-07 | Assistent | 10 | offen | Die Datenschutzerklärung führt den Anbieter des AI-Assistenten als Empfänger auf, solange der Assistent … |  |
+| AI-08 | Assistent | 10 | offen | Freie Fragen: Im Fenster jeder Funktion lassen sich eigene Fragen zu den Daten der Ansicht stellen (mit … |  |
+| AI-09 | Assistent | 10 | offen | Übungsvorbereitung: Der AI-Assistent schlägt neben Hinweisen konkrete Elemente vor (Art, Bezeichnung, … |  |
+| RC-01 | Datenschutz | 9 | offen | Eine Seite «Impressum, Lizenzen & Datenschutz» ist ohne Anmeldung erreichbar, verlinkt bei der Anmeldung, … |  |
+| RC-02 | Datenschutz | 9 | offen | Impressum mit den Angaben der betreibenden Organisation und den Verwendungseinschränkungen: kein Ersatz … |  |
+| RC-03 | Datenschutz | 9 | offen | Lizenzen und Nutzungsbedingungen aller verwendeten Bibliotheken, Daten und Dienste mit Quellenangabe; … |  |
+| RC-04 | Datenschutz | 9 | offen | Datenschutzerklärung nach DSG: bearbeitete Daten, Speicherort, Aufbewahrung und Anonymisierungsfristen … |  |
+| RC-05 | Datenschutz | 9 | offen | Die Angaben der Organisation (Name, Adresse, Kontakt, Verantwortliche, Datenschutzkontakt, Hosting, … |  |
+| RC-06 | Datenschutz | 9 | offen | Logo und Name der Organisation sind in der App präsent: Anmeldung, Kopfzeile des Menüs der Einsatz-App, … |  |
+| RC-07 | Datenschutz | 9 | offen | Datenschutzauszug je Person (Auskunftsbegehren nach DSG): alle zu einer Person gespeicherten Daten lesbar … |  |
+| RC-08 | Datenschutz | 9 | offen | Datenexport der Organisation: alle Daten der App als ZIP (je Tabelle JSON und CSV, optional … |  |
+| RC-09 | Datenschutz | 9 | offen | Jeder Auszug und Export wird mit Zeitpunkt, erstellender Person, betroffener Person und Format im Verlauf … |  |
+| NT-01 | Native App | 5 | offen | Native Apps für Android und iOS (Flutter), die die Einsatz-App des gewählten Backends nativ zeigen (ohne … |  |
+| NT-02 | Native App | 5 | offen | In der App lassen sich mehrere Backends (Server der Organisationen) hinzufügen, je mit eigener Anmeldung; … |  |
+| NT-03 | Native App | 5 | offen | Alarmstufen wie in der Web-App (EI-03): kritisch mit Vollbild und Dauerton (Android als Wecker, auch … |  |
+| NT-04 | Native App | 5 | offen | Android: Die App fragt alle aktiven Backends in einem Vordergrunddienst im eingestellten Abstand ab (10–60 … |  |
+| NT-05 | Native App | 5 | offen | Optional Push über Firebase Cloud Messaging (Android und iOS), sobald der Server ein Firebase-Dienstkonto … |  |
+| NT-06 | Native App | 5 | offen | Anmeldeschlüssel nur im sicheren Speicher des Geräts; jedes Konto spricht nur mit seinem Backend, fremde … |  |
+| NT-07 | Native App | 5 | offen | Eine GitHub-Actions-Pipeline baut die fertigen Pakete (Android APK und AAB, iOS IPA), signiert, sofern die … |  |
+| NT-08 | Native App | 5 | offen | Standortfreigabe, eigener Standort und «Mein Standort» nutzen den Standort des Geräts, sobald die App ihn darf |  |
+| NT-09 | Native App | 5 | offen | Im Einsatz teilt die App den Standort auch bei gesperrtem Bildschirm oder geschlossener App, solange man … |  |
+| NT-11 | Native App | 5 | offen | Verwaltung, «Meine Einsätze» und Rechtliches öffnen sich in der nativen App in einer WebView, angemeldet … |  |
+| NT-12 | Native App | 5 | offen | Das App-Symbol unter iOS füllt die ganze Fläche, ohne blauen Rand |  |
+| NT-15 | Native App | 5 | offen | Beim Öffnen zeigt die App das zuletzt verwendete Backend (sonst bei nur einem Konto dieses, sonst die … |  |
+| NT-16 | Native App | 5 | offen | Der eigene Standort (blauer Punkt) steht auch ohne Einsatz auf der Karte (#172). Bereiche und Linien … |  |
+| NT-17 | Native App | 5 | offen | Pegel & Abfluss auch in der nativen App: Messstationen auf der Karte (Kategorie im Fenster «Ansicht»), … |  |
+| NT-18 | Native App | 5 | offen | Parallele Einsätze auch in der nativen App, wie EI-34 bis EI-37: Karte «Laufende Einsätze» im Menü (Wahl … |  |
+| NT-19 | Native App | 5 | offen | Öffnet man die App über eine Meldung zum Einsatz, zeigt die Karte das Einsatzgebiet mit Kacheln, auch wenn … |  |
+| NT-13 | Native App | 5 | offen | Jedem Backend lässt sich auf dem Gerät eine eigene Bezeichnung geben (beim Hinzufügen oder über … |  |
+| NT-14 | Native App | 5 | offen | Den Ton kritischer Alarme wählt man in der nativen App im Profil (Karte «Alarmierung») je Backend und … |  |
+| NT-10 | Native App | 5 | offen | Die Einsatz-App ist in der nativen App ganz nativ gebaut, ohne WebView (Feedback zu #108): Karte mit … |  |
+| NT-20 | Native App | 5 | offen | Vorhersage der Fliessgeschwindigkeit auch in der nativen App: Diagramm und Kennzahlen im Menü, Abschnitte … |  |
+| PA-01 | Umwelt | 6 | offen | Abfluss, Pegel, Wassertemperatur und Gefahrenstufe der Messstationen des BAFU (offene Daten), über den … |  |
+| PA-02 | Umwelt | 6 | offen | Zu Beginn eines Einsatzes (sobald ein PLS bekannt ist) und am Einsatzende werden die Werte der nächsten … |  |
+| PA-03 | Umwelt | 6 | offen | Die erfassten Werte sind danach sichtbar: im Einsatzlog (Verwaltung, «Meine Einsätze», After Action … |  |
+| PA-04 | Umwelt | 6 | offen | Jede Person definiert im Profil persönliche Messstationen (Suche nach Ort, Gewässer oder Nummer, … |  |
+| PA-05 | Umwelt | 6 | offen | In der Verwaltung einstellbar: Umkreis um jeden PLS, Anzahl Stationen je PLS, Seen ja/nein; Stand des … |  |
+| PA-06 | Umwelt | 6 | offen | Je Station die Gefahrenstufe (1–5, aus den Schwellen des BAFU) und die Einordnung (sehr tief … sehr hoch); … |  |
+| PA-07 | Umwelt | 6 | offen | Zwei Datenquellen, je in der Verwaltung ein- und ausschaltbar, mit Lizenz, Hinweis, Stand und Test: die … |  |
+| PA-08 | Umwelt | 6 | offen | Kartenknopf «Messstationen» rechts unten (Schnellzugriff): Seitenfenster mit denselben Stationen wie im … |  |
+| PA-09 | Umwelt | 6 | offen | Vorhersage der Fliessgeschwindigkeit an der massgebenden Station des Einsatzes: Kennlinie v(Q) je Station … |  |
+| PA-10 | Umwelt | 6 | offen | Relevante Veränderungen (Abweichung vom eingestellten Wert innerhalb des Horizonts, Anstieg des Abflusses, … |  |
+| PA-11 | Umwelt | 6 | offen | Abschnitte je Gewässer (Stau, Schwellen, Engstelle, frei) mit eigener Geschwindigkeit; auf der Karte als … |  |
+| PA-13 | Umwelt | 6 | offen | Vorschlag der Abschnitte je Gewässer lückenlos über alle Stationen mit Flussvermessung (oberste bis … |  |
+| PA-15 | Umwelt | 6 | offen | Fliessgeschwindigkeit aus den Messstationen (Feedback zu PR #257): Gibt es beim PLS eine Station mit … |  |
+| PA-14 | Umwelt | 6 | offen | Geschwindigkeit je Abschnitt im Suchgebiet: Ohne Station mit Kennlinie bzw. von Hand ist die eingegebene … |  |
+| PA-16 | Umwelt | 6 | offen | Einsatzkarte: Schalter «Ganzer Flusslauf» im Fenster «Ansicht» zeigt alle Abschnitte der Gewässer beim … |  |
+| PA-17 | Umwelt | 6 | offen | Weitere Flussläufe je Gewässer (z. B. Kanal neben dem alten Lauf, Restwasserstrecke): in der Verwaltung … |  |
+| PA-12 | Umwelt | 6 | offen | Verwaltung → «Pegel & Abfluss»: Kennlinien je Station berechnen, prüfen und von Hand übersteuern … |  |
+| PA-18 | Umwelt | 6 | offen | Warnung bei steigendem Pegel oder Abfluss im Einsatz (#246): Während eines Einsatzes überwacht die App die … |  |
+| PA-19 | Umwelt | 6 | offen | Einstellungen der Warnung in der Verwaltung («Pegel & Abfluss»): ein/aus, Anstieg des Abflusses in %, … |  |
+| PA-20 | Umwelt | 6 | offen | Schwallbetriebe: Feste Standorte mit einer Eigenschaft der Wirkung «Schwallbetrieb» (z. B. Kraftwerke mit … |  |
+| EM-01 | Kommunikation | 7 | offen | Ein Einsatz kann über eine eingehende E-Mail gestartet werden; je Einsatztyp ein- und ausschaltbar |  |
+| EM-02 | Kommunikation | 7 | offen | Je Einsatztyp sind Schlüsselwörter definierbar; eine E-Mail startet den ersten Einsatztyp (Reihenfolge der … |  |
+| EM-03 | Kommunikation | 7 | offen | Nur E-Mails von je Einsatztyp erlaubten Absendern (Adressen oder Domains, Domains inklusive Subdomains) … |  |
+| EM-04 | Kommunikation | 7 | offen | Gestartet wird ohne Person (im Log «System», mit Absender) mit Alarmstufe, Aufzeichnung und Helikoptern … |  |
+| EM-05 | Kommunikation | 7 | offen | Koordinaten in der E-Mail (LV95, LV03, WGS84 dezimal, auch in Kartenlinks) werden optional zum PLS |  |
+| EM-06 | Kommunikation | 7 | offen | Läuft bereits ein Einsatz desselben Einsatztyps, startet keiner; die E-Mail wird in seinem Log vermerkt … |  |
+| EM-07 | Kommunikation | 7 | offen | Eingang über ein IMAP-Postfach (SSL/TLS, STARTTLS), abgerufen bei Anfragen offener Apps in einstellbarem … |  |
+| EM-08 | Kommunikation | 7 | offen | Alle Einstellungen in der Verwaltung unter der neuen Kategorie «Konnektivität» (eigenes Recht … |  |
+| VS-01 | Plattform | 1 | offen | Web-App, Server und native App haben eine gemeinsame Versionsnummer MAJOR.MINOR.PATCH, vor dem … |  |
+| VS-02 | Plattform | 1 | offen | Releases sind im Quellcode als Tag vX.Y.Z auf main markiert und als GitHub-Release mit Release Notes … |  |
+| VS-03 | Plattform | 1 | offen | Test- und Entwicklungssysteme zeigen zwischen zwei Releases den Abstand zum letzten Release und den Commit … |  |
+| VS-04 | Plattform | 1 | offen | Die Release-Version ist auch ohne Anmeldung sichtbar (Anmeldung, Seite «Impressum, Lizenzen & … |  |
+| VS-05 | Plattform | 1 | offen | «Was ist neu»: Nach einem Update zeigen Web-App, Verwaltung und native App einmal die Änderungen seit der … |  |
+| VS-06 | Plattform | 1 | offen | Läuft auf dem Server inzwischen eine neuere Fassung als die geladene Seite, erscheint der Hinweis «Neue … |  |
+| VS-07 | Plattform | 1 | offen | Die native App meldet ihre Version dem Server; die Verwaltung (System → «Versionen», eigenes Recht) zeigt … |  |
+| VS-08 | Plattform | 1 | offen | In der Verwaltung lässt sich eine Mindestversion der App festlegen. Ältere Apps zeigen nur den Hinweis … |  |
+| VS-09 | Plattform | 1 | offen | Jedes Deployment einer neuen Version steht im Applikationslog («Version a → b») |  |
+| VS-10 | Plattform | 1 | offen | Android- und iOS-App desselben Pipeline-Laufs haben dieselbe Build-Nummer; sie steigt mit jedem Lauf um 1 … |  |
+| VS-11 | Plattform | 1 | offen | Ohne Anmeldung lässt sich der ausgelieferte Code-Stand nicht nachschlagen: Die Kennung, an der die Seiten … |  |
+| DM-01 | Oeffentlich | 10 | offen | Einsatzkräfte können die Einsatz-App in einem Demo-Modus kennenlernen, isoliert von echten Einsätzen und … |  |
+| DM-02 | Oeffentlich | 10 | offen | Der Demo-Modus ist ohne Anmeldung (Link bei der Anmeldung) und angemeldet (Profil, Karte «Demo-Modus», in … |  |
+| DM-03 | Oeffentlich | 10 | offen | Der Demo-Modus läuft vollständig im Browser bzw. in der App und sendet nichts an den Server (gelesen … |  |
+| DM-04 | Oeffentlich | 10 | offen | Zwei Varianten: mit Beispieldaten (ein laufender, fiktiver Einsatz an der Reuss in Luzern mit PLS, … |  |
+| DM-05 | Oeffentlich | 10 | offen | Eingaben anderer Personen werden simuliert und lassen sich ausschalten: Im Beispiel nehmen Einsatzkräfte … |  |
+| DM-06 | Oeffentlich | 10 | offen | Die Demo ist dauernd gekennzeichnet («DEMO»); darüber lassen sich die Simulation und die Rechte der … |  |
+| DM-07 | Oeffentlich | 10 | offen | Der Alarm des Beispieleinsatzes erscheint mit Alarmstufe «Hoch» (Vollbild bzw. rote Meldung, einmaliger … |  |
+| DM-08 | Oeffentlich | 10 | offen | Startet man angemeldet ein Demo «ohne Daten», übernimmt es als Vorgaben alle aktiven festen Standorte der … |  |
+| FK-01 | Kommunikation | 7 | offen | Im laufenden Einsatz sprechen Teilnehmende per Sprechtaste auf einem Kanal (gedrückt halten = sprechen, … |  |
+| FK-02 | Kommunikation | 7 | offen | Kanäle sind in der Verwaltung frei definierbar: Name, Reihenfolge, wer hört und wer spricht (alle … |  |
+| FK-03 | Kommunikation | 7 | offen | Sprechen dürfen je Spezialrolle (Verwaltung) bzw. Personen ohne Spezialrolle gemäss Einstellung; … |  |
+| FK-04 | Kommunikation | 7 | offen | Live-Konferenz je Kanal in Echtzeit über einen eigenen Medienserver (LiveKit), je Einsatztyp ein- und … |  |
+| FK-13 | Kommunikation | 7 | offen | Das Funk-Fenster trennt «Live-Konferenz» (Standard, sofern eingerichtet) und «Durchsagen», je mit eigener … |  |
+| FK-14 | Kommunikation | 7 | offen | Die Einsatzleitung kann Personen und Externe in der Konferenz eines Kanals stumm schalten und die … |  |
+| FK-15 | Kommunikation | 7 | offen | Beim Beitreten und Verlassen der Konferenz (eigenes und das der anderen) ertönt ein kurzer, leiser Ton: … |  |
+| FK-16 | Kommunikation | 7 | offen | Ist die Konferenz eingerichtet, steht auf der Karte über den Sprechtasten ein Knopf, mit dem man der … |  |
+| FK-17 | Kommunikation | 7 | offen | Durchsagen lassen sich in der Verwaltung ausschalten, gesamt und je Einsatztyp. Ohne Durchsagen gibt es … |  |
+| FK-18 | Kommunikation | 7 | offen | In der Konferenz lässt sich das Mikrofon auch ohne Sprechtaste öffnen und wieder stumm schalten, im … |  |
+| FK-05 | Kommunikation | 7 | offen | Wer nicht in der Konferenz ist, erhält dieselben Beiträge als Durchsagen; mit «Mithören» (Vorgabe der … |  |
+| FK-06 | Kommunikation | 7 | offen | Ohne Verbindung aufgenommene Durchsagen werden nachgesendet, sobald die Verbindung zurück ist, und mit … |  |
+| FK-07 | Kommunikation | 7 | offen | Durchsagen stehen mit Kanal, Dauer und Transkript im Einsatzlog (live, Verwaltung, «Meine Einsätze», … |  |
+| FK-08 | Kommunikation | 7 | offen | Transkription je Einsatztyp ein- und ausschaltbar, über einen Dienst mit OpenAI-kompatibler Schnittstelle … |  |
+| FK-09 | Kommunikation | 7 | offen | Aufbewahrung je Einsatztyp: Aufnahme und Transkript, nur Transkript (Aufnahme nach dem Einsatzende … |  |
+| FK-10 | Kommunikation | 7 | offen | Die Einsatzleitung erstellt je Organisation einen Link für Externe (Kanal, nur hören oder hören und … |  |
+| FK-11 | Kommunikation | 7 | offen | Verwaltung → Konnektivität → «Funk & Konferenz» (Recht «Konnektivität einstellen»): Medienserver mit … |  |
+| FK-12 | Kommunikation | 7 | offen | Funk auch in der nativen App: Kartenknopf und Seitenfenster «Funk», Sprechtaste auf der Karte, Mithören, … |  |
+| FZ-01 | Mittel | 6 | offen | Fahrzeuge mit einem BLE-Beacon (iBeacon: UUID, Major, Minor) erscheinen auf der Karte. Den Standort … |  |
+| FZ-02 | Mittel | 6 | offen | Fahrzeugarten frei konfigurierbar (Name, Symbol, Reihenfolge, aktiv): nimmt Personen auf ja/nein, welche … |  |
+| FZ-03 | Mittel | 6 | offen | Fahrzeuge erfassen in der Verwaltung (Karte & Daten → «Fahrzeuge»): Name, Beschreibung, Art, Kürzel, … |  |
+| FZ-04 | Mittel | 6 | offen | Im Einsatz meldet die App die Beacons mit der normalen Standortmeldung, solange man teilnimmt und den … |  |
+| FZ-05 | Mittel | 6 | offen | Ausserhalb von Einsätzen nur reduziert und freiwillig: Die Verwaltung erlaubt es, jede Person schaltet es … |  |
+| FZ-06 | Mittel | 6 | offen | Akku: Ausserhalb von Einsätzen sucht das Betriebssystem die Beacons selbst (Android: Scan mit … |  |
+| FZ-07 | Mittel | 6 | offen | Wer Fahrzeuge sieht, ist konfigurierbar: im Einsatz alle, Teilnehmende, nur die Einsatzleitung oder … |  |
+| FZ-08 | Mittel | 6 | offen | Verbund: Ein Fahrzeug kann auf ein anderes verladen bzw. an eines angehängt sein (gemäss den Arten und … |  |
+| FZ-09 | Mittel | 6 | offen | Personen im Fahrzeug: Sieht das Gerät ein Beacon stark genug, gilt die Person als «im Fahrzeug X» (nur … |  |
+| FZ-10 | Mittel | 6 | offen | Einsatzlog: Fahrzeug gesehen, verladen/abgeladen bzw. angehängt/abgehängt (automatisch oder mit Person), … |  |
+| FZ-11 | Mittel | 6 | offen | Anzeige: Kategorie «Fahrzeuge» im Fenster «Ansicht», Gruppe «Fahrzeuge» im Fenster «Einsatzkräfte» … |  |
+| FZ-12 | Mittel | 6 | offen | «Beacon einlernen» in der nativen App (Recht «Karte & Daten einstellen»): Beacons in der Nähe mit … |  |
+| FZ-13 | Mittel | 6 | offen | Der Demo-Modus zeigt fiktive Fahrzeuge (Bus mit Anhänger und Boot, Kommandofahrzeug): Sie fahren mit den … |  |
+| FZ-14 | Mittel | 6 | offen | «Fahrzeuge jetzt scannen» in der nativen App (Fenster «Einsatzkräfte» unter «Fahrzeuge» und Profil, Karte … |  |
+| FZ-15 | Mittel | 6 | offen | Batteriestand der Beacons (#224): Beacons von DX-Smart mit eingeschaltetem Frame «Device Info» senden … |  |
+| AU-01 | Organisation | 2 | offen | Die Verwaltung richtet Fähigkeiten ein (Name, Kategorie, Beschreibung, Reihenfolge): Gültigkeit … |  |
+| AU-02 | Organisation | 2 | offen | Je Person wird die Ausbildung bzw. Auffrischung mit Datum und optionaler Bemerkung erfasst; es gilt der … |  |
+| AU-03 | Organisation | 2 | offen | Stand je Fähigkeit: gültig (mit Ablaufdatum), läuft bald ab (innerhalb der Vorwarnung), abgelaufen, fehlt … |  |
+| AU-04 | Organisation | 2 | offen | Jede Person sieht ihre Ausbildungen im Profil der Einsatz-App (Web und nativ) und erhält im Menü ohne … |  |
+| AU-05 | Organisation | 2 | offen | Verwaltung → Personen → «Ausbildung» (Recht «Ausbildung verwalten»): Übersicht Personen × Fähigkeiten mit … |  |
+| BA-01 | Plattform | 1 | offen | Eine Bedienungsanleitung für Einsatzkräfte, Einsatzleitung, Übungsleitung und Verwaltung steht ohne … |  |
+| BA-02 | Plattform | 1 | offen | Die Kapitel sind Markdown-Dateien (hilfe/*.md) mit Bildschirmfotos aus dem Demo-Modus; die Fotos entstehen … |  |
+| BA-03 | Plattform | 1 | offen | Kontextbezogene Links: Knopf «?» in der Kopfzeile des Menüs (je nach Register bzw. ohne Einsatz), in den … |  |
+| BA-04 | Plattform | 1 | offen | Die Anleitung wird bei jeder Änderung der Bedienung nachgeführt (Text und, wo nötig, Bildschirmfotos) |  |
+| PO-01 | Foederation | 10 | offen | Organisationen mit je eigener Installation (eigene Adresse, eigener Server, eigene Datenbank) schliessen … |  |
+| PO-02 | Foederation | 10 | offen | Die Server sprechen direkt miteinander, jede Anfrage ist mit dem gemeinsamen Schlüssel signiert … |  |
+| PO-03 | Foederation | 10 | offen | Jede Seite legt selbst fest, was der Partner bei ihr darf: welche Einsatzgruppen er aufbieten darf (alle … |  |
+| PO-04 | Foederation | 10 | offen | Wer alle Einsatzgruppen aufbieten darf, bietet beim Start und beim Nachbieten auch freigegebene Gruppen … |  |
+| PO-05 | Foederation | 10 | offen | Der Partner erhält auf seinem Server einen eigenen, verknüpften Einsatz mit seinen Einstellungen, … |  |
+| PO-06 | Foederation | 10 | offen | Im verknüpften Einsatz sieht jede Organisation die Lage der übrigen auf der Karte (PLS, Markierungen, … |  |
+| PO-07 | Foederation | 10 | offen | Die Fenster «Einsatzkräfte» und «Markierungen» zeigen je Partnerorganisation eine eigene, … |  |
+| PO-08 | Foederation | 10 | offen | Rettlinge sind gemeinsam: Erfassen, Bearbeiten, Fundort, «gerettet» und Entfernen gelten sofort in allen … |  |
+| PO-09 | Foederation | 10 | offen | Gemeinsamer Kanal (alle Beteiligten mit Funktion «Nachrichten», ohne Benachrichtigung, im Einsatzlog jeder … |  |
+| PO-10 | Foederation | 10 | offen | Gemeinsame Übungen: Eine vorbereitete Übung bietet Einsatzgruppen von Partnern auf und trägt Personen der … |  |
+| PO-11 | Foederation | 10 | offen | Die native App zeigt gemeinsame Einsätze wie die Web-App (Karte «Gemeinsamer Einsatz», Lage, Listen, … |  |
+| PO-12 | Foederation | 10 | offen | Datenschutzerklärung nennt die eingetragenen Partner mit Host als Empfänger; Export der Organisation und … |  |
+| PO-13 | Foederation | 10 | offen | Signierte Anfragen zwischen Partnern gelten nur einmal (Einmalwert) und nur 2 Minuten; eine abgefangene … |  |
+| DO-01 | Dokumente | 8 | offen | Eine Ablage je Organisation für Unterlagen (Einsatzpläne, Checklisten, Merkblätter, Reglemente) mit … |  |
+| DO-02 | Dokumente | 8 | offen | Drei Arten von Einträgen: Datei mit Versionen (frühere wiederherstellbar, Anzahl einstellbar), Seite (Text … |  |
+| DO-03 | Dokumente | 8 | offen | Lesen je Ordner für alle Angemeldeten oder nur für bestimmte Einsatzgruppen bzw. Benutzerrollen; … |  |
+| DO-04 | Dokumente | 8 | offen | Einträge lassen sich Einsatztypen («Für diesen Einsatz») und festen Standorten zuordnen; im Popup bzw. … |  |
+| DO-05 | Dokumente | 8 | offen | Suche über Titel, Beschreibung, Schlagwörter, Text der Seiten und Text der PDFs (beim Hochladen … |  |
+| DO-06 | Dokumente | 8 | offen | Lesebestätigung je Eintrag: von allen Lesenden, nur von bestimmten Einsatzgruppen/Benutzerrollen oder … |  |
+| DO-07 | Dokumente | 8 | offen | Einsatzkräfte schlagen der Redaktion neue Einträge, neue Versionen oder Hinweise vor (höchstens 10 offene … |  |
+| DO-08 | Dokumente | 8 | offen | Favoriten je Person; Favoriten und von der Redaktion bestimmte Einträge werden auf dem Gerät offline … |  |
+| DO-09 | Dokumente | 8 | offen | Abschnitte des Fensters «Dokumente» (Lesebestätigung offen, Favoriten, An Standorten im Einsatzgebiet, Für … |  |
+| DO-10 | Dokumente | 8 | offen | Erlaubte Dateitypen aus einem Katalog ein-/ausschaltbar plus freie Endungen (nur zum Herunterladen); … |  |
+| DO-11 | Dokumente | 8 | offen | Die Einsatzleitung gibt einzelne Einträge (wahlweise nur aus «mit Externen teilbaren» Ordnern) an Externe … |  |
+| DO-12 | Dokumente | 8 | offen | Datenschutzauszug, Export der Organisation, endgültiges Löschen, Applikationslog und Datenschutzerklärung … |  |
+| DO-13 | Dokumente | 8 | offen | Native App: dieselbe Ablage mit Suche, Favoriten, Lesebestätigung, Vorschlägen (ohne Datei) und … |  |
+| DO-14 | Dokumente | 8 | offen | Verwaltung der Ablage mit Ordnerbaum (Anzahl Einträge, eingeschränkte Ordner gekennzeichnet, «Alle … |  |
+| ML-01 | Plattform | 1 | offen | Web-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, Dokumentseite, Rechtliches, Bedienungsanleitung … |  |
+| ML-02 | Plattform | 1 | offen | Jede Person wählt ihre Sprache (bei der Anmeldung, im Profil, im Konto-Menü der Verwaltung, in den … |  |
+| ML-03 | Plattform | 1 | offen | Die Organisation legt eine Vorgabesprache fest (Verwaltung → Funktionen → «Sprache») |  |
+| ML-04 | Plattform | 1 | offen | Push-Meldungen (Alarm, Nachrichten, Einsatzende, Durchsagen, Dokumente, Feedback, Testalarm) kommen in der … |  |
+| ML-05 | Plattform | 1 | offen | Datum und Zahlen erscheinen im Format der gewählten Sprache; der AI-Assistent antwortet in der Sprache der … |  |
+| ML-06 | Plattform | 1 | offen | Übersetzt werden die Texte der App; Eingaben der Organisation (Einsatztypen, Rollen, Meldungen, Dokumente … |  |
+| ML-07 | Plattform | 1 | offen | Kapitel der Bedienungsanleitung können je Sprache übersetzt vorliegen; fehlt ein Kapitel, erscheint das … |  |
+| SO-01 | Sicherheit | 6 | offen | Wer an einem Einsatz teilnimmt, kann über den Kartenknopf «SOS» einen Notruf auslösen: langes Drücken … |  |
+| SO-02 | Sicherheit | 6 | offen | Der Notruf alarmiert kritisch (Push x:<id>, Vollbild in der App) je nach Einstellung die Einsatzleitung … |  |
+| SO-03 | Sicherheit | 6 | offen | Laufende Notrufe stehen bei allen Teilnehmenden als rote Leiste oben und als blinkender Marker auf der … |  |
+| SO-04 | Sicherheit | 6 | offen | Die auslösende Person sieht, wer quittiert hat. Beenden können sie selbst und die Einsatzleitung; … |  |
+| SO-05 | Sicherheit | 6 | offen | Auslösen, Quittieren und Beenden stehen im Einsatzlog; das Replay zeigt laufende Notrufe an der Person |  |
+| SO-06 | Sicherheit | 6 | offen | Funktion «Notruf (SOS)» je Einsatztyp ein-/ausschaltbar; Empfänger, Umkreis, Dauer des Drückens, Countdown … |  |
+| SO-07 | Sicherheit | 6 | offen | Im Demo-Modus löst eine simulierte Einsatzkraft im Beispiel einen Notruf aus, die Einsatzleitung quittiert … |  |
+| KZ-01 | Vorbereitung | 8 | offen | Die Verwaltung legt Einsatzkonzepte an: vorbereitete Lagen für einen Gewässerabschnitt mit Bezeichnung, … |  |
+| KZ-02 | Vorbereitung | 8 | offen | Der Geltungsbereich ist ein Bereich auf der Karte oder ein Abschnitt entlang des Gewässers von A bis B … |  |
+| KZ-03 | Vorbereitung | 8 | offen | Elemente: Posten (Symbol, Spezialrolle als Auftrag, Zuteilung an Personen und Einsatzgruppen, optional … |  |
+| KZ-04 | Vorbereitung | 8 | offen | Liegt ein PLS (des Einsatzes oder eines Rettlings) im Geltungsbereich, gilt das Verhalten des Konzepts … |  |
+| KZ-05 | Vorbereitung | 8 | offen | Die Einsatzleitung lädt ein Konzept von Hand (Register «Leitung», Hinweis auf der Karte): Vorschau … |  |
+| KZ-06 | Vorbereitung | 8 | offen | Geladene Elemente sind gewöhnliche Markierungen, Bereiche, Linien und Externe des Einsatzes (Log, Replay, … |  |
+| KZ-07 | Vorbereitung | 8 | offen | Nachrichten, Zuteilungen der Posten und Nachbieten löst immer eine Person aus: beim automatischen Laden … |  |
+| KZ-08 | Vorbereitung | 8 | offen | Anschlusskonzepte: erreicht das Suchgebiet den Geltungsbereich eines weiteren Konzepts, schlägt die App es … |  |
+| KZ-09 | Vorbereitung | 8 | offen | Die Einsatzleitung entfernt ein geladenes Konzept; seine Markierungen, Bereiche, Linien und Externen … |  |
+| KZ-10 | Vorbereitung | 8 | offen | «Aus Einsatz übernehmen» macht aus der Lage eines Einsatzes oder einer Übung einen Entwurf; geladene … |  |
+| KZ-11 | Vorbereitung | 8 | offen | Funktion «Einsatzkonzepte» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus ein … |  |
+| WZT-01 | Sicherheit | 6 | offen | Wer im Wasser arbeitet, startet im Einsatz die Wasserzeit («Ich gehe ins Wasser») und beendet sie («Zurück … |  |
+| WZT-02 | Sicherheit | 6 | offen | Beim Start wählt die Person ihren Kälteschutz (ohne, Neoprenanzug, Trockenanzug); vorgewählt ist die … |  |
+| WZT-03 | Sicherheit | 6 | offen | Der Richtwert in Minuten hängt vom Kälteschutz und von der Wassertemperatur ab; die Tabelle … |  |
+| WZT-04 | Sicherheit | 6 | offen | Die Wassertemperatur kommt von der nächsten BAFU-Station mit Wassertemperatur; die Einsatzleitung kann sie … |  |
+| WZT-05 | Sicherheit | 6 | offen | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … |  |
+| WZT-06 | Sicherheit | 6 | offen | Bei der Vorwarnung und beim Erreichen des Richtwerts erhalten die Person und die Einsatzleitung eine … |  |
+| WZT-07 | Sicherheit | 6 | offen | Optional erkennt die App den Aufenthalt im Wasser selbst über den Standort nahe der Gewässerachse (ohne … |  |
+| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … |  |
+| WZT-09 | Sicherheit | 6 | offen | Austritt, Entfernen aus dem Einsatz und Einsatzende beenden eine laufende Wasserzeit. Im Demo-Modus ist … |  |
+| WZT-10 | Sicherheit | 6 | offen | Die Einsatzleitung setzt den Kälteschutz der übrigen Einsatzkräfte, auch bevor sie ins Wasser gehen; das … |  |
+| WZT-11 | Sicherheit | 6 | offen | Die Wassertemperatur sucht die nächste Station um die PLS und um die Standorte der Einsatzkräfte; solange … |  |
+| CL-01 | Vorbereitung | 8 | offen | Die Verwaltung legt Vorlagen für Checklisten an (Verwaltung → Einsatz → «Checklisten», Recht «Checklisten … |  |
+| CL-02 | Vorbereitung | 8 | offen | Eine Vorlage gilt für alle Einsatzkräfte oder bestimmte Spezialrollen (je Person) oder für Fahrzeugarten … |  |
+| CL-03 | Vorbereitung | 8 | offen | Zeitpunkte: beim Annehmen, vor der Abfahrt, nach Einsatzende oder periodisch alle n Tage je Fahrzeug ohne … |  |
+| CL-04 | Vorbereitung | 8 | offen | Im Einsatz zeigt das Register «Einsatz» eine Karte mit den Listen der eigenen Person und des eigenen … |  |
+| CL-05 | Vorbereitung | 8 | offen | Zu jedem Punkt lässt sich ein Mangel mit Bemerkung melden und, solange die Liste offen ist, von der … |  |
+| CL-06 | Vorbereitung | 8 | offen | Listen «nach Einsatzende» erscheinen nach dem Einsatz als Hinweis im Menü und unter «Meine Einsätze», bis … |  |
+| CL-07 | Vorbereitung | 8 | offen | Periodische Kontrollen sind ab dem letzten Erledigen alle n Tage fällig, erscheinen den zuständigen … |  |
+| CL-08 | Vorbereitung | 8 | offen | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … |  |
+| CL-09 | Vorbereitung | 8 | offen | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … |  |
+| CL-10 | Vorbereitung | 8 | offen | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … |  |
+| CL-11 | Vorbereitung | 8 | offen | Funktion «Checklisten» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App (Listen ohne Einsatz über … |  |
+| UW-01 | Umwelt | 6 | offen | Die App zeigt die amtlichen Unwetterwarnungen von MeteoSchweiz (Quelle MeteoAlarm, Quellenangabe … |  |
+| UW-02 | Umwelt | 6 | offen | Gefahrenstufen 2 bis 5 (mässige bis sehr grosse Gefahr); Stufe 1 entfällt. Die Verwaltung wählt die … |  |
+| UW-03 | Umwelt | 6 | offen | Die Warnungen werden vom Server höchstens alle 10 Minuten abgerufen und zwischengespeichert; fällt die … |  |
+| UW-04 | Umwelt | 6 | offen | Im Einsatz erscheinen die betroffenen Warnungen (Gebiet berührt den PLS, das Suchgebiet oder eine aktuelle … |  |
+| UW-05 | Umwelt | 6 | offen | Eine neue oder höhere Warnung für den Einsatz erscheint im Einsatzlog (ohne Person) und als Hinweis; die … |  |
+| UW-06 | Umwelt | 6 | offen | Ohne Einsatz zeigt die Karte die Warnungen, wenn die Verwaltung «Auch ohne Einsatz» eingeschaltet hat |  |
+| UW-07 | Umwelt | 6 | offen | Verwaltung → Karte & Daten → «Unwetterwarnungen»: Gefahrentypen, Mindeststufe, Anzeige ohne Einsatz, … |  |
+| UW-08 | Umwelt | 6 | offen | Funktion «Unwetterwarnungen» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App mit demselben … |  |
+| UW-09 | Umwelt | 6 | offen | Im Fenster «Ansicht» lassen sich unter «Unwetterwarnungen» die Gefahrentypen einzeln ein- und ausblenden … |  |
+| UW-10 | Umwelt | 6 | offen | Im Fenster «Ansicht» sind die Gruppen mit Unterlisten zuklappbar («Feste Standorte», «Geodaten», … |  |
+| TM-01 | Sicherheit | 6 | offen | Die App überwacht Einsatzkräfte bei fehlender Bewegung oder Meldung: überwacht wird, wer eine in der … |  |
+| TM-02 | Sicherheit | 6 | offen | Bewegt sich eine überwachte Person über die eingestellte Zeit (Standard 5 min) weniger als die … |  |
+| TM-03 | Sicherheit | 6 | offen | Antwortet die Person nicht mit «OK» innert der eingestellten Zeit (Standard 60 s), meldet die App dies der … |  |
+| TM-04 | Sicherheit | 6 | offen | Bleibt auch danach (Standard 60 s) jede Reaktion aus, löst die App automatisch einen Notruf aus wie bei … |  |
+| TM-05 | Sicherheit | 6 | offen | Meldet ein Gerät über die eingestellte Zeit (Standard 5 min) keinen Standort mehr, erhält nur die … |  |
+| TM-06 | Sicherheit | 6 | offen | Eine Meldung endet mit «OK» der Person, mit erkannter Bewegung, mit «Kontakt hergestellt» der … |  |
+| TM-07 | Sicherheit | 6 | offen | Verwaltung → Funktionen → «Totmann»: überwachte Rollen und Einrückoptionen, Wasserzeit, Stillstand und … |  |
+| TM-08 | Sicherheit | 6 | offen | Funktion «Totmann» je Einsatztyp ein-/ausschaltbar, standardmässig aus (AG); Web, PWA und native App mit … |  |
+| TM-09 | Sicherheit | 6 | offen | Gespeicherte Totmann-Meldungen (mit letztem Standort und Zeitpunkt) erscheinen im Datenschutzauszug, … |  |
+| FO-01 | Dokumente | 8 | offen | Einsatzkräfte nehmen im Einsatz mit der Kamera des Geräts ein Foto auf (Fenster «Fotos», Knopf «Foto … |  |
+| FO-02 | Dokumente | 8 | offen | Das Gerät verkleinert das Foto vor dem Senden (Standard: längste Seite 1600 Pixel, JPEG-Qualität 75 %) und … |  |
+| FO-03 | Dokumente | 8 | offen | Ohne Verbindung wartet das Foto auf dem Gerät und wird nachgesendet, sobald die Verbindung zurück ist; als … |  |
+| FO-04 | Dokumente | 8 | offen | Die Fotos erscheinen als Kartenebene «Fotos» (Vorschaubild mit Blickkegel, Popup, im Fenster «Ansicht» … |  |
+| FO-05 | Dokumente | 8 | offen | Die Grossansicht erlaubt Blättern, «Auf der Karte», Navigieren zum Aufnahmeort, Speichern, Bemerkung … |  |
+| FO-06 | Dokumente | 8 | offen | Sichtbar sind die Fotos für aktive Teilnehmende und die Einsatzleitung; nie in der öffentlichen Ansicht … |  |
+| FO-07 | Dokumente | 8 | offen | Die Bilder liegen nur auf dem Server, nicht im Webroot, und sind nur über die API mit Anmeldung abrufbar |  |
+| FO-08 | Dokumente | 8 | offen | Verwaltung → Funktionen → «Fotos» (Recht «Funktionen»): Speicher je Einsatz (Standard 200 MB), Bildgrösse … |  |
+| FO-09 | Dokumente | 8 | offen | Das Lagebild (PDF) kann ausgewählte Fotos mit Zeit, Person (nicht bei anonymer Ausgabe), Standort, … |  |
+| FO-10 | Dokumente | 8 | offen | Datenschutz: Fotos mit Standort sind Personendaten und können Dritte zeigen. Sie werden mit dem Einsatz … |  |
+| FO-11 | Dokumente | 8 | offen | Funktion «Fotos mit Standort» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus … |  |
+| ER-01 | Kommunikation | 7 | offen | Jede native App (Android, iOS; Browser werden nicht verfolgt) meldet beim Start und bei Änderungen seinen … |  |
+| ER-02 | Kommunikation | 7 | offen | Der Server bewertet jedes Gerät mit einer Ampel (erreichbar, eingeschränkt, nicht erreichbar) samt … |  |
+| ER-03 | Kommunikation | 7 | offen | Stiller Test: In einstellbarem Abstand (Standard alle 7 Tage, ein-/ausschaltbar) sendet der Server ohne … |  |
+| ER-04 | Kommunikation | 7 | offen | Verwaltung → Personen → «Erreichbarkeit» (eigenes Recht «Erreichbarkeit der Geräte prüfen»): Zählung nach … |  |
+| ER-05 | Kommunikation | 7 | offen | Optionaler regelmässiger Probealarm: sichtbarer Testalarm (wie der persönliche Testalarm, EI-42) mit … |  |
+| ER-06 | Kommunikation | 7 | offen | Ohne Cron: Fälligkeiten prüft der Server bei angemeldeten Aufrufen; mehrere gleichzeitige Anfragen lösen … |  |
+| ER-07 | Kommunikation | 7 | offen | «Meine Einsätze» zeigt der Person einen Hinweis mit Gründen, wenn eigene Apps nicht oder nur eingeschränkt … |  |
+| ER-08 | Kommunikation | 7 | offen | Datenschutz: Der Gerätezustand ist Personendaten; er ist in Datenauskunft und Löschung enthalten, entfällt … |  |
+| ER-09 | Kommunikation | 7 | offen | Grenze: Der Probealarm wird nicht je Person quittiert; Browser werden nicht verfolgt |  |
+| ER-10 | Kommunikation | 7 | offen | Stiller Test der Partnerorganisationen (#60): Einmal am Tag (ein-/ausschaltbar, Standard ein) prüft der … |  |
+| FS-01 | Plattform | 1 | offen | Alle Seiten der Web-Oberfläche (Einsatz-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, … |  |
+| FS-02 | Plattform | 1 | offen | Jede Person wählt das Farbschema je Gerät und Browser: «Automatisch (wie Gerät)» (Standard), «Dunkel» oder … |  |
+| FS-03 | Plattform | 1 | offen | Bei «Automatisch» folgt die Oberfläche der Geräteeinstellung auch während der Anzeige; die Farbe der … |  |
+| FS-04 | Plattform | 1 | offen | Kartensymbole, Kartenbeschriftungen und das Profil der Fliessgeschwindigkeit bleiben in beiden Schemata … |  |
+| FS-05 | Plattform | 1 | offen | Grenze: Die native App (Flutter) hat keine eigene Wahl hell/dunkel (folgt dem Gerät; Nachtmodus siehe … |  |
+| FS-06 | Plattform | 1 | offen | Nachtmodus (rot): Zusätzlich zu hell und dunkel gibt es ein rotes Schema, in dem die ganze Oberfläche samt … |  |
+| FS-07 | Plattform | 1 | offen | Handschuhmodus: Je Gerät lassen sich Knöpfe, Listenzeilen, Auswahlfelder, Kontrollkästchen, Kartenknöpfe … |  |
+| FS-08 | Plattform | 1 | offen | Bildschirm wach halten: Je Gerät lässt sich einschalten, dass der Bildschirm nicht abdunkelt, solange ein … |  |
+| FS-09 | Plattform | 1 | offen | Nachtmodus, Handschuhmodus und Wachhalten gibt es auch in der nativen App (Einstellungen, Abschnitt … |  |
+| FS-10 | Plattform | 1 | offen | Grenze: Grosse Kacheln für SOS, Wasserzeit und Nachricht im Handschuhmodus sind nicht umgesetzt |  |
+| ST-01 | Einsatz | 4 | offen | Funktion «Statusmeldungen und Eintreffzeit der Einsatzkräfte», je Einsatztyp ein-/ausschaltbar. Jede … |  |
+| ST-02 | Einsatz | 4 | offen | Globale Statusliste in der Verwaltung (Einsatz → «Status»): Name, Farbe, Reihenfolge, «zählt als … |  |
+| ST-03 | Einsatz | 4 | offen | Jede Einrückoption erhält ein Ziel (PLS, Posten gemäss geladenem Einsatzkonzept, fester Standort, kein … |  |
+| ST-04 | Einsatz | 4 | offen | Automatik anhand des Standorts, serverseitig (Web, native App und Hintergrundstandort wirken gleich): … |  |
+| ST-05 | Einsatz | 4 | offen | Eintreffzeit: Luftlinie zum Ziel mal Umwegfaktor (Vorgabe 1.4) geteilt durch die geglättete … |  |
+| ST-06 | Einsatz | 4 | offen | Status setzen: die Person selbst, die Einsatzleitung für andere und die Automatik; das Log nennt, wer bzw. … |  |
+| ST-07 | Einsatz | 4 | offen | «Im Wasser» ist in beide Richtungen mit der Wasserzeit gekoppelt; nach dem Ende gilt wieder der Status … |  |
+| ST-08 | Einsatz | 4 | offen | Ziel: Die Einsatzleitung kann einer Person jederzeit ein neues Ziel geben (PLS, Posten, Markierung, fester … |  |
+| ST-09 | Einsatz | 4 | offen | Warnung «Unterwegs / Ziel unbekannt», je Einsatztyp einschaltbar: Entfernt sich jemand vor Ort mehr als … |  |
+| ST-10 | Einsatz | 4 | offen | Anzeige: Karte «Mein Status» mit Statusknöpfen, Eintreffzeit, «Zum Ziel» und «Ziel entfernen»; Fenster … |  |
+| ST-11 | Einsatz | 4 | offen | Auswertung: Replay zeigt den Status je Person, das AAR den Abschnitt «Statusverlauf», die Statistik pro … |  |
+| ST-12 | Einsatz | 4 | offen | Datenschutz: Status, Ziel und Verlauf sind Personendaten und in Datenauskunft, Löschung und Anonymisierung … |  |
+| ST-13 | Einsatz | 4 | offen | Grenze: Keine Benachrichtigung beim Eintreffen; externe Einsatzkräfte ohne Status |  |

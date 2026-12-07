@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="NetArchTest.Rules" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Die API referenziert alle Module; so liegen alle Assemblies im Ausgabeordner der Tests -->
+    <ProjectReference Include="..\..\src\Swiftwater.Api\Swiftwater.Api.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,59 @@
+# Betrieb
+
+## Testsystem auf Azure
+
+Ressourcen und Kosten nach [ADR 0013](adr/0013-kostenrahmen-testsystem.md), beschrieben in `deploy/azure/main.bicep`:
+
+| Ressource | Stufe 1 | Stufe 2 |
+|---|---|---|
+| App Service Plan (Linux) | F1 | B1 |
+| App Service `swr-test-api-…` (.NET 10) | ✔ | ✔, «Always On» |
+| Azure SQL `swiftwater` | Gratisangebot Serverless, pausiert bei Erschöpfung | Basic 5 DTU |
+| Static Web App `swr-test-web` (Westeuropa) | Free | Free |
+| Storage Account (Blob, Container `dateien`) | Standard LRS | Standard LRS |
+| Log Analytics und Application Insights | Tageslimit 1 GB | Tageslimit 1 GB |
+| Budget-Warnung | 10 CHF | 30 CHF |
+
+Sicherheit: Die Datenbank kennt nur Anmeldungen über Entra ID (keine SQL-Passwörter); die API meldet sich mit ihrer verwalteten Identität an. Der Storage Account erlaubt keinen Zugriff mit Schlüsseln; die API hat die Rolle «Storage Blob Data Contributor».
+
+### Azure einrichten (einmalig, durch den Auftraggeber)
+1. **Ressourcengruppe** in Switzerland North anlegen, z. B. `swr-test`.
+2. **Entra-ID-Gruppe** für die Administration der Datenbank anlegen (z. B. `swr-sql-admins`), sich selbst aufnehmen. Anzeigename und Objekt-ID notieren.
+3. **App-Registrierung** für GitHub Actions anlegen (`swr-github`), dann unter «Zertifikate & Geheimnisse» → «Verbundanmeldeinformationen» → «GitHub Actions»:
+   - Organisation `ELSSwift`, Repository `SwiftwaterRescue`, Entität «Branch», Name `main`.
+4. Der App-Registrierung auf der Ressourcengruppe die Rollen **Mitwirkender** und **Administrator für Benutzerzugriff** geben (die zweite braucht Bicep für die Rollenzuweisung Blob Storage). Für die Budget-Warnung zusätzlich **Mitwirkender für Kostenverwaltung**.
+5. Im GitHub-Repository unter «Settings» → «Secrets and variables» → «Actions» → **Variables** eintragen:
+
+| Variable | Wert |
+|---|---|
+| `AZURE_CLIENT_ID` | Anwendungs-ID der App-Registrierung |
+| `AZURE_TENANT_ID` | Verzeichnis-ID |
+| `AZURE_SUBSCRIPTION_ID` | Abonnement-ID |
+| `AZURE_RESOURCE_GROUP` | `swr-test` |
+| `SWR_SQL_ADMIN_NAME` | Anzeigename der Gruppe aus Schritt 2 |
+| `SWR_SQL_ADMIN_OBJEKT_ID` | Objekt-ID der Gruppe |
+| `SWR_KOSTENSTUFE` | `1` (später `2`) |
+| `SWR_BUDGET_EMAIL` | E-Mail-Adresse für die Budget-Warnung |
+
+   Es sind **Variablen**, keine Geheimnisse: Dank OIDC gibt es kein Passwort. Bewusst keine GitHub-«Environments», weil diese in privaten Repositories ohne bezahlten GitHub-Plan nicht verfügbar sind.
+
+6. Workflow **«Azure Testsystem»** von Hand starten (Actions → Run workflow). Ohne `AZURE_CLIENT_ID` wird er übersprungen.
+7. Nach dem ersten Lauf (ab Etappe 1 nötig) in der Datenbank als Mitglied der Admin-Gruppe ausführen, damit die API zugreifen darf:
+   ```sql
+   CREATE USER [swr-test-api-<kennung>] FROM EXTERNAL PROVIDER;
+   ALTER ROLE db_datareader ADD MEMBER [swr-test-api-<kennung>];
+   ALTER ROLE db_datawriter ADD MEMBER [swr-test-api-<kennung>];
+   ALTER ROLE db_ddladmin  ADD MEMBER [swr-test-api-<kennung>];
+   ```
+8. Im Azure-Portal bei der Datenbank prüfen, dass beim Gratisangebot «Datenbank bis Monatsende pausieren» gewählt ist (Bicep setzt es, ADR 0013 verlangt es ausdrücklich).
+
+### Wechsel auf Stufe 2
+Variable `SWR_KOSTENSTUFE` auf `2` setzen und den Workflow mit «Nur Bicep» starten. Der Wechsel der Datenbank von Serverless auf Basic dauert einige Minuten.
+
+## On-Premise auf Windows/IIS
+Paket aus dem CI (Artefakt «iis-paket») oder lokal mit `deploy/iis/paket.ps1`; Installation in [deploy/iis/INSTALLATION.md](../deploy/iis/INSTALLATION.md).
+
+## Prüfadressen
+- `/api/health` – Zustand (für Azure Health Check und Überwachung)
+- `/api/plattform/systeminfo` – Version, Umgebung, Sprachen
+- `/api/openapi/v1.json` – API-Vertrag

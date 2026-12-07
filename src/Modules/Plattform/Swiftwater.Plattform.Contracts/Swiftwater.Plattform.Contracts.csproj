@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Öffentliche Schnittstelle des Moduls für andere Module und die API (nur DTOs und Schnittstellen) -->
+</Project>

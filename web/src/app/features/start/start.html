@@ -1,0 +1,24 @@
+<main *transloco="let t" class="start">
+  <header>
+    <h1>{{ t('allgemein.anwendung') }}</h1>
+    <sw-sprachwahl />
+  </header>
+
+  <p>{{ t('start.einleitung') }}</p>
+
+  <section class="karte" aria-live="polite">
+    <h2>{{ t('start.system') }}</h2>
+    @if (info.isLoading()) {
+      <p>{{ t('allgemein.laedt') }}</p>
+    } @else if (info.error()) {
+      <p class="fehler" data-test="api-fehler">{{ t('start.api_nicht_erreichbar') }}</p>
+    } @else if (info.hasValue()) {
+      <dl data-test="systeminfo">
+        <dt>{{ t('start.version') }}</dt>
+        <dd>{{ info.value().version }}</dd>
+        <dt>{{ t('start.umgebung') }}</dt>
+        <dd translate="no">{{ info.value().umgebung }}</dd>
+      </dl>
+    }
+  </section>
+</main>
