@@ -62,8 +62,8 @@ Paket aus dem CI (Artefakt «iis-paket») oder lokal mit `deploy/iis/paket.ps1`;
 ### Lokales DEV-Environment (IIS)
 Für Tests auf dem eigenen Rechner liefert `deploy/iis/dev/deploy-dev.ps1` gepushte Stände in den lokalen IIS aus, je Stand eine Site mit eigenem App-Pool unter `C:\inetpub\swiftwaterdotnet\<stand>` und mit der Umgebung «Dev». Einmalig vorher als Administrator `deploy/iis/dev/einrichten.ps1` ausführen: Es aktiviert die Windows-Features und prüft das .NET 10 Hosting Bundle.
 - `deploy-dev.ps1 -Testbase`: origin/main auf `http://localhost:8090`
-- `deploy-dev.ps1 -Pr <n>`: PR n auf `http://localhost:<9000+n>`
-- `deploy-dev.ps1 -All`: testbase und alle offenen PRs; `-Entfernen` löscht Site, App-Pool, Ordner und Datenbank eines Stands
+- `deploy-dev.ps1 -Pr <n>`: PR n auf `http://localhost:<9000+n>`; mehrere PRs als `-Pr 11,13`. Belegt ein anderes Programm den Port, bricht das Skript mit dessen Namen ab (dann `-PrBasisPort` anders wählen)
+- `deploy-dev.ps1 -All`: testbase und alle offenen PRs; `-Entfernen` hält den App-Pool an und löscht Site, App-Pool, Ordner, Datenbank und SQL-Anmeldung eines Stands
 - Datenbank: je Stand `SwiftwaterDev_<stand>` auf dem lokalen SQL Server (`-SqlServer`, Standard `localhost`, für Express `localhost\SQLEXPRESS`), Anmeldung mit dem Konto des App-Pools. Das Skript gibt diesem mit `sqlcmd` die Serverrolle `dbcreator`; die Anwendung legt die Datenbank beim ersten Start an. Start-Mandant `dev`.
 - Ein PR ohne eigene Datenbank startet mit einer Kopie der testbase-Datenbank (Sicherung und Wiederherstellung auf demselben Server); bestehende PR-Datenbanken bleiben unberührt.
 - Lokale Einstellungen in `deploy/iis/dev/dev.local.json` (Vorlage `dev.example.json`, nie einchecken, per `.gitignore` ausgeschlossen): `SqlServer`, `DatenbankPraefix`, `Umgebung`, Ports, `StartMandanten`, `PrDatenbankAusTestbase` und unter `Umgebungsvariablen` beliebige weitere Einstellungen der Anwendung (z. B. `"Datenbank__MigrationenBeimStart": "true"`). Sie gelten für testbase und alle PR-Installationen; Werte auf der Befehlszeile gehen vor.

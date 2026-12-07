@@ -24,13 +24,15 @@
 .EXAMPLE
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Testbase        # origin/main
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12           # PR 12
+  powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 11,13        # PR 11 und PR 13
   powershell -File deploy\iis\dev\deploy-dev.ps1 -All             # testbase und alle offenen PRs
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12 -Entfernen   # Site, App-Pool, Ordner und Datenbank von PR 12 löschen
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12 -SqlServer 'localhost\SQLEXPRESS'
 #>
 [CmdletBinding()]
 param(
-  [int[]] $Pr,
+  # Text statt [int[]]: Über powershell -File käme «-Pr 11,13» sonst als 1113 an (Komma als Tausendertrennzeichen)
+  [string[]] $Pr,
   [switch] $All,
   [switch] $Testbase,
   [switch] $Entfernen,
@@ -45,6 +47,11 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+# PR-Nummern: «11,13», «11 13» oder mehrere Werte
+$Pr = @($Pr | ForEach-Object { "$_" -split '[,;\s]+' } | Where-Object { $_ } | ForEach-Object {
+    if ($_ -notmatch '^\d+$') { throw "Ungültige PR-Nummer: $_" }
+    [int]$_
+  })
 function Check($was) { if ($LASTEXITCODE -ne 0) { throw "$was fehlgeschlagen (Exit-Code $LASTEXITCODE)" } }
 
 # Lokale Einstellungen: Werte aus der Datei, ausser sie wurden auf der Befehlszeile angegeben
@@ -87,6 +94,18 @@ function Get-SwVersion($ref) {
   return '0.1.0'
 }
 
+# Port für eine neue Site: weder von einer anderen Site noch von einem Programm ausserhalb von IIS belegt
+# (z. B. Hersteller-Dienste auf 127.0.0.1). Nur vor dem Anlegen prüfen: Danach lauscht die eigene Site dort.
+function Assert-PortFrei($port) {
+  $belegt = Get-WebBinding | Where-Object { $_.bindingInformation -match ":$port`:" }
+  if ($belegt) { throw "Port $port ist schon von einer anderen Site belegt." }
+  $lauscher = Get-NetTCPConnection -State Listen -LocalPort $port -ErrorAction SilentlyContinue | Select-Object -First 1
+  if ($lauscher) {
+    $programm = (Get-Process -Id $lauscher.OwningProcess -ErrorAction SilentlyContinue).ProcessName
+    throw "Port $port ist von einem anderen Programm belegt ($programm, Prozess $($lauscher.OwningProcess)). Anderen Port mit -PrBasisPort bzw. -BasisPort wählen."
+  }
+}
+
 function Install-Site($name, $port, $ordner) {
   $pool = "SwiftwaterNET-$name"
   if (-not (Test-Path "IIS:\AppPools\$pool")) {
@@ -98,8 +117,7 @@ function Install-Site($name, $port, $ordner) {
   Set-ItemProperty "IIS:\AppPools\$pool" -Name processModel.idleTimeout -Value ([TimeSpan]::Zero)
 
   if (-not (Test-Path "IIS:\Sites\$pool")) {
-    $belegt = Get-WebBinding | Where-Object { $_.bindingInformation -match ":$port`:" }
-    if ($belegt) { throw "Port $port ist schon von einer anderen Site belegt." }
+    Assert-PortFrei $port
     Write-Host "   Site $pool auf Port $port anlegen"
     New-Website -Name $pool -Port $port -PhysicalPath $ordner -ApplicationPool $pool | Out-Null
   }
@@ -191,19 +209,61 @@ function Grant-Datenbank($pool) {
   [void](Invoke-Sql $sql "Anmeldung für $login")
 }
 
+# Hält den App-Pool an und wartet, bis seine Worker-Prozesse beendet sind: Erst dann sind die DLLs im Ordner frei.
+function Stop-Pool($pool) {
+  $prozesse = @(Get-CimInstance Win32_Process -Filter "Name = 'w3wp.exe'" |
+      Where-Object { $_.CommandLine -match "-ap `"$([regex]::Escape($pool))`"" } |
+      ForEach-Object { $_.ProcessId })
+  if ((Get-WebAppPoolState -Name $pool).Value -ne 'Stopped') { Stop-WebAppPool -Name $pool }
+  foreach ($id in $prozesse) {
+    $p = Get-Process -Id $id -ErrorAction SilentlyContinue
+    if ($p -and -not $p.WaitForExit(30000)) {
+      Write-Warning "   Worker-Prozess $id von $pool endet nicht, wird beendet"
+      Stop-Process -Id $id -Force -ErrorAction SilentlyContinue
+    }
+  }
+}
+
+# Löscht einen Ordner; wiederholt kurz, solange Dateien noch gesperrt sind. Gibt $true zurück, wenn er weg ist.
+function Remove-Ordner($ordner) {
+  for ($versuch = 1; $versuch -le 5; $versuch++) {
+    try {
+      Remove-Item $ordner -Recurse -Force -ErrorAction Stop
+      return $true
+    } catch {
+      if ($versuch -eq 5) { Write-Warning "   Ordner $ordner nicht gelöscht: $($_.Exception.Message)"; return $false }
+      Start-Sleep -Seconds 2
+    }
+  }
+}
+
+# Entfernt Site, App-Pool, Ordner, Datenbank und SQL-Anmeldung eines Stands. Schlägt ein Schritt fehl,
+# laufen die übrigen trotzdem; am Ende eine Warnung mit dem, was liegen blieb.
 function Remove-Stand($name) {
+  Write-Host "=== $name entfernen"
   $pool = "SwiftwaterNET-$name"
+  $offen = @()
+  if (Test-Path "IIS:\AppPools\$pool") { Stop-Pool $pool }
   if (Test-Path "IIS:\Sites\$pool") { Remove-Website -Name $pool }
   if (Test-Path "IIS:\AppPools\$pool") { Remove-WebAppPool -Name $pool }
   $ordner = Join-Path $Root $name
-  if (Test-Path $ordner) { Remove-Item $ordner -Recurse -Force }
+  if ((Test-Path $ordner) -and -not (Remove-Ordner $ordner)) { $offen += "Ordner $ordner" }
+  # Erst die Datenbank (ihr Besitzer ist die Anmeldung des App-Pools), dann die Anmeldung
   $db = Get-Datenbank $name
-  [void](Invoke-Sql "IF DB_ID(N'$db') IS NOT NULL BEGIN ALTER DATABASE [$db] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$db]; END" "Löschen der Datenbank $db")
-  Write-Host "$name entfernt"
+  if (-not (Invoke-Sql "IF DB_ID(N'$db') IS NOT NULL BEGIN ALTER DATABASE [$db] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$db]; END" "Löschen der Datenbank $db")) {
+    $offen += "Datenbank $db"
+  }
+  $login = "IIS AppPool\$pool"
+  if (-not (Invoke-Sql "IF SUSER_ID(N'$login') IS NOT NULL DROP LOGIN [$login];" "Löschen der Anmeldung $login")) {
+    $offen += "Anmeldung $login"
+  }
+  if ($offen) { Write-Warning "$name nur teilweise entfernt, übrig: $($offen -join ', ')" } else { Write-Host "   $name entfernt" }
 }
 
 function Deploy-Stand($name, $ref, $port) {
   Write-Host "=== $name ($ref) -> http://localhost:$port"
+  # Vor dem Bauen, damit ein belegter Port nicht erst nach Minuten auffällt
+  if (-not (Test-Path "IIS:\Sites\SwiftwaterNET-$name")) { Assert-PortFrei $port }
   $sha = (git -C $repo rev-parse --short $ref).Trim(); Check "rev-parse $ref"
   $version = Get-SwVersion $ref
   $tmp = Join-Path $env:TEMP "swr-dev-$name"
