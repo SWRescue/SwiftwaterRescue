@@ -23,7 +23,18 @@ Es enthält die API und die Weboberfläche (`wwwroot`) in einer Site.
    - Leerlauf-Timeout: **0**
 3. Eine **Site** auf den Ordner mit diesem App-Pool anlegen, HTTPS-Bindung mit Zertifikat. Bei der Site **Vorabladen aktiviert = True**.
 4. Dem App-Pool-Konto (`IIS AppPool\<Name>`) Leserechte auf den Ordner geben.
-5. `appsettings.Production.example.json` nach `appsettings.Production.json` kopieren, die Verbindung zur Datenbank und unter `Plattform:StartMandanten` die eigene Organisation eintragen (Kennung: Kleinbuchstaben, Ziffern, Bindestrich).
+5. `appsettings.Production.example.json` nach `appsettings.Production.json` kopieren und ausfüllen (Bedeutung der Einstellungen in `docs/BETRIEB.md`, Abschnitt «Konten und Anmeldung»):
+   - `ConnectionStrings:System`: Verbindung zur Datenbank.
+   - `Identitaet:Token:Schluessel`: eigener zufälliger Schlüssel, mind. 32 Zeichen (PowerShell: `[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(48))`). Leer gelassen entsteht bei jedem Start ein neuer.
+   - `Identitaet:WebAdresse`: öffentliche Adresse der Site (für «Passwort vergessen»).
+   - `Identitaet:StartKonten`: erstes Konto der Plattform-Administration mit vorläufigem Passwort (ohne Passwort wird es nicht angelegt).
+   - `Mail:Smtp`: Mailserver für «Passwort vergessen» (optional).
+6. Die Datei enthält Geheimnisse: Leserechte nur für Administratoren und das App-Pool-Konto.
+
+## Erste Anmeldung
+1. Mit dem Konto aus `Identitaet:StartKonten` anmelden und ein eigenes Passwort setzen.
+2. Auf der Seite «Plattform» die eigene Organisation anlegen (Kennung: Kleinbuchstaben, Ziffern, Bindestrich) und sich bzw. eine andere Person als Systemadministration ernennen.
+3. Den Eintrag `Identitaet:StartKonten` aus `appsettings.Production.json` entfernen (er legt nur fehlende Konten an, ändert aber nichts).
 
 ## Prüfen
 - `https://<adresse>/api/health/bereit` antwortet mit `Healthy` (Prozess und Datenbank).

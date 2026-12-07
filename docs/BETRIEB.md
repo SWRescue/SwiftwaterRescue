@@ -47,6 +47,12 @@ Sicherheit: Die Datenbank kennt nur Anmeldungen über Entra ID (keine SQL-Passw�
    ```
 8. Im Azure-Portal bei der Datenbank prüfen, dass beim Gratisangebot «Datenbank bis Monatsende pausieren» gewählt ist (Bicep setzt es, ADR 0013 verlangt es ausdrücklich).
 
+9. **Erstes Konto**: Im Azure-Portal beim App Service unter «Umgebungsvariablen» einmalig eintragen und speichern (die App startet neu):
+   - `Identitaet__StartKonten__0__Anmeldename`, `…__Name`, `…__Passwort` (vorläufig), `…__PlattformAdministrator` = `true`
+   - Nach der ersten Anmeldung ein eigenes Passwort setzen und die Einträge wieder löschen. Bicep überschreibt die App-Einstellungen beim nächsten Lauf ohnehin.
+   - Ohne `Identitaet__Token__Schluessel` erzeugt die API je Start einen Schlüssel; das reicht für das Testsystem mit einer Instanz.
+   - Für «Passwort vergessen» zusätzlich `Mail__Smtp__Host`, `…__Benutzer`, `…__Passwort`, `…__Absender` (sonst schickt die API keine E-Mails).
+
 ### Wechsel auf Stufe 2
 Variable `SWR_KOSTENSTUFE` auf `2` setzen und den Workflow mit «Nur Bicep» starten. Der Wechsel der Datenbank von Serverless auf Basic dauert einige Minuten.
 
@@ -67,8 +73,24 @@ Beide Skripte brauchen Administratorrechte. Sperrt der IIS die Abschnitte `handl
 ## Datenbank und Mandanten
 - Verbindung `ConnectionStrings:System` (Azure: von Bicep gesetzt; IIS: `appsettings.Production.json`; DEV: vom Skript gesetzt).
 - Beim Start wendet die API die Migrationen an (abschaltbar mit `Datenbank:MigrationenBeimStart=false`). Das Konto braucht dafür das Recht, Schemas und Tabellen anzulegen.
-- Mandanten entstehen vorerst über die Konfiguration `Plattform:StartMandanten` (Liste mit `Kennung` und `Name`, auf Azure als App-Einstellungen `Plattform__StartMandanten__0__Kennung` usw.). Bestehende Mandanten bleiben unverändert.
+- Organisationen (Mandanten) legt die **Plattform-Administration** auf der Seite «Plattform» an und ernennt dort ihre Systemadministration. Zum Entwickeln und Testen gibt es zusätzlich `Plattform:StartMandanten` (Liste mit `Kennung` und `Name`); bestehende Mandanten bleiben unverändert.
 - Eigene Datenbank eines Mandanten: Verbindung unter einem eigenen Namen in `ConnectionStrings` hinterlegen und den Namen beim Mandanten eintragen (Werkzeug folgt mit der Verwaltung der Plattform).
+
+## Konten und Anmeldung
+Einstellungen (IIS: `appsettings.Production.json`; Azure: App-Einstellungen mit `__` statt `:`):
+
+| Einstellung | Bedeutung |
+|---|---|
+| `Identitaet:StartKonten` | Konten, die beim Start angelegt werden, falls es sie nicht gibt: `Anmeldename`, `Name`, `Email`, `Passwort` (vorläufig), `PlattformAdministrator`, `Systemadministrator` (Liste von Kennungen), `PasswortWechselNoetig` (Standard ja). Für die **erste Plattform-Administration** einer neuen Installation; das Passwort nach der ersten Anmeldung ändern und den Eintrag danach entfernen. |
+| `Identitaet:Token:Schluessel` | Geheimer Schlüssel der Zugriffstoken, mind. 32 zufällige Zeichen (z. B. `openssl rand -base64 48`). Fehlt er, entsteht je Start ein neuer (nur bei einer Instanz zulässig; Clients erneuern ihr Token selbst). Auf Azure im Key Vault bzw. als App-Einstellung, nie im Repository. |
+| `Identitaet:WebAdresse` | Öffentliche Adresse der Weboberfläche, z. B. `https://swiftwater.example.ch`. Nötig für die Links in «Passwort vergessen»; fehlt sie, verschickt die API keine Links. |
+| `Identitaet:Plattformname` | Name in E-Mails und in der Authenticator-App (Standard «Swiftwater Rescue»). |
+| `Mail:Smtp:Host`, `Port` (587), `Ssl` (ja, STARTTLS), `Benutzer`, `Passwort`, `Absender` | Versand von E-Mails. Ohne `Host` verschickt die API nichts und schreibt eine Warnung ins Log. |
+
+- Sitzungen: im Browser 90 Tage, in der App 180 Tage ohne Nutzung gültig; Zugriffstoken 15 Minuten.
+- Bremsen: 5 Fehlversuche je Konto, 30 je IP-Adresse innert 15 Minuten. Die Bremse je IP-Adresse und laufende Zwei-Faktor-Anmeldungen liegen im Speicher der Instanz: Mehrere Instanzen brauchen Sticky Sessions (ADR 0016).
+- Hinter einem Reverse Proxy muss die API die Adresse des Clients aus `X-Forwarded-For` übernehmen (`ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, auf Azure von Bicep gesetzt). IIS mit dem ASP.NET Core Module braucht das nicht.
+- Kann sich niemand mehr anmelden (z. B. Passwort der Plattform-Administration verloren): `Identitaet:StartKonten` mit einem **neuen** Anmeldenamen eintragen und die Anwendung neu starten.
 
 ## Prüfadressen
 - `/api/health` – Zustand des Prozesses, ohne Datenbank (für Azure Health Check und Überwachung)

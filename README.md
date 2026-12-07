@@ -5,7 +5,9 @@ Plattform für Einsatzgruppen der Wasserrettung: Alarmierung, Koordination und L
 ## Stand
 **Etappe 0 – Grundgerüst**: Lösungsstruktur, Muster eines Moduls (`Plattform`), Architektur- und Integrationstests, Angular-Hülle mit Übersetzung, CI, Azure-Umgebung (Bicep) und IIS-Paket. 
 
-**Etappe 1 – Plattform und Identität** (in Arbeit, Plan in [docs/etappen/etappe-1.md](docs/etappen/etappe-1.md)): Datenbank, Mandanten-Katalog und Mandantentrennung.
+**Etappe 1 – Plattform und Identität** (umgesetzt, Abnahme offen; [docs/etappen/etappe-1.md](docs/etappen/etappe-1.md)): Datenbank und Mandantentrennung, Konten mit Anmeldung, Sitzungen je Gerät, Passwort und Zwei-Faktor-Anmeldung, Benutzerrollen und Rechte, Plattform-Administration, Weboberfläche dazu.
+
+Übersicht aller Etappen in [docs/etappen/README.md](docs/etappen/README.md).
 
 Fortschritt je Anforderung in [docs/PARITAET.md](docs/PARITAET.md).
 
