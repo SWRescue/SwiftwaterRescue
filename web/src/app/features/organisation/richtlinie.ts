@@ -14,72 +14,75 @@ import { richtlinieSpeichern } from '../../core/api/generiert/fn/organisation/ri
 import { RichtlinieDto } from '../../core/api/generiert/models/richtlinie-dto';
 import { fehlerSchluessel } from '../../core/fehler';
 import { OrganisationKontext } from './organisation-kontext';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Passwortregeln und Pflicht zum zweiten Faktor der Organisation (KO-08, KO-12). */
 @Component({
   selector: 'sw-richtlinie',
-  imports: [TranslocoDirective, FormsModule],
+  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
   template: `
-    <form *transloco="let t" class="karte" (ngSubmit)="speichern()" data-test="richtlinie">
-      <h2>{{ t('organisation.richtlinie') }}</h2>
-      @if (entwurf(); as r) {
-        <label class="feld">
-          {{ t('richtlinie.min_laenge') }}
-          <input
-            name="minLaenge"
-            type="number"
-            min="4"
-            max="128"
-            [(ngModel)]="r.minLaenge"
-            required
-          />
-        </label>
-        <label class="feld">
-          {{ t('richtlinie.zeichenarten') }}
-          <select name="zeichenarten" [(ngModel)]="r.zeichenarten">
-            @for (anzahl of [0, 1, 2, 3, 4]; track anzahl) {
-              <option [ngValue]="anzahl">
-                {{ anzahl === 0 ? t('richtlinie.keine_vorgabe') : anzahl }}
-              </option>
-            }
-          </select>
-        </label>
-        <label class="feld zeile">
-          <input name="nichtBenutzername" type="checkbox" [(ngModel)]="r.nichtBenutzername" />
-          {{ t('richtlinie.nicht_benutzername') }}
-        </label>
-        <label class="feld zeile">
-          <input name="keinHaeufiges" type="checkbox" [(ngModel)]="r.keinHaeufiges" />
-          {{ t('richtlinie.kein_haeufiges') }}
-        </label>
-        <label class="feld zeile">
-          <input name="beiAnmeldungPruefen" type="checkbox" [(ngModel)]="r.beiAnmeldungPruefen" />
-          {{ t('richtlinie.bei_anmeldung_pruefen') }}
-        </label>
-        <label class="feld">
-          {{ t('richtlinie.verbotene_begriffe') }}
-          <textarea name="begriffe" rows="4" [(ngModel)]="begriffe" translate="no"></textarea>
-          <span class="hinweis">{{ t('richtlinie.verbotene_begriffe_hinweis') }}</span>
-        </label>
-        <label class="feld zeile">
-          <input name="zweiFaktorVerlangt" type="checkbox" [(ngModel)]="r.zweiFaktorVerlangt" />
-          {{ t('richtlinie.zwei_faktor_verlangt') }}
-        </label>
-        <p class="hinweis">{{ t('richtlinie.zwei_faktor_hinweis') }}</p>
-        <button class="haupt" type="submit" [disabled]="laeuft()">
-          {{ t('allgemein.speichern') }}
-        </button>
-      } @else if (richtlinie.error()) {
-        <p class="fehler" role="alert">{{ t(fehler(richtlinie.error())) }}</p>
-      } @else {
-        <p>{{ t('allgemein.laedt') }}</p>
-      }
-      @if (meldung(); as meldung) {
-        <p [class]="meldung.fehler ? 'fehler' : 'erfolg'" role="status" data-test="meldung">
-          {{ t(meldung.text) }}
-        </p>
-      }
-    </form>
+    <sw-karte *transloco="let t" [titel]="t('organisation.richtlinie')">
+      <form (ngSubmit)="speichern()" data-test="richtlinie">
+        @if (entwurf(); as r) {
+          <label class="feld">
+            {{ t('richtlinie.min_laenge') }}
+            <input
+              name="minLaenge"
+              type="number"
+              min="4"
+              max="128"
+              [(ngModel)]="r.minLaenge"
+              required
+            />
+          </label>
+          <label class="feld">
+            {{ t('richtlinie.zeichenarten') }}
+            <select name="zeichenarten" [(ngModel)]="r.zeichenarten">
+              @for (anzahl of [0, 1, 2, 3, 4]; track anzahl) {
+                <option [ngValue]="anzahl">
+                  {{ anzahl === 0 ? t('richtlinie.keine_vorgabe') : anzahl }}
+                </option>
+              }
+            </select>
+          </label>
+          <label class="feld zeile">
+            <input name="nichtBenutzername" type="checkbox" [(ngModel)]="r.nichtBenutzername" />
+            {{ t('richtlinie.nicht_benutzername') }}
+          </label>
+          <label class="feld zeile">
+            <input name="keinHaeufiges" type="checkbox" [(ngModel)]="r.keinHaeufiges" />
+            {{ t('richtlinie.kein_haeufiges') }}
+          </label>
+          <label class="feld zeile">
+            <input name="beiAnmeldungPruefen" type="checkbox" [(ngModel)]="r.beiAnmeldungPruefen" />
+            {{ t('richtlinie.bei_anmeldung_pruefen') }}
+          </label>
+          <label class="feld">
+            {{ t('richtlinie.verbotene_begriffe') }}
+            <textarea name="begriffe" rows="4" [(ngModel)]="begriffe" translate="no"></textarea>
+            <span class="hinweis">{{ t('richtlinie.verbotene_begriffe_hinweis') }}</span>
+          </label>
+          <label class="feld zeile">
+            <input name="zweiFaktorVerlangt" type="checkbox" [(ngModel)]="r.zweiFaktorVerlangt" />
+            {{ t('richtlinie.zwei_faktor_verlangt') }}
+          </label>
+          <p class="hinweis">{{ t('richtlinie.zwei_faktor_hinweis') }}</p>
+          <button class="haupt" type="submit" [disabled]="laeuft()">
+            {{ t('allgemein.speichern') }}
+          </button>
+        } @else if (richtlinie.error()) {
+          <sw-meldung>{{ t(fehler(richtlinie.error())) }}</sw-meldung>
+        } @else {
+          <p>{{ t('allgemein.laedt') }}</p>
+        }
+        @if (meldung(); as meldung) {
+          <sw-meldung [art]="meldung.fehler ? 'fehler' : 'erfolg'" data-test="meldung">
+            {{ t(meldung.text) }}
+          </sw-meldung>
+        }
+      </form>
+    </sw-karte>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

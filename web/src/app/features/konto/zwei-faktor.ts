@@ -10,13 +10,15 @@ import { zweiFaktorEinrichten } from '../../core/api/generiert/fn/konto/zwei-fak
 import { ZweiFaktorSchluesselDto } from '../../core/api/generiert/models/zwei-faktor-schluessel-dto';
 import { fehlerSchluessel } from '../../core/fehler';
 import { QrCode } from '../../shared/qr-code';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
 
 type Schritt = 'ruhe' | 'einrichten' | 'scannen' | 'codes' | 'erneuern' | 'ausschalten';
 
 /** Zweiter Faktor mit Authenticator-App (TOTP) und Wiederherstellungscodes (KO-12). */
 @Component({
   selector: 'sw-zwei-faktor',
-  imports: [TranslocoDirective, FormsModule, QrCode],
+  imports: [TranslocoDirective, FormsModule, QrCode, Karte, Meldung],
   templateUrl: './zwei-faktor.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

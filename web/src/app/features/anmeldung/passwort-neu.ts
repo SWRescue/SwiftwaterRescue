@@ -5,19 +5,20 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { passwortNeu } from '../../core/api/generiert/fn/konto/passwort-neu';
 import { fehlerSchluessel } from '../../core/fehler';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Neues Passwort über den Link aus der E-Mail setzen (KO-07). */
 @Component({
   selector: 'sw-passwort-neu',
-  imports: [TranslocoDirective, FormsModule, RouterLink],
+  imports: [TranslocoDirective, FormsModule, RouterLink, Meldung],
   template: `
     <main *transloco="let t" class="seite schmal">
       <h1>{{ t('passwort.neu_titel') }}</h1>
       @if (gesetzt()) {
-        <p class="erfolg" role="status" data-test="gesetzt">{{ t('passwort.neu_gesetzt') }}</p>
+        <sw-meldung art="erfolg" data-test="gesetzt">{{ t('passwort.neu_gesetzt') }}</sw-meldung>
         <a routerLink="/anmelden">{{ t('anmeldung.zur_anmeldung') }}</a>
       } @else if (!token()) {
-        <p class="fehler" role="alert">{{ t('fehler.passwort.link_ungueltig') }}</p>
+        <sw-meldung>{{ t('fehler.passwort.link_ungueltig') }}</sw-meldung>
       } @else {
         <form (ngSubmit)="setzen()">
           <label class="feld">
@@ -47,7 +48,7 @@ import { fehlerSchluessel } from '../../core/fehler';
           </div>
         </form>
         @if (fehler(); as fehler) {
-          <p class="fehler" role="alert" data-test="fehler">{{ t(fehler) }}</p>
+          <sw-meldung data-test="fehler">{{ t(fehler) }}</sw-meldung>
         }
       }
     </main>

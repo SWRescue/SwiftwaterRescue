@@ -2,8 +2,7 @@
   <h1>{{ t('allgemein.anwendung') }}</h1>
 
   @if (sitzung.ich(); as ich) {
-    <section class="karte" data-test="organisationen">
-      <h2>{{ t('start.organisationen') }}</h2>
+    <sw-karte data-test="organisationen" [titel]="t('start.organisationen')">
       @for (organisation of aktive(); track organisation.kennung) {
         <p>
           <a [routerLink]="['/o', organisation.kennung]" translate="no">{{ organisation.name }}</a>
@@ -23,7 +22,7 @@
           <a routerLink="/plattform">{{ t('plattform.titel') }}</a>
         </p>
       }
-    </section>
+    </sw-karte>
   } @else if (sitzung.bereit()) {
     <p>{{ t('start.einleitung') }}</p>
     <p>
@@ -31,19 +30,18 @@
     </p>
   }
 
-  <section class="karte" aria-live="polite">
-    <h2>{{ t('start.system') }}</h2>
+  <sw-karte aria-live="polite" [titel]="t('start.system')">
     @if (info.isLoading()) {
       <p>{{ t('allgemein.laedt') }}</p>
     } @else if (info.error()) {
-      <p class="fehler" data-test="api-fehler">{{ t('start.api_nicht_erreichbar') }}</p>
+      <sw-meldung data-test="api-fehler">{{ t('start.api_nicht_erreichbar') }}</sw-meldung>
     } @else if (info.hasValue()) {
-      <dl data-test="systeminfo">
+      <dl class="profil" data-test="systeminfo">
         <dt>{{ t('start.version') }}</dt>
         <dd>{{ info.value().version }}</dd>
         <dt>{{ t('start.umgebung') }}</dt>
         <dd translate="no">{{ info.value().umgebung }}</dd>
       </dl>
     }
-  </section>
+  </sw-karte>
 </main>

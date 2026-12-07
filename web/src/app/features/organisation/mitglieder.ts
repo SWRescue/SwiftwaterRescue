@@ -19,11 +19,13 @@ import { zweiFaktorZuruecksetzen } from '../../core/api/generiert/fn/organisatio
 import { MitgliedDto } from '../../core/api/generiert/models/mitglied-dto';
 import { fehlerSchluessel } from '../../core/fehler';
 import { OrganisationKontext } from './organisation-kontext';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Personen der Organisation: aufnehmen, Rollen zuweisen, Passwort und zweiten Faktor zurücksetzen (BE-01, KO-07). */
 @Component({
   selector: 'sw-mitglieder',
-  imports: [TranslocoDirective, FormsModule, DatePipe],
+  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
   templateUrl: './mitglieder.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

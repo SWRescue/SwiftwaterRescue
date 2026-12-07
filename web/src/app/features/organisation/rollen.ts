@@ -9,6 +9,8 @@ import { rollenAbfragen } from '../../core/api/generiert/fn/organisation/rollen-
 import { RolleDto } from '../../core/api/generiert/models/rolle-dto';
 import { fehlerSchluessel } from '../../core/fehler';
 import { OrganisationKontext } from './organisation-kontext';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
 
 interface Entwurf {
   /** null = neue Rolle */
@@ -21,7 +23,7 @@ interface Entwurf {
 /** Benutzerrollen mit ihren Rechten (BE-02 bis BE-05). */
 @Component({
   selector: 'sw-rollen',
-  imports: [TranslocoDirective, FormsModule],
+  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
   templateUrl: './rollen.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

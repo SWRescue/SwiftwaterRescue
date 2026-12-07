@@ -1,5 +1,4 @@
-<section *transloco="let t" class="karte" data-test="zwei-faktor">
-  <h2>{{ t('zwei_faktor.titel') }}</h2>
+<sw-karte *transloco="let t" data-test="zwei-faktor" [titel]="t('zwei_faktor.titel')">
   @let aktiv = sitzung.ich()?.zweiFaktorAktiv;
 
   @switch (schritt()) {
@@ -72,7 +71,7 @@
       }
     }
     @case ('codes') {
-      <p class="erfolg" role="status">{{ t('zwei_faktor.codes_erklaerung') }}</p>
+      <sw-meldung art="erfolg">{{ t('zwei_faktor.codes_erklaerung') }}</sw-meldung>
       <ul class="codes" translate="no" data-test="codes">
         @for (wiederherstellungscode of codes(); track wiederherstellungscode) {
           <li>{{ wiederherstellungscode }}</li>
@@ -117,6 +116,6 @@
     }
   }
   @if (fehler(); as fehler) {
-    <p class="fehler" role="alert" data-test="fehler">{{ t(fehler) }}</p>
+    <sw-meldung data-test="fehler">{{ t(fehler) }}</sw-meldung>
   }
-</section>
+</sw-karte>

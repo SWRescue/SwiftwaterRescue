@@ -5,6 +5,5 @@
 }
 
 select {
-  font-size: 16px; // am Handy nie kleiner, sonst zoomt iOS
-  padding: 0.25rem 0.5rem;
+  padding: 0.4rem 0.5rem; // Schrift bleibt 16 px (Grundstil), sonst zoomt iOS
 }

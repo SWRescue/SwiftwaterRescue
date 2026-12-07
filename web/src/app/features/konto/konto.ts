@@ -17,11 +17,21 @@ import { passwortregelnAbfragen } from '../../core/api/generiert/fn/konto/passwo
 import { fehlerSchluessel } from '../../core/fehler';
 import { Passwortregeln } from '../../shared/passwortregeln';
 import { ZweiFaktor } from './zwei-faktor';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Eigenes Konto: Organisationen und Einladungen, Passwort (KO-05), zweiter Faktor (KO-12). */
 @Component({
   selector: 'sw-konto',
-  imports: [TranslocoDirective, FormsModule, RouterLink, Passwortregeln, ZweiFaktor],
+  imports: [
+    TranslocoDirective,
+    FormsModule,
+    RouterLink,
+    Passwortregeln,
+    ZweiFaktor,
+    Karte,
+    Meldung,
+  ],
   templateUrl: './konto.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

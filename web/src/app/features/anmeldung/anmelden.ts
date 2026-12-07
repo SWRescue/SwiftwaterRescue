@@ -4,11 +4,12 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
 import { fehlerSchluessel } from '../../core/fehler';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Anmeldung mit Anmeldename oder E-Mail (KO-01), bei Bedarf mit zweitem Faktor (KO-12). */
 @Component({
   selector: 'sw-anmelden',
-  imports: [TranslocoDirective, FormsModule, RouterLink],
+  imports: [TranslocoDirective, FormsModule, RouterLink, Meldung],
   template: `
     <main *transloco="let t" class="seite schmal">
       <h1>{{ t('anmeldung.titel') }}</h1>
@@ -63,7 +64,7 @@ import { fehlerSchluessel } from '../../core/fehler';
         </form>
       }
       @if (fehler(); as fehler) {
-        <p class="fehler" role="alert" data-test="fehler">{{ t(fehler) }}</p>
+        <sw-meldung data-test="fehler">{{ t(fehler) }}</sw-meldung>
       }
     </main>
   `,

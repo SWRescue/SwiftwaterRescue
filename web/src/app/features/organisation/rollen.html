@@ -9,104 +9,110 @@
   </div>
 
   @if (meldung(); as meldung) {
-    <p [class]="meldung.fehler ? 'fehler' : 'erfolg'" role="status" data-test="meldung">
+    <sw-meldung [art]="meldung.fehler ? 'fehler' : 'erfolg'" data-test="meldung">
       {{ t(meldung.text) }}
-    </p>
+    </sw-meldung>
   }
 
   @if (entwurf(); as entwurf) {
-    <form class="karte" (ngSubmit)="speichern()" data-test="rolle-bearbeiten">
-      <label class="feld">
-        {{ t('organisation.rolle_name') }}
-        <input
-          name="name"
-          [ngModel]="entwurf.name"
-          (ngModelChange)="setzen('name', $event)"
-          required
-        />
-      </label>
-      <label class="feld zeile">
-        <input
-          type="checkbox"
-          name="vorausgewaehlt"
-          [ngModel]="entwurf.vorausgewaehlt"
-          (ngModelChange)="setzen('vorausgewaehlt', $event)"
-        />
-        {{ t('organisation.rolle_vorausgewaehlt') }}
-      </label>
-      @for (gruppe of kontext.katalog.value() ?? []; track gruppe.bereich) {
-        <fieldset>
-          <legend>{{ t('rechtebereich.' + gruppe.bereich) }}</legend>
-          @for (recht of gruppe.rechte; track recht) {
-            <label class="recht">
-              <input
-                type="checkbox"
-                [checked]="entwurf.rechte.includes(recht)"
-                (change)="umschalten(recht, $any($event.target).checked)"
-              />
-              <span>
-                {{ t('recht.' + recht + '.name') }}<br />
-                <span class="hinweis">{{ t('recht.' + recht + '.erklaerung') }}</span>
-              </span>
-            </label>
-          }
-        </fieldset>
-      }
-      <div class="knoepfe">
-        <button class="haupt" type="submit" [disabled]="laeuft()">
-          {{ t('allgemein.speichern') }}
-        </button>
-        <button type="button" (click)="abbrechen()">
-          {{ t('allgemein.abbrechen') }}
-        </button>
-        @if (entwurf.id) {
-          <button type="button" class="gefahr" [disabled]="laeuft()" (click)="entfernen()">
-            {{
-              t(
-                nachfrage()
-                  ? 'organisation.rolle_wirklich_entfernen'
-                  : 'organisation.rolle_entfernen'
-              )
-            }}
-          </button>
+    <sw-karte>
+      <form (ngSubmit)="speichern()" data-test="rolle-bearbeiten">
+        <label class="feld">
+          {{ t('organisation.rolle_name') }}
+          <input
+            name="name"
+            [ngModel]="entwurf.name"
+            (ngModelChange)="setzen('name', $event)"
+            required
+          />
+        </label>
+        <label class="feld zeile">
+          <input
+            type="checkbox"
+            name="vorausgewaehlt"
+            [ngModel]="entwurf.vorausgewaehlt"
+            (ngModelChange)="setzen('vorausgewaehlt', $event)"
+          />
+          {{ t('organisation.rolle_vorausgewaehlt') }}
+        </label>
+        @for (gruppe of kontext.katalog.value() ?? []; track gruppe.bereich) {
+          <fieldset>
+            <legend>{{ t('rechtebereich.' + gruppe.bereich) }}</legend>
+            @for (recht of gruppe.rechte; track recht) {
+              <label class="recht">
+                <input
+                  type="checkbox"
+                  [checked]="entwurf.rechte.includes(recht)"
+                  (change)="umschalten(recht, $any($event.target).checked)"
+                />
+                <span>
+                  {{ t('recht.' + recht + '.name') }}<br />
+                  <span class="hinweis">{{ t('recht.' + recht + '.erklaerung') }}</span>
+                </span>
+              </label>
+            }
+          </fieldset>
         }
-      </div>
-    </form>
+        <div class="knoepfe">
+          <button class="haupt" type="submit" [disabled]="laeuft()">
+            {{ t('allgemein.speichern') }}
+          </button>
+          <button type="button" (click)="abbrechen()">
+            {{ t('allgemein.abbrechen') }}
+          </button>
+          @if (entwurf.id) {
+            <button type="button" class="gefahr" [disabled]="laeuft()" (click)="entfernen()">
+              {{
+                t(
+                  nachfrage()
+                    ? 'organisation.rolle_wirklich_entfernen'
+                    : 'organisation.rolle_entfernen'
+                )
+              }}
+            </button>
+          }
+        </div>
+      </form>
+    </sw-karte>
   }
 
-  <table class="liste" data-test="rollen">
-    <thead>
-      <tr>
-        <th>{{ t('organisation.rolle_name') }}</th>
-        <th>{{ t('organisation.rolle_rechte') }}</th>
-        <th>{{ t('organisation.mitglieder') }}</th>
-        <th>
-          <span class="unsichtbar">{{ t('organisation.aktionen') }}</span>
-        </th>
-      </tr>
-    </thead>
-    <tbody>
-      @for (rolle of rollen.value() ?? []; track rolle.id) {
+  <div class="tabelle">
+    <table class="liste" data-test="rollen">
+      <thead>
         <tr>
-          <td>
-            <span translate="no">{{ rolle.name }}</span>
-            @if (rolle.vorausgewaehlt) {
-              <br /><span class="hinweis">{{ t('organisation.rolle_vorausgewaehlt') }}</span>
-            }
-          </td>
-          <td>
-            {{ rolle.istSystemadministrator ? t('organisation.alle_rechte') : rolle.rechte.length }}
-          </td>
-          <td>{{ rolle.anzahlMitglieder }}</td>
-          <td>
-            @if (verwalten() && !rolle.istSystemadministrator) {
-              <button type="button" (click)="bearbeiten(rolle)">
-                {{ t('organisation.bearbeiten') }}
-              </button>
-            }
-          </td>
+          <th>{{ t('organisation.rolle_name') }}</th>
+          <th>{{ t('organisation.rolle_rechte') }}</th>
+          <th>{{ t('organisation.mitglieder') }}</th>
+          <th>
+            <span class="unsichtbar">{{ t('organisation.aktionen') }}</span>
+          </th>
         </tr>
-      }
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        @for (rolle of rollen.value() ?? []; track rolle.id) {
+          <tr>
+            <td>
+              <span translate="no">{{ rolle.name }}</span>
+              @if (rolle.vorausgewaehlt) {
+                <br /><span class="hinweis">{{ t('organisation.rolle_vorausgewaehlt') }}</span>
+              }
+            </td>
+            <td>
+              {{
+                rolle.istSystemadministrator ? t('organisation.alle_rechte') : rolle.rechte.length
+              }}
+            </td>
+            <td>{{ rolle.anzahlMitglieder }}</td>
+            <td>
+              @if (verwalten() && !rolle.istSystemadministrator) {
+                <button type="button" (click)="bearbeiten(rolle)">
+                  {{ t('organisation.bearbeiten') }}
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
 </section>

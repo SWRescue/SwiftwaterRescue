@@ -3,20 +3,21 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { fehlerSchluessel } from '../../core/fehler';
 import { OrganisationKontext } from './organisation-kontext';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Rahmen der Verwaltung einer Organisation mit den Bereichen, die die eigenen Rechte erlauben. */
 @Component({
   selector: 'sw-organisation',
-  imports: [TranslocoDirective, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [TranslocoDirective, RouterLink, RouterLinkActive, RouterOutlet, Meldung],
   providers: [OrganisationKontext],
   template: `
     <main *transloco="let t" class="seite breit">
       @let rechte = kontext.meineRechte;
       @if (rechte.error()) {
-        <p class="fehler" role="alert">{{ t(fehler(rechte.error())) }}</p>
+        <sw-meldung>{{ t(fehler(rechte.error())) }}</sw-meldung>
       } @else if (rechte.hasValue()) {
         <h1 translate="no">{{ rechte.value().name }}</h1>
-        <nav class="knoepfe" [attr.aria-label]="t('organisation.bereiche')">
+        <nav class="reiter" [attr.aria-label]="t('organisation.bereiche')">
           <a routerLink="." [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="aktiv">
             {{ t('organisation.uebersicht') }}
           </a>
@@ -39,11 +40,6 @@ import { OrganisationKontext } from './organisation-kontext';
         <p>{{ t('allgemein.laedt') }}</p>
       }
     </main>
-  `,
-  styles: `
-    .aktiv {
-      font-weight: 600;
-    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

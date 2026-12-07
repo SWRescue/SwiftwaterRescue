@@ -5,18 +5,19 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { passwortVergessen } from '../../core/api/generiert/fn/konto/passwort-vergessen';
 import { fehlerSchluessel } from '../../core/fehler';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Link zum Zurücksetzen per E-Mail anfordern (KO-07). Verrät nie, ob es das Konto gibt. */
 @Component({
   selector: 'sw-passwort-vergessen',
-  imports: [TranslocoDirective, FormsModule, RouterLink],
+  imports: [TranslocoDirective, FormsModule, RouterLink, Meldung],
   template: `
     <main *transloco="let t" class="seite schmal">
       <h1>{{ t('passwort.vergessen_titel') }}</h1>
       @if (gesendet()) {
-        <p class="erfolg" role="status" data-test="gesendet">
+        <sw-meldung art="erfolg" data-test="gesendet">
           {{ t('passwort.vergessen_gesendet') }}
-        </p>
+        </sw-meldung>
         <a routerLink="/anmelden">{{ t('anmeldung.zur_anmeldung') }}</a>
       } @else {
         <p>{{ t('passwort.vergessen_erklaerung') }}</p>
@@ -39,7 +40,7 @@ import { fehlerSchluessel } from '../../core/fehler';
           </div>
         </form>
         @if (fehler(); as fehler) {
-          <p class="fehler" role="alert">{{ t(fehler) }}</p>
+          <sw-meldung>{{ t(fehler) }}</sw-meldung>
         }
       }
     </main>

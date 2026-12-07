@@ -3,13 +3,14 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
 import { SysteminfoService } from '../../core/plattform/systeminfo.service';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Startseite: eigene Organisationen und Einladungen; zeigt, ob die API erreichbar ist. */
 @Component({
   selector: 'sw-start',
-  imports: [TranslocoDirective, RouterLink],
+  imports: [TranslocoDirective, RouterLink, Karte, Meldung],
   templateUrl: './start.html',
-  styleUrl: './start.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Start {

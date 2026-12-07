@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { OrganisationKontext } from './organisation-kontext';
+import { Karte } from '../../shared/karte/karte';
 
 /** Eigene Rechte in der Organisation. */
 @Component({
   selector: 'sw-organisation-uebersicht',
-  imports: [TranslocoDirective],
+  imports: [TranslocoDirective, Karte],
   template: `
-    <section *transloco="let t" class="karte">
-      <h2>{{ t('organisation.meine_rechte') }}</h2>
+    <sw-karte *transloco="let t" [titel]="t('organisation.meine_rechte')">
       @if (kontext.meineRechte.value(); as meine) {
         @if (meine.istSystemadministrator) {
           <p data-test="systemadministrator">{{ t('organisation.systemadministrator') }}</p>
@@ -21,7 +21,7 @@ import { OrganisationKontext } from './organisation-kontext';
           }
         </ul>
       }
-    </section>
+    </sw-karte>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

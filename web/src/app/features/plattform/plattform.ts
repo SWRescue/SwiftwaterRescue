@@ -9,11 +9,13 @@ import { mandantenAbfragen } from '../../core/api/generiert/fn/plattform-adminis
 import { systemadministratorEinsetzen } from '../../core/api/generiert/fn/plattform-administration/systemadministrator-einsetzen';
 import { MandantDto } from '../../core/api/generiert/models/mandant-dto';
 import { fehlerSchluessel } from '../../core/fehler';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
 
 /** Plattform-Administration: Organisationen anlegen, umbenennen, sperren, Systemadministration einsetzen. */
 @Component({
   selector: 'sw-plattform',
-  imports: [TranslocoDirective, FormsModule, DatePipe],
+  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
   templateUrl: './plattform.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

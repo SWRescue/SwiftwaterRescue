@@ -11,14 +11,13 @@
     </dl>
 
     @if (meldung(); as meldung) {
-      <p [class]="meldung.fehler ? 'fehler' : 'erfolg'" role="status" data-test="meldung">
+      <sw-meldung [art]="meldung.fehler ? 'fehler' : 'erfolg'" data-test="meldung">
         {{ t(meldung.text) }}
-      </p>
+      </sw-meldung>
     }
 
     @if (einladungen().length) {
-      <section class="karte" data-test="einladungen">
-        <h2>{{ t('konto.einladungen') }}</h2>
+      <sw-karte data-test="einladungen" [titel]="t('konto.einladungen')">
         @for (einladung of einladungen(); track einladung.kennung) {
           <div class="knoepfe">
             <span translate="no">{{ einladung.name }}</span>
@@ -39,11 +38,10 @@
             </button>
           </div>
         }
-      </section>
+      </sw-karte>
     }
 
-    <section class="karte">
-      <h2>{{ t('konto.organisationen') }}</h2>
+    <sw-karte [titel]="t('konto.organisationen')">
       @for (organisation of organisationen(); track organisation.kennung) {
         <p>
           <a [routerLink]="['/o', organisation.kennung]" translate="no">{{ organisation.name }}</a>
@@ -54,14 +52,13 @@
       } @empty {
         <p class="hinweis">{{ t('konto.keine_organisation') }}</p>
       }
-    </section>
+    </sw-karte>
 
-    <section class="karte" id="passwort">
-      <h2>{{ t('passwort.aendern_titel') }}</h2>
+    <sw-karte id="passwort" [titel]="t('passwort.aendern_titel')">
       @if (ich.passwortWechselNoetig) {
-        <p class="fehler" role="alert" data-test="wechsel-noetig">
+        <sw-meldung data-test="wechsel-noetig">
           {{ t('passwort.wechsel_noetig') }}
-        </p>
+        </sw-meldung>
       }
       @if (regeln.hasValue()) {
         <sw-passwortregeln [regeln]="regeln.value()" />
@@ -116,7 +113,7 @@
           {{ t('passwort.aendern') }}
         </button>
       </form>
-    </section>
+    </sw-karte>
 
     @if (!ich.passwortWechselNoetig) {
       <sw-zwei-faktor />

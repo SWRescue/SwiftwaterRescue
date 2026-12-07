@@ -9,7 +9,7 @@ import { SPRACHEN, SprachCode, istSprache, speichereSprache } from '../../core/i
   imports: [TranslocoDirective],
   template: `
     <label *transloco="let t" class="sprachwahl">
-      <span>{{ t('allgemein.sprache') }}</span>
+      <span class="unsichtbar">{{ t('allgemein.sprache') }}</span>
       <select (change)="waehlen($any($event.target).value)">
         @for (sprache of sprachen; track sprache) {
           <option [value]="sprache" [selected]="sprache === aktiv()">
