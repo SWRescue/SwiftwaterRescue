@@ -1,0 +1,166 @@
+<section *transloco="let t">
+  <div class="knoepfe">
+    <h2>{{ t('organisation.mitglieder') }}</h2>
+    <button
+      type="button"
+      (click)="aufnehmenOffen.set(!aufnehmenOffen())"
+      data-test="aufnehmen-oeffnen"
+    >
+      {{ t('organisation.aufnehmen') }}
+    </button>
+  </div>
+
+  @if (meldung(); as meldung) {
+    <p [class]="meldung.fehler ? 'fehler' : 'erfolg'" role="status" data-test="meldung">
+      {{ t(meldung.text) }}
+    </p>
+  }
+
+  @if (aufnehmenOffen()) {
+    <form class="karte" (ngSubmit)="aufnehmen()" data-test="aufnehmen">
+      <p class="hinweis">{{ t('organisation.aufnehmen_erklaerung') }}</p>
+      <label class="feld">
+        {{ t('organisation.anmeldename_oder_email') }}
+        <input name="anmeldename" [(ngModel)]="neu.anmeldename" autocapitalize="none" required />
+      </label>
+      <label class="feld">
+        {{ t('konto.name') }}
+        <input name="name" [(ngModel)]="neu.name" autocomplete="off" />
+      </label>
+      <label class="feld">
+        {{ t('konto.email') }}
+        <input name="email" type="email" [(ngModel)]="neu.email" autocomplete="off" />
+      </label>
+      <label class="feld">
+        {{ t('organisation.vorlaeufiges_passwort') }}
+        <input
+          name="passwort"
+          type="password"
+          [(ngModel)]="neu.passwort"
+          autocomplete="new-password"
+        />
+      </label>
+      <div class="knoepfe">
+        <button class="haupt" type="submit" [disabled]="laeuft()">
+          {{ t('organisation.aufnehmen') }}
+        </button>
+        <button type="button" (click)="aufnehmenOffen.set(false)">
+          {{ t('allgemein.abbrechen') }}
+        </button>
+      </div>
+    </form>
+  }
+
+  @if (mitglieder.error()) {
+    <p class="fehler" role="alert">{{ t('fehler.allgemein.unerwartet') }}</p>
+  }
+  <table class="liste" data-test="mitglieder">
+    <thead>
+      <tr>
+        <th>{{ t('konto.name') }}</th>
+        <th>{{ t('organisation.rollen') }}</th>
+        <th>{{ t('organisation.status') }}</th>
+        <th>
+          <span class="unsichtbar">{{ t('organisation.aktionen') }}</span>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (mitglied of mitglieder.value() ?? []; track mitglied.kontoId) {
+        <tr>
+          <td>
+            <span translate="no">{{ mitglied.name }}</span><br />
+            <span class="hinweis" translate="no"
+              >{{ mitglied.anmeldename }}{{ mitglied.email ? ' · ' + mitglied.email : '' }}</span
+            >
+          </td>
+          <td translate="no">
+            @for (rolle of mitglied.rollen; track rolle; let letzte = $last) {
+              {{ rollenNamen().get(rolle) }}{{ letzte ? '' : ', ' }}
+            }
+          </td>
+          <td class="hinweis">
+            @if (mitglied.eingeladen) {
+              {{ t('organisation.status_eingeladen') }}<br />
+            }
+            @if (mitglied.passwortWechselNoetig) {
+              {{ t('organisation.status_passwort') }}<br />
+            }
+            @if (mitglied.zweiFaktorAktiv) {
+              {{ t('organisation.status_zwei_faktor') }}<br />
+            }
+            @if (mitglied.letzteAnmeldungAm) {
+              {{ t('organisation.letzte_anmeldung') }}
+              {{ mitglied.letzteAnmeldungAm | date: 'dd.MM.yyyy HH:mm' }}
+            }
+          </td>
+          <td>
+            <button
+              type="button"
+              (click)="oeffnen(mitglied)"
+              [attr.aria-expanded]="offen() === mitglied.kontoId"
+            >
+              {{ t('organisation.bearbeiten') }}
+            </button>
+          </td>
+        </tr>
+        @if (offen() === mitglied.kontoId) {
+          <tr>
+            <td colspan="4" data-test="mitglied-bearbeiten">
+              <fieldset>
+                <legend>{{ t('organisation.rollen') }}</legend>
+                @for (rolle of rollen.value() ?? []; track rolle.id) {
+                  <label class="feld zeile">
+                    <input
+                      type="checkbox"
+                      [checked]="auswahl().includes(rolle.id)"
+                      (change)="umschalten(rolle.id, $any($event.target).checked)"
+                    />
+                    <span translate="no">{{ rolle.name }}</span>
+                  </label>
+                }
+                <button
+                  class="haupt"
+                  type="button"
+                  [disabled]="laeuft()"
+                  (click)="rollenSpeichern(mitglied.kontoId)"
+                >
+                  {{ t('allgemein.speichern') }}
+                </button>
+              </fieldset>
+              <form class="knoepfe" (ngSubmit)="passwortSetzen(mitglied.kontoId)">
+                <label class="feld">
+                  {{ t('organisation.passwort_zuruecksetzen') }}
+                  <input
+                    name="passwort"
+                    type="password"
+                    [(ngModel)]="neuesPasswort"
+                    autocomplete="new-password"
+                    required
+                  />
+                </label>
+                <button type="submit" [disabled]="laeuft()">{{ t('passwort.setzen') }}</button>
+              </form>
+              <p class="hinweis">{{ t('organisation.passwort_zuruecksetzen_erklaerung') }}</p>
+              @if (mitglied.zweiFaktorAktiv) {
+                <button
+                  type="button"
+                  [disabled]="laeuft()"
+                  (click)="zweiFaktorZuruecksetzen(mitglied.kontoId)"
+                >
+                  {{
+                    t(
+                      nachfrage() === mitglied.kontoId
+                        ? 'organisation.zwei_faktor_wirklich'
+                        : 'organisation.zwei_faktor_zuruecksetzen'
+                    )
+                  }}
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</section>

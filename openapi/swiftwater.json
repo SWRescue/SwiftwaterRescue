@@ -756,6 +756,16 @@
         ],
         "summary": "Eigene Rechte in dieser Organisation; die Oberfläche blendet danach aus, geprüft wird im Server.",
         "operationId": "MeineRechteAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "404": {
             "description": "Not Found",
@@ -807,6 +817,16 @@
         ],
         "summary": "Benutzerrollen der Organisation.",
         "operationId": "RollenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "404": {
             "description": "Not Found",
@@ -859,6 +879,16 @@
         ],
         "summary": "Neue Benutzerrolle; nur mit Rechten, die man selbst hat (BE-04).",
         "operationId": "RolleAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -941,6 +971,14 @@
         "summary": "Benutzerrolle ändern; die Rolle Systemadministrator ist fest (BE-03).",
         "operationId": "RolleAendern",
         "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "id",
             "in": "path",
@@ -1032,6 +1070,14 @@
         "operationId": "RolleEntfernen",
         "parameters": [
           {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "id",
             "in": "path",
             "required": true,
@@ -1085,6 +1131,16 @@
         ],
         "summary": "Mitglieder und offene Einladungen der Organisation.",
         "operationId": "MitgliederAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "404": {
             "description": "Not Found",
@@ -1137,6 +1193,16 @@
         ],
         "summary": "Neues Konto anlegen oder ein bestehendes einladen (es muss die Einladung annehmen).",
         "operationId": "MitgliedAufnehmen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
@@ -1220,6 +1286,14 @@
         "operationId": "RollenZuweisen",
         "parameters": [
           {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "kontoId",
             "in": "path",
             "required": true,
@@ -1294,6 +1368,14 @@
         "summary": "Vorläufiges Passwort setzen; beim nächsten Anmelden ist ein eigenes nötig (KO-03).",
         "operationId": "PasswortZuruecksetzen",
         "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "kontoId",
             "in": "path",
@@ -1370,6 +1452,14 @@
         "operationId": "ZweiFaktorZuruecksetzen",
         "parameters": [
           {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "kontoId",
             "in": "path",
             "required": true,
@@ -1423,6 +1513,16 @@
         ],
         "summary": "Passwortregeln und Zwei-Faktor-Pflicht der Organisation.",
         "operationId": "RichtlinieAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "404": {
             "description": "Not Found",
@@ -1472,6 +1572,16 @@
         ],
         "summary": "Passwortregeln und Zwei-Faktor-Pflicht speichern.",
         "operationId": "RichtlinieSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {

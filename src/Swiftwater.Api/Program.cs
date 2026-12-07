@@ -2,6 +2,7 @@ using System.Reflection;
 using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.OpenApi;
 using Swiftwater.Api.Anmeldung;
 using Swiftwater.Api.Endpunkte;
 using Swiftwater.Api.Fehlerbehandlung;
@@ -32,6 +33,24 @@ builder.Services.AddOpenApi(optionen => optionen.AddDocumentTransformer((dokumen
 {
     dokument.Info.Title = "Swiftwater Rescue API";
     dokument.Info.Description = "Vertrag für die Angular-Weboberfläche und die Flutter-App (ADR 0009).";
+    return Task.CompletedTask;
+}).AddOperationTransformer((operation, kontext, _) =>
+{
+    // Die Gruppe /api/t/{mandant} wertet den Parameter in der Middleware aus, nicht im Handler; ohne diesen
+    // Eintrag fehlte er im Vertrag, und der erzeugte Client könnte die Organisation nicht einsetzen.
+    var pfad = kontext.Description.RelativePath ?? "";
+    if (pfad.Contains($"{{{MandantAufloesung.RoutenParameter}}}", StringComparison.Ordinal)
+        && operation.Parameters?.Any(p => p.Name == MandantAufloesung.RoutenParameter) != true)
+    {
+        operation.Parameters ??= [];
+        operation.Parameters.Insert(0, new OpenApiParameter
+        {
+            Name = MandantAufloesung.RoutenParameter,
+            In = ParameterLocation.Path,
+            Required = true,
+            Schema = new OpenApiSchema { Type = JsonSchemaType.String },
+        });
+    }
     return Task.CompletedTask;
 }));
 

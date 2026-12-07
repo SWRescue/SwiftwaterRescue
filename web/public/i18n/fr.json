@@ -2,7 +2,11 @@
   "allgemein": {
     "anwendung": "Swiftwater Rescue",
     "sprache": "Langue",
-    "laedt": "Chargement …"
+    "laedt": "Chargement …",
+    "abbrechen": "Annuler",
+    "speichern": "Enregistrer",
+    "weiter": "Suivant",
+    "zurueck": "Retour"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -11,10 +15,362 @@
     "it": "Italiano"
   },
   "start": {
-    "einleitung": "Nouvelle version de la plateforme sur ASP.NET Core et Angular. Cette page présente la structure de base.",
+    "einleitung": "Alerte, coordination et vue d’ensemble de la situation pour les groupes d’intervention de sauvetage aquatique. Veuillez vous connecter.",
     "system": "Système",
     "version": "Version",
     "umgebung": "Environnement",
-    "api_nicht_erreichbar": "Le serveur n’est pas joignable."
+    "api_nicht_erreichbar": "Le serveur n’est pas joignable.",
+    "organisationen": "Vos organisations",
+    "offene_einladungen": "Invitations en attente : {{anzahl}}"
+  },
+  "kopf": {
+    "navigation": "Navigation principale",
+    "plattform": "Plateforme",
+    "anmelden": "Se connecter",
+    "abmelden": "Se déconnecter"
+  },
+  "anmeldung": {
+    "titel": "Connexion",
+    "anmeldename": "Nom d’utilisateur ou e-mail",
+    "passwort": "Mot de passe",
+    "anmelden": "Se connecter",
+    "passwort_vergessen": "Mot de passe oublié ?",
+    "zwei_faktor_erklaerung": "Saisissez le code de votre application d’authentification ou un code de récupération.",
+    "code": "Code",
+    "bestaetigen": "Confirmer",
+    "zur_anmeldung": "Aller à la connexion"
+  },
+  "passwort": {
+    "vergessen_titel": "Mot de passe oublié",
+    "vergessen_erklaerung": "Nous envoyons un lien à l’adresse e-mail enregistrée. Sans adresse e-mail, un administrateur de votre organisation peut réinitialiser le mot de passe.",
+    "link_senden": "Envoyer le lien",
+    "vergessen_gesendet": "Si un compte avec une adresse e-mail existe, le lien est en route. Il est valable une heure.",
+    "neu_titel": "Nouveau mot de passe",
+    "neu": "Nouveau mot de passe",
+    "wiederholen": "Répéter le nouveau mot de passe",
+    "setzen": "Définir le mot de passe",
+    "neu_gesetzt": "Le mot de passe est défini. Vous pouvez maintenant vous connecter.",
+    "nicht_gleich": "Les deux mots de passe ne correspondent pas.",
+    "aendern_titel": "Changer le mot de passe",
+    "aendern": "Changer le mot de passe",
+    "aktuell": "Mot de passe actuel",
+    "geaendert": "Le mot de passe a été modifié.",
+    "wechsel_noetig": "Veuillez d’abord choisir votre propre mot de passe.",
+    "regel_laenge": "Au moins {{anzahl}} caractères",
+    "regel_zeichenarten": "Au moins {{anzahl}} des quatre types de caractères (minuscules, majuscules, chiffres, caractères spéciaux)",
+    "regel_benutzername": "Ne contient ni le nom d’utilisateur ni le nom",
+    "regel_haeufig": "Pas un mot de passe courant",
+    "regel_begriffe": "Aucun terme interdit par l’organisation"
+  },
+  "konto": {
+    "titel": "Mon compte",
+    "name": "Nom",
+    "email": "E-mail",
+    "einladungen": "Invitations",
+    "annehmen": "Accepter",
+    "ablehnen": "Refuser",
+    "organisationen": "Organisations",
+    "keine_organisation": "Vous n’appartenez encore à aucune organisation.",
+    "zwei_faktor_verlangt": "exige la connexion à deux facteurs",
+    "anmeldename": "Nom d’utilisateur"
+  },
+  "zwei_faktor": {
+    "titel": "Connexion à deux facteurs",
+    "aktiv": "Activée : la connexion exige en plus un code de l’application d’authentification.",
+    "nicht_aktiv": "Désactivée. Une application d’authentification protège mieux votre compte.",
+    "einrichten": "Configurer",
+    "passwort_bestaetigen": "Confirmez d’abord votre mot de passe.",
+    "scannen": "Scannez le code QR avec votre application d’authentification et saisissez le code affiché.",
+    "qr_beschreibung": "Code QR pour l’application d’authentification",
+    "schluessel_manuell": "Ou saisissez la clé manuellement :",
+    "einschalten": "Activer",
+    "codes_erklaerung": "Conservez ces codes de récupération en lieu sûr. Chacun est valable une fois si vous n’avez pas accès à l’application. Ils ne sont affichés que maintenant.",
+    "codes_notiert": "Noté",
+    "codes_erneuern": "Nouveaux codes de récupération",
+    "ausschalten": "Désactiver",
+    "erneuern_erklaerung": "Les codes de récupération précédents deviennent invalides.",
+    "ausschalten_erklaerung": "Ensuite, le mot de passe suffit à nouveau. Les organisations qui exigent la connexion à deux facteurs vous bloqueront alors.",
+    "code_oder_wiederherstellung": "Code de l’application ou code de récupération"
+  },
+  "organisation": {
+    "bereiche": "Sections de l’organisation",
+    "uebersicht": "Aperçu",
+    "mitglieder": "Personnes",
+    "rollen": "Rôles d’utilisateur",
+    "richtlinie": "Connexion et mot de passe",
+    "meine_rechte": "Mes droits",
+    "systemadministrator": "Vous êtes administrateur système et disposez de tous les droits.",
+    "keine_rechte": "Aucun droit particulier",
+    "aufnehmen": "Ajouter une personne",
+    "aufnehmen_erklaerung": "Les nouvelles personnes reçoivent un mot de passe provisoire qu’elles changent lors de la première connexion. Si la personne a déjà un compte (même auprès d’une autre organisation), elle est invitée et doit accepter.",
+    "anmeldename_oder_email": "Nom d’utilisateur (compte existant : nom d’utilisateur ou e-mail)",
+    "vorlaeufiges_passwort": "Mot de passe provisoire (nouveaux comptes uniquement)",
+    "aufgenommen": "La personne a été ajoutée.",
+    "eingeladen_meldung": "La personne a déjà un compte et a été invitée. Elle apparaîtra comme membre après avoir accepté.",
+    "status": "Statut",
+    "aktionen": "Actions",
+    "status_eingeladen": "Invité·e",
+    "status_passwort": "Doit changer le mot de passe",
+    "status_zwei_faktor": "Deux facteurs actif",
+    "letzte_anmeldung": "Dernière connexion",
+    "bearbeiten": "Modifier",
+    "gespeichert": "Enregistré.",
+    "passwort_zuruecksetzen": "Nouveau mot de passe provisoire",
+    "passwort_zuruecksetzen_erklaerung": "La personne doit le changer à la prochaine connexion ; ses sessions sont fermées. La connexion à deux facteurs est conservée.",
+    "passwort_gesetzt": "Le mot de passe provisoire est défini.",
+    "zwei_faktor_zuruecksetzen": "Désactiver la connexion à deux facteurs",
+    "zwei_faktor_wirklich": "Vraiment désactiver ?",
+    "zwei_faktor_zurueckgesetzt": "La connexion à deux facteurs de la personne est désactivée.",
+    "rolle_neu": "Nouveau rôle",
+    "rolle_name": "Rôle",
+    "rolle_rechte": "Droits",
+    "rolle_vorausgewaehlt": "Présélectionné pour les nouvelles personnes",
+    "rolle_entfernen": "Supprimer le rôle",
+    "rolle_wirklich_entfernen": "Vraiment supprimer ?",
+    "alle_rechte": "Tous"
+  },
+  "richtlinie": {
+    "min_laenge": "Longueur minimale du mot de passe",
+    "zeichenarten": "Types de caractères exigés (sur quatre)",
+    "keine_vorgabe": "Aucune exigence",
+    "nicht_benutzername": "Le nom d’utilisateur et le nom ne doivent pas figurer dans le mot de passe",
+    "kein_haeufiges": "Refuser les mots de passe courants",
+    "bei_anmeldung_pruefen": "Vérifier à la connexion et exiger un changement en cas de non-respect",
+    "verbotene_begriffe": "Termes interdits",
+    "verbotene_begriffe_hinweis": "Un terme par ligne, p. ex. le nom de l’organisation ou de la localité.",
+    "zwei_faktor_verlangt": "Exiger la connexion à deux facteurs",
+    "zwei_faktor_hinweis": "Les personnes sans connexion à deux facteurs ne pourront alors accéder qu’à leur compte pour la configurer. Activez-la d’abord pour vous-même."
+  },
+  "plattform": {
+    "titel": "Administration de la plateforme",
+    "anlegen": "Créer une organisation",
+    "kennung": "Identifiant",
+    "kennung_hinweis": "Minuscules, chiffres et traits d’union ; figure dans l’adresse et ne peut plus être modifié.",
+    "angelegt": "L’organisation a été créée.",
+    "aktiv": "Active",
+    "gesperrt": "Bloquée",
+    "eigene_datenbank": "Base de données propre",
+    "sperren": "Bloquer",
+    "entsperren": "Débloquer",
+    "admin_einsetzen": "Nommer un administrateur système",
+    "admin_erklaerung": "Crée un compte avec un mot de passe provisoire ou invite un compte existant, et lui attribue le rôle d’administrateur système.",
+    "admin_eingesetzt": "L’administrateur système a été nommé."
+  },
+  "rechtebereich": {
+    "EinsatzApp": "App d’intervention",
+    "Uebungen": "Exercices",
+    "Verwaltung": "Administration",
+    "Auswertung": "Évaluation",
+    "System": "Système",
+    "Datenschutz": "Protection des données"
+  },
+  "fehler": {
+    "allgemein": {
+      "unerwartet": "Une erreur s’est produite. Veuillez réessayer.",
+      "offline": "Le serveur est inaccessible."
+    },
+    "anmeldung": {
+      "fehlgeschlagen": "Nom d’utilisateur ou mot de passe incorrect.",
+      "gesperrt": "Trop de tentatives. Veuillez patienter quelques minutes.",
+      "noetig": "Veuillez vous connecter."
+    },
+    "berechtigung": {
+      "fehlt": "Vous n’avez pas le droit de le faire."
+    },
+    "einladung": {
+      "nicht_gefunden": "L’invitation n’existe plus."
+    },
+    "konto": {
+      "anmeldename_ungueltig": "Le nom d’utilisateur doit comporter entre 2 et 100 caractères.",
+      "anmeldename_vergeben": "Le nom d’utilisateur est déjà pris.",
+      "email_ungueltig": "L’adresse e-mail n’est pas valide.",
+      "email_vergeben": "L’adresse e-mail appartient déjà à un autre compte.",
+      "name_ungueltig": "Le nom n’est pas valide.",
+      "passwort_wechsel_noetig": "Veuillez d’abord choisir votre propre mot de passe.",
+      "zwei_faktor_noetig": "Cette organisation exige la connexion à deux facteurs. Configurez-la sous « Mon compte »."
+    },
+    "mandant": {
+      "kein_mitglied": "Vous n’appartenez pas à cette organisation.",
+      "kennung_reserviert": "Cet identifiant est réservé.",
+      "kennung_ungueltig": "L’identifiant n’est pas valide (2 à 40 caractères : minuscules, chiffres, traits d’union).",
+      "kennung_vergeben": "L’identifiant est déjà pris.",
+      "name_ungueltig": "Le nom n’est pas valide.",
+      "nicht_gefunden": "Cette organisation n’existe pas ou est bloquée.",
+      "verbindung_ungueltig": "La connexion à la base de données n’est pas valide."
+    },
+    "mitglied": {
+      "bereits_mitglied": "Cette personne appartient déjà à l’organisation.",
+      "geschuetzt": "Cette personne ne peut pas être modifiée ici.",
+      "nicht_gefunden": "La personne n’appartient pas à l’organisation.",
+      "rechte_zu_hoch": "Cette personne a plus de droits que vous."
+    },
+    "passwort": {
+      "aktuell_falsch": "Le mot de passe actuel est incorrect.",
+      "benutzername": "Le mot de passe ne doit pas contenir le nom d’utilisateur ni le nom.",
+      "haeufig": "Ce mot de passe est trop courant. Veuillez en choisir un autre.",
+      "leer": "Veuillez saisir un mot de passe.",
+      "link_ungueltig": "Le lien n’est pas valide ou a expiré. Veuillez en demander un nouveau.",
+      "unveraendert": "Le nouveau mot de passe doit être différent du précédent.",
+      "verbotener_begriff": "Le mot de passe contient un terme interdit.",
+      "zeichenarten": "Le mot de passe contient trop peu de types de caractères.",
+      "zu_kurz": "Le mot de passe est trop court.",
+      "zu_lang": "Le mot de passe est trop long."
+    },
+    "richtlinie": {
+      "zwei_faktor_selbst_noetig": "Activez d’abord la connexion à deux facteurs pour vous-même, sinon vous vous bloquerez."
+    },
+    "rolle": {
+      "letzter_systemadministrator": "Au moins une personne active doit rester administrateur système.",
+      "name_ungueltig": "Le nom du rôle n’est pas valide.",
+      "name_vergeben": "Un rôle portant ce nom existe déjà.",
+      "nicht_gefunden": "Le rôle n’existe plus.",
+      "recht_unbekannt": "Un droit est inconnu.",
+      "rechte_zu_hoch": "Vous ne pouvez attribuer que les droits que vous possédez.",
+      "systemadministrator_fest": "Le rôle d’administrateur système ne peut être ni modifié ni supprimé."
+    },
+    "sitzung": {
+      "bereits_erneuert": "La session a expiré. Veuillez vous reconnecter.",
+      "ungueltig": "La session a expiré. Veuillez vous reconnecter."
+    },
+    "sprache": {
+      "unbekannt": "Cette langue n’est pas disponible."
+    },
+    "zwei_faktor": {
+      "bereits_aktiv": "La connexion à deux facteurs est déjà activée.",
+      "code_falsch": "Le code est incorrect ou a expiré.",
+      "nicht_aktiv": "La connexion à deux facteurs n’est pas activée.",
+      "nicht_vorbereitet": "Veuillez recommencer la configuration.",
+      "vorgang_abgelaufen": "La connexion a pris trop de temps. Veuillez vous reconnecter."
+    }
+  },
+  "recht": {
+    "inc_lead": {
+      "name": "Diriger toute intervention",
+      "erklaerung": "Droits de la direction d'intervention dans chaque intervention à laquelle la personne participe"
+    },
+    "veh_home": {
+      "name": "Voir les véhicules hors interventions",
+      "erklaerung": "Positions des véhicules (balises BLE) sur la carte même sans intervention en cours, si l'administration l'a paramétré sous « Véhicules »"
+    },
+    "ex_plan": {
+      "name": "Préparer des exercices",
+      "erklaerung": "Administration → Exercices ; en intervention, voir et libérer les éléments préparés"
+    },
+    "groups": {
+      "name": "Gérer les groupes d'intervention",
+      "erklaerung": "Créer, modifier et désactiver des groupes et définir leurs membres"
+    },
+    "skills": {
+      "name": "Gérer la formation",
+      "erklaerung": "Configurer les compétences du contrôle de formation (validité, préavis, groupes) et saisir et retirer les entrées de toutes les personnes (chacun peut saisir les siennes pour les compétences ouvertes à cet effet)"
+    },
+    "avail": {
+      "name": "Gérer les absences",
+      "erklaerung": "Saisir et retirer les absences et disponibilités suspendues de toutes les personnes (chacun peut définir les siennes)"
+    },
+    "users": {
+      "name": "Gérer les utilisateurs",
+      "erklaerung": "Créer, modifier, réinitialiser le mot de passe, désactiver, supprimer ceux jamais connectés, attribuer des rôles d'utilisateur"
+    },
+    "uroles": {
+      "name": "Gérer les rôles d'utilisateur",
+      "erklaerung": "Créer, modifier et retirer des rôles"
+    },
+    "cfg_inc": {
+      "name": "Configurer l'intervention",
+      "erklaerung": "Types d'intervention (niveau d'alarme, groupes mobilisables), options d'engagement, rôles spéciaux, messages, modèles pour intervenants externes"
+    },
+    "cfg_func": {
+      "name": "Configurer les fonctions",
+      "erklaerung": "Fonctions et enregistrement par type d'intervention, distance fluviale, navigation"
+    },
+    "cfg_map": {
+      "name": "Configurer carte & données",
+      "erklaerung": "Coordonnées, sources de géodonnées (PostGIS, Overpass), hélicoptères, niveau & débit, sites fixes, véhicules (balises BLE)"
+    },
+    "cfg_ai": {
+      "name": "Configurer l'assistant IA",
+      "erklaerung": "Fournisseur, clé API, modes autorisés par rôle d'utilisateur, protection des données et limites de l'assistant IA ; consulter l'utilisation"
+    },
+    "stats": {
+      "name": "Évaluer toutes les interventions",
+      "erklaerung": "Statistique, journal et replay de toutes les interventions"
+    },
+    "anon": {
+      "name": "Anonymiser et supprimer des enregistrements",
+      "erklaerung": "Configurer l'anonymisation (étapes, automatiquement après des jours) et l'appliquer, aussi pour plusieurs interventions ; les étapes définitives sont irréversibles"
+    },
+    "cfg_my": {
+      "name": "Configurer la consultation pour les intervenants",
+      "erklaerung": "Ce que les participants voient de leurs propres interventions (Mes interventions)"
+    },
+    "aar": {
+      "name": "Créer des After Action Reviews",
+      "erklaerung": "Dans la statistique d'intervention, saisir les informations par intervention terminée, marquer comme non pertinent, consulter et télécharger (sans « Évaluer toutes les interventions », seulement liste et indicateurs, sans journal ni replay)"
+    },
+    "aar_rel": {
+      "name": "Libérer des After Action Reviews",
+      "erklaerung": "Libérer comme terminé (ensuite verrouillé et visible par les participants sous « Mes interventions ») et retirer les libérations"
+    },
+    "aar_cfg": {
+      "name": "Configurer l'After Action Review",
+      "erklaerung": "Champs, titre du document, organisation, logo, sections fournies et formats autorisés"
+    },
+    "legal": {
+      "name": "Configurer les mentions légales & la protection des données",
+      "erklaerung": "Informations sur l'organisation exploitante, contact et textes complémentaires de la page « Mentions légales, licences & protection des données »"
+    },
+    "aar_arch": {
+      "name": "Récupérer les After Action Reviews sauvegardées",
+      "erklaerung": "Récupérer le PDF complet d'une review libérée sauvegardé avant l'anonymisation, avec tous les noms"
+    },
+    "archive": {
+      "name": "Exporter l'archive d'intervention",
+      "erklaerung": "Exporter une intervention terminée intégralement en ZIP (données, journal, after action review, parcours de localisation, annonces), y compris depuis la sauvegarde avant l'anonymisation avec tous les noms"
+    },
+    "cfg_conn": {
+      "name": "Configurer la connectivité",
+      "erklaerung": "Alarme par e-mail : boîte aux lettres, mots-clés et expéditeurs autorisés par type d'intervention, récupération par tâche cron ou webhook ; consulter l'historique des e-mails reçus. Radio & conférence : serveur média (LiveKit), canaux, transcription, conservation et liens pour externes par type d'intervention. Organisations partenaires : accords avec d'autres installations (adresse, clé, groupes d'intervention partagés, correspondance des types d'intervention)"
+    },
+    "docs": {
+      "name": "Gérer la gestion documentaire",
+      "erklaerung": "Créer des dossiers avec partages et rédaction, modifier toutes les entrées, configurer confirmations de lecture et propositions de tous les dossiers, types de fichiers, stockage, affichage et transmission aux externes"
+    },
+    "checks": {
+      "name": "Gérer les listes de contrôle et les défauts",
+      "erklaerung": "Créer et modifier les modèles de listes de contrôle pour le matériel et les véhicules, saisir les défauts et les marquer comme corrigés, marquer les véhicules comme pas opérationnels ; remplir les contrôles périodiques sans groupes d'intervention propres"
+    },
+    "concepts": {
+      "name": "Gérer les concepts d'intervention",
+      "erklaerung": "Créer et modifier des situations préparées pour des tronçons de cours d'eau (postes avec attribution, marqueurs, zones, lignes, externes, message, documents, barrages, canaux radio, renforts), régler le périmètre et le comportement par type d'intervention"
+    },
+    "geo": {
+      "name": "Reprendre et comparer des géodonnées",
+      "erklaerung": "Reprendre des objets au bord de l'eau (barrages, centrales, ponts …) d'OpenStreetMap comme sites fixes, aussi dans les exercices préparés, et vérifier et reprendre les écarts par rapport à la source"
+    },
+    "versions": {
+      "name": "Consulter et configurer les versions",
+      "erklaerung": "Version livrée du serveur, versions des apps connectées et version minimale de l'app (avis « Veuillez mettre à jour l'app »)"
+    },
+    "applog": {
+      "name": "Consulter le journal de l'application",
+      "erklaerung": "Journal technique de l'application avec événements, avertissements et erreurs du serveur et des appareils ; configurer la conservation"
+    },
+    "dsar": {
+      "name": "Créer un extrait de protection des données par personne",
+      "erklaerung": "Renseignements sur toutes les données enregistrées d'une personne (demande d'accès selon la loi sur la protection des données) en PDF et en ZIP avec les données sous forme lisible par machine, avec noms et positions"
+    },
+    "purge": {
+      "name": "Supprimer définitivement",
+      "erklaerung": "Supprimer aussi ce qui n'est sinon que désactivé ou non supprimable : interventions terminées, utilisateurs avec données d'intervention, options d'engagement, rôles spéciaux, modèles d'intervenants externes, compétences avec entrées, types de véhicules et véhicules ; seulement avec le droit du domaine concerné, irréversible"
+    },
+    "reach": {
+      "name": "Vérifier la joignabilité des appareils",
+      "erklaerung": "Feu tricolore par personne et appareil (push, autorisations, test silencieux, dernière ouverture), configurer et déclencher le test silencieux et l'alarme d'exercice"
+    },
+    "dsar_org": {
+      "name": "Créer l'export des données de l'organisation",
+      "erklaerung": "Toutes les données de l'organisation en ZIP (JSON et CSV par table, sur demande avec enregistrements vocaux et After Action Reviews sauvegardées) et une vue d'ensemble en PDF ; sans mots de passe, clés ni jetons d'accès"
+    }
   }
 }

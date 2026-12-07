@@ -2,7 +2,11 @@
   "allgemein": {
     "anwendung": "Swiftwater Rescue",
     "sprache": "Sprache",
-    "laedt": "Wird geladen …"
+    "laedt": "Wird geladen …",
+    "abbrechen": "Abbrechen",
+    "speichern": "Speichern",
+    "weiter": "Weiter",
+    "zurueck": "Zurück"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -11,10 +15,362 @@
     "it": "Italiano"
   },
   "start": {
-    "einleitung": "Neubau der Plattform auf ASP.NET Core und Angular. Diese Seite zeigt das Grundgerüst.",
+    "einleitung": "Alarmierung, Koordination und Lageübersicht für Einsatzgruppen der Wasserrettung. Bitte melde dich an.",
     "system": "System",
     "version": "Version",
     "umgebung": "Umgebung",
-    "api_nicht_erreichbar": "Der Server ist nicht erreichbar."
+    "api_nicht_erreichbar": "Der Server ist nicht erreichbar.",
+    "organisationen": "Deine Organisationen",
+    "offene_einladungen": "Offene Einladungen: {{anzahl}}"
+  },
+  "kopf": {
+    "navigation": "Hauptnavigation",
+    "plattform": "Plattform",
+    "anmelden": "Anmelden",
+    "abmelden": "Abmelden"
+  },
+  "anmeldung": {
+    "titel": "Anmelden",
+    "anmeldename": "Anmeldename oder E-Mail",
+    "passwort": "Passwort",
+    "anmelden": "Anmelden",
+    "passwort_vergessen": "Passwort vergessen?",
+    "zwei_faktor_erklaerung": "Gib den Code aus deiner Authenticator-App oder einen Wiederherstellungscode ein.",
+    "code": "Code",
+    "bestaetigen": "Bestätigen",
+    "zur_anmeldung": "Zur Anmeldung"
+  },
+  "passwort": {
+    "vergessen_titel": "Passwort vergessen",
+    "vergessen_erklaerung": "Wir senden dir einen Link an die hinterlegte E-Mail-Adresse. Ohne E-Mail-Adresse setzt eine Administratorin oder ein Administrator deiner Organisation das Passwort zurück.",
+    "link_senden": "Link senden",
+    "vergessen_gesendet": "Falls ein Konto mit E-Mail-Adresse existiert, ist der Link unterwegs. Er gilt eine Stunde.",
+    "neu_titel": "Neues Passwort",
+    "neu": "Neues Passwort",
+    "wiederholen": "Neues Passwort wiederholen",
+    "setzen": "Passwort setzen",
+    "neu_gesetzt": "Das Passwort ist gesetzt. Du kannst dich jetzt anmelden.",
+    "nicht_gleich": "Die beiden Passwörter stimmen nicht überein.",
+    "aendern_titel": "Passwort ändern",
+    "aendern": "Passwort ändern",
+    "aktuell": "Aktuelles Passwort",
+    "geaendert": "Das Passwort ist geändert.",
+    "wechsel_noetig": "Bitte wähle zuerst ein eigenes Passwort.",
+    "regel_laenge": "Mindestens {{anzahl}} Zeichen",
+    "regel_zeichenarten": "Mindestens {{anzahl}} der vier Zeichenarten (Kleinbuchstaben, Grossbuchstaben, Ziffern, Sonderzeichen)",
+    "regel_benutzername": "Enthält weder Anmeldename noch Name",
+    "regel_haeufig": "Kein häufig verwendetes Passwort",
+    "regel_begriffe": "Keine von der Organisation verbotenen Begriffe"
+  },
+  "konto": {
+    "titel": "Mein Konto",
+    "name": "Name",
+    "email": "E-Mail",
+    "einladungen": "Einladungen",
+    "annehmen": "Annehmen",
+    "ablehnen": "Ablehnen",
+    "organisationen": "Organisationen",
+    "keine_organisation": "Du gehörst noch keiner Organisation an.",
+    "zwei_faktor_verlangt": "verlangt die Zwei-Faktor-Anmeldung",
+    "anmeldename": "Anmeldename"
+  },
+  "zwei_faktor": {
+    "titel": "Zwei-Faktor-Anmeldung",
+    "aktiv": "Eingeschaltet: Bei der Anmeldung braucht es zusätzlich einen Code aus der Authenticator-App.",
+    "nicht_aktiv": "Ausgeschaltet. Mit einer Authenticator-App ist dein Konto besser geschützt.",
+    "einrichten": "Einrichten",
+    "passwort_bestaetigen": "Bestätige zuerst dein Passwort.",
+    "scannen": "Scanne den QR-Code mit deiner Authenticator-App und gib den angezeigten Code ein.",
+    "qr_beschreibung": "QR-Code für die Authenticator-App",
+    "schluessel_manuell": "Oder den Schlüssel von Hand eingeben:",
+    "einschalten": "Einschalten",
+    "codes_erklaerung": "Bewahre diese Wiederherstellungscodes sicher auf. Jeder gilt einmal, falls du keinen Zugriff auf die App hast. Sie werden nur jetzt angezeigt.",
+    "codes_notiert": "Notiert",
+    "codes_erneuern": "Neue Wiederherstellungscodes",
+    "ausschalten": "Ausschalten",
+    "erneuern_erklaerung": "Die bisherigen Wiederherstellungscodes werden ungültig.",
+    "ausschalten_erklaerung": "Danach genügt wieder das Passwort. Organisationen, die die Zwei-Faktor-Anmeldung verlangen, sperren dich dann aus.",
+    "code_oder_wiederherstellung": "Code aus der App oder Wiederherstellungscode"
+  },
+  "organisation": {
+    "bereiche": "Bereiche der Organisation",
+    "uebersicht": "Übersicht",
+    "mitglieder": "Personen",
+    "rollen": "Benutzerrollen",
+    "richtlinie": "Anmeldung & Passwort",
+    "meine_rechte": "Meine Rechte",
+    "systemadministrator": "Du bist Systemadministrator und hast alle Rechte.",
+    "keine_rechte": "Keine besonderen Rechte",
+    "aufnehmen": "Person aufnehmen",
+    "aufnehmen_erklaerung": "Neue Personen erhalten ein vorläufiges Passwort, das sie bei der ersten Anmeldung ändern. Hat die Person schon ein Konto (auch bei einer anderen Organisation), wird sie eingeladen und muss annehmen.",
+    "anmeldename_oder_email": "Anmeldename (bestehendes Konto: Anmeldename oder E-Mail)",
+    "vorlaeufiges_passwort": "Vorläufiges Passwort (nur für neue Konten)",
+    "aufgenommen": "Die Person ist aufgenommen.",
+    "eingeladen_meldung": "Die Person hat schon ein Konto und ist eingeladen. Sie erscheint nach dem Annehmen als Mitglied.",
+    "status": "Status",
+    "aktionen": "Aktionen",
+    "status_eingeladen": "Eingeladen",
+    "status_passwort": "Muss Passwort ändern",
+    "status_zwei_faktor": "Zwei-Faktor aktiv",
+    "letzte_anmeldung": "Zuletzt angemeldet",
+    "bearbeiten": "Bearbeiten",
+    "gespeichert": "Gespeichert.",
+    "passwort_zuruecksetzen": "Neues vorläufiges Passwort",
+    "passwort_zuruecksetzen_erklaerung": "Die Person muss es bei der nächsten Anmeldung ändern; ihre Sitzungen werden beendet. Die Zwei-Faktor-Anmeldung bleibt bestehen.",
+    "passwort_gesetzt": "Das vorläufige Passwort ist gesetzt.",
+    "zwei_faktor_zuruecksetzen": "Zwei-Faktor-Anmeldung ausschalten",
+    "zwei_faktor_wirklich": "Wirklich ausschalten?",
+    "zwei_faktor_zurueckgesetzt": "Die Zwei-Faktor-Anmeldung der Person ist ausgeschaltet.",
+    "rolle_neu": "Neue Rolle",
+    "rolle_name": "Rolle",
+    "rolle_rechte": "Rechte",
+    "rolle_vorausgewaehlt": "Bei neuen Personen vorausgewählt",
+    "rolle_entfernen": "Rolle entfernen",
+    "rolle_wirklich_entfernen": "Wirklich entfernen?",
+    "alle_rechte": "Alle"
+  },
+  "richtlinie": {
+    "min_laenge": "Mindestlänge des Passworts",
+    "zeichenarten": "Verlangte Zeichenarten (von vier)",
+    "keine_vorgabe": "Keine Vorgabe",
+    "nicht_benutzername": "Anmeldename und Name dürfen nicht im Passwort vorkommen",
+    "kein_haeufiges": "Häufig verwendete Passwörter ablehnen",
+    "bei_anmeldung_pruefen": "Bei der Anmeldung prüfen und bei Verstoss einen Wechsel verlangen",
+    "verbotene_begriffe": "Verbotene Begriffe",
+    "verbotene_begriffe_hinweis": "Ein Begriff pro Zeile, z. B. Name der Organisation oder des Orts.",
+    "zwei_faktor_verlangt": "Zwei-Faktor-Anmeldung verlangen",
+    "zwei_faktor_hinweis": "Personen ohne Zwei-Faktor-Anmeldung kommen dann nur noch in ihr Konto, um sie einzurichten. Schalte sie zuerst für dich selbst ein."
+  },
+  "plattform": {
+    "titel": "Plattform-Administration",
+    "anlegen": "Organisation anlegen",
+    "kennung": "Kennung",
+    "kennung_hinweis": "Kleinbuchstaben, Ziffern und Bindestriche; erscheint in der Adresse und lässt sich nicht mehr ändern.",
+    "angelegt": "Die Organisation ist angelegt.",
+    "aktiv": "Aktiv",
+    "gesperrt": "Gesperrt",
+    "eigene_datenbank": "Eigene Datenbank",
+    "sperren": "Sperren",
+    "entsperren": "Entsperren",
+    "admin_einsetzen": "Systemadministrator einsetzen",
+    "admin_erklaerung": "Legt ein Konto mit vorläufigem Passwort an oder lädt ein bestehendes ein, und gibt ihm die Rolle Systemadministrator.",
+    "admin_eingesetzt": "Der Systemadministrator ist eingesetzt."
+  },
+  "rechtebereich": {
+    "EinsatzApp": "Einsatz-App",
+    "Uebungen": "Übungen",
+    "Verwaltung": "Verwaltung",
+    "Auswertung": "Auswertung",
+    "System": "System",
+    "Datenschutz": "Datenschutz"
+  },
+  "fehler": {
+    "allgemein": {
+      "unerwartet": "Etwas ist schiefgegangen. Bitte versuche es nochmals.",
+      "offline": "Der Server ist nicht erreichbar."
+    },
+    "anmeldung": {
+      "fehlgeschlagen": "Anmeldename oder Passwort ist falsch.",
+      "gesperrt": "Zu viele Versuche. Bitte warte einige Minuten.",
+      "noetig": "Bitte melde dich an."
+    },
+    "berechtigung": {
+      "fehlt": "Dafür fehlt dir das Recht."
+    },
+    "einladung": {
+      "nicht_gefunden": "Die Einladung gibt es nicht mehr."
+    },
+    "konto": {
+      "anmeldename_ungueltig": "Der Anmeldename muss 2 bis 100 Zeichen lang sein.",
+      "anmeldename_vergeben": "Der Anmeldename ist schon vergeben.",
+      "email_ungueltig": "Die E-Mail-Adresse ist ungültig.",
+      "email_vergeben": "Die E-Mail-Adresse gehört schon zu einem anderen Konto.",
+      "name_ungueltig": "Der Name ist ungültig.",
+      "passwort_wechsel_noetig": "Bitte wähle zuerst ein eigenes Passwort.",
+      "zwei_faktor_noetig": "Diese Organisation verlangt die Zwei-Faktor-Anmeldung. Richte sie unter «Mein Konto» ein."
+    },
+    "mandant": {
+      "kein_mitglied": "Du gehörst nicht zu dieser Organisation.",
+      "kennung_reserviert": "Diese Kennung ist reserviert.",
+      "kennung_ungueltig": "Die Kennung ist ungültig (2 bis 40 Zeichen: Kleinbuchstaben, Ziffern, Bindestriche).",
+      "kennung_vergeben": "Die Kennung ist schon vergeben.",
+      "name_ungueltig": "Der Name ist ungültig.",
+      "nicht_gefunden": "Diese Organisation gibt es nicht oder sie ist gesperrt.",
+      "verbindung_ungueltig": "Die Datenbankverbindung ist ungültig."
+    },
+    "mitglied": {
+      "bereits_mitglied": "Diese Person gehört bereits zur Organisation.",
+      "geschuetzt": "Diese Person kann hier nicht bearbeitet werden.",
+      "nicht_gefunden": "Die Person gehört nicht zur Organisation.",
+      "rechte_zu_hoch": "Diese Person hat mehr Rechte als du."
+    },
+    "passwort": {
+      "aktuell_falsch": "Das aktuelle Passwort ist falsch.",
+      "benutzername": "Das Passwort darf Anmeldename und Name nicht enthalten.",
+      "haeufig": "Dieses Passwort ist zu häufig. Bitte wähle ein anderes.",
+      "leer": "Bitte gib ein Passwort ein.",
+      "link_ungueltig": "Der Link ist ungültig oder abgelaufen. Bitte fordere einen neuen an.",
+      "unveraendert": "Das neue Passwort muss sich vom bisherigen unterscheiden.",
+      "verbotener_begriff": "Das Passwort enthält einen verbotenen Begriff.",
+      "zeichenarten": "Das Passwort enthält zu wenige Zeichenarten.",
+      "zu_kurz": "Das Passwort ist zu kurz.",
+      "zu_lang": "Das Passwort ist zu lang."
+    },
+    "richtlinie": {
+      "zwei_faktor_selbst_noetig": "Schalte die Zwei-Faktor-Anmeldung zuerst für dich selbst ein, sonst sperrst du dich aus."
+    },
+    "rolle": {
+      "letzter_systemadministrator": "Mindestens eine aktive Person muss Systemadministrator bleiben.",
+      "name_ungueltig": "Der Name der Rolle ist ungültig.",
+      "name_vergeben": "Eine Rolle mit diesem Namen gibt es schon.",
+      "nicht_gefunden": "Die Rolle gibt es nicht mehr.",
+      "recht_unbekannt": "Ein Recht ist unbekannt.",
+      "rechte_zu_hoch": "Du kannst nur Rechte vergeben, die du selbst hast.",
+      "systemadministrator_fest": "Die Rolle Systemadministrator lässt sich nicht ändern oder entfernen."
+    },
+    "sitzung": {
+      "bereits_erneuert": "Die Sitzung ist abgelaufen. Bitte melde dich neu an.",
+      "ungueltig": "Die Sitzung ist abgelaufen. Bitte melde dich neu an."
+    },
+    "sprache": {
+      "unbekannt": "Diese Sprache gibt es nicht."
+    },
+    "zwei_faktor": {
+      "bereits_aktiv": "Die Zwei-Faktor-Anmeldung ist schon eingeschaltet.",
+      "code_falsch": "Der Code ist falsch oder abgelaufen.",
+      "nicht_aktiv": "Die Zwei-Faktor-Anmeldung ist nicht eingeschaltet.",
+      "nicht_vorbereitet": "Bitte beginne die Einrichtung nochmals.",
+      "vorgang_abgelaufen": "Die Anmeldung hat zu lange gedauert. Bitte melde dich nochmals an."
+    }
+  },
+  "recht": {
+    "inc_lead": {
+      "name": "Jeden Einsatz leiten",
+      "erklaerung": "Rechte der Einsatzleitung in jedem Einsatz, an dem die Person teilnimmt"
+    },
+    "veh_home": {
+      "name": "Fahrzeuge ausserhalb von Einsätzen sehen",
+      "erklaerung": "Standorte der Fahrzeuge (BLE-Beacons) auch ohne laufenden Einsatz auf der Karte, wenn die Verwaltung das unter «Fahrzeuge» so eingestellt hat"
+    },
+    "ex_plan": {
+      "name": "Übungen vorbereiten",
+      "erklaerung": "Verwaltung → Übungen; im Einsatz die vorbereiteten Elemente sehen und freigeben"
+    },
+    "groups": {
+      "name": "Einsatzgruppen verwalten",
+      "erklaerung": "Gruppen anlegen, ändern, deaktivieren und ihre Mitglieder bestimmen"
+    },
+    "skills": {
+      "name": "Ausbildung verwalten",
+      "erklaerung": "Fähigkeiten der Ausbildungskontrolle einrichten (Gültigkeit, Vorwarnung, Gruppen) und die Einträge aller Personen erfassen und entfernen (die eigenen darf jede Person bei dafür freigegebenen Fähigkeiten selbst erfassen)"
+    },
+    "avail": {
+      "name": "Abwesenheiten verwalten",
+      "erklaerung": "Abwesenheiten und ausgesetzte Einsatzfähigkeit aller Personen erfassen und entfernen (die eigenen darf jede Person selbst setzen)"
+    },
+    "users": {
+      "name": "Benutzer verwalten",
+      "erklaerung": "Anlegen, bearbeiten, Passwort zurücksetzen, deaktivieren, nie angemeldete löschen, Benutzerrollen zuweisen"
+    },
+    "uroles": {
+      "name": "Benutzerrollen verwalten",
+      "erklaerung": "Rollen anlegen, ändern und entfernen"
+    },
+    "cfg_inc": {
+      "name": "Einsatz einstellen",
+      "erklaerung": "Einsatztypen (Alarmstufe, aufbietbare Einsatzgruppen), Einrückoptionen, Spezialrollen, Nachrichten, Vorlagen für externe Einsatzkräfte"
+    },
+    "cfg_func": {
+      "name": "Funktionen einstellen",
+      "erklaerung": "Funktionen und Aufzeichnung je Einsatztyp, Flussdistanz, Navigation"
+    },
+    "cfg_map": {
+      "name": "Karte & Daten einstellen",
+      "erklaerung": "Koordinaten, Geodaten-Quellen (PostGIS, Overpass), Helikopter, Pegel & Abfluss, feste Standorte, Fahrzeuge (BLE-Beacons)"
+    },
+    "cfg_ai": {
+      "name": "AI-Assistent einstellen",
+      "erklaerung": "Anbieter, API-Schlüssel, erlaubte Modi je Benutzerrolle, Datenschutz und Limits des AI-Assistenten; Nutzung einsehen"
+    },
+    "stats": {
+      "name": "Alle Einsätze auswerten",
+      "erklaerung": "Einsatzstatistik, Log und Replay aller Einsätze"
+    },
+    "anon": {
+      "name": "Anonymisieren und Aufzeichnungen löschen",
+      "erklaerung": "Anonymisierung einstellen (Stufen, automatisch nach Tagen) und anwenden, auch für mehrere Einsätze; endgültige Stufen sind nicht umkehrbar"
+    },
+    "cfg_my": {
+      "name": "Einsicht für Einsatzkräfte einstellen",
+      "erklaerung": "Was Teilnehmende von ihren eigenen Einsätzen sehen (Meine Einsätze)"
+    },
+    "aar": {
+      "name": "After Action Reviews erstellen",
+      "erklaerung": "In der Einsatzstatistik je beendetem Einsatz die Angaben erfassen, als nicht relevant markieren, ansehen und herunterladen (ohne «Alle Einsätze auswerten» nur Liste und Kennzahlen, ohne Log und Replay)"
+    },
+    "aar_rel": {
+      "name": "After Action Reviews freigeben",
+      "erklaerung": "Als abgeschlossen freigeben (danach gesperrt und für die Teilnehmenden unter «Meine Einsätze» sichtbar) und Freigaben zurücknehmen"
+    },
+    "aar_cfg": {
+      "name": "After Action Review einrichten",
+      "erklaerung": "Felder, Dokumenttitel, Organisation, Logo, mitgelieferte Abschnitte und erlaubte Formate"
+    },
+    "legal": {
+      "name": "Impressum & Datenschutz einstellen",
+      "erklaerung": "Angaben zur betreibenden Organisation, Kontakt und Zusatztexte der Seite «Impressum, Lizenzen & Datenschutz»"
+    },
+    "aar_arch": {
+      "name": "Gesicherte After Action Reviews abrufen",
+      "erklaerung": "Das vor dem Anonymisieren gesicherte, vollständige PDF eines freigegebenen Reviews abrufen, mit allen Namen"
+    },
+    "archive": {
+      "name": "Einsatzarchiv exportieren",
+      "erklaerung": "Einen beendeten Einsatz vollständig als ZIP exportieren (Daten, Log, After Action Review, Standortverläufe, Durchsagen), auch aus der Sicherung vor dem Anonymisieren mit allen Namen"
+    },
+    "cfg_conn": {
+      "name": "Konnektivität einstellen",
+      "erklaerung": "E-Mail-Alarm: Postfach, Schlüsselwörter und erlaubte Absender je Einsatztyp, Abruf über Cron-Job oder Webhook; Verlauf der eingegangenen E-Mails einsehen. Funk & Konferenz: Medienserver (LiveKit), Kanäle, Transkription, Aufbewahrung und Links für Externe je Einsatztyp. Partnerorganisationen: Vereinbarungen mit anderen Installationen (Adresse, Schlüssel, freigegebene Einsatzgruppen, Zuordnung der Einsatztypen)"
+    },
+    "docs": {
+      "name": "Dokumentenablage verwalten",
+      "erklaerung": "Ordner mit Freigaben und Redaktion anlegen, alle Einträge bearbeiten, Lesebestätigungen und Vorschläge aller Ordner, Dateitypen, Speicher, Anzeige und Weitergabe an Externe einstellen"
+    },
+    "checks": {
+      "name": "Checklisten und Mängel verwalten",
+      "erklaerung": "Vorlagen der Checklisten für Material und Fahrzeuge anlegen und ändern, Mängel erfassen und als behoben markieren, Fahrzeuge als nicht einsatzbereit kennzeichnen; periodische Kontrollen ohne eigene Einsatzgruppen ausfüllen"
+    },
+    "concepts": {
+      "name": "Einsatzkonzepte verwalten",
+      "erklaerung": "Vorbereitete Lagen für Gewässerabschnitte anlegen und ändern (Posten mit Zuteilung, Markierungen, Bereiche, Linien, Externe, Nachricht, Dokumente, Flusssperren, Funkkanäle, Nachbieten), Geltungsbereich und Verhalten je Einsatztyp einstellen"
+    },
+    "geo": {
+      "name": "Geodaten übernehmen und abgleichen",
+      "erklaerung": "Objekte am Gewässer (Wehre, Kraftwerke, Brücken …) aus OpenStreetMap als feste Standorte übernehmen, auch in vorbereitete Übungen, und Abweichungen zur Quelle prüfen und übernehmen"
+    },
+    "versions": {
+      "name": "Versionen einsehen und einstellen",
+      "erklaerung": "Ausgelieferte Version des Servers, Versionen der angemeldeten Apps und Mindestversion der App (Hinweis «Bitte App aktualisieren»)"
+    },
+    "applog": {
+      "name": "Applikationslog einsehen",
+      "erklaerung": "Technisches Applikationslog mit Ereignissen, Warnungen und Fehlern des Servers und der Geräte; Aufbewahrung einstellen"
+    },
+    "dsar": {
+      "name": "Datenschutzauszug je Person erstellen",
+      "erklaerung": "Auskunft über alle gespeicherten Daten einer Person (Auskunftsbegehren nach Datenschutzgesetz) als PDF und als ZIP mit den Daten in maschinenlesbarer Form, mit Namen und Standorten"
+    },
+    "purge": {
+      "name": "Endgültig löschen",
+      "erklaerung": "Auch löschen, was sonst nur deaktiviert wird oder nicht löschbar ist: beendete Einsätze, Benutzer mit Einsatzdaten, Einrückoptionen, Spezialrollen, Vorlagen externer Einsatzkräfte, Fähigkeiten mit Einträgen, Fahrzeugarten und Fahrzeuge; nur zusammen mit dem Recht des jeweiligen Bereichs, nicht umkehrbar"
+    },
+    "reach": {
+      "name": "Erreichbarkeit der Geräte prüfen",
+      "erklaerung": "Ampel je Person und Gerät (Push, Berechtigungen, stiller Test, zuletzt geöffnet), stillen Test und Probealarm einstellen und auslösen"
+    },
+    "dsar_org": {
+      "name": "Datenexport der Organisation erstellen",
+      "erklaerung": "Alle Daten der Organisation als ZIP (je Tabelle JSON und CSV, auf Wunsch mit Sprachaufnahmen und gesicherten After Action Reviews) und eine Übersicht als PDF; ohne Passwörter, Schlüssel und Zugangstoken"
+    }
   }
 }

@@ -3,11 +3,12 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
+import { Kopf } from './shared/kopf/kopf';
 
 @Component({
   selector: 'sw-root',
-  imports: [RouterOutlet],
-  template: '<router-outlet />',
+  imports: [RouterOutlet, Kopf],
+  template: '<sw-kopf /><router-outlet />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {

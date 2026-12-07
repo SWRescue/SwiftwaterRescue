@@ -22,3 +22,163 @@
 body {
   margin: 0;
 }
+
+// Seitenrahmen und Bausteine der Formulare, gemeinsam für alle Bereiche
+:root {
+  --sw-akzent: #0b5cad;
+  --sw-erfolg: #1b6e2a;
+  --sw-gedaempft: #5b6671;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sw-akzent: #8fc1ff;
+    --sw-erfolg: #8fd49b;
+    --sw-gedaempft: #a4afba;
+  }
+}
+
+.seite {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.karte {
+  border: 1px solid var(--sw-rand);
+  border-radius: 0.5rem;
+  padding: 0 1rem 1rem;
+  margin-block: 1rem;
+}
+
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-block: 0.75rem;
+
+  &.zeile {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+  }
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  font-size: 16px; // am Handy nie kleiner, sonst zoomt iOS
+}
+
+input:not([type='checkbox'], [type='radio']),
+textarea {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--sw-rand);
+  border-radius: 0.25rem;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--sw-rand);
+  border-radius: 0.25rem;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  &.haupt {
+    background: var(--sw-akzent);
+    border-color: var(--sw-akzent);
+    color: Canvas;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 0.75rem;
+}
+
+.fehler {
+  color: var(--sw-fehler);
+}
+
+.erfolg {
+  color: var(--sw-erfolg);
+}
+
+.hinweis {
+  color: var(--sw-gedaempft);
+  font-size: 0.9em;
+}
+
+table.liste {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    text-align: start;
+    padding: 0.4rem 0.5rem;
+    border-bottom: 1px solid var(--sw-rand);
+    vertical-align: top;
+  }
+}
+
+.codes {
+  font-family: ui-monospace, monospace;
+  columns: 2;
+}
+
+.seite.schmal {
+  max-width: 24rem;
+}
+
+.seite.breit {
+  max-width: 64rem;
+}
+
+.unsichtbar {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+fieldset {
+  border: 1px solid var(--sw-rand);
+  border-radius: 0.25rem;
+  margin-block: 0.75rem;
+}
+
+label.recht {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-block: 0.4rem;
+}
+
+button.gefahr {
+  color: var(--sw-fehler);
+  border-color: var(--sw-fehler);
+}
+
+dl.profil {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+
+  dd {
+    margin: 0;
+  }
+}

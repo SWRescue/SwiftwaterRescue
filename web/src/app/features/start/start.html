@@ -1,10 +1,35 @@
-<main *transloco="let t" class="start">
-  <header>
-    <h1>{{ t('allgemein.anwendung') }}</h1>
-    <sw-sprachwahl />
-  </header>
+<main *transloco="let t" class="seite">
+  <h1>{{ t('allgemein.anwendung') }}</h1>
 
-  <p>{{ t('start.einleitung') }}</p>
+  @if (sitzung.ich(); as ich) {
+    <section class="karte" data-test="organisationen">
+      <h2>{{ t('start.organisationen') }}</h2>
+      @for (organisation of aktive(); track organisation.kennung) {
+        <p>
+          <a [routerLink]="['/o', organisation.kennung]" translate="no">{{ organisation.name }}</a>
+        </p>
+      } @empty {
+        <p class="hinweis">{{ t('konto.keine_organisation') }}</p>
+      }
+      @if (einladungen() > 0) {
+        <p>
+          <a routerLink="/konto" data-test="einladungen">
+            {{ t('start.offene_einladungen', { anzahl: einladungen() }) }}
+          </a>
+        </p>
+      }
+      @if (ich.istPlattformAdministrator) {
+        <p>
+          <a routerLink="/plattform">{{ t('plattform.titel') }}</a>
+        </p>
+      }
+    </section>
+  } @else if (sitzung.bereit()) {
+    <p>{{ t('start.einleitung') }}</p>
+    <p>
+      <a routerLink="/anmelden" data-test="zur-anmeldung">{{ t('kopf.anmelden') }}</a>
+    </p>
+  }
 
   <section class="karte" aria-live="polite">
     <h2>{{ t('start.system') }}</h2>
