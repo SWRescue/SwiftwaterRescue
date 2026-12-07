@@ -6,6 +6,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <!-- Prüft übernommene Passwörter aus dem PHP-System (password_hash, bcrypt) -->
+    <PackageReference Include="BCrypt.Net-Next" />
     <!-- Nur für «dotnet ef migrations add», nicht in der Auslieferung -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>

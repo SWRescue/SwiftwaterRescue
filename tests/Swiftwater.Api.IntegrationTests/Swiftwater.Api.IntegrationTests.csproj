@@ -6,5 +6,6 @@
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Swiftwater.Api\Swiftwater.Api.csproj" />
+    <ProjectReference Include="..\..\tools\Swiftwater.Migration\Swiftwater.Migration.csproj" />
   </ItemGroup>
 </Project>

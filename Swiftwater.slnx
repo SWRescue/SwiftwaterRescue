@@ -29,6 +29,9 @@
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Domain/Swiftwater.Plattform.Domain.csproj" />
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Infrastructure/Swiftwater.Plattform.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Swiftwater.Migration/Swiftwater.Migration.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Swiftwater.Api.IntegrationTests/Swiftwater.Api.IntegrationTests.csproj" />
     <Project Path="tests/Swiftwater.Architecture.Tests/Swiftwater.Architecture.Tests.csproj" />
