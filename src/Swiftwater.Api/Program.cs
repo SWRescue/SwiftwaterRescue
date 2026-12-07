@@ -72,6 +72,15 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 app.UseStatusCodePages();
+
+// On-Premise (IIS) liefert dieselbe Anwendung auch die Angular-Oberfläche aus wwwroot aus.
+// UseStaticFiles statt MapStaticAssets: Die Angular-Dateien und config.json kommen erst
+// beim Paketieren bzw. vor Ort dazu und sind beim Build der API noch nicht bekannt.
+// Vor Routing und Berechtigung: Die Oberfläche ist öffentlich; sonst verlangt die Fallback-Policy
+// auch für index.html, Skripte, Stylesheets und config.json eine Anmeldung (401).
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
 app.UseRouting();
 app.UseCors();
 // Mandant vor Anmeldung und Berechtigung: Die Policies prüfen Mitgliedschaft und Rechte im Mandanten der Route.
@@ -93,11 +102,7 @@ app.Map("/api/{**rest}", () => Results.Problem(statusCode: StatusCodes.Status404
     .AllowAnonymous()
     .ExcludeFromDescription();
 
-// On-Premise (IIS) liefert dieselbe Anwendung auch die Angular-Oberfläche aus wwwroot aus.
-// UseStaticFiles statt MapStaticAssets: Die Angular-Dateien und config.json kommen erst
-// beim Paketieren bzw. vor Ort dazu und sind beim Build der API noch nicht bekannt.
-app.UseDefaultFiles();
-app.UseStaticFiles();
+// Routen der Angular-Oberfläche (z. B. /anmelden) liefern index.html.
 app.MapFallbackToFile("index.html").AllowAnonymous();
 
 await app.RunAsync();
