@@ -76,6 +76,19 @@ Beide Skripte brauchen Administratorrechte. Sperrt der IIS die Abschnitte `handl
 - Organisationen (Mandanten) legt die **Plattform-Administration** auf der Seite «Plattform» an und ernennt dort ihre Systemadministration. Zum Entwickeln und Testen gibt es zusätzlich `Plattform:StartMandanten` (Liste mit `Kennung` und `Name`); bestehende Mandanten bleiben unverändert.
 - Eigene Datenbank eines Mandanten: Verbindung unter einem eigenen Namen in `ConnectionStrings` hinterlegen und den Namen beim Mandanten eintragen (Werkzeug folgt mit der Verwaltung der Plattform).
 
+## Migration aus der PHP-Version
+Das Werkzeug `tools/Swiftwater.Migration` (`swr-migration`) übernimmt Organisationen aus SQLite-Dateien der PHP-Version (`api/data/*.sqlite`) in eine neue Datenbank (ADR 0012, ADR 0018). Es liest die Quellen nur und legt **nur neue Organisationen** an; besteht eine Kennung schon, bricht es ab.
+
+1. Kopie der PHP-Datenbank je Organisation holen (nie die laufende Datei verwenden).
+2. Prüfen und Paare vorschlagen:
+   `dotnet run --project tools/Swiftwater.Migration -- pruefen --quelle seeland=Seeland=seeland.sqlite --quelle aare=Aare=aare.sqlite --zuordnung zuordnung.csv`
+3. In `zuordnung.csv` (Semikolon, UTF-8) in der Spalte `bestaetigt` mit «ja» markieren, welche Konten dieselbe Person sind. Die PHP-Version kennt keine E-Mail-Adressen, die Vorschläge beruhen auf Anmeldename und Namen.
+4. Importieren (Verbindung über die Umgebungsvariable `ConnectionStrings__System`; die Migrationen der Datenbank laufen dabei):
+   `dotnet run --project tools/Swiftwater.Migration -- importieren --quelle … --zuordnung zuordnung.csv --bericht bericht.md`
+5. Bericht lesen: Er nennt Anzahlen, Hinweise (z. B. unbekannte Rechte, Einstellungen späterer Etappen) und Fehler. Rückgabewert 2 bei Fehlern.
+
+Alte Passwörter gelten weiter und werden bei der ersten Anmeldung neu gespeichert. Die Zwei-Faktor-Anmeldung bleibt eingerichtet, Wiederherstellungscodes müssen neu erzeugt werden. Zum Ausprobieren erzeugt `beispiel --ziel beispiel.sqlite [--variante 0|1]` eine Datenbank mit erfundenen Personen (Passwort `Beispiel-2026!`).
+
 ## Konten und Anmeldung
 Einstellungen (IIS: `appsettings.Production.json`; Azure: App-Einstellungen mit `__` statt `:`):
 
