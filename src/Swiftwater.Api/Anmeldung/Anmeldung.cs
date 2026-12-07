@@ -189,7 +189,7 @@ internal static class AnmeldungRegistrierung
             {
                 optionen.MapInboundClaims = false;
                 optionen.TokenValidationParameters = token.Pruefung();
-                optionen.Events = new JwtBearerEvents { OnTokenValidated = SitzungPruefenAsync };
+                optionen.Events = new JwtBearerEvents { OnTokenValidated = SitzungPruefenAsync, OnMessageReceived = EchtzeitToken };
             });
 
         services.AddScoped<IAuthorizationHandler, Pruefung>();
@@ -206,6 +206,21 @@ internal static class AnmeldungRegistrierung
         return services;
 
         static AuthorizationPolicyBuilder Neu() => new AuthorizationPolicyBuilder().RequireAuthenticatedUser();
+    }
+
+    /// <summary>
+    /// WebSockets und Server-Sent Events können keinen Authorization-Header senden: Für den Echtzeitkanal
+    /// (…/echtzeit) liest SignalR das Zugriffstoken aus dem Parameter access_token, sonst nirgends.
+    /// </summary>
+    private static Task EchtzeitToken(MessageReceivedContext context)
+    {
+        var token = context.Request.Query["access_token"].ToString();
+        if (token.Length > 0 && context.Request.Path.Value?.Contains("/echtzeit", StringComparison.Ordinal) == true)
+        {
+            context.Token = token;
+        }
+
+        return Task.CompletedTask;
     }
 
     /// <summary>

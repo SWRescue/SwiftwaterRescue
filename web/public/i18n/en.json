@@ -9,7 +9,8 @@
     "zurueck": "Back",
     "loeschen": "Delete",
     "wirklich_loeschen": "Really delete?",
-    "suchen": "Search"
+    "suchen": "Search",
+    "schliessen": "Close"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -352,6 +353,53 @@
       "nicht_gefunden": "The template no longer exists.",
       "rolle_unbekannt": "The selected special role no longer exists.",
       "standort_ungueltig": "Please enter both coordinates validly or leave both empty."
+    },
+    "einsatz": {
+      "alarmzeit_ungueltig": "The alarm time may be at most 24 hours ago and not in the future.",
+      "andere_teilnahme": "You are already taking part in another incident.",
+      "aufgebot_leer": "Please call out at least one group or person.",
+      "aufgebot_verboten": "You are not allowed this call-out.",
+      "beendet": "The incident has ended.",
+      "bezug_fehlt": "This incident type requires a related incident.",
+      "bezug_ungueltig": "The selected related incident does not exist.",
+      "einsatzkraft_nicht_gefunden": "This person is not taking part in the incident.",
+      "einzelpersonen_aus": "Individual persons cannot be called out for this incident type.",
+      "keine_aufbietbare_gruppe": "A selected group may not be called out for this incident type.",
+      "keine_leitung": "Only incident command may do this.",
+      "keine_teilnahme": "You must take part in the incident for this.",
+      "meldung_ungueltig": "The report must be 1 to 500 characters long.",
+      "nicht_gefunden": "The incident does not exist or you cannot see it.",
+      "option_ungueltig": "This response option does not exist.",
+      "person_nicht_aufbietbar": "A selected person cannot be called out.",
+      "rolle_ungueltig": "This special role does not exist.",
+      "standort_nicht_geteilt": "No location is shared with this response option.",
+      "standort_ungueltig": "The location is invalid.",
+      "start_verboten": "You may not start this incident type."
+    },
+    "externe": {
+      "angaben_ungueltig": "The external responder details are invalid.",
+      "farbe_ungueltig": "The colour is invalid.",
+      "name_ungueltig": "Please enter a name or choose a template.",
+      "nicht_gefunden": "The external responder no longer exists."
+    },
+    "funktion": {
+      "aus": "This function is switched off for the incident type."
+    },
+    "nachricht": {
+      "empfaenger_ungueltig": "Messages can only go to participants.",
+      "senden_verboten": "You may not send messages.",
+      "text_ungueltig": "The message must be 1 to 2000 characters long."
+    },
+    "push": {
+      "plattform_ungueltig": "Unknown platform.",
+      "token_ungueltig": "The device could not be registered."
+    },
+    "rettling": {
+      "angaben_ungueltig": "The person details are invalid.",
+      "nicht_gefunden": "The person no longer exists."
+    },
+    "testalarm": {
+      "stufe_ungueltig": "Unknown level."
     }
   },
   "recht": {
@@ -810,5 +858,110 @@
     "laenge": "Longitude",
     "keine": "No templates yet.",
     "geloescht": "The template was deleted."
+  },
+  "einsatz": {
+    "titel": "Incidents",
+    "starten": "Start incident",
+    "typ": "Incident type",
+    "meldung": "Report",
+    "bezug": "Related incident",
+    "ohne_bezug": "None",
+    "aufgebot": "Call-out",
+    "alle": "All persons available for call-out",
+    "einsatzfaehig": "{{ n }} of {{ von }} available",
+    "einzelpersonen": "Individual persons",
+    "abwesend": "absent",
+    "alarmzeit": "Alarm time",
+    "alarmzeit_hinweis": "Empty = now. An earlier time for incidents recorded afterwards.",
+    "alarmieren": "Alert",
+    "beendet": "ended",
+    "teilnehmend": "participating",
+    "nicht_angenommen": "not accepted",
+    "anzahl": "{{ n }} responders",
+    "keine": "No incidents.",
+    "alarmiert_von": "Alerted by {{ name }}",
+    "teilnahme": "Participation",
+    "anderer_einsatz": "You are taking part in another incident. Choosing here switches you over.",
+    "austreten": "Leave",
+    "wirklich_austreten": "Really leave?",
+    "einsatzkraefte": "Responders ({{ n }})",
+    "keine_einsatzkraefte": "Nobody yet.",
+    "leitung": "Incident command",
+    "rolle": "Special role",
+    "ohne_rolle": "No special role",
+    "standort_von": "Location {{ zeit }}",
+    "entfernen": "Remove",
+    "nachrichten": "Messages ({{ n }} new)",
+    "keine_nachrichten": "No messages.",
+    "nachricht": "Message",
+    "empfaenger": "Notify ({{ n }})",
+    "empfaenger_hinweis": "All participants see the message. Those marked are notified; with no selection, everyone.",
+    "senden": "Send",
+    "rettlinge": "Persons to rescue",
+    "keine_rettlinge": "No persons recorded.",
+    "rettling_gerettet": "rescued",
+    "rettling_vermisst": "missing",
+    "als_gerettet": "Rescued",
+    "als_vermisst": "Missing again",
+    "rettling_neu": "Add person",
+    "name": "Name",
+    "beschreibung": "Description",
+    "externe": "External responders",
+    "keine_externen": "No external responders.",
+    "ohne_vorlage": "No template",
+    "externe_neu": "Add",
+    "leitung_titel": "Incident command",
+    "beitritt_alle": "Allow all members to join",
+    "nachbieten": "Call out more",
+    "nachgeboten": "Called out.",
+    "beenden": "End incident",
+    "wirklich_beenden": "Really end?",
+    "beendet_meldung": "Incident ended."
+  },
+  "alarm": {
+    "alarm": "Alert",
+    "test": "Test alert",
+    "nachricht": "Message",
+    "ende": "Incident ended",
+    "oeffnen": "Open"
+  },
+  "push": {
+    "titel": "Notifications",
+    "stand": {
+      "unbekannt": "Checking …",
+      "aus": "Notifications on this device are off.",
+      "an": "Notifications on this device are on.",
+      "nicht_eingerichtet": "The server has no notifications set up. Alerts only appear while the app is open.",
+      "nicht_unterstuetzt": "This browser does not support notifications. On iPhone and iPad add the app to the home screen.",
+      "verweigert": "Notifications are blocked in the browser. Please allow them in the site settings."
+    },
+    "einschalten": "Turn on",
+    "ausschalten": "Turn off",
+    "stufe": "Test alert level",
+    "testalarm": "Test alert to me",
+    "test_gesendet": "Test alert sent."
+  },
+  "einsatzlog": {
+    "start": "started the incident: {{ meldung }}",
+    "annahme": "accepted ({{ option }})",
+    "wiedereintritt": "rejoined ({{ option }})",
+    "option": "switched to {{ option }}",
+    "wechsel": "switched to another incident: {{ meldung }}",
+    "austritt": "left",
+    "deaktiviert": "was deactivated and removed",
+    "rolle": "gave {{ person }} the role “{{ rolle }}”",
+    "entfernt": "removed {{ person }}",
+    "nachgeboten": "called out more: {{ gruppen }} {{ personen }}",
+    "beitritt_alle": "allowed everyone to join",
+    "beitritt_aufgebot": "restricted joining to those called out",
+    "ende": "ended the incident",
+    "rettling_neu": "added person #{{ nummer }} {{ name }}",
+    "rettling_fundort": "set the location of #{{ nummer }}",
+    "rettling_fundort_weg": "removed the location of #{{ nummer }}",
+    "rettling_gerettet": "reported #{{ nummer }} as rescued",
+    "rettling_vermisst": "reported #{{ nummer }} as missing again",
+    "rettling_entfernt": "removed person #{{ nummer }}",
+    "extern_neu": "added {{ name }} as external responder",
+    "extern_entfernt": "removed {{ name }}"
   }
 }

@@ -53,56 +53,56 @@ Regeln:
 | BE-03 | Identitaet | 1 | umgesetzt | Die Rolle Systemadministrator hat immer alle Rechte, auch künftige, und ist weder änderbar noch … |  |
 | BE-04 | Identitaet | 1 | umgesetzt | Niemand kann Rechte vergeben oder Personen bearbeiten, deren Rechte über die eigenen hinausgehen |  |
 | BE-05 | Identitaet | 1 | umgesetzt | Eine Rolle kann bei neuen Benutzern vorausgewählt sein |  |
-| BE-06 | Identitaet | 4 | offen | Benutzer entfernen = deaktivieren: abgemeldet, aus dem laufenden Einsatz ausgetragen, Daten bleiben, … | Etappe 2: Deaktivieren (meldet ab) und Reaktivieren, Daten bleiben; Austragen aus dem laufenden Einsatz mit Etappe 4 |
-| BE-07 | Identitaet | 4 | offen | Löschen nur für Konten, die sich nie angemeldet haben und in keinen Einsatz- oder Übungsdaten vorkommen … | Etappe 2: Löschen von Einladungen und nie angemeldeten Konten, sonst nur mit «Endgültig löschen»; Prüfung auf Einsatz- und Übungsdaten mit Etappe 4 |
+| BE-06 | Identitaet | 4 | umgesetzt | Benutzer entfernen = deaktivieren: abgemeldet, aus dem laufenden Einsatz ausgetragen, Daten bleiben, … | Deaktivieren meldet ab und trägt aus laufenden Einsätzen aus (Log «deaktiviert»); Daten bleiben |
+| BE-07 | Identitaet | 4 | offen | Löschen nur für Konten, die sich nie angemeldet haben und in keinen Einsatz- oder Übungsdaten vorkommen … | Etappe 2: Löschen von Einladungen und nie angemeldeten Konten; Einsätze verlangen eine Anmeldung, nie angemeldete Konten kommen höchstens im Aufgebot vor. Prüfung über `IEinsatzVerzeichnis.KommtVorAsync` beim Löschen zusammen mit den Übungsdaten (Etappe 8) |
 | BE-08 | Identitaet | 1 | umgesetzt | Die Verwaltung zeigt jeder Person nur die Bereiche, für die sie ein Recht hat | Web: Bereiche der Organisation nach Rechten |
 | BE-09 | Identitaet | 2 | umgesetzt | Die Benutzerkarten in der Verwaltung zeigen Status, letzte Anmeldung und Passwort (gesetzt bzw. Wechsel … | Profilbild, Status-Chip, letzte Anmeldung, Passwort und Zwei-Faktor; Rollen und Einsatzgruppen als Chips |
 | BE-10 | Identitaet | 2 | umgesetzt | Die Benutzerliste ist nach aktiven und deaktivierten Personen getrennt (deaktivierte eingeklappt) und ab … | Suche immer sichtbar (Name, Anmeldename, E-Mail, Rolle, Gruppe) |
 | BE-11 | Identitaet | 1 | offen | Eigenes Recht «Geodaten übernehmen und abgleichen»: Objekte aus OpenStreetMap als feste Standorte … |  |
 | BE-12 | Identitaet | 1 | offen | Recht «Fahrzeuge ausserhalb von Einsätzen sehen», wirksam, wenn die Verwaltung die Sichtbarkeit ohne … |  |
 | BE-13 | Identitaet | 1 | offen | Spezialrecht «Endgültig löschen»: zusammen mit dem Recht des Bereichs lassen sich auch Elemente löschen, … |  |
-| EI-01 | Einsatz | 4 | offen | Einsatz bzw. Übung starten mit Alarmmeldung; getrennte Knöpfe «Einsatz starten» und «Übung starten», je … |  |
-| EI-02 | Einsatz | 4 | offen | Der Zeitpunkt des Alarmeingangs kann beim Start übersteuert werden (AG). |  |
-| EI-03 | Einsatz | 4 | offen | Die Alarmstufe stellt man je Einsatztyp ein: Kritisch (rote Benachrichtigung, bleibt bis zum Antippen, … |  |
-| EI-04 | Einsatz | 4 | offen | Annehmen mit einer Einrückoption (z. B. Basis, Anfahrt direkt, Logistik, Koordinator KP Rück); die … |  |
-| EI-05 | Einsatz | 4 | offen | Je Einrückoption einstellbar: Standort teilen, Leitungsrechte, Zählung im Zähler der Einsatzkräfte (AG, #30). |  |
-| EI-06 | Einsatz | 4 | offen | Ablehnen gibt es nicht mehr; ältere Ablehnungen bleiben in Log und Statistik (AG). |  |
-| EI-07 | Einsatz | 4 | offen | Austreten und Wiedereinstieg sind möglich (Spec). |  |
-| EI-08 | Einsatz | 4 | offen | Quittierte Alarme bleiben auf dem Gerät quittiert (AG). |  |
-| EI-09 | Einsatz | 4 | offen | Spezialrollen (z. B. Einsatzleitung, Sicherungsposten, Beobachtungsposten) in der Verwaltung definierbar, … |  |
-| EI-10 | Einsatz | 4 | offen | Einsatzleitung = Rolle Einsatzleitung, Einrückoption mit Leitungsrechten, Recht «Jeden Einsatz leiten» … |  |
-| EI-11 | Einsatz | 4 | offen | Die Einsatzleitung kann den Einsatz beenden, Einsatzkräfte entfernen und deren Spezialrollen ändern (AG). |  |
-| EI-12 | Einsatz | 4 | offen | Einsatztyp überall sichtbar und unterscheidbar, in seiner Farbe; angelegt «Einsatz» rot, «Übung» blau (AG, … |  |
+| EI-01 | Einsatz | 4 | umgesetzt | Einsatz bzw. Übung starten mit Alarmmeldung; getrennte Knöpfe «Einsatz starten» und «Übung starten», je … | Start mit Typwahl und Meldung; Übungen sind eigene Einsatztypen, der Knopf «Starten» zeigt nur Typen mit Startrecht. Getrennte Knöpfe je Typ in der Einsatz-App mit Etappe 5 |
+| EI-02 | Einsatz | 4 | umgesetzt | Der Zeitpunkt des Alarmeingangs kann beim Start übersteuert werden (AG). | Alarmzeit beim Start, nicht in der Zukunft |
+| EI-03 | Einsatz | 4 | offen | Die Alarmstufe stellt man je Einsatztyp ein: Kritisch (rote Benachrichtigung, bleibt bis zum Antippen, … | Stufe je Typ wirkt auf Push (Firebase) und Ton im Web; Vibration, Vollbild und kritische Töne mit der nativen App (Etappe 5) |
+| EI-04 | Einsatz | 4 | umgesetzt | Annehmen mit einer Einrückoption (z. B. Basis, Anfahrt direkt, Logistik, Koordinator KP Rück); die … | Annahme mit aktiver Einrückoption der Kategorie |
+| EI-05 | Einsatz | 4 | umgesetzt | Je Einrückoption einstellbar: Standort teilen, Leitungsrechte, Zählung im Zähler der Einsatzkräfte (AG, #30). | Standort teilen, Leitungsrechte und Zählung wirken im Einsatz |
+| EI-06 | Einsatz | 4 | umgesetzt | Ablehnen gibt es nicht mehr; ältere Ablehnungen bleiben in Log und Statistik (AG). | Kein Ablehnen; ältere Ablehnungen übernimmt die Migration mit den Einsatzdaten (Etappe 9) |
+| EI-07 | Einsatz | 4 | umgesetzt | Austreten und Wiedereinstieg sind möglich (Spec). | Austreten und Wiedereintritt (Log «wiedereintritt») |
+| EI-08 | Einsatz | 4 | offen | Quittierte Alarme bleiben auf dem Gerät quittiert (AG). | Banner im Web wird geschlossen; Quittung auf dem Gerät mit der nativen App (Etappe 5) |
+| EI-09 | Einsatz | 4 | umgesetzt | Spezialrollen (z. B. Einsatzleitung, Sicherungsposten, Beobachtungsposten) in der Verwaltung definierbar, … | Spezialrollen im Einsatz setzen (Etappe 3: Verwaltung); Posten und Suchgebiet mit Etappe 5 |
+| EI-10 | Einsatz | 4 | umgesetzt | Einsatzleitung = Rolle Einsatzleitung, Einrückoption mit Leitungsrechten, Recht «Jeden Einsatz leiten» … | Leitung über Spezialrolle, Einrückoption, Recht «Jeden Einsatz leiten» oder Start, nur mit Teilnahme; Übungsleitung mit Etappe 8 |
+| EI-11 | Einsatz | 4 | umgesetzt | Die Einsatzleitung kann den Einsatz beenden, Einsatzkräfte entfernen und deren Spezialrollen ändern (AG). | |
+| EI-12 | Einsatz | 4 | umgesetzt | Einsatztyp überall sichtbar und unterscheidbar, in seiner Farbe; angelegt «Einsatz» rot, «Übung» blau (AG, … | Farbe des Typs in Liste, Einsatz und Alarm |
 | EI-13 | Einsatz | 2 | umgesetzt | Einsatzgruppen in der Verwaltung: Name, Farbe, Mitglieder; deaktivieren oder löschen (bisherige Einsätze … | Neue Gruppe erhält eine unbenutzte Farbe; Abwesende markiert mit dem Recht «Abwesenheiten verwalten» |
-| EI-14 | Einsatz | 4 | offen | Beim Start werden Einsatzgruppen aufgeboten; nur ihre Mitglieder werden alarmiert. Bei Einsatztypen, die … |  |
-| EI-15 | Einsatz | 4 | offen | Welche Einsatzgruppen eine Person aufbieten darf, legen ihre Benutzerrollen fest; «Alle aufbietbaren … | Etappe 2: Einstellung an der Benutzerrolle; Wirkung beim Aufbieten mit Etappe 4 |
-| EI-16 | Einsatz | 4 | offen | Einsatztypen sind frei konfigurierbar und erweiterbar (Name, Farbe, Reihenfolge, aktiv); angelegt … |  |
-| EI-17 | Einsatz | 4 | offen | Nicht Aufgebotene sehen einen Einsatz nicht und können nicht beitreten. Ausnahmen: Beim Einsatztyp ist … |  |
-| EI-18 | Einsatz | 4 | offen | Die Einsatzleitung kann weitere Gruppen (bei Typen, die das erlauben, auch Personen) oder alle nachbieten; … |  |
-| EI-19 | Einsatz | 4 | offen | Jede Person kann sich selbst abwesend melden oder ihre Einsatzfähigkeit vorübergehend aussetzen (von–bis … | Etappe 2: Abwesenheiten und Aussetzen mit Stand; Wirkung auf Alarm und Aufgebot mit Etappe 4 |
+| EI-14 | Einsatz | 4 | umgesetzt | Beim Start werden Einsatzgruppen aufgeboten; nur ihre Mitglieder werden alarmiert. Bei Einsatztypen, die … | Aufgebot nach Gruppen, Einzelpersonen und «Alle», Prüfung im Server |
+| EI-15 | Einsatz | 4 | umgesetzt | Welche Einsatzgruppen eine Person aufbieten darf, legen ihre Benutzerrollen fest; «Alle aufbietbaren … | Etappe 2: Einstellung an der Benutzerrolle; Etappe 4: Prüfung beim Aufbieten |
+| EI-16 | Einsatz | 4 | umgesetzt | Einsatztypen sind frei konfigurierbar und erweiterbar (Name, Farbe, Reihenfolge, aktiv); angelegt … | Etappe 3: Einstellungen; Etappe 4: Wirkung im Einsatz. Karten und Symbole je Typ mit Etappe 5 |
+| EI-17 | Einsatz | 4 | umgesetzt | Nicht Aufgebotene sehen einen Einsatz nicht und können nicht beitreten. Ausnahmen: Beim Einsatztyp ist … | Sichtbarkeit für zugelassene Gruppen und Beitritt für alle; Übungsleitung mit Etappe 8 |
+| EI-18 | Einsatz | 4 | umgesetzt | Die Einsatzleitung kann weitere Gruppen (bei Typen, die das erlauben, auch Personen) oder alle nachbieten; … | Nachbieten alarmiert nur neu Aufgebotene |
+| EI-19 | Einsatz | 4 | umgesetzt | Jede Person kann sich selbst abwesend melden oder ihre Einsatzfähigkeit vorübergehend aussetzen (von–bis … | Abwesende und Ausgesetzte werden nicht alarmiert und sind beim Aufbieten markiert |
 | EI-20 | Einsatz | 2 | umgesetzt | Personen mit dem Recht «Abwesenheiten verwalten» erfassen, ändern und beenden Abwesenheiten aller Personen … | Nur Einträge, die ausschliesslich für die eigene Organisation gelten (ADR 0017) |
-| EI-21 | Einsatz | 4 | offen | Abwesenheiten sind bei der Zuteilung der Einsatzgruppen und beim Aufbieten ersichtlich (je Person und … | Etappe 2: bei der Zuteilung der Einsatzgruppen sichtbar; beim Aufbieten mit Etappe 4 |
+| EI-21 | Einsatz | 4 | umgesetzt | Abwesenheiten sind bei der Zuteilung der Einsatzgruppen und beim Aufbieten ersichtlich (je Person und … | Einsatzfähige je Gruppe und Abwesende bei den Einzelpersonen |
 | EI-22 | Einsatz | 4 | entfällt | entfallen: Die Vorauswahl der Einsatzgruppen steht beim Einsatztyp (EI-16) | in der PHP-Version entfallen |
-| EI-23 | Einsatz | 4 | offen | Einzelpersonen fürs Aufgebot werden aus einer filterbaren Liste aller Personen gewählt, ohne Texteingabe |  |
+| EI-23 | Einsatz | 4 | umgesetzt | Einzelpersonen fürs Aufgebot werden aus einer filterbaren Liste aller Personen gewählt, ohne Texteingabe | Filterbare Liste ohne Texteingabe der Namen |
 | EI-24 | Einsatz | 2 | umgesetzt | In der Verwaltung steht beim Namen einer Person ein Farbpunkt je Einsatzgruppe (Benutzer, Einsatzgruppen, … | Personen, Einsatzgruppen, Abwesenheiten, Ausbildung, Kalender; weitere Listen mit ihren Modulen |
-| EI-25 | Einsatz | 4 | offen | Läuft ein Einsatz, den man sehen darf, aber nicht angenommen hat (auch nach dem Verlassen), steht oben auf … |  |
-| EI-26 | Einsatz | 4 | offen | Die Stufe der Meldungen stellt man je Einsatztyp und Meldungstyp ein: Alarm (EI-03), Nachrichten (auch … |  |
-| EI-27 | Einsatz | 4 | offen | Einsatztypen lassen sich als Sekundäreinsatz einstellen: Er startet ohne Alarm (kein Push, kein Alarm in … |  |
-| EI-28 | Einsatz | 4 | offen | Ein Sekundäreinsatz kann sich beim Start auf einen beendeten, nicht anonymisierten Einsatz der letzten 30 … |  |
-| EI-29 | Einsatz | 4 | offen | Einsatztypen gehören zu einer Kategorie: Primäreinsätze (mit Alarmierung) und Sekundäreinsätze (ohne … |  |
-| EI-30 | Einsatz | 4 | offen | Einrückoptionen und Spezialrollen gelten je für eine Kategorie. Sekundäreinsätze haben eigene (angelegt: … |  |
-| EI-31 | Einsatz | 4 | offen | Sekundäreinsätze lassen sich planen wie vorbereitete Übungen (Typ mit «Planung erlaubt»), mit Einsatzplan … |  |
-| EI-32 | Einsatz | 4 | offen | Dritte Kategorie «Freies Ereignis» (z. B. Veranstaltung, Bereitschaft): Alarmstufe frei wählbar wie bei … |  |
-| EI-33 | Einsatz | 4 | offen | Die Verwaltung nennt vorbereitete Übungen und geplante Einsätze gemeinsam «Planungen» (Kategorie und … |  |
-| EI-34 | Einsatz | 4 | offen | Mehrere Einsätze können parallel laufen; ein weiterer Einsatz (bzw. eine Planung) lässt sich auch starten, … |  |
-| EI-35 | Einsatz | 4 | offen | Laufen mehrere Einsätze, wählt man im Menü (Karte «Laufende Einsätze») den angezeigten; die Wahl bleibt … |  |
-| EI-36 | Einsatz | 4 | offen | Man nimmt höchstens an einem Einsatz gleichzeitig teil: Wer einen anderen annimmt, verlässt nach Rückfrage … |  |
-| EI-37 | Einsatz | 4 | offen | Die Lage der übrigen laufenden Einsätze (PLS, Markierungen, Bereiche, Linien, Rettlinge mit Standort, … |  |
-| EI-38 | Einsatz | 4 | offen | Jede Person kann regelmässige Einsatzzeiten festlegen, je Regel Wochentage, Uhrzeit von–bis (auch über … | Etappe 2: Regeln mit Stand (Zürcher Ortszeit) im Web; Wirkung auf den Alarm mit Etappe 4, nativ mit Etappe 5 |
+| EI-25 | Einsatz | 4 | offen | Läuft ein Einsatz, den man sehen darf, aber nicht angenommen hat (auch nach dem Verlassen), steht oben auf … | Web: Hinweis «nicht angenommen» in der Liste; Hinweis über der Karte mit Etappe 5 |
+| EI-26 | Einsatz | 4 | umgesetzt | Die Stufe der Meldungen stellt man je Einsatztyp und Meldungstyp ein: Alarm (EI-03), Nachrichten (auch … | Stufen je Meldungstyp für Alarm, Nachrichten und Ende |
+| EI-27 | Einsatz | 4 | umgesetzt | Einsatztypen lassen sich als Sekundäreinsatz einstellen: Er startet ohne Alarm (kein Push, kein Alarm in … | Sekundäreinsätze ohne Alarm und Push; eigene Karte in der Einsatz-App mit Etappe 5 |
+| EI-28 | Einsatz | 4 | offen | Ein Sekundäreinsatz kann sich beim Start auf einen beendeten, nicht anonymisierten Einsatz der letzten 30 … | Bezug beim Start mit Prüfung (beendet, letzte 30 Tage); Übernahme von PLS, Fliessgeschwindigkeit und Rettlingen mit Etappe 5 |
+| EI-29 | Einsatz | 4 | umgesetzt | Einsatztypen gehören zu einer Kategorie: Primäreinsätze (mit Alarmierung) und Sekundäreinsätze (ohne … | |
+| EI-30 | Einsatz | 4 | umgesetzt | Einrückoptionen und Spezialrollen gelten je für eine Kategorie. Sekundäreinsätze haben eigene (angelegt: … | Server lehnt Einrückoptionen und Rollen anderer Kategorien ab |
+| EI-31 | Einsatz | 4 | offen | Sekundäreinsätze lassen sich planen wie vorbereitete Übungen (Typ mit «Planung erlaubt»), mit Einsatzplan … | Planungen mit Etappe 8 (Übungen) |
+| EI-32 | Einsatz | 4 | umgesetzt | Dritte Kategorie «Freies Ereignis» (z. B. Veranstaltung, Bereitschaft): Alarmstufe frei wählbar wie bei … | Freie Ereignisse mit Alarmstufe und Bezug; Planung mit Etappe 8 |
+| EI-33 | Einsatz | 4 | offen | Die Verwaltung nennt vorbereitete Übungen und geplante Einsätze gemeinsam «Planungen» (Kategorie und … | Planungen mit Etappe 8 (Übungen) |
+| EI-34 | Einsatz | 4 | umgesetzt | Mehrere Einsätze können parallel laufen; ein weiterer Einsatz (bzw. eine Planung) lässt sich auch starten, … | |
+| EI-35 | Einsatz | 4 | offen | Laufen mehrere Einsätze, wählt man im Menü (Karte «Laufende Einsätze») den angezeigten; die Wahl bleibt … | Web: Liste der Einsätze, Alarm zu anderem Einsatz als Banner; Auswahl in der Einsatz-App mit Etappe 5 |
+| EI-36 | Einsatz | 4 | umgesetzt | Man nimmt höchstens an einem Einsatz gleichzeitig teil: Wer einen anderen annimmt, verlässt nach Rückfrage … | Wechsel mit Bestätigung und Log; Standort geht an den Einsatz mit Teilnahme |
+| EI-37 | Einsatz | 4 | offen | Die Lage der übrigen laufenden Einsätze (PLS, Markierungen, Bereiche, Linien, Rettlinge mit Standort, … | Mit Etappe 5 (Karte) |
+| EI-38 | Einsatz | 4 | umgesetzt | Jede Person kann regelmässige Einsatzzeiten festlegen, je Regel Wochentage, Uhrzeit von–bis (auch über … | Etappe 2: Regeln; Etappe 4: ausserhalb der Einsatzzeit kein Alarm. Nativ mit Etappe 5 |
 | EI-39 | Einsatz | 2 | umgesetzt | Mit dem Recht «Abwesenheiten verwalten» erfasst, ändert und entfernt man die Regeln aller Personen in der … | Filter «Nur nicht einsatzfähige» |
-| EI-40 | Einsatz | 8 | offen | Kalender (admin.html#kalender, ohne Verwaltungsrecht): Monatsansicht und Liste mit allen terminlichen … | Etappe 2: Monatsansicht und Liste mit Abwesenheiten, Regeln und ablaufenden Ausbildungen; Einsätze mit Etappe 4, Übungsplan mit Etappe 8 |
-| EI-41 | Einsatz | 4 | offen | Die Alarm-Meldung (Web-App rote Benachrichtigung, native App Vollbild) erscheint bei jedem Einsatztyp und … |  |
-| EI-42 | Einsatz | 4 | offen | Persönlicher Testalarm im Profil (Karte «Alarmierung»): Stufe wählen (Kritisch, Hoch, Normal, Leise), nach … |  |
+| EI-40 | Einsatz | 8 | offen | Kalender (admin.html#kalender, ohne Verwaltungsrecht): Monatsansicht und Liste mit allen terminlichen … | Etappe 2: Monatsansicht mit Abwesenheiten, Regeln und Ausbildungen; Einsätze im Kalender und Übungsplan mit Etappe 8 |
+| EI-41 | Einsatz | 4 | offen | Die Alarm-Meldung (Web-App rote Benachrichtigung, native App Vollbild) erscheint bei jedem Einsatztyp und … | Web: Banner bei jeder Stufe mit Ton gemäss Stufe; Annehmen direkt aus dem Banner und Vollbild nativ mit Etappe 5 |
+| EI-42 | Einsatz | 4 | offen | Persönlicher Testalarm im Profil (Karte «Alarmierung»): Stufe wählen (Kritisch, Hoch, Normal, Leise), nach … | Testalarm an sich selbst (Web und Push), sofort statt nach 30 s und ohne Abbrechen; im Profil mit Etappe 5 |
 | KA-01 | Lage | 5 | offen | Karte im Vollbild; alle Bedienelemente in einem versteckten Menü (☰) (AG). |  |
 | KA-02 | Lage | 5 | offen | Grundkarte swisstopo Luftbild (Standard), umschaltbar auf die in der Verwaltung eingeschalteten … |  |
 | KA-03 | Lage | 5 | offen | Fenster «Ansicht»: Grundkarte und je Kategorie ein Häkchen (Einsatzkräfte, Externe, Rettlinge, PLS, … |  |
@@ -120,20 +120,20 @@ Regeln:
 | KA-15 | Lage | 5 | offen | Kartenanbieter in der Verwaltung einstellbar: ein/aus, Reihenfolge, Standard, Test einer Beispielkachel im … |  |
 | KA-16 | Lage | 5 | offen | Geodaten-Ebene: Objekte am Gewässer aus OpenStreetMap (Wehre, Staumauern, Kraftwerke, Schleusen, Brücken … |  |
 | KA-17 | Lage | 5 | offen | Richtungskegel am eigenen Standort (#317): Am blauen Punkt zeigt ein nach aussen verblassender blauer … |  |
-| EK-01 | Einsatz | 4 | offen | Teilnehmende teilen ihren Standort (sofern die Einrückoption es vorsieht) und können ihn manuell setzen … |  |
-| EK-02 | Einsatz | 4 | offen | Fenster «Einsatzkräfte»: Liste nach Spezialrolle gruppiert (Reihenfolge wie in der Verwaltung, ohne Rolle … |  |
-| EK-03 | Einsatz | 4 | offen | «Zentrieren» und «Folgen» je Person; Folgen endet über ✕, beim Verschieben von Hand und beim Austreten (AG). |  |
-| EK-04 | Einsatz | 4 | offen | «Mein Standort» unten im Menü immer in LV95 und WGS84 Grad/Min/Sek |  |
-| EK-05 | Einsatz | 4 | offen | Fahrten mit Fahrzeug werden erkannt und im Log festgehalten («fährt von A nach B, ca. X km Luftlinie, Ø Y … |  |
-| EK-06 | Einsatz | 4 | offen | «Suchgebiet erreicht» wird geloggt (AG). |  |
-| EK-07 | Einsatz | 4 | offen | Der eigene Standort ist immer gesondert auf der Karte sichtbar (blauer Punkt mit Genauigkeitskreis), auch … |  |
-| EK-08 | Einsatz | 4 | offen | Im Einsatz erscheint man selbst nur als blauer Punkt, nicht zusätzlich mit dem eigenen Personen-Icon; ohne … |  |
-| EK-09 | Einsatz | 4 | offen | Personeninfo: Antippen einer Einsatzkraft (auch Externe) auf der Karte öffnet ein Infofenster mit … |  |
-| EK-10 | Einsatz | 4 | offen | Direktanruf: Jede Person kann eine Telefonnummer hinterlegen (im Profil, sofern die Verwaltung das … |  |
-| EX-01 | Einsatz | 4 | offen | Einsatzkräfte ohne App-Konto mit festem Standort (z. B. Posten anderer Organisationen), erfasst, … |  |
-| EX-02 | Einsatz | 4 | offen | Vorlagen in der Verwaltung (Name, Beschreibung, Spezialrolle, Kürzel, Farbe, optional Standort in … |  |
-| EX-03 | Einsatz | 4 | offen | Eigene Darstellung auf der Karte (eckig, gestrichelt, Farbe, Kürzel); Posten-Rollen begrenzen das Suchgebiet |  |
-| EX-04 | Einsatz | 4 | offen | Ein- und ausschaltbar als Funktion |  |
+| EK-01 | Einsatz | 4 | offen | Teilnehmende teilen ihren Standort (sofern die Einrückoption es vorsieht) und können ihn manuell setzen … | Standort teilen im Web (alle 20 s, gemäss Einrückoption); von Hand setzen mit der Karte (Etappe 5) |
+| EK-02 | Einsatz | 4 | offen | Fenster «Einsatzkräfte»: Liste nach Spezialrolle gruppiert (Reihenfolge wie in der Verwaltung, ohne Rolle … | Liste mit Spezialrolle und Einrückoption; Gruppierung und Zähler am Knopf mit Etappe 5 |
+| EK-03 | Einsatz | 4 | offen | «Zentrieren» und «Folgen» je Person; Folgen endet über ✕, beim Verschieben von Hand und beim Austreten (AG). | Mit Etappe 5 (Karte) |
+| EK-04 | Einsatz | 4 | offen | «Mein Standort» unten im Menü immer in LV95 und WGS84 Grad/Min/Sek | Mit Etappe 5 (Karte) |
+| EK-05 | Einsatz | 4 | offen | Fahrten mit Fahrzeug werden erkannt und im Log festgehalten («fährt von A nach B, ca. X km Luftlinie, Ø Y … | Mit Etappe 5 (Karte) |
+| EK-06 | Einsatz | 4 | offen | «Suchgebiet erreicht» wird geloggt (AG). | Mit Etappe 5 (Karte) |
+| EK-07 | Einsatz | 4 | offen | Der eigene Standort ist immer gesondert auf der Karte sichtbar (blauer Punkt mit Genauigkeitskreis), auch … | Mit Etappe 5 (Karte) |
+| EK-08 | Einsatz | 4 | offen | Im Einsatz erscheint man selbst nur als blauer Punkt, nicht zusätzlich mit dem eigenen Personen-Icon; ohne … | Mit Etappe 5 (Karte) |
+| EK-09 | Einsatz | 4 | offen | Personeninfo: Antippen einer Einsatzkraft (auch Externe) auf der Karte öffnet ein Infofenster mit … | Mit Etappe 5 (Karte) |
+| EK-10 | Einsatz | 4 | offen | Direktanruf: Jede Person kann eine Telefonnummer hinterlegen (im Profil, sofern die Verwaltung das … | Telefonnummer im Profil und Anrufen im Einsatz mit Etappe 5 |
+| EX-01 | Einsatz | 4 | offen | Einsatzkräfte ohne App-Konto mit festem Standort (z. B. Posten anderer Organisationen), erfasst, … | Erfassen und entfernen durch die Einsatzleitung (auch aus Vorlage); Verschieben auf der Karte mit Etappe 5 |
+| EX-02 | Einsatz | 4 | umgesetzt | Vorlagen in der Verwaltung (Name, Beschreibung, Spezialrolle, Kürzel, Farbe, optional Standort in … | Etappe 3: Verwaltung; Etappe 4: Übernahme beim Erfassen |
+| EX-03 | Einsatz | 4 | offen | Eigene Darstellung auf der Karte (eckig, gestrichelt, Farbe, Kürzel); Posten-Rollen begrenzen das Suchgebiet | Mit Etappe 5 (Karte) |
+| EX-04 | Einsatz | 4 | umgesetzt | Ein- und ausschaltbar als Funktion | Funktion `ext` |
 | SG-01 | Lage | 5 | offen | Point last seen (PLS) des Einsatzes optional; die Einsatzleitung setzt, verschiebt oder entfernt ihn |  |
 | SG-02 | Lage | 5 | offen | Jeder Rettling kann einen eigenen PLS mit Zeitpunkt haben |  |
 | SG-03 | Lage | 5 | offen | Ein PLS gilt immer mit Zeitpunkt (Beginn der Drift), Standard Alarmeingang |  |
@@ -160,15 +160,15 @@ Regeln:
 | SG-24 | Lage | 5 | offen | Verwaltung → Funktionen → «Abgesuchte Strecken»: Sichtweite über das Ufergebiet hinaus und Zeit bis zum … |  |
 | SG-25 | Lage | 5 | offen | Das gespeicherte Standortraster (Zeitpunkt und wer) erscheint im Datenschutzauszug, wird mit dem Einsatz … |  |
 | SG-26 | Lage | 5 | offen | Offen: Abdeckung im Replay über die Zeit |  |
-| RE-01 | Einsatz | 4 | offen | Mehrere Rettlinge pro Einsatz mit Name und Beschreibung; ohne Namen «Unbekannter Rettling» fortlaufend … |  |
-| RE-02 | Einsatz | 4 | offen | Erfassen, bearbeiten, Fundort markieren (eigener Standort oder Karte) und «gerettet» melden bzw. … |  |
-| RE-03 | Einsatz | 4 | offen | Fenster «Rettlinge» gruppiert Vermisst → Standort bekannt → Gerettet (einklappbar), Zähler = nicht … |  |
-| RE-04 | Einsatz | 4 | offen | Je Rettling eine Knopfzeile (Fundort, Gerettet, Suchgebiet, Zeigen, Navigation, ⋯); unter ⋯ Fundort … |  |
-| NA-01 | Einsatz | 4 | offen | Nachrichten an Personen, die den Einsatz angenommen haben; alle Teilnehmenden sehen alle Nachrichten, … |  |
-| NA-02 | Einsatz | 4 | offen | Senden pro Spezialrolle berechtigbar; für Personen ohne Rolle über eine Einstellung; die Einsatzleitung … |  |
-| NA-03 | Einsatz | 4 | offen | Optional lesen auch nicht Teilnehmende alle Nachrichten (nur lesend, ohne Benachrichtigung) (AG). |  |
-| NA-04 | Einsatz | 4 | offen | Eigenes Seitenfenster mit Zähler für Ungelesenes; an einen selbst gerichtete sind markiert (AG). |  |
-| NA-05 | Einsatz | 4 | offen | Nachrichten speichern den Standort der sendenden Person und können eine Kartenmarkierung tragen (eigener … |  |
+| RE-01 | Einsatz | 4 | umgesetzt | Mehrere Rettlinge pro Einsatz mit Name und Beschreibung; ohne Namen «Unbekannter Rettling» fortlaufend … | Fortlaufende Nummer; «Unbekannter Rettling» übersetzt die Oberfläche |
+| RE-02 | Einsatz | 4 | offen | Erfassen, bearbeiten, Fundort markieren (eigener Standort oder Karte) und «gerettet» melden bzw. … | Erfassen, gerettet und zurücknehmen durch Teilnehmende, entfernen durch die Leitung; Fundort über die Karte mit Etappe 5 |
+| RE-03 | Einsatz | 4 | offen | Fenster «Rettlinge» gruppiert Vermisst → Standort bekannt → Gerettet (einklappbar), Zähler = nicht … | Liste mit Stand; Gruppierung und Zähler im Seitenfenster mit Etappe 5 |
+| RE-04 | Einsatz | 4 | offen | Je Rettling eine Knopfzeile (Fundort, Gerettet, Suchgebiet, Zeigen, Navigation, ⋯); unter ⋯ Fundort … | Mit Etappe 5 (Karte) |
+| NA-01 | Einsatz | 4 | umgesetzt | Nachrichten an Personen, die den Einsatz angenommen haben; alle Teilnehmenden sehen alle Nachrichten, … | Alle Teilnehmenden sehen alle Nachrichten; benachrichtigt werden die gewählten, ohne Auswahl alle |
+| NA-02 | Einsatz | 4 | umgesetzt | Senden pro Spezialrolle berechtigbar; für Personen ohne Rolle über eine Einstellung; die Einsatzleitung … | |
+| NA-03 | Einsatz | 4 | umgesetzt | Optional lesen auch nicht Teilnehmende alle Nachrichten (nur lesend, ohne Benachrichtigung) (AG). | Einstellung «alle Nachrichten lesen» aus Etappe 3 |
+| NA-04 | Einsatz | 4 | offen | Eigenes Seitenfenster mit Zähler für Ungelesenes; an einen selbst gerichtete sind markiert (AG). | Zähler Ungelesenes und Markierung im Web; Seitenfenster mit Etappe 5 |
+| NA-05 | Einsatz | 4 | offen | Nachrichten speichern den Standort der sendenden Person und können eine Kartenmarkierung tragen (eigener … | Standort wird gespeichert; Kartenmarkierung mit Etappe 5 |
 | MB-01 | Lage | 5 | offen | Die Einsatzleitung setzt Markierungen (Punkt) und Bereiche (Polygon, 3–200 Eckpunkte) mit Bezeichnung und … |  |
 | MB-02 | Lage | 5 | offen | Fenster «Markierungen» in drei Gruppen: PLS, «Lage» (Markierungen, Bereiche und Linien der Einsatzleitung … |  |
 | MB-18 | Lage | 5 | offen | Im Fenster «Markierungen» stehen die festen Standorte während eines Einsatzes mit Suchgebiet getrennt «Im … |  |
@@ -197,7 +197,7 @@ Regeln:
 | HE-04 | Mittel | 6 | offen | Abfrage nur in der Relevanzzone um PLS, Einsatzkräfte, Rettlinge, Markierungen und Bereiche (#73); weit … |  |
 | HE-05 | Mittel | 6 | offen | Auch ohne Einsatz: Helikopter im einstellbaren Umkreis um die aktiven permanenten festen Standorte, für … |  |
 | FU-01 | Einsatzkonfiguration | 3 | umgesetzt | In der Verwaltung je Einsatztyp ein- und ausschaltbar: Suchgebiet, Rettlinge, Nachrichten, Markierungen & … | Seite «Funktionen» (Matrix je Einsatztyp), `FunktionenAus` am Typ |
-| FU-02 | Einsatzkonfiguration | 3 | umgesetzt | Gilt sofort, auch im laufenden Einsatz; der Server liefert keine Daten ausgeschalteter Funktionen und … | Speichern wirkt sofort; Wirkung auf die Routen des laufenden Einsatzes mit Etappe 4 |
+| FU-02 | Einsatzkonfiguration | 3 | umgesetzt | Gilt sofort, auch im laufenden Einsatz; der Server liefert keine Daten ausgeschalteter Funktionen und … | Speichern wirkt sofort; alle Routen des Einsatzes prüfen die Funktion im Server |
 | FU-03 | Einsatzkonfiguration | 3 | umgesetzt | Neue Funktionen sind standardmässig eingeschaltet | Liste der ausgeschalteten Funktionen, neue sind damit eingeschaltet (ADR 0018) |
 | LO-01 | Auswertung | 9 | offen | Einsatzlog mit Beitritt, Rollen, Fahrten, Suchgebiet erreicht, Nachrichten im Volltext, Markierungen, … |  |
 | LO-02 | Auswertung | 9 | offen | Einsatzstatistik in der Verwaltung mit Filter nach Einsatztyp (gemerkt), Kennzahlen je Typ getrennt (AG, #90). |  |
@@ -253,7 +253,7 @@ Regeln:
 | VW-03 | Organisation | 2 | offen | Hinweise verschwinden von selbst; nur Rückfragen brauchen einen Klick (AG). |  |
 | VW-04 | Organisation | 2 | offen | Navigation der Verwaltung: Kategorien mit Symbol und Anzahl einklappbar, die Kategorie des geöffneten … |  |
 | VW-05 | Organisation | 2 | offen | Passwort ändern, Abmelden und Impressum stehen in der Kopfzeile der Verwaltung in einem Konto-Menü mit dem … |  |
-| VW-06 | Organisation | 4 | offen | Technisches Applikationslog in der Verwaltung (Kategorie «System», eigenes Recht): Ereignisse … | Etappe 2: Log je Organisation mit Filter nach Stufe und Suche, Personen, Gruppen, Rollen und Einstellungen; Anmeldungen (ohne Mandant), Einsätze, Push und Skriptfehler folgen |
+| VW-06 | Organisation | 4 | offen | Technisches Applikationslog in der Verwaltung (Kategorie «System», eigenes Recht): Ereignisse … | Etappe 2: Log je Organisation mit Filter; Etappe 4: Push-Fehler im Log der Anwendung. Anmeldungen (ohne Mandant), Einsätze und Skriptfehler folgen |
 | VW-07 | Organisation | 2 | umgesetzt | Das Applikationslog wird nach einer einstellbaren Frist gelöscht (1–365 Tage, Standard 30); die … | Frist 1–365 Tage (Standard 30), Löschung beim Schreiben höchstens stündlich; Nennung in der Datenschutzerklärung mit Etappe 9 |
 | VW-08 | Organisation | 2 | offen | Kopfzeile der Verwaltung und von «Meine Einsätze» mit Logo und Name der Organisation; Fusszeile mit … |  |
 | VW-09 | Organisation | 2 | offen | Einheitliche Gestaltung aller Bereiche (#95): Stammdaten (Einrückoptionen, Spezialrollen, Externe, Feste … |  |
@@ -511,16 +511,16 @@ Regeln:
 | FS-08 | Plattform | 1 | offen | Bildschirm wach halten: Je Gerät lässt sich einschalten, dass der Bildschirm nicht abdunkelt, solange ein … |  |
 | FS-09 | Plattform | 1 | offen | Nachtmodus, Handschuhmodus und Wachhalten gibt es auch in der nativen App (Einstellungen, Abschnitt … |  |
 | FS-10 | Plattform | 1 | offen | Grenze: Grosse Kacheln für SOS, Wasserzeit und Nachricht im Handschuhmodus sind nicht umgesetzt |  |
-| ST-01 | Einsatz | 4 | offen | Funktion «Statusmeldungen und Eintreffzeit der Einsatzkräfte», je Einsatztyp ein-/ausschaltbar. Jede … |  |
-| ST-02 | Einsatz | 4 | offen | Globale Statusliste in der Verwaltung (Einsatz → «Status»): Name, Farbe, Reihenfolge, «zählt als … |  |
-| ST-03 | Einsatz | 4 | offen | Jede Einrückoption erhält ein Ziel (PLS, Posten gemäss geladenem Einsatzkonzept, fester Standort, kein … |  |
-| ST-04 | Einsatz | 4 | offen | Automatik anhand des Standorts, serverseitig (Web, native App und Hintergrundstandort wirken gleich): … |  |
-| ST-05 | Einsatz | 4 | offen | Eintreffzeit: Luftlinie zum Ziel mal Umwegfaktor (Vorgabe 1.4) geteilt durch die geglättete … |  |
-| ST-06 | Einsatz | 4 | offen | Status setzen: die Person selbst, die Einsatzleitung für andere und die Automatik; das Log nennt, wer bzw. … |  |
-| ST-07 | Einsatz | 4 | offen | «Im Wasser» ist in beide Richtungen mit der Wasserzeit gekoppelt; nach dem Ende gilt wieder der Status … |  |
-| ST-08 | Einsatz | 4 | offen | Ziel: Die Einsatzleitung kann einer Person jederzeit ein neues Ziel geben (PLS, Posten, Markierung, fester … |  |
-| ST-09 | Einsatz | 4 | offen | Warnung «Unterwegs / Ziel unbekannt», je Einsatztyp einschaltbar: Entfernt sich jemand vor Ort mehr als … |  |
-| ST-10 | Einsatz | 4 | offen | Anzeige: Karte «Mein Status» mit Statusknöpfen, Eintreffzeit, «Zum Ziel» und «Ziel entfernen»; Fenster … |  |
-| ST-11 | Einsatz | 4 | offen | Auswertung: Replay zeigt den Status je Person, das AAR den Abschnitt «Statusverlauf», die Statistik pro … |  |
-| ST-12 | Einsatz | 4 | offen | Datenschutz: Status, Ziel und Verlauf sind Personendaten und in Datenauskunft, Löschung und Anonymisierung … |  |
-| ST-13 | Einsatz | 4 | offen | Grenze: Keine Benachrichtigung beim Eintreffen; externe Einsatzkräfte ohne Status |  |
+| ST-01 | Einsatz | 4 | offen | Funktion «Statusmeldungen und Eintreffzeit der Einsatzkräfte», je Einsatztyp ein-/ausschaltbar. Jede … | Mit Etappe 5 (Karte und Ziele) |
+| ST-02 | Einsatz | 4 | offen | Globale Statusliste in der Verwaltung (Einsatz → «Status»): Name, Farbe, Reihenfolge, «zählt als … | Mit Etappe 5 (Karte und Ziele) |
+| ST-03 | Einsatz | 4 | offen | Jede Einrückoption erhält ein Ziel (PLS, Posten gemäss geladenem Einsatzkonzept, fester Standort, kein … | Mit Etappe 5 (Karte und Ziele) |
+| ST-04 | Einsatz | 4 | offen | Automatik anhand des Standorts, serverseitig (Web, native App und Hintergrundstandort wirken gleich): … | Mit Etappe 5 (Karte und Ziele) |
+| ST-05 | Einsatz | 4 | offen | Eintreffzeit: Luftlinie zum Ziel mal Umwegfaktor (Vorgabe 1.4) geteilt durch die geglättete … | Mit Etappe 5 (Karte und Ziele) |
+| ST-06 | Einsatz | 4 | offen | Status setzen: die Person selbst, die Einsatzleitung für andere und die Automatik; das Log nennt, wer bzw. … | Mit Etappe 5 (Karte und Ziele) |
+| ST-07 | Einsatz | 4 | offen | «Im Wasser» ist in beide Richtungen mit der Wasserzeit gekoppelt; nach dem Ende gilt wieder der Status … | Mit Etappe 5 (Karte und Ziele) |
+| ST-08 | Einsatz | 4 | offen | Ziel: Die Einsatzleitung kann einer Person jederzeit ein neues Ziel geben (PLS, Posten, Markierung, fester … | Mit Etappe 5 (Karte und Ziele) |
+| ST-09 | Einsatz | 4 | offen | Warnung «Unterwegs / Ziel unbekannt», je Einsatztyp einschaltbar: Entfernt sich jemand vor Ort mehr als … | Mit Etappe 5 (Karte und Ziele) |
+| ST-10 | Einsatz | 4 | offen | Anzeige: Karte «Mein Status» mit Statusknöpfen, Eintreffzeit, «Zum Ziel» und «Ziel entfernen»; Fenster … | Mit Etappe 5 (Karte und Ziele) |
+| ST-11 | Einsatz | 4 | offen | Auswertung: Replay zeigt den Status je Person, das AAR den Abschnitt «Statusverlauf», die Statistik pro … | Mit Etappe 5 (Karte und Ziele) |
+| ST-12 | Einsatz | 4 | offen | Datenschutz: Status, Ziel und Verlauf sind Personendaten und in Datenauskunft, Löschung und Anonymisierung … | Mit Etappe 5 (Karte und Ziele) |
+| ST-13 | Einsatz | 4 | offen | Grenze: Keine Benachrichtigung beim Eintreffen; externe Einsatzkräfte ohne Status | Mit Etappe 5 (Karte und Ziele) |

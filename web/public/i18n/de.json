@@ -9,7 +9,8 @@
     "zurueck": "Zurück",
     "loeschen": "Löschen",
     "wirklich_loeschen": "Wirklich löschen?",
-    "suchen": "Suchen"
+    "suchen": "Suchen",
+    "schliessen": "Schliessen"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -352,6 +353,53 @@
       "nicht_gefunden": "Die Vorlage gibt es nicht mehr.",
       "rolle_unbekannt": "Die gewählte Spezialrolle gibt es nicht mehr.",
       "standort_ungueltig": "Bitte beide Koordinaten gültig angeben oder beide leer lassen."
+    },
+    "einsatz": {
+      "alarmzeit_ungueltig": "Die Alarmzeit darf höchstens 24 Stunden zurückliegen und nicht in der Zukunft sein.",
+      "andere_teilnahme": "Du nimmst schon an einem anderen Einsatz teil.",
+      "aufgebot_leer": "Bitte mindestens eine Gruppe oder Person aufbieten.",
+      "aufgebot_verboten": "Dieses Aufgebot ist dir nicht erlaubt.",
+      "beendet": "Der Einsatz ist beendet.",
+      "bezug_fehlt": "Dieser Einsatztyp verlangt einen Bezug zu einem Einsatz.",
+      "bezug_ungueltig": "Den gewählten Bezug gibt es nicht.",
+      "einsatzkraft_nicht_gefunden": "Diese Person nimmt nicht am Einsatz teil.",
+      "einzelpersonen_aus": "Bei diesem Einsatztyp lassen sich keine Einzelpersonen aufbieten.",
+      "keine_aufbietbare_gruppe": "Eine gewählte Gruppe darf für diesen Einsatztyp nicht aufgeboten werden.",
+      "keine_leitung": "Das darf nur die Einsatzleitung.",
+      "keine_teilnahme": "Dafür musst du am Einsatz teilnehmen.",
+      "meldung_ungueltig": "Die Meldung muss 1 bis 500 Zeichen lang sein.",
+      "nicht_gefunden": "Den Einsatz gibt es nicht oder du siehst ihn nicht.",
+      "option_ungueltig": "Diese Einrückoption gibt es nicht.",
+      "person_nicht_aufbietbar": "Eine gewählte Person kann nicht aufgeboten werden.",
+      "rolle_ungueltig": "Diese Spezialrolle gibt es nicht.",
+      "standort_nicht_geteilt": "Mit dieser Einrückoption wird kein Standort geteilt.",
+      "standort_ungueltig": "Der Standort ist ungültig.",
+      "start_verboten": "Diesen Einsatztyp darfst du nicht starten."
+    },
+    "externe": {
+      "angaben_ungueltig": "Die Angaben zur externen Einsatzkraft sind ungültig.",
+      "farbe_ungueltig": "Die Farbe ist ungültig.",
+      "name_ungueltig": "Bitte einen Namen oder eine Vorlage angeben.",
+      "nicht_gefunden": "Die externe Einsatzkraft gibt es nicht mehr."
+    },
+    "funktion": {
+      "aus": "Diese Funktion ist beim Einsatztyp ausgeschaltet."
+    },
+    "nachricht": {
+      "empfaenger_ungueltig": "Nachrichten gehen nur an Teilnehmende.",
+      "senden_verboten": "Du darfst keine Nachrichten senden.",
+      "text_ungueltig": "Die Nachricht muss 1 bis 2000 Zeichen lang sein."
+    },
+    "push": {
+      "plattform_ungueltig": "Unbekannte Plattform.",
+      "token_ungueltig": "Das Gerät konnte nicht angemeldet werden."
+    },
+    "rettling": {
+      "angaben_ungueltig": "Die Angaben zum Rettling sind ungültig.",
+      "nicht_gefunden": "Den Rettling gibt es nicht mehr."
+    },
+    "testalarm": {
+      "stufe_ungueltig": "Unbekannte Stufe."
     }
   },
   "recht": {
@@ -810,5 +858,110 @@
     "laenge": "Längengrad",
     "keine": "Noch keine Vorlagen.",
     "geloescht": "Die Vorlage wurde gelöscht."
+  },
+  "einsatz": {
+    "titel": "Einsätze",
+    "starten": "Einsatz starten",
+    "typ": "Einsatztyp",
+    "meldung": "Meldung",
+    "bezug": "Bezug zu Einsatz",
+    "ohne_bezug": "Ohne Bezug",
+    "aufgebot": "Aufgebot",
+    "alle": "Alle aufbietbaren Personen",
+    "einsatzfaehig": "{{ n }} von {{ von }} einsatzfähig",
+    "einzelpersonen": "Einzelpersonen",
+    "abwesend": "abwesend",
+    "alarmzeit": "Alarmzeit",
+    "alarmzeit_hinweis": "Leer = jetzt. Eine frühere Zeit für nachträglich erfasste Einsätze.",
+    "alarmieren": "Alarmieren",
+    "beendet": "beendet",
+    "teilnehmend": "dabei",
+    "nicht_angenommen": "nicht angenommen",
+    "anzahl": "{{ n }} Einsatzkräfte",
+    "keine": "Keine Einsätze.",
+    "alarmiert_von": "Alarmiert von {{ name }}",
+    "teilnahme": "Teilnahme",
+    "anderer_einsatz": "Du nimmst an einem anderen Einsatz teil. Mit einer Wahl hier wechselst du.",
+    "austreten": "Austreten",
+    "wirklich_austreten": "Wirklich austreten?",
+    "einsatzkraefte": "Einsatzkräfte ({{ n }})",
+    "keine_einsatzkraefte": "Noch niemand dabei.",
+    "leitung": "Einsatzleitung",
+    "rolle": "Spezialrolle",
+    "ohne_rolle": "Ohne Spezialrolle",
+    "standort_von": "Standort {{ zeit }}",
+    "entfernen": "Entfernen",
+    "nachrichten": "Nachrichten ({{ n }} neu)",
+    "keine_nachrichten": "Keine Nachrichten.",
+    "nachricht": "Nachricht",
+    "empfaenger": "Benachrichtigen ({{ n }})",
+    "empfaenger_hinweis": "Alle Teilnehmenden sehen die Nachricht. Benachrichtigt werden die markierten, ohne Auswahl alle.",
+    "senden": "Senden",
+    "rettlinge": "Rettlinge",
+    "keine_rettlinge": "Keine Rettlinge erfasst.",
+    "rettling_gerettet": "gerettet",
+    "rettling_vermisst": "vermisst",
+    "als_gerettet": "Gerettet",
+    "als_vermisst": "Wieder vermisst",
+    "rettling_neu": "Rettling erfassen",
+    "name": "Name",
+    "beschreibung": "Beschreibung",
+    "externe": "Externe Einsatzkräfte",
+    "keine_externen": "Keine externen Einsatzkräfte.",
+    "ohne_vorlage": "Ohne Vorlage",
+    "externe_neu": "Hinzufügen",
+    "leitung_titel": "Einsatzleitung",
+    "beitritt_alle": "Beitritt für alle Mitglieder erlauben",
+    "nachbieten": "Nachbieten",
+    "nachgeboten": "Nachgeboten.",
+    "beenden": "Einsatz beenden",
+    "wirklich_beenden": "Wirklich beenden?",
+    "beendet_meldung": "Einsatz beendet."
+  },
+  "alarm": {
+    "alarm": "Alarm",
+    "test": "Testalarm",
+    "nachricht": "Nachricht",
+    "ende": "Einsatz beendet",
+    "oeffnen": "Öffnen"
+  },
+  "push": {
+    "titel": "Benachrichtigungen",
+    "stand": {
+      "unbekannt": "Wird geprüft …",
+      "aus": "Benachrichtigungen auf diesem Gerät sind aus.",
+      "an": "Benachrichtigungen auf diesem Gerät sind an.",
+      "nicht_eingerichtet": "Der Server hat keine Benachrichtigungen eingerichtet. Alarme erscheinen nur, solange die App offen ist.",
+      "nicht_unterstuetzt": "Dieser Browser unterstützt keine Benachrichtigungen. Auf iPhone und iPad die App zum Home-Bildschirm hinzufügen.",
+      "verweigert": "Benachrichtigungen sind im Browser blockiert. Bitte in den Website-Einstellungen erlauben."
+    },
+    "einschalten": "Einschalten",
+    "ausschalten": "Ausschalten",
+    "stufe": "Stufe des Testalarms",
+    "testalarm": "Testalarm an mich",
+    "test_gesendet": "Testalarm gesendet."
+  },
+  "einsatzlog": {
+    "start": "hat den Einsatz gestartet: {{ meldung }}",
+    "annahme": "hat angenommen ({{ option }})",
+    "wiedereintritt": "ist wieder eingetreten ({{ option }})",
+    "option": "hat gewechselt auf {{ option }}",
+    "wechsel": "ist zu einem anderen Einsatz gewechselt: {{ meldung }}",
+    "austritt": "ist ausgetreten",
+    "deaktiviert": "wurde deaktiviert und ausgetragen",
+    "rolle": "hat {{ person }} die Rolle «{{ rolle }}» gegeben",
+    "entfernt": "hat {{ person }} entfernt",
+    "nachgeboten": "hat nachgeboten: {{ gruppen }} {{ personen }}",
+    "beitritt_alle": "hat den Beitritt für alle erlaubt",
+    "beitritt_aufgebot": "hat den Beitritt auf das Aufgebot beschränkt",
+    "ende": "hat den Einsatz beendet",
+    "rettling_neu": "hat Rettling #{{ nummer }} erfasst {{ name }}",
+    "rettling_fundort": "hat den Fundort von #{{ nummer }} gesetzt",
+    "rettling_fundort_weg": "hat den Fundort von #{{ nummer }} entfernt",
+    "rettling_gerettet": "hat #{{ nummer }} als gerettet gemeldet",
+    "rettling_vermisst": "hat #{{ nummer }} wieder als vermisst gemeldet",
+    "rettling_entfernt": "hat Rettling #{{ nummer }} entfernt",
+    "extern_neu": "hat {{ name }} als externe Einsatzkraft hinzugefügt",
+    "extern_entfernt": "hat {{ name }} entfernt"
   }
 }

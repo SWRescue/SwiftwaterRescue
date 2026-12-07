@@ -312,3 +312,19 @@ public sealed class RegelEntfernenHandler(VerfuegbarkeitDienst dienst) : IHandle
         return Erledigt.Wert;
     }
 }
+
+/// <summary>Stand der Einsatzfähigkeit für andere Module.</summary>
+public sealed class VerfuegbarkeitVerzeichnis(VerfuegbarkeitDienst dienst) : IVerfuegbarkeitVerzeichnis
+{
+    public async Task<IReadOnlyList<EinsatzfaehigkeitDto>> StaendeAsync(IReadOnlyCollection<Guid> konten, CancellationToken ct)
+    {
+        if (konten.Count == 0)
+        {
+            return [];
+        }
+
+        var abwesenheiten = await dienst.Speicher.AbwesenheitenAsync(konten, dienst.Jetzt, ct);
+        var regeln = await dienst.Speicher.RegelnAsync(konten, ct);
+        return [.. konten.Select(k => dienst.Stand(k, abwesenheiten, regeln))];
+    }
+}

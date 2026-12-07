@@ -1,0 +1,169 @@
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Einsaetze.Domain;
+
+/// <summary>
+/// Ein Einsatz von Alarm bis Ende (EI-01): Typ, Alarmmeldung, Alarmzeit und das Aufgebot (EI-14). Name, Farbe und
+/// Kategorie des Typs werden beim Start übernommen, damit spätere Änderungen am Typ den Einsatz nicht verändern.
+/// </summary>
+public sealed class Einsatz : Entity<Guid>, IMandantGebunden
+{
+    public const int MeldungMaxLaenge = 500;
+
+    private readonly List<Guid> _gruppen = [];
+    private readonly List<Guid> _personen = [];
+
+    private Einsatz(Guid id)
+        : base(id)
+    {
+        Typname = string.Empty;
+        Typfarbe = string.Empty;
+        Kategorie = string.Empty;
+        Meldung = string.Empty;
+    }
+
+    // Für EF Core
+    private Einsatz()
+        : this(Guid.Empty)
+    {
+    }
+
+    public MandantId TenantId { get; private set; }
+
+    public Guid EinsatztypId { get; private set; }
+
+    public string Typname { get; private set; }
+
+    public string Typfarbe { get; private set; }
+
+    /// <summary>Kategorie des Typs beim Start: Primaer, Sekundaer oder FreiesEreignis (EI-29, EI-32).</summary>
+    public string Kategorie { get; private set; }
+
+    public string Meldung { get; private set; }
+
+    /// <summary>Zeitpunkt des Alarmeingangs, beim Start übersteuerbar (EI-02).</summary>
+    public DateTimeOffset Alarmzeit { get; private set; }
+
+    public DateTimeOffset Gestartet { get; private set; }
+
+    public Guid GestartetVon { get; private set; }
+
+    public DateTimeOffset? Beendet { get; private set; }
+
+    public Guid? BeendetVon { get; private set; }
+
+    /// <summary>Beendeter Einsatz, auf den sich ein Folgeeinsatz bezieht (EI-28).</summary>
+    public Guid? BezugId { get; private set; }
+
+    /// <summary>Alle aufbietbaren Personen sind aufgeboten (bzw. die Organisation hat keine Einsatzgruppen).</summary>
+    public bool AlleAufgeboten { get; private set; }
+
+    /// <summary>Die Einsatzleitung erlaubt allen den Beitritt, ohne Alarm (EI-17).</summary>
+    public bool BeitrittFuerAlle { get; private set; }
+
+    public IReadOnlyList<Guid> Gruppen => _gruppen;
+
+    public IReadOnlyList<Guid> Personen => _personen;
+
+    public bool Laeuft => Beendet is null;
+
+    public static Result<Einsatz> Starten(EinsatzStart start)
+    {
+        ArgumentNullException.ThrowIfNull(start);
+        var meldung = Pruefen.Pflicht(start.Meldung, MeldungMaxLaenge);
+        if (meldung is null)
+        {
+            return Fehler.Validierung("einsatz.meldung_ungueltig", $"Die Meldung ist Pflicht und höchstens {MeldungMaxLaenge} Zeichen lang.");
+        }
+
+        var alarmzeit = start.Alarmzeit ?? start.Jetzt;
+        if (alarmzeit > start.Jetzt.AddMinutes(1) || alarmzeit < start.Jetzt.AddHours(-24))
+        {
+            return Fehler.Validierung("einsatz.alarmzeit_ungueltig", "Die Alarmzeit liegt höchstens 24 Stunden zurück und nicht in der Zukunft.");
+        }
+
+        var einsatz = new Einsatz(Guid.CreateVersion7())
+        {
+            EinsatztypId = start.EinsatztypId,
+            Typname = start.Typname,
+            Typfarbe = start.Typfarbe,
+            Kategorie = start.Kategorie,
+            Meldung = meldung,
+            Alarmzeit = alarmzeit,
+            Gestartet = start.Jetzt,
+            GestartetVon = start.Von,
+            BezugId = start.BezugId,
+            AlleAufgeboten = start.Alle,
+        };
+        einsatz._gruppen.AddRange(start.Gruppen.Distinct());
+        einsatz._personen.AddRange(start.Personen.Distinct());
+        return einsatz;
+    }
+
+    /// <summary>Weitere Gruppen, Personen oder alle aufbieten (EI-18); liefert nur das Neue.</summary>
+    public Result<Aufgebot> Nachbieten(IEnumerable<Guid> gruppen, IEnumerable<Guid> personen, bool alle)
+    {
+        if (!Laeuft)
+        {
+            return BeendetFehler();
+        }
+
+        var neueGruppen = gruppen.Distinct().Where(g => !_gruppen.Contains(g)).ToList();
+        var neuePersonen = personen.Distinct().Where(p => !_personen.Contains(p)).ToList();
+        var neuAlle = alle && !AlleAufgeboten;
+        _gruppen.AddRange(neueGruppen);
+        _personen.AddRange(neuePersonen);
+        AlleAufgeboten |= alle;
+        return new Aufgebot(neueGruppen, neuePersonen, neuAlle);
+    }
+
+    public Result BeitrittErlauben(bool erlaubt)
+    {
+        if (!Laeuft)
+        {
+            return BeendetFehler();
+        }
+
+        BeitrittFuerAlle = erlaubt;
+        return Result.Erfolg();
+    }
+
+    public Result Beenden(Guid von, DateTimeOffset jetzt)
+    {
+        if (!Laeuft)
+        {
+            return BeendetFehler();
+        }
+
+        Beendet = jetzt;
+        BeendetVon = von;
+        return Result.Erfolg();
+    }
+
+    /// <summary>Ist die Person ausdrücklich aufgeboten (Gruppe oder Einzelperson)? «Alle» prüft der Aufrufer über die aufbietbaren Gruppen.</summary>
+    public bool IstAufgeboten(Guid kontoId, IReadOnlyCollection<Guid> gruppenDerPerson) =>
+        _personen.Contains(kontoId) || _gruppen.Any(gruppenDerPerson.Contains);
+
+    public static Fehler BeendetFehler() => Fehler.Konflikt("einsatz.beendet", "Der Einsatz ist beendet.");
+}
+
+/// <summary>Angaben zum Start eines Einsatzes.</summary>
+public sealed record EinsatzStart(
+    Guid EinsatztypId,
+    string Typname,
+    string Typfarbe,
+    string Kategorie,
+    string? Meldung,
+    DateTimeOffset? Alarmzeit,
+    DateTimeOffset Jetzt,
+    Guid Von,
+    IReadOnlyCollection<Guid> Gruppen,
+    IReadOnlyCollection<Guid> Personen,
+    bool Alle,
+    Guid? BezugId);
+
+/// <summary>Neu aufgebotene Gruppen und Personen.</summary>
+public sealed record Aufgebot(IReadOnlyList<Guid> Gruppen, IReadOnlyList<Guid> Personen, bool Alle)
+{
+    public bool Leer => Gruppen.Count == 0 && Personen.Count == 0 && !Alle;
+}

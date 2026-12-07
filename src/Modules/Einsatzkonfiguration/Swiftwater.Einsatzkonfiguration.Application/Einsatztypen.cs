@@ -247,4 +247,10 @@ public sealed class Einsatzkonfiguration(IKonfigurationSpeicher speicher, IRolle
         var eigene = await rollen.RollenVonAsync(kontoId, ct);
         return eigene.Any(r => typ.Startrollen.Contains(r) || _rollen.Any(x => x.Id == r && x.IstSystemadministrator));
     }
+
+    public async Task<EinsatzkonfigurationDto> KonfigurationAsync(CancellationToken ct) =>
+        (await new KonfigurationAbfrageHandler(speicher, rollen).Handle(new KonfigurationAbfrage(), ct)).Wert;
+
+    public async Task<VorlageExterneDto?> VorlageAsync(Guid id, CancellationToken ct) =>
+        (await speicher.VorlagenAsync(ct)).FirstOrDefault(v => v.Id == id)?.AlsDto();
 }

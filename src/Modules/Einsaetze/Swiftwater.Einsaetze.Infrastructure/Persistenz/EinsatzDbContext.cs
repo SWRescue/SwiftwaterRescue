@@ -1,0 +1,131 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Swiftwater.Einsaetze.Domain;
+using Swiftwater.Infrastructure.Datenbank;
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Einsaetze.Infrastructure.Persistenz;
+
+/// <summary>Einsätze mit Teilnahmen, Nachrichten, Rettlingen, Externen und Log; Daten des Mandanten, Schema «einsatz».</summary>
+public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options, IMandantKontext mandantKontext)
+    : MandantDbContext(options, mandantKontext)
+{
+    public override string Schema => "einsatz";
+
+    public DbSet<Einsatz> Einsaetze => Set<Einsatz>();
+
+    public DbSet<Teilnahme> Teilnahmen => Set<Teilnahme>();
+
+    public DbSet<Nachricht> Nachrichten => Set<Nachricht>();
+
+    public DbSet<Lesestand> Lesestaende => Set<Lesestand>();
+
+    public DbSet<Rettling> Rettlinge => Set<Rettling>();
+
+    public DbSet<Externe> Externe => Set<Externe>();
+
+    public DbSet<Logeintrag> Log => Set<Logeintrag>();
+
+    /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
+    protected override bool KonfigurationGehoertZu(Type konfiguration) =>
+        base.KonfigurationGehoertZu(konfiguration) && konfiguration.Namespace?.EndsWith(".Push", StringComparison.Ordinal) != true;
+}
+
+internal sealed class EinsatzKonfiguration : IEntityTypeConfiguration<Einsatz>
+{
+    public void Configure(EntityTypeBuilder<Einsatz> builder)
+    {
+        builder.ToTable("Einsaetze");
+        builder.HasKey(e => e.Id);
+        builder.Property(e => e.Id).ValueGeneratedNever();
+        builder.Property(e => e.Typname).HasMaxLength(100);
+        builder.Property(e => e.Typfarbe).HasMaxLength(7);
+        builder.Property(e => e.Kategorie).HasMaxLength(20);
+        builder.Property(e => e.Meldung).HasMaxLength(Einsatz.MeldungMaxLaenge);
+        builder.PrimitiveCollection(e => e.Gruppen).HasField("_gruppen");
+        builder.PrimitiveCollection(e => e.Personen).HasField("_personen");
+        builder.HasIndex(e => e.Beendet);
+    }
+}
+
+internal sealed class TeilnahmeKonfiguration : IEntityTypeConfiguration<Teilnahme>
+{
+    public void Configure(EntityTypeBuilder<Teilnahme> builder)
+    {
+        builder.ToTable("Teilnahmen");
+        builder.HasKey(t => t.Id);
+        builder.Property(t => t.Id).ValueGeneratedNever();
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(t => t.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(t => new { t.EinsatzId, t.KontoId }).IsUnique();
+        builder.HasIndex(t => new { t.KontoId, t.Ausgetreten });
+    }
+}
+
+internal sealed class NachrichtKonfiguration : IEntityTypeConfiguration<Nachricht>
+{
+    public void Configure(EntityTypeBuilder<Nachricht> builder)
+    {
+        builder.ToTable("Nachrichten");
+        builder.HasKey(n => n.Id);
+        builder.Property(n => n.Id).ValueGeneratedNever();
+        builder.Property(n => n.Text).HasMaxLength(Nachricht.TextMaxLaenge);
+        builder.PrimitiveCollection(n => n.Empfaenger).HasField("_empfaenger");
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(n => n.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(n => n.KontoId);
+    }
+}
+
+internal sealed class LesestandKonfiguration : IEntityTypeConfiguration<Lesestand>
+{
+    public void Configure(EntityTypeBuilder<Lesestand> builder)
+    {
+        builder.ToTable("Lesestaende");
+        builder.HasKey(l => l.Id);
+        builder.Property(l => l.Id).ValueGeneratedNever();
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(l => l.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(l => new { l.EinsatzId, l.KontoId }).IsUnique();
+    }
+}
+
+internal sealed class RettlingKonfiguration : IEntityTypeConfiguration<Rettling>
+{
+    public void Configure(EntityTypeBuilder<Rettling> builder)
+    {
+        builder.ToTable("Rettlinge");
+        builder.HasKey(r => r.Id);
+        builder.Property(r => r.Id).ValueGeneratedNever();
+        builder.Property(r => r.Name).HasMaxLength(Rettling.NameMaxLaenge);
+        builder.Property(r => r.Beschreibung).HasMaxLength(Rettling.BeschreibungMaxLaenge);
+        builder.Ignore(r => r.Stand);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+internal sealed class ExterneKonfiguration : IEntityTypeConfiguration<Externe>
+{
+    public void Configure(EntityTypeBuilder<Externe> builder)
+    {
+        builder.ToTable("Externe");
+        builder.HasKey(x => x.Id);
+        builder.Property(x => x.Id).ValueGeneratedNever();
+        builder.Property(x => x.Name).HasMaxLength(Externe.NameMaxLaenge);
+        builder.Property(x => x.Beschreibung).HasMaxLength(Externe.BeschreibungMaxLaenge);
+        builder.Property(x => x.Kuerzel).HasMaxLength(Externe.KuerzelMaxLaenge);
+        builder.Property(x => x.Farbe).HasMaxLength(7);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(x => x.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+internal sealed class LogeintragKonfiguration : IEntityTypeConfiguration<Logeintrag>
+{
+    public void Configure(EntityTypeBuilder<Logeintrag> builder)
+    {
+        builder.ToTable("Log");
+        builder.HasKey(l => l.Id);
+        builder.Property(l => l.Id).ValueGeneratedOnAdd();
+        builder.Property(l => l.Art).HasMaxLength(40);
+        builder.Property(l => l.Daten).HasMaxLength(Logeintrag.DatenMaxLaenge);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(l => l.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(l => l.KontoId);
+    }
+}

@@ -5907,6 +5907,2130 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Laufende und in den letzten 24 Stunden beendete Einsätze, die man sehen darf (EI-17).",
+        "operationId": "EinsaetzeAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EinsatzKurzDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsatz starten und alarmieren (EI-01, EI-02).",
+        "operationId": "EinsatzStarten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinsatzStartenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzKurzDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsatztypen/{id}/aufgebot": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Aufbietbare Gruppen und Personen mit Einsatzfähigkeit sowie mögliche Bezüge für den Start (EI-14, EI-15, EI-23).",
+        "operationId": "AufgebotOptionenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AufgebotOptionenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Ganzer Stand eines Einsatzes für die Einsatz-App; Daten ausgeschalteter Funktionen fehlen (FU-02).",
+        "operationId": "LageAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzLageDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/log": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsatzlog (EI-24).",
+        "operationId": "EinsatzlogAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EinsatzlogDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/annehmen": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsatz annehmen, Einrückoption wechseln oder aus einem anderen Einsatz wechseln (EI-04, EI-36).",
+        "operationId": "EinsatzAnnehmen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnnehmenAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/austreten": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Aus dem Einsatz austreten (EI-11).",
+        "operationId": "EinsatzAustreten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/beenden": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsatz beenden; nur Einsatzleitung (EI-12).",
+        "operationId": "EinsatzBeenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/nachbieten": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Weitere Gruppen oder Personen aufbieten; nur Einsatzleitung (EI-21).",
+        "operationId": "Nachbieten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NachbietenAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/beitritt": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Beitritt für alle Mitglieder erlauben oder wieder auf Aufgebotene beschränken (EI-28).",
+        "operationId": "BeitrittErlauben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BeitrittAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/einsatzkraefte/{konto}/rolle": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Spezialrolle einer Einsatzkraft setzen oder entfernen; nur Einsatzleitung (EI-09).",
+        "operationId": "SpezialrolleSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "konto",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpezialrolleAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/einsatzkraefte/{konto}": {
+      "delete": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsatzkraft aus dem Einsatz entfernen; nur Einsatzleitung (EI-13).",
+        "operationId": "EinsatzkraftEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "konto",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/standort": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Eigenen Standort an den Einsatz melden, an dem man teilnimmt (EI-05).",
+        "operationId": "StandortMelden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandortAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/nachrichten": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Nachricht an Teilnehmende; alle sehen sie, benachrichtigt werden die Empfänger (NA-01).",
+        "operationId": "NachrichtSenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NachrichtAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NachrichtDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/gelesen": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Nachrichten bis zu diesem Zeitpunkt als gelesen markieren (NA-03).",
+        "operationId": "NachrichtenGelesen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GelesenAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/rettlinge": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Rettling (vermisste Person) erfassen (RE-01).",
+        "operationId": "RettlingErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RettlingAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RettlingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/rettlinge/{rid}": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Angaben eines Rettlings ändern (RE-01).",
+        "operationId": "RettlingAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RettlingAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RettlingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Rettling entfernen; nur Einsatzleitung.",
+        "operationId": "RettlingEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/rettlinge/{rid}/fundort": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Fundort setzen oder entfernen (RE-02).",
+        "operationId": "FundortSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrtAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RettlingDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/rettlinge/{rid}/gerettet": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Rettling als gerettet markieren oder zurücksetzen (RE-03).",
+        "operationId": "GerettetSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GerettetAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RettlingDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/externe": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Externe Einsatzkraft erfassen, optional aus einer Vorlage; nur Einsatzleitung (EX-01, EX-02).",
+        "operationId": "ExterneErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExterneAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExterneDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/externe/{xid}": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Externe Einsatzkraft ändern; nur Einsatzleitung.",
+        "operationId": "ExterneAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "xid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExterneAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExterneDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Externe Einsatzkraft entfernen; nur Einsatzleitung.",
+        "operationId": "ExterneEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "xid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/testalarm": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Testalarm an sich selbst in der gewählten Stufe (EI-40).",
+        "operationId": "TestalarmSenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TestalarmAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/push/konfiguration": {
+      "get": {
+        "tags": [
+          "Push"
+        ],
+        "summary": "Öffentliche Firebase-Konfiguration für Web-Push; Aktiv = false, wenn Push nicht eingerichtet ist.",
+        "operationId": "PushKonfigurationAbfragen",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PushKonfigurationDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/push/geraete": {
+      "post": {
+        "tags": [
+          "Push"
+        ],
+        "summary": "Gerät oder Browser für Push anmelden (EI-03); gilt für alle Organisationen des Kontos.",
+        "operationId": "PushGeraetAnmelden",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushGeraetAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/push/geraete/abmelden": {
+      "post": {
+        "tags": [
+          "Push"
+        ],
+        "summary": "Gerät von Push abmelden, z. B. beim Abmelden der Person.",
+        "operationId": "PushGeraetAbmelden",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PushGeraetAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -6372,6 +8496,25 @@
         },
         "description": "Ergebnis des ersten Anmeldeschritts: Token oder Aufforderung zum zweiten Faktor."
       },
+      "AnnehmenAnfrage": {
+        "required": [
+          "einrueckoptionId",
+          "wechseln"
+        ],
+        "type": "object",
+        "properties": {
+          "einrueckoptionId": {
+            "type": "string",
+            "description": "Einrückoption.",
+            "format": "uuid"
+          },
+          "wechseln": {
+            "type": "boolean",
+            "description": "Den anderen Einsatz verlassen."
+          }
+        },
+        "description": "Annehmen mit einer Einrückoption (EI-04); bei Teilnahme an einem anderen Einsatz nur mit Wechseln (EI-36)."
+      },
       "ApplogDto": {
         "required": [
           "eintraege",
@@ -6392,6 +8535,138 @@
           }
         },
         "description": "Seite des Applikationslogs."
+      },
+      "AufgebotGruppeDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe",
+          "vorausgewaehlt",
+          "mitglieder",
+          "einsatzfaehig"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe."
+          },
+          "vorausgewaehlt": {
+            "type": "boolean",
+            "description": "Beim Typ vorausgewählt."
+          },
+          "mitglieder": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Aktive Mitglieder.",
+            "format": "int32"
+          },
+          "einsatzfaehig": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Davon jetzt einsatzfähig (EI-21).",
+            "format": "int32"
+          }
+        },
+        "description": "Einsatzgruppe im Startformular."
+      },
+      "AufgebotOptionenDto": {
+        "required": [
+          "gruppen",
+          "personen",
+          "alleErlaubt",
+          "bezuege",
+          "bezug"
+        ],
+        "type": "object",
+        "properties": {
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AufgebotGruppeDto"
+            },
+            "description": "Aufbietbare Gruppen."
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AufgebotPersonDto"
+            },
+            "description": "Aufbietbare Einzelpersonen (nur bei Typen mit Einzelpersonen)."
+          },
+          "alleErlaubt": {
+            "type": "boolean",
+            "description": "Darf «Alle aufbietbaren Personen» wählen."
+          },
+          "bezuege": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BezugDto"
+            },
+            "description": "Mögliche Bezüge für Folgeeinsätze."
+          },
+          "bezug": {
+            "type": "string",
+            "description": "Kein, Optional oder Pflicht."
+          }
+        },
+        "description": "Was die Person beim Start eines Typs aufbieten kann."
+      },
+      "AufgebotPersonDto": {
+        "required": [
+          "kontoId",
+          "name",
+          "einsatzfaehig",
+          "grund",
+          "bis"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Konto.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "einsatzfaehig": {
+            "type": "boolean",
+            "description": "Jetzt einsatzfähig."
+          },
+          "grund": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Grund, falls nicht (Abwesend, Ausgesetzt, Einsatzzeit)."
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bis wann nicht einsatzfähig.",
+            "format": "date-time"
+          }
+        },
+        "description": "Person im Startformular oder beim Nachbieten (EI-23)."
       },
       "AusbildungDto": {
         "required": [
@@ -6496,6 +8771,19 @@
         },
         "description": "Übersicht Personen × Fähigkeiten (AU-05)."
       },
+      "BeitrittAnfrage": {
+        "required": [
+          "erlaubt"
+        ],
+        "type": "object",
+        "properties": {
+          "erlaubt": {
+            "type": "boolean",
+            "description": "Erlaubt."
+          }
+        },
+        "description": "Beitritt für alle erlauben (EI-17)."
+      },
       "BenutzerrolleKurzDto": {
         "required": [
           "id",
@@ -6514,6 +8802,36 @@
           }
         },
         "description": "Benutzerrolle für Auswahllisten."
+      },
+      "BezugDto": {
+        "required": [
+          "id",
+          "typname",
+          "meldung",
+          "alarmzeit"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Typ."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarmzeit.",
+            "format": "date-time"
+          }
+        },
+        "description": "Beendeter Einsatz, auf den sich ein Folgeeinsatz beziehen kann (EI-28)."
       },
       "EinrueckoptionDto": {
         "required": [
@@ -6601,6 +8919,115 @@
           }
         },
         "description": "Einrückoption anlegen oder ändern."
+      },
+      "EinsatzDto": {
+        "required": [
+          "id",
+          "einsatztypId",
+          "typname",
+          "typfarbe",
+          "kategorie",
+          "meldung",
+          "alarmzeit",
+          "gestartet",
+          "gestartetVon",
+          "gestartetVonName",
+          "beendet",
+          "bezugId",
+          "alleAufgeboten",
+          "beitrittFuerAlle",
+          "gruppen",
+          "personen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "einsatztypId": {
+            "type": "string",
+            "description": "Typ.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Typ beim Start."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe beim Start."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Kategorie."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarm bzw. Beginn.",
+            "format": "date-time"
+          },
+          "gestartet": {
+            "type": "string",
+            "description": "Start im System.",
+            "format": "date-time"
+          },
+          "gestartetVon": {
+            "type": "string",
+            "description": "Konto.",
+            "format": "uuid"
+          },
+          "gestartetVonName": {
+            "type": "string",
+            "description": "Name."
+          },
+          "beendet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende.",
+            "format": "date-time"
+          },
+          "bezugId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezug (EI-28).",
+            "format": "uuid"
+          },
+          "alleAufgeboten": {
+            "type": "boolean",
+            "description": "Alle aufbietbaren Personen aufgeboten."
+          },
+          "beitrittFuerAlle": {
+            "type": "boolean",
+            "description": "Beitritt für alle erlaubt (EI-17)."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aufgebotene Gruppen."
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aufgebotene Einzelpersonen."
+          }
+        },
+        "description": "Kopf eines Einsatzes."
       },
       "EinsatzeinstellungenDto": {
         "required": [
@@ -6721,6 +9148,351 @@
           }
         },
         "description": "Alles für die Verwaltung der Einsatzkonfiguration auf einmal."
+      },
+      "EinsatzkraftDto": {
+        "required": [
+          "kontoId",
+          "name",
+          "einrueckoptionId",
+          "spezialrolleId",
+          "angenommen",
+          "leitung",
+          "breite",
+          "laenge",
+          "standortZeit"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Konto.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "einrueckoptionId": {
+            "type": "string",
+            "description": "Einrückoption.",
+            "format": "uuid"
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle.",
+            "format": "uuid"
+          },
+          "angenommen": {
+            "type": "string",
+            "description": "Seit.",
+            "format": "date-time"
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Hat Leitungsrechte."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "standortZeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit des Standorts.",
+            "format": "date-time"
+          }
+        },
+        "description": "Teilnehmende Einsatzkraft (EK-02)."
+      },
+      "EinsatzKurzDto": {
+        "required": [
+          "id",
+          "einsatztypId",
+          "typname",
+          "typfarbe",
+          "kategorie",
+          "meldung",
+          "alarmzeit",
+          "beendet",
+          "teilnehmend",
+          "aufgeboten",
+          "teilnehmende"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "einsatztypId": {
+            "type": "string",
+            "description": "Typ.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Name des Typs beim Start."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe des Typs beim Start (EI-12)."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Primaer, Sekundaer oder FreiesEreignis."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarm bzw. Beginn.",
+            "format": "date-time"
+          },
+          "beendet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende oder null.",
+            "format": "date-time"
+          },
+          "teilnehmend": {
+            "type": "boolean",
+            "description": "Die Person nimmt teil."
+          },
+          "aufgeboten": {
+            "type": "boolean",
+            "description": "Die Person ist aufgeboten."
+          },
+          "teilnehmende": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl Teilnehmende, die zählen.",
+            "format": "int32"
+          }
+        },
+        "description": "Einsatz in der Liste der laufenden bzw. letzten (EI-34, EI-35)."
+      },
+      "EinsatzLageDto": {
+        "required": [
+          "einsatz",
+          "funktionen",
+          "ich",
+          "einrueckoptionen",
+          "spezialrollen",
+          "einsatzkraefte",
+          "externe",
+          "rettlinge",
+          "nachrichten"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatz": {
+            "description": "Kopf.",
+            "$ref": "#/components/schemas/EinsatzDto"
+          },
+          "funktionen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eingeschaltete Funktionen."
+          },
+          "ich": {
+            "description": "Eigene Lage.",
+            "$ref": "#/components/schemas/IchImEinsatzDto"
+          },
+          "einrueckoptionen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionImEinsatzDto"
+            },
+            "description": "Einrückoptionen der Kategorie."
+          },
+          "spezialrollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RolleImEinsatzDto"
+            },
+            "description": "Spezialrollen der Kategorie."
+          },
+          "einsatzkraefte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatzkraftDto"
+            },
+            "description": "Teilnehmende."
+          },
+          "externe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExterneDto"
+            },
+            "description": "Externe."
+          },
+          "rettlinge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RettlingDto"
+            },
+            "description": "Rettlinge."
+          },
+          "nachrichten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NachrichtDto"
+            },
+            "description": "Nachrichten, neuste zuletzt."
+          }
+        },
+        "description": "Ganze Lage eines Einsatzes für die Einsatz-App; Teile ausgeschalteter Funktionen sind leer (FU-02)."
+      },
+      "EinsatzlogDto": {
+        "required": [
+          "id",
+          "zeit",
+          "kontoId",
+          "person",
+          "art",
+          "daten"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Laufnummer.",
+            "format": "int64"
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeit.",
+            "format": "date-time"
+          },
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Auslösende Person.",
+            "format": "uuid"
+          },
+          "person": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name."
+          },
+          "art": {
+            "type": "string",
+            "description": "Schlüssel, z. B. «annahme»."
+          },
+          "daten": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Angaben zur Art."
+          }
+        },
+        "description": "Eintrag im Einsatzlog."
+      },
+      "EinsatzStartenAnfrage": {
+        "required": [
+          "einsatztypId",
+          "meldung",
+          "alarmzeit",
+          "gruppen",
+          "personen",
+          "alle",
+          "bezugId"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypId": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Alarmmeldung bzw. Beschreibung."
+          },
+          "alarmzeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Alarmeingang, wenn nicht jetzt (höchstens 24 Stunden zurück).",
+            "format": "date-time"
+          },
+          "gruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aufgebotene Einsatzgruppen."
+          },
+          "personen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einzelpersonen, falls der Typ es erlaubt."
+          },
+          "alle": {
+            "type": "boolean",
+            "description": "Alle aufbietbaren Personen."
+          },
+          "bezugId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beendeter Einsatz, auf den sich ein Folgeeinsatz bezieht (EI-28).",
+            "format": "uuid"
+          }
+        },
+        "description": "Einsatz starten (EI-01, EI-02, EI-14)."
       },
       "EinsatztypDto": {
         "required": [
@@ -7124,6 +9896,157 @@
         },
         "description": "Neuer Zugriffstoken mit dem Erneuerungstoken der Sitzung."
       },
+      "ExterneAnfrage": {
+        "required": [
+          "name",
+          "beschreibung",
+          "spezialrolleId",
+          "kuerzel",
+          "farbe",
+          "breite",
+          "laenge",
+          "vorlageId"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle.",
+            "format": "uuid"
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "vorlageId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Vorlage (EX-02).",
+            "format": "uuid"
+          }
+        },
+        "description": "Externe erfassen oder ändern; mit Vorlage ergänzt diese leere Angaben."
+      },
+      "ExterneDto": {
+        "required": [
+          "id",
+          "name",
+          "beschreibung",
+          "spezialrolleId",
+          "kuerzel",
+          "farbe",
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle.",
+            "format": "uuid"
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          }
+        },
+        "description": "Externe Einsatzkraft (EX-01)."
+      },
       "FaehigkeitDto": {
         "required": [
           "id",
@@ -7340,12 +10263,39 @@
         },
         "description": "Fähigkeit anlegen oder ändern."
       },
+      "GelesenAnfrage": {
+        "required": [
+          "bis"
+        ],
+        "type": "object",
+        "properties": {
+          "bis": {
+            "type": "string",
+            "description": "Zeit der neusten gelesenen Nachricht.",
+            "format": "date-time"
+          }
+        },
+        "description": "Nachrichten gelesen bis (NA-04)."
+      },
       "GeraeteartDto": {
         "enum": [
           "Browser",
           "App"
         ],
         "description": "Art des Geräts einer Anmeldung: Browser verfallen nach 90, Apps nach 180 Tagen ohne Verwendung (KO-13)."
+      },
+      "GerettetAnfrage": {
+        "required": [
+          "gerettet"
+        ],
+        "type": "object",
+        "properties": {
+          "gerettet": {
+            "type": "boolean",
+            "description": "Gerettet."
+          }
+        },
+        "description": "«Gerettet» melden oder zurücknehmen (RE-02)."
       },
       "GruppeDto": {
         "required": [
@@ -7508,6 +10458,70 @@
           }
         },
         "description": "Das angemeldete Konto mit seinen Organisationen."
+      },
+      "IchImEinsatzDto": {
+        "required": [
+          "teilnehmend",
+          "einrueckoptionId",
+          "spezialrolleId",
+          "leitung",
+          "nachrichtenSenden",
+          "nachrichtenLesen",
+          "andererEinsatzId",
+          "gelesenBis"
+        ],
+        "type": "object",
+        "properties": {
+          "teilnehmend": {
+            "type": "boolean",
+            "description": "Nimmt teil."
+          },
+          "einrueckoptionId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gewählte Einrückoption.",
+            "format": "uuid"
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle.",
+            "format": "uuid"
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Hat Leitungsrechte (EI-10)."
+          },
+          "nachrichtenSenden": {
+            "type": "boolean",
+            "description": "Darf Nachrichten senden (NA-02)."
+          },
+          "nachrichtenLesen": {
+            "type": "boolean",
+            "description": "Darf Nachrichten lesen (NA-03)."
+          },
+          "andererEinsatzId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nimmt an diesem anderen Einsatz teil (EI-36).",
+            "format": "uuid"
+          },
+          "gelesenBis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nachrichten gelesen bis.",
+            "format": "date-time"
+          }
+        },
+        "description": "Die eigene Lage im Einsatz."
       },
       "KalenderEintragDto": {
         "required": [
@@ -8006,6 +11020,231 @@
         ],
         "description": "Status einer Person in einer Organisation."
       },
+      "NachbietenAnfrage": {
+        "required": [
+          "gruppen",
+          "personen",
+          "alle"
+        ],
+        "type": "object",
+        "properties": {
+          "gruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Gruppen."
+          },
+          "personen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Personen."
+          },
+          "alle": {
+            "type": "boolean",
+            "description": "Alle aufbietbaren Personen."
+          }
+        },
+        "description": "Nachbieten (EI-18)."
+      },
+      "NachrichtAnfrage": {
+        "required": [
+          "text",
+          "empfaenger",
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text."
+          },
+          "empfaenger": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Empfänger, leer = alle Teilnehmenden."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Eigener Standort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Eigener Standort.",
+            "format": "double"
+          }
+        },
+        "description": "Nachricht senden."
+      },
+      "NachrichtDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "name",
+          "text",
+          "empfaenger",
+          "zeit",
+          "anMich",
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Absender.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name des Absenders."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text."
+          },
+          "empfaenger": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Empfänger, leer = alle."
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeit.",
+            "format": "date-time"
+          },
+          "anMich": {
+            "type": "boolean",
+            "description": "An die lesende Person gerichtet (NA-04)."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort beim Senden (NA-05).",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort beim Senden.",
+            "format": "double"
+          }
+        },
+        "description": "Nachricht (NA-01)."
+      },
+      "OptionImEinsatzDto": {
+        "required": [
+          "id",
+          "name",
+          "standortTeilen",
+          "leitungsrechte",
+          "zaehlt",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "standortTeilen": {
+            "type": "boolean",
+            "description": "Standort teilen."
+          },
+          "leitungsrechte": {
+            "type": "boolean",
+            "description": "Leitungsrechte."
+          },
+          "zaehlt": {
+            "type": "boolean",
+            "description": "Zählt in der Zahl der Einsatzkräfte."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Wählbar."
+          }
+        },
+        "description": "Einrückoption im Einsatz."
+      },
+      "OrtAnfrage": {
+        "required": [
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Breite.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Länge.",
+            "format": "double"
+          }
+        },
+        "description": "Ort setzen oder löschen."
+      },
       "PasswortAendernAnfrage": {
         "required": [
           "aktuell",
@@ -8235,6 +11474,53 @@
         },
         "description": "Profilbild setzen oder entfernen (KO-11)."
       },
+      "PushGeraetAnfrage": {
+        "required": [
+          "token",
+          "plattform"
+        ],
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Token von Firebase Cloud Messaging."
+          },
+          "plattform": {
+            "type": "string",
+            "description": "Web, Android oder Ios."
+          }
+        },
+        "description": "Gerät für Push-Nachrichten anmelden."
+      },
+      "PushKonfigurationDto": {
+        "required": [
+          "aktiv",
+          "web",
+          "vapidSchluessel"
+        ],
+        "type": "object",
+        "properties": {
+          "aktiv": {
+            "type": "boolean",
+            "description": "Push ist eingerichtet."
+          },
+          "web": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Firebase-Konfiguration des Webs (apiKey, projectId, messagingSenderId, appId)."
+          },
+          "vapidSchluessel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Öffentlicher VAPID-Schlüssel."
+          }
+        },
+        "description": "Öffentliche Konfiguration für Web-Push über Firebase; leer, wenn Push nicht eingerichtet ist."
+      },
       "RechtDto": {
         "required": [
           "schluessel",
@@ -8413,6 +11699,106 @@
         },
         "description": "Neue Reihenfolge der Einsatztypen."
       },
+      "RettlingAnfrage": {
+        "required": [
+          "name",
+          "beschreibung"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          }
+        },
+        "description": "Rettling erfassen oder ändern."
+      },
+      "RettlingDto": {
+        "required": [
+          "id",
+          "nummer",
+          "name",
+          "beschreibung",
+          "stand",
+          "breite",
+          "laenge",
+          "gerettet"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "nummer": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Laufnummer für «Unbekannter Rettling».",
+            "format": "int32"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "stand": {
+            "type": "string",
+            "description": "Vermisst, StandortBekannt oder Gerettet."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Fundort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Fundort.",
+            "format": "double"
+          },
+          "gerettet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit der Rettung.",
+            "format": "date-time"
+          }
+        },
+        "description": "Rettling (RE-01)."
+      },
       "RichtlinieDto": {
         "required": [
           "minLaenge",
@@ -8530,6 +11916,40 @@
         },
         "description": "Benutzerrolle einer Organisation (BE-01)."
       },
+      "RolleImEinsatzDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe",
+          "leitung",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe."
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Leitungsrechte."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Wählbar."
+          }
+        },
+        "description": "Spezialrolle im Einsatz."
+      },
       "RollenZuweisenAnfrage": {
         "required": [
           "rollen"
@@ -8639,6 +12059,23 @@
           }
         },
         "description": "Angemeldetes Gerät (KO-08)."
+      },
+      "SpezialrolleAnfrage": {
+        "required": [
+          "spezialrolleId"
+        ],
+        "type": "object",
+        "properties": {
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Rolle.",
+            "format": "uuid"
+          }
+        },
+        "description": "Spezialrolle setzen (leer = keine)."
       },
       "SpezialrolleDto": {
         "required": [
@@ -8784,6 +12221,52 @@
         },
         "description": "Stand einer Person in einer Fähigkeit (AU-03)."
       },
+      "StandortAnfrage": {
+        "required": [
+          "breite",
+          "laenge",
+          "genauigkeit",
+          "manuell"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Breite (WGS84), leer = löschen.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Länge.",
+            "format": "double"
+          },
+          "genauigkeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Genauigkeit in Metern.",
+            "format": "double"
+          },
+          "manuell": {
+            "type": "boolean",
+            "description": "Von Hand gesetzt."
+          }
+        },
+        "description": "Eigener Standort (EK-01)."
+      },
       "SystemadministratorAnfrage": {
         "required": [
           "anmeldename",
@@ -8857,6 +12340,19 @@
           }
         },
         "description": "Angaben zum laufenden System, ohne Anmeldung abrufbar (heute Route `version`)."
+      },
+      "TestalarmAnfrage": {
+        "required": [
+          "stufe"
+        ],
+        "type": "object",
+        "properties": {
+          "stufe": {
+            "type": "string",
+            "description": "Kritisch, Hoch, Normal oder Leise."
+          }
+        },
+        "description": "Persönlicher Testalarm (EI-42)."
       },
       "TokenDto": {
         "required": [
@@ -9198,6 +12694,12 @@
     },
     {
       "name": "Einsatzkonfiguration"
+    },
+    {
+      "name": "Einsatz"
+    },
+    {
+      "name": "Push"
     },
     {
       "name": "Plattform-Administration"

@@ -1,0 +1,44 @@
+using Microsoft.Extensions.DependencyInjection;
+using Swiftwater.Einsaetze.Contracts;
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Einsaetze.Application;
+
+public static class EinsaetzeApplication
+{
+    /// <summary>Registriert die Anwendungsfälle des Moduls Einsätze.</summary>
+    public static IServiceCollection AddEinsaetzeApplication(this IServiceCollection services)
+    {
+        services.AddScoped<EinsatzDienst>();
+        services.AddScoped<IEinsatzVerzeichnis, EinsatzVerzeichnis>();
+        services.AddScoped<IHandler<EinsaetzeAbfrage, IReadOnlyList<EinsatzKurzDto>>, EinsaetzeAbfrageHandler>();
+        services.AddScoped<IHandler<AufgebotOptionenAbfrage, AufgebotOptionenDto>, AufgebotOptionenAbfrageHandler>();
+        services.AddScoped<IHandler<LageAbfrage, EinsatzLageDto>, LageAbfrageHandler>();
+        services.AddScoped<IHandler<EinsatzlogAbfrage, IReadOnlyList<EinsatzlogDto>>, EinsatzlogAbfrageHandler>();
+        services.AddScoped<IHandler<EinsatzStartenBefehl, EinsatzKurzDto>, EinsatzStartenHandler>();
+        services.AddScoped<IHandler<AnnehmenBefehl, Erledigt>, AnnehmenHandler>();
+        services.AddScoped<IHandler<AustretenBefehl, Erledigt>, AustretenHandler>();
+        services.AddScoped<IHandler<SpezialrolleSetzenBefehl, Erledigt>, SpezialrolleSetzenHandler>();
+        services.AddScoped<IHandler<EinsatzkraftEntfernenBefehl, Erledigt>, EinsatzkraftEntfernenHandler>();
+        services.AddScoped<IHandler<NachbietenBefehl, Erledigt>, NachbietenHandler>();
+        services.AddScoped<IHandler<BeitrittBefehl, Erledigt>, BeitrittHandler>();
+        services.AddScoped<IHandler<BeendenBefehl, Erledigt>, BeendenHandler>();
+        services.AddScoped<IHandler<StandortBefehl, Erledigt>, StandortHandler>();
+        services.AddScoped<IHandler<NachrichtSendenBefehl, NachrichtDto>, NachrichtSendenHandler>();
+        services.AddScoped<IHandler<GelesenBefehl, Erledigt>, GelesenHandler>();
+        services.AddScoped<RettlingHandler>();
+        services.AddScoped<IHandler<RettlingSpeichernBefehl, RettlingDto>>(sp => sp.GetRequiredService<RettlingHandler>());
+        services.AddScoped<IHandler<FundortBefehl, RettlingDto>>(sp => sp.GetRequiredService<RettlingHandler>());
+        services.AddScoped<IHandler<GerettetBefehl, RettlingDto>>(sp => sp.GetRequiredService<RettlingHandler>());
+        services.AddScoped<IHandler<RettlingEntfernenBefehl, Erledigt>>(sp => sp.GetRequiredService<RettlingHandler>());
+        services.AddScoped<ExterneHandler>();
+        services.AddScoped<IHandler<ExterneSpeichernBefehl, ExterneDto>>(sp => sp.GetRequiredService<ExterneHandler>());
+        services.AddScoped<IHandler<ExterneEntfernenBefehl, Erledigt>>(sp => sp.GetRequiredService<ExterneHandler>());
+        services.AddScoped<IHandler<TestalarmBefehl, Erledigt>, TestalarmHandler>();
+        services.AddScoped<PushGeraetHandler>();
+        services.AddScoped<IHandler<PushGeraetAnmeldenBefehl, Erledigt>>(sp => sp.GetRequiredService<PushGeraetHandler>());
+        services.AddScoped<IHandler<PushGeraetAbmeldenBefehl, Erledigt>>(sp => sp.GetRequiredService<PushGeraetHandler>());
+        services.AddScoped<IHandler<PushKonfigurationAbfrage, PushKonfigurationDto>, PushKonfigurationAbfrageHandler>();
+        return services;
+    }
+}

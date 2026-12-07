@@ -45,6 +45,14 @@ export const routes: Routes = [
           import('./features/organisation/uebersicht').then((m) => m.OrganisationUebersicht),
       },
       {
+        path: 'einsaetze',
+        loadComponent: () => import('./features/einsatz/einsaetze').then((m) => m.Einsaetze),
+      },
+      {
+        path: 'einsaetze/:id',
+        loadComponent: () => import('./features/einsatz/einsatz').then((m) => m.Einsatz),
+      },
+      {
         path: 'mitglieder',
         loadComponent: () => import('./features/organisation/mitglieder').then((m) => m.Mitglieder),
       },
