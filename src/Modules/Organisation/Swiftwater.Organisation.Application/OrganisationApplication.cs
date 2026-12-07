@@ -14,6 +14,7 @@ public static class OrganisationApplication
     public static IServiceCollection AddOrganisationApplication(this IServiceCollection services)
     {
         services.AddScoped<VerfuegbarkeitDienst>();
+        services.AddScoped<IGruppenVerzeichnis, GruppenVerzeichnis>();
 
         services.AddScoped<IHandler<GruppenAbfrage, IReadOnlyList<GruppeDto>>, GruppenAbfrageHandler>();
         services.AddScoped<IHandler<GruppeSpeichernBefehl, GruppeDto>, GruppeSpeichernHandler>();

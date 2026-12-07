@@ -94,3 +94,10 @@ public sealed class GruppeEntfernenHandler(IOrganisationSpeicher speicher, IAppl
         return Erledigt.Wert;
     }
 }
+
+/// <summary>Einsatzgruppen für andere Module.</summary>
+public sealed class GruppenVerzeichnis(IOrganisationSpeicher speicher) : IGruppenVerzeichnis
+{
+    public async Task<IReadOnlyList<GruppeDto>> GruppenAsync(CancellationToken ct) =>
+        [.. (await speicher.GruppenAsync(ct)).Select(g => g.AlsDto())];
+}
