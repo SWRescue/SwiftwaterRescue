@@ -7,8 +7,10 @@ using Swiftwater.Api.Anmeldung;
 using Swiftwater.Api.Endpunkte;
 using Swiftwater.Api.Fehlerbehandlung;
 using Swiftwater.Api.Mandanten;
+using Swiftwater.Api.Sicherheit;
 using Swiftwater.Identitaet.Infrastructure;
 using Swiftwater.Infrastructure;
+using Swiftwater.Organisation.Infrastructure;
 using Swiftwater.Plattform.Infrastructure;
 using Swiftwater.Plattform.Infrastructure.Persistenz;
 
@@ -19,6 +21,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddSwiftwaterInfrastruktur(builder.Configuration);
 builder.Services.AddPlattformModul();
 builder.Services.AddIdentitaetModul();
+builder.Services.AddOrganisationModul();
 builder.Services.AddSwiftwaterAnmeldung();
 
 // Aufzählungen als Text («Browser», «App»), nicht als Zahl: lesbarer und stabil gegen Umsortieren.
@@ -70,6 +73,12 @@ if (Assembly.GetEntryAssembly()?.GetName().Name == "GetDocument.Insider")
 
 var app = builder.Build();
 
+app.UseMiddleware<SicherheitsHeader>();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHsts();
+}
+
 app.UseExceptionHandler();
 app.UseStatusCodePages();
 
@@ -95,6 +104,7 @@ app.MapHealthChecks("/api/health/bereit", new HealthCheckOptions { Predicate = c
 app.MapPlattformEndpunkte();
 app.MapKontoEndpunkte();
 app.MapOrganisationEndpunkte();
+app.MapVerwaltungEndpunkte();
 app.MapPlattformVerwaltungEndpunkte();
 
 // Alles unter /api, das keine Route trifft, ist ein 404 als ProblemDetails, nie die Angular-Seite.

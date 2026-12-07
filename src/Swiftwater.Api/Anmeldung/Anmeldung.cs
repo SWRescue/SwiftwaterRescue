@@ -65,6 +65,12 @@ internal sealed class Pruefung(IServiceProvider dienste, IMandantKontext mandant
     public async Task HandleAsync(AuthorizationHandlerContext context)
     {
         var benutzer = context.User;
+        // Ohne gültige Sitzung (z. B. abgemeldet oder deaktiviert) nichts prüfen: Die Anmeldung antwortet mit 401.
+        if (benutzer.Identity?.IsAuthenticated != true)
+        {
+            return;
+        }
+
         var ct = (context.Resource as HttpContext)?.RequestAborted ?? CancellationToken.None;
         foreach (var anforderung in context.PendingRequirements.ToList())
         {

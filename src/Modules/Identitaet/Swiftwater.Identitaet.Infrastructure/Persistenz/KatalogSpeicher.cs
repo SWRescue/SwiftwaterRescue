@@ -82,5 +82,7 @@ internal sealed class KatalogSpeicher(IdentitaetDbContext db) : IKatalogSpeicher
 
     public void Hinzufuegen(Einmaltoken token) => db.Einmaltokens.Add(token);
 
+    public void Entfernen(Konto konto) => db.Konten.Remove(konto);
+
     public Task SpeichernAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
 }

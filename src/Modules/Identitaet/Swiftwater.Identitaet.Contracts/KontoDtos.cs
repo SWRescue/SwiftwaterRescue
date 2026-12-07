@@ -45,6 +45,9 @@ public sealed record AnmeldungDto(TokenDto? Token, string? ZweiFaktorVorgang);
 /// <param name="ZweiFaktorAktiv">Ob die Zwei-Faktor-Anmeldung eingerichtet ist.</param>
 /// <param name="IstPlattformAdministrator">Darf Organisationen verwalten.</param>
 /// <param name="Organisationen">Aktive Mitgliedschaften und offene Einladungen.</param>
+/// <param name="Sprache">Gewählte Sprache (ML-02); leer = automatisch.</param>
+/// <param name="Geschwindigkeit">Einheit der Geschwindigkeiten (KO-09): ms, kmh, beide; leer = Vorgabe der Organisation.</param>
+/// <param name="Profilbild">Profilbild als Data-URL.</param>
 public sealed record IchDto(
     Guid Id,
     string Anmeldename,
@@ -53,14 +56,39 @@ public sealed record IchDto(
     bool PasswortWechselNoetig,
     bool ZweiFaktorAktiv,
     bool IstPlattformAdministrator,
-    IReadOnlyList<MeineOrganisationDto> Organisationen);
+    IReadOnlyList<MeineOrganisationDto> Organisationen,
+    string? Sprache,
+    string? Geschwindigkeit,
+    string? Profilbild);
+
+/// <summary>Persönliche Angaben und Einstellungen ändern (KO-04).</summary>
+/// <param name="Name">Angezeigter Name.</param>
+/// <param name="Email">E-Mail-Adresse (optional).</param>
+/// <param name="Sprache">de, en, fr, it; leer = automatisch (ML-02).</param>
+/// <param name="Geschwindigkeit">ms, kmh, beide; leer = Vorgabe der Organisation (KO-09).</param>
+public sealed record ProfilAnfrage(string Name, string? Email, string? Sprache, string? Geschwindigkeit);
+
+/// <summary>Profilbild setzen oder entfernen (KO-11).</summary>
+/// <param name="Bild">PNG, JPEG, WebP oder GIF als Data-URL, höchstens 100 000 Zeichen; leer = entfernen.</param>
+public sealed record ProfilbildAnfrage(string? Bild);
+
+/// <summary>Angemeldetes Gerät (KO-08).</summary>
+/// <param name="Id">Kennung der Sitzung.</param>
+/// <param name="Art">Browser oder App.</param>
+/// <param name="Geraet">Bezeichnung des Geräts.</param>
+/// <param name="AppVersion">Version der App.</param>
+/// <param name="ErstelltAm">Anmeldung.</param>
+/// <param name="ZuletztVerwendetAm">Zuletzt verwendet.</param>
+/// <param name="Aktuell">Die Sitzung dieser Anfrage.</param>
+public sealed record SitzungDto(Guid Id, GeraeteartDto Art, string? Geraet, string? AppVersion, DateTimeOffset ErstelltAm, DateTimeOffset ZuletztVerwendetAm, bool Aktuell);
 
 /// <summary>Eine Organisation des angemeldeten Kontos.</summary>
+/// <param name="Id">Kennung des Mandanten (für Abwesenheiten in ausgewählten Organisationen).</param>
 /// <param name="Kennung">Kennung in Adressen.</param>
 /// <param name="Name">Name der Organisation.</param>
 /// <param name="Eingeladen">Einladung, die noch angenommen werden muss.</param>
 /// <param name="ZweiFaktorNoetig">Die Organisation verlangt die Zwei-Faktor-Anmeldung, sie ist aber nicht eingerichtet.</param>
-public sealed record MeineOrganisationDto(string Kennung, string Name, bool Eingeladen, bool ZweiFaktorNoetig);
+public sealed record MeineOrganisationDto(Guid Id, string Kennung, string Name, bool Eingeladen, bool ZweiFaktorNoetig);
 
 /// <summary>Rechte des angemeldeten Kontos in einer Organisation; die Oberfläche blendet danach aus (BE-08).</summary>
 /// <param name="Kennung">Kennung der Organisation.</param>

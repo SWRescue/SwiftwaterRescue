@@ -210,6 +210,25 @@ public sealed class ZweiFaktorZuruecksetzenHandler(
 
 internal static class Mitglied
 {
+    /// <summary>Ob das Konto die letzte aktive Person mit der Rolle Systemadministrator ist (BE-03).</summary>
+    public static async Task<bool> LetzterAdminAsync(IKatalogSpeicher katalog, IRollenSpeicher rollen, IMandantKontext mandant, KontoId kontoId, CancellationToken ct)
+    {
+        var admin = (await rollen.RollenAsync(ct)).FirstOrDefault(r => r.IstSystemadministrator);
+        if (admin is null)
+        {
+            return false;
+        }
+
+        var zuweisungen = await rollen.ZuweisungenAsync(ct);
+        if (!zuweisungen.Any(z => z.RolleId == admin.Id && z.KontoId == kontoId))
+        {
+            return false;
+        }
+
+        var aktive = (await katalog.MitgliedschaftenImMandantAsync(mandant.MandantId, ct)).Where(m => m.IstAktiv).Select(m => m.KontoId).ToHashSet();
+        return !zuweisungen.Any(z => z.RolleId == admin.Id && z.KontoId != kontoId && aktive.Contains(z.KontoId));
+    }
+
     public static readonly Fehler NichtGefunden = Fehler.NichtGefunden("mitglied.nicht_gefunden", "Diese Person gehört nicht zur Organisation.");
 
     public static MitgliedDto AlsDto(Konto konto, Mitgliedschaft mitgliedschaft, IEnumerable<Rollenzuweisung> zuweisungen) => new(
@@ -221,7 +240,9 @@ internal static class Mitglied
         [.. zuweisungen.Where(z => z.KontoId == konto.Id).Select(z => z.RolleId)],
         konto.PasswortWechselNoetig,
         konto.ZweiFaktorAktiv,
-        konto.LetzteAnmeldungAm);
+        konto.LetzteAnmeldungAm,
+        mitgliedschaft.Status == MitgliedschaftStatus.Deaktiviert,
+        konto.Profilbild);
 
     /// <summary>Alle Rollen gibt es, der Systemadministrator nur durch einen Systemadministrator, sonst Rechte im eigenen Rahmen.</summary>
     public static Result RollenPruefen(Berechtigung akteur, IReadOnlyList<Guid>? gewuenscht, IReadOnlyList<Benutzerrolle> gefunden)

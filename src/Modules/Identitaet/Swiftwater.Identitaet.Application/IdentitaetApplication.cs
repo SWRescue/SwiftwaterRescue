@@ -16,6 +16,7 @@ public static class IdentitaetApplication
         services.AddScoped<KontoAnlage>();
         services.AddScoped<BerechtigungenDienst>();
         services.AddScoped<IBerechtigungen>(sp => sp.GetRequiredService<BerechtigungenDienst>());
+        services.AddScoped<IMitgliederVerzeichnis, MitgliederVerzeichnis>();
 
         services.AddScoped<IHandler<AnmeldenBefehl, AnmeldungDto>, AnmeldenHandler>();
         services.AddScoped<IHandler<ZweiFaktorAnmeldenBefehl, TokenDto>, ZweiFaktorAnmeldenHandler>();
@@ -30,6 +31,10 @@ public static class IdentitaetApplication
         services.AddScoped<IHandler<ZweiFaktorEinrichtenBefehl, ZweiFaktorSchluesselDto>, ZweiFaktorEinrichtenHandler>();
         services.AddScoped<IHandler<ZweiFaktorBestaetigenBefehl, WiederherstellungscodesDto>, ZweiFaktorBestaetigenHandler>();
         services.AddScoped<IHandler<ZweiFaktorAendernBefehl, WiederherstellungscodesDto>, ZweiFaktorAendernHandler>();
+        services.AddScoped<IHandler<ProfilAendernBefehl, Erledigt>, ProfilAendernHandler>();
+        services.AddScoped<IHandler<ProfilbildBefehl, Erledigt>, ProfilbildHandler>();
+        services.AddScoped<IHandler<SitzungenAbfrage, IReadOnlyList<SitzungDto>>, SitzungenAbfrageHandler>();
+        services.AddScoped<IHandler<SitzungBeendenBefehl, Erledigt>, SitzungBeendenHandler>();
 
         services.AddScoped<IHandler<MeineRechteAbfrage, MeineRechteDto>, MeineRechteAbfrageHandler>();
         services.AddScoped<IHandler<RollenAbfrage, IReadOnlyList<RolleDto>>, RollenAbfrageHandler>();
@@ -43,6 +48,8 @@ public static class IdentitaetApplication
         services.AddScoped<IHandler<RichtlinieAbfrage, RichtlinieDto>, RichtlinieAbfrageHandler>();
         services.AddScoped<IHandler<RichtlinieSpeichernBefehl, RichtlinieDto>, RichtlinieSpeichernHandler>();
         services.AddScoped<IHandler<SystemadministratorEinsetzenBefehl, MitgliedDto>, SystemadministratorEinsetzenHandler>();
+        services.AddScoped<IHandler<MitgliedAktivSetzenBefehl, Erledigt>, MitgliedAktivSetzenHandler>();
+        services.AddScoped<IHandler<MitgliedEntfernenBefehl, MitgliedEntferntDto>, MitgliedEntfernenHandler>();
         return services;
     }
 }

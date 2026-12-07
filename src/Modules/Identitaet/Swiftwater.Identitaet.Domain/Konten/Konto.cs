@@ -97,6 +97,51 @@ public sealed class Konto : Entity<KontoId>
         return angaben.IstErfolg ? konto : angaben.Fehler;
     }
 
+    /// <summary>Gewählte Sprache (ML-02): de, en, fr, it; leer = automatisch (Gerät, sonst Vorgabe der Organisation).</summary>
+    public string? Sprache { get; private set; }
+
+    /// <summary>Einheit der Geschwindigkeiten (KO-09): ms, kmh, beide; leer = Vorgabe der Organisation.</summary>
+    public string? Geschwindigkeit { get; private set; }
+
+    /// <summary>Profilbild als Data-URL (KO-11), höchstens <see cref="Profilbild.MaxLaenge"/> Zeichen.</summary>
+    public string? Profilbild { get; private set; }
+
+    public static readonly IReadOnlyList<string> Sprachen = ["de", "en", "fr", "it"];
+    public static readonly IReadOnlyList<string> Einheiten = ["ms", "kmh", "beide"];
+
+    /// <summary>Persönliche Einstellungen (KO-04, KO-09, ML-02).</summary>
+    public Result EinstellungenAendern(string? sprache, string? geschwindigkeit)
+    {
+        var s = string.IsNullOrWhiteSpace(sprache) ? null : sprache.Trim().ToLowerInvariant();
+        if (s is not null && !Sprachen.Contains(s))
+        {
+            return Fehler.Validierung("sprache.unbekannt", $"Die Sprache «{sprache}» wird nicht unterstützt.");
+        }
+
+        var g = string.IsNullOrWhiteSpace(geschwindigkeit) ? null : geschwindigkeit.Trim();
+        if (g is not null && !Einheiten.Contains(g))
+        {
+            return Fehler.Validierung("einstellungen.einheit_ungueltig", "Einheit «ms», «kmh» oder «beide».");
+        }
+
+        Sprache = s;
+        Geschwindigkeit = g;
+        return Result.Erfolg();
+    }
+
+    /// <summary>Profilbild setzen oder entfernen (KO-11): nur PNG, JPEG, WebP oder GIF als Data-URL.</summary>
+    public Result ProfilbildSetzen(string? dataUrl)
+    {
+        var geprueft = Konten.Profilbild.Pruefen(dataUrl);
+        if (!geprueft.IstErfolg)
+        {
+            return geprueft.Fehler;
+        }
+
+        Profilbild = geprueft.Wert;
+        return Result.Erfolg();
+    }
+
     public static string Normalisieren(string wert) => wert.Trim().ToUpperInvariant();
 
     public Result AngabenAendern(string? name, string? email)

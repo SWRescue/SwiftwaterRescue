@@ -25,6 +25,9 @@ public interface IKatalogSpeicher
 
     void Hinzufuegen(Konto konto);
 
+    /// <summary>Konto löschen, samt Sitzungen, Mitgliedschaften und Einmaltokens (BE-07).</summary>
+    void Entfernen(Konto konto);
+
     Task<Sitzung?> SitzungAsync(Guid id, CancellationToken ct);
 
     /// <summary>Sitzung mit diesem aktuellen oder eben ersetzten Erneuerungstoken.</summary>

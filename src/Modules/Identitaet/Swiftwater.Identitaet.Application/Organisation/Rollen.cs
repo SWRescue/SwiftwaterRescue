@@ -63,6 +63,7 @@ public sealed class RolleSpeichernHandler(IRollenSpeicher speicher, IBerechtigun
             }
 
             rolle = vorhanden;
+            rolle.AufgebotSetzen(anfrage.Daten.AlleGruppenAufbieten, anfrage.Daten.AufbietbareGruppen ?? []);
         }
         else
         {
@@ -73,6 +74,7 @@ public sealed class RolleSpeichernHandler(IRollenSpeicher speicher, IBerechtigun
             }
 
             rolle = angelegt.Wert;
+            rolle.AufgebotSetzen(anfrage.Daten.AlleGruppenAufbieten, anfrage.Daten.AufbietbareGruppen ?? []);
             speicher.Hinzufuegen(rolle);
         }
 
@@ -134,5 +136,7 @@ internal static class RolleAbbildung
         [.. rolle.WirksameRechte(Rechtekatalog.Schluessel).Order(StringComparer.Ordinal)],
         rolle.IstSystemadministrator,
         rolle.Vorausgewaehlt,
-        anzahl);
+        anzahl,
+        rolle.AlleGruppenAufbieten,
+        rolle.AufbietbareGruppen);
 }

@@ -461,6 +461,223 @@
         }
       }
     },
+    "/api/konto/profil": {
+      "put": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Name, E-Mail, Sprache und Einheit der Geschwindigkeiten ändern (KO-04, KO-09, ML-02).",
+        "operationId": "ProfilAendern",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/profilbild": {
+      "put": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Profilbild setzen (PNG, JPEG, WebP oder GIF als Data-URL) oder mit leerem Bild entfernen (KO-11).",
+        "operationId": "ProfilbildSetzen",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilbildAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/sitzungen": {
+      "get": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Angemeldete Browser und Apps des eigenen Kontos (KO-08).",
+        "operationId": "SitzungenAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SitzungDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/konto/sitzungen/{id}": {
+      "delete": {
+        "tags": [
+          "Konto"
+        ],
+        "summary": "Ein angemeldetes Gerät abmelden (KO-08).",
+        "operationId": "SitzungBeenden",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/konto/rechte": {
       "get": {
         "tags": [
@@ -1506,6 +1723,286 @@
         }
       }
     },
+    "/api/t/{mandant}/mitglieder/{kontoId}/deaktivieren": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Person deaktivieren (BE-06): kein Zugriff mehr auf die Organisation, Daten bleiben.",
+        "operationId": "MitgliedDeaktivieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mitglieder/{kontoId}/reaktivieren": {
+      "post": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Deaktivierte Person wieder aktivieren (BE-06).",
+        "operationId": "MitgliedReaktivieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mitglieder/{kontoId}": {
+      "delete": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Person löschen (BE-07): Einladungen und Konten ohne Anmeldung, alle übrigen nur mit «Endgültig löschen» (BE-13).",
+        "operationId": "MitgliedEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MitgliedEntferntDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Namen und Status aller Personen der Organisation, für Auswahllisten und Farbpunkte.",
+        "operationId": "PersonenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/MitgliedKurz"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/richtlinie": {
       "get": {
         "tags": [
@@ -1639,6 +2136,2481 @@
               "application/problem+json": {
                 "schema": {
                   "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gruppen": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Einsatzgruppen mit Farbe und Mitgliedern (EI-13).",
+        "operationId": "GruppenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GruppeDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Neue Einsatzgruppe; ohne Farbe erhält sie eine noch nicht verwendete.",
+        "operationId": "GruppeAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GruppeSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GruppeDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gruppen/{id}": {
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Einsatzgruppe ändern, deaktivieren oder reaktivieren.",
+        "operationId": "GruppeAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GruppeSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GruppeDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Einsatzgruppe löschen.",
+        "operationId": "GruppeEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/verfuegbarkeit": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Eigener Stand der Einsatzfähigkeit, Abwesenheiten und Regeln (EI-19, EI-38).",
+        "operationId": "MeineVerfuegbarkeitAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeineVerfuegbarkeitDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/abwesenheiten": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Sich abwesend melden oder die Einsatzfähigkeit aussetzen, in allen oder gewählten Organisationen.",
+        "operationId": "MeineAbwesenheitErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbwesenheitSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbwesenheitDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/abwesenheiten/{id}": {
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Eigene Abwesenheit ändern.",
+        "operationId": "MeineAbwesenheitAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbwesenheitSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbwesenheitDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/abwesenheiten/{id}/beenden": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Eigene Abwesenheit jetzt beenden; eine künftige wird gelöscht.",
+        "operationId": "MeineAbwesenheitBeenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/regeln": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Regelmässige Einsatzzeit erfassen (EI-38), höchstens 20.",
+        "operationId": "MeineRegelErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegelSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegelDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/regeln/{id}": {
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Eigene Regel ändern.",
+        "operationId": "MeineRegelAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegelSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegelDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Eigene Regel entfernen.",
+        "operationId": "MeineRegelEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/kalender": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Terminliche Angaben (EI-40): eigene Abwesenheiten, Einsatzzeiten und ablaufende Ausbildungen; mit alle=true und Recht alle Abwesenheiten.",
+        "operationId": "KalenderAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "von",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "bis",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "alle",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KalenderEintragDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verfuegbarkeit": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Stand, Abwesenheiten und Regeln aller Personen (EI-20, EI-39).",
+        "operationId": "VerfuegbarkeitAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerfuegbarkeitDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen/{kontoId}/abwesenheiten": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Abwesenheit einer Person erfassen; gilt nur in dieser Organisation (EI-20).",
+        "operationId": "AbwesenheitErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbwesenheitSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbwesenheitDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen/{kontoId}/abwesenheiten/{id}": {
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Abwesenheit ändern; nur solche, die ausschliesslich in dieser Organisation gelten.",
+        "operationId": "AbwesenheitAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbwesenheitSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbwesenheitDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen/{kontoId}/abwesenheiten/{id}/beenden": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Abwesenheit beenden bzw. eine künftige löschen.",
+        "operationId": "AbwesenheitBeenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen/{kontoId}/regeln": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Regel einer Person erfassen; gilt nur in dieser Organisation (EI-39).",
+        "operationId": "RegelErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegelSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegelDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen/{kontoId}/regeln/{id}": {
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Regel ändern; nur solche, die ausschliesslich in dieser Organisation gelten.",
+        "operationId": "RegelAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegelSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RegelDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Regel einer Person entfernen.",
+        "operationId": "RegelEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/ausbildung": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Eigene Ausbildungen mit Stand je Fähigkeit (AU-04).",
+        "operationId": "MeineAusbildungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeineAusbildungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Eigene Ausbildung erfassen, sofern die Fähigkeit das erlaubt (AU-02).",
+        "operationId": "MeineAusbildungErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AusbildungErfassenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AusbildungDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/ausbildung/{id}": {
+      "delete": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Selbst erfasste Ausbildung entfernen (AU-02).",
+        "operationId": "MeineAusbildungEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/faehigkeiten": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Katalog der Fähigkeiten (AU-01).",
+        "operationId": "FaehigkeitenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FaehigkeitDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Neue Fähigkeit.",
+        "operationId": "FaehigkeitAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaehigkeitSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaehigkeitDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/faehigkeiten/{id}": {
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Fähigkeit ändern, deaktivieren oder reaktivieren.",
+        "operationId": "FaehigkeitAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FaehigkeitSpeichernAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaehigkeitDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Fähigkeit löschen; mit erfassten Ausbildungen deaktiviert, ausser mit «Endgültig löschen» (BE-13).",
+        "operationId": "FaehigkeitEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntferntDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ausbildung": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Übersicht Personen × Fähigkeiten mit Stand (AU-05).",
+        "operationId": "AusbildungUebersichtAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AusbildungUebersichtDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen/{kontoId}/ausbildung": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Ausbildung einer Person erfassen (AU-02).",
+        "operationId": "AusbildungErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AusbildungErfassenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AusbildungDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/personen/{kontoId}/ausbildung/{id}": {
+      "delete": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Ausbildung einer Person entfernen (AU-02).",
+        "operationId": "AusbildungEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einstellungen": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Vorgabesprache, Einheit der Geschwindigkeiten und Frist des Applikationslogs.",
+        "operationId": "EinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Einstellungen speichern (ML-03, KO-09, VW-07).",
+        "operationId": "EinstellungenSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinstellungenDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/applog": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Applikationslog, neuste zuerst, je 200 Einträge (VW-06).",
+        "operationId": "ApplogAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vor",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int64"
+            }
+          },
+          {
+            "name": "stufe",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "suche",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApplogDto"
                 }
               }
             }
@@ -1934,6 +4906,116 @@
   },
   "components": {
     "schemas": {
+      "AbwesenheitDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "art",
+          "von",
+          "bis",
+          "bemerkung",
+          "mandanten",
+          "aenderbar"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "art": {
+            "type": "string",
+            "description": "«abwesend» oder «ausgesetzt»."
+          },
+          "von": {
+            "type": "string",
+            "description": "Beginn.",
+            "format": "date-time"
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende; leer = bis auf Weiteres.",
+            "format": "date-time"
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung."
+          },
+          "mandanten": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Organisationen, in denen sie gilt; leer = alle."
+          },
+          "aenderbar": {
+            "type": "boolean",
+            "description": "Ob das angemeldete Konto sie ändern darf (eigene, oder nur hier geltende mit Recht)."
+          }
+        },
+        "description": "Abwesenheit (EI-19)."
+      },
+      "AbwesenheitSpeichernAnfrage": {
+        "required": [
+          "art",
+          "von",
+          "bis",
+          "bemerkung",
+          "mandanten"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "«abwesend» oder «ausgesetzt»."
+          },
+          "von": {
+            "type": "string",
+            "description": "Beginn.",
+            "format": "date-time"
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende; leer = bis auf Weiteres.",
+            "format": "date-time"
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung, höchstens 500 Zeichen."
+          },
+          "mandanten": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Nur für die eigenen: Organisationen, in denen sie gilt (leer = alle). Die Verwaltung erfasst immer nur für die eigene Organisation."
+          }
+        },
+        "description": "Abwesenheit erfassen oder ändern."
+      },
       "AnmeldenAnfrage": {
         "required": [
           "anmeldename",
@@ -2001,6 +5083,207 @@
         },
         "description": "Ergebnis des ersten Anmeldeschritts: Token oder Aufforderung zum zweiten Faktor."
       },
+      "ApplogDto": {
+        "required": [
+          "eintraege",
+          "weitere"
+        ],
+        "type": "object",
+        "properties": {
+          "eintraege": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LogeintragDto"
+            },
+            "description": "Einträge, neuste zuerst."
+          },
+          "weitere": {
+            "type": "boolean",
+            "description": "Ob ältere Einträge folgen (mit `vor` = kleinste Id abrufen)."
+          }
+        },
+        "description": "Seite des Applikationslogs."
+      },
+      "AusbildungDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "faehigkeitId",
+          "datum",
+          "bemerkung",
+          "selbstErfasst",
+          "erfasstAm"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "faehigkeitId": {
+            "type": "string",
+            "description": "Fähigkeit.",
+            "format": "uuid"
+          },
+          "datum": {
+            "type": "string",
+            "description": "Datum der Ausbildung.",
+            "format": "date"
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung."
+          },
+          "selbstErfasst": {
+            "type": "boolean",
+            "description": "Von der Person selbst erfasst."
+          },
+          "erfasstAm": {
+            "type": "string",
+            "description": "Zeitpunkt der Erfassung.",
+            "format": "date-time"
+          }
+        },
+        "description": "Erfasste Ausbildung (AU-02)."
+      },
+      "AusbildungErfassenAnfrage": {
+        "required": [
+          "faehigkeitId",
+          "datum",
+          "bemerkung"
+        ],
+        "type": "object",
+        "properties": {
+          "faehigkeitId": {
+            "type": "string",
+            "description": "Fähigkeit.",
+            "format": "uuid"
+          },
+          "datum": {
+            "type": "string",
+            "description": "Datum der Ausbildung oder Auffrischung.",
+            "format": "date"
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung, höchstens 500 Zeichen."
+          }
+        },
+        "description": "Ausbildung erfassen."
+      },
+      "AusbildungUebersichtDto": {
+        "required": [
+          "faehigkeiten",
+          "personen"
+        ],
+        "type": "object",
+        "properties": {
+          "faehigkeiten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaehigkeitDto"
+            },
+            "description": "Alle Fähigkeiten."
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonAusbildungDto"
+            },
+            "description": "Aktive Personen mit Stand und Einträgen."
+          }
+        },
+        "description": "Übersicht Personen × Fähigkeiten (AU-05)."
+      },
+      "EinsatzfaehigkeitDto": {
+        "required": [
+          "kontoId",
+          "einsatzfaehig",
+          "grund",
+          "bis"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "einsatzfaehig": {
+            "type": "boolean",
+            "description": "Wird alarmiert und kann aufgeboten werden."
+          },
+          "grund": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "«abwesend», «ausgesetzt», «regel_ausgesetzt» oder «ausserhalb_einsatzzeit»."
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bis wann (höchstens eine Woche voraus berechnet); leer = bis auf Weiteres.",
+            "format": "date-time"
+          }
+        },
+        "description": "Stand der Einsatzfähigkeit einer Person in dieser Organisation."
+      },
+      "EinstellungenDto": {
+        "required": [
+          "vorgabesprache",
+          "geschwindigkeit",
+          "applogFristTage"
+        ],
+        "type": "object",
+        "properties": {
+          "vorgabesprache": {
+            "type": "string",
+            "description": "Vorgabesprache (ML-03): de, en, fr oder it."
+          },
+          "geschwindigkeit": {
+            "type": "string",
+            "description": "Standard der Geschwindigkeiten (KO-09): «ms», «kmh» oder «beide»."
+          },
+          "applogFristTage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Aufbewahrung des Applikationslogs in Tagen, 1–365 (VW-07).",
+            "format": "int32"
+          }
+        },
+        "description": "Allgemeine Einstellungen der Organisation."
+      },
+      "EntferntDto": {
+        "required": [
+          "ergebnis"
+        ],
+        "type": "object",
+        "properties": {
+          "ergebnis": {
+            "type": "string",
+            "description": "«geloescht» oder «deaktiviert»."
+          }
+        },
+        "description": "Ergebnis des Entfernens: gelöscht oder, weil noch Daten daran hängen, deaktiviert."
+      },
       "ErneuernAnfrage": {
         "required": [
           "erneuerungstoken"
@@ -2014,12 +5297,311 @@
         },
         "description": "Neuer Zugriffstoken mit dem Erneuerungstoken der Sitzung."
       },
+      "FaehigkeitDto": {
+        "required": [
+          "id",
+          "name",
+          "kategorie",
+          "beschreibung",
+          "reihenfolge",
+          "gueltigkeit",
+          "gueltigkeitWert",
+          "vorwarnungTage",
+          "giltFuerGruppen",
+          "pflicht",
+          "pflichtGruppen",
+          "selbstErfassbar",
+          "aktiv",
+          "anzahlEintraege"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "kategorie": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kategorie."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Sortierung.",
+            "format": "int32"
+          },
+          "gueltigkeit": {
+            "type": "string",
+            "description": "«unbegrenzt», «monate» oder «jahresende»."
+          },
+          "gueltigkeitWert": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Monate bzw. Folgejahre.",
+            "format": "int32"
+          },
+          "vorwarnungTage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Vorwarnung in Tagen.",
+            "format": "int32"
+          },
+          "giltFuerGruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Gilt nur für diese Gruppen; leer = alle."
+          },
+          "pflicht": {
+            "type": "string",
+            "description": "«nein», «alle» oder «gruppen»."
+          },
+          "pflichtGruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Pflicht für diese Gruppen."
+          },
+          "selbstErfassbar": {
+            "type": "boolean",
+            "description": "Personen erfassen ihre eigenen."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv oder deaktiviert."
+          },
+          "anzahlEintraege": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Erfasste Ausbildungen.",
+            "format": "int32"
+          }
+        },
+        "description": "Fähigkeit im Katalog (AU-01)."
+      },
+      "FaehigkeitSpeichernAnfrage": {
+        "required": [
+          "name",
+          "kategorie",
+          "beschreibung",
+          "reihenfolge",
+          "gueltigkeit",
+          "gueltigkeitWert",
+          "vorwarnungTage",
+          "giltFuerGruppen",
+          "pflicht",
+          "pflichtGruppen",
+          "selbstErfassbar",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "kategorie": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kategorie."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Sortierung.",
+            "format": "int32"
+          },
+          "gueltigkeit": {
+            "type": "string",
+            "description": "«unbegrenzt», «monate» oder «jahresende»."
+          },
+          "gueltigkeitWert": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Monate (1–240) bzw. Folgejahre (0–20).",
+            "format": "int32"
+          },
+          "vorwarnungTage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Vorwarnung 0–365 Tage.",
+            "format": "int32"
+          },
+          "giltFuerGruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Gilt nur für diese Gruppen; leer = alle."
+          },
+          "pflicht": {
+            "type": "string",
+            "description": "«nein», «alle» oder «gruppen»."
+          },
+          "pflichtGruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Pflicht für diese Gruppen."
+          },
+          "selbstErfassbar": {
+            "type": "boolean",
+            "description": "Personen erfassen ihre eigenen."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Fähigkeit anlegen oder ändern."
+      },
       "GeraeteartDto": {
         "enum": [
           "Browser",
           "App"
         ],
         "description": "Art des Geräts einer Anmeldung: Browser verfallen nach 90, Apps nach 180 Tagen ohne Verwendung (KO-13)."
+      },
+      "GruppeDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe",
+          "farbeBeimNamen",
+          "aktiv",
+          "mitglieder"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe als #rrggbb."
+          },
+          "farbeBeimNamen": {
+            "type": "boolean",
+            "description": "Farbpunkt beim Namen der Mitglieder in der Verwaltung (EI-24)."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv oder deaktiviert."
+          },
+          "mitglieder": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Konten der Mitglieder."
+          }
+        },
+        "description": "Einsatzgruppe (EI-13)."
+      },
+      "GruppeSpeichernAnfrage": {
+        "required": [
+          "name",
+          "farbe",
+          "farbeBeimNamen",
+          "aktiv",
+          "mitglieder"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name, höchstens 100 Zeichen."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe als #rrggbb; leer = eine noch nicht verwendete Farbe."
+          },
+          "farbeBeimNamen": {
+            "type": "boolean",
+            "description": "Farbpunkt beim Namen (Standard an)."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv (beim Anlegen immer)."
+          },
+          "mitglieder": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Konten der Mitglieder; nur Personen der Organisation."
+          }
+        },
+        "description": "Einsatzgruppe anlegen oder ändern."
       },
       "IchDto": {
         "required": [
@@ -2030,7 +5612,10 @@
           "passwortWechselNoetig",
           "zweiFaktorAktiv",
           "istPlattformAdministrator",
-          "organisationen"
+          "organisationen",
+          "sprache",
+          "geschwindigkeit",
+          "profilbild"
         ],
         "type": "object",
         "properties": {
@@ -2072,9 +5657,141 @@
               "$ref": "#/components/schemas/MeineOrganisationDto"
             },
             "description": "Aktive Mitgliedschaften und offene Einladungen."
+          },
+          "sprache": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gewählte Sprache (ML-02); leer = automatisch."
+          },
+          "geschwindigkeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einheit der Geschwindigkeiten (KO-09): ms, kmh, beide; leer = Vorgabe der Organisation."
+          },
+          "profilbild": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Profilbild als Data-URL."
           }
         },
         "description": "Das angemeldete Konto mit seinen Organisationen."
+      },
+      "KalenderEintragDto": {
+        "required": [
+          "art",
+          "kontoId",
+          "von",
+          "bis",
+          "text",
+          "bemerkung",
+          "stand"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "«abwesenheit», «regel» oder «ausbildung»."
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "von": {
+            "type": "string",
+            "description": "Beginn.",
+            "format": "date-time"
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende; leer = bis auf Weiteres bzw. ein Zeitpunkt.",
+            "format": "date-time"
+          },
+          "text": {
+            "type": "string",
+            "description": "Art der Abwesenheit, Name der Fähigkeit oder Regel."
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung."
+          },
+          "stand": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bei Ausbildungen: Stand am Ablauftag."
+          }
+        },
+        "description": "Eintrag im Kalender (EI-40)."
+      },
+      "LogeintragDto": {
+        "required": [
+          "id",
+          "zeit",
+          "stufe",
+          "bereich",
+          "text",
+          "kontoId",
+          "person"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Laufnummer.",
+            "format": "int64"
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          },
+          "stufe": {
+            "type": "string",
+            "description": "«info», «warnung» oder «fehler»."
+          },
+          "bereich": {
+            "type": "string",
+            "description": "Bereich, z. B. «anmeldung»."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text."
+          },
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Auslösendes Konto.",
+            "format": "uuid"
+          },
+          "person": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name des Kontos, sofern bekannt."
+          }
+        },
+        "description": "Eintrag im Applikationslog (VW-06)."
       },
       "MandantAendernAnfrage": {
         "required": [
@@ -2170,8 +5887,30 @@
         },
         "description": "Öffentliche Angaben eines Mandanten, z. B. für die Anmeldeseite; ohne Anmeldung abrufbar."
       },
+      "MeineAusbildungDto": {
+        "required": [
+          "faehigkeiten",
+          "person"
+        ],
+        "type": "object",
+        "properties": {
+          "faehigkeiten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaehigkeitDto"
+            },
+            "description": "Aktive Fähigkeiten, die für die Person gelten."
+          },
+          "person": {
+            "description": "Stand und Einträge.",
+            "$ref": "#/components/schemas/PersonAusbildungDto"
+          }
+        },
+        "description": "Eigene Ausbildungen mit den Fähigkeiten."
+      },
       "MeineOrganisationDto": {
         "required": [
+          "id",
           "kennung",
           "name",
           "eingeladen",
@@ -2179,6 +5918,11 @@
         ],
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung des Mandanten (für Abwesenheiten in ausgewählten Organisationen).",
+            "format": "uuid"
+          },
           "kennung": {
             "type": "string",
             "description": "Kennung in Adressen."
@@ -2228,6 +5972,35 @@
           }
         },
         "description": "Rechte des angemeldeten Kontos in einer Organisation; die Oberfläche blendet danach aus (BE-08)."
+      },
+      "MeineVerfuegbarkeitDto": {
+        "required": [
+          "stand",
+          "abwesenheiten",
+          "regeln"
+        ],
+        "type": "object",
+        "properties": {
+          "stand": {
+            "description": "Stand in dieser Organisation.",
+            "$ref": "#/components/schemas/EinsatzfaehigkeitDto"
+          },
+          "abwesenheiten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbwesenheitDto"
+            },
+            "description": "Laufende und künftige Abwesenheiten."
+          },
+          "regeln": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegelDto"
+            },
+            "description": "Regelmässige Einsatzzeiten."
+          }
+        },
+        "description": "Eigene Verfügbarkeit: Stand, Abwesenheiten und Regeln."
       },
       "MitgliedAufnehmenAnfrage": {
         "required": [
@@ -2288,7 +6061,9 @@
           "rollen",
           "passwortWechselNoetig",
           "zweiFaktorAktiv",
-          "letzteAnmeldungAm"
+          "letzteAnmeldungAm",
+          "deaktiviert",
+          "profilbild"
         ],
         "type": "object",
         "properties": {
@@ -2339,9 +6114,70 @@
             ],
             "description": "Letzte Anmeldung (UTC).",
             "format": "date-time"
+          },
+          "deaktiviert": {
+            "type": "boolean",
+            "description": "Deaktiviert (BE-06): kein Zugriff, Daten bleiben, reaktivierbar."
+          },
+          "profilbild": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Profilbild als Data-URL (BE-09)."
           }
         },
         "description": "Person einer Organisation."
+      },
+      "MitgliedEntferntDto": {
+        "required": [
+          "kontoGeloescht"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoGeloescht": {
+            "type": "boolean",
+            "description": "Das Konto gehörte zu keiner weiteren Organisation und wurde ganz gelöscht."
+          }
+        },
+        "description": "Ergebnis des Entfernens einer Person (BE-07)."
+      },
+      "MitgliedKurz": {
+        "required": [
+          "kontoId",
+          "name",
+          "anmeldename",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Kennung des Kontos.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Angezeigter Name."
+          },
+          "anmeldename": {
+            "type": "string",
+            "description": "Anmeldename."
+          },
+          "status": {
+            "description": "Status in der Organisation.",
+            "$ref": "#/components/schemas/MitgliedStatus"
+          }
+        },
+        "description": "Kurzangaben einer Person für andere Module."
+      },
+      "MitgliedStatus": {
+        "enum": [
+          "Eingeladen",
+          "Aktiv",
+          "Deaktiviert"
+        ],
+        "description": "Status einer Person in einer Organisation."
       },
       "PasswortAendernAnfrage": {
         "required": [
@@ -2451,6 +6287,36 @@
         },
         "description": "Administrator setzt ein Passwort zurück; die Person muss beim nächsten Anmelden ein eigenes setzen (KO-03)."
       },
+      "PersonAusbildungDto": {
+        "required": [
+          "kontoId",
+          "staende",
+          "eintraege"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "staende": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StandDto"
+            },
+            "description": "Stand je Fähigkeit, die für die Person gilt."
+          },
+          "eintraege": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AusbildungDto"
+            },
+            "description": "Alle Einträge, neuste zuerst."
+          }
+        },
+        "description": "Ausbildungen einer Person (AU-04)."
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -2489,6 +6355,59 @@
           }
         }
       },
+      "ProfilAnfrage": {
+        "required": [
+          "name",
+          "email",
+          "sprache",
+          "geschwindigkeit"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Angezeigter Name."
+          },
+          "email": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "E-Mail-Adresse (optional)."
+          },
+          "sprache": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "de, en, fr, it; leer = automatisch (ML-02)."
+          },
+          "geschwindigkeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ms, kmh, beide; leer = Vorgabe der Organisation (KO-09)."
+          }
+        },
+        "description": "Persönliche Angaben und Einstellungen ändern (KO-04)."
+      },
+      "ProfilbildAnfrage": {
+        "required": [
+          "bild"
+        ],
+        "type": "object",
+        "properties": {
+          "bild": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "PNG, JPEG, WebP oder GIF als Data-URL, höchstens 100 000 Zeichen; leer = entfernen."
+          }
+        },
+        "description": "Profilbild setzen oder entfernen (KO-11)."
+      },
       "RechtDto": {
         "required": [
           "schluessel",
@@ -2517,6 +6436,138 @@
           "Datenschutz"
         ],
         "description": "Bereich eines Rechts, für die Gruppierung in der Oberfläche."
+      },
+      "RegelDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "art",
+          "tage",
+          "von",
+          "bis",
+          "bemerkung",
+          "mandanten",
+          "aenderbar"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "art": {
+            "type": "string",
+            "description": "«ausgesetzt» oder «einsatzzeit»."
+          },
+          "tage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Wochentage als Bitmaske, Montag = 1 … Sonntag = 64.",
+            "format": "int32"
+          },
+          "von": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beginn «HH:mm»; leer = ganzer Tag."
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende «HH:mm»; vor dem Beginn = über Mitternacht."
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung."
+          },
+          "mandanten": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Organisationen, in denen sie gilt; leer = alle."
+          },
+          "aenderbar": {
+            "type": "boolean",
+            "description": "Ob das angemeldete Konto sie ändern darf."
+          }
+        },
+        "description": "Regelmässige Einsatzzeit (EI-38)."
+      },
+      "RegelSpeichernAnfrage": {
+        "required": [
+          "art",
+          "tage",
+          "von",
+          "bis",
+          "bemerkung",
+          "mandanten"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "«ausgesetzt» oder «einsatzzeit»."
+          },
+          "tage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Wochentage als Bitmaske, Montag = 1 … Sonntag = 64.",
+            "format": "int32"
+          },
+          "von": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beginn «HH:mm»; leer zusammen mit Bis = ganzer Tag."
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende «HH:mm»."
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung, höchstens 200 Zeichen."
+          },
+          "mandanten": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Nur für die eigenen: Organisationen (leer = alle)."
+          }
+        },
+        "description": "Regel erfassen oder ändern."
       },
       "RichtlinieDto": {
         "required": [
@@ -2581,7 +6632,9 @@
           "rechte",
           "istSystemadministrator",
           "vorausgewaehlt",
-          "anzahlMitglieder"
+          "anzahlMitglieder",
+          "alleGruppenAufbieten",
+          "aufbietbareGruppen"
         ],
         "type": "object",
         "properties": {
@@ -2617,6 +6670,18 @@
             ],
             "description": "So viele Personen haben die Rolle.",
             "format": "int32"
+          },
+          "alleGruppenAufbieten": {
+            "type": "boolean",
+            "description": "Darf alle Einsatzgruppen und «Alle aufbietbaren Personen» aufbieten (EI-15)."
+          },
+          "aufbietbareGruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatzgruppen, die die Rolle aufbieten darf (EI-15)."
           }
         },
         "description": "Benutzerrolle einer Organisation (BE-01)."
@@ -2646,19 +6711,132 @@
         "type": "object",
         "properties": {
           "name": {
-            "type": "string"
+            "type": "string",
+            "description": "Name."
           },
           "rechte": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "Rechte."
           },
           "vorausgewaehlt": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Bei neuen Benutzern vorausgewählt (BE-05)."
+          },
+          "alleGruppenAufbieten": {
+            "type": "boolean",
+            "description": "Darf alle Einsatzgruppen aufbieten (EI-15).",
+            "default": false
+          },
+          "aufbietbareGruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Sonst diese Einsatzgruppen."
           }
         },
         "description": "Rolle anlegen oder ändern."
+      },
+      "SitzungDto": {
+        "required": [
+          "id",
+          "art",
+          "geraet",
+          "appVersion",
+          "erstelltAm",
+          "zuletztVerwendetAm",
+          "aktuell"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung der Sitzung.",
+            "format": "uuid"
+          },
+          "art": {
+            "description": "Browser oder App.",
+            "$ref": "#/components/schemas/GeraeteartDto"
+          },
+          "geraet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezeichnung des Geräts."
+          },
+          "appVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Version der App."
+          },
+          "erstelltAm": {
+            "type": "string",
+            "description": "Anmeldung.",
+            "format": "date-time"
+          },
+          "zuletztVerwendetAm": {
+            "type": "string",
+            "description": "Zuletzt verwendet.",
+            "format": "date-time"
+          },
+          "aktuell": {
+            "type": "boolean",
+            "description": "Die Sitzung dieser Anfrage."
+          }
+        },
+        "description": "Angemeldetes Gerät (KO-08)."
+      },
+      "StandDto": {
+        "required": [
+          "faehigkeitId",
+          "stand",
+          "pflicht",
+          "datum",
+          "ablauf"
+        ],
+        "type": "object",
+        "properties": {
+          "faehigkeitId": {
+            "type": "string",
+            "description": "Fähigkeit.",
+            "format": "uuid"
+          },
+          "stand": {
+            "type": "string",
+            "description": "«gueltig», «laeuft_bald_ab», «abgelaufen», «fehlt» oder «nicht_erfasst»."
+          },
+          "pflicht": {
+            "type": "boolean",
+            "description": "Pflicht für diese Person."
+          },
+          "datum": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neuste Ausbildung.",
+            "format": "date"
+          },
+          "ablauf": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gültig bis und mit; leer = unbegrenzt bzw. nie erfasst.",
+            "format": "date"
+          }
+        },
+        "description": "Stand einer Person in einer Fähigkeit (AU-03)."
       },
       "SystemadministratorAnfrage": {
         "required": [
@@ -2764,6 +6942,38 @@
         },
         "description": "Token einer Sitzung."
       },
+      "VerfuegbarkeitDto": {
+        "required": [
+          "staende",
+          "abwesenheiten",
+          "regeln"
+        ],
+        "type": "object",
+        "properties": {
+          "staende": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatzfaehigkeitDto"
+            },
+            "description": "Stand je Person."
+          },
+          "abwesenheiten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbwesenheitDto"
+            },
+            "description": "Laufende und künftige Abwesenheiten aller Personen, die hier gelten."
+          },
+          "regeln": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RegelDto"
+            },
+            "description": "Regeln aller Personen, die hier gelten."
+          }
+        },
+        "description": "Verfügbarkeit aller Personen für die Verwaltung (EI-20, EI-39)."
+      },
       "WiederherstellungscodesDto": {
         "required": [
           "codes"
@@ -2866,6 +7076,9 @@
     },
     {
       "name": "Organisation"
+    },
+    {
+      "name": "Verwaltung"
     },
     {
       "name": "Plattform-Administration"

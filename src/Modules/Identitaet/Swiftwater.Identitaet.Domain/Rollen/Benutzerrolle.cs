@@ -12,6 +12,7 @@ public sealed class Benutzerrolle : Entity<Guid>, IMandantGebunden
     public const string SystemadministratorName = "Systemadministrator";
 
     private readonly List<string> _rechte = [];
+    private readonly List<Guid> _aufbietbareGruppen = [];
 
     private Benutzerrolle(string name, bool istSystemadministrator)
         : base(Guid.CreateVersion7())
@@ -72,6 +73,32 @@ public sealed class Benutzerrolle : Entity<Guid>, IMandantGebunden
         _rechte.Clear();
         _rechte.AddRange(liste);
         return Result.Erfolg();
+    }
+
+    /// <summary>EI-15: darf alle Einsatzgruppen und «Alle aufbietbaren Personen» aufbieten (Systemadministrator immer).</summary>
+    public bool AlleGruppenAufbieten => IstSystemadministrator || AlleGruppen;
+
+    /// <summary>Gespeicherte Wahl «alle Gruppen» (ohne Systemadministrator).</summary>
+    public bool AlleGruppen { get; private set; }
+
+    /// <summary>EI-15: Einsatzgruppen, die Personen mit dieser Rolle aufbieten dürfen.</summary>
+    public IReadOnlyList<Guid> AufbietbareGruppen => _aufbietbareGruppen;
+
+    /// <summary>Welche Einsatzgruppen die Rolle aufbieten darf (EI-15); beim Systemadministrator ohne Wirkung.</summary>
+    public void AufgebotSetzen(bool alle, IEnumerable<Guid> gruppen)
+    {
+        ArgumentNullException.ThrowIfNull(gruppen);
+        if (IstSystemadministrator)
+        {
+            return;
+        }
+
+        AlleGruppen = alle;
+        _aufbietbareGruppen.Clear();
+        if (!alle)
+        {
+            _aufbietbareGruppen.AddRange(gruppen.Distinct());
+        }
     }
 
     /// <summary>Wirksame Rechte: beim Systemadministrator der ganze Katalog.</summary>
