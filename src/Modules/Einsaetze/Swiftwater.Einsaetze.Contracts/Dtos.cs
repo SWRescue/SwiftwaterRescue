@@ -1,0 +1,284 @@
+namespace Swiftwater.Einsaetze.Contracts;
+
+/// <summary>Einsatz starten (EI-01, EI-02, EI-14).</summary>
+/// <param name="EinsatztypId">Einsatztyp.</param>
+/// <param name="Meldung">Alarmmeldung bzw. Beschreibung.</param>
+/// <param name="Alarmzeit">Alarmeingang, wenn nicht jetzt (höchstens 24 Stunden zurück).</param>
+/// <param name="Gruppen">Aufgebotene Einsatzgruppen.</param>
+/// <param name="Personen">Einzelpersonen, falls der Typ es erlaubt.</param>
+/// <param name="Alle">Alle aufbietbaren Personen.</param>
+/// <param name="BezugId">Beendeter Einsatz, auf den sich ein Folgeeinsatz bezieht (EI-28).</param>
+public sealed record EinsatzStartenAnfrage(Guid EinsatztypId, string Meldung, DateTimeOffset? Alarmzeit, IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle, Guid? BezugId);
+
+/// <summary>Einsatzgruppe im Startformular.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Vorausgewaehlt">Beim Typ vorausgewählt.</param>
+/// <param name="Mitglieder">Aktive Mitglieder.</param>
+/// <param name="Einsatzfaehig">Davon jetzt einsatzfähig (EI-21).</param>
+public sealed record AufgebotGruppeDto(Guid Id, string Name, string Farbe, bool Vorausgewaehlt, int Mitglieder, int Einsatzfaehig);
+
+/// <summary>Person im Startformular oder beim Nachbieten (EI-23).</summary>
+/// <param name="KontoId">Konto.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Einsatzfaehig">Jetzt einsatzfähig.</param>
+/// <param name="Grund">Grund, falls nicht (Abwesend, Ausgesetzt, Einsatzzeit).</param>
+/// <param name="Bis">Bis wann nicht einsatzfähig.</param>
+public sealed record AufgebotPersonDto(Guid KontoId, string Name, bool Einsatzfaehig, string? Grund, DateTimeOffset? Bis);
+
+/// <summary>Beendeter Einsatz, auf den sich ein Folgeeinsatz beziehen kann (EI-28).</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Typname">Typ.</param>
+/// <param name="Meldung">Meldung.</param>
+/// <param name="Alarmzeit">Alarmzeit.</param>
+public sealed record BezugDto(Guid Id, string Typname, string Meldung, DateTimeOffset Alarmzeit);
+
+/// <summary>Was die Person beim Start eines Typs aufbieten kann.</summary>
+/// <param name="Gruppen">Aufbietbare Gruppen.</param>
+/// <param name="Personen">Aufbietbare Einzelpersonen (nur bei Typen mit Einzelpersonen).</param>
+/// <param name="AlleErlaubt">Darf «Alle aufbietbaren Personen» wählen.</param>
+/// <param name="Bezuege">Mögliche Bezüge für Folgeeinsätze.</param>
+/// <param name="Bezug">Kein, Optional oder Pflicht.</param>
+public sealed record AufgebotOptionenDto(IReadOnlyList<AufgebotGruppeDto> Gruppen, IReadOnlyList<AufgebotPersonDto> Personen, bool AlleErlaubt, IReadOnlyList<BezugDto> Bezuege, string Bezug);
+
+/// <summary>Einsatz in der Liste der laufenden bzw. letzten (EI-34, EI-35).</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="EinsatztypId">Typ.</param>
+/// <param name="Typname">Name des Typs beim Start.</param>
+/// <param name="Typfarbe">Farbe des Typs beim Start (EI-12).</param>
+/// <param name="Kategorie">Primaer, Sekundaer oder FreiesEreignis.</param>
+/// <param name="Meldung">Meldung.</param>
+/// <param name="Alarmzeit">Alarm bzw. Beginn.</param>
+/// <param name="Beendet">Ende oder null.</param>
+/// <param name="Teilnehmend">Die Person nimmt teil.</param>
+/// <param name="Aufgeboten">Die Person ist aufgeboten.</param>
+/// <param name="Teilnehmende">Anzahl Teilnehmende, die zählen.</param>
+public sealed record EinsatzKurzDto(Guid Id, Guid EinsatztypId, string Typname, string Typfarbe, string Kategorie, string Meldung, DateTimeOffset Alarmzeit, DateTimeOffset? Beendet, bool Teilnehmend, bool Aufgeboten, int Teilnehmende);
+
+/// <summary>Kopf eines Einsatzes.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="EinsatztypId">Typ.</param>
+/// <param name="Typname">Typ beim Start.</param>
+/// <param name="Typfarbe">Farbe beim Start.</param>
+/// <param name="Kategorie">Kategorie.</param>
+/// <param name="Meldung">Meldung.</param>
+/// <param name="Alarmzeit">Alarm bzw. Beginn.</param>
+/// <param name="Gestartet">Start im System.</param>
+/// <param name="GestartetVon">Konto.</param>
+/// <param name="GestartetVonName">Name.</param>
+/// <param name="Beendet">Ende.</param>
+/// <param name="BezugId">Bezug (EI-28).</param>
+/// <param name="AlleAufgeboten">Alle aufbietbaren Personen aufgeboten.</param>
+/// <param name="BeitrittFuerAlle">Beitritt für alle erlaubt (EI-17).</param>
+/// <param name="Gruppen">Aufgebotene Gruppen.</param>
+/// <param name="Personen">Aufgebotene Einzelpersonen.</param>
+public sealed record EinsatzDto(
+    Guid Id,
+    Guid EinsatztypId,
+    string Typname,
+    string Typfarbe,
+    string Kategorie,
+    string Meldung,
+    DateTimeOffset Alarmzeit,
+    DateTimeOffset Gestartet,
+    Guid GestartetVon,
+    string GestartetVonName,
+    DateTimeOffset? Beendet,
+    Guid? BezugId,
+    bool AlleAufgeboten,
+    bool BeitrittFuerAlle,
+    IReadOnlyList<Guid> Gruppen,
+    IReadOnlyList<Guid> Personen);
+
+/// <summary>Die eigene Lage im Einsatz.</summary>
+/// <param name="Teilnehmend">Nimmt teil.</param>
+/// <param name="EinrueckoptionId">Gewählte Einrückoption.</param>
+/// <param name="SpezialrolleId">Spezialrolle.</param>
+/// <param name="Leitung">Hat Leitungsrechte (EI-10).</param>
+/// <param name="NachrichtenSenden">Darf Nachrichten senden (NA-02).</param>
+/// <param name="NachrichtenLesen">Darf Nachrichten lesen (NA-03).</param>
+/// <param name="AndererEinsatzId">Nimmt an diesem anderen Einsatz teil (EI-36).</param>
+/// <param name="GelesenBis">Nachrichten gelesen bis.</param>
+public sealed record IchImEinsatzDto(bool Teilnehmend, Guid? EinrueckoptionId, Guid? SpezialrolleId, bool Leitung, bool NachrichtenSenden, bool NachrichtenLesen, Guid? AndererEinsatzId, DateTimeOffset? GelesenBis);
+
+/// <summary>Teilnehmende Einsatzkraft (EK-02).</summary>
+/// <param name="KontoId">Konto.</param>
+/// <param name="Name">Name.</param>
+/// <param name="EinrueckoptionId">Einrückoption.</param>
+/// <param name="SpezialrolleId">Spezialrolle.</param>
+/// <param name="Angenommen">Seit.</param>
+/// <param name="Leitung">Hat Leitungsrechte.</param>
+/// <param name="Breite">Standort.</param>
+/// <param name="Laenge">Standort.</param>
+/// <param name="StandortZeit">Zeit des Standorts.</param>
+public sealed record EinsatzkraftDto(Guid KontoId, string Name, Guid EinrueckoptionId, Guid? SpezialrolleId, DateTimeOffset Angenommen, bool Leitung, double? Breite, double? Laenge, DateTimeOffset? StandortZeit);
+
+/// <summary>Externe Einsatzkraft (EX-01).</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Beschreibung">Beschreibung.</param>
+/// <param name="SpezialrolleId">Spezialrolle.</param>
+/// <param name="Kuerzel">Kürzel.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Breite">Standort.</param>
+/// <param name="Laenge">Standort.</param>
+public sealed record ExterneDto(Guid Id, string Name, string? Beschreibung, Guid? SpezialrolleId, string? Kuerzel, string Farbe, double? Breite, double? Laenge);
+
+/// <summary>Externe erfassen oder ändern; mit Vorlage ergänzt diese leere Angaben.</summary>
+/// <param name="Name">Name.</param>
+/// <param name="Beschreibung">Beschreibung.</param>
+/// <param name="SpezialrolleId">Spezialrolle.</param>
+/// <param name="Kuerzel">Kürzel.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Breite">Standort.</param>
+/// <param name="Laenge">Standort.</param>
+/// <param name="VorlageId">Vorlage (EX-02).</param>
+public sealed record ExterneAnfrage(string? Name, string? Beschreibung, Guid? SpezialrolleId, string? Kuerzel, string? Farbe, double? Breite, double? Laenge, Guid? VorlageId);
+
+/// <summary>Rettling (RE-01).</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Nummer">Laufnummer für «Unbekannter Rettling».</param>
+/// <param name="Name">Name.</param>
+/// <param name="Beschreibung">Beschreibung.</param>
+/// <param name="Stand">Vermisst, StandortBekannt oder Gerettet.</param>
+/// <param name="Breite">Fundort.</param>
+/// <param name="Laenge">Fundort.</param>
+/// <param name="Gerettet">Zeit der Rettung.</param>
+public sealed record RettlingDto(Guid Id, int Nummer, string? Name, string? Beschreibung, string Stand, double? Breite, double? Laenge, DateTimeOffset? Gerettet);
+
+/// <summary>Rettling erfassen oder ändern.</summary>
+/// <param name="Name">Name.</param>
+/// <param name="Beschreibung">Beschreibung.</param>
+public sealed record RettlingAnfrage(string? Name, string? Beschreibung);
+
+/// <summary>Nachricht (NA-01).</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="KontoId">Absender.</param>
+/// <param name="Name">Name des Absenders.</param>
+/// <param name="Text">Text.</param>
+/// <param name="Empfaenger">Empfänger, leer = alle.</param>
+/// <param name="Zeit">Zeit.</param>
+/// <param name="AnMich">An die lesende Person gerichtet (NA-04).</param>
+/// <param name="Breite">Standort beim Senden (NA-05).</param>
+/// <param name="Laenge">Standort beim Senden.</param>
+public sealed record NachrichtDto(Guid Id, Guid KontoId, string Name, string Text, IReadOnlyList<Guid> Empfaenger, DateTimeOffset Zeit, bool AnMich, double? Breite, double? Laenge);
+
+/// <summary>Nachricht senden.</summary>
+/// <param name="Text">Text.</param>
+/// <param name="Empfaenger">Empfänger, leer = alle Teilnehmenden.</param>
+/// <param name="Breite">Eigener Standort.</param>
+/// <param name="Laenge">Eigener Standort.</param>
+public sealed record NachrichtAnfrage(string Text, IReadOnlyList<Guid>? Empfaenger, double? Breite, double? Laenge);
+
+/// <summary>Einrückoption im Einsatz.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Name">Name.</param>
+/// <param name="StandortTeilen">Standort teilen.</param>
+/// <param name="Leitungsrechte">Leitungsrechte.</param>
+/// <param name="Zaehlt">Zählt in der Zahl der Einsatzkräfte.</param>
+/// <param name="Aktiv">Wählbar.</param>
+public sealed record OptionImEinsatzDto(Guid Id, string Name, bool StandortTeilen, bool Leitungsrechte, bool Zaehlt, bool Aktiv);
+
+/// <summary>Spezialrolle im Einsatz.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Leitung">Leitungsrechte.</param>
+/// <param name="Aktiv">Wählbar.</param>
+public sealed record RolleImEinsatzDto(Guid Id, string Name, string Farbe, bool Leitung, bool Aktiv);
+
+/// <summary>Ganze Lage eines Einsatzes für die Einsatz-App; Teile ausgeschalteter Funktionen sind leer (FU-02).</summary>
+/// <param name="Einsatz">Kopf.</param>
+/// <param name="Funktionen">Eingeschaltete Funktionen.</param>
+/// <param name="Ich">Eigene Lage.</param>
+/// <param name="Einrueckoptionen">Einrückoptionen der Kategorie.</param>
+/// <param name="Spezialrollen">Spezialrollen der Kategorie.</param>
+/// <param name="Einsatzkraefte">Teilnehmende.</param>
+/// <param name="Externe">Externe.</param>
+/// <param name="Rettlinge">Rettlinge.</param>
+/// <param name="Nachrichten">Nachrichten, neuste zuletzt.</param>
+public sealed record EinsatzLageDto(
+    EinsatzDto Einsatz,
+    IReadOnlyList<string> Funktionen,
+    IchImEinsatzDto Ich,
+    IReadOnlyList<OptionImEinsatzDto> Einrueckoptionen,
+    IReadOnlyList<RolleImEinsatzDto> Spezialrollen,
+    IReadOnlyList<EinsatzkraftDto> Einsatzkraefte,
+    IReadOnlyList<ExterneDto> Externe,
+    IReadOnlyList<RettlingDto> Rettlinge,
+    IReadOnlyList<NachrichtDto> Nachrichten);
+
+/// <summary>Annehmen mit einer Einrückoption (EI-04); bei Teilnahme an einem anderen Einsatz nur mit <paramref name="Wechseln"/> (EI-36).</summary>
+/// <param name="EinrueckoptionId">Einrückoption.</param>
+/// <param name="Wechseln">Den anderen Einsatz verlassen.</param>
+public sealed record AnnehmenAnfrage(Guid EinrueckoptionId, bool Wechseln);
+
+/// <summary>Spezialrolle setzen (leer = keine).</summary>
+/// <param name="SpezialrolleId">Rolle.</param>
+public sealed record SpezialrolleAnfrage(Guid? SpezialrolleId);
+
+/// <summary>Nachbieten (EI-18).</summary>
+/// <param name="Gruppen">Gruppen.</param>
+/// <param name="Personen">Personen.</param>
+/// <param name="Alle">Alle aufbietbaren Personen.</param>
+public sealed record NachbietenAnfrage(IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle);
+
+/// <summary>Beitritt für alle erlauben (EI-17).</summary>
+/// <param name="Erlaubt">Erlaubt.</param>
+public sealed record BeitrittAnfrage(bool Erlaubt);
+
+/// <summary>Eigener Standort (EK-01).</summary>
+/// <param name="Breite">Breite (WGS84), leer = löschen.</param>
+/// <param name="Laenge">Länge.</param>
+/// <param name="Genauigkeit">Genauigkeit in Metern.</param>
+/// <param name="Manuell">Von Hand gesetzt.</param>
+public sealed record StandortAnfrage(double? Breite, double? Laenge, double? Genauigkeit, bool Manuell);
+
+/// <summary>Ort setzen oder löschen.</summary>
+/// <param name="Breite">Breite.</param>
+/// <param name="Laenge">Länge.</param>
+public sealed record OrtAnfrage(double? Breite, double? Laenge);
+
+/// <summary>«Gerettet» melden oder zurücknehmen (RE-02).</summary>
+/// <param name="Gerettet">Gerettet.</param>
+public sealed record GerettetAnfrage(bool Gerettet);
+
+/// <summary>Nachrichten gelesen bis (NA-04).</summary>
+/// <param name="Bis">Zeit der neusten gelesenen Nachricht.</param>
+public sealed record GelesenAnfrage(DateTimeOffset Bis);
+
+/// <summary>Eintrag im Einsatzlog.</summary>
+/// <param name="Id">Laufnummer.</param>
+/// <param name="Zeit">Zeit.</param>
+/// <param name="KontoId">Auslösende Person.</param>
+/// <param name="Person">Name.</param>
+/// <param name="Art">Schlüssel, z. B. «annahme».</param>
+/// <param name="Daten">Angaben zur Art.</param>
+public sealed record EinsatzlogDto(long Id, DateTimeOffset Zeit, Guid? KontoId, string? Person, string Art, IReadOnlyDictionary<string, string> Daten);
+
+/// <summary>Persönlicher Testalarm (EI-42).</summary>
+/// <param name="Stufe">Kritisch, Hoch, Normal oder Leise.</param>
+public sealed record TestalarmAnfrage(string Stufe);
+
+/// <summary>Gerät für Push-Nachrichten anmelden.</summary>
+/// <param name="Token">Token von Firebase Cloud Messaging.</param>
+/// <param name="Plattform">Web, Android oder Ios.</param>
+public sealed record PushGeraetAnfrage(string Token, string Plattform);
+
+/// <summary>Öffentliche Konfiguration für Web-Push über Firebase; leer, wenn Push nicht eingerichtet ist.</summary>
+/// <param name="Aktiv">Push ist eingerichtet.</param>
+/// <param name="Web">Firebase-Konfiguration des Webs (apiKey, projectId, messagingSenderId, appId).</param>
+/// <param name="VapidSchluessel">Öffentlicher VAPID-Schlüssel.</param>
+public sealed record PushKonfigurationDto(bool Aktiv, IReadOnlyDictionary<string, string> Web, string? VapidSchluessel);
+
+/// <summary>Alarm an die offene App (SignalR) und als Push (EI-03, EI-41).</summary>
+/// <param name="Art">alarm, nachricht, ende oder test.</param>
+/// <param name="Mandant">Kennung der Organisation.</param>
+/// <param name="EinsatzId">Einsatz.</param>
+/// <param name="Stufe">Kritisch, Hoch, Normal, Leise oder Keine.</param>
+/// <param name="Titel">Titel.</param>
+/// <param name="Text">Text.</param>
+/// <param name="Farbe">Farbe des Typs.</param>
+/// <param name="Ton">Ton der nativen App.</param>
+public sealed record MeldungDto(string Art, string Mandant, Guid? EinsatzId, string Stufe, string Titel, string Text, string? Farbe, string? Ton);

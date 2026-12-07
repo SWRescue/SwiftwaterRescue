@@ -1,0 +1,190 @@
+using Swiftwater.Api.Anmeldung;
+using Swiftwater.Api.Fehlerbehandlung;
+using Swiftwater.Api.Mandanten;
+using Swiftwater.Einsaetze.Application;
+using Swiftwater.Einsaetze.Contracts;
+using Swiftwater.Einsaetze.Infrastructure.Echtzeit;
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Api.Endpunkte;
+
+/// <summary>Einsatz-Kern: Alarmierung, Teilnahme, Leitung, Nachrichten, Rettlinge, Externe, Log, Push (Etappe 4).</summary>
+internal static class EinsaetzeEndpunkte
+{
+    public static IEndpointRouteBuilder MapEinsaetzeEndpunkte(this IEndpointRouteBuilder app)
+    {
+        var mandant = app.MapMandantGruppe();
+        mandant.MapHub<EinsatzHub>(EinsatzHub.Pfad).RequireAuthorization(Policies.Mitglied);
+
+        var g = mandant.WithTags("Einsatz")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .RequireAuthorization(Policies.Mitglied);
+
+        g.MapGet("/einsaetze", async (HttpContext http, IHandler<EinsaetzeAbfrage, IReadOnlyList<EinsatzKurzDto>> h, CancellationToken ct) =>
+                (await h.Handle(new EinsaetzeAbfrage(Akteur(http)), ct)).AlsAntwort())
+            .WithName("EinsaetzeAbfragen")
+            .WithSummary("Laufende und in den letzten 24 Stunden beendete Einsätze, die man sehen darf (EI-17).")
+            .Produces<IReadOnlyList<EinsatzKurzDto>>();
+
+        g.MapGet("/einsatztypen/{id:guid}/aufgebot", async (Guid id, HttpContext http, IHandler<AufgebotOptionenAbfrage, AufgebotOptionenDto> h, CancellationToken ct) =>
+                (await h.Handle(new AufgebotOptionenAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("AufgebotOptionenAbfragen")
+            .WithSummary("Aufbietbare Gruppen und Personen mit Einsatzfähigkeit sowie mögliche Bezüge für den Start (EI-14, EI-15, EI-23).")
+            .Produces<AufgebotOptionenDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapPost("/einsaetze", async (EinsatzStartenAnfrage daten, HttpContext http, IHandler<EinsatzStartenBefehl, EinsatzKurzDto> h, CancellationToken ct) =>
+                (await h.Handle(new EinsatzStartenBefehl(Akteur(http), daten), ct)).AlsAntwort())
+            .WithName("EinsatzStarten")
+            .WithSummary("Einsatz starten und alarmieren (EI-01, EI-02).")
+            .Produces<EinsatzKurzDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        g.MapGet("/einsaetze/{id:guid}", async (Guid id, HttpContext http, IHandler<LageAbfrage, EinsatzLageDto> h, CancellationToken ct) =>
+                (await h.Handle(new LageAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("LageAbfragen")
+            .WithSummary("Ganzer Stand eines Einsatzes für die Einsatz-App; Daten ausgeschalteter Funktionen fehlen (FU-02).")
+            .Produces<EinsatzLageDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapGet("/einsaetze/{id:guid}/log", async (Guid id, HttpContext http, IHandler<EinsatzlogAbfrage, IReadOnlyList<EinsatzlogDto>> h, CancellationToken ct) =>
+                (await h.Handle(new EinsatzlogAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("EinsatzlogAbfragen")
+            .WithSummary("Einsatzlog (EI-24).")
+            .Produces<IReadOnlyList<EinsatzlogDto>>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        Befehl<AnnehmenAnfrage, AnnehmenBefehl, Erledigt>(g, "/einsaetze/{id:guid}/annehmen", "EinsatzAnnehmen",
+            "Einsatz annehmen, Einrückoption wechseln oder aus einem anderen Einsatz wechseln (EI-04, EI-36).",
+            (a, id, d) => new AnnehmenBefehl(a, id, d));
+        Leer<AustretenBefehl>(g, "/einsaetze/{id:guid}/austreten", "EinsatzAustreten", "Aus dem Einsatz austreten (EI-11).",
+            (a, id) => new AustretenBefehl(a, id));
+        Leer<BeendenBefehl>(g, "/einsaetze/{id:guid}/beenden", "EinsatzBeenden", "Einsatz beenden; nur Einsatzleitung (EI-12).",
+            (a, id) => new BeendenBefehl(a, id));
+        Befehl<NachbietenAnfrage, NachbietenBefehl, Erledigt>(g, "/einsaetze/{id:guid}/nachbieten", "Nachbieten",
+            "Weitere Gruppen oder Personen aufbieten; nur Einsatzleitung (EI-21).",
+            (a, id, d) => new NachbietenBefehl(a, id, d));
+        Befehl<BeitrittAnfrage, BeitrittBefehl, Erledigt>(g, "/einsaetze/{id:guid}/beitritt", "BeitrittErlauben",
+            "Beitritt für alle Mitglieder erlauben oder wieder auf Aufgebotene beschränken (EI-28).",
+            (a, id, d) => new BeitrittBefehl(a, id, d.Erlaubt));
+
+        g.MapPut("/einsaetze/{id:guid}/einsatzkraefte/{konto:guid}/rolle", async (Guid id, Guid konto, SpezialrolleAnfrage daten, HttpContext http, IHandler<SpezialrolleSetzenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new SpezialrolleSetzenBefehl(Akteur(http), id, konto, daten.SpezialrolleId), ct)).AlsAntwort())
+            .WithName("SpezialrolleSetzen")
+            .WithSummary("Spezialrolle einer Einsatzkraft setzen oder entfernen; nur Einsatzleitung (EI-09).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapDelete("/einsaetze/{id:guid}/einsatzkraefte/{konto:guid}", async (Guid id, Guid konto, HttpContext http, IHandler<EinsatzkraftEntfernenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new EinsatzkraftEntfernenBefehl(Akteur(http), id, konto), ct)).AlsAntwort())
+            .WithName("EinsatzkraftEntfernen")
+            .WithSummary("Einsatzkraft aus dem Einsatz entfernen; nur Einsatzleitung (EI-13).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapPost("/standort", async (StandortAnfrage daten, HttpContext http, IHandler<StandortBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new StandortBefehl(Akteur(http), daten), ct)).AlsAntwort())
+            .WithName("StandortMelden")
+            .WithSummary("Eigenen Standort an den Einsatz melden, an dem man teilnimmt (EI-05).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        Befehl<NachrichtAnfrage, NachrichtSendenBefehl, NachrichtDto>(g, "/einsaetze/{id:guid}/nachrichten", "NachrichtSenden",
+            "Nachricht an Teilnehmende; alle sehen sie, benachrichtigt werden die Empfänger (NA-01).",
+            (a, id, d) => new NachrichtSendenBefehl(a, id, d));
+        Befehl<GelesenAnfrage, GelesenBefehl, Erledigt>(g, "/einsaetze/{id:guid}/gelesen", "NachrichtenGelesen",
+            "Nachrichten bis zu diesem Zeitpunkt als gelesen markieren (NA-03).",
+            (a, id, d) => new GelesenBefehl(a, id, d.Bis));
+
+        Befehl<RettlingAnfrage, RettlingSpeichernBefehl, RettlingDto>(g, "/einsaetze/{id:guid}/rettlinge", "RettlingErfassen",
+            "Rettling (vermisste Person) erfassen (RE-01).", (a, id, d) => new RettlingSpeichernBefehl(a, id, null, d));
+        g.MapPut("/einsaetze/{id:guid}/rettlinge/{rid:guid}", async (Guid id, Guid rid, RettlingAnfrage daten, HttpContext http, IHandler<RettlingSpeichernBefehl, RettlingDto> h, CancellationToken ct) =>
+                (await h.Handle(new RettlingSpeichernBefehl(Akteur(http), id, rid, daten), ct)).AlsAntwort())
+            .WithName("RettlingAendern").WithSummary("Angaben eines Rettlings ändern (RE-01).")
+            .Produces<RettlingDto>().ProducesProblem(StatusCodes.Status400BadRequest).ProducesProblem(StatusCodes.Status404NotFound);
+        g.MapPut("/einsaetze/{id:guid}/rettlinge/{rid:guid}/fundort", async (Guid id, Guid rid, OrtAnfrage daten, HttpContext http, IHandler<FundortBefehl, RettlingDto> h, CancellationToken ct) =>
+                (await h.Handle(new FundortBefehl(Akteur(http), id, rid, daten), ct)).AlsAntwort())
+            .WithName("FundortSetzen").WithSummary("Fundort setzen oder entfernen (RE-02).")
+            .Produces<RettlingDto>().ProducesProblem(StatusCodes.Status400BadRequest).ProducesProblem(StatusCodes.Status404NotFound);
+        g.MapPut("/einsaetze/{id:guid}/rettlinge/{rid:guid}/gerettet", async (Guid id, Guid rid, GerettetAnfrage daten, HttpContext http, IHandler<GerettetBefehl, RettlingDto> h, CancellationToken ct) =>
+                (await h.Handle(new GerettetBefehl(Akteur(http), id, rid, daten.Gerettet), ct)).AlsAntwort())
+            .WithName("GerettetSetzen").WithSummary("Rettling als gerettet markieren oder zurücksetzen (RE-03).")
+            .Produces<RettlingDto>().ProducesProblem(StatusCodes.Status404NotFound);
+        g.MapDelete("/einsaetze/{id:guid}/rettlinge/{rid:guid}", async (Guid id, Guid rid, HttpContext http, IHandler<RettlingEntfernenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new RettlingEntfernenBefehl(Akteur(http), id, rid), ct)).AlsAntwort())
+            .WithName("RettlingEntfernen").WithSummary("Rettling entfernen; nur Einsatzleitung.")
+            .Produces(StatusCodes.Status204NoContent).ProducesProblem(StatusCodes.Status404NotFound);
+
+        Befehl<ExterneAnfrage, ExterneSpeichernBefehl, ExterneDto>(g, "/einsaetze/{id:guid}/externe", "ExterneErfassen",
+            "Externe Einsatzkraft erfassen, optional aus einer Vorlage; nur Einsatzleitung (EX-01, EX-02).",
+            (a, id, d) => new ExterneSpeichernBefehl(a, id, null, d));
+        g.MapPut("/einsaetze/{id:guid}/externe/{xid:guid}", async (Guid id, Guid xid, ExterneAnfrage daten, HttpContext http, IHandler<ExterneSpeichernBefehl, ExterneDto> h, CancellationToken ct) =>
+                (await h.Handle(new ExterneSpeichernBefehl(Akteur(http), id, xid, daten), ct)).AlsAntwort())
+            .WithName("ExterneAendern").WithSummary("Externe Einsatzkraft ändern; nur Einsatzleitung.")
+            .Produces<ExterneDto>().ProducesProblem(StatusCodes.Status400BadRequest).ProducesProblem(StatusCodes.Status404NotFound);
+        g.MapDelete("/einsaetze/{id:guid}/externe/{xid:guid}", async (Guid id, Guid xid, HttpContext http, IHandler<ExterneEntfernenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new ExterneEntfernenBefehl(Akteur(http), id, xid), ct)).AlsAntwort())
+            .WithName("ExterneEntfernen").WithSummary("Externe Einsatzkraft entfernen; nur Einsatzleitung.")
+            .Produces(StatusCodes.Status204NoContent).ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapPost("/testalarm", async (TestalarmAnfrage daten, HttpContext http, IHandler<TestalarmBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new TestalarmBefehl(Akteur(http), daten.Stufe), ct)).AlsAntwort())
+            .WithName("TestalarmSenden")
+            .WithSummary("Testalarm an sich selbst in der gewählten Stufe (EI-40).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        var push = app.MapGroup("/api/push").WithTags("Push");
+        push.MapGet("/konfiguration", async (IHandler<PushKonfigurationAbfrage, PushKonfigurationDto> h, CancellationToken ct) =>
+                (await h.Handle(new PushKonfigurationAbfrage(), ct)).AlsAntwort())
+            .WithName("PushKonfigurationAbfragen")
+            .WithSummary("Öffentliche Firebase-Konfiguration für Web-Push; Aktiv = false, wenn Push nicht eingerichtet ist.")
+            .Produces<PushKonfigurationDto>()
+            .AllowAnonymous();
+        push.MapPost("/geraete", async (PushGeraetAnfrage daten, HttpContext http, IHandler<PushGeraetAnmeldenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new PushGeraetAnmeldenBefehl(Akteur(http), http.User.SitzungId(), daten), ct)).AlsAntwort())
+            .WithName("PushGeraetAnmelden")
+            .WithSummary("Gerät oder Browser für Push anmelden (EI-03); gilt für alle Organisationen des Kontos.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized);
+        push.MapPost("/geraete/abmelden", async (PushGeraetAnfrage daten, HttpContext http, IHandler<PushGeraetAbmeldenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new PushGeraetAbmeldenBefehl(Akteur(http), daten.Token), ct)).AlsAntwort())
+            .WithName("PushGeraetAbmelden")
+            .WithSummary("Gerät von Push abmelden, z. B. beim Abmelden der Person.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized);
+        return app;
+    }
+
+    private static Guid Akteur(HttpContext http) => http.User.KontoId().Wert;
+
+    /// <summary>Erledigt als 204, sonst 200 mit Inhalt; im generischen Aufruf wählt der Compiler sonst immer 200.</summary>
+    private static IResult Antwort<T>(Result<T> ergebnis) => ergebnis is Result<Erledigt> erledigt ? erledigt.AlsAntwort() : ergebnis.AlsAntwort();
+
+    private static void Befehl<TDaten, TBefehl, TAntwort>(RouteGroupBuilder g, string pfad, string name, string text, Func<Guid, Guid, TDaten, TBefehl> befehl)
+        where TBefehl : notnull =>
+        g.MapPost(pfad, async (Guid id, TDaten daten, HttpContext http, IHandler<TBefehl, TAntwort> h, CancellationToken ct) =>
+                Antwort(await h.Handle(befehl(Akteur(http), id, daten), ct)))
+            .WithName(name)
+            .WithSummary(text)
+            .Produces(typeof(TAntwort) == typeof(Erledigt) ? StatusCodes.Status204NoContent : StatusCodes.Status200OK,
+                typeof(TAntwort) == typeof(Erledigt) ? null : typeof(TAntwort))
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+    private static void Leer<TBefehl>(RouteGroupBuilder g, string pfad, string name, string text, Func<Guid, Guid, TBefehl> befehl)
+        where TBefehl : notnull =>
+        g.MapPost(pfad, async (Guid id, HttpContext http, IHandler<TBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(befehl(Akteur(http), id), ct)).AlsAntwort())
+            .WithName(name)
+            .WithSummary(text)
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+}

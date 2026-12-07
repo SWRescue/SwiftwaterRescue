@@ -11,4 +11,10 @@ public interface IEinsatzkonfiguration
 
     /// <summary>Darf das Konto Einsätze dieses Typs starten (aktiv, nicht gelöscht, Startrolle oder Systemadministration)?</summary>
     Task<bool> DarfStartenAsync(Guid kontoId, Guid einsatztypId, CancellationToken ct);
+
+    /// <summary>Ganze Konfiguration (aktive und deaktivierte Einträge, ohne gelöschte Typen); legt beim ersten Zugriff die Startwerte an.</summary>
+    Task<EinsatzkonfigurationDto> KonfigurationAsync(CancellationToken ct);
+
+    /// <summary>Vorlage für Externe oder null.</summary>
+    Task<VorlageExterneDto?> VorlageAsync(Guid id, CancellationToken ct);
 }

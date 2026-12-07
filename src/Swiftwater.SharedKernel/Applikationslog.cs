@@ -25,3 +25,12 @@ public interface IPersonEntfernt
 {
     Task EntferntAsync(Guid kontoId, bool kontoGeloescht, CancellationToken ct);
 }
+
+/// <summary>
+/// Benachrichtigung, dass eine Person in der Organisation der Anfrage deaktiviert wurde (BE-06): Module beenden
+/// laufende Beteiligungen, z. B. die Teilnahme an Einsätzen; die Daten bleiben.
+/// </summary>
+public interface IPersonDeaktiviert
+{
+    Task DeaktiviertAsync(Guid kontoId, CancellationToken ct);
+}

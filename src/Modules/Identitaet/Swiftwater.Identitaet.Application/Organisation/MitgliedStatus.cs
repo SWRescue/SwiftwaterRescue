@@ -19,6 +19,7 @@ public sealed class MitgliedAktivSetzenHandler(
     IBerechtigungen berechtigungen,
     IMandantKontext mandant,
     KontoDienste dienste,
+    IEnumerable<IPersonDeaktiviert> module,
     IApplikationslog log) : IHandler<MitgliedAktivSetzenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(MitgliedAktivSetzenBefehl anfrage, CancellationToken ct)
@@ -55,6 +56,14 @@ public sealed class MitgliedAktivSetzenHandler(
         }
 
         await katalog.SpeichernAsync(ct);
+        if (!anfrage.Aktiv)
+        {
+            foreach (var modul in module)
+            {
+                await modul.DeaktiviertAsync(anfrage.KontoId.Wert, ct);
+            }
+        }
+
         await log.SchreibenAsync(Logstufe.Info, "benutzer", $"Person «{ziel.Wert.Anmeldename}» {(anfrage.Aktiv ? "reaktiviert" : "deaktiviert")}", anfrage.Akteur.Wert, ct);
         return Erledigt.Wert;
     }
