@@ -1,4 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
+using Swiftwater.Plattform.Application.Mandanten.Abfragen;
+using Swiftwater.Plattform.Application.Mandanten.Anlegen;
 using Swiftwater.Plattform.Application.Systeminfo.Abfragen;
 using Swiftwater.Plattform.Contracts;
 using Swiftwater.SharedKernel;
@@ -11,6 +13,8 @@ public static class PlattformApplication
     public static IServiceCollection AddPlattformApplication(this IServiceCollection services)
     {
         services.AddScoped<IHandler<SysteminfoAbfrage, SysteminfoDto>, SysteminfoAbfrageHandler>();
+        services.AddScoped<IHandler<MandantAnlegenBefehl, MandantDto>, MandantAnlegenHandler>();
+        services.AddScoped<IHandler<MandantInfoAbfrage, MandantInfoDto>, MandantInfoAbfrageHandler>();
         return services;
     }
 }

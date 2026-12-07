@@ -26,10 +26,107 @@
           }
         }
       }
+    },
+    "/api/t/{mandant}/info": {
+      "get": {
+        "tags": [
+          "Plattform"
+        ],
+        "summary": "Öffentliche Angaben einer Organisation (Name), z. B. für die Anmeldeseite; ohne Anmeldung.",
+        "operationId": "MandantInfoAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MandantInfoDto"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
     "schemas": {
+      "MandantInfoDto": {
+        "required": [
+          "kennung",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kennung": {
+            "type": "string",
+            "description": "Kennung in Adressen (`/api/t/{kennung}`)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation."
+          }
+        },
+        "description": "Öffentliche Angaben eines Mandanten, z. B. für die Anmeldeseite; ohne Anmeldung abrufbar."
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "SysteminfoDto": {
         "required": [
           "name",

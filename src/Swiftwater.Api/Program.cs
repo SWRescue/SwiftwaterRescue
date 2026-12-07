@@ -1,7 +1,13 @@
+using System.Reflection;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Swiftwater.Api.Endpunkte;
 using Swiftwater.Api.Fehlerbehandlung;
 using Swiftwater.Infrastructure;
 using Swiftwater.Plattform.Infrastructure;
+using Swiftwater.Plattform.Infrastructure.Persistenz;
+
+const string BereitTag = "bereit";
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,7 +16,10 @@ builder.Services.AddPlattformModul();
 
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<UnerwarteterFehlerHandler>();
-builder.Services.AddHealthChecks();
+// /api/health prüft nur den Prozess und berührt die Datenbank nie: Azure ruft ihn jede Minute auf,
+// sonst pausiert die Serverless-Datenbank nie (ADR 0013). /api/health/bereit prüft auch die Datenbank.
+builder.Services.AddHealthChecks()
+    .AddDbContextCheck<PlattformDbContext>("datenbank", tags: [BereitTag]);
 builder.Services.AddOpenApi(optionen => optionen.AddDocumentTransformer((dokument, _, _) =>
 {
     dokument.Info.Title = "Swiftwater Rescue API";
@@ -25,6 +34,13 @@ builder.Services.AddCors(optionen => optionen.AddDefaultPolicy(policy => policy
     .AllowAnyHeader()
     .AllowAnyMethod()));
 
+// Beim Erzeugen des OpenAPI-Vertrags im Build startet die Anwendung ohne Datenbank:
+// Migrationen und andere Hintergrunddienste dann nicht starten.
+if (Assembly.GetEntryAssembly()?.GetName().Name == "GetDocument.Insider")
+{
+    builder.Services.RemoveAll<IHostedService>();
+}
+
 var app = builder.Build();
 
 app.UseExceptionHandler();
@@ -32,7 +48,8 @@ app.UseStatusCodePages();
 app.UseCors();
 
 app.MapOpenApi("/api/openapi/{documentName}.json");
-app.MapHealthChecks("/api/health");
+app.MapHealthChecks("/api/health", new HealthCheckOptions { Predicate = _ => false });
+app.MapHealthChecks("/api/health/bereit", new HealthCheckOptions { Predicate = check => check.Tags.Contains(BereitTag) });
 app.MapPlattformEndpunkte();
 
 // Alles unter /api, das keine Route trifft, ist ein 404 als ProblemDetails, nie die Angular-Seite.

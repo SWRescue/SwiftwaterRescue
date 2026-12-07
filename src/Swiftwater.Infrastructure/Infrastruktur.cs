@@ -1,6 +1,9 @@
 using Azure.Monitor.OpenTelemetry.AspNetCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Swiftwater.Infrastructure.Datenbank;
+using Swiftwater.Infrastructure.Mandanten;
+using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Infrastructure;
 
@@ -16,6 +19,14 @@ public static class Infrastruktur
     public static IServiceCollection AddSwiftwaterInfrastruktur(this IServiceCollection services, IConfiguration konfiguration)
     {
         services.AddSingleton(TimeProvider.System);
+        services.AddMemoryCache();
+
+        services.AddScoped<MandantKontext>();
+        services.AddScoped<IMandantKontext>(sp => sp.GetRequiredService<MandantKontext>());
+        services.AddScoped<IMandantKontextSetzen>(sp => sp.GetRequiredService<MandantKontext>());
+
+        // Als erster gehosteter Dienst registriert: Die Datenbank steht, bevor andere Dienste starten.
+        services.AddHostedService<MigrationenBeimStart>();
 
         if (!string.IsNullOrWhiteSpace(konfiguration[AppInsightsEinstellung]))
         {

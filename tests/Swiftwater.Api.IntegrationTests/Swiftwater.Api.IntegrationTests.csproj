@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <!-- Integrationstests gegen einen echten SQL Server im Container (Docker nötig) -->
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" />
+    <PackageReference Include="Testcontainers.MsSql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\Swiftwater.Api\Swiftwater.Api.csproj" />

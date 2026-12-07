@@ -11,13 +11,17 @@
     PR <n>                  http://localhost:<PrBasisPort + n>    (Standard 9000 + n)
   Beim Aktualisieren liegt app_offline.htm im Ordner; appsettings.Production.json und logs\ bleiben erhalten.
   In der web.config wird ASPNETCORE_ENVIRONMENT auf -Umgebung gesetzt (Standard «Dev», sichtbar auf der Startseite).
+  Datenbank: je Stand eine eigene Datenbank <DatenbankPraefix>_<stand> auf -SqlServer (Windows-Anmeldung des
+  App-Pools). Die Anwendung legt sie beim ersten Start an und migriert sie; dafür erhält das Konto des App-Pools
+  die Serverrolle dbcreator (mit sqlcmd, sonst Hinweis mit dem nötigen SQL). Start-Mandant «dev» («Entwicklung»).
   Benötigt Administratorrechte (IIS-Konfiguration) und einmalig deploy\iis\dev\einrichten.ps1.
 
 .EXAMPLE
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Testbase        # origin/main
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12           # PR 12
   powershell -File deploy\iis\dev\deploy-dev.ps1 -All             # testbase und alle offenen PRs
-  powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12 -Entfernen   # Site, App-Pool und Ordner von PR 12 löschen
+  powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12 -Entfernen   # Site, App-Pool, Ordner und Datenbank von PR 12 löschen
+  powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12 -SqlServer 'localhost\SQLEXPRESS'
 #>
 [CmdletBinding()]
 param(
@@ -29,6 +33,8 @@ param(
   [int] $BasisPort = 8090,
   [int] $PrBasisPort = 9000,
   [string] $Umgebung = 'Dev',
+  [string] $SqlServer = 'localhost',
+  [string] $DatenbankPraefix = 'SwiftwaterDev',
   [switch] $OhneWeb
 )
 
@@ -89,12 +95,46 @@ function Install-Site($name, $port, $ordner) {
   return $pool
 }
 
+function Get-Datenbank($name) { "${DatenbankPraefix}_$name" }
+
+# Setzt eine Umgebungsvariable der Anwendung in der web.config (aspNetCore/environmentVariables)
+function Set-WebConfigVariable([xml] $xml, [string] $name, [string] $wert) {
+  $liste = $xml.SelectSingleNode('//aspNetCore/environmentVariables')
+  $var = $liste.SelectSingleNode("environmentVariable[@name='$name']")
+  if (-not $var) {
+    $var = $xml.CreateElement('environmentVariable')
+    $var.SetAttribute('name', $name)
+    [void]$liste.AppendChild($var)
+  }
+  $var.SetAttribute('value', $wert)
+}
+
+# Führt SQL auf -SqlServer aus (Windows-Anmeldung). Ohne sqlcmd: Hinweis mit dem SQL, kein Abbruch.
+function Invoke-Sql([string] $sql, [string] $zweck) {
+  if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) {
+    Write-Warning "   sqlcmd fehlt. $zweck bitte von Hand auf $SqlServer ausführen:`n$sql"
+    return
+  }
+  & sqlcmd -S $SqlServer -E -b -Q $sql | Out-Null
+  if ($LASTEXITCODE -ne 0) { Write-Warning "   $zweck fehlgeschlagen (sqlcmd Exit-Code $LASTEXITCODE). SQL:`n$sql" }
+  $global:LASTEXITCODE = 0
+}
+
+# Das Konto des App-Pools darf seine Datenbank anlegen (dbcreator) und wird damit deren Besitzer.
+function Grant-Datenbank($pool) {
+  $login = "IIS AppPool\$pool"
+  $sql = "IF SUSER_ID(N'$login') IS NULL CREATE LOGIN [$login] FROM WINDOWS; ALTER SERVER ROLE dbcreator ADD MEMBER [$login];"
+  Invoke-Sql $sql "Anmeldung für $login"
+}
+
 function Remove-Stand($name) {
   $pool = "SwiftwaterNET-$name"
   if (Test-Path "IIS:\Sites\$pool") { Remove-Website -Name $pool }
   if (Test-Path "IIS:\AppPools\$pool") { Remove-WebAppPool -Name $pool }
   $ordner = Join-Path $Root $name
   if (Test-Path $ordner) { Remove-Item $ordner -Recurse -Force }
+  $db = Get-Datenbank $name
+  Invoke-Sql "IF DB_ID(N'$db') IS NOT NULL BEGIN ALTER DATABASE [$db] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$db]; END" "Löschen der Datenbank $db"
   Write-Host "$name entfernt"
 }
 
@@ -112,11 +152,13 @@ function Deploy-Stand($name, $ref, $port) {
     if ($OhneWeb) { $argumente += '-OhneWeb' }
     & $ps @argumente; Check 'paket.ps1'
 
-    # web.config: Umgebung des DEV-Systems
+    # web.config: Umgebung, Datenbank und Start-Mandant des DEV-Systems
     $wc = Join-Path $paket 'web.config'
     [xml]$xml = Get-Content $wc -Raw -Encoding UTF8
-    $var = $xml.SelectSingleNode("//aspNetCore/environmentVariables/environmentVariable[@name='ASPNETCORE_ENVIRONMENT']")
-    $var.SetAttribute('value', $Umgebung)
+    Set-WebConfigVariable $xml 'ASPNETCORE_ENVIRONMENT' $Umgebung
+    Set-WebConfigVariable $xml 'ConnectionStrings__System' "Server=$SqlServer;Database=$(Get-Datenbank $name);Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True"
+    Set-WebConfigVariable $xml 'Plattform__StartMandanten__0__Kennung' 'dev'
+    Set-WebConfigVariable $xml 'Plattform__StartMandanten__0__Name' 'Entwicklung'
     $xml.Save($wc)
     Set-Content (Join-Path $paket 'deployed.txt') "$ref $sha $version $(Get-Date -Format s)" -Encoding UTF8
 
@@ -130,15 +172,16 @@ function Deploy-Stand($name, $ref, $port) {
     $global:LASTEXITCODE = 0
 
     $pool = Install-Site $name $port $ordner
+    Grant-Datenbank $pool
     Remove-Item $offline -Force
     Start-WebAppPool -Name $pool -ErrorAction SilentlyContinue
     if ((Get-WebsiteState -Name $pool).Value -ne 'Started') { Start-Website -Name $pool }
 
     try {
-      $antwort = Invoke-WebRequest "http://localhost:$port/api/health" -UseBasicParsing -TimeoutSec 60
-      Write-Host "   /api/health: $($antwort.Content)"
+      $antwort = Invoke-WebRequest "http://localhost:$port/api/health/bereit" -UseBasicParsing -TimeoutSec 120
+      Write-Host "   /api/health/bereit (mit Datenbank): $($antwort.Content)"
     } catch {
-      Write-Warning "   /api/health antwortet nicht: $($_.Exception.Message). Für Details stdoutLogEnabled in $ordner\web.config einschalten."
+      Write-Warning "   /api/health/bereit antwortet nicht: $($_.Exception.Message). Für Details stdoutLogEnabled in $ordner\web.config einschalten."
     }
   } finally {
     git -C $repo worktree remove --force $tmp 2>$null

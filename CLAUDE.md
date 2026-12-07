@@ -17,13 +17,14 @@ Siehe `README.md` und `docs/ENTWICKLUNG.md` (Abschnitt «Neuer Anwendungsfall»)
 - Modularer Monolith, je Modul `Domain`, `Application` (Slices `<Fachgebiet>/<Anwendungsfall>/`), `Infrastructure`, `Contracts`. Module sprechen nur über `Contracts` miteinander; Architekturtests prüfen das.
 - Fachliche Fehler als `Result`/`Fehler` mit stabilem Code, nie als Ausnahme. Handler `sealed`, über `IHandler<,>`.
 - Jede Entität eines Mandanten implementiert `IMandantGebunden` (`TenantId`); Ausnahmen mit `[Mandantenuebergreifend("Begründung")]`.
+- Datenbank nach ADR 0015: Mandantendaten über `MandantDbContext` (globaler Filter), Endpunkte dazu nur in `MapMandantGruppe()` (`/api/t/{mandant}`); Schemaänderungen nur als EF-Migration (`dotnet ef migrations add`), nie von Hand.
 - Zeit nur über `TimeProvider`, gespeichert in UTC; Einheiten in SI (m/s, m).
 - Rechte immer serverseitig (Policies ab Etappe 1); das Frontend blendet nur aus.
 - Externe Dienste hinter Schnittstellen in `Application`, Adapter in `Infrastructure`; gleicher Code auf Azure und IIS (ADR 0008).
 - Protokoll nie mit Passwörtern, Schlüsseln, Standorten oder Einsatzinhalten.
 
 ## Vor jedem Commit
-- `dotnet build` (erzeugt `openapi/swiftwater.json`, mit einchecken), `dotnet test`, `dotnet format --verify-no-changes`.
+- `dotnet build` (erzeugt `openapi/swiftwater.json`, mit einchecken), `dotnet test` (braucht Docker), `dotnet format --verify-no-changes`.
 - In `web/`: `npm run lint`, `npm test`, `npm run format:pruefen`.
 - Neue Texte in allen vier Wörterbüchern `web/public/i18n/{de,en,fr,it}.json`.
 

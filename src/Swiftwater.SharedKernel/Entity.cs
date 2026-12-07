@@ -6,7 +6,8 @@ public abstract class Entity<TId>
 {
     protected Entity(TId id) => Id = id;
 
-    public TId Id { get; }
+    // protected init: EF Core setzt die Kennung beim Laden, der Code nur im Konstruktor
+    public TId Id { get; protected init; }
 
     public override bool Equals(object? obj) =>
         obj is Entity<TId> andere && andere.GetType() == GetType() && EqualityComparer<TId>.Default.Equals(Id, andere.Id);
