@@ -14,6 +14,11 @@
   Datenbank: je Stand eine eigene Datenbank <DatenbankPraefix>_<stand> auf -SqlServer (Windows-Anmeldung des
   App-Pools). Die Anwendung legt sie beim ersten Start an und migriert sie; dafür erhält das Konto des App-Pools
   die Serverrolle dbcreator (mit sqlcmd, sonst Hinweis mit dem nötigen SQL). Start-Mandant «dev» («Entwicklung»).
+  Ein PR ohne eigene Datenbank erhält beim ersten Deploy eine Kopie der testbase-Datenbank (Sicherung und
+  Wiederherstellung auf demselben Server), bestehende PR-Datenbanken bleiben unberührt.
+  Lokale Einstellungen (nie einchecken) stehen in deploy\iis\dev\dev.local.json, Vorlage dev.example.json:
+  SqlServer, DatenbankPraefix, Umgebung, Ports, StartMandanten, PrDatenbankAusTestbase und beliebige
+  weitere Umgebungsvariablen der Anwendung. Werte auf der Befehlszeile gehen der Datei vor.
   Benötigt Administratorrechte (IIS-Konfiguration) und einmalig deploy\iis\dev\einrichten.ps1.
 
 .EXAMPLE
@@ -35,11 +40,31 @@ param(
   [string] $Umgebung = 'Dev',
   [string] $SqlServer = 'localhost',
   [string] $DatenbankPraefix = 'SwiftwaterDev',
+  [string] $Einstellungen,
   [switch] $OhneWeb
 )
 
 $ErrorActionPreference = 'Stop'
 function Check($was) { if ($LASTEXITCODE -ne 0) { throw "$was fehlgeschlagen (Exit-Code $LASTEXITCODE)" } }
+
+# Lokale Einstellungen: Werte aus der Datei, ausser sie wurden auf der Befehlszeile angegeben
+# (Standardpfad hier statt im param-Block: Dort ist $PSScriptRoot unter Windows PowerShell 5.1 leer)
+if (-not $Einstellungen) { $Einstellungen = Join-Path $PSScriptRoot 'dev.local.json' }
+$startMandanten = @(@{ Kennung = 'dev'; Name = 'Entwicklung' })
+$prDatenbankAusTestbase = $true
+$weitereVariablen = [ordered]@{}
+if (Test-Path $Einstellungen) {
+  Write-Host "Lokale Einstellungen aus $Einstellungen"
+  $lokal = Get-Content $Einstellungen -Raw -Encoding UTF8 | ConvertFrom-Json
+  foreach ($p in 'Root', 'BasisPort', 'PrBasisPort', 'Umgebung', 'SqlServer', 'DatenbankPraefix') {
+    if ($null -ne $lokal.$p -and -not $PSBoundParameters.ContainsKey($p)) { Set-Variable -Name $p -Value $lokal.$p }
+  }
+  if ($null -ne $lokal.StartMandanten) { $startMandanten = @($lokal.StartMandanten) }
+  if ($null -ne $lokal.PrDatenbankAusTestbase) { $prDatenbankAusTestbase = [bool]$lokal.PrDatenbankAusTestbase }
+  if ($null -ne $lokal.Umgebungsvariablen) {
+    foreach ($e in $lokal.Umgebungsvariablen.PSObject.Properties) { $weitereVariablen[$e.Name] = [string]$e.Value }
+  }
+}
 
 $admin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 if (-not $admin) { throw 'Bitte als Administrator ausführen (IIS-Konfiguration).' }
@@ -110,21 +135,60 @@ function Set-WebConfigVariable([xml] $xml, [string] $name, [string] $wert) {
 }
 
 # Führt SQL auf -SqlServer aus (Windows-Anmeldung). Ohne sqlcmd: Hinweis mit dem SQL, kein Abbruch.
+# -C: dem Zertifikat des lokalen Servers vertrauen (sqlcmd ab ODBC 18 verschlüsselt immer, lokal meist selbstsigniert).
+# Gibt $true zurück, wenn das SQL ausgeführt wurde.
 function Invoke-Sql([string] $sql, [string] $zweck) {
   if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) {
     Write-Warning "   sqlcmd fehlt. $zweck bitte von Hand auf $SqlServer ausführen:`n$sql"
+    return $false
+  }
+  $ErrorActionPreference = 'Continue'
+  $ausgabe = & sqlcmd -S $SqlServer -E -C -b -Q $sql 2>&1
+  $ok = $LASTEXITCODE -eq 0
+  if (-not $ok) { Write-Warning "   $zweck fehlgeschlagen (sqlcmd Exit-Code $LASTEXITCODE): $($ausgabe -join ' ')`nSQL:`n$sql" }
+  $global:LASTEXITCODE = 0
+  return $ok
+}
+
+# Fragt einen einzelnen Wert ab (leer bei Fehler oder ohne sqlcmd)
+function Get-SqlWert([string] $sql) {
+  if (-not (Get-Command sqlcmd -ErrorAction SilentlyContinue)) { return '' }
+  $ErrorActionPreference = 'Continue'
+  $wert = & sqlcmd -S $SqlServer -E -C -b -h -1 -W -Q "SET NOCOUNT ON; $sql" 2>$null
+  $global:LASTEXITCODE = 0
+  return "$wert".Trim()
+}
+
+# Neuer PR ohne Datenbank: Kopie der testbase-Datenbank (Sicherung COPY_ONLY und Wiederherstellung unter neuem
+# Namen), Besitzer wird das Konto des App-Pools. Ohne testbase-Datenbank legt die Anwendung eine leere an.
+function Copy-TestbaseDatenbank($name, $pool) {
+  $ziel = Get-Datenbank $name
+  $quelle = Get-Datenbank 'testbase'
+  if ((Get-SqlWert "SELECT CASE WHEN DB_ID(N'$ziel') IS NULL THEN 0 ELSE 1 END") -ne '0') { return }
+  if ((Get-SqlWert "SELECT CASE WHEN DB_ID(N'$quelle') IS NULL THEN 0 ELSE 1 END") -ne '1') {
+    Write-Host "   keine Datenbank ${quelle}: $ziel entsteht leer beim ersten Start"
     return
   }
-  & sqlcmd -S $SqlServer -E -b -Q $sql | Out-Null
-  if ($LASTEXITCODE -ne 0) { Write-Warning "   $zweck fehlgeschlagen (sqlcmd Exit-Code $LASTEXITCODE). SQL:`n$sql" }
-  $global:LASTEXITCODE = 0
+  Write-Host "   Datenbank $ziel als Kopie von $quelle anlegen"
+  $login = "IIS AppPool\$pool"
+  $sql = @"
+DECLARE @bak nvarchar(4000) = CAST(SERVERPROPERTY('InstanceDefaultBackupPath') AS nvarchar(4000)) + N'\$quelle-kopie.bak';
+DECLARE @daten nvarchar(4000) = CAST(SERVERPROPERTY('InstanceDefaultDataPath') AS nvarchar(4000)) + N'$ziel.mdf';
+DECLARE @log nvarchar(4000) = CAST(SERVERPROPERTY('InstanceDefaultLogPath') AS nvarchar(4000)) + N'${ziel}_log.ldf';
+DECLARE @d sysname = (SELECT name FROM [$quelle].sys.database_files WHERE type = 0);
+DECLARE @l sysname = (SELECT name FROM [$quelle].sys.database_files WHERE type = 1);
+BACKUP DATABASE [$quelle] TO DISK = @bak WITH COPY_ONLY, INIT, FORMAT;
+RESTORE DATABASE [$ziel] FROM DISK = @bak WITH MOVE @d TO @daten, MOVE @l TO @log, RECOVERY;
+ALTER AUTHORIZATION ON DATABASE::[$ziel] TO [$login];
+"@
+  [void](Invoke-Sql $sql "Kopie der Datenbank $quelle nach $ziel")
 }
 
 # Das Konto des App-Pools darf seine Datenbank anlegen (dbcreator) und wird damit deren Besitzer.
 function Grant-Datenbank($pool) {
   $login = "IIS AppPool\$pool"
   $sql = "IF SUSER_ID(N'$login') IS NULL CREATE LOGIN [$login] FROM WINDOWS; ALTER SERVER ROLE dbcreator ADD MEMBER [$login];"
-  Invoke-Sql $sql "Anmeldung für $login"
+  [void](Invoke-Sql $sql "Anmeldung für $login")
 }
 
 function Remove-Stand($name) {
@@ -134,7 +198,7 @@ function Remove-Stand($name) {
   $ordner = Join-Path $Root $name
   if (Test-Path $ordner) { Remove-Item $ordner -Recurse -Force }
   $db = Get-Datenbank $name
-  Invoke-Sql "IF DB_ID(N'$db') IS NOT NULL BEGIN ALTER DATABASE [$db] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$db]; END" "Löschen der Datenbank $db"
+  [void](Invoke-Sql "IF DB_ID(N'$db') IS NOT NULL BEGIN ALTER DATABASE [$db] SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE [$db]; END" "Löschen der Datenbank $db")
   Write-Host "$name entfernt"
 }
 
@@ -157,8 +221,11 @@ function Deploy-Stand($name, $ref, $port) {
     [xml]$xml = Get-Content $wc -Raw -Encoding UTF8
     Set-WebConfigVariable $xml 'ASPNETCORE_ENVIRONMENT' $Umgebung
     Set-WebConfigVariable $xml 'ConnectionStrings__System' "Server=$SqlServer;Database=$(Get-Datenbank $name);Trusted_Connection=True;Encrypt=True;TrustServerCertificate=True"
-    Set-WebConfigVariable $xml 'Plattform__StartMandanten__0__Kennung' 'dev'
-    Set-WebConfigVariable $xml 'Plattform__StartMandanten__0__Name' 'Entwicklung'
+    for ($i = 0; $i -lt $startMandanten.Count; $i++) {
+      Set-WebConfigVariable $xml "Plattform__StartMandanten__${i}__Kennung" $startMandanten[$i].Kennung
+      Set-WebConfigVariable $xml "Plattform__StartMandanten__${i}__Name" $startMandanten[$i].Name
+    }
+    foreach ($e in $weitereVariablen.GetEnumerator()) { Set-WebConfigVariable $xml $e.Key $e.Value }
     $xml.Save($wc)
     Set-Content (Join-Path $paket 'deployed.txt') "$ref $sha $version $(Get-Date -Format s)" -Encoding UTF8
 
@@ -173,6 +240,7 @@ function Deploy-Stand($name, $ref, $port) {
 
     $pool = Install-Site $name $port $ordner
     Grant-Datenbank $pool
+    if ($name -ne 'testbase' -and $prDatenbankAusTestbase) { Copy-TestbaseDatenbank $name $pool }
     Remove-Item $offline -Force
     Start-WebAppPool -Name $pool -ErrorAction SilentlyContinue
     if ((Get-WebsiteState -Name $pool).Value -ne 'Started') { Start-Website -Name $pool }
