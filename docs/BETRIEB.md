@@ -20,7 +20,7 @@ Sicherheit: Die Datenbank kennt nur Anmeldungen über Entra ID (keine SQL-Passw�
 1. **Ressourcengruppe** in Switzerland North anlegen, z. B. `swr-test`.
 2. **Entra-ID-Gruppe** für die Administration der Datenbank anlegen (z. B. `swr-sql-admins`), sich selbst aufnehmen. Anzeigename und Objekt-ID notieren.
 3. **App-Registrierung** für GitHub Actions anlegen (`swr-github`), dann unter «Zertifikate & Geheimnisse» → «Verbundanmeldeinformationen» → «GitHub Actions»:
-   - Organisation `ELSSwift`, Repository `SwiftwaterRescue`, Entität «Branch», Name `main`.
+   - Organisation `SWRescue`, Repository `SwiftwaterRescue`, Entität «Branch», Name `main`.
 4. Der App-Registrierung auf der Ressourcengruppe die Rollen **Mitwirkender** und **Administrator für Benutzerzugriff** geben (die zweite braucht Bicep für die Rollenzuweisung Blob Storage). Für die Budget-Warnung zusätzlich **Mitwirkender für Kostenverwaltung**.
 5. Im GitHub-Repository unter «Settings» → «Secrets and variables» → «Actions» → **Variables** eintragen:
 
