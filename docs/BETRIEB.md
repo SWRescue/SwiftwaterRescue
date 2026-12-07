@@ -53,6 +53,14 @@ Variable `SWR_KOSTENSTUFE` auf `2` setzen und den Workflow mit «Nur Bicep» sta
 ## On-Premise auf Windows/IIS
 Paket aus dem CI (Artefakt «iis-paket») oder lokal mit `deploy/iis/paket.ps1`; Installation in [deploy/iis/INSTALLATION.md](../deploy/iis/INSTALLATION.md).
 
+### Lokales DEV-Environment (IIS)
+Für Tests auf dem eigenen Rechner liefert `deploy/iis/dev/deploy-dev.ps1` gepushte Stände in den lokalen IIS aus, je Stand eine Site mit eigenem App-Pool unter `C:\inetpub\swiftwaterdotnet\<stand>` und mit der Umgebung «Dev». Einmalig vorher als Administrator `deploy/iis/dev/einrichten.ps1` ausführen: Es aktiviert die Windows-Features und prüft das .NET 10 Hosting Bundle.
+- `deploy-dev.ps1 -Testbase`: origin/main auf `http://localhost:8090`
+- `deploy-dev.ps1 -Pr <n>`: PR n auf `http://localhost:<9000+n>`
+- `deploy-dev.ps1 -All`: testbase und alle offenen PRs; `-Entfernen` löscht Site, App-Pool und Ordner eines Stands
+
+Beide Skripte brauchen Administratorrechte. Sperrt der IIS die Abschnitte `handlers`, `webSocket` oder `requestFiltering` auf Serverebene (sonst Fehler 500.19, 0x80070021), entsperrt das Skript sie nur für die eigene Site.
+
 ## Prüfadressen
 - `/api/health` – Zustand (für Azure Health Check und Überwachung)
 - `/api/plattform/systeminfo` – Version, Umgebung, Sprachen
