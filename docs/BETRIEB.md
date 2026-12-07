@@ -57,3 +57,8 @@ Paket aus dem CI (Artefakt «iis-paket») oder lokal mit `deploy/iis/paket.ps1`;
 - `/api/health` – Zustand (für Azure Health Check und Überwachung)
 - `/api/plattform/systeminfo` – Version, Umgebung, Sprachen
 - `/api/openapi/v1.json` – API-Vertrag
+
+## GitHub ohne Bezahlplan
+Das Repository ist privat, die Organisation hat keinen bezahlten GitHub-Plan. Folgen:
+- **Keine Environments und kein Branch-Schutz**: Die Workflows verwenden Variablen des Repositorys; das CI prüft jeden PR, sperrt den Merge aber nicht. Vor dem Merge den grünen CI-Lauf von Hand prüfen.
+- **Actions-Minuten**: 2000 Minuten pro Monat gratis auf Linux-Runnern (das CI braucht wenige Minuten je Lauf). macOS-Runner zählen zehnfach; iOS-Builds der Flutter-App (ab Etappe 5) brauchen deshalb ein öffentliches Repository oder einen Bezahlplan.
