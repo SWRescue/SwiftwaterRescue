@@ -88,8 +88,10 @@ public sealed class VerfuegbarkeitAbfrageHandler(VerfuegbarkeitDienst dienst, IM
         var regeln = (await dienst.Speicher.RegelnAsync(personen, ct)).Where(r => r.GiltIn(dienst.Mandant)).ToList();
         return new VerfuegbarkeitDto(
             [.. personen.Select(p => dienst.Stand(p, abwesenheiten, regeln))],
-            [.. abwesenheiten.OrderBy(a => a.Von).Select(a => a.AlsDto(VerfuegbarkeitDienst.Aenderbar(anfrage.Akteur, a.KontoId, a.Mandanten, dienst.Mandant, verwaltung: true)))],
-            [.. regeln.Select(r => r.AlsDto(VerfuegbarkeitDienst.Aenderbar(anfrage.Akteur, r.KontoId, r.Mandanten, dienst.Mandant, verwaltung: true)))]);
+            [.. abwesenheiten.OrderBy(a => a.Von).Select(a => a.AlsDto(VerfuegbarkeitDienst.Aenderbar(anfrage.Akteur, a.KontoId, a.Mandanten, dienst.Mandant, verwaltung: true), Sicht(anfrage.Akteur, a.KontoId)))],
+            [.. regeln.Select(r => r.AlsDto(VerfuegbarkeitDienst.Aenderbar(anfrage.Akteur, r.KontoId, r.Mandanten, dienst.Mandant, verwaltung: true), Sicht(anfrage.Akteur, r.KontoId)))]);
+
+        Guid? Sicht(Guid akteur, Guid kontoId) => akteur == kontoId ? null : dienst.Mandant.Wert;
     }
 }
 

@@ -9,6 +9,7 @@
       <dt>{{ t('konto.email') }}</dt>
       <dd translate="no">{{ ich.email ?? '–' }}</dd>
     </dl>
+    <sw-profil />
 
     @if (meldung(); as meldung) {
       <sw-meldung [art]="meldung.fehler ? 'fehler' : 'erfolg'" data-test="meldung">

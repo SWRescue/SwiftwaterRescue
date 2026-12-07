@@ -149,7 +149,8 @@ input[type='radio'] {
 }
 
 button,
-a.knopf {
+a.knopf,
+label.knopf {
   display: inline-block;
   background: var(--panel);
   color: inherit;
@@ -355,4 +356,50 @@ dl.profil {
 sw-karte > :last-child,
 sw-karte > form > :last-child {
   margin-bottom: 0;
+}
+
+// Farbpunkte der Einsatzgruppen beim Namen (EI-24)
+.punkt {
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-inline-start: 0.25em;
+  border-radius: 50%;
+  vertical-align: baseline;
+}
+
+// Kleine Kennzeichnung (Status, Stand der Ausbildung)
+.chip {
+  display: inline-block;
+  padding: 0.05rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.85em;
+  white-space: nowrap;
+}
+.chip.gut {
+  border-color: var(--ok);
+  color: var(--oktx);
+}
+.chip.warnung {
+  border-color: #e0a100;
+  color: #e0a100;
+}
+.chip.schlecht {
+  border-color: var(--alarm);
+  color: var(--errtx);
+}
+
+.profilbild {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.profilbild.klein {
+  width: 1.8rem;
+  height: 1.8rem;
+  margin-inline-end: 0.4rem;
+  vertical-align: middle;
 }

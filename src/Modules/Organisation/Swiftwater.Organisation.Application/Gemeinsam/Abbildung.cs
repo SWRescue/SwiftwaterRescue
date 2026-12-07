@@ -11,11 +11,17 @@ public static class Abbildung
 {
     public static GruppeDto AlsDto(this Einsatzgruppe g) => new(g.Id, g.Name, g.Farbe, g.FarbeBeimNamen, g.Aktiv, g.Mitglieder);
 
-    public static AbwesenheitDto AlsDto(this Abwesenheit a, bool aenderbar) =>
-        new(a.Id, a.KontoId, a.Art == AbwesenheitArt.Ausgesetzt ? "ausgesetzt" : "abwesend", a.Von, a.Bis, a.Bemerkung, a.Mandanten, aenderbar);
+    // sicht: Mandant der Verwaltung; andere Organisationen der Person bleiben verborgen (ADR 0017).
+    public static AbwesenheitDto AlsDto(this Abwesenheit a, bool aenderbar, Guid? sicht = null) =>
+        new(a.Id, a.KontoId, a.Art == AbwesenheitArt.Ausgesetzt ? "ausgesetzt" : "abwesend", a.Von, a.Bis, a.Bemerkung, Sicht(a.Mandanten, sicht), aenderbar);
 
-    public static RegelDto AlsDto(this Einsatzzeitregel r, bool aenderbar) =>
-        new(r.Id, r.KontoId, r.Art == RegelArt.Einsatzzeit ? "einsatzzeit" : "ausgesetzt", (int)r.Tage, Zeit(r.Von), Zeit(r.Bis), r.Bemerkung, r.Mandanten, aenderbar);
+    // sicht: Mandant der Verwaltung; andere Organisationen der Person bleiben verborgen (ADR 0017).
+    public static RegelDto AlsDto(this Einsatzzeitregel r, bool aenderbar, Guid? sicht = null) =>
+        new(r.Id, r.KontoId, r.Art == RegelArt.Einsatzzeit ? "einsatzzeit" : "ausgesetzt", (int)r.Tage, Zeit(r.Von), Zeit(r.Bis), r.Bemerkung, Sicht(r.Mandanten, sicht), aenderbar);
+
+    /// <summary>Leer (= alle) bleibt leer, sonst nur der eigene Mandant.</summary>
+    private static IReadOnlyList<Guid> Sicht(IReadOnlyList<Guid> mandanten, Guid? sicht) =>
+        sicht is null || mandanten.Count == 0 ? mandanten : [sicht.Value];
 
     public static FaehigkeitDto AlsDto(this Faehigkeit f, int anzahl) => new(
         f.Id,

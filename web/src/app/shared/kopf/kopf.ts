@@ -3,8 +3,9 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
 import { Sprachwahl } from '../sprachwahl/sprachwahl';
+import { FarbschemaService } from '../farbschema/farbschema.service';
 
-/** Kopfzeile: Anwendung, Navigation des angemeldeten Kontos, Sprache. */
+/** Kopfzeile: Anwendung, Navigation des angemeldeten Kontos, Farbschema (FS-02) und Sprache. */
 @Component({
   selector: 'sw-kopf',
   imports: [TranslocoDirective, RouterLink, RouterLinkActive, Sprachwahl],
@@ -23,6 +24,16 @@ import { Sprachwahl } from '../sprachwahl/sprachwahl';
         } @else if (sitzung.bereit()) {
           <a routerLink="/anmelden">{{ t('kopf.anmelden') }}</a>
         }
+        <button
+          type="button"
+          class="schema"
+          (click)="farbschema.umschalten()"
+          [attr.aria-label]="t(farbschema.hell() ? 'farbschema.zu_dunkel' : 'farbschema.zu_hell')"
+          [title]="t(farbschema.hell() ? 'farbschema.zu_dunkel' : 'farbschema.zu_hell')"
+          data-test="farbschema"
+        >
+          {{ farbschema.hell() ? '🌙' : '☀️' }}
+        </button>
         <sw-sprachwahl />
       </nav>
     </header>
@@ -85,6 +96,7 @@ import { Sprachwahl } from '../sprachwahl/sprachwahl';
 })
 export class Kopf {
   protected readonly sitzung = inject(SitzungService);
+  protected readonly farbschema = inject(FarbschemaService);
   private readonly router = inject(Router);
 
   protected async abmelden(): Promise<void> {

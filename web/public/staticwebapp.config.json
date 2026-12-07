@@ -1,11 +1,7 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": [
-      "/i18n/*",
-      "/config.json",
-      "/*.{js,css,ico,png,svg,json,webmanifest}"
-    ]
+    "exclude": ["/i18n/*", "/config.json", "/*.{js,css,ico,png,svg,json,webmanifest}"]
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",

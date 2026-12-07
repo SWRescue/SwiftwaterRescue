@@ -5,8 +5,8 @@ Reihenfolge aus dem Konzept zu Issue #315 (`FACHGEBIETE.md`, Abschnitt «Reihenf
 | Etappe | Inhalt | Ergebnis | Stand |
 |---|---|---|---|
 | 0 | **Grundgerüst**: Repository, Lösungsstruktur, CI/CD, Azure-Umgebung (Bicep) und IIS-Paket, SharedKernel, Architekturtests, Angular-Hülle mit Übersetzung | leere Anwendung läuft auf Azure und IIS | abgeschlossen |
-| 1 | **Plattform und Identität**: Mandanten-Katalog, Anmeldung, Sitzungen, Rechte als Policies, Mandantenwahl ([Details](etappe-1.md)) | Anmeldung und Wechsel zwischen Organisationen | umgesetzt, Abnahme offen |
-| 2 | **Organisation**: Mitgliedschaften, Benutzerrollen, Einsatzgruppen, Abwesenheiten, Ausbildung, Kalender | Verwaltung der Personen | offen |
+| 1 | **Plattform und Identität**: Mandanten-Katalog, Anmeldung, Sitzungen, Rechte als Policies, Mandantenwahl ([Details](etappe-1.md)) | Anmeldung und Wechsel zwischen Organisationen | abgeschlossen |
+| 2 | **Organisation**: Mitgliedschaften, Benutzerrollen, Einsatzgruppen, Abwesenheiten, Ausbildung, Kalender ([Details](etappe-2.md)) | Verwaltung der Personen | umgesetzt, Abnahme offen |
 | 3 | **Einsatzkonfiguration** und Beginn **Migrationswerkzeug** | Einsatztypen einstellbar, erste Migration einer echten Organisation | offen |
 | 4 | **Einsatz-Kern**: Alarm, Teilnahme, Einsatzleitung, Nachrichten, Log, Echtzeit über SignalR, Push | Einsatz von Alarm bis Ende im Web | offen |
 | 5 | **Lage und Geodaten**: Karte, Markierungen, PLS, Suchgebiet, Flussdistanz, abgesuchte Strecken; Start **Flutter-Umstellung** | Einsatz mit Karte im Web und in der App | offen |
@@ -17,4 +17,4 @@ Reihenfolge aus dem Konzept zu Issue #315 (`FACHGEBIETE.md`, Abschnitt «Reihenf
 | 10 | **Foederation**, **Assistent**, **Oeffentlich** (inkl. Demo-Mandant) | Partner, KI, öffentliche Ansicht | offen |
 | 11 | **Parität und Umschaltung**: Paritätsliste schliessen, Lasttest, Migration aller Organisationen, App-Version mit neuer Server-Adresse | Umschaltung | offen |
 
-Hinweis zu Etappe 5: iOS-Builds der Flutter-App brauchen macOS-Runner; ohne bezahlten GitHub-Plan geht das nur mit einem öffentlichen Repository (siehe [BETRIEB.md](../BETRIEB.md#github-ohne-bezahlplan)).
+Hinweis zu Etappe 5: iOS-Builds der Flutter-App brauchen macOS-Runner; das Repository ist öffentlich, damit stehen sie ohne Bezahlplan zur Verfügung (siehe [BETRIEB.md](../BETRIEB.md#github-ohne-bezahlplan)).

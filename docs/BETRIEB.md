@@ -35,7 +35,7 @@ Sicherheit: Die Datenbank kennt nur Anmeldungen über Entra ID (keine SQL-Passw�
 | `SWR_KOSTENSTUFE` | `1` (später `2`) |
 | `SWR_BUDGET_EMAIL` | E-Mail-Adresse für die Budget-Warnung |
 
-   Es sind **Variablen**, keine Geheimnisse: Dank OIDC gibt es kein Passwort. Bewusst keine GitHub-«Environments», weil diese in privaten Repositories ohne bezahlten GitHub-Plan nicht verfügbar sind.
+   Es sind **Variablen**, keine Geheimnisse: Dank OIDC gibt es kein Passwort. Bisher ohne GitHub-«Environments» (sie waren im privaten Repository nicht verfügbar); seit das Repository öffentlich ist, wären sie möglich, etwa mit Freigabe vor dem Produktivsystem.
 
 6. Workflow **«Azure Testsystem»** von Hand starten (Actions → Run workflow). Ohne `AZURE_CLIENT_ID` wird er übersprungen.
 7. Nach dem ersten Lauf des Workflows in der Datenbank als Mitglied der Admin-Gruppe ausführen, damit die API zugreifen darf. **Nötig, bevor die API startet**: Sie wendet beim Start die Migrationen an und startet ohne diese Rechte nicht (der Rauchtest des Workflows schlägt dann fehl; nach dem SQL den Workflow erneut starten):
@@ -100,6 +100,7 @@ Einstellungen (IIS: `appsettings.Production.json`; Azure: App-Einstellungen mit 
 - `/api/openapi/v1.json` – API-Vertrag
 
 ## GitHub ohne Bezahlplan
-Das Repository ist privat, die Organisation hat keinen bezahlten GitHub-Plan. Folgen:
-- **Keine Environments und kein Branch-Schutz**: Die Workflows verwenden Variablen des Repositorys; das CI prüft jeden PR, sperrt den Merge aber nicht. Vor dem Merge den grünen CI-Lauf von Hand prüfen.
-- **Actions-Minuten**: 2000 Minuten pro Monat gratis auf Linux-Runnern (das CI braucht wenige Minuten je Lauf). macOS-Runner zählen zehnfach; iOS-Builds der Flutter-App (ab Etappe 5) brauchen deshalb ein öffentliches Repository oder einen Bezahlplan.
+Das Repository ist öffentlich, die Organisation hat keinen bezahlten GitHub-Plan. Folgen:
+- **Environments und Branch-Schutz** sind in öffentlichen Repositories auch ohne Bezahlplan verfügbar, aber noch nicht eingerichtet: Die Workflows verwenden Variablen des Repositorys; das CI prüft jeden PR, sperrt den Merge aber nicht. Vor dem Merge den grünen CI-Lauf von Hand prüfen. Empfehlung: Branch-Schutz für `main` mit Pflicht-Check «CI».
+- **Actions-Minuten**: Für öffentliche Repositories sind Standard-Runner (Linux, Windows, macOS) gratis und ohne Minutenlimit; iOS-Builds der Flutter-App (ab Etappe 5) laufen auf macOS-Runnern.
+- **Öffentlich heisst**: Code, Issues, PRs und Logs der Workflows sind für alle lesbar. Geheimnisse nur als Secrets bzw. über OIDC, nie in Dateien oder Ausgaben; Workflows aus Forks erhalten keine Secrets.

@@ -31,20 +31,20 @@ Regeln:
 | RB-11 | Plattform | 1 | offen | Test-, Entwicklungs- und Produktivsystem sind an unterschiedlich umrandeten App-Symbolen erkennbar |  |
 | RB-12 | Plattform | 1 | offen | Übersichtliche Ordnerstruktur im Repository: Web-App und API in einem eigenen Ordner, der dem Webroot auf … |  |
 | RB-13 | Plattform | 1 | offen | Rückfragen erscheinen überall (Einsatz-App, Verwaltung, «Meine Einsätze») als eigener Dialog im Stil der … |  |
-| RB-14 | Plattform | 1 | offen | Alle Seiten und Antworten der API senden Sicherheits-Header: kein Einbetten in fremde Seiten … |  |
+| RB-14 | Plattform | 2 | umgesetzt | Alle Seiten und Antworten der API senden Sicherheits-Header: kein Einbetten in fremde Seiten … | Middleware `SicherheitsHeader` (API, auch IIS) und `staticwebapp.config.json` (Web), HSTS ausser in der Entwicklung |
 | RB-15 | Plattform | 1 | offen | Der Server ruft Adressen aus der Verwaltung, von Partnern oder aus Push-Abos nur auf öffentlichen … |  |
 | RB-16 | Plattform | 1 | offen | Ein Gerät kann nur ein Gewässernetz in den Zwischenspeicher laden, das der Server kurz zuvor für dieselbe … |  |
 | KO-01 | Identitaet | 1 | umgesetzt | Anmeldung mit Benutzername und Passwort (Spec). | Anmeldename oder E-Mail-Adresse (Entscheid 07.12.2026) |
 | KO-02 | Identitaet | 1 | umgesetzt | Jede Person kann ihr eigenes Passwort ändern (aktuelles Passwort nötig) (AG). |  |
 | KO-03 | Identitaet | 1 | umgesetzt | Administratoren setzen Passwörter zurück; die Person wird abgemeldet und muss beim nächsten Login ein … | Zusätzlich «Passwort vergessen» per E-Mail-Link (Entscheid 07.12.2026) |
-| KO-04 | Identitaet | 2 | offen | Persönliche Einstellungen auf einer eigenen Seite «Profil»: Profilbild, Passwort, Abmelden, … | Aus Etappe 1 verschoben (Profil) |
+| KO-04 | Identitaet | 5 | offen | Persönliche Einstellungen auf einer eigenen Seite «Profil»: Profilbild, Passwort, Abmelden, … | Etappe 2: Profil mit Bild, Sprache, Einheit, Farbschema und Geräten, Einsatzfähigkeit und Ausbildung in der Übersicht der Organisation; Push, Übungsmodus, Koordinaten, Navigations-App und AI folgen mit ihren Modulen |
 | KO-05 | Identitaet | 1 | umgesetzt | Abmelden löscht den auf dem Gerät gemerkten Stand |  |
-| KO-06 | Identitaet | 2 | offen | Das Profil ist in Karten gegliedert (Konto, Alarmierung, Anzeige, AI-Assistent, Rechtliches), je Thema mit … | Aus Etappe 1 verschoben (Profil) |
+| KO-06 | Identitaet | 5 | offen | Das Profil ist in Karten gegliedert (Konto, Alarmierung, Anzeige, AI-Assistent, Rechtliches), je Thema mit … | Etappe 2: Konto und Profil als Karten, Verfügbarkeit und Ausbildung als Karten der Übersicht; Karten Alarmierung, Anzeige, AI mit der Einsatz-App |
 | KO-07 | Identitaet | 1 | umgesetzt | Abmelden meldet auch auf dem Server ab: Der Anmeldeschlüssel des Browsers bzw. die Sitzung der App ist … |  |
-| KO-08 | Identitaet | 1 | offen | Die nativen Apps erhalten je Gerät eine eigene Anmeldung: Eine Anmeldung in der App meldet weder den … | Sitzung je Gerät umgesetzt, eigener Passwortwechsel meldet andere Geräte ab; Liste der angemeldeten Geräte im Profil folgt in Etappe 2 |
-| KO-09 | Identitaet | 2 | offen | Geschwindigkeiten (Fliessgeschwindigkeit, Flussdistanz, Helikopter) erscheinen wahlweise in m/s, in km/h … | Aus Etappe 1 verschoben (Profil) |
+| KO-08 | Identitaet | 2 | umgesetzt | Die nativen Apps erhalten je Gerät eine eigene Anmeldung: Eine Anmeldung in der App meldet weder den … | Sitzung je Gerät, Liste im Profil mit Abmelden einzeln; Anzeige in der nativen App mit Etappe 5 |
+| KO-09 | Identitaet | 5 | offen | Geschwindigkeiten (Fliessgeschwindigkeit, Flussdistanz, Helikopter) erscheinen wahlweise in m/s, in km/h … | Etappe 2: Vorgabe der Organisation und Wahl im Profil; Anzeige und Eingabe mit Lage (Etappe 5) |
 | KO-10 | Identitaet | 1 | umgesetzt | Passwortregeln, in der Verwaltung einstellbar (Personen → «Passwortregeln»): Mindestlänge (Standard 10 … | Seite «Passwortregeln» unter Organisation |
-| KO-11 | Identitaet | 2 | offen | Profilbilder nimmt der Server nur als Bild (PNG, JPEG, WebP, GIF als Data-URL) an; Farben der … | Aus Etappe 1 verschoben (Profil) |
+| KO-11 | Identitaet | 2 | umgesetzt | Profilbilder nimmt der Server nur als Bild (PNG, JPEG, WebP, GIF als Data-URL) an; Farben der … | Profilbild nur PNG/JPEG/WebP/GIF als Data-URL (höchstens 100 000 Zeichen), Farben der Einsatzgruppen nur #rrggbb; Spezialrollen mit Etappe 3 |
 | KO-12 | Identitaet | 1 | umgesetzt | Nach 5 Fehlversuchen für einen Benutzernamen bzw. 30 Fehlversuchen von einer IP-Adresse innert 15 Minuten … | Bremse je IP-Adresse im Speicher der Instanz (ADR 0016) |
 | KO-13 | Identitaet | 1 | umgesetzt | Anmeldeschlüssel werden auf dem Server nur als Hash gespeichert. Eine Anmeldung im Browser verfällt nach … |  |
 | KO-14 | Identitaet | 1 | umgesetzt | Zwei-Faktor-Anmeldung mit einer Authenticator-App (TOTP, RFC 6238): Jede Person kann sie im Profil … | Abweichung: Organisation kann die Zwei-Faktor-Anmeldung verlangen statt das Einrichten auszuschalten (Entscheid 07.12.2026); native App folgt in Etappe 5 |
@@ -53,11 +53,11 @@ Regeln:
 | BE-03 | Identitaet | 1 | umgesetzt | Die Rolle Systemadministrator hat immer alle Rechte, auch künftige, und ist weder änderbar noch … |  |
 | BE-04 | Identitaet | 1 | umgesetzt | Niemand kann Rechte vergeben oder Personen bearbeiten, deren Rechte über die eigenen hinausgehen |  |
 | BE-05 | Identitaet | 1 | umgesetzt | Eine Rolle kann bei neuen Benutzern vorausgewählt sein |  |
-| BE-06 | Identitaet | 2 | offen | Benutzer entfernen = deaktivieren: abgemeldet, aus dem laufenden Einsatz ausgetragen, Daten bleiben, … | Aus Etappe 1 verschoben |
-| BE-07 | Identitaet | 2 | offen | Löschen nur für Konten, die sich nie angemeldet haben und in keinen Einsatz- oder Übungsdaten vorkommen … | Aus Etappe 1 verschoben |
+| BE-06 | Identitaet | 4 | offen | Benutzer entfernen = deaktivieren: abgemeldet, aus dem laufenden Einsatz ausgetragen, Daten bleiben, … | Etappe 2: Deaktivieren (meldet ab) und Reaktivieren, Daten bleiben; Austragen aus dem laufenden Einsatz mit Etappe 4 |
+| BE-07 | Identitaet | 4 | offen | Löschen nur für Konten, die sich nie angemeldet haben und in keinen Einsatz- oder Übungsdaten vorkommen … | Etappe 2: Löschen von Einladungen und nie angemeldeten Konten, sonst nur mit «Endgültig löschen»; Prüfung auf Einsatz- und Übungsdaten mit Etappe 4 |
 | BE-08 | Identitaet | 1 | umgesetzt | Die Verwaltung zeigt jeder Person nur die Bereiche, für die sie ein Recht hat | Web: Bereiche der Organisation nach Rechten |
-| BE-09 | Identitaet | 1 | offen | Die Benutzerkarten in der Verwaltung zeigen Status, letzte Anmeldung und Passwort (gesetzt bzw. Wechsel … | Liste mit Status, letzter Anmeldung, Passwort und Zwei-Faktor vorhanden; Karten mit Chips und Profilbild folgen in Etappe 2 |
-| BE-10 | Identitaet | 1 | offen | Die Benutzerliste ist nach aktiven und deaktivierten Personen getrennt (deaktivierte eingeklappt) und ab … |  |
+| BE-09 | Identitaet | 2 | umgesetzt | Die Benutzerkarten in der Verwaltung zeigen Status, letzte Anmeldung und Passwort (gesetzt bzw. Wechsel … | Profilbild, Status-Chip, letzte Anmeldung, Passwort und Zwei-Faktor; Rollen und Einsatzgruppen als Chips |
+| BE-10 | Identitaet | 2 | umgesetzt | Die Benutzerliste ist nach aktiven und deaktivierten Personen getrennt (deaktivierte eingeklappt) und ab … | Suche immer sichtbar (Name, Anmeldename, E-Mail, Rolle, Gruppe) |
 | BE-11 | Identitaet | 1 | offen | Eigenes Recht «Geodaten übernehmen und abgleichen»: Objekte aus OpenStreetMap als feste Standorte … |  |
 | BE-12 | Identitaet | 1 | offen | Recht «Fahrzeuge ausserhalb von Einsätzen sehen», wirksam, wenn die Verwaltung die Sichtbarkeit ohne … |  |
 | BE-13 | Identitaet | 1 | offen | Spezialrecht «Endgültig löschen»: zusammen mit dem Recht des Bereichs lassen sich auch Elemente löschen, … |  |
@@ -73,18 +73,18 @@ Regeln:
 | EI-10 | Einsatz | 4 | offen | Einsatzleitung = Rolle Einsatzleitung, Einrückoption mit Leitungsrechten, Recht «Jeden Einsatz leiten» … |  |
 | EI-11 | Einsatz | 4 | offen | Die Einsatzleitung kann den Einsatz beenden, Einsatzkräfte entfernen und deren Spezialrollen ändern (AG). |  |
 | EI-12 | Einsatz | 4 | offen | Einsatztyp überall sichtbar und unterscheidbar, in seiner Farbe; angelegt «Einsatz» rot, «Übung» blau (AG, … |  |
-| EI-13 | Einsatz | 4 | offen | Einsatzgruppen in der Verwaltung: Name, Farbe, Mitglieder; deaktivieren oder löschen (bisherige Einsätze … |  |
+| EI-13 | Einsatz | 2 | umgesetzt | Einsatzgruppen in der Verwaltung: Name, Farbe, Mitglieder; deaktivieren oder löschen (bisherige Einsätze … | Neue Gruppe erhält eine unbenutzte Farbe; Abwesende markiert mit dem Recht «Abwesenheiten verwalten» |
 | EI-14 | Einsatz | 4 | offen | Beim Start werden Einsatzgruppen aufgeboten; nur ihre Mitglieder werden alarmiert. Bei Einsatztypen, die … |  |
-| EI-15 | Einsatz | 4 | offen | Welche Einsatzgruppen eine Person aufbieten darf, legen ihre Benutzerrollen fest; «Alle aufbietbaren … |  |
+| EI-15 | Einsatz | 4 | offen | Welche Einsatzgruppen eine Person aufbieten darf, legen ihre Benutzerrollen fest; «Alle aufbietbaren … | Etappe 2: Einstellung an der Benutzerrolle; Wirkung beim Aufbieten mit Etappe 4 |
 | EI-16 | Einsatz | 4 | offen | Einsatztypen sind frei konfigurierbar und erweiterbar (Name, Farbe, Reihenfolge, aktiv); angelegt … |  |
 | EI-17 | Einsatz | 4 | offen | Nicht Aufgebotene sehen einen Einsatz nicht und können nicht beitreten. Ausnahmen: Beim Einsatztyp ist … |  |
 | EI-18 | Einsatz | 4 | offen | Die Einsatzleitung kann weitere Gruppen (bei Typen, die das erlauben, auch Personen) oder alle nachbieten; … |  |
-| EI-19 | Einsatz | 4 | offen | Jede Person kann sich selbst abwesend melden oder ihre Einsatzfähigkeit vorübergehend aussetzen (von–bis … |  |
-| EI-20 | Einsatz | 4 | offen | Personen mit dem Recht «Abwesenheiten verwalten» erfassen, ändern und beenden Abwesenheiten aller Personen … |  |
-| EI-21 | Einsatz | 4 | offen | Abwesenheiten sind bei der Zuteilung der Einsatzgruppen und beim Aufbieten ersichtlich (je Person und … |  |
+| EI-19 | Einsatz | 4 | offen | Jede Person kann sich selbst abwesend melden oder ihre Einsatzfähigkeit vorübergehend aussetzen (von–bis … | Etappe 2: Abwesenheiten und Aussetzen mit Stand; Wirkung auf Alarm und Aufgebot mit Etappe 4 |
+| EI-20 | Einsatz | 2 | umgesetzt | Personen mit dem Recht «Abwesenheiten verwalten» erfassen, ändern und beenden Abwesenheiten aller Personen … | Nur Einträge, die ausschliesslich für die eigene Organisation gelten (ADR 0017) |
+| EI-21 | Einsatz | 4 | offen | Abwesenheiten sind bei der Zuteilung der Einsatzgruppen und beim Aufbieten ersichtlich (je Person und … | Etappe 2: bei der Zuteilung der Einsatzgruppen sichtbar; beim Aufbieten mit Etappe 4 |
 | EI-22 | Einsatz | 4 | entfällt | entfallen: Die Vorauswahl der Einsatzgruppen steht beim Einsatztyp (EI-16) | in der PHP-Version entfallen |
 | EI-23 | Einsatz | 4 | offen | Einzelpersonen fürs Aufgebot werden aus einer filterbaren Liste aller Personen gewählt, ohne Texteingabe |  |
-| EI-24 | Einsatz | 4 | offen | In der Verwaltung steht beim Namen einer Person ein Farbpunkt je Einsatzgruppe (Benutzer, Einsatzgruppen, … |  |
+| EI-24 | Einsatz | 2 | umgesetzt | In der Verwaltung steht beim Namen einer Person ein Farbpunkt je Einsatzgruppe (Benutzer, Einsatzgruppen, … | Personen, Einsatzgruppen, Abwesenheiten, Ausbildung, Kalender; weitere Listen mit ihren Modulen |
 | EI-25 | Einsatz | 4 | offen | Läuft ein Einsatz, den man sehen darf, aber nicht angenommen hat (auch nach dem Verlassen), steht oben auf … |  |
 | EI-26 | Einsatz | 4 | offen | Die Stufe der Meldungen stellt man je Einsatztyp und Meldungstyp ein: Alarm (EI-03), Nachrichten (auch … |  |
 | EI-27 | Einsatz | 4 | offen | Einsatztypen lassen sich als Sekundäreinsatz einstellen: Er startet ohne Alarm (kein Push, kein Alarm in … |  |
@@ -98,9 +98,9 @@ Regeln:
 | EI-35 | Einsatz | 4 | offen | Laufen mehrere Einsätze, wählt man im Menü (Karte «Laufende Einsätze») den angezeigten; die Wahl bleibt … |  |
 | EI-36 | Einsatz | 4 | offen | Man nimmt höchstens an einem Einsatz gleichzeitig teil: Wer einen anderen annimmt, verlässt nach Rückfrage … |  |
 | EI-37 | Einsatz | 4 | offen | Die Lage der übrigen laufenden Einsätze (PLS, Markierungen, Bereiche, Linien, Rettlinge mit Standort, … |  |
-| EI-38 | Einsatz | 4 | offen | Jede Person kann regelmässige Einsatzzeiten festlegen, je Regel Wochentage, Uhrzeit von–bis (auch über … |  |
-| EI-39 | Einsatz | 4 | offen | Mit dem Recht «Abwesenheiten verwalten» erfasst, ändert und entfernt man die Regeln aller Personen in der … |  |
-| EI-40 | Einsatz | 4 | offen | Kalender (admin.html#kalender, ohne Verwaltungsrecht): Monatsansicht und Liste mit allen terminlichen … |  |
+| EI-38 | Einsatz | 4 | offen | Jede Person kann regelmässige Einsatzzeiten festlegen, je Regel Wochentage, Uhrzeit von–bis (auch über … | Etappe 2: Regeln mit Stand (Zürcher Ortszeit) im Web; Wirkung auf den Alarm mit Etappe 4, nativ mit Etappe 5 |
+| EI-39 | Einsatz | 2 | umgesetzt | Mit dem Recht «Abwesenheiten verwalten» erfasst, ändert und entfernt man die Regeln aller Personen in der … | Filter «Nur nicht einsatzfähige» |
+| EI-40 | Einsatz | 8 | offen | Kalender (admin.html#kalender, ohne Verwaltungsrecht): Monatsansicht und Liste mit allen terminlichen … | Etappe 2: Monatsansicht und Liste mit Abwesenheiten, Regeln und ablaufenden Ausbildungen; Einsätze mit Etappe 4, Übungsplan mit Etappe 8 |
 | EI-41 | Einsatz | 4 | offen | Die Alarm-Meldung (Web-App rote Benachrichtigung, native App Vollbild) erscheint bei jedem Einsatztyp und … |  |
 | EI-42 | Einsatz | 4 | offen | Persönlicher Testalarm im Profil (Karte «Alarmierung»): Stufe wählen (Kritisch, Hoch, Normal, Leise), nach … |  |
 | KA-01 | Lage | 5 | offen | Karte im Vollbild; alle Bedienelemente in einem versteckten Menü (☰) (AG). |  |
@@ -253,8 +253,8 @@ Regeln:
 | VW-03 | Organisation | 2 | offen | Hinweise verschwinden von selbst; nur Rückfragen brauchen einen Klick (AG). |  |
 | VW-04 | Organisation | 2 | offen | Navigation der Verwaltung: Kategorien mit Symbol und Anzahl einklappbar, die Kategorie des geöffneten … |  |
 | VW-05 | Organisation | 2 | offen | Passwort ändern, Abmelden und Impressum stehen in der Kopfzeile der Verwaltung in einem Konto-Menü mit dem … |  |
-| VW-06 | Organisation | 2 | offen | Technisches Applikationslog in der Verwaltung (Kategorie «System», eigenes Recht): Ereignisse … |  |
-| VW-07 | Organisation | 2 | offen | Das Applikationslog wird nach einer einstellbaren Frist gelöscht (1–365 Tage, Standard 30); die … |  |
+| VW-06 | Organisation | 4 | offen | Technisches Applikationslog in der Verwaltung (Kategorie «System», eigenes Recht): Ereignisse … | Etappe 2: Log je Organisation mit Filter nach Stufe und Suche, Personen, Gruppen, Rollen und Einstellungen; Anmeldungen (ohne Mandant), Einsätze, Push und Skriptfehler folgen |
+| VW-07 | Organisation | 2 | umgesetzt | Das Applikationslog wird nach einer einstellbaren Frist gelöscht (1–365 Tage, Standard 30); die … | Frist 1–365 Tage (Standard 30), Löschung beim Schreiben höchstens stündlich; Nennung in der Datenschutzerklärung mit Etappe 9 |
 | VW-08 | Organisation | 2 | offen | Kopfzeile der Verwaltung und von «Meine Einsätze» mit Logo und Name der Organisation; Fusszeile mit … |  |
 | VW-09 | Organisation | 2 | offen | Einheitliche Gestaltung aller Bereiche (#95): Stammdaten (Einrückoptionen, Spezialrollen, Externe, Feste … |  |
 | VW-10 | Organisation | 2 | offen | Deaktivierte Einträge stehen getrennt in einer zugeklappten Gruppe «Deaktiviert (N)», auch bei Externen, … |  |
@@ -378,11 +378,11 @@ Regeln:
 | FZ-13 | Mittel | 6 | offen | Der Demo-Modus zeigt fiktive Fahrzeuge (Bus mit Anhänger und Boot, Kommandofahrzeug): Sie fahren mit den … |  |
 | FZ-14 | Mittel | 6 | offen | «Fahrzeuge jetzt scannen» in der nativen App (Fenster «Einsatzkräfte» unter «Fahrzeuge» und Profil, Karte … |  |
 | FZ-15 | Mittel | 6 | offen | Batteriestand der Beacons (#224): Beacons von DX-Smart mit eingeschaltetem Frame «Device Info» senden … |  |
-| AU-01 | Organisation | 2 | offen | Die Verwaltung richtet Fähigkeiten ein (Name, Kategorie, Beschreibung, Reihenfolge): Gültigkeit … |  |
-| AU-02 | Organisation | 2 | offen | Je Person wird die Ausbildung bzw. Auffrischung mit Datum und optionaler Bemerkung erfasst; es gilt der … |  |
-| AU-03 | Organisation | 2 | offen | Stand je Fähigkeit: gültig (mit Ablaufdatum), läuft bald ab (innerhalb der Vorwarnung), abgelaufen, fehlt … |  |
-| AU-04 | Organisation | 2 | offen | Jede Person sieht ihre Ausbildungen im Profil der Einsatz-App (Web und nativ) und erhält im Menü ohne … |  |
-| AU-05 | Organisation | 2 | offen | Verwaltung → Personen → «Ausbildung» (Recht «Ausbildung verwalten»): Übersicht Personen × Fähigkeiten mit … |  |
+| AU-01 | Organisation | 2 | umgesetzt | Die Verwaltung richtet Fähigkeiten ein (Name, Kategorie, Beschreibung, Reihenfolge): Gültigkeit … | |
+| AU-02 | Organisation | 2 | umgesetzt | Je Person wird die Ausbildung bzw. Auffrischung mit Datum und optionaler Bemerkung erfasst; es gilt der … | |
+| AU-03 | Organisation | 2 | umgesetzt | Stand je Fähigkeit: gültig (mit Ablaufdatum), läuft bald ab (innerhalb der Vorwarnung), abgelaufen, fehlt … | |
+| AU-04 | Organisation | 5 | offen | Jede Person sieht ihre Ausbildungen im Profil der Einsatz-App (Web und nativ) und erhält im Menü ohne … | Etappe 2: Ausbildungen in der Übersicht der Organisation (Web); Hinweis im Menü der Einsatz-App und nativ mit Etappe 5 |
+| AU-05 | Organisation | 2 | umgesetzt | Verwaltung → Personen → «Ausbildung» (Recht «Ausbildung verwalten»): Übersicht Personen × Fähigkeiten mit … | |
 | BA-01 | Plattform | 1 | offen | Eine Bedienungsanleitung für Einsatzkräfte, Einsatzleitung, Übungsleitung und Verwaltung steht ohne … |  |
 | BA-02 | Plattform | 1 | offen | Die Kapitel sind Markdown-Dateien (hilfe/*.md) mit Bildschirmfotos aus dem Demo-Modus; die Fotos entstehen … |  |
 | BA-03 | Plattform | 1 | offen | Kontextbezogene Links: Knopf «?» in der Kopfzeile des Menüs (je nach Register bzw. ohne Einsatz), in den … |  |
@@ -415,8 +415,8 @@ Regeln:
 | DO-13 | Dokumente | 8 | offen | Native App: dieselbe Ablage mit Suche, Favoriten, Lesebestätigung, Vorschlägen (ohne Datei) und … |  |
 | DO-14 | Dokumente | 8 | offen | Verwaltung der Ablage mit Ordnerbaum (Anzahl Einträge, eingeschränkte Ordner gekennzeichnet, «Alle … |  |
 | ML-01 | Plattform | 1 | offen | Web-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, Dokumentseite, Rechtliches, Bedienungsanleitung … |  |
-| ML-02 | Plattform | 1 | offen | Jede Person wählt ihre Sprache (bei der Anmeldung, im Profil, im Konto-Menü der Verwaltung, in den … |  |
-| ML-03 | Plattform | 1 | offen | Die Organisation legt eine Vorgabesprache fest (Verwaltung → Funktionen → «Sprache») |  |
+| ML-02 | Plattform | 2 | umgesetzt | Jede Person wählt ihre Sprache (bei der Anmeldung, im Profil, im Konto-Menü der Verwaltung, in den … | Wahl im Profil, gilt für das Konto; in der nativen App mit Etappe 5 |
+| ML-03 | Plattform | 2 | umgesetzt | Die Organisation legt eine Vorgabesprache fest (Verwaltung → Funktionen → «Sprache») | Verwaltung → Einstellungen |
 | ML-04 | Plattform | 1 | offen | Push-Meldungen (Alarm, Nachrichten, Einsatzende, Durchsagen, Dokumente, Feedback, Testalarm) kommen in der … |  |
 | ML-05 | Plattform | 1 | offen | Datum und Zahlen erscheinen im Format der gewählten Sprache; der AI-Assistent antwortet in der Sprache der … |  |
 | ML-06 | Plattform | 1 | offen | Übersetzt werden die Texte der App; Eingaben der Organisation (Einsatztypen, Rollen, Meldungen, Dokumente … |  |
@@ -501,9 +501,9 @@ Regeln:
 | ER-08 | Kommunikation | 7 | offen | Datenschutz: Der Gerätezustand ist Personendaten; er ist in Datenauskunft und Löschung enthalten, entfällt … |  |
 | ER-09 | Kommunikation | 7 | offen | Grenze: Der Probealarm wird nicht je Person quittiert; Browser werden nicht verfolgt |  |
 | ER-10 | Kommunikation | 7 | offen | Stiller Test der Partnerorganisationen (#60): Einmal am Tag (ein-/ausschaltbar, Standard ein) prüft der … |  |
-| FS-01 | Plattform | 1 | offen | Alle Seiten der Web-Oberfläche (Einsatz-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, … |  |
-| FS-02 | Plattform | 1 | offen | Jede Person wählt das Farbschema je Gerät und Browser: «Automatisch (wie Gerät)» (Standard), «Dunkel» oder … |  |
-| FS-03 | Plattform | 1 | offen | Bei «Automatisch» folgt die Oberfläche der Geräteeinstellung auch während der Anzeige; die Farbe der … |  |
+| FS-01 | Plattform | 2 | umgesetzt | Alle Seiten der Web-Oberfläche (Einsatz-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, … | Alle bisherigen Seiten; neue Seiten verwenden die gemeinsamen Farbvariablen |
+| FS-02 | Plattform | 2 | umgesetzt | Jede Person wählt das Farbschema je Gerät und Browser: «Automatisch (wie Gerät)» (Standard), «Dunkel» oder … | Wahl im Profil, Knopf ☀️/🌙 in der Kopfzeile |
+| FS-03 | Plattform | 2 | umgesetzt | Bei «Automatisch» folgt die Oberfläche der Geräteeinstellung auch während der Anzeige; die Farbe der … | |
 | FS-04 | Plattform | 1 | offen | Kartensymbole, Kartenbeschriftungen und das Profil der Fliessgeschwindigkeit bleiben in beiden Schemata … |  |
 | FS-05 | Plattform | 1 | offen | Grenze: Die native App (Flutter) hat keine eigene Wahl hell/dunkel (folgt dem Gerät; Nachtmodus siehe … |  |
 | FS-06 | Plattform | 1 | offen | Nachtmodus (rot): Zusätzlich zu hell und dunkel gibt es ein rotes Schema, in dem die ganze Oberfläche samt … |  |

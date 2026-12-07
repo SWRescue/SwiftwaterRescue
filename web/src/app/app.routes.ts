@@ -53,6 +53,32 @@ export const routes: Routes = [
         loadComponent: () => import('./features/organisation/rollen').then((m) => m.Rollen),
       },
       {
+        path: 'gruppen',
+        loadComponent: () => import('./features/organisation/gruppen').then((m) => m.Gruppen),
+      },
+      {
+        path: 'abwesenheiten',
+        loadComponent: () =>
+          import('./features/organisation/abwesenheiten').then((m) => m.Abwesenheiten),
+      },
+      {
+        path: 'ausbildung',
+        loadComponent: () => import('./features/organisation/ausbildung').then((m) => m.Ausbildung),
+      },
+      {
+        path: 'einstellungen',
+        loadComponent: () =>
+          import('./features/organisation/einstellungen').then((m) => m.Einstellungen),
+      },
+      {
+        path: 'applog',
+        loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
+      },
+      {
+        path: 'kalender',
+        loadComponent: () => import('./features/organisation/kalender').then((m) => m.Kalender),
+      },
+      {
         path: 'richtlinie',
         loadComponent: () => import('./features/organisation/richtlinie').then((m) => m.Richtlinie),
       },

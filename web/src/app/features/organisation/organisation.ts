@@ -34,6 +34,26 @@ import { Meldung } from '../../shared/meldung/meldung';
               t('organisation.richtlinie')
             }}</a>
           }
+          @if (gruppen()) {
+            <a routerLink="gruppen" routerLinkActive="aktiv">{{ t('gruppen.titel') }}</a>
+          }
+          @if (abwesenheiten()) {
+            <a routerLink="abwesenheiten" routerLinkActive="aktiv">{{
+              t('verfuegbarkeit.verwaltung_titel')
+            }}</a>
+          }
+          @if (ausbildung()) {
+            <a routerLink="ausbildung" routerLinkActive="aktiv">{{ t('ausbildung.titel') }}</a>
+          }
+          @if (einstellungen()) {
+            <a routerLink="einstellungen" routerLinkActive="aktiv">{{
+              t('einstellungen.titel')
+            }}</a>
+          }
+          @if (applog()) {
+            <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
+          }
+          <a routerLink="kalender" routerLinkActive="aktiv">{{ t('kalender.titel') }}</a>
         </nav>
         <router-outlet />
       } @else {
@@ -47,6 +67,11 @@ export class Organisation {
   protected readonly kontext = inject(OrganisationKontext);
   protected readonly benutzer = this.kontext.darf('users');
   protected readonly rollen = this.kontext.darf('uroles');
+  protected readonly gruppen = this.kontext.darf('groups');
+  protected readonly abwesenheiten = this.kontext.darf('avail');
+  protected readonly ausbildung = this.kontext.darf('skills');
+  protected readonly einstellungen = this.kontext.darf('cfg_func');
+  protected readonly applog = this.kontext.darf('applog');
 
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();

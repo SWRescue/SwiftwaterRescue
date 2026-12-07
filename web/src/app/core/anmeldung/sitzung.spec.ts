@@ -2,6 +2,7 @@ import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
+import { TranslocoTestingModule } from '@jsverse/transloco';
 import { firstValueFrom } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { provideApiConfiguration } from '../api/generiert/api-configuration';
@@ -15,6 +16,9 @@ const ICH = {
   name: 'Anna',
   email: null,
   istPlattformAdministrator: false,
+  geschwindigkeit: null,
+  profilbild: null,
+  sprache: null,
   passwortWechselNoetig: false,
   zweiFaktorAktiv: false,
   organisationen: [],
@@ -39,6 +43,12 @@ describe('SitzungService und tokenInterceptor', () => {
   beforeEach(() => {
     localStorage.clear();
     TestBed.configureTestingModule({
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { de: {} },
+          translocoConfig: { availableLangs: ['de'], defaultLang: 'de' },
+        }),
+      ],
       providers: [
         provideHttpClient(withInterceptors([tokenInterceptor])),
         provideHttpClientTesting(),
