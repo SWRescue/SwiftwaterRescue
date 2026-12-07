@@ -311,6 +311,47 @@
     "verfuegbarkeit": {
       "andere_organisation": "Questa voce vale anche in altre organizzazioni; solo la persona può modificarla.",
       "organisation_ungueltig": "Scegli solo organizzazioni di cui sei membro."
+    },
+    "einrueckoption": {
+      "kategorie_ungueltig": "La categoria non è valida.",
+      "letzte_aktive": "Per categoria deve restare attiva un'opzione d'intervento.",
+      "name_ungueltig": "La denominazione deve avere da 1 a 60 caratteri.",
+      "nicht_gefunden": "L'opzione d'intervento non esiste più."
+    },
+    "einsatzeinstellungen": {
+      "ton_ungueltig": "Questo suono d'allarme non esiste."
+    },
+    "einsatzkonfiguration": {
+      "wert_ungueltig": "Un valore non è valido."
+    },
+    "einsatztyp": {
+      "farbe_ungueltig": "Il colore non è valido.",
+      "funktion_unbekannt": "Questa funzione non esiste.",
+      "gruppe_unbekannt": "Un gruppo scelto non esiste più.",
+      "letzter_aktiver": "Almeno un tipo d'intervento deve restare attivo.",
+      "name_ungueltig": "Il nome deve avere da 1 a 60 caratteri.",
+      "name_vergeben": "Un altro tipo d'intervento ha già questo nome.",
+      "nicht_gefunden": "Il tipo d'intervento non esiste più.",
+      "rolle_unbekannt": "Un ruolo utente scelto non esiste più.",
+      "stufe_ungueltig": "Il livello d'allarme non corrisponde alla categoria.",
+      "ton_ungueltig": "Questo suono d'allarme non esiste.",
+      "vorlage_nicht_gefunden": "Il modello non esiste più."
+    },
+    "spezialrolle": {
+      "farbe_ungueltig": "Il colore non è valido.",
+      "kategorie_ungueltig": "La categoria non è valida.",
+      "name_ungueltig": "La denominazione deve avere da 1 a 60 caratteri.",
+      "name_vergeben": "Questa denominazione esiste già nella categoria.",
+      "nicht_gefunden": "Il ruolo speciale non esiste più."
+    },
+    "vorlage": {
+      "beschreibung_zu_lang": "La descrizione può avere al massimo 500 caratteri.",
+      "farbe_ungueltig": "Il colore non è valido.",
+      "kuerzel_zu_lang": "La sigla può avere al massimo 4 caratteri.",
+      "name_ungueltig": "Il nome deve avere da 1 a 80 caratteri.",
+      "nicht_gefunden": "Il modello non esiste più.",
+      "rolle_unbekannt": "Il ruolo speciale scelto non esiste più.",
+      "standort_ungueltig": "Indicare entrambe le coordinate valide o lasciarle vuote."
     }
   },
   "recht": {
@@ -609,5 +650,165 @@
     "4": "ve",
     "5": "sa",
     "6": "do"
+  },
+  "funktion": {
+    "area": "Area di ricerca",
+    "res": "Vittime",
+    "msg": "Messaggi (con marcatori sulla mappa)",
+    "poi": "Marcatori & aree",
+    "ext": "Soccorritori esterni",
+    "rd": "Strumento «Distanza fluviale»",
+    "pub": "Vista pubblica",
+    "rec": "Registrazione (replay)",
+    "nav": "Navigazione (passare destinazioni a un'app di navigazione)",
+    "place": "Luoghi fissi",
+    "hydro": "Livello & portata (UFAM)",
+    "pinfo": "Info persona (finestra informazioni toccando un soccorritore)",
+    "geo": "Livello di geodati (oggetti lungo i corsi d'acqua da OpenStreetMap, attivabile)",
+    "voice": "Radio (annunci e conferenza in diretta)",
+    "veh": "Veicoli (beacon BLE)",
+    "vehp": "Persone nel veicolo (assegnazione tramite i beacon)",
+    "call": "Chiamata diretta (numero di telefono dei soccorritori)",
+    "docs": "Documenti (documentazione durante l'intervento, nei luoghi fissi, per esterni)",
+    "wtime": "Tempo in acqua (sorveglianza del tempo in acqua)",
+    "sos": "Chiamata d'emergenza (pulsante SOS per i soccorritori)",
+    "dman": "Uomo a terra (richiesta di conferma in caso di mancanza di movimento o di segnalazione)",
+    "cc": "Concetti d'intervento (caricare situazioni preparate, proposta al PLS)",
+    "check": "Liste di controllo (materiale e veicoli, difetti)",
+    "sitrep": "Rapporto sulla situazione (PDF per la consegna ai partner)",
+    "meteo": "Allerte maltempo (MeteoSvizzera)",
+    "swept": "Tratti perlustrati nell'area di ricerca (solo con area di ricerca)",
+    "photos": "Foto con posizione (sulla mappa, nella finestra «Foto»)",
+    "status": "Segnalazioni di stato e ora di arrivo dei soccorritori",
+    "titel": "Funzioni",
+    "hinweis": "Attivare o disattivare le funzioni dell'app d'intervento per tipo d'intervento.",
+    "spalte": "Funzione"
+  },
+  "ton": {
+    "horn2": "Tromba bitonale (sirena d'emergenza)",
+    "horn2_fast": "Tromba bitonale veloce",
+    "hilo": "Hi-Lo",
+    "wail": "Ululato (wail)",
+    "yelp": "Yelp",
+    "airhorn": "Tromba ad aria",
+    "siren_general": "Sirena «Allarme generale»",
+    "siren_water": "Sirena «Allarme acqua» (abbreviata)",
+    "siren_mech": "Sirena meccanica",
+    "beep3": "Triplo suono",
+    "clock": "Sveglia digitale",
+    "bell": "Campana d'allarme",
+    "gong": "Gong a tre toni",
+    "pager": "Pager",
+    "rising": "Sequenza ascendente",
+    "system": "Suono di sistema"
+  },
+  "alarmstufe": {
+    "Kritisch": "Critico",
+    "hinweis_Kritisch": "Allarme a schermo intero con suono continuo e vibrazione, il push resta finché non lo si tocca",
+    "Hoch": "Alto",
+    "hinweis_Hoch": "Allarme a schermo intero con suono singolo, il push resta finché non lo si tocca",
+    "Normal": "Normale",
+    "hinweis_Normal": "Avviso con suono breve, push normale",
+    "Leise": "Silenzioso",
+    "hinweis_Leise": "Avviso senza suono né vibrazione, push silenzioso",
+    "Keine": "Nessuno",
+    "hinweis_Keine": "Nessun allarme e nessun push, l'intervento appare solo nell'app"
+  },
+  "kategorie": {
+    "Primaer": "Intervento primario",
+    "Sekundaer": "Intervento secondario",
+    "FreiesEreignis": "Evento libero",
+    "hinweis_Primaer": "L'intervento vero e proprio con allarme, situazione e mappa.",
+    "hinweis_Sekundaer": "Sostiene un intervento primario in corso, p. es. vettovagliamento o cambio; senza allarme.",
+    "hinweis_FreiesEreignis": "Evento al di fuori di un intervento, p. es. esercitazione, picchetto o controllo del materiale."
+  },
+  "bezug": {
+    "Kein": "Senza riferimento a un intervento primario",
+    "Optional": "Riferimento a un intervento primario possibile",
+    "Pflicht": "Riferimento a un intervento primario obbligatorio"
+  },
+  "einsatztyp": {
+    "titel": "Tipi d'intervento",
+    "neu": "Nuovo tipo d'intervento",
+    "vorlage": "Modello",
+    "ohne_vorlage": "Senza modello",
+    "vorlage_hinweis": "Riprende le impostazioni e le funzioni di un tipo esistente.",
+    "name": "Nome",
+    "farbe": "Colore",
+    "kategorie": "Categoria",
+    "alarmstufe": "Livello d'allarme",
+    "uebungsmodus_kritisch": "Esercitazioni con allarme critico",
+    "stufe_nachrichten": "Livello d'allarme dei messaggi",
+    "stufe_ende": "Livello d'allarme per la fine dell'intervento",
+    "stufe_abgeleitet": "Derivato dal livello d'allarme",
+    "ton": "Suono d'allarme",
+    "ton_vorgabe": "Predefinito dell'organizzazione",
+    "bezug": "Riferimento a un intervento primario",
+    "aufzeichnung": "Registrare le posizioni (replay)",
+    "helikopter": "Mostrare gli elicotteri",
+    "einzelpersonen": "Mobilitare singole persone",
+    "fuerAlleSichtbar": "Visibile a tutti, anche senza mobilitazione",
+    "planungen": "Pianificazioni consentite",
+    "aktiv": "Attivo",
+    "startrollen": "Chi può avviare",
+    "startrollen_hinweis": "Ruoli utente che possono avviare questo tipo. L'amministrazione di sistema può sempre.",
+    "gruppen": "Gruppi",
+    "aufbietbar": "Mobilitabile",
+    "vorausgewaehlt": "Preselezionato",
+    "inaktiv": "inattivo",
+    "hoeher": "Sposta su",
+    "tiefer": "Sposta giù",
+    "geloescht": "Il tipo d'intervento è stato rimosso."
+  },
+  "einsatzeinstellungen": {
+    "titel": "Impostazioni degli interventi",
+    "standard_ton": "Suono d'allarme predefinito",
+    "nachrichten_ohne_rolle": "Inviare messaggi anche senza ruolo speciale",
+    "alle_nachrichten_lesen": "Tutti i partecipanti leggono tutti i messaggi"
+  },
+  "einsatzkraefte": {
+    "titel": "Intervento e ruoli"
+  },
+  "einrueckoption": {
+    "titel": "Opzioni d'intervento",
+    "neu": "Nuova opzione d'intervento",
+    "hinweis": "Come una persona risponde alla mobilitazione, p. es. «Arrivo direttamente» o «Sono pronto/a».",
+    "name": "Denominazione",
+    "standortTeilen": "Condividere la posizione",
+    "leitungsrechte": "Diritti della direzione d'intervento",
+    "zaehlt": "Conta come in intervento",
+    "zaehlt_nicht": "non conteggiato",
+    "aktiv": "Attivo"
+  },
+  "spezialrolle": {
+    "titel": "Ruoli speciali",
+    "neu": "Nuovo ruolo speciale",
+    "hinweis": "Ruoli nell'intervento, p. es. direzione, posto o sommozzatore/trice.",
+    "name": "Denominazione",
+    "farbe": "Colore",
+    "leitung": "Direzione d'intervento",
+    "posten": "Posto",
+    "nachrichtenSenden": "Può inviare messaggi",
+    "funkSenden": "Può trasmettere via radio",
+    "aktiv": "Attivo",
+    "keine_nachrichten": "nessun messaggio",
+    "kein_funk": "nessuna radio"
+  },
+  "vorlage": {
+    "titel": "Modelli per esterni",
+    "neu": "Nuovo modello",
+    "hinweis": "Forze esterne preparate, p. es. polizia o Rega, aggiunte con un clic durante l'intervento.",
+    "name": "Nome",
+    "beschreibung": "Descrizione",
+    "spezialrolle": "Ruolo speciale",
+    "ohne_rolle": "Senza ruolo speciale",
+    "kuerzel": "Sigla (fino a 4 caratteri)",
+    "eigene_farbe": "Colore proprio",
+    "standort": "Posizione fissa",
+    "standort_hinweis": "Facoltativo; entrambe le coordinate o nessuna.",
+    "breite": "Latitudine",
+    "laenge": "Longitudine",
+    "keine": "Ancora nessun modello.",
+    "geloescht": "Il modello è stato eliminato."
   }
 }

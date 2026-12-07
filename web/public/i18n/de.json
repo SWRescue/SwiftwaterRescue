@@ -311,6 +311,47 @@
     "verfuegbarkeit": {
       "andere_organisation": "Dieser Eintrag gilt auch in anderen Organisationen; nur die Person selbst kann ihn ändern.",
       "organisation_ungueltig": "Wähle nur Organisationen, in denen du Mitglied bist."
+    },
+    "einrueckoption": {
+      "kategorie_ungueltig": "Die Kategorie ist ungültig.",
+      "letzte_aktive": "Je Kategorie muss eine Einrückoption aktiv bleiben.",
+      "name_ungueltig": "Die Bezeichnung muss 1 bis 60 Zeichen lang sein.",
+      "nicht_gefunden": "Die Einrückoption gibt es nicht mehr."
+    },
+    "einsatzeinstellungen": {
+      "ton_ungueltig": "Den Alarmton gibt es nicht."
+    },
+    "einsatzkonfiguration": {
+      "wert_ungueltig": "Ein Wert ist ungültig."
+    },
+    "einsatztyp": {
+      "farbe_ungueltig": "Die Farbe ist ungültig.",
+      "funktion_unbekannt": "Diese Funktion gibt es nicht.",
+      "gruppe_unbekannt": "Eine gewählte Gruppe gibt es nicht mehr.",
+      "letzter_aktiver": "Mindestens ein Einsatztyp muss aktiv bleiben.",
+      "name_ungueltig": "Der Name muss 1 bis 60 Zeichen lang sein.",
+      "name_vergeben": "Diesen Namen hat schon ein anderer Einsatztyp.",
+      "nicht_gefunden": "Den Einsatztyp gibt es nicht mehr.",
+      "rolle_unbekannt": "Eine gewählte Benutzerrolle gibt es nicht mehr.",
+      "stufe_ungueltig": "Die Alarmstufe passt nicht zur Kategorie.",
+      "ton_ungueltig": "Den Alarmton gibt es nicht.",
+      "vorlage_nicht_gefunden": "Die Vorlage gibt es nicht mehr."
+    },
+    "spezialrolle": {
+      "farbe_ungueltig": "Die Farbe ist ungültig.",
+      "kategorie_ungueltig": "Die Kategorie ist ungültig.",
+      "name_ungueltig": "Die Bezeichnung muss 1 bis 60 Zeichen lang sein.",
+      "name_vergeben": "Diese Bezeichnung gibt es in der Kategorie schon.",
+      "nicht_gefunden": "Die Spezialrolle gibt es nicht mehr."
+    },
+    "vorlage": {
+      "beschreibung_zu_lang": "Die Beschreibung darf höchstens 500 Zeichen haben.",
+      "farbe_ungueltig": "Die Farbe ist ungültig.",
+      "kuerzel_zu_lang": "Das Kürzel darf höchstens 4 Zeichen haben.",
+      "name_ungueltig": "Der Name muss 1 bis 80 Zeichen lang sein.",
+      "nicht_gefunden": "Die Vorlage gibt es nicht mehr.",
+      "rolle_unbekannt": "Die gewählte Spezialrolle gibt es nicht mehr.",
+      "standort_ungueltig": "Bitte beide Koordinaten gültig angeben oder beide leer lassen."
     }
   },
   "recht": {
@@ -609,5 +650,165 @@
     "4": "Fr",
     "5": "Sa",
     "6": "So"
+  },
+  "funktion": {
+    "area": "Suchgebiet",
+    "res": "Rettlinge",
+    "msg": "Nachrichten (mit Kartenmarkierungen)",
+    "poi": "Markierungen & Bereiche",
+    "ext": "Externe Einsatzkräfte",
+    "rd": "Werkzeug «Flussdistanz»",
+    "pub": "Öffentliche Ansicht",
+    "rec": "Aufzeichnung (Replay)",
+    "nav": "Navigation (Ziele an eine Navigations-App übergeben)",
+    "place": "Feste Standorte",
+    "hydro": "Pegel & Abfluss (BAFU)",
+    "pinfo": "Personeninfo (Infofenster beim Antippen einer Einsatzkraft)",
+    "geo": "Geodaten-Ebene (Objekte am Gewässer aus OpenStreetMap, zuschaltbar)",
+    "voice": "Funk (Durchsagen und Live-Konferenz)",
+    "veh": "Fahrzeuge (BLE-Beacons)",
+    "vehp": "Personen im Fahrzeug (Zuordnung über die Beacons)",
+    "call": "Direktanruf (Telefonnummer der Einsatzkräfte)",
+    "docs": "Dokumente (Unterlagen im Einsatz, an festen Standorten, für Externe)",
+    "wtime": "Wasserzeit (Überwachung der Zeit im Wasser)",
+    "sos": "Notruf (SOS-Knopf für Einsatzkräfte)",
+    "dman": "Totmann (Rückfrage bei fehlender Bewegung oder Meldung)",
+    "cc": "Einsatzkonzepte (vorbereitete Lagen laden, Vorschlag beim PLS)",
+    "check": "Checklisten (Material und Fahrzeuge, Mängel)",
+    "sitrep": "Lagebild (PDF für die Übergabe an Partner)",
+    "meteo": "Unwetterwarnungen (MeteoSchweiz)",
+    "swept": "Abgesuchte Strecken im Suchgebiet (nur mit Suchgebiet)",
+    "photos": "Fotos mit Standort (auf der Karte, im Fenster «Fotos»)",
+    "status": "Statusmeldungen und Eintreffzeit der Einsatzkräfte",
+    "titel": "Funktionen",
+    "hinweis": "Funktionen der Einsatz-App je Einsatztyp ein- und ausschalten.",
+    "spalte": "Funktion"
+  },
+  "ton": {
+    "horn2": "Zweiklanghorn (Martinshorn)",
+    "horn2_fast": "Zweiklanghorn schnell",
+    "hilo": "Hi-Lo",
+    "wail": "Heulton (Wail)",
+    "yelp": "Yelp",
+    "airhorn": "Presslufthorn",
+    "siren_general": "Sirene «Allgemeiner Alarm»",
+    "siren_water": "Sirene «Wasseralarm» (verkürzt)",
+    "siren_mech": "Mechanische Sirene",
+    "beep3": "Dreifachton",
+    "clock": "Digitalwecker",
+    "bell": "Alarmglocke",
+    "gong": "Gong-Dreiklang",
+    "pager": "Pager",
+    "rising": "Aufsteigende Tonfolge",
+    "system": "Ton des Systems"
+  },
+  "alarmstufe": {
+    "Kritisch": "Kritisch",
+    "hinweis_Kritisch": "Vollbild-Alarm mit Dauerton und Vibration, Push bleibt stehen, bis man ihn antippt",
+    "Hoch": "Hoch",
+    "hinweis_Hoch": "Vollbild-Alarm mit einmaligem Ton, Push bleibt stehen, bis man ihn antippt",
+    "Normal": "Normal",
+    "hinweis_Normal": "Hinweis mit kurzem Ton, normaler Push",
+    "Leise": "Leise",
+    "hinweis_Leise": "Hinweis ohne Ton und Vibration, stiller Push",
+    "Keine": "Keine",
+    "hinweis_Keine": "Kein Alarm und kein Push, der Einsatz erscheint nur in der App"
+  },
+  "kategorie": {
+    "Primaer": "Primäreinsatz",
+    "Sekundaer": "Sekundäreinsatz",
+    "FreiesEreignis": "Freies Ereignis",
+    "hinweis_Primaer": "Eigentlicher Einsatz mit Alarmierung, Lage und Karte.",
+    "hinweis_Sekundaer": "Unterstützt einen laufenden Primäreinsatz, z. B. Verpflegung oder Ablösung; ohne Alarm.",
+    "hinweis_FreiesEreignis": "Anlass ausserhalb eines Einsatzes, z. B. Übung, Pikett oder Materialkontrolle."
+  },
+  "bezug": {
+    "Kein": "Ohne Bezug zu einem Primäreinsatz",
+    "Optional": "Bezug zu einem Primäreinsatz möglich",
+    "Pflicht": "Bezug zu einem Primäreinsatz nötig"
+  },
+  "einsatztyp": {
+    "titel": "Einsatztypen",
+    "neu": "Neuer Einsatztyp",
+    "vorlage": "Vorlage",
+    "ohne_vorlage": "Ohne Vorlage",
+    "vorlage_hinweis": "Übernimmt die Einstellungen und Funktionen eines bestehenden Typs.",
+    "name": "Name",
+    "farbe": "Farbe",
+    "kategorie": "Kategorie",
+    "alarmstufe": "Alarmstufe",
+    "uebungsmodus_kritisch": "Übungen mit kritischem Alarm",
+    "stufe_nachrichten": "Alarmstufe für Nachrichten",
+    "stufe_ende": "Alarmstufe für das Einsatzende",
+    "stufe_abgeleitet": "Aus der Alarmstufe abgeleitet",
+    "ton": "Alarmton",
+    "ton_vorgabe": "Vorgabe der Organisation",
+    "bezug": "Bezug zu einem Primäreinsatz",
+    "aufzeichnung": "Standorte aufzeichnen (Replay)",
+    "helikopter": "Helikopter anzeigen",
+    "einzelpersonen": "Einzelne Personen aufbieten",
+    "fuerAlleSichtbar": "Für alle sichtbar, auch ohne Aufgebot",
+    "planungen": "Planungen erlaubt",
+    "aktiv": "Aktiv",
+    "startrollen": "Wer darf starten",
+    "startrollen_hinweis": "Benutzerrollen, die diesen Typ starten dürfen. Die Systemadministration darf immer.",
+    "gruppen": "Gruppen",
+    "aufbietbar": "Aufbietbar",
+    "vorausgewaehlt": "Vorausgewählt",
+    "inaktiv": "inaktiv",
+    "hoeher": "Nach oben",
+    "tiefer": "Nach unten",
+    "geloescht": "Der Einsatztyp wurde entfernt."
+  },
+  "einsatzeinstellungen": {
+    "titel": "Einstellungen für Einsätze",
+    "standard_ton": "Standard-Alarmton",
+    "nachrichten_ohne_rolle": "Nachrichten auch ohne Spezialrolle senden",
+    "alle_nachrichten_lesen": "Alle Teilnehmenden lesen alle Nachrichten"
+  },
+  "einsatzkraefte": {
+    "titel": "Einrücken und Rollen"
+  },
+  "einrueckoption": {
+    "titel": "Einrückoptionen",
+    "neu": "Neue Einrückoption",
+    "hinweis": "Wie eine Person auf das Aufgebot antwortet, z. B. «Komme direkt» oder «Bin bereit».",
+    "name": "Bezeichnung",
+    "standortTeilen": "Standort teilen",
+    "leitungsrechte": "Rechte der Einsatzleitung",
+    "zaehlt": "Zählt als einrückend",
+    "zaehlt_nicht": "zählt nicht",
+    "aktiv": "Aktiv"
+  },
+  "spezialrolle": {
+    "titel": "Spezialrollen",
+    "neu": "Neue Spezialrolle",
+    "hinweis": "Rollen im Einsatz, z. B. Einsatzleitung, Posten oder Taucher·in.",
+    "name": "Bezeichnung",
+    "farbe": "Farbe",
+    "leitung": "Einsatzleitung",
+    "posten": "Posten",
+    "nachrichtenSenden": "Darf Nachrichten senden",
+    "funkSenden": "Darf funken",
+    "aktiv": "Aktiv",
+    "keine_nachrichten": "keine Nachrichten",
+    "kein_funk": "kein Funk"
+  },
+  "vorlage": {
+    "titel": "Vorlagen für Externe",
+    "neu": "Neue Vorlage",
+    "hinweis": "Vorbereitete externe Einsatzkräfte, z. B. Polizei oder Rega, die im Einsatz mit einem Klick hinzukommen.",
+    "name": "Name",
+    "beschreibung": "Beschreibung",
+    "spezialrolle": "Spezialrolle",
+    "ohne_rolle": "Ohne Spezialrolle",
+    "kuerzel": "Kürzel (bis 4 Zeichen)",
+    "eigene_farbe": "Eigene Farbe",
+    "standort": "Fester Standort",
+    "standort_hinweis": "Optional; beide Koordinaten oder keine.",
+    "breite": "Breitengrad",
+    "laenge": "Längengrad",
+    "keine": "Noch keine Vorlagen.",
+    "geloescht": "Die Vorlage wurde gelöscht."
   }
 }

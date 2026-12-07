@@ -311,6 +311,47 @@
     "verfuegbarkeit": {
       "andere_organisation": "This entry also applies in other organisations; only the person can change it.",
       "organisation_ungueltig": "Only choose organisations you are a member of."
+    },
+    "einrueckoption": {
+      "kategorie_ungueltig": "The category is invalid.",
+      "letzte_aktive": "One response option per category must stay active.",
+      "name_ungueltig": "The label must be 1 to 60 characters long.",
+      "nicht_gefunden": "The response option no longer exists."
+    },
+    "einsatzeinstellungen": {
+      "ton_ungueltig": "This alert sound does not exist."
+    },
+    "einsatzkonfiguration": {
+      "wert_ungueltig": "A value is invalid."
+    },
+    "einsatztyp": {
+      "farbe_ungueltig": "The colour is invalid.",
+      "funktion_unbekannt": "This function does not exist.",
+      "gruppe_unbekannt": "A selected group no longer exists.",
+      "letzter_aktiver": "At least one operation type must stay active.",
+      "name_ungueltig": "The name must be 1 to 60 characters long.",
+      "name_vergeben": "Another operation type already has this name.",
+      "nicht_gefunden": "The operation type no longer exists.",
+      "rolle_unbekannt": "A selected user role no longer exists.",
+      "stufe_ungueltig": "The alert level does not match the category.",
+      "ton_ungueltig": "This alert sound does not exist.",
+      "vorlage_nicht_gefunden": "The template no longer exists."
+    },
+    "spezialrolle": {
+      "farbe_ungueltig": "The colour is invalid.",
+      "kategorie_ungueltig": "The category is invalid.",
+      "name_ungueltig": "The label must be 1 to 60 characters long.",
+      "name_vergeben": "This label already exists in the category.",
+      "nicht_gefunden": "The special role no longer exists."
+    },
+    "vorlage": {
+      "beschreibung_zu_lang": "The description may have at most 500 characters.",
+      "farbe_ungueltig": "The colour is invalid.",
+      "kuerzel_zu_lang": "The abbreviation may have at most 4 characters.",
+      "name_ungueltig": "The name must be 1 to 80 characters long.",
+      "nicht_gefunden": "The template no longer exists.",
+      "rolle_unbekannt": "The selected special role no longer exists.",
+      "standort_ungueltig": "Please enter both coordinates validly or leave both empty."
     }
   },
   "recht": {
@@ -609,5 +650,165 @@
     "4": "Fri",
     "5": "Sat",
     "6": "Sun"
+  },
+  "funktion": {
+    "area": "Search area",
+    "res": "Casualties",
+    "msg": "Messages (with map markers)",
+    "poi": "Markers & areas",
+    "ext": "External responders",
+    "rd": "“River distance” tool",
+    "pub": "Public view",
+    "rec": "Recording (replay)",
+    "nav": "Navigation (pass destinations to a navigation app)",
+    "place": "Fixed locations",
+    "hydro": "Water level & discharge (FOEN)",
+    "pinfo": "Person info (info window when tapping a responder)",
+    "geo": "Geodata layer (objects on the water from OpenStreetMap, optional)",
+    "voice": "Radio (announcements and live conference)",
+    "veh": "Vehicles (BLE beacons)",
+    "vehp": "People in the vehicle (assignment via the beacons)",
+    "call": "Direct call (phone number of the responders)",
+    "docs": "Documents (materials during operations, at fixed locations, for external parties)",
+    "wtime": "Water time (monitoring of the time in the water)",
+    "sos": "Emergency call (SOS button for responders)",
+    "dman": "Man-down (check-in when movement or report is missing)",
+    "cc": "Operation concepts (load prepared situations, suggestion at the PLS)",
+    "check": "Checklists (equipment and vehicles, defects)",
+    "sitrep": "Situation report (PDF for handover to partners)",
+    "meteo": "Severe weather warnings (MeteoSwiss)",
+    "swept": "Searched stretches in the search area (only with search area)",
+    "photos": "Photos with location (on the map, in the «Photos» window)",
+    "status": "Status reports and arrival time of responders",
+    "titel": "Functions",
+    "hinweis": "Switch functions of the operation app on or off per operation type.",
+    "spalte": "Function"
+  },
+  "ton": {
+    "horn2": "Two-tone horn (emergency vehicle)",
+    "horn2_fast": "Two-tone horn fast",
+    "hilo": "Hi-Lo",
+    "wail": "Wail",
+    "yelp": "Yelp",
+    "airhorn": "Air horn",
+    "siren_general": "Siren “General alarm”",
+    "siren_water": "Siren “Water alarm” (shortened)",
+    "siren_mech": "Mechanical siren",
+    "beep3": "Triple tone",
+    "clock": "Digital alarm clock",
+    "bell": "Alarm bell",
+    "gong": "Gong triad",
+    "pager": "Pager",
+    "rising": "Rising tone sequence",
+    "system": "System sound"
+  },
+  "alarmstufe": {
+    "Kritisch": "Critical",
+    "hinweis_Kritisch": "Full-screen alarm with continuous tone and vibration, push stays until tapped",
+    "Hoch": "High",
+    "hinweis_Hoch": "Full-screen alarm with a single tone, push stays until tapped",
+    "Normal": "Normal",
+    "hinweis_Normal": "Notice with a short tone, normal push",
+    "Leise": "Quiet",
+    "hinweis_Leise": "Notice without sound and vibration, silent push",
+    "Keine": "None",
+    "hinweis_Keine": "No alarm and no push; the operation only appears in the app"
+  },
+  "kategorie": {
+    "Primaer": "Primary operation",
+    "Sekundaer": "Secondary operation",
+    "FreiesEreignis": "Open event",
+    "hinweis_Primaer": "The actual operation with alerting, situation and map.",
+    "hinweis_Sekundaer": "Supports a running primary operation, e.g. catering or relief; no alert.",
+    "hinweis_FreiesEreignis": "Event outside an operation, e.g. drill, standby or equipment check."
+  },
+  "bezug": {
+    "Kein": "Not linked to a primary operation",
+    "Optional": "Link to a primary operation possible",
+    "Pflicht": "Link to a primary operation required"
+  },
+  "einsatztyp": {
+    "titel": "Operation types",
+    "neu": "New operation type",
+    "vorlage": "Template",
+    "ohne_vorlage": "No template",
+    "vorlage_hinweis": "Copies the settings and functions of an existing type.",
+    "name": "Name",
+    "farbe": "Colour",
+    "kategorie": "Category",
+    "alarmstufe": "Alert level",
+    "uebungsmodus_kritisch": "Drills with critical alert",
+    "stufe_nachrichten": "Alert level for messages",
+    "stufe_ende": "Alert level for the end of the operation",
+    "stufe_abgeleitet": "Derived from the alert level",
+    "ton": "Alert sound",
+    "ton_vorgabe": "Organisation default",
+    "bezug": "Link to a primary operation",
+    "aufzeichnung": "Record locations (replay)",
+    "helikopter": "Show helicopters",
+    "einzelpersonen": "Call out individual people",
+    "fuerAlleSichtbar": "Visible to everyone, even without call-out",
+    "planungen": "Planning allowed",
+    "aktiv": "Active",
+    "startrollen": "Who may start",
+    "startrollen_hinweis": "User roles allowed to start this type. System administration always may.",
+    "gruppen": "Groups",
+    "aufbietbar": "Can be called out",
+    "vorausgewaehlt": "Preselected",
+    "inaktiv": "inactive",
+    "hoeher": "Move up",
+    "tiefer": "Move down",
+    "geloescht": "The operation type was removed."
+  },
+  "einsatzeinstellungen": {
+    "titel": "Operation settings",
+    "standard_ton": "Default alert sound",
+    "nachrichten_ohne_rolle": "Send messages even without a special role",
+    "alle_nachrichten_lesen": "All participants read all messages"
+  },
+  "einsatzkraefte": {
+    "titel": "Responding and roles"
+  },
+  "einrueckoption": {
+    "titel": "Response options",
+    "neu": "New response option",
+    "hinweis": "How a person answers the call-out, e.g. “Coming directly” or “On standby”.",
+    "name": "Label",
+    "standortTeilen": "Share location",
+    "leitungsrechte": "Incident command rights",
+    "zaehlt": "Counts as responding",
+    "zaehlt_nicht": "not counted",
+    "aktiv": "Active"
+  },
+  "spezialrolle": {
+    "titel": "Special roles",
+    "neu": "New special role",
+    "hinweis": "Roles in an operation, e.g. incident command, post or diver.",
+    "name": "Label",
+    "farbe": "Colour",
+    "leitung": "Incident command",
+    "posten": "Post",
+    "nachrichtenSenden": "May send messages",
+    "funkSenden": "May transmit on radio",
+    "aktiv": "Active",
+    "keine_nachrichten": "no messages",
+    "kein_funk": "no radio"
+  },
+  "vorlage": {
+    "titel": "Templates for external units",
+    "neu": "New template",
+    "hinweis": "Prepared external units, e.g. police or air rescue, added with one click during an operation.",
+    "name": "Name",
+    "beschreibung": "Description",
+    "spezialrolle": "Special role",
+    "ohne_rolle": "No special role",
+    "kuerzel": "Abbreviation (up to 4 characters)",
+    "eigene_farbe": "Own colour",
+    "standort": "Fixed location",
+    "standort_hinweis": "Optional; both coordinates or none.",
+    "breite": "Latitude",
+    "laenge": "Longitude",
+    "keine": "No templates yet.",
+    "geloescht": "The template was deleted."
   }
 }

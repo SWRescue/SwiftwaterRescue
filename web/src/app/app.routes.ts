@@ -71,6 +71,26 @@ export const routes: Routes = [
           import('./features/organisation/einstellungen').then((m) => m.Einstellungen),
       },
       {
+        path: 'einsatztypen',
+        loadComponent: () =>
+          import('./features/einsatzkonfiguration/einsatztypen').then((m) => m.Einsatztypen),
+      },
+      {
+        path: 'funktionen',
+        loadComponent: () =>
+          import('./features/einsatzkonfiguration/funktionen').then((m) => m.Funktionen),
+      },
+      {
+        path: 'einsatzkraefte',
+        loadComponent: () =>
+          import('./features/einsatzkonfiguration/einsatzkraefte').then((m) => m.Einsatzkraefte),
+      },
+      {
+        path: 'vorlagen-externe',
+        loadComponent: () =>
+          import('./features/einsatzkonfiguration/vorlagen-externe').then((m) => m.VorlagenExterne),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

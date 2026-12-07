@@ -6496,6 +6496,25 @@
         },
         "description": "Übersicht Personen × Fähigkeiten (AU-05)."
       },
+      "BenutzerrolleKurzDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          }
+        },
+        "description": "Benutzerrolle für Auswahllisten."
+      },
       "EinrueckoptionDto": {
         "required": [
           "id",
@@ -6649,7 +6668,8 @@
           "spezialrollen",
           "einstellungen",
           "funktionen",
-          "toene"
+          "toene",
+          "benutzerrollen"
         ],
         "type": "object",
         "properties": {
@@ -6691,6 +6711,13 @@
               "$ref": "#/components/schemas/TonDto"
             },
             "description": "Töne."
+          },
+          "benutzerrollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BenutzerrolleKurzDto"
+            },
+            "description": "Benutzerrollen für die Auswahl der Startrollen (ohne Systemadministrator, er darf immer)."
           }
         },
         "description": "Alles für die Verwaltung der Einsatzkonfiguration auf einmal."

@@ -15,14 +15,16 @@ public sealed class KonfigurationAbfrageHandler(IKonfigurationSpeicher speicher,
     {
         var einstellungen = await speicher.EinstellungenAsync(ct);
         await speicher.SpeichernAsync(ct); // Startwerte beim ersten Aufruf
-        var vorhanden = (await rollen.ImMandantAsync(ct)).Select(r => r.Id).ToHashSet();
+        var alleRollen = await rollen.ImMandantAsync(ct);
+        var vorhanden = alleRollen.Select(r => r.Id).ToHashSet();
         return new EinsatzkonfigurationDto(
             [.. (await speicher.EinsatztypenAsync(ct)).Where(t => !t.Geloescht).Select(t => t.AlsDto(einstellungen.StandardTon, vorhanden))],
             [.. (await speicher.EinrueckoptionenAsync(ct)).Select(o => o.AlsDto())],
             [.. (await speicher.SpezialrollenAsync(ct)).Select(r => r.AlsDto())],
             einstellungen.AlsDto(),
             Funktionen.Alle,
-            [.. Toene.Alle.Select(t => new TonDto(t.Schluessel, t.Gruppe))]);
+            [.. Toene.Alle.Select(t => new TonDto(t.Schluessel, t.Gruppe))],
+            [.. alleRollen.Where(r => !r.IstSystemadministrator).OrderBy(r => r.Name, StringComparer.CurrentCulture).Select(r => new BenutzerrolleKurzDto(r.Id, r.Name))]);
     }
 }
 

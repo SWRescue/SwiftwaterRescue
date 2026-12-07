@@ -182,13 +182,20 @@ public sealed record TonDto(string Schluessel, string Gruppe);
 /// <param name="Einstellungen">Einstellungen.</param>
 /// <param name="Funktionen">Schlüssel aller Funktionen.</param>
 /// <param name="Toene">Töne.</param>
+/// <param name="Benutzerrollen">Benutzerrollen für die Auswahl der Startrollen (ohne Systemadministrator, er darf immer).</param>
 public sealed record EinsatzkonfigurationDto(
     IReadOnlyList<EinsatztypDto> Einsatztypen,
     IReadOnlyList<EinrueckoptionDto> Einrueckoptionen,
     IReadOnlyList<SpezialrolleDto> Spezialrollen,
     EinsatzeinstellungenDto Einstellungen,
     IReadOnlyList<string> Funktionen,
-    IReadOnlyList<TonDto> Toene);
+    IReadOnlyList<TonDto> Toene,
+    IReadOnlyList<BenutzerrolleKurzDto> Benutzerrollen);
+
+/// <summary>Benutzerrolle für Auswahllisten.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Name">Name.</param>
+public sealed record BenutzerrolleKurzDto(Guid Id, string Name);
 
 /// <summary>Einsatztyp für die Einsatz-App: was die Person damit tun darf und welche Funktionen an sind (FU-02).</summary>
 /// <param name="Id">Kennung.</param>
