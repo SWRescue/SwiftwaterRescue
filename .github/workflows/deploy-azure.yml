@@ -56,7 +56,7 @@ jobs:
           echo "apiAdresse=$(jq -r .apiAdresse.value <<< "$ausgabe")" >> "$GITHUB_OUTPUT"
           echo "webName=$(jq -r .webName.value <<< "$ausgabe")" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         if: ${{ !inputs.nurInfrastruktur }}
         with:
           global-json-file: global.json
