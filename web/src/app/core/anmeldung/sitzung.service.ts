@@ -3,6 +3,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { TranslocoService } from '@jsverse/transloco';
 import { Api } from '../api/generiert/api';
 import { abmelden } from '../api/generiert/fn/konto/abmelden';
+import { pushGeraetAbmelden } from '../api/generiert/fn/push/push-geraet-abmelden';
 import { anmelden } from '../api/generiert/fn/konto/anmelden';
 import { erneuern } from '../api/generiert/fn/konto/erneuern';
 import { ichAbfragen } from '../api/generiert/fn/konto/ich-abfragen';
@@ -16,6 +17,9 @@ export const OHNE_TOKEN = new HttpContextToken<boolean>(() => false);
 
 const ERNEUERUNG_SCHLUESSEL = 'sw.erneuerungstoken';
 const SPERRE = 'sw.sitzung-erneuern';
+/** Push-Token dieses Browsers (siehe WebPush). */
+export const PUSH_SCHLUESSEL = 'sw.push';
+
 /** So lange vor Ablauf wird das Zugriffstoken schon erneuert. */
 const VORLAUF_MS = 30_000;
 
@@ -81,6 +85,14 @@ export class SitzungService {
 
   async abmelden(): Promise<void> {
     try {
+      // Push auf diesem Gerät abmelden, sonst kämen die Alarme dieses Kontos weiter (ADR 0019).
+      const push = globalThis.localStorage?.getItem(PUSH_SCHLUESSEL);
+      globalThis.localStorage?.removeItem(PUSH_SCHLUESSEL);
+      if (push && this.zugriff()) {
+        await this.api
+          .invoke(pushGeraetAbmelden, { body: { token: push, plattform: 'Web' } })
+          .catch(() => undefined);
+      }
       if (this.zugriff()) {
         await this.api.invoke(abmelden);
       }

@@ -1,0 +1,755 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  effect,
+  inject,
+  input,
+  resource,
+  signal,
+} from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { Api } from '../../core/api/generiert/api';
+import { beitrittErlauben } from '../../core/api/generiert/fn/einsatz/beitritt-erlauben';
+import { einsatzAnnehmen } from '../../core/api/generiert/fn/einsatz/einsatz-annehmen';
+import { einsatzAustreten } from '../../core/api/generiert/fn/einsatz/einsatz-austreten';
+import { einsatzBeenden } from '../../core/api/generiert/fn/einsatz/einsatz-beenden';
+import { einsatzkraftEntfernen } from '../../core/api/generiert/fn/einsatz/einsatzkraft-entfernen';
+import { einsatzlogAbfragen } from '../../core/api/generiert/fn/einsatz/einsatzlog-abfragen';
+import { externeEntfernen } from '../../core/api/generiert/fn/einsatz/externe-entfernen';
+import { externeErfassen } from '../../core/api/generiert/fn/einsatz/externe-erfassen';
+import { gerettetSetzen } from '../../core/api/generiert/fn/einsatz/gerettet-setzen';
+import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
+import { nachbieten } from '../../core/api/generiert/fn/einsatz/nachbieten';
+import { nachrichtSenden } from '../../core/api/generiert/fn/einsatz/nachricht-senden';
+import { nachrichtenGelesen } from '../../core/api/generiert/fn/einsatz/nachrichten-gelesen';
+import { rettlingEntfernen } from '../../core/api/generiert/fn/einsatz/rettling-entfernen';
+import { rettlingErfassen } from '../../core/api/generiert/fn/einsatz/rettling-erfassen';
+import { standortMelden } from '../../core/api/generiert/fn/einsatz/standort-melden';
+import { spezialrolleSetzen } from '../../core/api/generiert/fn/einsatz/spezialrolle-setzen';
+import { vorlagenExterneAbfragen } from '../../core/api/generiert/fn/einsatzkonfiguration/vorlagen-externe-abfragen';
+import { aufgebotOptionenAbfragen } from '../../core/api/generiert/fn/einsatz/aufgebot-optionen-abfragen';
+import { EinsatzlogDto } from '../../core/api/generiert/models/einsatzlog-dto';
+import { neuLaden } from '../../core/echtzeit/neu-laden';
+import { fehlerSchluessel } from '../../core/fehler';
+import { Aktion, leer } from '../../shared/aktion/aktion';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
+import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
+
+/** Einsatzansicht ohne Karte (EI-05…EI-40, NA, RE, EX): Lage, Annahme, Nachrichten, Rettlinge, Externe und Log. */
+@Component({
+  selector: 'sw-einsatz',
+  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung],
+  template: `
+    <section *transloco="let t">
+      <a routerLink="..">← {{ t('einsatz.titel') }}</a>
+      @if (aktion.meldung(); as m) {
+        <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'" data-test="meldung">{{
+          t(m.text)
+        }}</sw-meldung>
+      }
+      @if (lage.error()) {
+        <sw-meldung>{{ t(fehler(lage.error())) }}</sw-meldung>
+      }
+      @if (lage.value(); as l) {
+        @let e = l.einsatz;
+        @let ich = l.ich;
+        @let offen = !e.beendet;
+        <h2>
+          <span class="punkt" [style.background]="farbe(e.typfarbe)"></span>
+          <span translate="no">{{ e.typname }}</span>
+          @if (e.beendet) {
+            <span class="chip">{{ t('einsatz.beendet') }}</span>
+          }
+        </h2>
+        <p translate="no" data-test="einsatz-meldung">{{ e.meldung }}</p>
+        <p class="hinweis">
+          {{ t('einsatz.alarmiert_von', { name: e.gestartetVonName }) }} ·
+          {{ e.alarmzeit | date: 'dd.MM.yyyy HH:mm' }}
+        </p>
+
+        @if (offen) {
+          <sw-karte [titel]="t('einsatz.teilnahme')">
+            @if (ich.andererEinsatzId && !ich.teilnehmend) {
+              <p class="hinweis">
+                {{ t('einsatz.anderer_einsatz') }}
+                <a [routerLink]="['..', ich.andererEinsatzId]">{{ t('alarm.oeffnen') }}</a>
+              </p>
+            }
+            <div class="knoepfe" data-test="einrueckoptionen">
+              @for (o of aktiveOptionen(); track o.id) {
+                <button
+                  type="button"
+                  [class.haupt]="ich.einrueckoptionId === o.id"
+                  [disabled]="aktion.laeuft() || ich.einrueckoptionId === o.id"
+                  (click)="annehmen(o.id, !!ich.andererEinsatzId && !ich.teilnehmend)"
+                  translate="no"
+                >
+                  {{ o.name }}
+                </button>
+              }
+              @if (ich.teilnehmend) {
+                <button type="button" class="gefahr" (click)="austreten()" data-test="austreten">
+                  {{
+                    t(
+                      nachfrage() === 'austreten'
+                        ? 'einsatz.wirklich_austreten'
+                        : 'einsatz.austreten'
+                    )
+                  }}
+                </button>
+              }
+            </div>
+          </sw-karte>
+        }
+
+        <sw-karte [titel]="t('einsatz.einsatzkraefte', { n: l.einsatzkraefte.length })">
+          <div class="tabelle">
+            <table class="liste" data-test="einsatzkraefte">
+              <tbody>
+                @for (k of l.einsatzkraefte; track k.kontoId) {
+                  <tr>
+                    <td>
+                      <span translate="no">{{ k.name }}</span>
+                      @if (k.leitung) {
+                        <span class="chip">{{ t('einsatz.leitung') }}</span>
+                      }
+                    </td>
+                    <td translate="no">{{ optionName(k.einrueckoptionId) }}</td>
+                    <td>
+                      @if (ich.leitung && offen) {
+                        <select
+                          [ngModel]="k.spezialrolleId ?? null"
+                          (ngModelChange)="rolle(k.kontoId, $event)"
+                          [attr.aria-label]="t('einsatz.rolle')"
+                        >
+                          <option [ngValue]="null">{{ t('einsatz.ohne_rolle') }}</option>
+                          @for (r of l.spezialrollen; track r.id) {
+                            @if (r.aktiv || r.id === k.spezialrolleId) {
+                              <option [ngValue]="r.id" translate="no">{{ r.name }}</option>
+                            }
+                          }
+                        </select>
+                      } @else {
+                        <span translate="no">{{ rollenName(k.spezialrolleId) }}</span>
+                      }
+                    </td>
+                    <td>
+                      @if (k.standortZeit) {
+                        <small class="hinweis">{{
+                          t('einsatz.standort_von', { zeit: (k.standortZeit | date: 'HH:mm') })
+                        }}</small>
+                      }
+                    </td>
+                    <td>
+                      @if (ich.leitung && offen) {
+                        <button type="button" class="gefahr" (click)="entfernen(k.kontoId)">
+                          {{
+                            t(
+                              nachfrage() === k.kontoId
+                                ? 'allgemein.wirklich_loeschen'
+                                : 'einsatz.entfernen'
+                            )
+                          }}
+                        </button>
+                      }
+                    </td>
+                  </tr>
+                } @empty {
+                  <tr>
+                    <td class="hinweis">{{ t('einsatz.keine_einsatzkraefte') }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </sw-karte>
+
+        @if (hat('msg') && ich.nachrichtenLesen) {
+          <sw-karte [titel]="t('einsatz.nachrichten', { n: ungelesen() })">
+            <ul class="nachrichten" data-test="nachrichten">
+              @for (n of l.nachrichten; track n.id) {
+                <li [class.an-mich]="n.anMich">
+                  <small class="hinweis">
+                    <span translate="no">{{ n.name }}</span> · {{ n.zeit | date: 'HH:mm' }}
+                    @if (n.empfaenger.length > 0) {
+                      → <span translate="no">{{ namenListe(n.empfaenger) }}</span>
+                    }
+                  </small>
+                  <div translate="no">{{ n.text }}</div>
+                </li>
+              } @empty {
+                <li class="hinweis">{{ t('einsatz.keine_nachrichten') }}</li>
+              }
+            </ul>
+            @if (ich.nachrichtenSenden && offen) {
+              <form (ngSubmit)="senden()" data-test="nachricht-form">
+                <label class="feld">
+                  {{ t('einsatz.nachricht') }}
+                  <textarea
+                    name="text"
+                    [(ngModel)]="nachricht"
+                    required
+                    maxlength="2000"
+                  ></textarea>
+                </label>
+                <details>
+                  <summary>{{ t('einsatz.empfaenger', { n: empfaenger().size }) }}</summary>
+                  @for (k of l.einsatzkraefte; track k.kontoId) {
+                    <label class="zeile">
+                      <input
+                        type="checkbox"
+                        [checked]="empfaenger().has(k.kontoId)"
+                        (change)="empfaengerUmschalten(k.kontoId)"
+                      />
+                      <span translate="no">{{ k.name }}</span>
+                    </label>
+                  }
+                  <small class="hinweis">{{ t('einsatz.empfaenger_hinweis') }}</small>
+                </details>
+                <div class="knoepfe">
+                  <button class="haupt" type="submit" [disabled]="aktion.laeuft()">
+                    {{ t('einsatz.senden') }}
+                  </button>
+                </div>
+              </form>
+            }
+          </sw-karte>
+        }
+
+        @if (hat('res')) {
+          <sw-karte [titel]="t('einsatz.rettlinge')">
+            <ul class="liste-einfach" data-test="rettlinge">
+              @for (r of l.rettlinge; track r.id) {
+                <li>
+                  <strong>#{{ r.nummer }}</strong>
+                  <span translate="no">{{ r.name }}</span>
+                  <small class="hinweis" translate="no">{{ r.beschreibung }}</small>
+                  <span class="chip">{{
+                    t('einsatz.rettling_' + (r.gerettet ? 'gerettet' : 'vermisst'))
+                  }}</span>
+                  @if (ich.teilnehmend && offen) {
+                    <button type="button" (click)="gerettet(r.id, !r.gerettet)">
+                      {{ t(r.gerettet ? 'einsatz.als_vermisst' : 'einsatz.als_gerettet') }}
+                    </button>
+                    @if (ich.leitung) {
+                      <button type="button" class="gefahr" (click)="rettlingWeg(r.id)">
+                        {{
+                          t(
+                            nachfrage() === r.id
+                              ? 'allgemein.wirklich_loeschen'
+                              : 'allgemein.loeschen'
+                          )
+                        }}
+                      </button>
+                    }
+                  }
+                </li>
+              } @empty {
+                <li class="hinweis">{{ t('einsatz.keine_rettlinge') }}</li>
+              }
+            </ul>
+            @if (ich.teilnehmend && offen) {
+              <form class="zeile" (ngSubmit)="rettling()" data-test="rettling-form">
+                <input
+                  name="rname"
+                  [(ngModel)]="rettlingName"
+                  maxlength="80"
+                  [placeholder]="t('einsatz.name')"
+                />
+                <input
+                  name="rbeschreibung"
+                  [(ngModel)]="rettlingBeschreibung"
+                  maxlength="500"
+                  [placeholder]="t('einsatz.beschreibung')"
+                />
+                <button type="submit" [disabled]="aktion.laeuft()">
+                  {{ t('einsatz.rettling_neu') }}
+                </button>
+              </form>
+            }
+          </sw-karte>
+        }
+
+        @if (hat('ext')) {
+          <sw-karte [titel]="t('einsatz.externe')">
+            <ul class="liste-einfach" data-test="externe">
+              @for (x of l.externe; track x.id) {
+                <li>
+                  <span class="punkt" [style.background]="farbe(x.farbe)"></span>
+                  <span translate="no">{{ x.name }}</span>
+                  @if (x.kuerzel) {
+                    <span class="chip" translate="no">{{ x.kuerzel }}</span>
+                  }
+                  <small class="hinweis" translate="no">{{ x.beschreibung }}</small>
+                  @if (ich.leitung && offen) {
+                    <button type="button" class="gefahr" (click)="externeWeg(x.id)">
+                      {{
+                        t(
+                          nachfrage() === x.id
+                            ? 'allgemein.wirklich_loeschen'
+                            : 'allgemein.loeschen'
+                        )
+                      }}
+                    </button>
+                  }
+                </li>
+              } @empty {
+                <li class="hinweis">{{ t('einsatz.keine_externen') }}</li>
+              }
+            </ul>
+            @if (ich.leitung && offen) {
+              <form class="zeile" (ngSubmit)="externe()" data-test="externe-form">
+                <select name="vorlage" [(ngModel)]="externeVorlage">
+                  <option [ngValue]="null">{{ t('einsatz.ohne_vorlage') }}</option>
+                  @for (v of vorlagen.value() ?? []; track v.id) {
+                    @if (v.aktiv) {
+                      <option [ngValue]="v.id" translate="no">{{ v.name }}</option>
+                    }
+                  }
+                </select>
+                <input
+                  name="xname"
+                  [(ngModel)]="externeName"
+                  maxlength="80"
+                  [placeholder]="t('einsatz.name')"
+                />
+                <button type="submit" [disabled]="aktion.laeuft()">
+                  {{ t('einsatz.externe_neu') }}
+                </button>
+              </form>
+            }
+          </sw-karte>
+        }
+
+        @if (ich.leitung && offen) {
+          <sw-karte [titel]="t('einsatz.leitung_titel')">
+            <div class="knoepfe">
+              <label class="zeile">
+                <input
+                  type="checkbox"
+                  [checked]="e.beitrittFuerAlle"
+                  (change)="beitritt(!e.beitrittFuerAlle)"
+                  data-test="beitritt"
+                />
+                {{ t('einsatz.beitritt_alle') }}
+              </label>
+            </div>
+            @if (aufgebot.value(); as o) {
+              <details>
+                <summary>{{ t('einsatz.nachbieten') }}</summary>
+                @if (o.alleErlaubt) {
+                  <label class="zeile">
+                    <input type="checkbox" [(ngModel)]="nachAlle" />
+                    {{ t('einsatz.alle') }}
+                  </label>
+                }
+                @for (g of o.gruppen; track g.id) {
+                  <label class="zeile">
+                    <input
+                      type="checkbox"
+                      [checked]="nachGruppen.has(g.id)"
+                      (change)="umschalten(nachGruppen, g.id)"
+                    />
+                    <span class="punkt" [style.background]="farbe(g.farbe)"></span>
+                    <span translate="no">{{ g.name }}</span>
+                  </label>
+                }
+                @for (p of o.personen; track p.kontoId) {
+                  <label class="zeile">
+                    <input
+                      type="checkbox"
+                      [checked]="nachPersonen.has(p.kontoId)"
+                      (change)="umschalten(nachPersonen, p.kontoId)"
+                    />
+                    <span translate="no">{{ p.name }}</span>
+                  </label>
+                }
+                <button
+                  type="button"
+                  [disabled]="aktion.laeuft()"
+                  (click)="nachbieten()"
+                  data-test="nachbieten"
+                >
+                  {{ t('einsatz.nachbieten') }}
+                </button>
+              </details>
+            }
+            <div class="knoepfe">
+              <button type="button" class="gefahr" (click)="beenden()" data-test="beenden">
+                {{ t(nachfrage() === 'beenden' ? 'einsatz.wirklich_beenden' : 'einsatz.beenden') }}
+              </button>
+            </div>
+          </sw-karte>
+        }
+
+        @if (log.value()) {
+          <sw-karte [titel]="t('einsatz.log')">
+            <ul class="liste-einfach" data-test="einsatzlog">
+              @for (z of log.value() ?? []; track z.id) {
+                <li>
+                  <small class="hinweis">{{ z.zeit | date: 'dd.MM. HH:mm' }}</small>
+                  <span translate="no">{{ z.person }}</span>
+                  {{ t('einsatzlog.' + z.art, werte(z)) }}
+                </li>
+              }
+            </ul>
+          </sw-karte>
+        }
+      } @else if (!lage.error()) {
+        <p>{{ t('allgemein.laedt') }}</p>
+      }
+    </section>
+  `,
+  styles: `
+    h2 {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .nachrichten,
+    .liste-einfach {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.4rem;
+    }
+    .nachrichten li {
+      padding: 0.3rem 0.5rem;
+      border-left: 3px solid var(--line);
+    }
+    .nachrichten li.an-mich {
+      border-left-color: var(--alarm);
+    }
+    .nachrichten div {
+      white-space: pre-wrap;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Einsatz {
+  private readonly api = inject(Api);
+  private readonly kontext = inject(OrganisationKontext);
+  protected readonly aktion = new Aktion();
+  protected readonly farbe = farbe;
+  protected readonly fehler = fehlerSchluessel;
+
+  /** Kennung des Einsatzes aus der Adresse. */
+  readonly id = input.required<string>();
+
+  protected readonly nachfrage = signal<string | null>(null);
+  protected readonly empfaenger = signal(new Set<string>());
+  protected nachricht = '';
+  protected rettlingName = '';
+  protected rettlingBeschreibung = '';
+  protected externeName = '';
+  protected externeVorlage: string | null = null;
+  protected nachAlle = false;
+  protected readonly nachGruppen = new Set<string>();
+  protected readonly nachPersonen = new Set<string>();
+
+  private readonly params = () => {
+    const mandant = this.kontext.kennung();
+    return mandant ? { mandant, id: this.id() } : undefined;
+  };
+  protected readonly lage = resource({
+    params: this.params,
+    loader: ({ params }) => this.api.invoke(lageAbfragen, params),
+  });
+  protected readonly log = resource({
+    params: () => (this.lage.hasValue() ? this.params() : undefined),
+    loader: ({ params }) => this.api.invoke(einsatzlogAbfragen, params),
+  });
+  private readonly leitung = computed(
+    () => !!this.lage.value()?.ich.leitung && !this.lage.value()?.einsatz.beendet,
+  );
+  protected readonly vorlagen = resource({
+    params: () => (this.leitung() ? this.kontext.kennung() : undefined),
+    loader: ({ params: mandant }) => this.api.invoke(vorlagenExterneAbfragen, { mandant }),
+  });
+  protected readonly aufgebot = resource({
+    params: () => {
+      const e = this.lage.value()?.einsatz;
+      return this.leitung() && e
+        ? { mandant: this.kontext.kennung(), id: e.einsatztypId }
+        : undefined;
+    },
+    loader: ({ params }) => this.api.invoke(aufgebotOptionenAbfragen, params),
+  });
+
+  protected readonly aktiveOptionen = computed(() =>
+    (this.lage.value()?.einrueckoptionen ?? []).filter((o) => o.aktiv),
+  );
+  protected readonly ungelesen = computed(() => {
+    const l = this.lage.value();
+    if (!l) {
+      return 0;
+    }
+    const bis = l.ich.gelesenBis ? Date.parse(l.ich.gelesenBis) : 0;
+    return l.nachrichten.filter((n) => Date.parse(n.zeit) > bis).length;
+  });
+
+  constructor() {
+    neuLaden(
+      () => {
+        this.lage.reload();
+        this.log.reload();
+      },
+      () => this.id(),
+    );
+    this.standortTeilen();
+    // Gesehene Nachrichten als gelesen melden (NA-04).
+    effect(() => {
+      const l = this.lage.value();
+      const letzte = l?.nachrichten.at(-1);
+      if (l?.ich.teilnehmend && letzte && this.ungelesen() > 0) {
+        void this.api
+          .invoke(nachrichtenGelesen, { ...this.params()!, body: { bis: letzte.zeit } })
+          .catch(() => undefined);
+      }
+    });
+  }
+
+  /**
+   * Standort teilen, solange die Person mit einer Einrückoption teilnimmt, die das vorsieht (EK-01, EI-36).
+   * Höchstens alle 20 s; die Karte und das Setzen von Hand folgen mit Etappe 5.
+   */
+  private standortTeilen(): void {
+    let beobachtung: number | null = null;
+    let zuletzt = 0;
+    const stoppen = () => {
+      if (beobachtung !== null) {
+        navigator.geolocation.clearWatch(beobachtung);
+        beobachtung = null;
+      }
+    };
+    effect(() => {
+      const l = this.lage.value();
+      const option = l?.einrueckoptionen.find((o) => o.id === l.ich.einrueckoptionId);
+      const teilen = !!l?.ich.teilnehmend && !l.einsatz.beendet && !!option?.standortTeilen;
+      if (!teilen || !('geolocation' in navigator)) {
+        stoppen();
+        return;
+      }
+      if (beobachtung !== null) {
+        return;
+      }
+      const mandant = this.kontext.kennung();
+      beobachtung = navigator.geolocation.watchPosition(
+        (p) => {
+          if (Date.now() - zuletzt < 20_000) {
+            return;
+          }
+          zuletzt = Date.now();
+          void this.api
+            .invoke(standortMelden, {
+              mandant,
+              body: {
+                breite: p.coords.latitude,
+                laenge: p.coords.longitude,
+                genauigkeit: p.coords.accuracy,
+                manuell: false,
+              },
+            })
+            .catch(() => undefined);
+        },
+        () => undefined,
+        { enableHighAccuracy: true, maximumAge: 10_000 },
+      );
+    });
+    inject(DestroyRef).onDestroy(stoppen);
+  }
+
+  protected hat(funktion: string): boolean {
+    return this.lage.value()?.funktionen.includes(funktion) ?? false;
+  }
+
+  protected optionName(id: string): string {
+    return this.lage.value()?.einrueckoptionen.find((o) => o.id === id)?.name ?? '';
+  }
+
+  protected rollenName(id: string | null | undefined): string {
+    return this.lage.value()?.spezialrollen.find((r) => r.id === id)?.name ?? '';
+  }
+
+  protected namenListe(konten: string[]): string {
+    const namen = this.kontext.namen();
+    return konten.map((k) => namen.get(k) ?? '?').join(', ');
+  }
+
+  protected werte(z: EinsatzlogDto): Record<string, string> {
+    return { ...z.daten };
+  }
+
+  protected umschalten(menge: Set<string>, id: string): void {
+    if (!menge.delete(id)) {
+      menge.add(id);
+    }
+  }
+
+  protected empfaengerUmschalten(id: string): void {
+    const neu = new Set(this.empfaenger());
+    if (!neu.delete(id)) {
+      neu.add(id);
+    }
+    this.empfaenger.set(neu);
+  }
+
+  /** Zweiter Klick bestätigt (keine Browser-Dialoge). */
+  private bestaetigt(schluessel: string): boolean {
+    if (this.nachfrage() === schluessel) {
+      this.nachfrage.set(null);
+      return true;
+    }
+    this.nachfrage.set(schluessel);
+    return false;
+  }
+
+  private async ausfuehren(
+    erfolg: string | null,
+    aufgabe: () => Promise<unknown>,
+  ): Promise<boolean> {
+    const ok = await this.aktion.ausfuehren(erfolg, aufgabe);
+    this.lage.reload();
+    this.log.reload();
+    return ok;
+  }
+
+  protected annehmen(einrueckoptionId: string, wechseln: boolean): Promise<boolean> {
+    return this.ausfuehren(null, () =>
+      this.api.invoke(einsatzAnnehmen, { ...this.params()!, body: { einrueckoptionId, wechseln } }),
+    );
+  }
+
+  protected async austreten(): Promise<void> {
+    if (this.bestaetigt('austreten')) {
+      await this.ausfuehren(null, () => this.api.invoke(einsatzAustreten, this.params()!));
+    }
+  }
+
+  protected async beenden(): Promise<void> {
+    if (this.bestaetigt('beenden')) {
+      await this.ausfuehren('einsatz.beendet_meldung', () =>
+        this.api.invoke(einsatzBeenden, this.params()!),
+      );
+    }
+  }
+
+  protected async rolle(konto: string, spezialrolleId: string | null): Promise<void> {
+    await this.ausfuehren(null, () =>
+      this.api.invoke(spezialrolleSetzen, { ...this.params()!, konto, body: { spezialrolleId } }),
+    );
+  }
+
+  protected async entfernen(konto: string): Promise<void> {
+    if (this.bestaetigt(konto)) {
+      await this.ausfuehren(null, () =>
+        this.api.invoke(einsatzkraftEntfernen, { ...this.params()!, konto }),
+      );
+    }
+  }
+
+  protected async beitritt(erlaubt: boolean): Promise<void> {
+    await this.ausfuehren(null, () =>
+      this.api.invoke(beitrittErlauben, { ...this.params()!, body: { erlaubt } }),
+    );
+  }
+
+  protected async nachbieten(): Promise<void> {
+    const ok = await this.ausfuehren('einsatz.nachgeboten', () =>
+      this.api.invoke(nachbieten, {
+        ...this.params()!,
+        body: {
+          alle: this.nachAlle,
+          gruppen: [...this.nachGruppen],
+          personen: [...this.nachPersonen],
+        },
+      }),
+    );
+    if (ok) {
+      this.nachAlle = false;
+      this.nachGruppen.clear();
+      this.nachPersonen.clear();
+    }
+  }
+
+  protected async senden(): Promise<void> {
+    const ok = await this.ausfuehren(null, () =>
+      this.api.invoke(nachrichtSenden, {
+        ...this.params()!,
+        body: {
+          text: this.nachricht.trim(),
+          empfaenger: [...this.empfaenger()],
+          breite: null,
+          laenge: null,
+        },
+      }),
+    );
+    if (ok) {
+      this.nachricht = '';
+      this.empfaenger.set(new Set());
+    }
+  }
+
+  protected async rettling(): Promise<void> {
+    const ok = await this.ausfuehren(null, () =>
+      this.api.invoke(rettlingErfassen, {
+        ...this.params()!,
+        body: { name: leer(this.rettlingName), beschreibung: leer(this.rettlingBeschreibung) },
+      }),
+    );
+    if (ok) {
+      this.rettlingName = '';
+      this.rettlingBeschreibung = '';
+    }
+  }
+
+  protected async gerettet(rid: string, gerettet: boolean): Promise<void> {
+    await this.ausfuehren(null, () =>
+      this.api.invoke(gerettetSetzen, { ...this.params()!, rid, body: { gerettet } }),
+    );
+  }
+
+  protected async rettlingWeg(rid: string): Promise<void> {
+    if (this.bestaetigt(rid)) {
+      await this.ausfuehren(null, () =>
+        this.api.invoke(rettlingEntfernen, { ...this.params()!, rid }),
+      );
+    }
+  }
+
+  protected async externe(): Promise<void> {
+    const ok = await this.ausfuehren(null, () =>
+      this.api.invoke(externeErfassen, {
+        ...this.params()!,
+        body: {
+          vorlageId: this.externeVorlage,
+          name: leer(this.externeName),
+          beschreibung: null,
+          kuerzel: null,
+          farbe: null,
+          spezialrolleId: null,
+          breite: null,
+          laenge: null,
+        },
+      }),
+    );
+    if (ok) {
+      this.externeName = '';
+      this.externeVorlage = null;
+    }
+  }
+
+  protected async externeWeg(xid: string): Promise<void> {
+    if (this.bestaetigt(xid)) {
+      await this.ausfuehren(null, () =>
+        this.api.invoke(externeEntfernen, { ...this.params()!, xid }),
+      );
+    }
+  }
+}

@@ -105,10 +105,27 @@ Einstellungen (IIS: `appsettings.Production.json`; Azure: App-Einstellungen mit 
 - Hinter einem Reverse Proxy muss die API die Adresse des Clients aus `X-Forwarded-For` übernehmen (`ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`, auf Azure von Bicep gesetzt). IIS mit dem ASP.NET Core Module braucht das nicht.
 - Kann sich niemand mehr anmelden (z. B. Passwort der Plattform-Administration verloren): `Identitaet:StartKonten` mit einem **neuen** Anmeldenamen eintragen und die Anwendung neu starten.
 
+## Push und Echtzeit
+Echtzeit (SignalR, ADR 0019) läuft im Prozess der API unter `/api/t/<mandant>/echtzeit` und braucht WebSockets: auf Azure von Bicep eingeschaltet, auf IIS das Windows-Feature «WebSocket-Protokoll» (`deploy/iis/dev/einrichten.ps1` bzw. [INSTALLATION.md](../deploy/iis/INSTALLATION.md)). Ohne WebSockets weicht SignalR auf Server-Sent Events bzw. Long Polling aus; fällt die Verbindung ganz aus, fragt die Oberfläche alle 15 s ab. Bei mehreren Instanzen der API ist ein Backplane nötig (noch nicht eingerichtet).
+
+Push läuft über das bestehende Firebase-Projekt (Firebase Cloud Messaging, HTTP v1), für Web und App:
+
+| Einstellung | Bedeutung |
+|---|---|
+| `Push:Firebase:DienstkontoDatei` | Pfad zur JSON-Datei des Firebase-Dienstkontos (Firebase-Konsole → Projekteinstellungen → Dienstkonten). Ausserhalb des Webroots ablegen, nur für das Konto des App-Pools lesbar. **Geheim, nie ins Repository.** |
+| `Push:Firebase:DienstkontoJson` | Alternativ der Inhalt der Datei (Azure: App-Einstellung `Push__Firebase__DienstkontoJson` bzw. Key Vault). Geht der Datei vor. |
+| `Push:Firebase:Web:<feld>` | Öffentliche Web-Konfiguration der Firebase-App (`apiKey`, `authDomain`, `projectId`, `messagingSenderId`, `appId`). Nicht geheim. |
+| `Push:Firebase:VapidSchluessel` | Öffentlicher Schlüssel für Web-Push (Firebase-Konsole → Cloud Messaging → Web-Push-Zertifikate). Nicht geheim. |
+
+- Ohne Dienstkonto ist Push aus (`/api/push/konfiguration` meldet `aktiv: false`); Alarme erscheinen dann nur in der offenen App. Fehler beim Versand stehen im Log der Anwendung, ungültige Tokens werden entfernt.
+- Web-Push braucht HTTPS und auf iPhone/iPad eine zum Home-Bildschirm hinzugefügte App (ab iOS 16.4).
+- Prüfen: Seite «Einsätze» → «Benachrichtigungen» → «Einschalten», dann «Testalarm an mich».
+
 ## Prüfadressen
 - `/api/health` – Zustand des Prozesses, ohne Datenbank (für Azure Health Check und Überwachung)
 - `/api/health/bereit` – Zustand mit Datenbank
 - `/api/t/<mandant>/info` – Name der Organisation
+- `/api/push/konfiguration` – öffentliche Push-Konfiguration (`aktiv` zeigt, ob ein Dienstkonto eingerichtet ist)
 - `/api/plattform/systeminfo` – Version, Umgebung, Sprachen
 - `/api/openapi/v1.json` – API-Vertrag
 

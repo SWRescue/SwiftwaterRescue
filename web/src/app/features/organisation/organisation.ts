@@ -4,11 +4,13 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { fehlerSchluessel } from '../../core/fehler';
 import { OrganisationKontext } from './organisation-kontext';
 import { Meldung } from '../../shared/meldung/meldung';
+import { Alarm } from '../../core/echtzeit/alarm';
+import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
 
 /** Rahmen der Verwaltung einer Organisation mit den Bereichen, die die eigenen Rechte erlauben. */
 @Component({
   selector: 'sw-organisation',
-  imports: [TranslocoDirective, RouterLink, RouterLinkActive, RouterOutlet, Meldung],
+  imports: [TranslocoDirective, RouterLink, RouterLinkActive, RouterOutlet, Meldung, Alarm],
   providers: [OrganisationKontext],
   template: `
     <main *transloco="let t" class="seite breit">
@@ -21,6 +23,9 @@ import { Meldung } from '../../shared/meldung/meldung';
           <a routerLink="." [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="aktiv">
             {{ t('organisation.uebersicht') }}
           </a>
+          <a routerLink="einsaetze" routerLinkActive="aktiv" data-test="nav-einsaetze">{{
+            t('einsatz.titel')
+          }}</a>
           @if (benutzer()) {
             <a routerLink="mitglieder" routerLinkActive="aktiv">{{
               t('organisation.mitglieder')
@@ -66,6 +71,7 @@ import { Meldung } from '../../shared/meldung/meldung';
           <a routerLink="kalender" routerLinkActive="aktiv">{{ t('kalender.titel') }}</a>
         </nav>
         <router-outlet />
+        <sw-alarm [mandant]="mandant()" />
       } @else {
         <p>{{ t('allgemein.laedt') }}</p>
       }
@@ -75,6 +81,7 @@ import { Meldung } from '../../shared/meldung/meldung';
 })
 export class Organisation {
   protected readonly kontext = inject(OrganisationKontext);
+  private readonly echtzeit = inject(EchtzeitService);
   protected readonly benutzer = this.kontext.darf('users');
   protected readonly rollen = this.kontext.darf('uroles');
   protected readonly gruppen = this.kontext.darf('groups');
@@ -89,6 +96,12 @@ export class Organisation {
 
   constructor() {
     effect(() => this.kontext.kennung.set(this.mandant()));
+    // Echtzeit erst nach bestätigter Mitgliedschaft (sonst lehnt der Hub ab).
+    effect(() => {
+      if (this.kontext.meineRechte.hasValue()) {
+        void this.echtzeit.verbinden(this.mandant());
+      }
+    });
   }
 
   protected readonly fehler = fehlerSchluessel;

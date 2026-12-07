@@ -9,7 +9,8 @@
     "zurueck": "Retour",
     "loeschen": "Supprimer",
     "wirklich_loeschen": "Vraiment supprimer ?",
-    "suchen": "Rechercher"
+    "suchen": "Rechercher",
+    "schliessen": "Fermer"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -352,6 +353,53 @@
       "nicht_gefunden": "Le modèle n'existe plus.",
       "rolle_unbekannt": "Le rôle spécial choisi n'existe plus.",
       "standort_ungueltig": "Indiquez les deux coordonnées valides ou laissez-les vides."
+    },
+    "einsatz": {
+      "alarmzeit_ungueltig": "L'heure de l'alarme peut remonter à 24 heures au plus et ne peut pas être dans le futur.",
+      "andere_teilnahme": "Tu participes déjà à une autre intervention.",
+      "aufgebot_leer": "Merci de mobiliser au moins un groupe ou une personne.",
+      "aufgebot_verboten": "Cette mobilisation ne t'est pas autorisée.",
+      "beendet": "L'intervention est terminée.",
+      "bezug_fehlt": "Ce type d'intervention exige une intervention liée.",
+      "bezug_ungueltig": "L'intervention liée choisie n'existe pas.",
+      "einsatzkraft_nicht_gefunden": "Cette personne ne participe pas à l'intervention.",
+      "einzelpersonen_aus": "Ce type d'intervention ne permet pas de mobiliser des personnes individuelles.",
+      "keine_aufbietbare_gruppe": "Un groupe choisi ne peut pas être mobilisé pour ce type d'intervention.",
+      "keine_leitung": "Seule la direction d'intervention peut le faire.",
+      "keine_teilnahme": "Pour cela, tu dois participer à l'intervention.",
+      "meldung_ungueltig": "Le message doit contenir de 1 à 500 caractères.",
+      "nicht_gefunden": "L'intervention n'existe pas ou tu ne peux pas la voir.",
+      "option_ungueltig": "Cette option d'engagement n'existe pas.",
+      "person_nicht_aufbietbar": "Une personne choisie ne peut pas être mobilisée.",
+      "rolle_ungueltig": "Ce rôle spécial n'existe pas.",
+      "standort_nicht_geteilt": "Aucune position n'est partagée avec cette option d'engagement.",
+      "standort_ungueltig": "La position est invalide.",
+      "start_verboten": "Tu ne peux pas lancer ce type d'intervention."
+    },
+    "externe": {
+      "angaben_ungueltig": "Les indications sur l'intervenant·e externe sont invalides.",
+      "farbe_ungueltig": "La couleur est invalide.",
+      "name_ungueltig": "Merci d’indiquer un nom ou un modèle.",
+      "nicht_gefunden": "L'intervenant·e externe n'existe plus."
+    },
+    "funktion": {
+      "aus": "Cette fonction est désactivée pour ce type d'intervention."
+    },
+    "nachricht": {
+      "empfaenger_ungueltig": "Les messages ne vont qu'aux participant·es.",
+      "senden_verboten": "Tu n'as pas le droit d'envoyer des messages.",
+      "text_ungueltig": "Le message doit contenir de 1 à 2000 caractères."
+    },
+    "push": {
+      "plattform_ungueltig": "Plateforme inconnue.",
+      "token_ungueltig": "L'appareil n'a pas pu être enregistré."
+    },
+    "rettling": {
+      "angaben_ungueltig": "Les indications sur la personne sont invalides.",
+      "nicht_gefunden": "La personne n'existe plus."
+    },
+    "testalarm": {
+      "stufe_ungueltig": "Niveau inconnu."
     }
   },
   "recht": {
@@ -810,5 +858,110 @@
     "laenge": "Longitude",
     "keine": "Pas encore de modèles.",
     "geloescht": "Le modèle a été supprimé."
+  },
+  "einsatz": {
+    "titel": "Interventions",
+    "starten": "Lancer une intervention",
+    "typ": "Type d'intervention",
+    "meldung": "Message",
+    "bezug": "Intervention liée",
+    "ohne_bezug": "Aucune",
+    "aufgebot": "Mobilisation",
+    "alle": "Toutes les personnes mobilisables",
+    "einsatzfaehig": "{{ n }} sur {{ von }} disponibles",
+    "einzelpersonen": "Personnes individuelles",
+    "abwesend": "absent·e",
+    "alarmzeit": "Heure de l'alarme",
+    "alarmzeit_hinweis": "Vide = maintenant. Une heure antérieure pour les interventions saisies après coup.",
+    "alarmieren": "Alarmer",
+    "beendet": "terminée",
+    "teilnehmend": "participe",
+    "nicht_angenommen": "pas acceptée",
+    "anzahl": "{{ n }} intervenant·es",
+    "keine": "Aucune intervention.",
+    "alarmiert_von": "Alarmé par {{ name }}",
+    "teilnahme": "Participation",
+    "anderer_einsatz": "Tu participes à une autre intervention. Un choix ici t’y fait changer.",
+    "austreten": "Quitter",
+    "wirklich_austreten": "Vraiment quitter ?",
+    "einsatzkraefte": "Intervenant·es ({{ n }})",
+    "keine_einsatzkraefte": "Personne pour l'instant.",
+    "leitung": "Direction d'intervention",
+    "rolle": "Rôle spécial",
+    "ohne_rolle": "Sans rôle spécial",
+    "standort_von": "Position {{ zeit }}",
+    "entfernen": "Retirer",
+    "nachrichten": "Messages ({{ n }} nouveaux)",
+    "keine_nachrichten": "Aucun message.",
+    "nachricht": "Message",
+    "empfaenger": "Notifier ({{ n }})",
+    "empfaenger_hinweis": "Tous les participant·es voient le message. Les personnes cochées sont notifiées ; sans sélection, tout le monde.",
+    "senden": "Envoyer",
+    "rettlinge": "Personnes à secourir",
+    "keine_rettlinge": "Aucune personne saisie.",
+    "rettling_gerettet": "secourue",
+    "rettling_vermisst": "disparue",
+    "als_gerettet": "Secourue",
+    "als_vermisst": "À nouveau disparue",
+    "rettling_neu": "Ajouter une personne",
+    "name": "Nom",
+    "beschreibung": "Description",
+    "externe": "Intervenant·es externes",
+    "keine_externen": "Aucun·e intervenant·e externe.",
+    "ohne_vorlage": "Sans modèle",
+    "externe_neu": "Ajouter",
+    "leitung_titel": "Direction d'intervention",
+    "beitritt_alle": "Autoriser tous les membres à rejoindre",
+    "nachbieten": "Mobiliser davantage",
+    "nachgeboten": "Mobilisation envoyée.",
+    "beenden": "Terminer l'intervention",
+    "wirklich_beenden": "Vraiment terminer ?",
+    "beendet_meldung": "Intervention terminée."
+  },
+  "alarm": {
+    "alarm": "Alarme",
+    "test": "Alarme de test",
+    "nachricht": "Message",
+    "ende": "Intervention terminée",
+    "oeffnen": "Ouvrir"
+  },
+  "push": {
+    "titel": "Notifications",
+    "stand": {
+      "unbekannt": "Vérification …",
+      "aus": "Les notifications sont désactivées sur cet appareil.",
+      "an": "Les notifications sont activées sur cet appareil.",
+      "nicht_eingerichtet": "Le serveur n'a pas configuré de notifications. Les alarmes n'apparaissent que lorsque l'application est ouverte.",
+      "nicht_unterstuetzt": "Ce navigateur ne prend pas en charge les notifications. Sur iPhone et iPad, ajouter l'application à l'écran d'accueil.",
+      "verweigert": "Les notifications sont bloquées dans le navigateur. Merci de les autoriser dans les paramètres du site."
+    },
+    "einschalten": "Activer",
+    "ausschalten": "Désactiver",
+    "stufe": "Niveau de l'alarme de test",
+    "testalarm": "Alarme de test pour moi",
+    "test_gesendet": "Alarme de test envoyée."
+  },
+  "einsatzlog": {
+    "start": "a lancé l'intervention : {{ meldung }}",
+    "annahme": "a accepté ({{ option }})",
+    "wiedereintritt": "a rejoint à nouveau ({{ option }})",
+    "option": "est passé·e à {{ option }}",
+    "wechsel": "a changé d’intervention : {{ meldung }}",
+    "austritt": "a quitté",
+    "deaktiviert": "a été désactivé·e et retiré·e",
+    "rolle": "a attribué à {{ person }} le rôle « {{ rolle }} »",
+    "entfernt": "a retiré {{ person }}",
+    "nachgeboten": "a mobilisé davantage : {{ gruppen }} {{ personen }}",
+    "beitritt_alle": "a autorisé tout le monde à rejoindre",
+    "beitritt_aufgebot": "a limité l’adhésion aux personnes mobilisées",
+    "ende": "a terminé l'intervention",
+    "rettling_neu": "a ajouté la personne n° {{ nummer }} {{ name }}",
+    "rettling_fundort": "a indiqué le lieu de découverte du n° {{ nummer }}",
+    "rettling_fundort_weg": "a supprimé le lieu de découverte du n° {{ nummer }}",
+    "rettling_gerettet": "a signalé le n° {{ nummer }} comme secouru",
+    "rettling_vermisst": "a signalé le n° {{ nummer }} à nouveau disparu",
+    "rettling_entfernt": "a supprimé la personne n° {{ nummer }}",
+    "extern_neu": "a ajouté {{ name }} comme intervenant·e externe",
+    "extern_entfernt": "a retiré {{ name }}"
   }
 }

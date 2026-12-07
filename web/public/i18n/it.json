@@ -9,7 +9,8 @@
     "zurueck": "Indietro",
     "loeschen": "Elimina",
     "wirklich_loeschen": "Eliminare davvero?",
-    "suchen": "Cerca"
+    "suchen": "Cerca",
+    "schliessen": "Chiudi"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -352,6 +353,53 @@
       "nicht_gefunden": "Il modello non esiste più.",
       "rolle_unbekannt": "Il ruolo speciale scelto non esiste più.",
       "standort_ungueltig": "Indicare entrambe le coordinate valide o lasciarle vuote."
+    },
+    "einsatz": {
+      "alarmzeit_ungueltig": "L'ora dell'allarme può risalire al massimo a 24 ore fa e non può essere nel futuro.",
+      "andere_teilnahme": "Partecipi già a un altro intervento.",
+      "aufgebot_leer": "Allerta almeno un gruppo o una persona.",
+      "aufgebot_verboten": "Questa allerta non ti è consentita.",
+      "beendet": "L'intervento è terminato.",
+      "bezug_fehlt": "Questo tipo di intervento richiede un intervento collegato.",
+      "bezug_ungueltig": "L'intervento collegato scelto non esiste.",
+      "einsatzkraft_nicht_gefunden": "Questa persona non partecipa all'intervento.",
+      "einzelpersonen_aus": "Per questo tipo di intervento non si possono allertare singole persone.",
+      "keine_aufbietbare_gruppe": "Un gruppo scelto non può essere allertato per questo tipo di intervento.",
+      "keine_leitung": "Solo la direzione dell'intervento può farlo.",
+      "keine_teilnahme": "Per questo devi partecipare all'intervento.",
+      "meldung_ungueltig": "Il messaggio deve avere da 1 a 500 caratteri.",
+      "nicht_gefunden": "L'intervento non esiste o non puoi vederlo.",
+      "option_ungueltig": "Questa opzione di risposta non esiste.",
+      "person_nicht_aufbietbar": "Una persona scelta non può essere allertata.",
+      "rolle_ungueltig": "Questo ruolo speciale non esiste.",
+      "standort_nicht_geteilt": "Con questa opzione di risposta non si condivide la posizione.",
+      "standort_ungueltig": "La posizione non è valida.",
+      "start_verboten": "Non puoi avviare questo tipo di intervento."
+    },
+    "externe": {
+      "angaben_ungueltig": "I dati del soccorritore esterno non sono validi.",
+      "farbe_ungueltig": "Il colore non è valido.",
+      "name_ungueltig": "Indica un nome o un modello.",
+      "nicht_gefunden": "Il soccorritore esterno non esiste più."
+    },
+    "funktion": {
+      "aus": "Questa funzione è disattivata per il tipo di intervento."
+    },
+    "nachricht": {
+      "empfaenger_ungueltig": "I messaggi vanno solo ai partecipanti.",
+      "senden_verboten": "Non puoi inviare messaggi.",
+      "text_ungueltig": "Il messaggio deve avere da 1 a 2000 caratteri."
+    },
+    "push": {
+      "plattform_ungueltig": "Piattaforma sconosciuta.",
+      "token_ungueltig": "Impossibile registrare il dispositivo."
+    },
+    "rettling": {
+      "angaben_ungueltig": "I dati della persona non sono validi.",
+      "nicht_gefunden": "La persona non esiste più."
+    },
+    "testalarm": {
+      "stufe_ungueltig": "Livello sconosciuto."
     }
   },
   "recht": {
@@ -810,5 +858,110 @@
     "laenge": "Longitudine",
     "keine": "Ancora nessun modello.",
     "geloescht": "Il modello è stato eliminato."
+  },
+  "einsatz": {
+    "titel": "Interventi",
+    "starten": "Avvia intervento",
+    "typ": "Tipo di intervento",
+    "meldung": "Messaggio",
+    "bezug": "Intervento collegato",
+    "ohne_bezug": "Nessuno",
+    "aufgebot": "Allerta",
+    "alle": "Tutte le persone allertabili",
+    "einsatzfaehig": "{{ n }} di {{ von }} disponibili",
+    "einzelpersonen": "Singole persone",
+    "abwesend": "assente",
+    "alarmzeit": "Ora dell'allarme",
+    "alarmzeit_hinweis": "Vuoto = adesso. Un orario precedente per interventi registrati a posteriori.",
+    "alarmieren": "Allerta",
+    "beendet": "terminato",
+    "teilnehmend": "partecipo",
+    "nicht_angenommen": "non accettato",
+    "anzahl": "{{ n }} soccorritori",
+    "keine": "Nessun intervento.",
+    "alarmiert_von": "Allertato da {{ name }}",
+    "teilnahme": "Partecipazione",
+    "anderer_einsatz": "Partecipi a un altro intervento. Scegliendo qui cambi intervento.",
+    "austreten": "Esci",
+    "wirklich_austreten": "Uscire davvero?",
+    "einsatzkraefte": "Soccorritori ({{ n }})",
+    "keine_einsatzkraefte": "Ancora nessuno.",
+    "leitung": "Direzione intervento",
+    "rolle": "Ruolo speciale",
+    "ohne_rolle": "Senza ruolo speciale",
+    "standort_von": "Posizione {{ zeit }}",
+    "entfernen": "Rimuovi",
+    "nachrichten": "Messaggi ({{ n }} nuovi)",
+    "keine_nachrichten": "Nessun messaggio.",
+    "nachricht": "Messaggio",
+    "empfaenger": "Notifica ({{ n }})",
+    "empfaenger_hinweis": "Tutti i partecipanti vedono il messaggio. Vengono notificati quelli selezionati; senza selezione, tutti.",
+    "senden": "Invia",
+    "rettlinge": "Persone da soccorrere",
+    "keine_rettlinge": "Nessuna persona registrata.",
+    "rettling_gerettet": "soccorsa",
+    "rettling_vermisst": "dispersa",
+    "als_gerettet": "Soccorsa",
+    "als_vermisst": "Di nuovo dispersa",
+    "rettling_neu": "Aggiungi persona",
+    "name": "Nome",
+    "beschreibung": "Descrizione",
+    "externe": "Soccorritori esterni",
+    "keine_externen": "Nessun soccorritore esterno.",
+    "ohne_vorlage": "Senza modello",
+    "externe_neu": "Aggiungi",
+    "leitung_titel": "Direzione intervento",
+    "beitritt_alle": "Consenti l'adesione a tutti i membri",
+    "nachbieten": "Allerta ulteriore",
+    "nachgeboten": "Allerta inviata.",
+    "beenden": "Termina intervento",
+    "wirklich_beenden": "Terminare davvero?",
+    "beendet_meldung": "Intervento terminato."
+  },
+  "alarm": {
+    "alarm": "Allarme",
+    "test": "Allarme di prova",
+    "nachricht": "Messaggio",
+    "ende": "Intervento terminato",
+    "oeffnen": "Apri"
+  },
+  "push": {
+    "titel": "Notifiche",
+    "stand": {
+      "unbekannt": "Verifica …",
+      "aus": "Le notifiche su questo dispositivo sono disattivate.",
+      "an": "Le notifiche su questo dispositivo sono attive.",
+      "nicht_eingerichtet": "Il server non ha configurato le notifiche. Gli allarmi compaiono solo con l’app aperta.",
+      "nicht_unterstuetzt": "Questo browser non supporta le notifiche. Su iPhone e iPad aggiungi l'app alla schermata Home.",
+      "verweigert": "Le notifiche sono bloccate nel browser. Consentile nelle impostazioni del sito."
+    },
+    "einschalten": "Attiva",
+    "ausschalten": "Disattiva",
+    "stufe": "Livello dell'allarme di prova",
+    "testalarm": "Allarme di prova a me",
+    "test_gesendet": "Allarme di prova inviato."
+  },
+  "einsatzlog": {
+    "start": "ha avviato l'intervento: {{ meldung }}",
+    "annahme": "ha accettato ({{ option }})",
+    "wiedereintritt": "è rientrato ({{ option }})",
+    "option": "è passato a {{ option }}",
+    "wechsel": "è passato a un altro intervento: {{ meldung }}",
+    "austritt": "è uscito",
+    "deaktiviert": "è stato disattivato e rimosso",
+    "rolle": "ha assegnato a {{ person }} il ruolo «{{ rolle }}»",
+    "entfernt": "ha rimosso {{ person }}",
+    "nachgeboten": "ha allertato ancora: {{ gruppen }} {{ personen }}",
+    "beitritt_alle": "ha consentito l'adesione a tutti",
+    "beitritt_aufgebot": "ha limitato l'adesione agli allertati",
+    "ende": "ha terminato l'intervento",
+    "rettling_neu": "ha aggiunto la persona n. {{ nummer }} {{ name }}",
+    "rettling_fundort": "ha impostato il luogo del ritrovamento di n. {{ nummer }}",
+    "rettling_fundort_weg": "ha rimosso il luogo del ritrovamento di n. {{ nummer }}",
+    "rettling_gerettet": "ha segnalato n. {{ nummer }} come soccorso",
+    "rettling_vermisst": "ha segnalato n. {{ nummer }} di nuovo disperso",
+    "rettling_entfernt": "ha rimosso la persona n. {{ nummer }}",
+    "extern_neu": "ha aggiunto {{ name }} come soccorritore esterno",
+    "extern_entfernt": "ha rimosso {{ name }}"
   }
 }

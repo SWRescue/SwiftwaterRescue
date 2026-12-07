@@ -1,0 +1,362 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  resource,
+  signal,
+} from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
+import { TranslocoDirective } from '@jsverse/transloco';
+import { Api } from '../../core/api/generiert/api';
+import { aufgebotOptionenAbfragen } from '../../core/api/generiert/fn/einsatz/aufgebot-optionen-abfragen';
+import { einsaetzeAbfragen } from '../../core/api/generiert/fn/einsatz/einsaetze-abfragen';
+import { einsatzStarten } from '../../core/api/generiert/fn/einsatz/einsatz-starten';
+import { testalarmSenden } from '../../core/api/generiert/fn/einsatz/testalarm-senden';
+import { meineEinsatztypenAbfragen } from '../../core/api/generiert/fn/einsatzkonfiguration/meine-einsatztypen-abfragen';
+import { AufgebotOptionenDto } from '../../core/api/generiert/models/aufgebot-optionen-dto';
+import { AufgebotPersonDto } from '../../core/api/generiert/models/aufgebot-person-dto';
+import { WebPush } from '../../core/echtzeit/web-push';
+import { neuLaden } from '../../core/echtzeit/neu-laden';
+import { fehlerSchluessel } from '../../core/fehler';
+import { Aktion } from '../../shared/aktion/aktion';
+import { Karte } from '../../shared/karte/karte';
+import { Meldung } from '../../shared/meldung/meldung';
+import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
+
+interface Start {
+  einsatztypId: string;
+  meldung: string;
+  alle: boolean;
+  gruppen: Set<string>;
+  personen: Set<string>;
+  bezugId: string | null;
+  alarmzeit: string;
+}
+
+export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
+
+/** Einsätze der Organisation (EI-01, EI-11), Einsatz starten mit Aufgebot (EI-02, EI-04) und Testalarm (EI-42). */
+@Component({
+  selector: 'sw-einsaetze',
+  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung],
+  template: `
+    <section *transloco="let t">
+      <div class="knoepfe">
+        <h2>{{ t('einsatz.titel') }}</h2>
+        @if (startbar().length > 0) {
+          <button type="button" class="haupt" (click)="neu()" data-test="einsatz-neu">
+            {{ t('einsatz.starten') }}
+          </button>
+        }
+      </div>
+      @if (aktion.meldung(); as m) {
+        <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'" data-test="meldung">{{
+          t(m.text)
+        }}</sw-meldung>
+      }
+      @if (einsaetze.error()) {
+        <sw-meldung>{{ t(fehler(einsaetze.error())) }}</sw-meldung>
+      }
+      @if (start(); as s) {
+        <sw-karte [titel]="t('einsatz.starten')">
+          <form (ngSubmit)="starten(s)" data-test="einsatz-form">
+            <label class="feld">
+              {{ t('einsatz.typ') }}
+              <select name="typ" [ngModel]="s.einsatztypId" (ngModelChange)="typWaehlen($event)">
+                @for (typ of startbar(); track typ.id) {
+                  <option [ngValue]="typ.id" translate="no">{{ typ.name }}</option>
+                }
+              </select>
+            </label>
+            <label class="feld">
+              {{ t('einsatz.meldung') }}
+              <textarea name="meldung" [(ngModel)]="s.meldung" required maxlength="500"></textarea>
+            </label>
+            @if (optionen.value(); as o) {
+              @if (o.bezug !== 'Kein') {
+                <label class="feld">
+                  {{ t('einsatz.bezug') }}
+                  <select name="bezug" [(ngModel)]="s.bezugId" [required]="o.bezug === 'Pflicht'">
+                    <option [ngValue]="null">{{ t('einsatz.ohne_bezug') }}</option>
+                    @for (b of o.bezuege; track b.id) {
+                      <option [ngValue]="b.id" translate="no">
+                        {{ b.typname }} – {{ b.meldung }} ({{
+                          b.alarmzeit | date: 'dd.MM.yyyy HH:mm'
+                        }})
+                      </option>
+                    }
+                  </select>
+                </label>
+              }
+              <fieldset data-test="aufgebot">
+                <legend>{{ t('einsatz.aufgebot') }}</legend>
+                @if (o.alleErlaubt) {
+                  <label class="zeile">
+                    <input name="alle" type="checkbox" [(ngModel)]="s.alle" />
+                    {{ t('einsatz.alle') }}
+                  </label>
+                }
+                @if (!s.alle) {
+                  @for (g of o.gruppen; track g.id) {
+                    <label class="zeile">
+                      <input
+                        type="checkbox"
+                        [checked]="s.gruppen.has(g.id)"
+                        (change)="umschalten(s.gruppen, g.id)"
+                      />
+                      <span class="punkt" [style.background]="farbe(g.farbe)"></span>
+                      <span translate="no">{{ g.name }}</span>
+                      <small class="hinweis">{{
+                        t('einsatz.einsatzfaehig', { n: g.einsatzfaehig, von: g.mitglieder })
+                      }}</small>
+                    </label>
+                  }
+                  @if (o.personen.length > 0) {
+                    <details>
+                      <summary>{{ t('einsatz.einzelpersonen') }}</summary>
+                      <input
+                        name="filter"
+                        type="search"
+                        [(ngModel)]="personenFilter"
+                        [placeholder]="t('allgemein.suchen')"
+                      />
+                      @for (p of gefiltert(o.personen, personenFilter); track p.kontoId) {
+                        <label class="zeile">
+                          <input
+                            type="checkbox"
+                            [checked]="s.personen.has(p.kontoId)"
+                            (change)="umschalten(s.personen, p.kontoId)"
+                          />
+                          <span translate="no">{{ p.name }}</span>
+                          @if (!p.einsatzfaehig) {
+                            <small class="hinweis">{{ t('einsatz.abwesend') }}</small>
+                          }
+                        </label>
+                      }
+                    </details>
+                  }
+                }
+              </fieldset>
+            } @else if (optionen.error()) {
+              <sw-meldung>{{ t(fehler(optionen.error())) }}</sw-meldung>
+            }
+            <label class="feld">
+              {{ t('einsatz.alarmzeit') }}
+              <input name="alarmzeit" type="datetime-local" [(ngModel)]="s.alarmzeit" />
+              <small class="hinweis">{{ t('einsatz.alarmzeit_hinweis') }}</small>
+            </label>
+            <div class="knoepfe">
+              <button class="haupt" type="submit" [disabled]="aktion.laeuft()">
+                {{ t('einsatz.alarmieren') }}
+              </button>
+              <button type="button" (click)="start.set(null)">
+                {{ t('allgemein.abbrechen') }}
+              </button>
+            </div>
+          </form>
+        </sw-karte>
+      }
+      <div class="tabelle">
+        <table class="liste" data-test="einsaetze">
+          <tbody>
+            @for (e of einsaetze.value() ?? []; track e.id) {
+              <tr [class.gedimmt]="e.beendet">
+                <td>
+                  <span class="punkt" [style.background]="farbe(e.typfarbe)"></span>
+                  <a [routerLink]="[e.id]" translate="no">{{ e.typname }}</a>
+                  @if (e.beendet) {
+                    <span class="chip">{{ t('einsatz.beendet') }}</span>
+                  } @else if (e.teilnehmend) {
+                    <span class="chip">{{ t('einsatz.teilnehmend') }}</span>
+                  } @else if (e.aufgeboten) {
+                    <span class="chip alarm">{{ t('einsatz.nicht_angenommen') }}</span>
+                  }
+                </td>
+                <td translate="no">{{ e.meldung }}</td>
+                <td>{{ e.alarmzeit | date: 'dd.MM.yyyy HH:mm' }}</td>
+                <td>{{ t('einsatz.anzahl', { n: e.teilnehmende }) }}</td>
+              </tr>
+            } @empty {
+              <tr>
+                <td class="hinweis">{{ t('einsatz.keine') }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <sw-karte [titel]="t('push.titel')">
+        <p class="hinweis">{{ t('push.stand.' + push.stand()) }}</p>
+        <div class="knoepfe">
+          @if (push.stand() === 'aus') {
+            <button type="button" (click)="pushSchalten(true)" data-test="push-an">
+              {{ t('push.einschalten') }}
+            </button>
+          } @else if (push.stand() === 'an') {
+            <button type="button" (click)="pushSchalten(false)">
+              {{ t('push.ausschalten') }}
+            </button>
+          }
+          <select [(ngModel)]="teststufe" [attr.aria-label]="t('push.stufe')">
+            @for (s of stufen; track s) {
+              <option [value]="s">{{ t('alarmstufe.' + s) }}</option>
+            }
+          </select>
+          <button
+            type="button"
+            [disabled]="aktion.laeuft()"
+            (click)="testalarm()"
+            data-test="testalarm"
+          >
+            {{ t('push.testalarm') }}
+          </button>
+        </div>
+      </sw-karte>
+    </section>
+  `,
+  styles: `
+    .gedimmt {
+      opacity: 0.6;
+    }
+    .chip.alarm {
+      background: var(--alarm);
+      color: #fff;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Einsaetze {
+  private readonly api = inject(Api);
+  private readonly router = inject(Router);
+  private readonly kontext = inject(OrganisationKontext);
+  protected readonly push = inject(WebPush);
+  protected readonly aktion = new Aktion();
+  protected readonly farbe = farbe;
+  protected readonly fehler = fehlerSchluessel;
+  protected readonly stufen = STUFEN;
+  protected teststufe = 'Normal';
+  protected personenFilter = '';
+
+  protected readonly start = signal<Start | null>(null);
+  protected readonly einsaetze = resource({
+    params: () => this.kontext.kennung() || undefined,
+    loader: ({ params: mandant }) => this.api.invoke(einsaetzeAbfragen, { mandant }),
+  });
+  private readonly typen = resource({
+    params: () => this.kontext.kennung() || undefined,
+    loader: ({ params: mandant }) => this.api.invoke(meineEinsatztypenAbfragen, { mandant }),
+  });
+  protected readonly startbar = computed(() =>
+    (this.typen.value() ?? []).filter((t) => t.darfStarten),
+  );
+  private readonly typId = signal<string | null>(null);
+  protected readonly optionen = resource({
+    params: () => {
+      const id = this.typId();
+      return id ? { mandant: this.kontext.kennung(), id } : undefined;
+    },
+    loader: async ({ params }) => {
+      const o = await this.api.invoke(aufgebotOptionenAbfragen, params);
+      this.vorauswahl(o);
+      return o;
+    },
+  });
+
+  constructor() {
+    neuLaden(() => this.einsaetze.reload());
+    void this.push.pruefen();
+  }
+
+  protected neu(): void {
+    const typ = this.startbar()[0];
+    this.start.set({
+      einsatztypId: typ.id,
+      meldung: '',
+      alle: false,
+      gruppen: new Set(),
+      personen: new Set(),
+      bezugId: null,
+      alarmzeit: '',
+    });
+    this.typId.set(typ.id);
+  }
+
+  protected typWaehlen(id: string): void {
+    const s = this.start();
+    if (s) {
+      this.start.set({
+        ...s,
+        einsatztypId: id,
+        gruppen: new Set(),
+        personen: new Set(),
+        bezugId: null,
+      });
+      this.typId.set(id);
+    }
+  }
+
+  private vorauswahl(o: AufgebotOptionenDto): void {
+    const s = this.start();
+    if (s && s.gruppen.size === 0) {
+      for (const g of o.gruppen.filter((g) => g.vorausgewaehlt)) {
+        s.gruppen.add(g.id);
+      }
+    }
+  }
+
+  /** Filterbare Liste der Einzelpersonen (EI-23); gewählte bleiben sichtbar. */
+  protected gefiltert(personen: AufgebotPersonDto[], filter: string): AufgebotPersonDto[] {
+    const f = filter.trim().toLowerCase();
+    const gewaehlt = this.start()?.personen;
+    return f
+      ? personen.filter((p) => p.name.toLowerCase().includes(f) || gewaehlt?.has(p.kontoId))
+      : personen;
+  }
+
+  protected umschalten(menge: Set<string>, id: string): void {
+    if (!menge.delete(id)) {
+      menge.add(id);
+    }
+  }
+
+  protected async starten(s: Start): Promise<void> {
+    const mandant = this.kontext.kennung();
+    let id = '';
+    const ok = await this.aktion.ausfuehren(null, async () => {
+      const kurz = this.api.invoke(einsatzStarten, {
+        mandant,
+        body: {
+          einsatztypId: s.einsatztypId,
+          meldung: s.meldung.trim(),
+          alle: s.alle,
+          gruppen: s.alle ? null : [...s.gruppen],
+          personen: s.alle ? null : [...s.personen],
+          bezugId: s.bezugId,
+          alarmzeit: s.alarmzeit ? new Date(s.alarmzeit).toISOString() : null,
+        },
+      });
+      id = (await kurz).id;
+    });
+    if (ok) {
+      this.start.set(null);
+      await this.router.navigate(['/o', mandant, 'einsaetze', id]);
+    }
+  }
+
+  protected async testalarm(): Promise<void> {
+    await this.aktion.ausfuehren('push.test_gesendet', () =>
+      this.api.invoke(testalarmSenden, {
+        mandant: this.kontext.kennung(),
+        body: { stufe: this.teststufe },
+      }),
+    );
+  }
+
+  protected async pushSchalten(an: boolean): Promise<void> {
+    await this.aktion.ausfuehren(null, () =>
+      an ? this.push.einschalten() : this.push.ausschalten(),
+    );
+  }
+}
