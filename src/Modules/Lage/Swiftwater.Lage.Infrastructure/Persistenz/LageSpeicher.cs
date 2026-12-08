@@ -11,6 +11,9 @@ internal sealed class LageSpeicher(LageDbContext db) : ILageSpeicher
     public async Task<IReadOnlyList<Markierung>> MarkierungenAsync(Guid einsatzId, CancellationToken ct) =>
         await db.Markierungen.Where(m => m.EinsatzId == einsatzId && m.Entfernt == null).OrderBy(m => m.Erstellt).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<Markierung>> AlleMarkierungenAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Markierungen.AsNoTracking().Where(m => m.EinsatzId == einsatzId).OrderBy(m => m.Erstellt).ToListAsync(ct);
+
     public Task<Markierung?> MarkierungAsync(Guid einsatzId, Guid id, CancellationToken ct) =>
         db.Markierungen.FirstOrDefaultAsync(m => m.EinsatzId == einsatzId && m.Id == id, ct);
 

@@ -33,6 +33,24 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
     public async Task<IReadOnlyList<Logeintrag>> LogAsync(Guid einsatzId, CancellationToken ct) =>
         await db.Log.Where(l => l.EinsatzId == einsatzId).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<Einsatz>> AufgezeichneteAsync(CancellationToken ct) =>
+        await db.Einsaetze.Where(e => e.Aufgezeichnet).OrderByDescending(e => e.Alarmzeit).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Aufzeichnungsabschnitt>> AbschnitteAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Aufzeichnungsabschnitte.Where(a => a.EinsatzId == einsatzId).OrderBy(a => a.Von).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Spurpunkt>> SpurpunkteAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Spurpunkte.AsNoTracking().Where(p => p.EinsatzId == einsatzId).OrderBy(p => p.Zeit).ThenBy(p => p.Id).ToListAsync(ct);
+
+    public Task<DateTimeOffset?> LetzterSpurpunktAsync(Guid einsatzId, string bezug, CancellationToken ct) =>
+        db.Spurpunkte.Where(p => p.EinsatzId == einsatzId && p.Bezug == bezug).MaxAsync(p => (DateTimeOffset?)p.Zeit, ct);
+
+    public async Task AufzeichnungLoeschenAsync(Guid einsatzId, CancellationToken ct)
+    {
+        await db.Spurpunkte.Where(p => p.EinsatzId == einsatzId).ExecuteDeleteAsync(ct);
+        await db.Aufzeichnungsabschnitte.Where(a => a.EinsatzId == einsatzId).ExecuteDeleteAsync(ct);
+    }
+
     public async Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct) =>
         await db.Teilnahmen.AnyAsync(t => t.KontoId == kontoId, ct)
         || await db.Einsaetze.AnyAsync(e => e.GestartetVon == kontoId || e.BeendetVon == kontoId, ct)
@@ -52,6 +70,10 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
     public void Hinzufuegen(Externe externe) => db.Externe.Add(externe);
 
     public void Hinzufuegen(Logeintrag eintrag) => db.Log.Add(eintrag);
+
+    public void Hinzufuegen(Aufzeichnungsabschnitt abschnitt) => db.Aufzeichnungsabschnitte.Add(abschnitt);
+
+    public void Hinzufuegen(Spurpunkt punkt) => db.Spurpunkte.Add(punkt);
 
     public Task SpeichernAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
 }

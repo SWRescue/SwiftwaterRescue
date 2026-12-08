@@ -23,6 +23,33 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Aufzeichnungsabschnitt", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("Bis")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<DateTimeOffset>("Von")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("EinsatzId", "Von");
+
+                    b.ToTable("Aufzeichnungsabschnitte", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Einsatz", b =>
                 {
                     b.Property<Guid>("Id")
@@ -33,6 +60,16 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
 
                     b.Property<bool>("AlleAufgeboten")
                         .HasColumnType("bit");
+
+                    b.Property<bool>("Aufgezeichnet")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Aufzeichnung")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)")
+                        .HasDefaultValue("Aus");
 
                     b.Property<DateTimeOffset?>("Beendet")
                         .HasColumnType("datetimeoffset");
@@ -313,6 +350,53 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Rettlinge", "einsatz");
                 });
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Spurpunkt", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Art")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<string>("Bezug")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<double>("Breite")
+                        .HasColumnType("float");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double>("Laenge")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<DateTimeOffset>("Zeit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("EinsatzId", "Bezug", "Zeit");
+
+                    b.ToTable("Spurpunkte", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Teilnahme", b =>
                 {
                     b.Property<Guid>("Id")
@@ -370,6 +454,15 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Teilnahmen", "einsatz");
                 });
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Aufzeichnungsabschnitt", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Externe", b =>
                 {
                     b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
@@ -407,6 +500,15 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                 });
 
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Rettling", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Spurpunkt", b =>
                 {
                     b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
                         .WithMany()

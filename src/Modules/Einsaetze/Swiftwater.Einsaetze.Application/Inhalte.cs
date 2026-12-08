@@ -126,6 +126,12 @@ public sealed class RettlingHandler(EinsatzDienst dienst) :
             }
 
             dienst.Loggen(k.Einsatz.Id, anfrage.Akteur, anfrage.Daten.Breite is null ? "rettling_fundort_weg" : "rettling_fundort", Bezeichnung(r));
+            if (r is { Breite: { } breite, Laenge: { } laenge })
+            {
+                // AR-03: markierte Rettling-Standorte, solange die Aufzeichnung läuft
+                Aufzeichnen.Punkt(dienst, k.Einsatz, Spurart.Rettling, r.Id.ToString(), null, breite, laenge, dienst.Jetzt);
+            }
+
             return r;
         }, ct);
 

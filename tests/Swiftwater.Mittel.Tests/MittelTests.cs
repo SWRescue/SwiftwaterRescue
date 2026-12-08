@@ -101,8 +101,9 @@ public sealed class HelikopterHandlerTests
     private readonly AdsbFake _quelle = new();
     private readonly EinsatzFake _einsaetze = new();
     private readonly OrteFake _orte = new();
+    private readonly AufzeichnungFake _aufzeichnung = new();
 
-    private Helikopter Handler() => new(_speicher, _quelle, _einsaetze, _orte, _zeit);
+    private Helikopter Handler() => new(_speicher, _quelle, _einsaetze, _orte, _aufzeichnung, _zeit);
 
     private EinsatzZugriffDto Einsatz(bool leitung = true, bool teilnehmend = true)
     {
@@ -140,6 +141,7 @@ public sealed class HelikopterHandlerTests
         var lf = Assert.Single(r.Wert.Luftfahrzeuge);
         Assert.Equal("Rega", lf.Rettung);
         Assert.True(r.Wert.Schaltbar);
+        Assert.Equal("Rega", Assert.Single(_aufzeichnung.Positionen).Name);
     }
 
     [Fact]
@@ -235,6 +237,17 @@ internal sealed class EinsatzFake : IEinsatzZugriff
         Task.FromResult(Result.Erfolg<IReadOnlyList<EinsatzkraftStandDto>>([]));
 
     public Task MeldenAsync(IReadOnlyCollection<Guid> konten, Guid einsatzId, string art, string stufe, string titel, string text, CancellationToken ct) => Task.CompletedTask;
+}
+
+internal sealed class AufzeichnungFake : IAufzeichnungsspur
+{
+    public List<LuftfahrzeugPosition> Positionen { get; } = [];
+
+    public Task LuftfahrzeugeAsync(Guid einsatzId, IReadOnlyList<LuftfahrzeugPosition> positionen, CancellationToken ct)
+    {
+        Positionen.AddRange(positionen);
+        return Task.CompletedTask;
+    }
 }
 
 internal sealed class OrteFake : IEinsatzorte

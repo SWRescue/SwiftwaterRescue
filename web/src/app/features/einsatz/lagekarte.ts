@@ -225,6 +225,13 @@ const merken = (k: string, v: string) => {
         </button>
       </div>
 
+      @if (lage.value()?.einsatz?.aufzeichnung; as a) {
+        @if (a !== 'Aus') {
+          <div class="aufzeichnung-hinweis" role="status" data-test="aufzeichnung-hinweis">
+            {{ t('aufzeichnung.stand_' + a) }}
+          </div>
+        }
+      }
       @if (!modus() && fenster() !== 'konzepte' && vorschlaege().length) {
         <div class="leiste" role="status" data-test="konzept-vorschlag">
           <span>{{
@@ -789,6 +796,19 @@ const merken = (k: string, v: string) => {
       border-radius: 0.6rem;
       background: var(--bg, #fff);
       box-shadow: 0 1px 6px #0005;
+    }
+    .aufzeichnung-hinweis {
+      position: absolute;
+      top: max(0.6rem, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1rem;
+      background: var(--alarm);
+      color: #fff;
+      font-size: 0.85rem;
+      pointer-events: none;
     }
     .gebiet-hinweis {
       position: absolute;

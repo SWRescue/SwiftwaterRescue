@@ -14,6 +14,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
+import { aufzeichnungSteuern } from '../../core/api/generiert/fn/einsatz/aufzeichnung-steuern';
 import { beitrittErlauben } from '../../core/api/generiert/fn/einsatz/beitritt-erlauben';
 import { einsatzAnnehmen } from '../../core/api/generiert/fn/einsatz/einsatz-annehmen';
 import { einsatzAustreten } from '../../core/api/generiert/fn/einsatz/einsatz-austreten';
@@ -54,6 +55,9 @@ export function logWerte(
   if (w['grund']) {
     w['grund'] = t('sicherheit.grund.' + w['grund']);
   }
+  if (w['aktion']) {
+    w['aktion'] = t('aufzeichnung.aktion_' + w['aktion']);
+  }
   return w;
 }
 
@@ -80,6 +84,11 @@ export function logWerte(
           <span translate="no">{{ e.typname }}</span>
           @if (e.beendet) {
             <span class="chip">{{ t('einsatz.beendet') }}</span>
+          }
+          @if (e.aufzeichnung !== 'Aus') {
+            <span class="chip aufzeichnung" data-test="aufzeichnung-stand">{{
+              t('aufzeichnung.stand_' + e.aufzeichnung)
+            }}</span>
           }
         </h2>
         <p translate="no" data-test="einsatz-meldung">{{ e.meldung }}</p>
@@ -395,6 +404,27 @@ export function logWerte(
                 </button>
               </details>
             }
+            <div class="knoepfe" data-test="aufzeichnung">
+              <span>{{ t('aufzeichnung.titel') }}:</span>
+              @if (e.aufzeichnung === 'Aus') {
+                <button type="button" (click)="aufzeichnen('start')">
+                  {{ t('aufzeichnung.start') }}
+                </button>
+              } @else {
+                @if (e.aufzeichnung === 'Laeuft') {
+                  <button type="button" (click)="aufzeichnen('pause')">
+                    {{ t('aufzeichnung.pause') }}
+                  </button>
+                } @else {
+                  <button type="button" (click)="aufzeichnen('fortsetzen')">
+                    {{ t('aufzeichnung.fortsetzen') }}
+                  </button>
+                }
+                <button type="button" (click)="aufzeichnen('stopp')">
+                  {{ t('aufzeichnung.stopp') }}
+                </button>
+              }
+            </div>
             <div class="knoepfe">
               <button type="button" class="gefahr" (click)="beenden()" data-test="beenden">
                 {{ t(nachfrage() === 'beenden' ? 'einsatz.wirklich_beenden' : 'einsatz.beenden') }}
@@ -422,6 +452,10 @@ export function logWerte(
     </section>
   `,
   styles: `
+    .chip.aufzeichnung {
+      background: var(--alarm);
+      color: #fff;
+    }
     h2 {
       display: flex;
       gap: 0.5rem;
@@ -668,6 +702,13 @@ export class Einsatz {
         this.api.invoke(einsatzkraftEntfernen, { ...this.params()!, konto }),
       );
     }
+  }
+
+  /** Aufzeichnung steuern (AR-02). */
+  protected async aufzeichnen(aktion: 'start' | 'pause' | 'fortsetzen' | 'stopp'): Promise<void> {
+    await this.ausfuehren(null, () =>
+      this.api.invoke(aufzeichnungSteuern, { ...this.params()!, body: { aktion } }),
+    );
   }
 
   protected async beitritt(erlaubt: boolean): Promise<void> {
