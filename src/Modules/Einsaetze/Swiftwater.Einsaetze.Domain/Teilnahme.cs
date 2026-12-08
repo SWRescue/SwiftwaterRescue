@@ -33,6 +33,12 @@ public sealed class Teilnahme : Entity<Guid>, IMandantGebunden
 
     public DateTimeOffset? Ausgetreten { get; private set; }
 
+    /// <summary>Erste Annahme; bleibt beim Wiedereintritt, für die Reaktionszeit (LO-05).</summary>
+    public DateTimeOffset? ErstAngenommen { get; private set; }
+
+    /// <summary>Summe der abgeschlossenen Teilnahmeabschnitte in Sekunden (Einsatzzeit, LO-05).</summary>
+    public double Sekunden { get; private set; }
+
     /// <summary>Von der Einsatzleitung entfernt (EI-11).</summary>
     public bool Entfernt { get; private set; }
 
@@ -51,7 +57,17 @@ public sealed class Teilnahme : Entity<Guid>, IMandantGebunden
     public bool Aktiv => Ausgetreten is null;
 
     public static Teilnahme Annehmen(Guid einsatzId, Guid kontoId, Guid einrueckoptionId, DateTimeOffset jetzt) =>
-        new(Guid.CreateVersion7()) { EinsatzId = einsatzId, KontoId = kontoId, EinrueckoptionId = einrueckoptionId, Angenommen = jetzt };
+        new(Guid.CreateVersion7()) { EinsatzId = einsatzId, KontoId = kontoId, EinrueckoptionId = einrueckoptionId, Angenommen = jetzt, ErstAngenommen = jetzt };
+
+    /// <summary>
+    /// Einsatzzeit bis <paramref name="jetzt"/>: abgeschlossene Abschnitte plus der laufende. Teilnahmen von vor der
+    /// Summierung haben nur den letzten Abschnitt (Angenommen bis Ausgetreten).
+    /// </summary>
+    public TimeSpan Einsatzzeit(DateTimeOffset jetzt)
+    {
+        var offen = Aktiv ? jetzt - Angenommen : Sekunden <= 0 && Ausgetreten is { } a ? a - Angenommen : TimeSpan.Zero;
+        return TimeSpan.FromSeconds(Sekunden) + (offen > TimeSpan.Zero ? offen : TimeSpan.Zero);
+    }
 
     /// <summary>Wieder eintreten oder die Einrückoption wechseln.</summary>
     public void Wiedereintreten(Guid einrueckoptionId, DateTimeOffset jetzt)
@@ -74,6 +90,7 @@ public sealed class Teilnahme : Entity<Guid>, IMandantGebunden
         }
 
         Ausgetreten = jetzt;
+        Sekunden += Math.Max(0, (jetzt - Angenommen).TotalSeconds);
         Entfernt = entfernt;
         SpezialrolleId = null;
     }

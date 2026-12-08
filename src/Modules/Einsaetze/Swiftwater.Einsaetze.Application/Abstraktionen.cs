@@ -38,6 +38,23 @@ public interface IEinsatzSpeicher
 
     Task<DateTimeOffset?> LetzterSpurpunktAsync(Guid einsatzId, string bezug, CancellationToken ct);
 
+    /// <summary>Beendete Einsätze mit Alarm im Zeitraum (LO-02, LO-05); Grenzen eingeschlossen.</summary>
+    Task<IReadOnlyList<Einsatz>> BeendeteAsync(DateTimeOffset? von, DateTimeOffset? bis, CancellationToken ct);
+
+    /// <summary>Alle Teilnahmen einer Person, auch an laufenden Einsätzen (LO-04, LO-06).</summary>
+    Task<IReadOnlyList<Teilnahme>> TeilnahmenVonAsync(Guid kontoId, CancellationToken ct);
+
+    /// <summary>Spurpunkte von Personen der Einsätze, nach Zeit; nur eine Person, wenn angegeben (Weg, LO-05).</summary>
+    Task<IReadOnlyList<Spurpunkt>> PersonenspurenAsync(IReadOnlyCollection<Guid> einsatzIds, Guid? kontoId, CancellationToken ct);
+
+    /// <summary>Anzahl nicht entfernter Rettlinge je Einsatz (LO-02).</summary>
+    Task<IReadOnlyDictionary<Guid, int>> RettlingeZahlAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct);
+
+    /// <summary>Einstellung «Meine Einsätze» (LO-04, LO-12), verfolgt; null, wenn nie gespeichert.</summary>
+    Task<Einsichtseinstellung?> EinsichtAsync(CancellationToken ct);
+
+    void Hinzufuegen(Einsichtseinstellung einstellung);
+
     /// <summary>Löscht Spurpunkte und Zeiträume sofort (AR-05).</summary>
     Task AufzeichnungLoeschenAsync(Guid einsatzId, CancellationToken ct);
 

@@ -142,6 +142,31 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Einsaetze", "einsatz");
                 });
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Einsichtseinstellung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Art")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.PrimitiveCollection<string>("Knoepfe")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Einsichtseinstellungen", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Externe", b =>
                 {
                     b.Property<Guid>("Id")
@@ -420,6 +445,9 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.Property<bool>("Entfernt")
                         .HasColumnType("bit");
 
+                    b.Property<DateTimeOffset?>("ErstAngenommen")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<double?>("Genauigkeit")
                         .HasColumnType("float");
 
@@ -427,6 +455,9 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<double?>("Laenge")
+                        .HasColumnType("float");
+
+                    b.Property<double>("Sekunden")
                         .HasColumnType("float");
 
                     b.Property<Guid?>("SpezialrolleId")

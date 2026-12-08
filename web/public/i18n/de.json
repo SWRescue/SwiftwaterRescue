@@ -688,6 +688,15 @@
     "datenschutz": {
       "format": "Das Format muss PDF oder ZIP sein.",
       "person_unbekannt": "Die Person gehört nicht zur Organisation."
+    },
+    "statistik": {
+      "art_ungueltig": "Unbekannte Art.",
+      "zeitraum_ungueltig": "Der Beginn liegt nach dem Ende."
+    },
+    "einsicht": {
+      "aus": "Diese Ansicht ist in der Organisation ausgeschaltet.",
+      "art_ungueltig": "Unbekannte Art der Einsicht.",
+      "knopf_ungueltig": "Unbekannter Knopf."
     }
   },
   "recht": {
@@ -2428,5 +2437,63 @@
     "art_organisation": "Datenexport",
     "mit_dateien": "mit Dateien",
     "erstellt": "Die Datei wurde erstellt."
+  },
+  "statistik": {
+    "titel": "Statistik",
+    "zeitraum": "Zeitraum",
+    "gesamt": "Gesamt",
+    "jahr": "Kalenderjahr",
+    "bereich": "Von–bis",
+    "von": "Von",
+    "bis": "Bis",
+    "art": "Art",
+    "art_alle": "Einsätze und Übungen",
+    "art_einsatz": "Einsätze",
+    "art_uebung": "Übungen",
+    "typ": "Einsatztyp",
+    "alle_typen": "Alle Einsatztypen",
+    "einsaetze": "Einsätze",
+    "personen": "Pro Person",
+    "je_typ": "Kennzahlen je Einsatztyp",
+    "anzahl": "Anzahl",
+    "dauer_mittel": "Dauer Ø (h:min)",
+    "dauer_summe": "Dauer gesamt (h:min)",
+    "teilnehmende_mittel": "Teilnehmende Ø",
+    "reaktion": "Reaktionszeit Ø (min)",
+    "rettlinge": "Rettlinge",
+    "keine": "Keine beendeten Einsätze im gewählten Zeitraum.",
+    "teilnehmende_n": "{{ n }} Teilnehmende",
+    "nur_einsatz": "Nur ein Einsatz ist gewählt.",
+    "alle_einsaetze": "Alle Einsätze zeigen",
+    "pro_monat": "Teilnahmen pro Monat",
+    "csv": "Als CSV herunterladen",
+    "person": "Person",
+    "einsatzzeit": "Einsatzzeit (h:min)",
+    "weg": "Weg (km)",
+    "einrueckoptionen": "Einrückoptionen",
+    "hinweis_personen": "Einsatzzeit von der Annahme bis zum Austritt bzw. Einsatzende; Reaktionszeit vom Alarm bis zur ersten Annahme (ohne Übungen); Weg laut Aufzeichnung."
+  },
+  "meine_einsaetze": {
+    "titel": "Meine Einsätze",
+    "statistik": "Meine Statistik",
+    "aus": "Die Einsicht in beendete Einsätze ist in der Organisation ausgeschaltet.",
+    "anonym": "Andere Personen und Rettlinge erscheinen anonym.",
+    "log": "Log",
+    "keine": "Noch keine beendeten Einsätze."
+  },
+  "einsicht": {
+    "titel": "Meine Einsätze einstellen",
+    "hinweis": "Legt fest, was Einsatzkräfte unter «Meine Einsätze» zu ihren beendeten Einsätzen sehen. Die eigene Statistik sehen sie immer.",
+    "art": "Einsicht",
+    "art_aus": "Aus",
+    "art_anonym": "Anonym (andere Personen und Rettlinge ohne Namen)",
+    "art_vollstaendig": "Vollständig",
+    "knoepfe": "Sichtbare Knöpfe",
+    "knopf_log": "Log",
+    "knopf_replay": "Replay",
+    "knopf_aar": "After Action Review ansehen",
+    "knopf_aar_word": "After Action Review als Word",
+    "knopf_aar_pdf": "After Action Review als PDF",
+    "hinweis_review": "Die Knöpfe zum After Action Review wirken, sobald es Reviews gibt."
   }
 }

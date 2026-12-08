@@ -200,16 +200,16 @@ Regeln:
 | FU-02 | Einsatzkonfiguration | 3 | umgesetzt | Gilt sofort, auch im laufenden Einsatz; der Server liefert keine Daten ausgeschalteter Funktionen und … | Speichern wirkt sofort; alle Routen des Einsatzes prüfen die Funktion im Server |
 | FU-03 | Einsatzkonfiguration | 3 | umgesetzt | Neue Funktionen sind standardmässig eingeschaltet | Liste der ausgeschalteten Funktionen, neue sind damit eingeschaltet (ADR 0018) |
 | LO-01 | Auswertung | 9 | offen | Einsatzlog mit Beitritt, Rollen, Fahrten, Suchgebiet erreicht, Nachrichten im Volltext, Markierungen, … |  |
-| LO-02 | Auswertung | 9 | offen | Einsatzstatistik in der Verwaltung mit Filter nach Einsatztyp (gemerkt), Kennzahlen je Typ getrennt (AG, #90). |  |
+| LO-02 | Auswertung | 9 | umgesetzt | Einsatzstatistik in der Verwaltung mit Filter nach Einsatztyp (gemerkt), Kennzahlen je Typ getrennt (AG, #90). | Verwaltung «Statistik», Reiter Einsätze: `GET /verwaltung/statistik/einsaetze` (Recht `stats`), Kennzahlen je Typ, Typfilter im Browser gemerkt (ADR 0031) |
 | LO-03 | Auswertung | 9 | offen | Anonymisierte Anzeige von Log und Replay sowie endgültiges Anonymisieren beendeter Einsätze (getrennt für … |  |
-| LO-04 | Auswertung | 9 | offen | «Meine Einsätze»: Teilnehmende sehen Log und Replay ihrer beendeten Einsätze, je nach Einstellung aus, … |  |
-| LO-05 | Auswertung | 9 | offen | Statistik pro Person: Filter nach Art, Zeitraum (gesamt, Kalenderjahr, von–bis) und Einsatz; je Person … |  |
-| LO-06 | Auswertung | 9 | offen | Meine Statistik: Jede Einsatzkraft sieht unter «Meine Einsätze» die eigene Statistik (Einsätze, Übungen, … |  |
+| LO-04 | Auswertung | 9 | umgesetzt | «Meine Einsätze»: Teilnehmende sehen Log und Replay ihrer beendeten Einsätze, je nach Einstellung aus, … | «Meine Einsätze» (`/meine/einsaetze`, Log und Replay je beendetem Einsatz), Einsicht aus, anonym oder vollständig über `Einsichtseinstellungen` (ADR 0031) |
+| LO-05 | Auswertung | 9 | offen | Statistik pro Person: Filter nach Art, Zeitraum (gesamt, Kalenderjahr, von–bis) und Einsatz; je Person … | Teilweise in 9d: `GET /verwaltung/statistik/personen` mit Filter, Einsatzzeit, Reaktionszeit, Strecke zu Fuss, Einrückoptionen, Monatsbalken, CSV; ohne Fahrten und Suchgebiet erreicht (folgen mit EK-05/EK-06) |
+| LO-06 | Auswertung | 9 | offen | Meine Statistik: Jede Einsatzkraft sieht unter «Meine Einsätze» die eigene Statistik (Einsätze, Übungen, … | Teilweise in 9d: `GET /meine/einsaetze/statistik` mit denselben Kennzahlen; ohne Fahrten und Suchgebiet erreicht (folgen mit EK-05/EK-06) |
 | LO-07 | Auswertung | 9 | offen | Anonymisierung in Stufen, einzeln in der Verwaltung einstellbar (angeboten ja/nein, automatisch nach N … |  |
 | LO-08 | Auswertung | 9 | offen | Massenanonymisierung: beendete Einsätze nach Art und Zeitraum filtern, mehrere oder alle wählen und … |  |
 | LO-09 | Auswertung | 9 | offen | Automatische Anonymisierung: fällige Stufen werden ohne Cron bei Aufrufen der App angewendet und im … |  |
 | LO-11 | Auswertung | 9 | offen | Vor der ersten Stufe der Anonymisierung (von Hand, als Masse oder automatisch) wird ein freigegebenes … |  |
-| LO-12 | Auswertung | 9 | offen | Die Verwaltung stellt ein, welche Knöpfe Einsatzkräfte unter «Meine Einsätze» sehen: Log, Replay, After … |  |
+| LO-12 | Auswertung | 9 | umgesetzt | Die Verwaltung stellt ein, welche Knöpfe Einsatzkräfte unter «Meine Einsätze» sehen: Log, Replay, After … | Verwaltung «Einsicht» (`GET`/`PUT /verwaltung/einsicht`, Recht `cfg_my`): Log, Replay, AAR, AAR Word, AAR PDF; die AAR-Knöpfe wirken mit dem AAR (9f) |
 | LO-13 | Auswertung | 9 | offen | Ob das Einsatzlog im After Action Review steht, legt allein die Einrichtung fest; Ansicht und … |  |
 | LO-14 | Auswertung | 9 | offen | Wer das Recht auf gesicherte After Action Reviews hat, kann das gesicherte PDF auch unter «Meine Einsätze» … |  |
 | LO-16 | Auswertung | 9 | offen | «Meine Einsätze» zeigt keine Stufen der Anonymisierung: Ein Einsatz ist für Einsatzkräfte entweder … |  |

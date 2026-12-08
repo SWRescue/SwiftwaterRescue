@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <ProjectReference Include="..\..\src\Modules\Einsaetze\Swiftwater.Einsaetze.Domain\Swiftwater.Einsaetze.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Modules\Einsaetze\Swiftwater.Einsaetze.Application\Swiftwater.Einsaetze.Application.csproj" />
   </ItemGroup>
 </Project>

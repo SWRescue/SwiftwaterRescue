@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Mvc;
 using Swiftwater.Api.Anmeldung;
 using Swiftwater.Api.Fehlerbehandlung;
 using Swiftwater.Api.Mandanten;
@@ -188,6 +189,78 @@ internal static class EinsaetzeEndpunkte
             .WithName("AufzeichnungLoeschen")
             .WithSummary("Aufzeichnung eines Einsatzes löschen; Log und übrige Daten bleiben (AR-05).")
             .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // ---------- Statistik (LO-02, LO-05) ----------
+        var statistik = mandant.MapGroup("/verwaltung/statistik").WithTags("Einsatz")
+            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten))
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
+
+        statistik.MapGet("/einsaetze", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, IHandler<EinsatzstatistikAbfrage, EinsatzstatistikDto> h, CancellationToken ct) =>
+                (await h.Handle(new EinsatzstatistikAbfrage(new StatistikFilter(von, bis, typ, art, null)), ct)).AlsAntwort())
+            .WithName("EinsatzstatistikAbfragen")
+            .WithSummary("Beendete Einsätze und Kennzahlen je Einsatztyp, gefiltert nach Alarmzeit, Typ und Art (LO-02).")
+            .Produces<EinsatzstatistikDto>();
+
+        statistik.MapGet("/personen", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, [FromQuery] Guid? einsatz, IHandler<PersonenstatistikAbfrage, PersonenstatistikDto> h, CancellationToken ct) =>
+                (await h.Handle(new PersonenstatistikAbfrage(new StatistikFilter(von, bis, typ, art, einsatz)), ct)).AlsAntwort())
+            .WithName("PersonenstatistikAbfragen")
+            .WithSummary("Statistik pro Person mit Teilnahmen pro Monat (LO-05).")
+            .Produces<PersonenstatistikDto>();
+
+        // ---------- Einstellung «Meine Einsätze» (LO-04, LO-12) ----------
+        var einsicht = mandant.MapGroup("/verwaltung/einsicht").WithTags("Einsatz")
+            .RequireAuthorization(Policies.Recht(Rechte.EinsichtEinstellen))
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
+
+        einsicht.MapGet(string.Empty, async (IHandler<EinsichtAbfrage, EinsichtDto> h, CancellationToken ct) =>
+                (await h.Handle(new EinsichtAbfrage(), ct)).AlsAntwort())
+            .WithName("EinsichtAbfragen")
+            .WithSummary("Was Einsatzkräfte unter «Meine Einsätze» sehen (LO-04, LO-12).")
+            .Produces<EinsichtDto>();
+
+        einsicht.MapPut(string.Empty, async (EinsichtDto daten, HttpContext http, IHandler<EinsichtSpeichernBefehl, EinsichtDto> h, CancellationToken ct) =>
+                (await h.Handle(new EinsichtSpeichernBefehl(Akteur(http), daten), ct)).AlsAntwort())
+            .WithName("EinsichtSpeichern")
+            .WithSummary("Einsicht und Knöpfe unter «Meine Einsätze» einstellen (LO-04, LO-12).")
+            .Produces<EinsichtDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        // ---------- Meine Einsätze (LO-04, LO-06) ----------
+        var meine = mandant.MapGroup("/meine/einsaetze").WithTags("Einsatz")
+            .RequireAuthorization(Policies.Mitglied)
+            .ProducesProblem(StatusCodes.Status401Unauthorized);
+
+        meine.MapGet(string.Empty, async (HttpContext http, IHandler<MeineEinsaetzeAbfrage, MeineEinsaetzeDto> h, CancellationToken ct) =>
+                (await h.Handle(new MeineEinsaetzeAbfrage(Akteur(http)), ct)).AlsAntwort())
+            .WithName("MeineEinsaetzeAbfragen")
+            .WithSummary("Eigene beendete Einsätze und die sichtbaren Knöpfe (LO-04, LO-12).")
+            .Produces<MeineEinsaetzeDto>();
+
+        meine.MapGet("/statistik", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, HttpContext http, IHandler<MeineStatistikAbfrage, PersonenstatistikDto> h, CancellationToken ct) =>
+                (await h.Handle(new MeineStatistikAbfrage(Akteur(http), new StatistikFilter(von, bis, typ, art, null)), ct)).AlsAntwort())
+            .WithName("MeineStatistikAbfragen")
+            .WithSummary("Eigene Statistik, auch wenn die Einsicht ausgeschaltet ist (LO-06).")
+            .Produces<PersonenstatistikDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        meine.MapGet("/{id:guid}/log", async (Guid id, HttpContext http, IHandler<MeinLogAbfrage, IReadOnlyList<EinsatzlogDto>> h, CancellationToken ct) =>
+                (await h.Handle(new MeinLogAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("MeinLogAbfragen")
+            .WithSummary("Einsatzlog eines eigenen beendeten Einsatzes, je nach Einstellung anonym (LO-04).")
+            .Produces<IReadOnlyList<EinsatzlogDto>>()
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        meine.MapGet("/{id:guid}/replay", async (Guid id, HttpContext http, IHandler<MeinReplayAbfrage, ReplayDto> h, CancellationToken ct) =>
+                (await h.Handle(new MeinReplayAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("MeinReplayAbfragen")
+            .WithSummary("Replay eines eigenen beendeten Einsatzes, je nach Einstellung anonym (LO-04).")
+            .Produces<ReplayDto>()
+            .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         return app;

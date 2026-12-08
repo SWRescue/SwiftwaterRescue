@@ -36,6 +36,31 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
     public async Task<IReadOnlyList<Einsatz>> AufgezeichneteAsync(CancellationToken ct) =>
         await db.Einsaetze.Where(e => e.Aufgezeichnet).OrderByDescending(e => e.Alarmzeit).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<Einsatz>> BeendeteAsync(DateTimeOffset? von, DateTimeOffset? bis, CancellationToken ct) =>
+        await db.Einsaetze.AsNoTracking()
+            .Where(e => e.Beendet != null && (von == null || e.Alarmzeit >= von) && (bis == null || e.Alarmzeit <= bis))
+            .OrderByDescending(e => e.Alarmzeit).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Teilnahme>> TeilnahmenVonAsync(Guid kontoId, CancellationToken ct) =>
+        await db.Teilnahmen.AsNoTracking().Where(t => t.KontoId == kontoId).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Spurpunkt>> PersonenspurenAsync(IReadOnlyCollection<Guid> einsatzIds, Guid? kontoId, CancellationToken ct)
+    {
+        var bezug = kontoId?.ToString();
+        return await db.Spurpunkte.AsNoTracking()
+            .Where(p => einsatzIds.Contains(p.EinsatzId) && p.Art == Spurart.Person && (bezug == null || p.Bezug == bezug))
+            .OrderBy(p => p.Zeit).ThenBy(p => p.Id).ToListAsync(ct);
+    }
+
+    public async Task<IReadOnlyDictionary<Guid, int>> RettlingeZahlAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct) =>
+        await db.Rettlinge.Where(r => einsatzIds.Contains(r.EinsatzId) && !r.Entfernt)
+            .GroupBy(r => r.EinsatzId).Select(g => new { g.Key, Anzahl = g.Count() })
+            .ToDictionaryAsync(x => x.Key, x => x.Anzahl, ct);
+
+    public Task<Einsichtseinstellung?> EinsichtAsync(CancellationToken ct) => db.Einsichtseinstellungen.FirstOrDefaultAsync(ct);
+
+    public void Hinzufuegen(Einsichtseinstellung einstellung) => db.Einsichtseinstellungen.Add(einstellung);
+
     public async Task<IReadOnlyList<Aufzeichnungsabschnitt>> AbschnitteAsync(Guid einsatzId, CancellationToken ct) =>
         await db.Aufzeichnungsabschnitte.Where(a => a.EinsatzId == einsatzId).OrderBy(a => a.Von).ToListAsync(ct);
 

@@ -8672,6 +8672,673 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/statistik/einsaetze": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Beendete Einsätze und Kennzahlen je Einsatztyp, gefiltert nach Alarmzeit, Typ und Art (LO-02).",
+        "operationId": "EinsatzstatistikAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "von",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "bis",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "typ",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "art",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzstatistikDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/statistik/personen": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Statistik pro Person mit Teilnahmen pro Monat (LO-05).",
+        "operationId": "PersonenstatistikAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "von",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "bis",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "typ",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "art",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatz",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonenstatistikDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/einsicht": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Was Einsatzkräfte unter «Meine Einsätze» sehen (LO-04, LO-12).",
+        "operationId": "EinsichtAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsichtDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsicht und Knöpfe unter «Meine Einsätze» einstellen (LO-04, LO-12).",
+        "operationId": "EinsichtSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinsichtDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsichtDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Eigene beendete Einsätze und die sichtbaren Knöpfe (LO-04, LO-12).",
+        "operationId": "MeineEinsaetzeAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeineEinsaetzeDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/statistik": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Eigene Statistik, auch wenn die Einsicht ausgeschaltet ist (LO-06).",
+        "operationId": "MeineStatistikAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "von",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "bis",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "typ",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "art",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersonenstatistikDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/{id}/log": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsatzlog eines eigenen beendeten Einsatzes, je nach Einstellung anonym (LO-04).",
+        "operationId": "MeinLogAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EinsatzlogDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/{id}/replay": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Replay eines eigenen beendeten Einsatzes, je nach Einstellung anonym (LO-04).",
+        "operationId": "MeinReplayAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/push/konfiguration": {
       "get": {
         "tags": [
@@ -26774,6 +27441,29 @@
         },
         "description": "Annehmen mit einer Einrückoption (EI-04); bei Teilnahme an einem anderen Einsatz nur mit Wechseln (EI-36)."
       },
+      "AnzahlDto": {
+        "required": [
+          "name",
+          "anzahl"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "anzahl": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl.",
+            "format": "int32"
+          }
+        },
+        "description": "Anzahl je Bezeichnung."
+      },
       "ApplogDto": {
         "required": [
           "eintraege",
@@ -28974,6 +29664,30 @@
         },
         "description": "Einsatz starten (EI-01, EI-02, EI-14)."
       },
+      "EinsatzstatistikDto": {
+        "required": [
+          "typen",
+          "einsaetze"
+        ],
+        "type": "object",
+        "properties": {
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypKennzahlenDto"
+            },
+            "description": "Kennzahlen je Typ, nach Anzahl."
+          },
+          "einsaetze": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatistikEinsatzDto"
+            },
+            "description": "Einsätze, neuste zuerst."
+          }
+        },
+        "description": "Einsatzstatistik (LO-02): Kennzahlen je Typ getrennt und die Einsätze."
+      },
       "EinsatzsymbolDto": {
         "required": [
           "schluessel",
@@ -29359,6 +30073,27 @@
           }
         },
         "description": "Einsatztyp anlegen oder ändern; Werte wie in EinsatztypDto."
+      },
+      "EinsichtDto": {
+        "required": [
+          "art",
+          "knoepfe"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "aus, anonym oder vollstaendig."
+          },
+          "knoepfe": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sichtbare Knöpfe: log, replay, aar, aar_word, aar_pdf."
+          }
+        },
+        "description": "Einstellung «Meine Einsätze» (LO-04, LO-12)."
       },
       "EinstellungenDto": {
         "required": [
@@ -34731,6 +35466,27 @@
         },
         "description": "Offene Listen der Person ausserhalb von Einsätzen."
       },
+      "MeineEinsaetzeDto": {
+        "required": [
+          "einsicht",
+          "einsaetze"
+        ],
+        "type": "object",
+        "properties": {
+          "einsicht": {
+            "description": "Art und Knöpfe; bei «aus» bleibt die Liste leer.",
+            "$ref": "#/components/schemas/EinsichtDto"
+          },
+          "einsaetze": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeinEinsatzDto"
+            },
+            "description": "Eigene beendete Einsätze, neuste zuerst."
+          }
+        },
+        "description": "«Meine Einsätze» (LO-04, LO-12): Einstellung und eigene beendete Einsätze."
+      },
       "MeineErreichbarkeitDto": {
         "required": [
           "stufe",
@@ -34760,6 +35516,72 @@
           }
         },
         "description": "Eigene Erreichbarkeit für «Meine Einsätze» (ER-07)."
+      },
+      "MeinEinsatzDto": {
+        "required": [
+          "id",
+          "typname",
+          "typfarbe",
+          "meldung",
+          "alarmzeit",
+          "beendet",
+          "uebung",
+          "einrueckoption",
+          "sekunden",
+          "replay"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Typ beim Start."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe beim Start."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarm.",
+            "format": "date-time"
+          },
+          "beendet": {
+            "type": "string",
+            "description": "Ende.",
+            "format": "date-time"
+          },
+          "uebung": {
+            "type": "boolean",
+            "description": "Aus einer Planung gestartet."
+          },
+          "einrueckoption": {
+            "type": "string",
+            "description": "Eigene Einrückoption."
+          },
+          "sekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Eigene Einsatzzeit.",
+            "format": "double"
+          },
+          "replay": {
+            "type": "boolean",
+            "description": "Es gibt ein Replay."
+          }
+        },
+        "description": "Eigener beendeter Einsatz unter «Meine Einsätze» (LO-04)."
       },
       "MeineOrganisationDto": {
         "required": [
@@ -35255,6 +36077,39 @@
           "Deaktiviert"
         ],
         "description": "Status einer Person in einer Organisation."
+      },
+      "MonatDto": {
+        "required": [
+          "monat",
+          "einsaetze",
+          "uebungen"
+        ],
+        "type": "object",
+        "properties": {
+          "monat": {
+            "type": "string",
+            "description": "Jahr und Monat, z. B. 2026-11."
+          },
+          "einsaetze": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Teilnahmen an Einsätzen.",
+            "format": "int32"
+          },
+          "uebungen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Teilnahmen an Übungen.",
+            "format": "int32"
+          }
+        },
+        "description": "Teilnahmen in einem Monat."
       },
       "NachbietenAnfrage": {
         "required": [
@@ -36311,6 +37166,30 @@
         },
         "description": "Ausbildungen einer Person (AU-04)."
       },
+      "PersonenstatistikDto": {
+        "required": [
+          "personen",
+          "monate"
+        ],
+        "type": "object",
+        "properties": {
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonKennzahlenDto"
+            },
+            "description": "Kennzahlen je Person, nach Name."
+          },
+          "monate": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MonatDto"
+            },
+            "description": "Teilnahmen pro Monat, aufsteigend und lückenlos."
+          }
+        },
+        "description": "Statistik pro Person (LO-05) bzw. eigene Statistik (LO-06)."
+      },
       "PersonErreichbarkeitDto": {
         "required": [
           "kontoId",
@@ -36351,6 +37230,84 @@
           }
         },
         "description": "Person mit ihren Geräten (ER-04)."
+      },
+      "PersonKennzahlenDto": {
+        "required": [
+          "kontoId",
+          "name",
+          "einsaetze",
+          "uebungen",
+          "sekunden",
+          "reaktionMittel",
+          "meter",
+          "einrueckoptionen"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Konto.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Anzeigename."
+          },
+          "einsaetze": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Teilnahmen an Einsätzen.",
+            "format": "int32"
+          },
+          "uebungen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Teilnahmen an Übungen.",
+            "format": "int32"
+          },
+          "sekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Einsatzzeit (Summe der Teilnahmeabschnitte).",
+            "format": "double"
+          },
+          "reaktionMittel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Mittlere Zeit von Alarm bis Annahme in Sekunden; ohne Übungen.",
+            "format": "double"
+          },
+          "meter": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Zurückgelegter Weg laut Aufzeichnung.",
+            "format": "double"
+          },
+          "einrueckoptionen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnzahlDto"
+            },
+            "description": "Zuletzt gewählte Einrückoption je Teilnahme."
+          }
+        },
+        "description": "Kennzahlen einer Person (LO-05, LO-06)."
       },
       "PlaneintragDto": {
         "required": [
@@ -38948,6 +39905,94 @@
         },
         "description": "Planung, die die Person als Übungsleitung starten kann."
       },
+      "StatistikEinsatzDto": {
+        "required": [
+          "id",
+          "einsatztypId",
+          "typname",
+          "typfarbe",
+          "meldung",
+          "alarmzeit",
+          "beendet",
+          "uebung",
+          "teilnehmende",
+          "reaktionMittel",
+          "rettlinge",
+          "aufgezeichnet"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "einsatztypId": {
+            "type": "string",
+            "description": "Typ.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Typ beim Start."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe beim Start."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarm.",
+            "format": "date-time"
+          },
+          "beendet": {
+            "type": "string",
+            "description": "Ende.",
+            "format": "date-time"
+          },
+          "uebung": {
+            "type": "boolean",
+            "description": "Aus einer Planung gestartet."
+          },
+          "teilnehmende": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Personen mit Teilnahme.",
+            "format": "int32"
+          },
+          "reaktionMittel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Mittlere Reaktionszeit in Sekunden.",
+            "format": "double"
+          },
+          "rettlinge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Erfasste Rettlinge.",
+            "format": "int32"
+          },
+          "aufgezeichnet": {
+            "type": "boolean",
+            "description": "Es gibt ein Replay."
+          }
+        },
+        "description": "Beendeter Einsatz in der Statistik (LO-02)."
+      },
       "StatistikZeileDto": {
         "required": [
           "adresse",
@@ -39440,6 +40485,103 @@
           }
         },
         "description": "Kartenanbieter je Einsatztyp."
+      },
+      "TypKennzahlenDto": {
+        "required": [
+          "einsatztypId",
+          "typname",
+          "typfarbe",
+          "anzahl",
+          "uebungen",
+          "dauerSekunden",
+          "dauerMittel",
+          "teilnehmendeMittel",
+          "reaktionMittel",
+          "rettlinge"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypId": {
+            "type": "string",
+            "description": "Typ.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Name des Typs beim letzten Einsatz."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe des Typs beim letzten Einsatz."
+          },
+          "anzahl": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Beendete Einsätze (inkl. Übungen).",
+            "format": "int32"
+          },
+          "uebungen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Davon aus einer Planung gestartet.",
+            "format": "int32"
+          },
+          "dauerSekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Summe der Dauer von Alarm bis Ende.",
+            "format": "double"
+          },
+          "dauerMittel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Mittlere Dauer in Sekunden.",
+            "format": "double"
+          },
+          "teilnehmendeMittel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Mittlere Zahl der Teilnehmenden.",
+            "format": "double"
+          },
+          "reaktionMittel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Mittlere Reaktionszeit (Alarm bis Annahme) in Sekunden; ohne Übungen.",
+            "format": "double"
+          },
+          "rettlinge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Erfasste Rettlinge.",
+            "format": "int32"
+          }
+        },
+        "description": "Kennzahlen eines Einsatztyps im gewählten Zeitraum (LO-02)."
       },
       "UebernehmenAnfrage": {
         "required": [
