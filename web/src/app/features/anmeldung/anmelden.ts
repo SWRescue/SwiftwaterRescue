@@ -41,6 +41,11 @@ import { Meldung } from '../../shared/meldung/meldung';
             </button>
             <a routerLink="/passwort-vergessen">{{ t('anmeldung.passwort_vergessen') }}</a>
           </div>
+          <p class="hinweis">
+            <a routerLink="/rechtliches" data-test="link-rechtliches">{{
+              t('rechtliches.titel')
+            }}</a>
+          </p>
         </form>
       } @else {
         <form (ngSubmit)="zweiFaktor()" data-test="zwei-faktor">

@@ -4618,6 +4618,207 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/rechtliches": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Angaben für Impressum und Datenschutz und Logo der Organisation (RC-05).",
+        "operationId": "RechtlichesAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechtlichesDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Angaben für Impressum und Datenschutz speichern (RC-05, RC-06).",
+        "operationId": "RechtlichesSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RechtlichesDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechtlichesDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/rechtliches": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Impressum, Lizenzen und Datenschutz der Organisation mit den Datenquellen gemäss den Einstellungen; ohne Anmeldung (RC-01 bis RC-04).",
+        "operationId": "RechtlicheSeiteAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RechtlicheSeiteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsatzkonfiguration": {
       "get": {
         "tags": [
@@ -27312,6 +27513,48 @@
         },
         "description": "Eine Datenbankquelle, wie sie die Konfiguration einrichtet (Verbindungen und Schlüssel nie im Klartext)."
       },
+      "Datenquelle": {
+        "required": [
+          "bereich",
+          "name",
+          "quellenangabe",
+          "link",
+          "lizenz"
+        ],
+        "type": "object",
+        "properties": {
+          "bereich": {
+            "type": "string",
+            "description": "karte, geodaten, helikopter oder hydro."
+          },
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung bzw. Server."
+          },
+          "quellenangabe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Quellenangabe bzw. Urheber."
+          },
+          "link": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Website oder Nutzungsbedingungen."
+          },
+          "lizenz": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Lizenz."
+          }
+        },
+        "description": "Daten, Dienst oder Anbieter, an den die App Anfragen richtet (RC-03, RC-04)."
+      },
       "DurchsageDto": {
         "required": [
           "id",
@@ -36803,6 +37046,116 @@
           "Datenschutz"
         ],
         "description": "Bereich eines Rechts, für die Gruppierung in der Oberfläche."
+      },
+      "RechtlichesDto": {
+        "required": [
+          "name",
+          "adresse",
+          "kontakt",
+          "verantwortlich",
+          "datenschutzkontakt",
+          "hosting",
+          "zusatzImpressum",
+          "zusatzDatenschutz",
+          "logo"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name im Impressum; leer = Name der Organisation."
+          },
+          "adresse": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Adresse (mehrzeilig)."
+          },
+          "kontakt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "E-Mail, Telefon, Website."
+          },
+          "verantwortlich": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Verantwortliche Person bzw. Stelle."
+          },
+          "datenschutzkontakt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kontakt für Datenschutzfragen."
+          },
+          "hosting": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Hosting bzw. Ort der Daten."
+          },
+          "zusatzImpressum": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zusätzlicher Text im Impressum."
+          },
+          "zusatzDatenschutz": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zusätzlicher Text in der Datenschutzerklärung."
+          },
+          "logo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Logo als data-URL (PNG, JPEG oder WebP, bis 300 KB)."
+          }
+        },
+        "description": "Angaben für Impressum und Datenschutz (RC-05) und Logo (RC-06); leere Felder = keine Angabe."
+      },
+      "RechtlicheSeiteDto": {
+        "required": [
+          "angaben",
+          "quellen",
+          "geaendert"
+        ],
+        "type": "object",
+        "properties": {
+          "angaben": {
+            "description": "Angaben der Organisation.",
+            "$ref": "#/components/schemas/RechtlichesDto"
+          },
+          "quellen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Datenquelle"
+            },
+            "description": "Datenquellen und Dienste gemäss den aktuellen Einstellungen."
+          },
+          "geaendert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte Änderung der Angaben.",
+            "format": "date-time"
+          }
+        },
+        "description": "Inhalt der Seite «Impressum, Lizenzen &amp; Datenschutz» einer Organisation (RC-01 bis RC-04)."
       },
       "RegelDto": {
         "required": [

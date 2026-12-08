@@ -250,6 +250,7 @@ public static class MittelApplication
     public static IServiceCollection AddMittelApplication(this IServiceCollection services)
     {
         services.AddScoped<Helikopter>();
+        services.AddScoped<IDatenquellen, MittelDatenquellen>();
         foreach (var schnittstelle in typeof(Helikopter).GetInterfaces().Where(i => i.IsGenericType && i.GetGenericTypeDefinition() == typeof(IHandler<,>)))
         {
             services.AddScoped(schnittstelle, sp => sp.GetRequiredService<Helikopter>());

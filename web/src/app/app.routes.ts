@@ -44,6 +44,15 @@ export const routes: Routes = [
     loadComponent: () => import('./features/dokumente/gast-dokument').then((m) => m.GastDokument),
   },
   {
+    // Impressum, Lizenzen und Datenschutz (RC-01): ohne Anmeldung, allgemein oder je Organisation.
+    path: 'rechtliches',
+    loadComponent: () => import('./features/rechtliches/rechtliches').then((m) => m.Rechtliches),
+  },
+  {
+    path: 'rechtliches/:mandant',
+    loadComponent: () => import('./features/rechtliches/rechtliches').then((m) => m.Rechtliches),
+  },
+  {
     path: 'o/:mandant',
     canMatch: [angemeldet],
     loadComponent: () => import('./features/organisation/organisation').then((m) => m.Organisation),
@@ -168,6 +177,13 @@ export const routes: Routes = [
         path: 'konzepte',
         loadComponent: () =>
           import('./features/konzepte/konzepte-verwaltung').then((m) => m.KonzepteVerwaltung),
+      },
+      {
+        path: 'rechtliches',
+        loadComponent: () =>
+          import('./features/rechtliches/rechtliches-verwaltung').then(
+            (m) => m.RechtlichesVerwaltung,
+          ),
       },
       {
         path: 'aufzeichnungen',

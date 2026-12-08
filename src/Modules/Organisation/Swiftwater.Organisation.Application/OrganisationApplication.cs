@@ -17,6 +17,10 @@ public static class OrganisationApplication
         services.AddScoped<IGruppenVerzeichnis, GruppenVerzeichnis>();
         services.AddScoped<IVerfuegbarkeitVerzeichnis, VerfuegbarkeitVerzeichnis>();
 
+        services.AddScoped<RechtlichesHandler>();
+        services.AddScoped<IHandler<RechtlichesAbfrage, RechtlichesDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
+        services.AddScoped<IHandler<RechtlichesSpeichernBefehl, RechtlichesDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
+        services.AddScoped<IHandler<RechtlicheSeiteAbfrage, RechtlicheSeiteDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
         services.AddScoped<IHandler<GruppenAbfrage, IReadOnlyList<GruppeDto>>, GruppenAbfrageHandler>();
         services.AddScoped<IHandler<GruppeSpeichernBefehl, GruppeDto>, GruppeSpeichernHandler>();
         services.AddScoped<IHandler<GruppeEntfernenBefehl, Erledigt>, GruppeEntfernenHandler>();

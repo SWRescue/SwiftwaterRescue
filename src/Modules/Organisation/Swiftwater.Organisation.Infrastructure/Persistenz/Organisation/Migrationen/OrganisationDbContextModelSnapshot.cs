@@ -151,6 +151,61 @@ namespace Swiftwater.Organisation.Infrastructure.Persistenz.Organisation.Migrati
                     b.ToTable("Einstellungen", "organisation");
                 });
 
+            modelBuilder.Entity("Swiftwater.Organisation.Domain.Einstellungen.RechtlicheAngaben", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Adresse")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Datenschutzkontakt")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<DateTimeOffset?>("Geaendert")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Hosting")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Kontakt")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Logo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("Verantwortlich")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("ZusatzDatenschutz")
+                        .HasMaxLength(8000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ZusatzImpressum")
+                        .HasMaxLength(8000)
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId")
+                        .IsUnique();
+
+                    b.ToTable("Rechtliches", "organisation");
+                });
+
             modelBuilder.Entity("Swiftwater.Organisation.Domain.Gruppen.Einsatzgruppe", b =>
                 {
                     b.Property<Guid>("Id")

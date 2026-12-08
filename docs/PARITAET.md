@@ -269,12 +269,12 @@ Regeln:
 | AI-07 | Assistent | 10 | offen | Die Datenschutzerklärung führt den Anbieter des AI-Assistenten als Empfänger auf, solange der Assistent … |  |
 | AI-08 | Assistent | 10 | offen | Freie Fragen: Im Fenster jeder Funktion lassen sich eigene Fragen zu den Daten der Ansicht stellen (mit … |  |
 | AI-09 | Assistent | 10 | offen | Übungsvorbereitung: Der AI-Assistent schlägt neben Hinweisen konkrete Elemente vor (Art, Bezeichnung, … |  |
-| RC-01 | Datenschutz | 9 | offen | Eine Seite «Impressum, Lizenzen & Datenschutz» ist ohne Anmeldung erreichbar, verlinkt bei der Anmeldung, … |  |
-| RC-02 | Datenschutz | 9 | offen | Impressum mit den Angaben der betreibenden Organisation und den Verwendungseinschränkungen: kein Ersatz … |  |
-| RC-03 | Datenschutz | 9 | offen | Lizenzen und Nutzungsbedingungen aller verwendeten Bibliotheken, Daten und Dienste mit Quellenangabe; … |  |
-| RC-04 | Datenschutz | 9 | offen | Datenschutzerklärung nach DSG: bearbeitete Daten, Speicherort, Aufbewahrung und Anonymisierungsfristen … |  |
-| RC-05 | Datenschutz | 9 | offen | Die Angaben der Organisation (Name, Adresse, Kontakt, Verantwortliche, Datenschutzkontakt, Hosting, … |  |
-| RC-06 | Datenschutz | 9 | offen | Logo und Name der Organisation sind in der App präsent: Anmeldung, Kopfzeile des Menüs der Einsatz-App, … |  |
+| RC-01 | Datenschutz | 9 | umgesetzt | Eine Seite «Impressum, Lizenzen & Datenschutz» ist ohne Anmeldung erreichbar, verlinkt bei der Anmeldung, … | `/rechtliches` ohne Anmeldung, Links bei Anmeldung, Konto und Fusszeile der Verwaltung (ADR 0029) |
+| RC-02 | Datenschutz | 9 | umgesetzt | Impressum mit den Angaben der betreibenden Organisation und den Verwendungseinschränkungen: kein Ersatz … | Angaben der Organisation und sechs Verwendungseinschränkungen |
+| RC-03 | Datenschutz | 9 | umgesetzt | Lizenzen und Nutzungsbedingungen aller verwendeten Bibliotheken, Daten und Dienste mit Quellenangabe; … | Bibliotheken fest im Web, Daten und Dienste über `IDatenquellen` der Module (Karten, Geodaten, Helikopter, Messwerte); LiveKit und Push folgen |
+| RC-04 | Datenschutz | 9 | offen | Datenschutzerklärung nach DSG: bearbeitete Daten, Speicherort, Aufbewahrung und Anonymisierungsfristen … | Teilweise in 9b: Text als Übersetzung mit Hosting, Kontakt, Diensten und Stand; Anonymisierungsfristen folgen mit LO-07 |
+| RC-05 | Datenschutz | 9 | umgesetzt | Die Angaben der Organisation (Name, Adresse, Kontakt, Verantwortliche, Datenschutzkontakt, Hosting, … | Verwaltung «Rechtliches» (Recht `legal`), `GET/PUT /verwaltung/rechtliches`, Applikationslog |
+| RC-06 | Datenschutz | 9 | offen | Logo und Name der Organisation sind in der App präsent: Anmeldung, Kopfzeile des Menüs der Einsatz-App, … | Teilweise in 9b: Logo und Name auf der Seite und in der Kopfzeile der Verwaltung; native App und öffentliche Ansicht folgen |
 | RC-07 | Datenschutz | 9 | offen | Datenschutzauszug je Person (Auskunftsbegehren nach DSG): alle zu einer Person gespeicherten Daten lesbar … |  |
 | RC-08 | Datenschutz | 9 | offen | Datenexport der Organisation: alle Daten der App als ZIP (je Tabelle JSON und CSV, optional … |  |
 | RC-09 | Datenschutz | 9 | offen | Jeder Auszug und Export wird mit Zeitpunkt, erstellender Person, betroffener Person und Format im Verlauf … |  |
