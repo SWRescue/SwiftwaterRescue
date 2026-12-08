@@ -50,7 +50,7 @@ export const routes: Routes = [
       },
       {
         path: 'einsaetze/:id',
-        loadComponent: () => import('./features/einsatz/einsatz').then((m) => m.Einsatz),
+        loadComponent: () => import('./features/einsatz/lagekarte').then((m) => m.Lagekarte),
       },
       {
         path: 'mitglieder',

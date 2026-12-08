@@ -119,7 +119,7 @@ public sealed class LageAbfrageHandler(EinsatzDienst dienst) : IHandler<LageAbfr
         var optionen = k.Konfig.Einrueckoptionen.Where(o => o.Kategorie == kategorie)
             .Select(o => new OptionImEinsatzDto(o.Id, o.Name, o.StandortTeilen, o.Leitungsrechte, o.Zaehlt, o.Aktiv)).ToList();
         var rollen = k.Konfig.Spezialrollen.Where(r => r.Kategorie == kategorie)
-            .Select(r => new RolleImEinsatzDto(r.Id, r.Name, r.Farbe, r.Leitung, r.Aktiv)).ToList();
+            .Select(r => new RolleImEinsatzDto(r.Id, r.Name, r.Farbe, r.Leitung, r.Aktiv, r.Posten)).ToList();
 
         var andere = k.Teilnehmend ? null : (await dienst.Speicher.AktiveTeilnahmenAsync(k.Akteur, ct)).FirstOrDefault(t => t.EinsatzId != e.Id)?.EinsatzId;
         var lesestand = await dienst.Speicher.LesestandAsync(e.Id, k.Akteur, ct);

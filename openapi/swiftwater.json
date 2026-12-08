@@ -17744,7 +17744,8 @@
           "name",
           "farbe",
           "leitung",
-          "aktiv"
+          "aktiv",
+          "posten"
         ],
         "type": "object",
         "properties": {
@@ -17768,6 +17769,10 @@
           "aktiv": {
             "type": "boolean",
             "description": "Wählbar."
+          },
+          "posten": {
+            "type": "boolean",
+            "description": "Posten: der Standort beendet das Suchgebiet (SG-08)."
           }
         },
         "description": "Spezialrolle im Einsatz."
