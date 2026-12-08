@@ -5,12 +5,21 @@ import { Karte } from '../../shared/karte/karte';
 import { MeineAngaben } from './meine-angaben';
 import { MeineSicherheit } from '../sicherheit/meine-sicherheit';
 import { MeineErreichbarkeit } from '../kommunikation-verwaltung/meine-erreichbarkeit';
+import { MeineChecklisten } from '../checklisten/meine-checklisten';
 
 /** Eigene Angaben (Verfügbarkeit, Gruppen, Ausbildung) und Rechte in der Organisation. */
 @Component({
   selector: 'sw-organisation-uebersicht',
-  imports: [TranslocoDirective, Karte, MeineAngaben, MeineSicherheit, MeineErreichbarkeit],
+  imports: [
+    TranslocoDirective,
+    Karte,
+    MeineAngaben,
+    MeineSicherheit,
+    MeineErreichbarkeit,
+    MeineChecklisten,
+  ],
   template: `
+    <sw-meine-checklisten />
     <sw-meine-erreichbarkeit />
     <sw-meine-angaben />
     <sw-meine-sicherheit />

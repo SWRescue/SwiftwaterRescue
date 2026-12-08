@@ -96,7 +96,7 @@ public sealed class ChecklistenTests
         r = await w.Handler.Handle(new MangelMeldenBefehl(Person, w.Einsatz, annehmen.Id, new MangelAnfrage(punkt, "Riss", true)), Ct);
         var mangel = Assert.Single(r.Wert.Punkte[0].Maengel);
         Assert.True(mangel.Zurueckziehbar);
-        Assert.Contains(w.Log, l => l.Art == "checkliste" && l.Daten["aktion"] == "mangel" && l.Daten["bemerkung"] == "Riss");
+        Assert.Contains(w.Log, l => l.Art == "checkliste_mangel" && l.Daten["bemerkung"] == "Riss");
 
         Assert.False((await w.Handler.Handle(new MangelZurueckziehenBefehl(Guid.NewGuid(), w.Einsatz, mangel.Id), Ct)).IstErfolg);
 

@@ -591,6 +591,27 @@
       "standort": "Ungültiger Standort oder Blickrichtung.",
       "zeit": "Die Aufnahme liegt mehr als 24 Stunden zurück oder in der Zukunft.",
       "bemerkung": "Bemerkung: höchstens 500 Zeichen."
+    },
+    "checklisten": {
+      "abgelaufen": "Diese Checkliste lässt sich nicht mehr ausfüllen (30 Tage nach dem Einsatz).",
+      "bemerkung": "Bemerkung: 1 bis 500 Zeichen.",
+      "beschreibung": "Beschreibung: höchstens 500 Zeichen.",
+      "erledigt": "Die Checkliste ist abgeschlossen; zuerst wieder öffnen.",
+      "funktion_aus": "Die Checklisten sind bei diesem Einsatztyp ausgeschaltet.",
+      "kein_zugriff": "Nur Teilnehmende füllen Checklisten aus.",
+      "mangel_fehlt": "Diesen Mangel gibt es nicht.",
+      "name": "Name: 1 bis 80 Zeichen.",
+      "nicht_gefunden": "Diese Checkliste gibt es nicht.",
+      "nur_eigene": "Nur eigene Mängel lassen sich zurückziehen.",
+      "punkt": "Jeder Punkt braucht einen Text (höchstens 200 Zeichen) und eine gültige Art.",
+      "punkt_fehlt": "Diesen Punkt gibt es nicht.",
+      "punkte": "Eine Checkliste braucht 1 bis 100 Punkte.",
+      "reihenfolge": "Die Reihenfolge muss alle Checklisten genau einmal enthalten.",
+      "rollen": "Bitte mindestens eine Spezialrolle wählen.",
+      "wert": "Der Wert ist zu lang (höchstens 500 Zeichen).",
+      "zahl": "Bitte eine Zahl eingeben.",
+      "zeitpunkt": "Ungültiger Zeitpunkt.",
+      "zu_viele": "Höchstens 200 Checklisten."
     }
   },
   "recht": {
@@ -1209,7 +1230,11 @@
     "foto": "hat ein Foto gesendet",
     "foto_geloescht": "hat ein Foto gelöscht",
     "dok_extern": "hat «{{ titel }}» für Externe freigegeben",
-    "dok_extern_ende": "hat eine Freigabe für Externe zurückgenommen ({{ abrufe }} Abrufe)"
+    "dok_extern_ende": "hat eine Freigabe für Externe zurückgenommen ({{ abrufe }} Abrufe)",
+    "checkliste_mangel": "hat in «{{ liste }}» einen Mangel gemeldet: {{ punkt }} – {{ bemerkung }}",
+    "checkliste_mangel_zurueck": "hat in «{{ liste }}» einen Mangel zurückgezogen: {{ punkt }}",
+    "checkliste_erledigt": "hat die Checkliste «{{ liste }}» abgeschlossen",
+    "checkliste_geoeffnet": "hat die Checkliste «{{ liste }}» wieder geöffnet"
   },
   "lage": {
     "menue": "Menü",
@@ -1313,7 +1338,8 @@
       "pegel": "Pegel und Abfluss",
       "funk": "Funk",
       "fotos": "Fotos",
-      "dokumente": "Dokumente für Externe"
+      "dokumente": "Dokumente für Externe",
+      "checklisten": "Checklisten"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
     "objekt_uebernommen": "Als fester Standort übernommen."
@@ -1963,5 +1989,52 @@
     "kante": "Längste Seite (Pixel)",
     "qualitaet": "JPEG-Qualität (%)",
     "hinweis": "Das Gerät verkleinert Fotos vor dem Senden und entfernt dabei eingebettete Angaben wie den Aufnahmeort."
+  },
+  "checklisten": {
+    "titel": "Checklisten",
+    "vorlagen": "Vorlagen",
+    "keine": "Noch keine Checklisten.",
+    "neu": "Neue Checkliste",
+    "bearbeiten": "Checkliste bearbeiten",
+    "hoch": "Nach oben",
+    "runter": "Nach unten",
+    "name": "Name",
+    "beschreibung": "Beschreibung",
+    "zeitpunkt_feld": "Wann ausfüllen",
+    "zeitpunkt": {
+      "annehmen": "Beim Annehmen",
+      "abfahrt": "Vor der Abfahrt",
+      "ende": "Nach dem Einsatz"
+    },
+    "einsatztypen": "Einsatztypen",
+    "einsatztypen_hinweis": "Ohne Auswahl gilt die Liste für alle Einsatztypen.",
+    "gilt_fuer": "Gilt für",
+    "ziel": {
+      "alle": "Alle Teilnehmenden",
+      "rollen": "Nur bestimmte Spezialrollen"
+    },
+    "keine_rollen": "Keine passenden Spezialrollen.",
+    "punkte": "Punkte",
+    "punkt": "Text des Punkts",
+    "art": "Art",
+    "art_haken": "Abhaken",
+    "art_zahl": "Zahl",
+    "art_text": "Text",
+    "punkt_neu": "Punkt hinzufügen",
+    "punkte_anzahl": "{{ anzahl }} Punkte",
+    "ausgefuellt": "{{ anzahl }}× ausgefüllt",
+    "geloescht": "Die Checkliste ist gelöscht.",
+    "deaktiviert": "Die Checkliste wurde schon ausgefüllt und ist jetzt nur deaktiviert.",
+    "erledigt_von": "abgeschlossen von {{ name }}",
+    "einsatzrelevant": "Einsatzrelevant",
+    "zurueckziehen": "Zurückziehen",
+    "bemerkung": "Bemerkung",
+    "mangel": "Mangel melden",
+    "mangel_melden": "Melden",
+    "abschliessen": "Abschliessen",
+    "wieder_oeffnen": "Wieder öffnen",
+    "keine_offenen": "Für deine Rolle gibt es hier keine Checklisten.",
+    "meine": "Meine Checklisten",
+    "beendet_am": "beendet {{ zeit }}"
   }
 }

@@ -77,6 +77,7 @@ import { ExterneDokumente } from '../dokumente/externe-dokumente';
 import { Fotos } from '../dokumente/fotos';
 import { fotosAbfragen } from '../../core/api/generiert/fn/dokumente/fotos-abfragen';
 import { FotoDto } from '../../core/api/generiert/models/foto-dto';
+import { ChecklistenFenster } from '../checklisten/checklisten-fenster';
 import { Einsatz } from './einsatz';
 
 type Fenster =
@@ -93,7 +94,8 @@ type Fenster =
   | 'pegel'
   | 'funk'
   | 'fotos'
-  | 'dokumente';
+  | 'dokumente'
+  | 'checklisten';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -173,6 +175,7 @@ const merken = (k: string, v: string) => {
     Pegel,
     Funk,
     Fotos,
+    ChecklistenFenster,
     ExterneDokumente,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
@@ -301,6 +304,11 @@ const merken = (k: string, v: string) => {
                 @if (an('photos') && (teilnehmend() || leitung() || fotos.value()?.fotos?.length)) {
                   <button data-test="fotos-fenster" (click)="fenster.set('fotos')">
                     {{ t('fotos.titel') }}
+                  </button>
+                }
+                @if (an('check') && teilnehmend()) {
+                  <button data-test="checklisten-fenster" (click)="fenster.set('checklisten')">
+                    {{ t('checklisten.titel') }}
                   </button>
                 }
                 @if (an('docs') && leitung()) {
@@ -508,6 +516,9 @@ const merken = (k: string, v: string) => {
             }
             @case ('dokumente') {
               <sw-externe-dokumente [einsatzId]="id()" />
+            }
+            @case ('checklisten') {
+              <sw-checklisten-fenster [einsatzId]="id()" />
             }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />

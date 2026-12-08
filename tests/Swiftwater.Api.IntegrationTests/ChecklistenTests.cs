@@ -56,7 +56,7 @@ public sealed class ChecklistenTests(SwiftwaterApi api) : IClassFixture<Swiftwat
         Assert.NotNull(r.Erledigt);
 
         var log = await (await admin.HolenAsync($"{Org}/einsaetze/{einsatz.Id}/log")).LesenAsync<List<EinsatzlogDto>>();
-        Assert.Contains(log, l => l.Art == "checkliste");
+        Assert.Contains(log, l => l.Art == "checkliste_erledigt");
 
         // Benutzte Vorlagen werden beim Löschen nur deaktiviert.
         (await admin.DeleteAsync(new Uri($"{Org}/verwaltung/checklisten/{annehmen.Id}", UriKind.Relative), TestContext.Current.CancellationToken)).EnsureSuccessStatusCode();

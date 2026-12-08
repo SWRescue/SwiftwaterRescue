@@ -591,6 +591,27 @@
       "standort": "Position ou direction non valable.",
       "zeit": "La photo date de plus de 24 heures ou est dans le futur.",
       "bemerkung": "Remarque : 500 caractères au maximum."
+    },
+    "checklisten": {
+      "abgelaufen": "Cette check-list ne peut plus être remplie (30 jours après l’intervention).",
+      "bemerkung": "Remarque: 1 à 500 caractères.",
+      "beschreibung": "Description: 500 caractères au plus.",
+      "erledigt": "La check-list est terminée; il faut d’abord la rouvrir.",
+      "funktion_aus": "Les check-lists sont désactivées pour ce type d’intervention.",
+      "kein_zugriff": "Seuls les participants remplissent les check-lists.",
+      "mangel_fehlt": "Ce défaut n’existe pas.",
+      "name": "Nom: 1 à 80 caractères.",
+      "nicht_gefunden": "Cette check-list n’existe pas.",
+      "nur_eigene": "Seuls ses propres défauts peuvent être retirés.",
+      "punkt": "Chaque point a besoin d’un texte (200 caractères au plus) et d’un type valable.",
+      "punkt_fehlt": "Ce point n’existe pas.",
+      "punkte": "Une check-list a besoin de 1 à 100 points.",
+      "reihenfolge": "L’ordre doit contenir chaque check-list exactement une fois.",
+      "rollen": "Choisis au moins un rôle spécial.",
+      "wert": "La valeur est trop longue (500 caractères au plus).",
+      "zahl": "Saisis un nombre.",
+      "zeitpunkt": "Moment non valable.",
+      "zu_viele": "200 check-lists au plus."
     }
   },
   "recht": {
@@ -1209,7 +1230,11 @@
     "foto": "a envoyé une photo",
     "foto_geloescht": "a supprimé une photo",
     "dok_extern": "a partagé «{{ titel }}» avec des externes",
-    "dok_extern_ende": "a révoqué un partage pour externes ({{ abrufe }} consultations)"
+    "dok_extern_ende": "a révoqué un partage pour externes ({{ abrufe }} consultations)",
+    "checkliste_mangel": "a signalé un défaut dans «{{ liste }}»: {{ punkt }} – {{ bemerkung }}",
+    "checkliste_mangel_zurueck": "a retiré un défaut dans «{{ liste }}»: {{ punkt }}",
+    "checkliste_erledigt": "a terminé la check-list «{{ liste }}»",
+    "checkliste_geoeffnet": "a rouvert la check-list «{{ liste }}»"
   },
   "lage": {
     "menue": "Menu",
@@ -1313,7 +1338,8 @@
       "pegel": "Niveau et débit",
       "funk": "Radio",
       "fotos": "Photos",
-      "dokumente": "Documents pour externes"
+      "dokumente": "Documents pour externes",
+      "checklisten": "Check-lists"
     },
     "objekt_uebernehmen": "Reprendre comme emplacement fixe",
     "objekt_uebernommen": "Repris comme emplacement fixe."
@@ -1963,5 +1989,52 @@
     "kante": "Côté le plus long (pixels)",
     "qualitaet": "Qualité JPEG (%)",
     "hinweis": "L'appareil réduit les photos avant l'envoi et supprime les données intégrées comme le lieu de prise de vue."
+  },
+  "checklisten": {
+    "titel": "Check-lists",
+    "vorlagen": "Modèles",
+    "keine": "Aucune check-list pour l’instant.",
+    "neu": "Nouvelle check-list",
+    "bearbeiten": "Modifier la check-list",
+    "hoch": "Monter",
+    "runter": "Descendre",
+    "name": "Nom",
+    "beschreibung": "Description",
+    "zeitpunkt_feld": "Quand remplir",
+    "zeitpunkt": {
+      "annehmen": "À l’acceptation",
+      "abfahrt": "Avant le départ",
+      "ende": "Après l’intervention"
+    },
+    "einsatztypen": "Types d’intervention",
+    "einsatztypen_hinweis": "Sans sélection, la liste vaut pour tous les types d’intervention.",
+    "gilt_fuer": "S’applique à",
+    "ziel": {
+      "alle": "Tous les participants",
+      "rollen": "Seulement certains rôles spéciaux"
+    },
+    "keine_rollen": "Aucun rôle spécial correspondant.",
+    "punkte": "Points",
+    "punkt": "Texte du point",
+    "art": "Type",
+    "art_haken": "Cocher",
+    "art_zahl": "Nombre",
+    "art_text": "Texte",
+    "punkt_neu": "Ajouter un point",
+    "punkte_anzahl": "{{ anzahl }} points",
+    "ausgefuellt": "remplie {{ anzahl }}×",
+    "geloescht": "La check-list est supprimée.",
+    "deaktiviert": "La check-list a déjà été remplie et est maintenant seulement désactivée.",
+    "erledigt_von": "terminée par {{ name }}",
+    "einsatzrelevant": "Important pour l’intervention",
+    "zurueckziehen": "Retirer",
+    "bemerkung": "Remarque",
+    "mangel": "Signaler un défaut",
+    "mangel_melden": "Signaler",
+    "abschliessen": "Terminer",
+    "wieder_oeffnen": "Rouvrir",
+    "keine_offenen": "Il n’y a pas de check-list ici pour ton rôle.",
+    "meine": "Mes check-lists",
+    "beendet_am": "terminée {{ zeit }}"
   }
 }

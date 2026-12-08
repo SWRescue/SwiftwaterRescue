@@ -261,7 +261,7 @@ public sealed class ChecklistenAusfuellen(
 
     private async Task LoggenAsync(Guid einsatzId, Guid akteur, string liste, string aktion, string? punkt, string? bemerkung, CancellationToken ct)
     {
-        var daten = new Dictionary<string, string> { ["liste"] = liste, ["aktion"] = aktion };
+        var daten = new Dictionary<string, string> { ["liste"] = liste };
         if (punkt is not null)
         {
             daten["punkt"] = punkt;
@@ -272,7 +272,8 @@ public sealed class ChecklistenAusfuellen(
             daten["bemerkung"] = bemerkung;
         }
 
-        await einsaetze.LoggenAsync(einsatzId, akteur, "checkliste", daten, ct);
+        // Art je Aktion (checkliste_mangel, checkliste_mangel_zurueck, checkliste_erledigt, checkliste_geoeffnet).
+        await einsaetze.LoggenAsync(einsatzId, akteur, "checkliste_" + aktion, daten, ct);
     }
 
     private async Task<ChecklistenlaufDto> DtoAsync(Checkliste? vorlage, Checklistenlauf lauf, Guid akteur, CancellationToken ct) =>

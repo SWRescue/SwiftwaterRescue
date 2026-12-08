@@ -450,17 +450,17 @@ Regeln:
 | WZT-09 | Sicherheit | 6 | umgesetzt | Austritt, Entfernen aus dem Einsatz und Einsatzende beenden eine laufende Wasserzeit. Im Demo-Modus ist … |  |
 | WZT-10 | Sicherheit | 6 | umgesetzt | Die Einsatzleitung setzt den Kälteschutz der übrigen Einsatzkräfte, auch bevor sie ins Wasser gehen; das … |  |
 | WZT-11 | Sicherheit | 6 | umgesetzt | Die Wassertemperatur sucht die nächste Station um die PLS und um die Standorte der Einsatzkräfte; solange … |  |
-| CL-01 | Vorbereitung | 8 | offen | Die Verwaltung legt Vorlagen für Checklisten an (Verwaltung → Einsatz → «Checklisten», Recht «Checklisten … |  |
-| CL-02 | Vorbereitung | 8 | offen | Eine Vorlage gilt für alle Einsatzkräfte oder bestimmte Spezialrollen (je Person) oder für Fahrzeugarten … |  |
-| CL-03 | Vorbereitung | 8 | offen | Zeitpunkte: beim Annehmen, vor der Abfahrt, nach Einsatzende oder periodisch alle n Tage je Fahrzeug ohne … |  |
-| CL-04 | Vorbereitung | 8 | offen | Im Einsatz zeigt das Register «Einsatz» eine Karte mit den Listen der eigenen Person und des eigenen … |  |
-| CL-05 | Vorbereitung | 8 | offen | Zu jedem Punkt lässt sich ein Mangel mit Bemerkung melden und, solange die Liste offen ist, von der … |  |
-| CL-06 | Vorbereitung | 8 | offen | Listen «nach Einsatzende» erscheinen nach dem Einsatz als Hinweis im Menü und unter «Meine Einsätze», bis … |  |
-| CL-07 | Vorbereitung | 8 | offen | Periodische Kontrollen sind ab dem letzten Erledigen alle n Tage fällig, erscheinen den zuständigen … |  |
-| CL-08 | Vorbereitung | 8 | offen | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … |  |
-| CL-09 | Vorbereitung | 8 | offen | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … |  |
-| CL-10 | Vorbereitung | 8 | offen | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … |  |
-| CL-11 | Vorbereitung | 8 | offen | Funktion «Checklisten» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App (Listen ohne Einsatz über … |  |
+| CL-01 | Vorbereitung | 8 | umgesetzt | Die Verwaltung legt Vorlagen für Checklisten an (Verwaltung → Einsatz → «Checklisten», Recht «Checklisten … | Verwaltung «Checklisten» (Recht `checks`): Punkte als Haken, Zahl oder Text (höchstens 100), Reihenfolge, Deaktivieren; benutzte Vorlagen werden beim Löschen nur deaktiviert |
+| CL-02 | Vorbereitung | 8 | offen | Eine Vorlage gilt für alle Einsatzkräfte oder bestimmte Spezialrollen (je Person) oder für Fahrzeugarten … | teilweise: alle Teilnehmenden oder Spezialrollen (nach Kategorie der gewählten Einsatztypen), Einsatztypen; Fahrzeugarten folgen mit den Fahrzeugen |
+| CL-03 | Vorbereitung | 8 | offen | Zeitpunkte: beim Annehmen, vor der Abfahrt, nach Einsatzende oder periodisch alle n Tage je Fahrzeug ohne … | teilweise: beim Annehmen, vor der Abfahrt, nach Einsatzende; periodisch je Fahrzeug folgt mit den Fahrzeugen |
+| CL-04 | Vorbereitung | 8 | offen | Im Einsatz zeigt das Register «Einsatz» eine Karte mit den Listen der eigenen Person und des eigenen … | teilweise: Seitenfenster «Checklisten» in der Lagekarte, Werte speichern sofort, Abschliessen und Wieder öffnen; Fahrzeuglisten folgen |
+| CL-05 | Vorbereitung | 8 | umgesetzt | Zu jedem Punkt lässt sich ein Mangel mit Bemerkung melden und, solange die Liste offen ist, von der … | Mangel mit Bemerkung und «einsatzrelevant», Zurückziehen nur eigene und solange offen, Einsatzlog |
+| CL-06 | Vorbereitung | 8 | offen | Listen «nach Einsatzende» erscheinen nach dem Einsatz als Hinweis im Menü und unter «Meine Einsätze», bis … | teilweise: «Meine Checklisten» in der Übersicht bis erledigt, höchstens 30 Tage; Hinweis im Menü folgt mit «Meine Einsätze» |
+| CL-07 | Vorbereitung | 8 | offen | Periodische Kontrollen sind ab dem letzten Erledigen alle n Tage fällig, erscheinen den zuständigen … | folgt mit den Fahrzeugen (Etappe 6 offen) |
+| CL-08 | Vorbereitung | 8 | offen | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … | folgt mit den Fahrzeugen |
+| CL-09 | Vorbereitung | 8 | offen | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … | folgt mit den Fahrzeugen |
+| CL-10 | Vorbereitung | 8 | offen | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … | teilweise: Mängel, Abschliessen und Wieder öffnen im Einsatzlog; AAR, Datenschutzauszug und Anonymisierung mit Etappe 9 |
+| CL-11 | Vorbereitung | 8 | offen | Funktion «Checklisten» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App (Listen ohne Einsatz über … | teilweise: Funktion `check` je Einsatztyp, Web und PWA; native App und Demo folgen |
 | UW-01 | Umwelt | 6 | offen | Die App zeigt die amtlichen Unwetterwarnungen von MeteoSchweiz (Quelle MeteoAlarm, Quellenangabe … |  |
 | UW-02 | Umwelt | 6 | offen | Gefahrenstufen 2 bis 5 (mässige bis sehr grosse Gefahr); Stufe 1 entfällt. Die Verwaltung wählt die … |  |
 | UW-03 | Umwelt | 6 | offen | Die Warnungen werden vom Server höchstens alle 10 Minuten abgerufen und zwischengespeichert; fällt die … |  |
