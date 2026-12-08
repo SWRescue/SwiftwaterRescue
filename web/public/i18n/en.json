@@ -684,6 +684,10 @@
     "rechtliches": {
       "zu_lang": "A text is too long.",
       "logo_ungueltig": "The logo must be an image (PNG, JPEG or WebP) up to 300 KB."
+    },
+    "datenschutz": {
+      "format": "The format must be PDF or ZIP.",
+      "person_unbekannt": "The person does not belong to the organisation."
     }
   },
   "recht": {
@@ -2399,5 +2403,30 @@
     "logo_entfernen": "Remove logo",
     "logo_hinweis": "PNG, JPEG or WebP up to 300 KB; shown on a light background.",
     "logo_zu_gross": "The logo is larger than 300 KB."
+  },
+  "datenschutz": {
+    "titel": "Data protection",
+    "hinweis": "Information on stored data and export of all data of the organisation. Passwords, keys and access tokens are never included.",
+    "auszug": "Data subject access report",
+    "auszug_hinweis": "All data stored about a person: readable as PDF or machine-readable as ZIP (JSON, CSV, locations as GeoJSON, profile picture, own recordings).",
+    "person": "Person",
+    "format_pdf": "Report as PDF",
+    "format_zip": "Report as ZIP",
+    "export": "Data export of the organisation",
+    "export_hinweis": "All data of the app as ZIP (JSON and CSV per table) or an overview as PDF.",
+    "dateien": "Include voice recordings, photos and documents",
+    "export_zip": "Export as ZIP",
+    "export_pdf": "Overview as PDF",
+    "verlauf": "History",
+    "verlauf_leer": "No reports or exports yet.",
+    "zeit": "Time",
+    "art": "Type",
+    "betroffen": "Data subject",
+    "format": "Format",
+    "erstellt_von": "Created by",
+    "art_person": "Access report",
+    "art_organisation": "Data export",
+    "mit_dateien": "with files",
+    "erstellt": "The file has been created."
   }
 }

@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Organisation.Application.Ausbildung;
+using Swiftwater.Organisation.Application.Datenschutz;
 using Swiftwater.Organisation.Application.Einstellungen;
 using Swiftwater.Organisation.Application.Gruppen;
 using Swiftwater.Organisation.Application.Verfuegbarkeit;
@@ -21,6 +22,10 @@ public static class OrganisationApplication
         services.AddScoped<IHandler<RechtlichesAbfrage, RechtlichesDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
         services.AddScoped<IHandler<RechtlichesSpeichernBefehl, RechtlichesDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
         services.AddScoped<IHandler<RechtlicheSeiteAbfrage, RechtlicheSeiteDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
+        services.AddScoped<DatenschutzHandler>();
+        services.AddScoped<IHandler<DatenschutzauszugBefehl, Exportdownload>>(sp => sp.GetRequiredService<DatenschutzHandler>());
+        services.AddScoped<IHandler<DatenexportBefehl, Exportdownload>>(sp => sp.GetRequiredService<DatenschutzHandler>());
+        services.AddScoped<IHandler<DatenschutzverlaufAbfrage, IReadOnlyList<DatenschutzauszugDto>>>(sp => sp.GetRequiredService<DatenschutzHandler>());
         services.AddScoped<IHandler<GruppenAbfrage, IReadOnlyList<GruppeDto>>, GruppenAbfrageHandler>();
         services.AddScoped<IHandler<GruppeSpeichernBefehl, GruppeDto>, GruppeSpeichernHandler>();
         services.AddScoped<IHandler<GruppeEntfernenBefehl, Erledigt>, GruppeEntfernenHandler>();

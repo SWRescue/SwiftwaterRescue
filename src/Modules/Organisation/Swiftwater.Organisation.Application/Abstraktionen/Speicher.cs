@@ -40,6 +40,12 @@ public interface IOrganisationSpeicher
     /// <summary>Angaben für Impressum und Datenschutz; fehlen sie, leer (beim Speichern angelegt).</summary>
     Task<RechtlicheAngaben> RechtlichesAsync(CancellationToken ct);
 
+    /// <summary>Verlauf der Auszüge und Exporte, neueste zuerst (RC-09).</summary>
+    Task<IReadOnlyList<Datenschutzauszug>> DatenschutzverlaufAsync(CancellationToken ct);
+
+    /// <summary>Eintrag hinzufügen und ältere über <see cref="Datenschutzauszug.VerlaufMax"/> entfernen; speichert nicht.</summary>
+    Task DatenschutzauszugHinzufuegenAsync(Datenschutzauszug eintrag, CancellationToken ct);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 

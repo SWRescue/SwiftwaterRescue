@@ -1,6 +1,6 @@
 # Etappe 9: Auswertung und Datenschutz
 
-Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**. Die Etappe kommt in aufbauenden PRs: 9a Aufzeichnung und Replay, 9b Impressum, Lizenzen und Datenschutz, danach Datenschutzauszüge, Statistik und AAR, Archiv und Anonymisierung. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0028](../adr/0028-aufzeichnung-replay.md) und [ADR 0029](../adr/0029-rechtliches.md).
+Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**. Die Etappe kommt in aufbauenden PRs: 9a Aufzeichnung und Replay, 9b Impressum, Lizenzen und Datenschutz, 9c Datenschutzauszug und Datenexport, danach Statistik und AAR, Archiv und Anonymisierung. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0028](../adr/0028-aufzeichnung-replay.md), [ADR 0029](../adr/0029-rechtliches.md) und [ADR 0030](../adr/0030-datenschutzauszug-export.md).
 
 ## Umfang
 
@@ -10,6 +10,7 @@ Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**.
 | 2 | Replay | Verwaltung «Aufzeichnungen» (Recht `stats`): Liste, Replay mit Karte, Zeitregler mit Balken der Zeiträume, Abspielen 1–120× (Leertaste), Spurlänge, Ansicht und Grösse, automatischer Ausschnitt, Personen nach Spezialrolle mit Folgen, Markierungen, Nachrichten, PLS und Einsatzlog mit Sprung zum Zeitpunkt | AR-04 | 9a umgesetzt |
 | 3 | Löschen | Aufzeichnung je Einsatz löschen (Recht `purge`), Log und übrige Daten bleiben | AR-05 | 9a umgesetzt |
 | 4 | Rechtliches | Seite «Impressum, Lizenzen & Datenschutz» ohne Anmeldung (`/rechtliches`, mit Organisation `/rechtliches/{mandant}`), Verwendungseinschränkungen, Bibliotheken, eingeschaltete Daten und Dienste der Module, Datenschutzerklärung; Verwaltung «Rechtliches» (Recht `legal`) mit Logo; Logo in der Kopfzeile der Verwaltung | RC-01 bis RC-06 | 9b umgesetzt (RC-04 ohne Anonymisierungsfristen, RC-06 ohne native App und öffentliche Ansicht) |
+| 5 | Auszug und Export | Verwaltung «Datenschutz»: Datenschutzauszug je Person als PDF oder ZIP (JSON, CSV, Standorte als GeoJSON, Profilbild, eigene Aufnahmen; Recht `dsar`), Datenexport der Organisation als ZIP mit optionalen Dateien oder Übersicht als PDF (Recht `dsar_org`), ohne Passwörter, Schlüssel und Token; Verlauf mit höchstens 200 Einträgen und Applikationslog | RC-07 bis RC-09 | 9c umgesetzt (AAR im Export folgt mit dem AAR) |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Ohne Suchgebiet**: Das Replay zeigt den PLS, nicht das Suchgebiet (siehe ADR 0028).
@@ -17,6 +18,8 @@ Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**.
 - **Löschen** verlangt das Recht `purge` statt der Administration.
 - **Native App**: Steuerung und Hinweis folgen mit der nativen Einsatzoberfläche.
 - **Seite ohne Organisation**: `/rechtliches` bei der Anmeldung zeigt nur die allgemeinen Teile, weil die Organisation noch nicht feststeht.
+- **Auszug ohne Tabellenliste**: Zeilen gehören zur Person, wenn das Konto darin vorkommt oder sie auf eine solche Zeile verweisen (ADR 0030).
+- **PDF auf Deutsch** mit technischen Tabellen- und Spaltennamen.
 - **Logo** wird bei den rechtlichen Angaben gespeichert (PNG, JPEG, WebP bis 300 KB) und später vom AAR mitbenutzt.
 
 ## Tests
@@ -26,3 +29,5 @@ Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**.
 - Web: `replay.spec.ts` (Zeiträume, Interpolation, Lücken, Spuren, Sichtbarkeit), `aufzeichnungen.spec.ts` (Liste, Löschen mit zwei Klicks).
 - `RechtlichesTests` (Organisation): Trimmen und leere Werte, Logo-Prüfung, Längen; Integrationstest Einstellen mit Recht `legal`, Lesen ohne Anmeldung, 403 ohne Recht.
 - Web: `rechtliches.spec.ts` (Gruppierung der Quellen, sichere Links, Logo-Prüfung, Seite mit und ohne Organisation).
+- `ExportpaketTests` (Organisation): CSV, GeoJSON, ZIP, Dateinamen; Integrationstest Auszug (ZIP, PDF mit Umlauten), Export, Verlauf, keine Geheimnisse, 403 ohne Rechte, 404 für fremde Personen.
+- Web: `datenschutz-verwaltung.spec.ts` (Dateiname, Personenwahl, Rechte, Export über POST).

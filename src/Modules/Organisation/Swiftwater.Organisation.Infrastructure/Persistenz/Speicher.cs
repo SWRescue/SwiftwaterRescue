@@ -52,6 +52,16 @@ internal sealed class OrganisationSpeicher(OrganisationDbContext db) : IOrganisa
         return neu;
     }
 
+    public async Task<IReadOnlyList<Datenschutzauszug>> DatenschutzverlaufAsync(CancellationToken ct) =>
+        await db.Datenschutzauszuege.AsNoTracking().OrderByDescending(a => a.Zeit).Take(Datenschutzauszug.VerlaufMax).ToListAsync(ct);
+
+    public async Task DatenschutzauszugHinzufuegenAsync(Datenschutzauszug eintrag, CancellationToken ct)
+    {
+        var alt = await db.Datenschutzauszuege.OrderByDescending(a => a.Zeit).Skip(Datenschutzauszug.VerlaufMax - 1).ToListAsync(ct);
+        db.Datenschutzauszuege.RemoveRange(alt);
+        db.Datenschutzauszuege.Add(eintrag);
+    }
+
     public async Task<RechtlicheAngaben> RechtlichesAsync(CancellationToken ct)
     {
         if (await db.Rechtliches.FirstOrDefaultAsync(ct) is { } vorhanden)

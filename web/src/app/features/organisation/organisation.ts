@@ -143,6 +143,11 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('rechtliches.verwaltung')
             }}</a>
           }
+          @if (datenschutz()) {
+            <a routerLink="datenschutz" routerLinkActive="aktiv" data-test="nav-datenschutz">{{
+              t('datenschutz.titel')
+            }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -192,6 +197,11 @@ export class Organisation {
   protected readonly applog = this.kontext.darf('applog');
   protected readonly aufzeichnungen = this.kontext.darf('stats');
   protected readonly rechtliches = this.kontext.darf('legal');
+  private readonly datenschutzAuszug = this.kontext.darf('dsar');
+  private readonly datenschutzExport = this.kontext.darf('dsar_org');
+  protected readonly datenschutz = computed(
+    () => this.datenschutzAuszug() || this.datenschutzExport(),
+  );
   protected readonly einsatz = this.kontext.darf('cfg_inc');
   protected readonly karte = this.kontext.darf('cfg_map');
   protected readonly geo = this.kontext.darf('geo');

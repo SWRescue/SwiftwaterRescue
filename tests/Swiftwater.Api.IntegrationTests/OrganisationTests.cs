@@ -282,4 +282,80 @@ public sealed class OrganisationTests(SwiftwaterApi api) : IClassFixture<Swiftwa
         var (mitglied, _) = await MitgliedAsync("rechtlich");
         Assert.Equal(HttpStatusCode.Forbidden, (await mitglied.HolenAsync($"{Org}/verwaltung/rechtliches")).StatusCode);
     }
+
+    [Fact]
+    public async Task Datenschutzauszug_und_Datenexport_mit_Verlauf()
+    {
+        var admin = await AdminAsync();
+        var (mitglied, person) = await MitgliedAsync("auskunft");
+
+        // RC-07: Auszug als ZIP mit Konto, Mitgliedschaft und Sitzungen, ohne Geheimnisse
+        var zip = await admin.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/personen/{person.KontoId}/auszug?format=zip", null);
+        zip.EnsureSuccessStatusCode();
+        Assert.Equal("application/zip", zip.Content.Headers.ContentType?.MediaType);
+        var eintraege = Entpacken(await zip.Content.ReadAsByteArrayAsync(Ct));
+        Assert.Contains("uebersicht.json", eintraege.Keys);
+        Assert.Contains("standorte.geojson", eintraege.Keys);
+        Assert.Contains("auskunft", eintraege["Identitaet/Konten.json"], StringComparison.Ordinal);
+        Assert.Contains("Identitaet/Sitzungen.csv", eintraege.Keys);
+        Assert.DoesNotContain(SwiftwaterApi.Admin, eintraege["Identitaet/Konten.json"], StringComparison.Ordinal);
+        KeineGeheimnisse(eintraege);
+
+        // als PDF
+        var pdf = await admin.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/personen/{person.KontoId}/auszug?format=pdf", null);
+        pdf.EnsureSuccessStatusCode();
+        var bytes = await pdf.Content.ReadAsByteArrayAsync(Ct);
+        using (var dokument = UglyToad.PdfPig.PdfDocument.Open(bytes))
+        {
+            var text = string.Concat(dokument.GetPages().Select(s => s.Text));
+            Assert.Contains("Datenschutzauszug", text, StringComparison.Ordinal);
+            Assert.Contains("auskunft", text, StringComparison.Ordinal);
+        }
+
+        // Unbekannte Person und falsches Format
+        Assert.Equal(HttpStatusCode.NotFound, (await admin.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/personen/{Guid.NewGuid()}/auszug?format=pdf", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await admin.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/personen/{person.KontoId}/auszug?format=doc", null)).StatusCode);
+
+        // RC-08: Export der Organisation mit allen Personen, ohne Geheimnisse
+        var export = await admin.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/export?format=zip&dateien=true", null);
+        export.EnsureSuccessStatusCode();
+        var alles = Entpacken(await export.Content.ReadAsByteArrayAsync(Ct));
+        Assert.Contains(SwiftwaterApi.Admin, alles["Identitaet/Konten.json"], StringComparison.Ordinal);
+        Assert.Contains("Organisation/Rechtliches.csv", alles.Keys);
+        KeineGeheimnisse(alles);
+        (await admin.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/export?format=pdf", null)).EnsureSuccessStatusCode();
+
+        // RC-09: Verlauf, neueste zuerst
+        var verlauf = await (await admin.HolenAsync($"{Org}/verwaltung/datenschutz/verlauf")).LesenAsync<List<DatenschutzauszugDto>>();
+        Assert.Equal("organisation", verlauf[0].Art);
+        Assert.Equal("pdf", verlauf[0].Format);
+        Assert.Contains(verlauf, v => v.Art == "person" && v.Betroffen == person.KontoId && v.BetroffenName == "auskunft" && v.Format == "zip");
+        Assert.True(verlauf[1].Dateien);
+
+        // Nur mit den eigenen Rechten
+        Assert.Equal(HttpStatusCode.Forbidden, (await mitglied.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/export?format=zip", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await mitglied.SendenAsync<object?>($"{Org}/verwaltung/datenschutz/personen/{person.KontoId}/auszug?format=pdf", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await mitglied.HolenAsync($"{Org}/verwaltung/datenschutz/verlauf")).StatusCode);
+    }
+
+    private static Dictionary<string, string> Entpacken(byte[] zip)
+    {
+        using var archiv = new System.IO.Compression.ZipArchive(new MemoryStream(zip));
+        return archiv.Entries.ToDictionary(e => e.FullName, e =>
+        {
+            using var r = new StreamReader(e.Open());
+            return r.ReadToEnd();
+        });
+    }
+
+    private static void KeineGeheimnisse(Dictionary<string, string> eintraege)
+    {
+        foreach (var (name, inhalt) in eintraege.Where(e => !e.Key.StartsWith("dateien/", StringComparison.Ordinal)))
+        {
+            foreach (var geheim in new[] { "PasswortHash", "TotpSchluessel", "TokenHash", "MedienGeheimnis", "VapidSchluessel", "$2a$", "$2b$" })
+            {
+                Assert.False(inhalt.Contains(geheim, StringComparison.Ordinal), $"{name} enthält {geheim}");
+            }
+        }
+    }
 }

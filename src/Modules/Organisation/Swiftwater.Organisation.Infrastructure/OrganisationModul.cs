@@ -24,6 +24,7 @@ public static class OrganisationModul
         services.AddScoped<IVerfuegbarkeitSpeicher, VerfuegbarkeitSpeicher>();
         services.AddScoped<IApplogSpeicher, ApplogSpeicher>();
         services.AddScoped<IApplikationslog, Applikationslog>();
+        services.AddSingleton<IAuszugPdf, AuszugPdf>();
         services.AddScoped<IPersonEntfernt, PersonEntfernt>();
         return services;
     }

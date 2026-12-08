@@ -32,6 +32,7 @@ public static class DatenbankRegistrierung
             SqlServer(optionen, Verbindung(sp.GetRequiredService<IConfiguration>(), kontext.Verbindungsname));
         });
         services.AddSingleton(new Migrationsziel(typeof(TContext), Mandantenbezogen: true));
+        services.AddScoped<IDatenexport, ModulDatenexport<TContext>>();
         return services;
     }
 

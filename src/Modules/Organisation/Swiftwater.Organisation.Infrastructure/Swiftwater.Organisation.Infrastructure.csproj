@@ -5,6 +5,7 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <PackageReference Include="PdfPig" />
     <!-- Nur für «dotnet ef migrations add», nicht in der Auslieferung -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>
@@ -14,5 +15,8 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\Swiftwater.Infrastructure\Swiftwater.Infrastructure.csproj" />
     <ProjectReference Include="..\Swiftwater.Organisation.Application\Swiftwater.Organisation.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Schriften\LiberationSans-Regular.ttf" LogicalName="Schriften.LiberationSans-Regular.ttf" />
   </ItemGroup>
 </Project>
