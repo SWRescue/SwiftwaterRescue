@@ -12,6 +12,7 @@ public static class LageModul
     public static IServiceCollection AddLageModul(this IServiceCollection services, IConfiguration konfiguration)
     {
         services.AddLageApplication();
+        services.AddScoped<Swiftwater.SharedKernel.IEinsatzAnonymisierung, LageAnonymisierung>();
         services.AddMandantDbContext<LageDbContext>();
         services.AddScoped<ILageSpeicher, LageSpeicher>();
         services.AddSingleton<IEigeneKarte>(new EigeneKarte(konfiguration["Lage:EigeneKarte"]));

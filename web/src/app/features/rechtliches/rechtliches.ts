@@ -205,6 +205,30 @@ export const sichererLink = (link: string | null | undefined): string | null =>
               }
             </ul>
           }
+          @if (seite.value()?.fristen?.length) {
+            <h3>{{ t('rechtliches.fristen') }}</h3>
+            <p>{{ t('rechtliches.fristen_hinweis') }}</p>
+            <table class="liste" data-test="fristen">
+              <thead>
+                <tr>
+                  <th>{{ t('rechtliches.frist_typ') }}</th>
+                  <th>{{ t('rechtliches.frist_stufe') }}</th>
+                  <th>{{ t('rechtliches.frist_einsatz') }}</th>
+                  <th>{{ t('rechtliches.frist_uebung') }}</th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (f of seite.value()?.fristen; track $index) {
+                  <tr>
+                    <td translate="no">{{ f.typname }}</td>
+                    <td>{{ t('anonymisierung.stufe_' + f.stufe) }}</td>
+                    <td>{{ tage(f.tageEinsatz, t) }}</td>
+                    <td>{{ tage(f.tageUebung, t) }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
           @if (a?.datenschutzkontakt ?? a?.kontakt; as x) {
             <p>
               {{ t('rechtliches.ds_kontakt') }}
@@ -269,6 +293,10 @@ export class Rechtliches {
     'nicht_kommerziell',
     'haftung',
   ];
+  /** Frist in Tagen oder «nie» (RC-04). */
+  protected tage(n: number | string | null, t: (k: string, p?: object) => string): string {
+    return n == null ? t('rechtliches.frist_nie') : t('rechtliches.frist_tage', { n });
+  }
   protected readonly datenschutz = ['daten', 'zweck', 'aufbewahrung', 'geraet', 'dritte', 'rechte'];
 
   protected readonly seite = resource({

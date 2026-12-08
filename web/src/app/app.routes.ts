@@ -212,6 +212,13 @@ export const routes: Routes = [
           import('./features/auswertung/einsicht-verwaltung').then((m) => m.EinsichtVerwaltung),
       },
       {
+        path: 'anonymisierung',
+        loadComponent: () =>
+          import('./features/auswertung/anonymisierung-verwaltung').then(
+            (m) => m.AnonymisierungVerwaltung,
+          ),
+      },
+      {
         path: 'meine-einsaetze',
         loadComponent: () =>
           import('./features/auswertung/meine-einsaetze').then((m) => m.MeineEinsaetze),

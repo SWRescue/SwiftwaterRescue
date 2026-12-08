@@ -229,6 +229,46 @@ internal static class EinsaetzeEndpunkte
             .Produces<EinsichtDto>()
             .ProducesProblem(StatusCodes.Status400BadRequest);
 
+        // ---------- Anonymisierung (LO-07 bis LO-10, LO-23) ----------
+        var anon = mandant.MapGroup("/verwaltung/anonymisierung").WithTags("Einsatz")
+            .RequireAuthorization(Policies.Recht(Rechte.Anonymisieren))
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
+
+        anon.MapGet(string.Empty, async (IHandler<AnonymisierungAbfrage, AnonymisierungDto> h, CancellationToken ct) =>
+                (await h.Handle(new AnonymisierungAbfrage(), ct)).AlsAntwort())
+            .WithName("AnonymisierungAbfragen")
+            .WithSummary("Stufen, Fristen je Einsatztyp und Sicherung vor dem Anonymisieren (LO-07, LO-10, LO-23).")
+            .Produces<AnonymisierungDto>();
+
+        anon.MapPut(string.Empty, async (AnonymisierungSpeichernDto daten, HttpContext http, IHandler<AnonymisierungSpeichernBefehl, AnonymisierungDto> h, CancellationToken ct) =>
+                (await h.Handle(new AnonymisierungSpeichernBefehl(Akteur(http), daten), ct)).AlsAntwort())
+            .WithName("AnonymisierungSpeichern")
+            .WithSummary("Angebotene Stufen, Fristen und Sicherung einstellen (LO-07, LO-10, LO-23).")
+            .Produces<AnonymisierungDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        anon.MapGet("/einsaetze", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, IHandler<AnonymisierbareAbfrage, IReadOnlyList<AnonymisierbarerEinsatzDto>> h, CancellationToken ct) =>
+                (await h.Handle(new AnonymisierbareAbfrage(new StatistikFilter(von, bis, typ, art, null)), ct)).AlsAntwort())
+            .WithName("AnonymisierbareEinsaetzeAbfragen")
+            .WithSummary("Beendete Einsätze mit erledigten und offenen Stufen (LO-07, LO-08).")
+            .Produces<IReadOnlyList<AnonymisierbarerEinsatzDto>>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        anon.MapPost("/anwenden", async (AnonymisierenDto daten, HttpContext http, IHandler<AnonymisierenBefehl, AnonymisierungsergebnisDto> h, CancellationToken ct) =>
+                (await h.Handle(new AnonymisierenBefehl(Akteur(http), daten), ct)).AlsAntwort())
+            .WithName("Anonymisieren")
+            .WithSummary("Stufen auf einen oder mehrere beendete Einsätze anwenden; endgültige Stufen sind nicht umkehrbar (LO-07, LO-08).")
+            .Produces<AnonymisierungsergebnisDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        anon.MapPost("/aufheben", async (AnzeigeAufhebenDto daten, HttpContext http, IHandler<AnzeigeAufhebenBefehl, AnonymisierungsergebnisDto> h, CancellationToken ct) =>
+                (await h.Handle(new AnzeigeAufhebenBefehl(Akteur(http), daten), ct)).AlsAntwort())
+            .WithName("AnonymisierteAnzeigeAufheben")
+            .WithSummary("Stufe «Anzeige» aufheben; Log und Replay zeigen wieder Namen (LO-08).")
+            .Produces<AnonymisierungsergebnisDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
         // ---------- Meine Einsätze (LO-04, LO-06) ----------
         var meine = mandant.MapGroup("/meine/einsaetze").WithTags("Einsatz")
             .RequireAuthorization(Policies.Mitglied)

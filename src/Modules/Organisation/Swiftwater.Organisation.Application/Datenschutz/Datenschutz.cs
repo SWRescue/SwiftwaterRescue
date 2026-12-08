@@ -96,7 +96,12 @@ public sealed class DatenschutzHandler(
         .Select(a => new DatenschutzauszugDto(a.Id, a.Zeit, a.Art, a.Format, a.Dateien, a.ErstelltVon, a.ErstelltVonName, a.Betroffen, a.BetroffenName))
         .ToList();
 
-    private async Task<(List<Exporttabelle> Tabellen, List<Exportdatei> Dateien)> SammelnAsync(Exportumfang umfang, CancellationToken ct)
+    private Task<(List<Exporttabelle> Tabellen, List<Exportdatei> Dateien)> SammelnAsync(Exportumfang umfang, CancellationToken ct) =>
+        SammelnAsync(module, umfang, ct);
+
+    /// <summary>Daten aller Module für einen Umfang, sortiert nach Modul und Tabelle.</summary>
+    internal static async Task<(List<Exporttabelle> Tabellen, List<Exportdatei> Dateien)> SammelnAsync(
+        IEnumerable<IDatenexport> module, Exportumfang umfang, CancellationToken ct)
     {
         var tabellen = new List<Exporttabelle>();
         var dateien = new List<Exportdatei>();

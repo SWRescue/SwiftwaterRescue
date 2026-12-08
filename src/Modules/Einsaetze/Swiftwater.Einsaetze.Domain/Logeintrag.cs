@@ -38,4 +38,11 @@ public sealed class Logeintrag : Entity<long>, IMandantGebunden
             Art = art,
             Daten = daten is { Length: > DatenMaxLaenge } ? daten[..DatenMaxLaenge] : daten,
         };
+
+    /// <summary>Konto durch Pseudonym und Angaben durch anonymisierte ersetzen (LO-07).</summary>
+    public void Anonymisieren(Guid? kontoId, string? daten)
+    {
+        KontoId = kontoId;
+        Daten = daten is { Length: > DatenMaxLaenge } ? daten[..DatenMaxLaenge] : daten;
+    }
 }

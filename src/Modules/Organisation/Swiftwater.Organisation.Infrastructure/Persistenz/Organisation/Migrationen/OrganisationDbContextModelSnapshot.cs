@@ -171,6 +171,37 @@ namespace Swiftwater.Organisation.Infrastructure.Persistenz.Organisation.Migrati
                     b.ToTable("Datenschutzauszuege", "organisation");
                 });
 
+            modelBuilder.Entity("Swiftwater.Organisation.Domain.Einstellungen.Einsatzsicherung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<byte[]>("Daten")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Erstellt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<long>("Groesse")
+                        .HasColumnType("bigint");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Einsatzsicherungen", "organisation");
+                });
+
             modelBuilder.Entity("Swiftwater.Organisation.Domain.Einstellungen.Organisationseinstellungen", b =>
                 {
                     b.Property<Guid>("Id")

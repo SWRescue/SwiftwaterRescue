@@ -61,6 +61,7 @@ describe('Rechtliches', () => {
             },
             quellen: [quelle('karte', 'swisstopo')],
             geaendert: '2026-12-01T10:00:00Z',
+            fristen: [{ typname: 'Fluss', stufe: 'anzeige', tageEinsatz: 30, tageUebung: null }],
           }
         : { name: 'Rettung See', kennung: 'see' },
     );
@@ -101,5 +102,6 @@ describe('Rechtliches', () => {
     expect(el.querySelector('[data-test="datenschutzkontakt"]')?.textContent).toContain(
       'ds@see.ch',
     );
+    expect(el.querySelector('[data-test="fristen"]')?.textContent).toContain('Fluss');
   });
 });

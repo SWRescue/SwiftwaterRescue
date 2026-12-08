@@ -46,6 +46,11 @@ public interface IOrganisationSpeicher
     /// <summary>Eintrag hinzufügen und ältere über <see cref="Datenschutzauszug.VerlaufMax"/> entfernen; speichert nicht.</summary>
     Task DatenschutzauszugHinzufuegenAsync(Datenschutzauszug eintrag, CancellationToken ct);
 
+    /// <summary>Ob eine Sicherung des Einsatzes besteht (LO-23).</summary>
+    Task<bool> EinsatzsicherungVorhandenAsync(Guid einsatzId, CancellationToken ct);
+
+    void Hinzufuegen(Einsatzsicherung sicherung);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 

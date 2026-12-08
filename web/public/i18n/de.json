@@ -697,6 +697,15 @@
       "aus": "Diese Ansicht ist in der Organisation ausgeschaltet.",
       "art_ungueltig": "Unbekannte Art der Einsicht.",
       "knopf_ungueltig": "Unbekannter Knopf."
+    },
+    "anonymisierung": {
+      "keine_aufzeichnung": "Der Einsatz hat keine Aufzeichnung.",
+      "nicht_angeboten": "Diese Stufe wird nicht angeboten.",
+      "stufe_ungueltig": "Unbekannte Stufe.",
+      "einsatz_laeuft": "Der Einsatz läuft noch.",
+      "anzahl": "Zwischen 1 und 1000 Einsätze wählen.",
+      "frist_ungueltig": "Ungültige Frist.",
+      "sicherung": "Die Sicherung ist fehlgeschlagen; es wurde nichts anonymisiert."
     }
   },
   "recht": {
@@ -1323,7 +1332,9 @@
     "konzept_geladen": "Einsatzkonzept «{{ name }}» geladen ({{ anzahl }} Elemente)",
     "konzept_entfernt": "Einsatzkonzept «{{ name }}» entfernt ({{ anzahl }} Objekte)",
     "konzept_vorschlag": "Einsatzkonzept «{{ name }}» vorgeschlagen",
-    "aufzeichnung": "Aufzeichnung {{ aktion }}"
+    "aufzeichnung": "Aufzeichnung {{ aktion }}",
+    "anonymisiert": "Anonymisiert: {{ stufe }} ({{ wie }})",
+    "anonymisierung_aufgehoben": "Anonyme Anzeige aufgehoben"
   },
   "lage": {
     "menue": "Menü",
@@ -2411,7 +2422,15 @@
     "logo": "Logo",
     "logo_entfernen": "Logo entfernen",
     "logo_hinweis": "PNG, JPEG oder WebP bis 300 KB; erscheint auf hellem Grund.",
-    "logo_zu_gross": "Das Logo ist grösser als 300 KB."
+    "logo_zu_gross": "Das Logo ist grösser als 300 KB.",
+    "fristen": "Aufbewahrung von Einsatzdaten",
+    "fristen_hinweis": "Personendaten beendeter Einsätze werden nach diesen Fristen automatisch anonymisiert:",
+    "frist_typ": "Einsatztyp",
+    "frist_stufe": "Stufe",
+    "frist_einsatz": "Einsätze",
+    "frist_uebung": "Übungen",
+    "frist_nie": "nie automatisch",
+    "frist_tage": "nach {{ n }} Tagen"
   },
   "datenschutz": {
     "titel": "Datenschutz",
@@ -2495,5 +2514,53 @@
     "knopf_aar_word": "After Action Review als Word",
     "knopf_aar_pdf": "After Action Review als PDF",
     "hinweis_review": "Die Knöpfe zum After Action Review wirken, sobald es Reviews gibt."
+  },
+  "anonymisierung": {
+    "titel": "Anonymisierung",
+    "hinweis": "Personendaten beendeter Einsätze stufenweise anonymisieren, von Hand oder automatisch nach Fristen. Ausser der Anzeige ist jede Stufe endgültig.",
+    "reiter_einsaetze": "Einsätze",
+    "reiter_einstellung": "Stufen und Fristen",
+    "fehler_einsaetze": "Bei diesen Einsätzen hat es nicht geklappt; sie bleiben unverändert in der betroffenen Stufe:",
+    "fristen_hinweis": "Fristen in Tagen nach dem Einsatzende. Ein leeres Feld heisst: nie automatisch. Stufen, die nicht angeboten werden, lassen sich weder von Hand noch automatisch anwenden.",
+    "stufe_anzeige": "Anzeige",
+    "stufe_sprache": "Sprachaufnahmen",
+    "stufe_replay": "Replay",
+    "stufe_protokoll": "Protokoll",
+    "stufe_freitexte": "Freitexte",
+    "stufe_teilnahmen": "Teilnahmen",
+    "stufe_fotos": "Fotos",
+    "stufe_aufzeichnung": "Aufzeichnung",
+    "stufe_anzeige_text": "Namen in Log, Replay und «Meine Einsätze» durch Pseudonyme ersetzen. Lässt sich wieder aufheben.",
+    "stufe_sprache_text": "Sprachaufnahmen und Durchsagen des Funks löschen.",
+    "stufe_replay_text": "Bewegungsspuren auf Pseudonyme umstellen; Spuren von Personen ohne Teilnahme und letzte Standorte löschen.",
+    "stufe_protokoll_text": "Namen in Log, Nachrichten, Funk, Markierungen, Checklisten und Fotos durch Pseudonyme ersetzen.",
+    "stufe_freitexte_text": "Freitexte (Nachrichten, Bemerkungen, Transkripte) entfernen und Angaben zu Rettlingen und Externen löschen.",
+    "stufe_teilnahmen_text": "Teilnahmen von den Konten lösen; der Einsatz zählt danach nicht mehr in der persönlichen Statistik.",
+    "stufe_fotos_text": "Fotos des Einsatzes löschen.",
+    "stufe_aufzeichnung_text": "Die Aufzeichnung (Replay) ganz löschen.",
+    "endgueltig": "Endgültig",
+    "typ": "Einsatztyp",
+    "frist_einsatz": "Einsätze (Tage)",
+    "frist_uebung": "Übungen (Tage)",
+    "nie": "nie",
+    "vorgabe": "Vorgabe übernehmen (Einsätze {{ einsatz }}, Übungen {{ uebung }} Tage)",
+    "sicherung": "Sicherung vor dem Anonymisieren",
+    "sicherung_hinweis": "Vor der ersten endgültigen Stufe wird der Einsatz vollständig gesichert (alle Daten mit Namen, Standorte und Dateien). Schlägt die Sicherung fehl, wird nicht anonymisiert. Die Sicherung ist nicht Teil des Datenexports der Organisation. Gilt je Einsatztyp.",
+    "stufen": "Anzuwendende Stufen",
+    "bestaetigen": "Ich habe verstanden, dass endgültige Stufen nicht rückgängig gemacht werden können.",
+    "anwenden": "Auf {{ n }} Einsätze anwenden",
+    "aufheben": "Anzeige aufheben",
+    "alle": "Alle wählen",
+    "alarmzeit": "Alarm",
+    "einsatz": "Einsatz",
+    "stand": "Stand",
+    "uebung": "Übung",
+    "erledigt_anzahl": "{{ n }} von {{ von }} Stufen",
+    "keine": "Keine beendeten Einsätze im gewählten Zeitraum.",
+    "erst_bestaetigen": "Endgültige Stufen zuerst oben auswählen und bestätigen.",
+    "angewendet": "{{ n }} Stufen angewendet.",
+    "aufgehoben": "Anzeige aufgehoben.",
+    "wie_manuell": "von Hand",
+    "wie_automatisch": "automatisch"
   }
 }

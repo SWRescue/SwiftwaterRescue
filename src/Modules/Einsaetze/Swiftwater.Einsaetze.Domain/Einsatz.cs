@@ -13,6 +13,7 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
     private readonly List<Guid> _gruppen = [];
     private readonly List<Guid> _personen = [];
     private readonly List<Guid> _uebungsleitung = [];
+    private readonly List<string> _anonymisiert = [];
 
     private Einsatz(Guid id)
         : base(id)
@@ -81,6 +82,65 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
     public bool Aufgezeichnet { get; private set; }
 
     public bool ZeichnetAuf => Aufzeichnung == Aufzeichnungszustand.Laeuft;
+
+    /// <summary>Erledigte Stufen der Anonymisierung (LO-07), siehe <see cref="Anonymisierungsstufen"/>.</summary>
+    public IReadOnlyList<string> Anonymisiert => _anonymisiert;
+
+    /// <summary>
+    /// Für Einsatzkräfte gilt der Einsatz als anonymisiert (LO-16): ab der ersten Stufe ausser «Aufzeichnung löschen».
+    /// </summary>
+    public bool FuerEinsatzkraefteAnonym => _anonymisiert.Any(s => s != Anonymisierungsstufen.Aufzeichnung);
+
+    public bool IstAnonymisiert(string stufe) => _anonymisiert.Contains(stufe);
+
+    /// <summary>Stufe als erledigt vermerken; nur bei beendeten Einsätzen.</summary>
+    public Result StufeVermerken(string stufe)
+    {
+        if (Laeuft)
+        {
+            return Fehler.Konflikt("anonymisierung.einsatz_laeuft", "Nur beendete Einsätze lassen sich anonymisieren.");
+        }
+
+        if (!Anonymisierungsstufen.Alle.Contains(stufe))
+        {
+            return Fehler.Validierung("anonymisierung.stufe_ungueltig", "Unbekannte Stufe der Anonymisierung.");
+        }
+
+        if (!_anonymisiert.Contains(stufe))
+        {
+            _anonymisiert.Add(stufe);
+        }
+
+        return Result.Erfolg();
+    }
+
+    /// <summary>Die umkehrbare Stufe «Anzeige anonymisieren» aufheben (LO-08); liefert, ob sie gesetzt war.</summary>
+    public bool AnzeigeAufheben() => _anonymisiert.Remove(Anonymisierungsstufen.Anzeige);
+
+    /// <summary>Konten in den Angaben des Einsatzes durch Pseudonyme ersetzen (Stufe «Teilnahmen vom Konto lösen»).</summary>
+    public void KontenErsetzen(Func<Guid, Guid> pseudonym)
+    {
+        ArgumentNullException.ThrowIfNull(pseudonym);
+        GestartetVon = pseudonym(GestartetVon);
+        BeendetVon = BeendetVon is { } b ? pseudonym(b) : null;
+        Ersetzen(_personen, pseudonym);
+        Ersetzen(_uebungsleitung, pseudonym);
+    }
+
+    /// <summary>Namen in der Meldung ersetzen (Stufe «Einsatzprotokoll pseudonymisieren»).</summary>
+    public void MeldungErsetzen(Func<string, string> text)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        var neu = text(Meldung);
+        Meldung = neu.Length > MeldungMaxLaenge ? neu[..MeldungMaxLaenge] : neu;
+    }
+
+    private static void Ersetzen(List<Guid> liste, Func<Guid, Guid> pseudonym)
+    {
+        var neu = liste.Select(pseudonym).Distinct().ToList();
+        liste.Clear();
+        liste.AddRange(neu);
+    }
 
     public static Result<Einsatz> Starten(EinsatzStart start)
     {

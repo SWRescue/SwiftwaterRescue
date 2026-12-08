@@ -79,4 +79,11 @@ public sealed class Rettling : Entity<Guid>, IMandantGebunden
     public void GerettetSetzen(bool gerettet, DateTimeOffset jetzt) => Gerettet = gerettet ? Gerettet ?? jetzt : null;
 
     public void Entfernen() => Entfernt = true;
+
+    /// <summary>Name durch «Rettling n» ersetzen, Beschreibung entfernen (Stufe «Personenangaben und Freitexte entfernen»).</summary>
+    public void Anonymisieren()
+    {
+        Name = $"Rettling {Nummer}";
+        Beschreibung = null;
+    }
 }

@@ -110,7 +110,8 @@ public sealed class ReplayAbfrageHandler(EinsatzDienst dienst, ILageverlauf lage
             return Fehler.NichtGefunden("einsatz.keine_aufzeichnung", "Zu diesem Einsatz gibt es keine Aufzeichnung.");
         }
 
-        return await Replaybau.ErstellenAsync(dienst, lage, e, ct);
+        var replay = await Replaybau.ErstellenAsync(dienst, lage, e, ct);
+        return e.IstAnonymisiert(Anonymisierungsstufen.Anzeige) ? (await Pseudonyme.FuerAsync(dienst, Guid.Empty, e.Id, ct)).Replay(replay) : replay;
     }
 }
 
@@ -178,11 +179,11 @@ internal static class Replaybau
 {
     public static async Task<ReplayDto> ErstellenAsync(EinsatzDienst dienst, ILageverlauf lage, Einsatz e, CancellationToken ct)
     {
-        var namen = await dienst.AlleNamenAsync(ct);
+        var teilnahmen = await dienst.Speicher.TeilnahmenAsync([e.Id], ct);
+        var namen = await dienst.NamenAsync(e.Id, teilnahmen, ct);
         string Name(Guid id) => namen.GetValueOrDefault(id, "?");
         var abschnitte = await dienst.Speicher.AbschnitteAsync(e.Id, ct);
         var punkte = await dienst.Speicher.SpurpunkteAsync(e.Id, ct);
-        var teilnahmen = await dienst.Speicher.TeilnahmenAsync([e.Id], ct);
         var rettlinge = await dienst.Speicher.RettlingeAsync(e.Id, ct);
         var konfig = await dienst.KonfigurationAsync(ct);
 

@@ -697,6 +697,15 @@
       "aus": "Questa vista è disattivata nell'organizzazione.",
       "art_ungueltig": "Tipo di consultazione sconosciuto.",
       "knopf_ungueltig": "Pulsante sconosciuto."
+    },
+    "anonymisierung": {
+      "keine_aufzeichnung": "L'intervento non ha una registrazione.",
+      "nicht_angeboten": "Questo livello non è offerto.",
+      "stufe_ungueltig": "Livello sconosciuto.",
+      "einsatz_laeuft": "L'intervento è ancora in corso.",
+      "anzahl": "Scegliere tra 1 e 1000 interventi.",
+      "frist_ungueltig": "Termine non valido.",
+      "sicherung": "Il backup non è riuscito; nulla è stato anonimizzato."
     }
   },
   "recht": {
@@ -1323,7 +1332,9 @@
     "konzept_geladen": "Concetto d’intervento «{{ name }}» caricato ({{ anzahl }} elementi)",
     "konzept_entfernt": "Concetto d’intervento «{{ name }}» rimosso ({{ anzahl }} oggetti)",
     "konzept_vorschlag": "Concetto d’intervento «{{ name }}» proposto",
-    "aufzeichnung": "Registrazione {{ aktion }}"
+    "aufzeichnung": "Registrazione {{ aktion }}",
+    "anonymisiert": "Anonimizzato: {{ stufe }} ({{ wie }})",
+    "anonymisierung_aufgehoben": "Visualizzazione anonima annullata"
   },
   "lage": {
     "menue": "Menu",
@@ -2411,7 +2422,15 @@
     "logo": "Logo",
     "logo_entfernen": "Rimuovi logo",
     "logo_hinweis": "PNG, JPEG o WebP fino a 300 KB; mostrato su sfondo chiaro.",
-    "logo_zu_gross": "Il logo supera 300 KB."
+    "logo_zu_gross": "Il logo supera 300 KB.",
+    "fristen": "Conservazione dei dati degli interventi",
+    "fristen_hinweis": "I dati personali degli interventi conclusi vengono anonimizzati automaticamente dopo questi termini:",
+    "frist_typ": "Tipo di intervento",
+    "frist_stufe": "Livello",
+    "frist_einsatz": "Interventi",
+    "frist_uebung": "Esercitazioni",
+    "frist_nie": "mai automaticamente",
+    "frist_tage": "dopo {{ n }} giorni"
   },
   "datenschutz": {
     "titel": "Protezione dei dati",
@@ -2495,5 +2514,53 @@
     "knopf_aar_word": "After Action Review come Word",
     "knopf_aar_pdf": "After Action Review come PDF",
     "hinweis_review": "I pulsanti dell'After Action Review sono attivi non appena esistono review."
+  },
+  "anonymisierung": {
+    "titel": "Anonimizzazione",
+    "hinweis": "Anonimizzare per livelli i dati personali degli interventi conclusi, manualmente o automaticamente dopo i termini. Ogni livello tranne la visualizzazione è definitivo.",
+    "reiter_einsaetze": "Interventi",
+    "reiter_einstellung": "Livelli e termini",
+    "fehler_einsaetze": "Per questi interventi non ha funzionato; restano invariati nel livello interessato:",
+    "fristen_hinweis": "Termini in giorni dopo la fine dell'intervento. Un campo vuoto significa: mai automaticamente. I livelli non offerti non possono essere applicati né manualmente né automaticamente.",
+    "stufe_anzeige": "Visualizzazione",
+    "stufe_sprache": "Registrazioni vocali",
+    "stufe_replay": "Replay",
+    "stufe_protokoll": "Registro",
+    "stufe_freitexte": "Testi liberi",
+    "stufe_teilnahmen": "Partecipazioni",
+    "stufe_fotos": "Foto",
+    "stufe_aufzeichnung": "Registrazione",
+    "stufe_anzeige_text": "Sostituire i nomi nel registro, nel replay e in «I miei interventi» con pseudonimi. Si può annullare.",
+    "stufe_sprache_text": "Eliminare le registrazioni vocali e gli annunci radio.",
+    "stufe_replay_text": "Convertire le tracce di movimento in pseudonimi; eliminare le tracce delle persone senza partecipazione e le ultime posizioni.",
+    "stufe_protokoll_text": "Sostituire i nomi nel registro, nei messaggi, nella radio, nelle marcature, nelle checklist e nelle foto con pseudonimi.",
+    "stufe_freitexte_text": "Rimuovere i testi liberi (messaggi, osservazioni, trascrizioni) ed eliminare i dati su vittime ed esterni.",
+    "stufe_teilnahmen_text": "Separare le partecipazioni dagli account; l'intervento non conta più nella statistica personale.",
+    "stufe_fotos_text": "Eliminare le foto dell'intervento.",
+    "stufe_aufzeichnung_text": "Eliminare completamente la registrazione (replay).",
+    "endgueltig": "Definitivo",
+    "typ": "Tipo di intervento",
+    "frist_einsatz": "Interventi (giorni)",
+    "frist_uebung": "Esercitazioni (giorni)",
+    "nie": "mai",
+    "vorgabe": "Usare il valore predefinito (interventi {{ einsatz }}, esercitazioni {{ uebung }} giorni)",
+    "sicherung": "Backup prima dell'anonimizzazione",
+    "sicherung_hinweis": "Prima del primo livello definitivo l'intervento viene salvato completamente (tutti i dati con nomi, posizioni e file). Se il backup non riesce, nulla viene anonimizzato. Il backup non fa parte dell'esportazione dei dati dell'organizzazione. Vale per tipo di intervento.",
+    "stufen": "Livelli da applicare",
+    "bestaetigen": "Ho capito che i livelli definitivi non possono essere annullati.",
+    "anwenden": "Applicare a {{ n }} interventi",
+    "aufheben": "Annullare la visualizzazione",
+    "alle": "Seleziona tutto",
+    "alarmzeit": "Allarme",
+    "einsatz": "Intervento",
+    "stand": "Stato",
+    "uebung": "Esercitazione",
+    "erledigt_anzahl": "{{ n }} di {{ von }} livelli",
+    "keine": "Nessun intervento concluso nel periodo scelto.",
+    "erst_bestaetigen": "Selezionare e confermare prima i livelli definitivi qui sopra.",
+    "angewendet": "{{ n }} livelli applicati.",
+    "aufgehoben": "Visualizzazione annullata.",
+    "wie_manuell": "manualmente",
+    "wie_automatisch": "automaticamente"
   }
 }

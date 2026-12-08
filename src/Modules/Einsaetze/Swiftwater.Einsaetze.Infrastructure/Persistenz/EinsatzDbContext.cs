@@ -32,6 +32,8 @@ public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options,
 
     public DbSet<Einsichtseinstellung> Einsichtseinstellungen => Set<Einsichtseinstellung>();
 
+    public DbSet<Anonymisierungseinstellung> Anonymisierungseinstellungen => Set<Anonymisierungseinstellung>();
+
     /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
     protected override bool KonfigurationGehoertZu(Type konfiguration) =>
         base.KonfigurationGehoertZu(konfiguration) && konfiguration.Namespace?.EndsWith(".Push", StringComparison.Ordinal) != true;
@@ -51,6 +53,7 @@ internal sealed class EinsatzKonfiguration : IEntityTypeConfiguration<Einsatz>
         builder.PrimitiveCollection(e => e.Gruppen).HasField("_gruppen");
         builder.PrimitiveCollection(e => e.Personen).HasField("_personen");
         builder.PrimitiveCollection(e => e.Uebungsleitung).HasField("_uebungsleitung");
+        builder.PrimitiveCollection(e => e.Anonymisiert).HasField("_anonymisiert");
         builder.HasIndex(e => e.Beendet);
         builder.HasIndex(e => e.PlanungId);
         builder.Property(e => e.Aufzeichnung).HasMaxLength(20).HasDefaultValue(Aufzeichnungszustand.Aus);
@@ -176,5 +179,17 @@ internal sealed class SpurpunktKonfiguration : IEntityTypeConfiguration<Spurpunk
         builder.Property(p => p.Name).HasMaxLength(Spurpunkt.NameMaxLaenge);
         builder.HasOne<Einsatz>().WithMany().HasForeignKey(p => p.EinsatzId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(p => new { p.EinsatzId, p.Bezug, p.Zeit });
+    }
+}
+
+internal sealed class AnonymisierungseinstellungKonfiguration : IEntityTypeConfiguration<Anonymisierungseinstellung>
+{
+    public void Configure(EntityTypeBuilder<Anonymisierungseinstellung> builder)
+    {
+        builder.ToTable("Anonymisierungseinstellungen");
+        builder.HasKey(a => a.Id);
+        builder.Property(a => a.Id).ValueGeneratedNever();
+        builder.Ignore(a => a.Stufen);
+        builder.PrimitiveCollection(a => a.OhneSicherung).HasField("_ohneSicherung");
     }
 }

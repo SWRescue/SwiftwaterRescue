@@ -15,6 +15,7 @@ public static class KommunikationModul
     public static IServiceCollection AddKommunikationModul(this IServiceCollection services, IConfiguration konfiguration)
     {
         services.AddKommunikationApplication();
+        services.AddScoped<Swiftwater.SharedKernel.IEinsatzAnonymisierung, FunkAnonymisierung>();
         services.AddMandantDbContext<KommunikationDbContext>();
         services.AddScoped<IKommunikationSpeicher, KommunikationSpeicher>();
         services.Configure<KommunikationKonfiguration>(konfiguration.GetSection(KommunikationKonfiguration.Abschnitt));

@@ -58,6 +58,12 @@ export function logWerte(
   if (w['aktion']) {
     w['aktion'] = t('aufzeichnung.aktion_' + w['aktion']);
   }
+  if (w['stufe']) {
+    w['stufe'] = t('anonymisierung.stufe_' + w['stufe']);
+  }
+  if (w['wie']) {
+    w['wie'] = t('anonymisierung.wie_' + w['wie']);
+  }
   return w;
 }
 

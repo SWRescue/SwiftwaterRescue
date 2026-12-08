@@ -10,7 +10,8 @@ namespace Swiftwater.Infrastructure.Datenbank;
 /// <list type="bullet">
 /// <item>Spalten mit Geheimnissen (Passwort, Hash, Schlüssel, Token, Secret, TOTP) fehlen immer.</item>
 /// <item>Binärspalten werden als Dateien geliefert, sofern gewünscht, sonst leer gelassen.</item>
-/// <item>Für den Auszug einer Person zählen Zeilen, in denen das Konto als Wert oder in einem Text vorkommt, sowie
+/// <item>Tabellen mit <see cref="INichtExportiert"/> fehlen.</item>
+/// <item>Für den Auszug einer Person (bzw. die Sicherung eines Einsatzes, LO-23) zählen Zeilen, in denen das Konto (bzw. der Einsatz) als Wert oder in einem Text vorkommt, sowie
 /// Zeilen, die über einen Fremdschlüssel auf eine solche Zeile verweisen (eine Stufe).</item>
 /// </list>
 /// Der globale Mandantenfilter gilt auch hier.
@@ -33,23 +34,26 @@ public sealed class ModulDatenexport<TContext>(TContext db) : IDatenexport
     {
         var typen = db.Model.GetEntityTypes()
             .Where(t => t.BaseType is null && !t.IsOwned() && t.FindPrimaryKey() is not null && !t.HasSharedClrType)
+            .Where(t => !typeof(INichtExportiert).IsAssignableFrom(t.ClrType))
             .OrderBy(t => t.GetTableName() ?? t.ClrType.Name, StringComparer.Ordinal)
             .ToList();
+        // Auszug einer Person bzw. Sicherung eines Einsatzes: Zeilen mit dieser Kennung, dazu abhängige Zeilen
+        var auswahl = umfang.Person ?? umfang.Einsatz;
         var ergebnis = new Dictionary<IEntityType, Tabelle>();
         foreach (var typ in typen)
         {
             var zeilen = await AlleAsync(typ, ct);
-            ergebnis[typ] = new Tabelle(typ, umfang.Person is { } p ? zeilen.Where(z => Betrifft(typ, z, p)).ToList() : zeilen);
+            ergebnis[typ] = new Tabelle(typ, auswahl is { } p ? zeilen.Where(z => Betrifft(typ, z, p)).ToList() : zeilen);
         }
 
-        if (umfang.Person is not null)
+        if (auswahl is not null)
         {
             await AbhaengigeErgaenzenAsync(typen, ergebnis, ct);
         }
 
         var dateien = new List<Exportdatei>();
         var tabellen = ergebnis.Values
-            .Where(t => umfang.Person is null || t.Zeilen.Count > 0)
+            .Where(t => auswahl is null || t.Zeilen.Count > 0)
             .Select(t => AlsTabelle(t, umfang.Dateien, dateien))
             .ToList();
         db.ChangeTracker.Clear();

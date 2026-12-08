@@ -9030,6 +9030,416 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/anonymisierung": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Stufen, Fristen je Einsatztyp und Sicherung vor dem Anonymisieren (LO-07, LO-10, LO-23).",
+        "operationId": "AnonymisierungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnonymisierungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Angebotene Stufen, Fristen und Sicherung einstellen (LO-07, LO-10, LO-23).",
+        "operationId": "AnonymisierungSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnonymisierungSpeichernDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnonymisierungDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/anonymisierung/einsaetze": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Beendete Einsätze mit erledigten und offenen Stufen (LO-07, LO-08).",
+        "operationId": "AnonymisierbareEinsaetzeAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "von",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "bis",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "typ",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          {
+            "name": "art",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AnonymisierbarerEinsatzDto"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/anonymisierung/anwenden": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Stufen auf einen oder mehrere beendete Einsätze anwenden; endgültige Stufen sind nicht umkehrbar (LO-07, LO-08).",
+        "operationId": "Anonymisieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnonymisierenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnonymisierungsergebnisDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/anonymisierung/aufheben": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Stufe «Anzeige» aufheben; Log und Replay zeigen wieder Namen (LO-08).",
+        "operationId": "AnonymisierteAnzeigeAufheben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AnzeigeAufhebenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnonymisierungsergebnisDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/meine/einsaetze": {
       "get": {
         "tags": [
@@ -27441,6 +27851,298 @@
         },
         "description": "Annehmen mit einer Einrückoption (EI-04); bei Teilnahme an einem anderen Einsatz nur mit Wechseln (EI-36)."
       },
+      "AnonymisierbarerEinsatzDto": {
+        "required": [
+          "id",
+          "typname",
+          "typfarbe",
+          "meldung",
+          "alarmzeit",
+          "beendet",
+          "uebung",
+          "erledigt",
+          "offen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Einsatz.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Name des Einsatztyps."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe des Einsatztyps."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Alarmmeldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarmzeit.",
+            "format": "date-time"
+          },
+          "beendet": {
+            "type": "string",
+            "description": "Ende.",
+            "format": "date-time"
+          },
+          "uebung": {
+            "type": "boolean",
+            "description": "Übung."
+          },
+          "erledigt": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Erledigte Stufen."
+          },
+          "offen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Stufen, die sich noch anwenden lassen (ohne Aufzeichnung fehlen Replay und Aufzeichnung)."
+          }
+        },
+        "description": "Beendeter Einsatz mit dem Stand der Anonymisierung (LO-07, LO-08)."
+      },
+      "AnonymisierenDto": {
+        "required": [
+          "einsaetze",
+          "stufen"
+        ],
+        "type": "object",
+        "properties": {
+          "einsaetze": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Beendete Einsätze, höchstens 1000."
+          },
+          "stufen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Stufen; je Einsatz in ihrer Reihenfolge, Erledigtes wird übersprungen."
+          }
+        },
+        "description": "Stufen auf Einsätze anwenden (LO-07, LO-08)."
+      },
+      "AnonymisierungDto": {
+        "required": [
+          "stufen",
+          "typen"
+        ],
+        "type": "object",
+        "properties": {
+          "stufen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnonymisierungsstufeDto"
+            },
+            "description": "Stufen in ihrer Reihenfolge."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnonymisierungstypDto"
+            },
+            "description": "Einsatztypen."
+          }
+        },
+        "description": "Einstellung der Anonymisierung (Verwaltung «Anonymisierung»)."
+      },
+      "AnonymisierungsergebnisDto": {
+        "required": [
+          "angewendet",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "angewendet": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl angewendeter Stufen.",
+            "format": "int32"
+          },
+          "fehler": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnonymisierungsfehlerDto"
+            },
+            "description": "Einsätze mit Fehler; sie bleiben unverändert in der fehlgeschlagenen Stufe."
+          }
+        },
+        "description": "Ergebnis der Anonymisierung."
+      },
+      "AnonymisierungsfehlerDto": {
+        "required": [
+          "einsatzId",
+          "code"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatzId": {
+            "type": "string",
+            "description": "Einsatz.",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "description": "Fehlercode, z. B. anonymisierung.sicherung."
+          }
+        },
+        "description": "Fehler bei einem Einsatz."
+      },
+      "AnonymisierungSpeichernDto": {
+        "required": [
+          "stufen",
+          "ohneSicherung"
+        ],
+        "type": "object",
+        "properties": {
+          "stufen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnonymisierungsstufeSpeichernDto"
+            },
+            "description": "Stufen."
+          },
+          "ohneSicherung": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatztypen ohne Sicherung vor dem Anonymisieren."
+          }
+        },
+        "description": "Einstellung der Anonymisierung speichern."
+      },
+      "AnonymisierungsstufeDto": {
+        "required": [
+          "stufe",
+          "endgueltig",
+          "angeboten",
+          "vorgabeEinsatz",
+          "vorgabeUebung",
+          "fristen"
+        ],
+        "type": "object",
+        "properties": {
+          "stufe": {
+            "type": "string",
+            "description": "anzeige, sprache, replay, protokoll, freitexte, teilnahmen, fotos oder aufzeichnung."
+          },
+          "endgueltig": {
+            "type": "boolean",
+            "description": "Nicht umkehrbar (alle ausser «anzeige»)."
+          },
+          "angeboten": {
+            "type": "boolean",
+            "description": "Von Hand und automatisch anwendbar."
+          },
+          "vorgabeEinsatz": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Vorgegebene Frist bei Einsätzen in Tagen (LO-10).",
+            "format": "int32"
+          },
+          "vorgabeUebung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Vorgegebene Frist bei Übungen in Tagen (LO-10).",
+            "format": "int32"
+          },
+          "fristen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypfristDto"
+            },
+            "description": "Eigene Fristen je Einsatztyp; fehlt ein Typ, gilt die Vorgabe."
+          }
+        },
+        "description": "Eine Stufe der Anonymisierung mit ihrer Einstellung."
+      },
+      "AnonymisierungsstufeSpeichernDto": {
+        "required": [
+          "stufe",
+          "angeboten",
+          "fristen"
+        ],
+        "type": "object",
+        "properties": {
+          "stufe": {
+            "type": "string",
+            "description": "Stufe."
+          },
+          "angeboten": {
+            "type": "boolean",
+            "description": "Angeboten."
+          },
+          "fristen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypfristDto"
+            },
+            "description": "Eigene Fristen je Einsatztyp; fehlende Typen nutzen die Vorgabe."
+          }
+        },
+        "description": "Einstellung einer Stufe speichern."
+      },
+      "AnonymisierungstypDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe",
+          "aktiv",
+          "sicherung"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe als #rrggbb."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "sicherung": {
+            "type": "boolean",
+            "description": "Einsätze vor dem Anonymisieren sichern (LO-23)."
+          }
+        },
+        "description": "Einsatztyp in der Einstellung der Anonymisierung."
+      },
       "AnzahlDto": {
         "required": [
           "name",
@@ -27464,6 +28166,23 @@
         },
         "description": "Anzahl je Bezeichnung."
       },
+      "AnzeigeAufhebenDto": {
+        "required": [
+          "einsaetze"
+        ],
+        "type": "object",
+        "properties": {
+          "einsaetze": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsätze, höchstens 1000."
+          }
+        },
+        "description": "Anonymisierte Anzeige aufheben (LO-08)."
+      },
       "ApplogDto": {
         "required": [
           "eintraege",
@@ -27484,6 +28203,46 @@
           }
         },
         "description": "Seite des Applikationslogs."
+      },
+      "Aufbewahrungsfrist": {
+        "required": [
+          "typname",
+          "stufe",
+          "tageEinsatz",
+          "tageUebung"
+        ],
+        "type": "object",
+        "properties": {
+          "typname": {
+            "type": "string",
+            "description": "Einsatztyp."
+          },
+          "stufe": {
+            "type": "string",
+            "description": "Stufe der Anonymisierung."
+          },
+          "tageEinsatz": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Tage nach dem Ende bei Einsätzen; `null` = nie automatisch.",
+            "format": "int32"
+          },
+          "tageUebung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Tage nach dem Ende bei Übungen; `null` = nie automatisch.",
+            "format": "int32"
+          }
+        },
+        "description": "Aufbewahrungsfrist bis zu einer Stufe der Anonymisierung (RC-04)."
       },
       "AufgebotGruppeDto": {
         "required": [
@@ -38406,7 +39165,8 @@
         "required": [
           "angaben",
           "quellen",
-          "geaendert"
+          "geaendert",
+          "fristen"
         ],
         "type": "object",
         "properties": {
@@ -38428,6 +39188,13 @@
             ],
             "description": "Letzte Änderung der Angaben.",
             "format": "date-time"
+          },
+          "fristen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Aufbewahrungsfrist"
+            },
+            "description": "Fristen der automatischen Anonymisierung je aktivem Einsatztyp (RC-04)."
           }
         },
         "description": "Inhalt der Seite «Impressum, Lizenzen &amp; Datenschutz» einer Organisation (RC-01 bis RC-04)."
@@ -40455,6 +41222,42 @@
           }
         },
         "description": "Einstellungen des Totmanns (TM-07)."
+      },
+      "TypfristDto": {
+        "required": [
+          "typId",
+          "einsatz",
+          "uebung"
+        ],
+        "type": "object",
+        "properties": {
+          "typId": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "einsatz": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Tage nach dem Ende bei Einsätzen; leer = nie automatisch.",
+            "format": "int32"
+          },
+          "uebung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Tage nach dem Ende bei Übungen; leer = nie automatisch.",
+            "format": "int32"
+          }
+        },
+        "description": "Eigene Frist einer Stufe für einen Einsatztyp (LO-07, LO-10)."
       },
       "TypKartenDto": {
         "required": [

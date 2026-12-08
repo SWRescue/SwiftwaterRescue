@@ -70,6 +70,27 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
     public Task<DateTimeOffset?> LetzterSpurpunktAsync(Guid einsatzId, string bezug, CancellationToken ct) =>
         db.Spurpunkte.Where(p => p.EinsatzId == einsatzId && p.Bezug == bezug).MaxAsync(p => (DateTimeOffset?)p.Zeit, ct);
 
+    public Task<Anonymisierungseinstellung?> AnonymisierungAsync(CancellationToken ct) =>
+        db.Anonymisierungseinstellungen.FirstOrDefaultAsync(ct);
+
+    public void Hinzufuegen(Anonymisierungseinstellung einstellung) => db.Anonymisierungseinstellungen.Add(einstellung);
+
+    public async Task<IReadOnlyList<Lesestand>> LesestaendeAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Lesestaende.Where(l => l.EinsatzId == einsatzId).ToListAsync(ct);
+
+    public async Task PersonenspurErsetzenAsync(Guid einsatzId, string alt, string? neu, CancellationToken ct)
+    {
+        var punkte = db.Spurpunkte.Where(p => p.EinsatzId == einsatzId && p.Art == Spurart.Person && p.Bezug == alt);
+        if (neu is null)
+        {
+            await punkte.ExecuteDeleteAsync(ct);
+        }
+        else
+        {
+            await punkte.ExecuteUpdateAsync(u => u.SetProperty(p => p.Bezug, neu), ct);
+        }
+    }
+
     public async Task AufzeichnungLoeschenAsync(Guid einsatzId, CancellationToken ct)
     {
         await db.Spurpunkte.Where(p => p.EinsatzId == einsatzId).ExecuteDeleteAsync(ct);

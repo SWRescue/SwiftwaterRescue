@@ -110,4 +110,7 @@ public sealed class Spurpunkt : Entity<long>, IMandantGebunden
             Laenge = laenge,
         };
     }
+
+    /// <summary>Bezug durch ein Pseudonym ersetzen (Stufe «Replay pseudonymisieren»).</summary>
+    public void BezugErsetzen(string bezug) => Bezug = bezug;
 }

@@ -15,7 +15,11 @@ public sealed record Exportteil(IReadOnlyList<Exporttabelle> Tabellen, IReadOnly
 /// <summary>Umfang eines Exports.</summary>
 /// <param name="Person">Konto der betroffenen Person für den Auszug; <c>null</c> für den Export der ganzen Organisation.</param>
 /// <param name="Dateien">Binärdaten (Sprachaufnahmen, Fotos, Dokumente) als Dateien mitliefern.</param>
-public sealed record Exportumfang(Guid? Person, bool Dateien);
+/// <param name="Einsatz">Nur die Daten dieses Einsatzes (Sicherung vor dem Anonymisieren, LO-23); Konten kommen ganz mit.</param>
+public sealed record Exportumfang(Guid? Person, bool Dateien, Guid? Einsatz = null);
+
+/// <summary>Tabelle, die nie in Auszug oder Export kommt (z. B. die Einsatzsicherungen, LO-23).</summary>
+public interface INichtExportiert;
 
 /// <summary>
 /// Liefert die Daten eines Moduls im aktuellen Mandanten, ohne Passwörter, Schlüssel und Zugangstoken (RC-07, RC-08).

@@ -111,4 +111,20 @@ public sealed class Teilnahme : Entity<Guid>, IMandantGebunden
         StandortManuell = breite is not null && manuell;
         return Result.Erfolg();
     }
+
+    /// <summary>Letzten Standort entfernen (Stufe «Replay pseudonymisieren»).</summary>
+    public void StandortEntfernen()
+    {
+        Breite = null;
+        Laenge = null;
+        Genauigkeit = null;
+        StandortZeit = null;
+    }
+
+    /// <summary>Teilnahme vom Konto lösen (Stufe «Teilnahmen vom Konto lösen», LO-07).</summary>
+    public void VomKontoLoesen(Guid pseudonym)
+    {
+        KontoId = pseudonym;
+        StandortEntfernen();
+    }
 }
