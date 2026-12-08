@@ -6,7 +6,7 @@ using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Planungen.Infrastructure.Persistenz;
 
-/// <summary>Planungen und Anmeldungen; Daten des Mandanten, Schema «planungen».</summary>
+/// <summary>Planungen, Anmeldungen und Übungselemente; Daten des Mandanten, Schema «planungen».</summary>
 public sealed class PlanungenDbContext(DbContextOptions<PlanungenDbContext> options, IMandantKontext mandantKontext)
     : MandantDbContext(options, mandantKontext)
 {
@@ -15,6 +15,8 @@ public sealed class PlanungenDbContext(DbContextOptions<PlanungenDbContext> opti
     public DbSet<Planung> Planungen => Set<Planung>();
 
     public DbSet<Anmeldung> Anmeldungen => Set<Anmeldung>();
+
+    public DbSet<Uebungselement> Elemente => Set<Uebungselement>();
 }
 
 internal sealed class PlanungKonfiguration : IEntityTypeConfiguration<Planung>
@@ -45,6 +47,27 @@ internal sealed class AnmeldungKonfiguration : IEntityTypeConfiguration<Anmeldun
         b.Property(x => x.Bemerkung).HasMaxLength(Anmeldung.BemerkungMax);
         b.HasIndex(x => new { x.TenantId, x.PlanungId, x.KontoId }).IsUnique();
         b.HasIndex(x => new { x.TenantId, x.KontoId });
+        b.HasOne<Planung>().WithMany().HasForeignKey(x => x.PlanungId).OnDelete(DeleteBehavior.Cascade);
+    }
+}
+
+internal sealed class UebungselementKonfiguration : IEntityTypeConfiguration<Uebungselement>
+{
+    public void Configure(EntityTypeBuilder<Uebungselement> b)
+    {
+        b.ToTable("Elemente");
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.Art).HasConversion<string>().HasMaxLength(20);
+        b.Property(x => x.Meldung).HasMaxLength(Uebungselement.MeldungMax);
+        b.Property(x => x.Name).HasMaxLength(Uebungselement.NameMax);
+        b.Property(x => x.Beschreibung).HasMaxLength(Uebungselement.BeschreibungMax);
+        b.Property(x => x.Kuerzel).HasMaxLength(Uebungselement.KuerzelMax);
+        b.Property(x => x.Farbe).HasMaxLength(7);
+
+        // Gleichzeitige Freigaben (von Hand und automatisch): nur eine gewinnt.
+        b.Property(x => x.Freigegeben).IsConcurrencyToken();
+        b.Ignore(x => x.IstFreigegeben);
+        b.HasIndex(x => new { x.TenantId, x.PlanungId });
         b.HasOne<Planung>().WithMany().HasForeignKey(x => x.PlanungId).OnDelete(DeleteBehavior.Cascade);
     }
 }

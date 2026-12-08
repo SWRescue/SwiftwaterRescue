@@ -78,6 +78,9 @@ import { Fotos } from '../dokumente/fotos';
 import { fotosAbfragen } from '../../core/api/generiert/fn/dokumente/fotos-abfragen';
 import { FotoDto } from '../../core/api/generiert/models/foto-dto';
 import { ChecklistenFenster } from '../checklisten/checklisten-fenster';
+import { UebungFenster } from '../planungen/uebung-fenster';
+import { ARTEN, elementOrt, elementTitel } from '../planungen/uebungselemente';
+import { uebungsstandAbfragen } from '../../core/api/generiert/fn/planungen/uebungsstand-abfragen';
 import { Einsatz } from './einsatz';
 
 type Fenster =
@@ -95,7 +98,8 @@ type Fenster =
   | 'funk'
   | 'fotos'
   | 'dokumente'
-  | 'checklisten';
+  | 'checklisten'
+  | 'uebung';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -176,6 +180,7 @@ const merken = (k: string, v: string) => {
     Funk,
     Fotos,
     ChecklistenFenster,
+    UebungFenster,
     ExterneDokumente,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
@@ -304,6 +309,11 @@ const merken = (k: string, v: string) => {
                 @if (an('photos') && (teilnehmend() || leitung() || fotos.value()?.fotos?.length)) {
                   <button data-test="fotos-fenster" (click)="fenster.set('fotos')">
                     {{ t('fotos.titel') }}
+                  </button>
+                }
+                @if (uebung.value()?.leitung) {
+                  <button data-test="uebung-fenster" (click)="fenster.set('uebung')">
+                    {{ t('uebung.titel') }}
                   </button>
                 }
                 @if (an('check') && teilnehmend()) {
@@ -519,6 +529,11 @@ const merken = (k: string, v: string) => {
             }
             @case ('checklisten') {
               <sw-checklisten-fenster [einsatzId]="id()" />
+            }
+            @case ('uebung') {
+              @if (uebung.value(); as u) {
+                <sw-uebung-fenster [einsatzId]="id()" [stand]="u" (geaendert)="uebungNeu()" />
+              }
             }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
@@ -920,6 +935,14 @@ export class Lagekarte {
     loader: ({ params }) => this.api.invoke(fotosAbfragen, params),
   });
   protected readonly fotoGewaehlt = signal<string | null>(null);
+  /** Übung aus einer Planung: Abfrage gibt fällige Elemente frei, die Elemente sieht nur die Übungsleitung (UE-03). */
+  protected readonly uebung = resource({
+    params: () => {
+      const p = this.params();
+      return p ? { mandant: p.mandant, einsatzId: p.id } : undefined;
+    },
+    loader: ({ params }) => this.api.invoke(uebungsstandAbfragen, params),
+  });
   /** Helikopter in der Relevanzzone (HE-01 bis HE-04). */
   protected readonly heli = resource({
     params: () =>
@@ -1047,6 +1070,7 @@ export class Lagekarte {
         if (this.an('photos')) {
           this.fotos.reload();
         }
+        this.uebung.reload();
       },
       () => this.id(),
     );
@@ -1055,6 +1079,7 @@ export class Lagekarte {
       this.jetzt.set(Math.floor(Date.now() / 1000));
       if (document.visibilityState === 'visible') {
         this.lage.reload();
+        this.uebung.reload();
       }
     }, 15_000);
     // Helikopter im eingestellten Intervall, Messwerte alle 5 Minuten (der Server hält sie zwischen)
@@ -1091,6 +1116,7 @@ export class Lagekarte {
     effect(() => this.pegelZeichnen());
     effect(() => this.heliZeichnen());
     effect(() => this.fotosZeichnen());
+    effect(() => this.uebungZeichnen());
     effect(() => this.einpassen());
   }
 
@@ -1119,10 +1145,10 @@ export class Lagekarte {
     }).setView([46.8, 8.2], 8);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(m);
-    for (const e of [...EBENEN, 'pls']) {
+    for (const e of [...EBENEN, 'pls', 'uebung']) {
       const g = L.layerGroup();
       this.ebenenGruppen.set(e, g);
-      if (e === 'pls' || this.sichtbar().has(e as Ebene)) {
+      if (e === 'pls' || e === 'uebung' || this.sichtbar().has(e as Ebene)) {
         g.addTo(m);
       }
     }
@@ -1650,6 +1676,57 @@ export class Lagekarte {
       });
       z.addLayer(mk);
     }
+  }
+
+  /**
+   * Vorschau der Übungselemente für die Übungsleitung (UE-02): Farbe je Art, Sichtungen gestrichelt zu ihrem
+   * Rettling, freigegebene blass.
+   */
+  private uebungZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('uebung');
+    z.clearLayers();
+    const u = this.uebung.value();
+    if (!u?.leitung) {
+      return;
+    }
+    const t = (k: string) => this.text(k);
+    for (const e of u.elemente) {
+      const ort = elementOrt(e, u.elemente);
+      if (!ort) {
+        continue;
+      }
+      const art = ARTEN[e.daten.art as keyof typeof ARTEN] ?? { symbol: '?', farbe: '#666' };
+      const mk = this.textMarker(ort, art.symbol, art.farbe, elementTitel(e, u.elemente, t));
+      mk.setOpacity(e.freigegeben ? 0.4 : 0.9);
+      mk.on('click', (ev) => {
+        L.DomEvent.stopPropagation(ev);
+        this.fenster.set('uebung');
+      });
+      z.addLayer(mk);
+      const bezug = e.daten.art === 'sichtung' && e.daten.bezugId;
+      const ziel = bezug ? u.elemente.find((x) => x.id === bezug) : undefined;
+      const zielOrt = ziel ? elementOrt(ziel, u.elemente) : null;
+      if (zielOrt) {
+        z.addLayer(
+          L.polyline([ort, zielOrt], {
+            color: art.farbe,
+            weight: 2,
+            dashArray: '6 6',
+            opacity: e.freigegeben ? 0.3 : 0.8,
+          }),
+        );
+      }
+    }
+  }
+
+  protected uebungNeu(): void {
+    this.uebung.reload();
+    this.lage.reload();
+    this.bild.reload();
   }
 
   protected fotoZeigen(f: FotoDto): void {

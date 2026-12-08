@@ -426,4 +426,10 @@ public interface IEinsatzorte
 
     /// <summary>PLS ohne Person setzen, z. B. aus den Koordinaten eines E-Mail-Alarms (EM-05); im Log «System».</summary>
     Task<Result> SystemPlsAsync(Guid einsatzId, DateTimeOffset alarmzeit, double breite, double laenge, CancellationToken ct);
+
+    /// <summary>
+    /// PLS aus einem Übungselement (UE-02): des Einsatzes (<paramref name="rettlingNummer"/> leer) oder eines Rettlings,
+    /// mit Zeitpunkt; <paramref name="akteur"/> leer = automatische Freigabe, im Log «System».
+    /// </summary>
+    Task<Result> UebungsPlsAsync(Guid einsatzId, Guid? rettlingId, int? rettlingNummer, double breite, double laenge, DateTimeOffset plsZeit, Guid? akteur, CancellationToken ct);
 }

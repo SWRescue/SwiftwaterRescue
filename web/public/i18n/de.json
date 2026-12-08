@@ -636,7 +636,22 @@
       "person": "Eine gewählte Person ist kein aktives Mitglied.",
       "anmeldung_geschlossen": "Die Anmeldung ist geschlossen.",
       "anmeldung_nicht_erlaubt": "Für diese Übung können sich nur bestimmte Einsatzgruppen anmelden.",
-      "niemand": "Es ist niemand aufgeboten oder angemeldet."
+      "niemand": "Es ist niemand aufgeboten oder angemeldet.",
+      "element_art": "Unbekannte Art des Übungselements.",
+      "element_bezug": "Das gewählte Bezugselement passt nicht.",
+      "element_farbe": "Farbe im Format #rrggbb.",
+      "element_freigegeben": "Freigegebene Elemente sind gesperrt.",
+      "element_minuten": "Minuten: 0 bis 1440.",
+      "element_name": "Name: höchstens 100 Zeichen (bei externen Einsatzkräften Pflicht), Kürzel höchstens 6.",
+      "element_nicht_gefunden": "Dieses Übungselement gibt es nicht.",
+      "element_ort": "Bitte einen gültigen Standort angeben.",
+      "element_referenziert": "Ein anderes Element bezieht sich auf dieses Element.",
+      "element_text": "Meldung und Beschreibung: höchstens 500 Zeichen.",
+      "element_zeit": "Der PLS-Zeitpunkt liegt nicht in der Zukunft und höchstens 24 Stunden zurück.",
+      "bezug_offen": "Zuerst das Element freigeben, auf das sich dieses bezieht.",
+      "keine_uebungsleitung": "Nur die Übungsleitung kann Elemente freigeben.",
+      "rettling_weg": "Der Rettling dieser Sichtung ist nicht mehr im Einsatz.",
+      "zu_viele_elemente": "Höchstens 100 Elemente je Planung."
     }
   },
   "recht": {
@@ -2110,5 +2125,42 @@
     "nicht_teilnehmen": "Nehme nicht teil",
     "zurueckziehen": "Antwort zurückziehen",
     "anmeldung_geschlossen": "Die Anmeldung ist geschlossen."
+  },
+  "uebung": {
+    "titel": "Übung",
+    "start": "Start {{zeit}}",
+    "freigegeben": "Freigegeben {{zeit}}",
+    "automatisch": "Automatisch nach {{n}} Min.",
+    "von_hand": "Von Hand",
+    "pls_vor": "PLS vor (Min.)",
+    "freigeben": "Freigeben",
+    "keine": "Keine Übungselemente.",
+    "freigegeben_ok": "Freigegeben.",
+    "elemente": "Elemente",
+    "neues_element": "Neues Element",
+    "art_feld": "Art",
+    "bezug_rettling": "Rettling",
+    "bezug_extern": "Externe Einsatzkraft",
+    "neuer_rettling": "Neuer Rettling",
+    "ort": "Standort (Breite, Länge)",
+    "ort_hinweis": "Zum Beispiel 47.3769, 8.5417 (aus einem Kartendienst kopiert).",
+    "vorlauf": "PLS-Zeitpunkt (Minuten vor der Freigabe)",
+    "vorlauf_hinweis": "Leer = bei der Freigabe angeben.",
+    "name": "Name",
+    "beschreibung": "Beschreibung",
+    "kuerzel": "Kürzel",
+    "farbe": "Farbe",
+    "spezialrolle": "Spezialrolle",
+    "vorlage": "Vorlage",
+    "meldung": "Meldung an alle bei der Freigabe",
+    "automatisch_feld": "Automatische Freigabe (Minuten nach dem Start)",
+    "automatisch_hinweis": "Leer = nur von Hand durch die Übungsleitung.",
+    "art": {
+      "pls": "PLS",
+      "rettling": "Rettling",
+      "sichtung": "Sichtung",
+      "extern": "Externe Einsatzkraft",
+      "extern_weg": "Externe entfernen"
+    }
   }
 }

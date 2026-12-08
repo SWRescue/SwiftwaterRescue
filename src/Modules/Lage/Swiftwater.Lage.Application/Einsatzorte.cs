@@ -64,4 +64,41 @@ internal sealed class Einsatzorte(ILageSpeicher speicher, IEinsatzZugriff einsae
         await einsaetze.GeaendertAsync(einsatzId, ct);
         return Result.Erfolg();
     }
+
+    public async Task<Result> UebungsPlsAsync(Guid einsatzId, Guid? rettlingId, int? rettlingNummer, double breite, double laenge, DateTimeOffset plsZeit, Guid? akteur, CancellationToken ct)
+    {
+        var lage = await speicher.LageAsync(einsatzId, ct);
+        var neu = lage is null || (rettlingId is null && lage.PlsBreite is null);
+        if (lage is null)
+        {
+            lage = Einsatzlage.Neu(einsatzId);
+            speicher.Hinzufuegen(lage);
+        }
+
+        var jetzt = zeit.GetUtcNow();
+        var zeitpunkt = plsZeit > jetzt ? jetzt : plsZeit;
+        var r = rettlingId is { } rid
+            ? lage.RettlingPlsSetzen(rid, breite, laenge, zeitpunkt, zeitpunkt, jetzt)
+            : lage.PlsSetzen(breite, laenge, zeitpunkt, DateTimeOffset.MinValue, jetzt);
+        if (!r.IstErfolg)
+        {
+            return r;
+        }
+
+        await speicher.SpeichernAsync(ct);
+        var daten = new Dictionary<string, string>
+        {
+            ["breite"] = Abbildung.Zahl(Geometrie.Runden(breite)),
+            ["laenge"] = Abbildung.Zahl(Geometrie.Runden(laenge)),
+            ["zeit"] = Abbildung.Zeit(zeitpunkt),
+        };
+        if (rettlingNummer is { } n)
+        {
+            daten["nummer"] = n.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        }
+
+        await einsaetze.LoggenAsync(einsatzId, akteur, rettlingId is not null ? "rettling_pls" : neu ? "pls" : "pls_geaendert", daten, ct);
+        await einsaetze.GeaendertAsync(einsatzId, ct);
+        return Result.Erfolg();
+    }
 }

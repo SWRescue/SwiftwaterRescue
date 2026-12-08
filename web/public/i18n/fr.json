@@ -636,7 +636,22 @@
       "person": "Une personne choisie n’est pas membre active.",
       "anmeldung_geschlossen": "Les inscriptions sont closes.",
       "anmeldung_nicht_erlaubt": "Seuls certains groupes peuvent s’inscrire à cet exercice.",
-      "niemand": "Personne n’est mobilisé ni inscrit."
+      "niemand": "Personne n’est mobilisé ni inscrit.",
+      "element_art": "Type d’élément d’exercice inconnu.",
+      "element_bezug": "L’élément de référence choisi ne convient pas.",
+      "element_farbe": "Couleur au format #rrggbb.",
+      "element_freigegeben": "Les éléments déclenchés sont verrouillés.",
+      "element_minuten": "Minutes : 0 à 1440.",
+      "element_name": "Nom : 100 caractères au plus (obligatoire pour les intervenants externes), abréviation 6 au plus.",
+      "element_nicht_gefunden": "Cet élément d’exercice n’existe pas.",
+      "element_ort": "Veuillez indiquer une position valable.",
+      "element_referenziert": "Un autre élément se réfère à cet élément.",
+      "element_text": "Message et description : 500 caractères au plus.",
+      "element_zeit": "L’heure du DPC ne doit pas être dans le futur ni dater de plus de 24 heures.",
+      "bezug_offen": "Déclenchez d’abord l’élément auquel celui-ci se réfère.",
+      "keine_uebungsleitung": "Seule la direction d’exercice peut déclencher des éléments.",
+      "rettling_weg": "La personne à secourir de cette observation n’est plus dans l’intervention.",
+      "zu_viele_elemente": "100 éléments au plus par planification."
     }
   },
   "recht": {
@@ -2110,5 +2125,42 @@
     "nicht_teilnehmen": "Je ne participe pas",
     "zurueckziehen": "Retirer la réponse",
     "anmeldung_geschlossen": "Les inscriptions sont closes."
+  },
+  "uebung": {
+    "titel": "Exercice",
+    "start": "Début {{zeit}}",
+    "freigegeben": "Déclenché {{zeit}}",
+    "automatisch": "Automatiquement après {{n}} min",
+    "von_hand": "Manuel",
+    "pls_vor": "DPC avant (min)",
+    "freigeben": "Déclencher",
+    "keine": "Aucun élément d’exercice.",
+    "freigegeben_ok": "Déclenché.",
+    "elemente": "Éléments",
+    "neues_element": "Nouvel élément",
+    "art_feld": "Type",
+    "bezug_rettling": "Personne à secourir",
+    "bezug_extern": "Intervenant externe",
+    "neuer_rettling": "Nouvelle personne à secourir",
+    "ort": "Position (latitude, longitude)",
+    "ort_hinweis": "Par exemple 47.3769, 8.5417 (copié d’un service de cartes).",
+    "vorlauf": "Heure du DPC (minutes avant le déclenchement)",
+    "vorlauf_hinweis": "Vide = à indiquer au déclenchement.",
+    "name": "Nom",
+    "beschreibung": "Description",
+    "kuerzel": "Abréviation",
+    "farbe": "Couleur",
+    "spezialrolle": "Rôle spécial",
+    "vorlage": "Modèle",
+    "meldung": "Message à tous au déclenchement",
+    "automatisch_feld": "Déclenchement automatique (minutes après le début)",
+    "automatisch_hinweis": "Vide = seulement à la main par la direction d’exercice.",
+    "art": {
+      "pls": "DPC",
+      "rettling": "Personne à secourir",
+      "sichtung": "Observation",
+      "extern": "Intervenant externe",
+      "extern_weg": "Retirer l’externe"
+    }
   }
 }

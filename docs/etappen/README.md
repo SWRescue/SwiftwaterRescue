@@ -12,7 +12,7 @@ Reihenfolge aus dem Konzept zu Issue #315 (`FACHGEBIETE.md`, Abschnitt «Reihenf
 | 5 | **Lage und Geodaten**: Karte, Markierungen, PLS, Suchgebiet, Flussdistanz, abgesuchte Strecken; Start **Flutter-Umstellung** ([Details](etappe-5.md)) | Einsatz mit Karte im Web und in der App | umgesetzt, Abnahme offen |
 | 6 | **Sicherheit**, **Mittel**, **Umwelt**: SOS, Totmann, Wasserzeit, Helikopter, Pegel ([Details](etappe-6.md)) | Einsatzkräfte geschützt, Messwerte und Helikopter auf der Karte | umgesetzt, Abnahme offen |
 | 7 | **Kommunikation** komplett: E-Mail-Alarm, Funk und Konferenz, Gäste, Erreichbarkeit ([Details](etappe-7.md)) | Alarmierung per E-Mail, Funk | umgesetzt, Abnahme offen |
-| 8 | **Vorbereitung** und **Dokumente** ([Details](etappe-8.md)) | Konzepte, Checklisten, Übungen, Ablage, Fotos | 8a umgesetzt (Dokumente, Fotos), 8b Checklisten und Übungen umgesetzt, Übungselemente und Einsatzkonzepte offen |
+| 8 | **Vorbereitung** und **Dokumente** ([Details](etappe-8.md)) | Konzepte, Checklisten, Übungen, Ablage, Fotos | 8a umgesetzt (Dokumente, Fotos), 8b Checklisten, Übungen und Übungselemente umgesetzt, Einsatzkonzepte offen |
 | 9 | **Auswertung** und **Datenschutz** | Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge | offen |
 | 10 | **Foederation**, **Assistent**, **Oeffentlich** (inkl. Demo-Mandant) | Partner, KI, öffentliche Ansicht | offen |
 | 11 | **Parität und Umschaltung**: Paritätsliste schliessen, Lasttest, Migration aller Organisationen, App-Version mit neuer Server-Adresse | Umschaltung | offen |

@@ -253,4 +253,7 @@ public sealed class Einsatzkonfiguration(IKonfigurationSpeicher speicher, IRolle
 
     public async Task<VorlageExterneDto?> VorlageAsync(Guid id, CancellationToken ct) =>
         (await speicher.VorlagenAsync(ct)).FirstOrDefault(v => v.Id == id)?.AlsDto();
+
+    public async Task<IReadOnlyList<VorlageExterneDto>> VorlagenAsync(CancellationToken ct) =>
+        [.. (await speicher.VorlagenAsync(ct)).Select(v => v.AlsDto())];
 }

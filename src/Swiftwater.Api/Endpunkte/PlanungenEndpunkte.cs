@@ -49,6 +49,36 @@ internal static class PlanungenEndpunkte
                 (await h.Handle(new PlanungLoeschenBefehl(id), ct)).AlsAntwort()),
             "PlanungLoeschen", "Planung löschen; nicht während der Einsatz läuft.");
 
+        Doku<IReadOnlyList<UebungselementDto>>(v.MapGet("/{id:guid}/elemente", async (Guid id, IHandler<UebungselementeAbfrage, IReadOnlyList<UebungselementDto>> h, CancellationToken ct) =>
+                (await h.Handle(new UebungselementeAbfrage(id), ct)).AlsAntwort()),
+            "UebungselementeAbfragen", "Übungselemente einer Planung (UE-02).");
+
+        Doku<UebungselementDto>(v.MapPost("/{id:guid}/elemente", async (Guid id, UebungselementAnfrage daten, IHandler<UebungselementNeuBefehl, UebungselementDto> h, CancellationToken ct) =>
+                (await h.Handle(new UebungselementNeuBefehl(id, daten), ct)).AlsAntwort()),
+            "UebungselementAnlegen", "Übungselement anlegen: PLS, Rettling, Sichtung, externe Einsatzkraft oder deren Entfernen (UE-02, UE-03).");
+
+        Doku<UebungselementDto>(v.MapPut("/{id:guid}/elemente/{elementId:guid}", async (Guid id, Guid elementId, UebungselementAnfrage daten, IHandler<UebungselementAendernBefehl, UebungselementDto> h, CancellationToken ct) =>
+                (await h.Handle(new UebungselementAendernBefehl(id, elementId, daten), ct)).AlsAntwort()),
+            "UebungselementAendern", "Übungselement ändern; freigegebene sind gesperrt, die Art bleibt bei Bezügen.");
+
+        Doku<Erledigt>(v.MapDelete("/{id:guid}/elemente/{elementId:guid}", async (Guid id, Guid elementId, IHandler<UebungselementLoeschenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new UebungselementLoeschenBefehl(id, elementId), ct)).AlsAntwort()),
+            "UebungselementLoeschen", "Übungselement löschen; nicht freigegeben und ohne Bezüge anderer Elemente.");
+
+        // ---------- Übung im Einsatz ----------
+        var u = mandant.MapGroup("/einsaetze/{einsatzId:guid}/uebung").WithTags("Planungen")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .RequireAuthorization(Policies.Mitglied);
+
+        Doku<UebungsstandDto>(u.MapGet(string.Empty, async (Guid einsatzId, HttpContext http, IHandler<UebungsstandAbfrage, UebungsstandDto> h, CancellationToken ct) =>
+                (await h.Handle(new UebungsstandAbfrage(Akteur(http), einsatzId), ct)).AlsAntwort()),
+            "UebungsstandAbfragen", "Übung im Einsatz; gibt fällige Elemente automatisch frei, die Elemente sieht nur die Übungsleitung (UE-02, UE-03).");
+
+        Doku<UebungselementDto>(u.MapPost("/elemente/{elementId:guid}/freigabe", async (Guid einsatzId, Guid elementId, ElementfreigabeAnfrage daten, HttpContext http, IHandler<ElementFreigebenBefehl, UebungselementDto> h, CancellationToken ct) =>
+                (await h.Handle(new ElementFreigebenBefehl(Akteur(http), einsatzId, elementId, daten), ct)).AlsAntwort()),
+            "UebungselementFreigeben", "Element als Übungsleitung freigeben; die Meldung geht als Nachricht an alle (UE-03).");
+
         // ---------- Mitglieder ----------
         var m = mandant.MapGroup("/planungen").WithTags("Planungen")
             .ProducesProblem(StatusCodes.Status401Unauthorized)

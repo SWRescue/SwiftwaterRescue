@@ -17,4 +17,7 @@ public interface IEinsatzkonfiguration
 
     /// <summary>Vorlage für Externe oder null.</summary>
     Task<VorlageExterneDto?> VorlageAsync(Guid id, CancellationToken ct);
+
+    /// <summary>Alle Vorlagen für Externe (aktive und deaktivierte).</summary>
+    Task<IReadOnlyList<VorlageExterneDto>> VorlagenAsync(CancellationToken ct);
 }
