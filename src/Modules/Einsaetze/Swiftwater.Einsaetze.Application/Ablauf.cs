@@ -457,7 +457,7 @@ public sealed class BeendenHandler(EinsatzDienst dienst) : IHandler<BeendenBefeh
 /// <summary>Eigenen Standort setzen (EK-01); geteilt nur, wenn die Einrückoption es vorsieht oder von Hand gesetzt.</summary>
 public sealed record StandortBefehl(Guid Akteur, StandortAnfrage Daten);
 
-public sealed class StandortHandler(EinsatzDienst dienst) : IHandler<StandortBefehl, Erledigt>
+public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortEmpfaenger> empfaenger) : IHandler<StandortBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(StandortBefehl anfrage, CancellationToken ct)
     {
@@ -482,6 +482,19 @@ public sealed class StandortHandler(EinsatzDienst dienst) : IHandler<StandortBef
         }
 
         await dienst.Speicher.SpeichernAsync(ct);
+        if (d is { Breite: { } breite, Laenge: { } laenge } && empfaenger.Any())
+        {
+            // Weitergabe z. B. an die abgesuchten Strecken (SG-20); Funktionen des Typs wie im Einsatz
+            var einsatz = await dienst.Speicher.EinsatzAsync(teilnahme.EinsatzId, ct);
+            var typ = einsatz is null ? null : await dienst.Einsatzkonfiguration.EinsatztypAsync(einsatz.EinsatztypId, ct);
+            var funktionen = konfig.Funktionen.Where(f => typ?.FunktionenAus.Contains(f) != true).ToList();
+            var meldung = new StandortMeldung(teilnahme.EinsatzId, anfrage.Akteur, funktionen, breite, laenge, d.Genauigkeit, d.Manuell, dienst.Jetzt);
+            foreach (var e in empfaenger)
+            {
+                await e.StandortAsync(meldung, ct);
+            }
+        }
+
         return Erledigt.Wert;
     }
 }

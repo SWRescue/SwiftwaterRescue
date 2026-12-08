@@ -186,7 +186,8 @@ public sealed record OptionImEinsatzDto(Guid Id, string Name, bool StandortTeile
 /// <param name="Farbe">Farbe.</param>
 /// <param name="Leitung">Leitungsrechte.</param>
 /// <param name="Aktiv">Wählbar.</param>
-public sealed record RolleImEinsatzDto(Guid Id, string Name, string Farbe, bool Leitung, bool Aktiv);
+/// <param name="Posten">Posten: der Standort beendet das Suchgebiet (SG-08).</param>
+public sealed record RolleImEinsatzDto(Guid Id, string Name, string Farbe, bool Leitung, bool Aktiv, bool Posten);
 
 /// <summary>Ganze Lage eines Einsatzes für die Einsatz-App; Teile ausgeschalteter Funktionen sind leer (FU-02).</summary>
 /// <param name="Einsatz">Kopf.</param>

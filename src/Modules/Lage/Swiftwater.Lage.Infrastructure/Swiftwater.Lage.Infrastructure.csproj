@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Persistenz (Schema «lage») und Registrierung des Moduls -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+    <!-- Nur für «dotnet ef migrations add», nicht in der Auslieferung -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Swiftwater.Infrastructure\Swiftwater.Infrastructure.csproj" />
+    <ProjectReference Include="..\Swiftwater.Lage.Application\Swiftwater.Lage.Application.csproj" />
+  </ItemGroup>
+</Project>

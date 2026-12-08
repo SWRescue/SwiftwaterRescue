@@ -32,6 +32,12 @@ updates:
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major', 'version-update:semver-minor']
 
+  - package-ecosystem: pub
+    directory: /mobile/app
+    schedule: { interval: weekly, day: monday }
+    groups:
+      pub: { patterns: ['*'] }
+
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }

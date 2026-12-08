@@ -1,0 +1,93 @@
+# Native App (Flutter, mobile/app): Prüfung und Builds für Android und iOS (Etappe 5).
+# Ohne Signierung: Android mit dem Debug-Schlüssel, iOS ohne Codesignatur. Signieren und Hochladen in die Stores
+# folgt, sobald die App auf die neue API umgestellt ist (siehe docs/etappen/etappe-5.md); Geheimnisse nie im Repository.
+# iOS braucht einen macOS-Runner, der für öffentliche Repositories ohne Bezahlplan zur Verfügung steht (docs/BETRIEB.md).
+name: Native App
+
+on:
+  push:
+    branches: [main]
+    paths: ['mobile/**', '.github/workflows/mobile.yml']
+  pull_request:
+    paths: ['mobile/**', '.github/workflows/mobile.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: '3.47.9'
+
+defaults:
+  run:
+    working-directory: mobile/app
+
+jobs:
+  pruefen:
+    name: Analyse und Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+
+  android:
+    name: Android (unsigniert)
+    needs: pruefen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: APK bauen (Debug-Schlüssel)
+        run: flutter build apk --release --build-number=${{ github.run_number }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: android-apk
+          path: mobile/app/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  ios:
+    name: iOS (ohne Signierung)
+    needs: pruefen
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: App bauen (ohne Codesignatur)
+        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+      - name: Paket für die Prüfung
+        run: |
+          mkdir -p out/Payload
+          cp -R build/ios/iphoneos/Runner.app out/Payload/
+          (cd out && zip -qr swiftwater-rescue-unsigniert.ipa Payload)
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ios-unsigniert
+          path: mobile/app/out/swiftwater-rescue-unsigniert.ipa
+          if-no-files-found: error
+          retention-days: 14

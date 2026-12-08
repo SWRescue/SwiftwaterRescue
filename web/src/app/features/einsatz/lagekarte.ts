@@ -1,0 +1,1728 @@
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  ElementRef,
+  afterNextRender,
+  computed,
+  effect,
+  inject,
+  input,
+  resource,
+  signal,
+  untracked,
+  viewChild,
+} from '@angular/core';
+import { DatePipe, DecimalPipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
+import * as L from 'leaflet';
+import { Api } from '../../core/api/generiert/api';
+import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
+import { standortUebernehmen } from '../../core/api/generiert/fn/lage-verwaltung/standort-uebernehmen';
+import { objektkachelAbfragen } from '../../core/api/generiert/fn/geodaten/objektkachel-abfragen';
+import { abschnitteMarkieren } from '../../core/api/generiert/fn/lage/abschnitte-markieren';
+import { absucheAbfragen } from '../../core/api/generiert/fn/lage/absuche-abfragen';
+import { festeStandorteAbfragen } from '../../core/api/generiert/fn/lage/feste-standorte-abfragen';
+import { fliessgeschwindigkeitSetzen } from '../../core/api/generiert/fn/lage/fliessgeschwindigkeit-setzen';
+import { flusssperrenSetzen } from '../../core/api/generiert/fn/lage/flusssperren-setzen';
+import { lagebildAbfragen } from '../../core/api/generiert/fn/lage/lagebild-abfragen';
+import { markierungEntfernen } from '../../core/api/generiert/fn/lage/markierung-entfernen';
+import { markierungSetzen } from '../../core/api/generiert/fn/lage/markierung-setzen';
+import { plsEntfernen } from '../../core/api/generiert/fn/lage/pls-entfernen';
+import { plsSetzen } from '../../core/api/generiert/fn/lage/pls-setzen';
+import { rettlingPlsEntfernen } from '../../core/api/generiert/fn/lage/rettling-pls-entfernen';
+import { rettlingPlsSetzen } from '../../core/api/generiert/fn/lage/rettling-pls-setzen';
+import { FesterStandortDto } from '../../core/api/generiert/models/fester-standort-dto';
+import { Lageform } from '../../core/api/generiert/models/lageform';
+import { MarkierungDto } from '../../core/api/generiert/models/markierung-dto';
+import { ObjektDto } from '../../core/api/generiert/models/objekt-dto';
+import { neuLaden } from '../../core/echtzeit/neu-laden';
+import { fehlerSchluessel } from '../../core/fehler';
+import { Aktion } from '../../shared/aktion/aktion';
+import { Meldung } from '../../shared/meldung/meldung';
+import { OrganisationKontext } from '../organisation/organisation-kontext';
+import {
+  Absuchedaten,
+  LL,
+  Suchgebiet,
+  UFER_M,
+  absucheZusammenfassung,
+  abdeckungRechnen,
+  abschnitte,
+  distanz,
+  fangen,
+  flussweg,
+  graph,
+  netzWunsch,
+  strecken,
+  suchgebiet,
+} from '../lage/geo';
+import { Gewaessernetze, schluessel } from '../lage/gewaessernetze';
+import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
+import { posten, quellen, rettlingName, sperren } from '../lage/quellen';
+import { Einsatz } from './einsatz';
+
+type Fenster =
+  | 'menue'
+  | 'ansicht'
+  | 'einsatz'
+  | 'auswahl'
+  | 'pls'
+  | 'fliess'
+  | 'markierung'
+  | 'distanz'
+  | 'gebiet';
+type Modus =
+  | { art: 'pls'; rettlingId: string | null; zeit: string | null }
+  | { art: 'markierung'; punkte: LL[] }
+  | { art: 'distanz'; a: LL | null };
+type Auswahl =
+  | { art: 'markierung'; m: MarkierungDto }
+  | { art: 'standort'; f: FesterStandortDto }
+  | { art: 'objekt'; o: ObjektDto }
+  | { art: 'person'; name: string; p: LL; zeit: string | null }
+  | {
+      art: 'strecke';
+      keys: string[];
+      laenge: number;
+      abgesucht: boolean;
+      zeit: number | null;
+      konto: string | null;
+    };
+type Ebene = 'gebiet' | 'absuche' | 'markierungen' | 'standorte' | 'personen' | 'objekte';
+
+const EBENEN: Ebene[] = ['gebiet', 'absuche', 'markierungen', 'standorte', 'personen', 'objekte'];
+const GEBIET = '#ff4d2e';
+const sek = (iso: string) => Math.floor(Date.parse(iso) / 1000);
+const symbolOk = (s: string | null | undefined) => !!s && /^[a-z0-9-]{1,40}$/.test(s);
+const gemerkt = (k: string, std: string) => {
+  try {
+    return localStorage.getItem(k) ?? std;
+  } catch {
+    return std;
+  }
+};
+const merken = (k: string, v: string) => {
+  try {
+    localStorage.setItem(k, v);
+  } catch {
+    // privater Modus
+  }
+};
+
+/**
+ * Einsatz-App mit Karte im Vollbild (KA-01, ADR 0020): Suchgebiet entlang des Gewässers, PLS, Markierungen, feste Standorte,
+ * Einsatzkräfte, abgesuchte Strecken, Flussdistanz und Objekte am Gewässer. Alle Bedienelemente liegen im Menü ☰ und in
+ * Seitenfenstern; die Einsatzansicht (Annahme, Nachrichten, Rettlinge, Log) ist ein Seitenfenster.
+ */
+@Component({
+  selector: 'sw-lagekarte',
+  imports: [TranslocoDirective, FormsModule, DatePipe, DecimalPipe, RouterLink, Meldung, Einsatz],
+  providers: [Gewaessernetze],
+  template: `
+    <div class="karte" #karte data-test="karte"></div>
+    <ng-container *transloco="let t">
+      <div class="knoepfe">
+        <button
+          class="fab"
+          data-test="menue"
+          [attr.aria-expanded]="fenster() === 'menue'"
+          [attr.aria-label]="t('lage.menue')"
+          (click)="umschalten('menue')"
+        >
+          ☰
+        </button>
+        <button
+          class="fab"
+          [attr.aria-expanded]="fenster() === 'ansicht'"
+          [attr.aria-label]="t('lage.ansicht')"
+          [title]="t('lage.ansicht')"
+          (click)="umschalten('ansicht')"
+        >
+          ▦
+        </button>
+        <button
+          class="fab"
+          data-test="einsatz-fenster"
+          [attr.aria-expanded]="fenster() === 'einsatz'"
+          [title]="t('lage.einsatz')"
+          (click)="umschalten('einsatz')"
+        >
+          {{ t('lage.einsatz') }}
+        </button>
+      </div>
+
+      @if (modus(); as m) {
+        <div class="leiste" role="status" data-test="modus">
+          @switch (m.art) {
+            @case ('pls') {
+              <span>{{ t('lage.pls_tippen') }}</span>
+            }
+            @case ('markierung') {
+              <span>{{
+                t(form === 'Punkt' ? 'lage.punkt_tippen' : 'lage.punkte_tippen', {
+                  n: m.punkte.length,
+                })
+              }}</span>
+              @if (form !== 'Punkt') {
+                <button [disabled]="!m.punkte.length" (click)="punktZurueck()">
+                  {{ t('lage.zurueck') }}
+                </button>
+                <button
+                  class="primaer"
+                  [disabled]="m.punkte.length < (form === 'Linie' ? 2 : 3) || aktion.laeuft()"
+                  (click)="markierungSpeichern(m.punkte)"
+                >
+                  {{ t('lage.fertig') }}
+                </button>
+              }
+            }
+            @case ('distanz') {
+              <span>{{ t(m.a ? 'lage.distanz_b' : 'lage.distanz_a') }}</span>
+            }
+          }
+          <button (click)="modusEnde()">{{ t('allgemein.abbrechen') }}</button>
+        </div>
+      }
+
+      @if (aktion.meldung(); as m) {
+        <div class="meldung-oben">
+          <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'">{{ t(m.text) }}</sw-meldung>
+        </div>
+      }
+
+      @if (gebietText(); as g) {
+        <button class="gebiet-hinweis" data-test="gebiet-hinweis" (click)="fenster.set('gebiet')">
+          {{ g }}
+        </button>
+      }
+
+      @if (fenster() && fenster() !== 'einsatz') {
+        <aside class="fenster" role="dialog" [attr.aria-label]="t('lage.fenster.' + fenster())">
+          <header>
+            <b>{{ t('lage.fenster.' + fenster()) }}</b>
+            <button [attr.aria-label]="t('allgemein.schliessen')" (click)="fenster.set(null)">
+              ✕
+            </button>
+          </header>
+          @switch (fenster()) {
+            @case ('menue') {
+              <nav class="menue" data-test="menueliste">
+                <a routerLink="..">← {{ t('einsatz.titel') }}</a>
+                <button (click)="fenster.set('einsatz')">{{ t('lage.einsatz') }}</button>
+                @if (gebiet()) {
+                  <button (click)="gebietZeigen()">{{ t('lage.gebiet_zeigen') }}</button>
+                }
+                @if (darfPls()) {
+                  <button data-test="pls-fenster" (click)="fenster.set('pls')">
+                    {{ t('lage.pls') }}
+                  </button>
+                }
+                @if (an('area') && teilnehmend()) {
+                  <button (click)="fliessVorbereiten()">{{ t('lage.fliess') }}</button>
+                }
+                @if (an('area') && leitung() && bild.value(); as b) {
+                  <button data-test="sperren" (click)="sperrenUmschalten(!b.flusssperren?.an)">
+                    {{ t(b.flusssperren?.an ? 'lage.sperren_aus' : 'lage.sperren_an') }}
+                  </button>
+                }
+                @if (an('poi') && leitung()) {
+                  <button data-test="markierung-fenster" (click)="fenster.set('markierung')">
+                    {{ t('lage.markierung_neu') }}
+                  </button>
+                }
+                @if (an('rd')) {
+                  <button data-test="distanz" (click)="distanzStarten()">
+                    {{ t('lage.distanz') }}
+                  </button>
+                }
+              </nav>
+            }
+            @case ('ansicht') {
+              <label>
+                {{ t('lage.grundkarte') }}
+                <select [ngModel]="karteGewaehlt()" (ngModelChange)="karteWaehlen($event)">
+                  @for (k of bild.value()?.einstellungen?.karten ?? []; track k.schluessel) {
+                    <option [value]="k.schluessel">{{ k.name }}</option>
+                  }
+                </select>
+              </label>
+              @for (e of ebenen; track e) {
+                <label class="zeile">
+                  <input
+                    type="checkbox"
+                    [checked]="sichtbar().has(e)"
+                    (change)="ebeneUmschalten(e)"
+                  />
+                  {{ t('lage.ebene.' + e) }}
+                </label>
+              }
+              @if (sichtbar().has('objekte') && zoom() < 13) {
+                <p class="hinweis">{{ t('lage.objekte_zoom') }}</p>
+              }
+            }
+            @case ('gebiet') {
+              @for (z of gebietZeilen(); track $index) {
+                <p>{{ z }}</p>
+              }
+              @if (absucheStand(); as a) {
+                <p data-test="absuche-stand">
+                  {{ t('lage.absuche_stand', { p: a.prozent, m: (a.luecke | number: '1.0-0') }) }}
+                </p>
+              }
+              @if (gebiet()) {
+                <button (click)="gebietZeigen()">{{ t('lage.gebiet_zeigen') }}</button>
+              }
+            }
+            @case ('pls') {
+              @if (lage.value(); as l) {
+                <label>
+                  {{ t('lage.pls_fuer') }}
+                  <select [(ngModel)]="plsFuer">
+                    @if (leitung()) {
+                      <option [ngValue]="null">{{ t('lage.pls_einsatz') }}</option>
+                    }
+                    @if (an('res')) {
+                      @for (r of l.rettlinge; track r.id) {
+                        <option [ngValue]="r.id">{{ name(r) }}</option>
+                      }
+                    }
+                  </select>
+                </label>
+                <label>
+                  {{ t('lage.pls_zeit') }}
+                  <input type="datetime-local" [(ngModel)]="plsZeit" />
+                </label>
+                <p class="hinweis">{{ t('lage.pls_zeit_hinweis') }}</p>
+                <div class="zeile">
+                  <button class="primaer" data-test="pls-setzen" (click)="plsStarten()">
+                    {{ t('lage.auf_karte') }}
+                  </button>
+                  @if (plsVorhanden()) {
+                    <button [disabled]="aktion.laeuft()" (click)="plsEntfernen()">
+                      {{ t('lage.pls_entfernen') }}
+                    </button>
+                  }
+                </div>
+              }
+            }
+            @case ('fliess') {
+              <label>
+                {{ t('lage.fliess_kmh') }}
+                <input
+                  type="number"
+                  min="0"
+                  max="54"
+                  step="0.1"
+                  data-test="fliess-kmh"
+                  [(ngModel)]="fliessKmh"
+                />
+              </label>
+              @if (bild.value()?.fliessQuelle; as q) {
+                <p class="hinweis">{{ t('lage.fliess_quelle', { quelle: q }) }}</p>
+              }
+              <button
+                class="primaer"
+                data-test="fliess-speichern"
+                [disabled]="aktion.laeuft() || fliessKmh === null"
+                (click)="fliessSpeichern()"
+              >
+                {{ t('allgemein.speichern') }}
+              </button>
+            }
+            @case ('markierung') {
+              <label>
+                {{ t('lage.form') }}
+                <select [(ngModel)]="form">
+                  <option value="Punkt">{{ t('lage.formen.Punkt') }}</option>
+                  <option value="Linie">{{ t('lage.formen.Linie') }}</option>
+                  <option value="Bereich">{{ t('lage.formen.Bereich') }}</option>
+                </select>
+              </label>
+              <label>
+                {{ t('einsatz.name') }}
+                <input data-test="markierung-name" [(ngModel)]="markierungName" maxlength="80" />
+              </label>
+              @if (form === 'Punkt') {
+                <label>
+                  {{ t('lage.symbol') }}
+                  <select [(ngModel)]="markierungSymbol">
+                    <option [ngValue]="null">{{ t('lage.ohne_symbol') }}</option>
+                    @for (s of bild.value()?.einstellungen?.symbole ?? []; track s.schluessel) {
+                      <option [ngValue]="s.schluessel">{{ s.kategorie }}: {{ s.name }}</option>
+                    }
+                  </select>
+                </label>
+              }
+              <label>
+                {{ t('lage.farbe') }}
+                <input type="color" [(ngModel)]="markierungFarbe" />
+              </label>
+              <button
+                class="primaer"
+                data-test="markierung-setzen"
+                [disabled]="!markierungName.trim() && !markierungSymbol"
+                (click)="markierungStarten()"
+              >
+                {{ t('lage.auf_karte') }}
+              </button>
+            }
+            @case ('distanz') {
+              @if (distanzErgebnis(); as d) {
+                <p>{{ t('lage.luftlinie', { m: (d.luft | number: '1.0-0') }) }}</p>
+                @if (d.fluss !== null) {
+                  <p data-test="flussdistanz">
+                    {{
+                      t(d.abwaerts ? 'lage.entlang_ab' : 'lage.entlang_auf', {
+                        km: (d.fluss / 1000 | number: '1.2-2'),
+                      })
+                    }}
+                  </p>
+                  <ul class="liste">
+                    @for (z of d.zeiten; track z.kmh) {
+                      <li>
+                        {{
+                          t(z.aktuell ? 'lage.zeit_aktuell' : 'lage.zeit_bei', {
+                            kmh: (z.kmh | number: '1.0-1'),
+                            dauer: dauer(z.s),
+                          })
+                        }}
+                      </li>
+                    }
+                  </ul>
+                } @else {
+                  <p>{{ t(d.fehler ?? 'lage.kein_weg') }}</p>
+                }
+              } @else {
+                <p>{{ t('allgemein.laedt') }}</p>
+              }
+              <button (click)="distanzStarten()">{{ t('lage.neu_messen') }}</button>
+            }
+            @case ('auswahl') {
+              @if (auswahl(); as a) {
+                @switch (a.art) {
+                  @case ('markierung') {
+                    <h3 translate="no">{{ a.m.name }}</h3>
+                    <p>{{ t('lage.formen.' + a.m.form) }} · {{ a.m.erstellt | date: 'short' }}</p>
+                    @if (eta(a.m.punkte); as e) {
+                      <p class="eta">⏱ {{ e }}</p>
+                    }
+                    @if (leitung() && an('poi')) {
+                      <button
+                        data-test="markierung-entfernen"
+                        [disabled]="aktion.laeuft()"
+                        (click)="markierungLoeschen(a.m.id)"
+                      >
+                        {{ t('einsatz.entfernen') }}
+                      </button>
+                    }
+                  }
+                  @case ('standort') {
+                    <h3 translate="no">{{ a.f.name }}</h3>
+                    @if (a.f.beschreibung) {
+                      <p translate="no">{{ a.f.beschreibung }}</p>
+                    }
+                    @if (eigenschaften(a.f); as e) {
+                      <p>{{ e }}</p>
+                    }
+                    @if (eta(a.f.punkte.length ? a.f.punkte : [[a.f.breite, a.f.laenge]]); as e) {
+                      <p class="eta">⏱ {{ e }}</p>
+                    }
+                    @if (
+                      leitung() && an('area') && istSperre(a.f) && bild.value()?.flusssperren?.an
+                    ) {
+                      <button (click)="sperreUmschalten(a.f.id)">
+                        {{ t(sperreAus(a.f.id) ? 'lage.sperre_an' : 'lage.sperre_aus') }}
+                      </button>
+                    }
+                  }
+                  @case ('objekt') {
+                    <h3 translate="no">{{ a.o.name || a.o.art }}</h3>
+                    <p>
+                      {{ a.o.art }}
+                      @if (a.o.gewaesser) {
+                        · <span translate="no">{{ a.o.gewaesser }}</span>
+                      }
+                    </p>
+                    @if (geoRecht()) {
+                      <button
+                        type="button"
+                        [disabled]="aktion.laeuft()"
+                        (click)="objektUebernehmen(a.o)"
+                        data-test="objekt-uebernehmen"
+                      >
+                        {{ t('lage.objekt_uebernehmen') }}
+                      </button>
+                    }
+                  }
+                  @case ('person') {
+                    <h3 translate="no">{{ a.name }}</h3>
+                    @if (a.zeit) {
+                      <p>{{ t('lage.standort_zeit', { zeit: (a.zeit | date: 'shortTime') }) }}</p>
+                    }
+                    @if (eta([[a.p.lat, a.p.lon]]); as e) {
+                      <p class="eta">⏱ {{ e }}</p>
+                    }
+                  }
+                  @case ('strecke') {
+                    <h3>{{ t(a.abgesucht ? 'lage.strecke_abgesucht' : 'lage.strecke_offen') }}</h3>
+                    <p>{{ t('lage.strecke_laenge', { m: (a.laenge | number: '1.0-0') }) }}</p>
+                    @if (a.zeit) {
+                      <p>
+                        {{
+                          t('lage.strecke_zuletzt', {
+                            zeit: (a.zeit * 1000 | date: 'shortTime'),
+                            wer: kontoName(a.konto),
+                          })
+                        }}
+                      </p>
+                    }
+                    @if (leitung()) {
+                      <button
+                        data-test="strecke-markieren"
+                        [disabled]="aktion.laeuft()"
+                        (click)="streckeMarkieren(a.keys, !a.abgesucht, a.laenge)"
+                      >
+                        {{
+                          t(a.abgesucht ? 'lage.strecke_zuruecksetzen' : 'lage.strecke_markieren')
+                        }}
+                      </button>
+                    }
+                  }
+                }
+              }
+            }
+          }
+        </aside>
+      }
+      <aside
+        class="fenster breit"
+        role="dialog"
+        [hidden]="fenster() !== 'einsatz'"
+        [attr.aria-label]="t('lage.einsatz')"
+      >
+        <header>
+          <b>{{ t('lage.einsatz') }}</b>
+          <button [attr.aria-label]="t('allgemein.schliessen')" (click)="fenster.set(null)">
+            ✕
+          </button>
+        </header>
+        <sw-einsatz [id]="id()" />
+      </aside>
+      @if (lage.error()) {
+        <div class="meldung-oben">
+          <sw-meldung>{{ t(fehler(lage.error())) }}</sw-meldung>
+        </div>
+      }
+    </ng-container>
+  `,
+  styles: `
+    :host {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
+    }
+    .karte {
+      position: absolute;
+      inset: 0;
+      background: #dfe6ee;
+    }
+    .knoepfe {
+      position: absolute;
+      top: max(0.6rem, env(safe-area-inset-top));
+      left: 0.6rem;
+      z-index: 1000;
+      display: flex;
+      gap: 0.4rem;
+    }
+    .fab {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+      border-radius: 0.6rem;
+      border: 1px solid var(--line, #999);
+      background: var(--bg, #fff);
+      color: inherit;
+      font-size: 1.1rem;
+      box-shadow: 0 1px 4px #0004;
+    }
+    .leiste,
+    .meldung-oben {
+      position: absolute;
+      top: calc(max(0.6rem, env(safe-area-inset-top)) + 3.4rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1001;
+      max-width: calc(100% - 1.2rem);
+    }
+    .leiste {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      align-items: center;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.6rem;
+      background: var(--bg, #fff);
+      box-shadow: 0 1px 6px #0005;
+    }
+    .gebiet-hinweis {
+      position: absolute;
+      bottom: max(1.6rem, env(safe-area-inset-bottom));
+      left: 0.6rem;
+      z-index: 1000;
+      max-width: min(32rem, calc(100% - 1.2rem));
+      text-align: left;
+      padding: 0.4rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid ${GEBIET};
+      background: var(--bg, #fff);
+      color: inherit;
+    }
+    .fenster {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1002;
+      width: min(24rem, 100%);
+      overflow-y: auto;
+      padding: 0.6rem 0.8rem calc(0.8rem + env(safe-area-inset-bottom));
+      background: var(--bg, #fff);
+      box-shadow: -2px 0 10px #0004;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      touch-action: pan-y;
+    }
+    .fenster.breit {
+      width: min(40rem, 100%);
+    }
+    .fenster[hidden] {
+      display: none;
+    }
+    .fenster header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: inherit;
+    }
+    .fenster label {
+      display: grid;
+      gap: 0.2rem;
+    }
+    .fenster label.zeile {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .fenster input,
+    .fenster select {
+      font-size: 16px;
+    }
+    .menue {
+      display: grid;
+      gap: 0.4rem;
+    }
+    .menue > * {
+      text-align: left;
+      padding: 0.55rem 0.6rem;
+    }
+    .zeile {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .hinweis {
+      font-size: 0.85rem;
+      opacity: 0.8;
+    }
+    .liste {
+      padding-left: 1.1rem;
+    }
+    .eta {
+      font-weight: 600;
+    }
+    h3 {
+      margin: 0;
+    }
+  `,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Lagekarte {
+  private readonly api = inject(Api);
+  private readonly kontext = inject(OrganisationKontext);
+  protected readonly geoRecht = this.kontext.darf('geo');
+  private readonly transloco = inject(TranslocoService);
+  private readonly netze = inject(Gewaessernetze);
+  protected readonly aktion = new Aktion();
+  protected readonly fehler = fehlerSchluessel;
+  protected readonly ebenen = EBENEN;
+
+  /** Kennung des Einsatzes aus der Adresse. */
+  readonly id = input.required<string>();
+
+  private readonly element = viewChild.required<ElementRef<HTMLElement>>('karte');
+  private readonly karte = signal<L.Map | null>(null);
+  protected readonly zoom = signal(0);
+  protected readonly fenster = signal<Fenster | null>(null);
+  protected readonly modus = signal<Modus | null>(null);
+  protected readonly auswahl = signal<Auswahl | null>(null);
+  protected readonly jetzt = signal(Math.floor(Date.now() / 1000));
+  protected readonly sichtbar = signal(
+    new Set<Ebene>(
+      gemerkt('sw_ebenen', 'gebiet,absuche,markierungen,standorte,personen').split(',') as Ebene[],
+    ),
+  );
+  protected readonly karteGewaehlt = signal(gemerkt('sw_grundkarte', ''));
+  protected readonly distanzErgebnis = signal<{
+    luft: number;
+    fluss: number | null;
+    abwaerts: boolean;
+    fehler?: string;
+    zeiten: { kmh: number; s: number; aktuell: boolean }[];
+  } | null>(null);
+
+  protected plsFuer: string | null = null;
+  protected plsZeit = '';
+  protected fliessKmh: number | null = null;
+  protected form: Lageform = 'Punkt';
+  protected markierungName = '';
+  protected markierungSymbol: string | null = null;
+  protected markierungFarbe = '#ff4d2e';
+
+  private readonly params = () => {
+    const mandant = this.kontext.kennung();
+    return mandant ? { mandant, id: this.id() } : undefined;
+  };
+  protected readonly lage = resource({
+    params: this.params,
+    loader: ({ params }) => this.api.invoke(lageAbfragen, params),
+  });
+  protected readonly bild = resource({
+    params: this.params,
+    loader: ({ params }) => this.api.invoke(lagebildAbfragen, params),
+  });
+  private readonly fest = resource({
+    params: () =>
+      this.lage.value()?.funktionen.includes('place')
+        ? this.kontext.kennung() || undefined
+        : undefined,
+    loader: ({ params: mandant }) => this.api.invoke(festeStandorteAbfragen, { mandant }),
+  });
+  /** Gemeldete Standorte und von Hand gesetzte Abschnitte, neu geladen, wenn der Stand wechselt (AS-04). */
+  private readonly absuche = resource({
+    params: () => {
+      const p = this.params();
+      const stand = this.bild.value()?.absuche?.stand;
+      return p && stand !== undefined && this.an('swept') && this.an('area')
+        ? { ...p, stand }
+        : undefined;
+    },
+    loader: async ({ params }) => {
+      const r = await this.api.invoke(absucheAbfragen, { mandant: params.mandant, id: params.id });
+      const daten: Absuchedaten = {
+        punkte: r.punkte.map((p) => ({
+          lat: Number(p.breite),
+          lon: Number(p.laenge),
+          zeit: sek(p.zeit),
+          konto: p.kontoId,
+        })),
+        abschnitte: new Map(
+          r.abschnitte.map((a) => [
+            a.schluessel,
+            { zeit: sek(a.zeit), abgesucht: a.abgesucht, konto: a.kontoId },
+          ]),
+        ),
+      };
+      return daten;
+    },
+  });
+
+  protected readonly leitung = computed(
+    () => !!this.lage.value()?.ich.leitung && !this.lage.value()?.einsatz.beendet,
+  );
+  protected readonly teilnehmend = computed(
+    () => !!this.lage.value()?.ich.teilnehmend && !this.lage.value()?.einsatz.beendet,
+  );
+  protected readonly darfPls = computed(
+    () => this.leitung() || (this.teilnehmend() && this.an('res')),
+  );
+  private readonly fliess = computed(() => {
+    const f = this.bild.value()?.fliessgeschwindigkeit;
+    return f == null ? null : Number(f);
+  });
+
+  /** Suchgebiet aller PLS (SG); null, wenn die Funktion aus ist oder Fliessgeschwindigkeit bzw. PLS fehlen. */
+  protected readonly gebiet = computed<Suchgebiet | null>(() => {
+    const l = this.lage.value();
+    const b = this.bild.value();
+    const f = this.fliess();
+    this.netze.version();
+    if (!l || !b || !f || !this.an('area')) {
+      return null;
+    }
+    const qs = quellen(l, b, this.text('lage.unbekannt'));
+    if (!qs.length) {
+      return null;
+    }
+    const ende = l.einsatz.beendet ? sek(l.einsatz.beendet) : this.jetzt();
+    const weit = this.weitePunkte();
+    return suchgebiet(qs, f, ende, posten(l), sperren(b, this.fest.value()), (q, drift) =>
+      untracked(() => this.netze.stand(q, drift, netzWunsch(q, weit))),
+    );
+  });
+
+  /** Abschnitte mit Abdeckung (AS). */
+  private readonly segs = computed(() => {
+    const g = this.gebiet();
+    const d = this.absuche.value();
+    if (!g || !d) {
+      return [];
+    }
+    return abdeckungRechnen(
+      abschnitte(g.abdeckung),
+      d,
+      Number(this.bild.value()?.absuche?.sichtweite ?? 0),
+    );
+  });
+  protected readonly absucheStand = computed(() => absucheZusammenfassung(this.segs()));
+
+  protected readonly gebietZeilen = computed(() => {
+    const l = this.lage.value();
+    const b = this.bild.value();
+    if (!l || !b || !this.an('area')) {
+      return [];
+    }
+    if (!this.fliess()) {
+      return [this.text('lage.ohne_fliess')];
+    }
+    const g = this.gebiet();
+    if (!g) {
+      return [
+        this.text(
+          l.rettlinge.length && !l.rettlinge.some((r) => r.stand === 'Vermisst')
+            ? 'lage.alle_gefunden'
+            : 'lage.ohne_pls',
+        ),
+      ];
+    }
+    return g.teile.map((t) => {
+      const wer = t.quelle.namen.length ? ` «${t.quelle.namen.join('», «')}»` : '';
+      const kopf = this.text('lage.gebiet_ab', { wer });
+      if (t.grund === 'zukunft') {
+        return kopf + this.text('lage.gebiet_zukunft');
+      }
+      if (t.grund) {
+        return (
+          kopf +
+          this.text('lage.gebiet_kreis.' + t.grund, {
+            r: Math.round(t.drift),
+            fehler: t.fehler ? this.text(t.fehler) : '',
+          })
+        );
+      }
+      const ende = t.ende ? ' ' + this.text('lage.ende_' + t.ende.art, { name: t.ende.name }) : '';
+      return (
+        kopf +
+        this.text('lage.gebiet_fluss', {
+          km: (t.laenge / 1000).toFixed(1),
+          drift: Math.round(t.drift),
+          ufer: UFER_M,
+        }) +
+        ende
+      );
+    });
+  });
+  protected readonly gebietText = computed(() => {
+    const z = this.gebietZeilen();
+    if (!z.length) {
+      return '';
+    }
+    const a = this.absucheStand();
+    const kurz = z.length > 1 ? this.text('lage.gebiet_mehrere', { n: z.length }) : z[0];
+    return a ? kurz + ' · ' + this.text('lage.abgesucht_kurz', { p: a.prozent }) : kurz;
+  });
+
+  private readonly ebenenGruppen = new Map<string, L.LayerGroup>();
+  private grund: L.Layer | null = null;
+  private eingepasst = false;
+  private distanzEbene: L.LayerGroup | null = null;
+  private readonly kacheln = new Map<string, ObjektDto[] | 'laedt'>();
+  private readonly kachelVersion = signal(0);
+
+  constructor() {
+    neuLaden(
+      () => {
+        this.lage.reload();
+        this.bild.reload();
+      },
+      () => this.id(),
+    );
+    // Standorte der Einsatzkräfte: Abfrage alle 15 s, solange die Karte offen ist (ADR 0020)
+    const zeitgeber = setInterval(() => {
+      this.jetzt.set(Math.floor(Date.now() / 1000));
+      if (document.visibilityState === 'visible') {
+        this.lage.reload();
+      }
+    }, 15_000);
+    inject(DestroyRef).onDestroy(() => {
+      clearInterval(zeitgeber);
+      this.karte()?.remove();
+    });
+
+    afterNextRender(() => this.karteAnlegen());
+
+    effect(() => this.grundkarteZeigen());
+    effect(() => this.gebietZeichnen());
+    effect(() => this.absucheZeichnen());
+    effect(() => this.markierungenZeichnen());
+    effect(() => this.standorteZeichnen());
+    effect(() => this.personenZeichnen());
+    effect(() => this.objekteZeichnen());
+    effect(() => this.einpassen());
+  }
+
+  protected an(funktion: string): boolean {
+    return !!this.lage.value()?.funktionen.includes(funktion);
+  }
+
+  protected name(r: { name: string | null; nummer: number | string }): string {
+    return rettlingName(r, this.text('lage.unbekannt'));
+  }
+
+  private text(k: string, p?: Record<string, unknown>): string {
+    return this.transloco.translate(k, p);
+  }
+
+  protected umschalten(f: Fenster): void {
+    this.fenster.set(this.fenster() === f ? null : f);
+  }
+
+  /* ---------- Karte ---------- */
+
+  private karteAnlegen(): void {
+    const m = L.map(this.element().nativeElement, {
+      zoomControl: false,
+      attributionControl: true,
+    }).setView([46.8, 8.2], 8);
+    L.control.zoom({ position: 'bottomright' }).addTo(m);
+    L.control.scale({ imperial: false, position: 'bottomright' }).addTo(m);
+    for (const e of [...EBENEN, 'pls']) {
+      const g = L.layerGroup();
+      this.ebenenGruppen.set(e, g);
+      if (e === 'pls' || this.sichtbar().has(e as Ebene)) {
+        g.addTo(m);
+      }
+    }
+    m.on('click', (e: L.LeafletMouseEvent) => this.klick({ lat: e.latlng.lat, lon: e.latlng.lng }));
+    m.on('zoomend moveend', () => this.zoom.set(m.getZoom()));
+    this.zoom.set(m.getZoom());
+    this.karte.set(m);
+  }
+
+  private gruppe(e: string): L.LayerGroup {
+    return this.ebenenGruppen.get(e)!;
+  }
+
+  private grundkarteZeigen(): void {
+    const m = this.karte();
+    const e = this.bild.value()?.einstellungen;
+    if (!m || !e?.karten.length) {
+      return;
+    }
+    const k =
+      e.karten.find((x) => x.schluessel === this.karteGewaehlt()) ??
+      e.karten.find((x) => x.schluessel === e.standardKarte) ??
+      e.karten[0];
+    if ((this.grund as (L.Layer & { _schluessel?: string }) | null)?._schluessel === k.schluessel) {
+      return;
+    }
+    if (this.grund) {
+      m.removeLayer(this.grund);
+    }
+    const g = grundkarte(k) as L.Layer & { _schluessel?: string };
+    g._schluessel = k.schluessel;
+    g.addTo(m);
+    this.grund = g;
+  }
+
+  protected karteWaehlen(k: string): void {
+    merken('sw_grundkarte', k);
+    this.karteGewaehlt.set(k);
+  }
+
+  protected ebeneUmschalten(e: Ebene): void {
+    const s = new Set(this.sichtbar());
+    const m = this.karte();
+    if (s.has(e)) {
+      s.delete(e);
+      m?.removeLayer(this.gruppe(e));
+    } else {
+      s.add(e);
+      m?.addLayer(this.gruppe(e));
+    }
+    merken('sw_ebenen', [...s].join(','));
+    this.sichtbar.set(s);
+  }
+
+  private klick(p: LL): void {
+    const m = this.modus();
+    if (!m) {
+      this.auswahl.set(null);
+      if (this.fenster() === 'auswahl') {
+        this.fenster.set(null);
+      }
+      return;
+    }
+    if (m.art === 'pls') {
+      void this.plsSpeichern(m.rettlingId, m.zeit, p);
+    } else if (m.art === 'markierung') {
+      if (this.form === 'Punkt') {
+        void this.markierungSpeichern([p]);
+      } else {
+        this.modus.set({ art: 'markierung', punkte: [...m.punkte, p] });
+        this.entwurfZeichnen();
+      }
+    } else if (!m.a) {
+      this.modus.set({ art: 'distanz', a: p });
+      this.distanzEbene?.clearLayers();
+      this.distanzEbene?.addLayer(
+        L.circleMarker([p.lat, p.lon], {
+          radius: 7,
+          color: '#111',
+          fillColor: '#fff',
+          fillOpacity: 1,
+        }),
+      );
+    } else {
+      void this.distanzRechnen(m.a, p);
+    }
+  }
+
+  private waehlen(a: Auswahl): void {
+    if (this.modus()) {
+      return;
+    }
+    this.auswahl.set(a);
+    this.fenster.set('auswahl');
+  }
+
+  private einpassen(): void {
+    const m = this.karte();
+    const g = this.gebiet();
+    const b = this.bild.value();
+    if (!m || this.eingepasst || !b) {
+      return;
+    }
+    const pts: L.LatLngExpression[] = [];
+    g?.teile.forEach((t) => {
+      t.linien.forEach((l) => l.forEach((p) => pts.push([p.lat, p.lon])));
+      if (t.kreis) {
+        const kr = L.latLng(t.kreis.lat, t.kreis.lon).toBounds(t.kreis.r * 2);
+        pts.push(kr.getSouthWest(), kr.getNorthEast());
+      }
+    });
+    if (b.pls) {
+      pts.push([Number(b.pls.breite), Number(b.pls.laenge)]);
+    }
+    b.rettlingPls.forEach((r) => pts.push([Number(r.breite), Number(r.laenge)]));
+    if (!pts.length) {
+      return;
+    }
+    this.eingepasst = true;
+    untracked(() => m.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 }));
+  }
+
+  protected gebietZeigen(): void {
+    this.eingepasst = false;
+    this.fenster.set(null);
+    this.einpassen();
+  }
+
+  /* ---------- Zeichnen ---------- */
+
+  private gebietZeichnen(): void {
+    const m = this.karte();
+    const g = this.gebiet();
+    const b = this.bild.value();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('gebiet');
+    z.clearLayers();
+    g?.teile.forEach((t) => {
+      if (t.kreis) {
+        z.addLayer(
+          L.circle([t.kreis.lat, t.kreis.lon], {
+            radius: t.kreis.r,
+            color: GEBIET,
+            weight: 2,
+            fillOpacity: 0.12,
+            dashArray: '6',
+            interactive: false,
+          }),
+        );
+      }
+      t.flaechen.forEach((f) =>
+        z.addLayer(
+          L.polygon(
+            f.map((p) => [p.lat, p.lon]),
+            { color: GEBIET, weight: 1, fillOpacity: 0.28, interactive: false },
+          ),
+        ),
+      );
+      t.linien.forEach((l) =>
+        z.addLayer(
+          L.polyline(
+            l.map((p) => [p.lat, p.lon]),
+            { color: GEBIET, weight: 3, interactive: false },
+          ),
+        ),
+      );
+    });
+    const pls = this.gruppe('pls');
+    pls.clearLayers();
+    const l = this.lage.value();
+    if (b?.pls) {
+      pls.addLayer(
+        this.textMarker(
+          [Number(b.pls.breite), Number(b.pls.laenge)],
+          'PLS',
+          '#c0392b',
+          this.text('lage.pls_einsatz'),
+        ),
+      );
+    }
+    b?.rettlingPls.forEach((r) => {
+      const rt = l?.rettlinge.find((x) => x.id === r.rettlingId);
+      pls.addLayer(
+        this.textMarker(
+          [Number(r.breite), Number(r.laenge)],
+          'PLS',
+          '#8e44ad',
+          rt ? this.name(rt) : '',
+        ),
+      );
+    });
+  }
+
+  private absucheZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('absuche');
+    z.clearLayers();
+    const segs = this.segs();
+    if (!segs.length) {
+      return;
+    }
+    const jetzt = this.jetzt();
+    const stunden = Number(this.bild.value()?.absuche?.verblassen ?? 6);
+    const runs = strecken(segs);
+    for (const s of segs) {
+      const alter = s.at ? (jetzt - s.at) / 3600 : 0;
+      const stil: L.PolylineOptions = s.at
+        ? { color: '#1e9e4a', weight: 7, opacity: Math.max(0.35, 1 - alter / Math.max(1, stunden)) }
+        : { color: '#8a8f98', weight: 5, opacity: 0.8, dashArray: '4 6' };
+      const linie = L.polyline(
+        s.pts.map((p) => [p.lat, p.lon]),
+        stil,
+      );
+      linie.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        const r = runs.get(s.k)!;
+        this.waehlen({
+          art: 'strecke',
+          keys: r.keys,
+          laenge: r.len,
+          abgesucht: r.on,
+          zeit: s.at,
+          konto: s.konto,
+        });
+      });
+      z.addLayer(linie);
+    }
+  }
+
+  private markierungenZeichnen(): void {
+    const m = this.karte();
+    const b = this.bild.value();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('markierungen');
+    z.clearLayers();
+    for (const mk of b?.markierungen ?? []) {
+      const farbe = farbeOk(mk.farbe);
+      const pts = mk.punkte.map((p) => [Number(p[0]), Number(p[1])] as [number, number]);
+      let l: L.Layer;
+      if (mk.form === 'Punkt') {
+        const sym = symbolOk(mk.symbol)
+          ? `<img src="sym/${mk.symbol}.svg" alt="" width="32" height="32" />`
+          : `<span class="sw-punkt" style="background:${farbe}"></span>`;
+        l = L.marker(pts[0], {
+          icon: L.divIcon({
+            className: 'sw-marke',
+            html: `${sym}<b translate="no">${esc(mk.name)}</b>`,
+            iconSize: [32, 32],
+            iconAnchor: [16, 16],
+          }),
+        });
+      } else if (mk.form === 'Linie') {
+        l = L.polyline(pts, { color: farbe, weight: 4 });
+      } else {
+        l = L.polygon(pts, { color: farbe, weight: 2, fillOpacity: 0.2 });
+      }
+      l.on('click', (e) => {
+        L.DomEvent.stopPropagation(e as L.LeafletEvent);
+        this.waehlen({ art: 'markierung', m: mk });
+      });
+      z.addLayer(l);
+    }
+  }
+
+  private standorteZeichnen(): void {
+    const m = this.karte();
+    const f = this.fest.value();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('standorte');
+    z.clearLayers();
+    if (!f || !this.an('place')) {
+      return;
+    }
+    const eingeblendet = new Set(f.kategorien.filter((k) => k.eingeblendet).map((k) => k.id));
+    const sperrAus = new Set(this.bild.value()?.flusssperren?.aus ?? []);
+    for (const s of f.standorte) {
+      if (!s.aktiv || (s.kategorieId && !eingeblendet.has(s.kategorieId))) {
+        continue;
+      }
+      const farbe = farbeOk(s.farbe, '#1f6fd1');
+      const pts = s.punkte.map((p) => [Number(p[0]), Number(p[1])] as [number, number]);
+      const sperre = this.istSperre(s) && !sperrAus.has(s.id);
+      let l: L.Layer;
+      if (s.form === 'Linie' && pts.length > 1) {
+        l = L.polyline(pts, { color: farbe, weight: sperre ? 6 : 4 });
+      } else if (s.form === 'Bereich' && pts.length > 2) {
+        l = L.polygon(pts, { color: farbe, weight: 2, fillOpacity: 0.15 });
+      } else {
+        const k = esc(s.kuerzel?.slice(0, 4) || '●');
+        l = L.marker([Number(s.breite), Number(s.laenge)], {
+          icon: L.divIcon({
+            className: 'sw-marke',
+            html: `<span class="sw-kuerzel" style="background:${farbe}" translate="no">${k}</span>`,
+            iconSize: [28, 28],
+            iconAnchor: [14, 14],
+          }),
+        });
+      }
+      l.on('click', (e) => {
+        L.DomEvent.stopPropagation(e as L.LeafletEvent);
+        this.waehlen({ art: 'standort', f: s });
+      });
+      z.addLayer(l);
+    }
+  }
+
+  private personenZeichnen(): void {
+    const m = this.karte();
+    const l = this.lage.value();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('personen');
+    z.clearLayers();
+    if (!l) {
+      return;
+    }
+    const farbe = (rolle: string | null) =>
+      farbeOk(l.spezialrollen.find((r) => r.id === rolle)?.farbe, '#2a7de1');
+    for (const k of l.einsatzkraefte) {
+      if (k.breite == null || k.laenge == null) {
+        continue;
+      }
+      const p = { lat: Number(k.breite), lon: Number(k.laenge) };
+      const mk = this.textMarker(
+        [p.lat, p.lon],
+        k.name.slice(0, 2).toUpperCase(),
+        farbe(k.spezialrolleId),
+        k.name,
+      );
+      mk.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        this.waehlen({ art: 'person', name: k.name, p, zeit: k.standortZeit });
+      });
+      z.addLayer(mk);
+    }
+    for (const x of l.externe) {
+      if (x.breite == null || x.laenge == null) {
+        continue;
+      }
+      const p = { lat: Number(x.breite), lon: Number(x.laenge) };
+      const mk = this.textMarker(
+        [p.lat, p.lon],
+        (x.kuerzel || x.name).slice(0, 3),
+        farbeOk(x.farbe, '#555'),
+        x.name,
+      );
+      mk.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        this.waehlen({ art: 'person', name: x.name, p, zeit: null });
+      });
+      z.addLayer(mk);
+    }
+    for (const r of l.rettlinge) {
+      if (r.breite == null || r.laenge == null) {
+        continue;
+      }
+      const p = { lat: Number(r.breite), lon: Number(r.laenge) };
+      const mk = this.textMarker(
+        [p.lat, p.lon],
+        'R' + r.nummer,
+        r.gerettet ? '#1e9e4a' : '#d35400',
+        this.name(r),
+      );
+      mk.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        this.waehlen({ art: 'person', name: this.name(r), p, zeit: null });
+      });
+      z.addLayer(mk);
+    }
+  }
+
+  /** Objekte am Gewässer (KA-16): Kacheln von 0,1° im sichtbaren Ausschnitt, ab Zoom 13. */
+  private objekteZeichnen(): void {
+    const m = this.karte();
+    const zoom = this.zoom();
+    this.kachelVersion();
+    const arten = new Set(this.bild.value()?.einstellungen.objektartenImEinsatz ?? []);
+    if (!m || !this.sichtbar().has('objekte')) {
+      return;
+    }
+    const z = this.gruppe('objekte');
+    z.clearLayers();
+    if (zoom < 13 || !arten.size) {
+      return;
+    }
+    const b = untracked(() => m.getBounds());
+    for (let x = Math.floor(b.getWest() * 10); x <= Math.floor(b.getEast() * 10); x++) {
+      for (let y = Math.floor(b.getSouth() * 10); y <= Math.floor(b.getNorth() * 10); y++) {
+        const k = x + ':' + y;
+        const c = this.kacheln.get(k);
+        if (!c) {
+          this.kacheln.set(k, 'laedt');
+          void this.api.invoke(objektkachelAbfragen, { x, y }).then(
+            (r) => {
+              this.kacheln.set(k, r.objekte);
+              this.kachelVersion.update((v) => v + 1);
+            },
+            () => this.kacheln.delete(k),
+          );
+          continue;
+        }
+        if (c === 'laedt') {
+          continue;
+        }
+        for (const o of c) {
+          if (!arten.has(o.art)) {
+            continue;
+          }
+          const mk = L.circleMarker([Number(o.breite), Number(o.laenge)], {
+            radius: 6,
+            color: '#0b5394',
+            weight: 2,
+            fillColor: '#fff',
+            fillOpacity: 0.9,
+          });
+          mk.on('click', (e) => {
+            L.DomEvent.stopPropagation(e);
+            this.waehlen({ art: 'objekt', o });
+          });
+          z.addLayer(mk);
+        }
+      }
+    }
+  }
+
+  private textMarker(p: L.LatLngExpression, kurz: string, farbe: string, titel: string): L.Marker {
+    return L.marker(p, {
+      title: titel,
+      icon: L.divIcon({
+        className: 'sw-marke',
+        html: `<span class="sw-kuerzel" style="background:${farbeOk(farbe)}" translate="no">${esc(kurz)}</span>`,
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+      }),
+    });
+  }
+
+  private entwurfZeichnen(): void {
+    const m = this.modus();
+    const k = this.karte();
+    if (!k) {
+      return;
+    }
+    this.distanzEbene ??= L.layerGroup().addTo(k);
+    this.distanzEbene.clearLayers();
+    if (m?.art !== 'markierung' || !m.punkte.length) {
+      return;
+    }
+    const pts = m.punkte.map((p) => [p.lat, p.lon] as [number, number]);
+    const farbe = farbeOk(this.markierungFarbe);
+    this.distanzEbene.addLayer(
+      this.form === 'Bereich'
+        ? L.polygon(pts, { color: farbe, dashArray: '5' })
+        : L.polyline(pts, { color: farbe, dashArray: '5' }),
+    );
+    pts.forEach((p) => this.distanzEbene!.addLayer(L.circleMarker(p, { radius: 4, color: farbe })));
+  }
+
+  /* ---------- Anzeigen ---------- */
+
+  /** ETA: wann das Suchgebiet die Stelle flussabwärts erreicht (SG-15). */
+  protected eta(punkte: (number | string)[][]): string {
+    const g = this.gebiet();
+    if (!g) {
+      return '';
+    }
+    let best: { zeit: number } | null = null;
+    for (const p of punkte) {
+      const e = g.eta({ lat: Number(p[0]), lon: Number(p[1]) });
+      if (e === 'drinnen') {
+        return this.text('lage.eta_drinnen');
+      }
+      if (e && (!best || e.zeit < best.zeit)) {
+        best = e;
+      }
+    }
+    if (!best) {
+      return '';
+    }
+    const uhr = new Date(best.zeit * 1000).toLocaleTimeString(this.transloco.getActiveLang(), {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    return this.text('lage.eta', { uhr, dauer: this.dauer(Math.max(0, best.zeit - this.jetzt())) });
+  }
+
+  protected dauer(s: number): string {
+    const min = Math.round(s / 60);
+    return min < 60
+      ? this.text('lage.minuten', { n: min })
+      : this.text('lage.stunden', {
+          h: Math.floor(min / 60),
+          m: String(min % 60).padStart(2, '0'),
+        });
+  }
+
+  protected kontoName(id: string | null): string {
+    return (
+      this.lage.value()?.einsatzkraefte.find((k) => k.kontoId === id)?.name ??
+      this.text('lage.einsatzleitung')
+    );
+  }
+
+  protected istSperre(f: FesterStandortDto): boolean {
+    const sperrend = new Set(
+      (this.fest.value()?.eigenschaften ?? [])
+        .filter((e) => e.wirkung === 'Sperre')
+        .map((e) => e.id),
+    );
+    return f.eigenschaften.some((e) => sperrend.has(e));
+  }
+
+  protected sperreAus(id: string): boolean {
+    return !!this.bild.value()?.flusssperren?.aus.includes(id);
+  }
+
+  protected eigenschaften(f: FesterStandortDto): string {
+    const alle = this.fest.value()?.eigenschaften ?? [];
+    return f.eigenschaften
+      .map((id) => alle.find((e) => e.id === id))
+      .filter((e) => !!e)
+      .map((e) => (e.symbol ? e.symbol + ' ' : '') + e.name)
+      .join(', ');
+  }
+
+  protected plsVorhanden(): boolean {
+    const b = this.bild.value();
+    return this.plsFuer ? !!b?.rettlingPls.some((r) => r.rettlingId === this.plsFuer) : !!b?.pls;
+  }
+
+  /* ---------- Aktionen ---------- */
+
+  protected modusEnde(): void {
+    this.modus.set(null);
+    this.distanzEbene?.clearLayers();
+    this.element().nativeElement.style.cursor = '';
+  }
+
+  private modusStart(m: Modus): void {
+    this.fenster.set(null);
+    this.auswahl.set(null);
+    this.modus.set(m);
+    this.element().nativeElement.style.cursor = 'crosshair';
+  }
+
+  protected plsStarten(): void {
+    const zeit = this.plsZeit ? new Date(this.plsZeit).toISOString() : null;
+    this.modusStart({ art: 'pls', rettlingId: this.plsFuer, zeit });
+  }
+
+  private async plsSpeichern(rettlingId: string | null, zeit: string | null, p: LL): Promise<void> {
+    const body = { breite: p.lat, laenge: p.lon, zeit };
+    const ok = await this.aktion.ausfuehren('lage.gespeichert', () =>
+      rettlingId
+        ? this.api.invoke(rettlingPlsSetzen, { ...this.params()!, rettlingId, body })
+        : this.api.invoke(plsSetzen, { ...this.params()!, body }),
+    );
+    this.modusEnde();
+    if (ok) {
+      this.eingepasst = false;
+      this.bild.reload();
+    }
+  }
+
+  protected async plsEntfernen(): Promise<void> {
+    const r = this.plsFuer;
+    if (
+      await this.aktion.ausfuehren('lage.gespeichert', () =>
+        r
+          ? this.api.invoke(rettlingPlsEntfernen, { ...this.params()!, rettlingId: r })
+          : this.api.invoke(plsEntfernen, this.params()!),
+      )
+    ) {
+      this.bild.reload();
+    }
+  }
+
+  protected fliessVorbereiten(): void {
+    const f = this.fliess();
+    this.fliessKmh = f == null ? null : Math.round(f * 36) / 10;
+    this.fenster.set('fliess');
+  }
+
+  protected async fliessSpeichern(): Promise<void> {
+    const kmh = Number(this.fliessKmh);
+    if (
+      await this.aktion.ausfuehren('lage.gespeichert', () =>
+        this.api.invoke(fliessgeschwindigkeitSetzen, {
+          ...this.params()!,
+          body: { meterProSekunde: kmh / 3.6, quelle: null },
+        }),
+      )
+    ) {
+      this.fenster.set(null);
+      this.bild.reload();
+    }
+  }
+
+  protected async sperrenUmschalten(an: boolean): Promise<void> {
+    if (
+      await this.aktion.ausfuehren(null, () =>
+        this.api.invoke(flusssperrenSetzen, {
+          ...this.params()!,
+          body: { an, standortId: null, aus: null },
+        }),
+      )
+    ) {
+      this.bild.reload();
+    }
+  }
+
+  protected async sperreUmschalten(id: string): Promise<void> {
+    if (
+      await this.aktion.ausfuehren(null, () =>
+        this.api.invoke(flusssperrenSetzen, {
+          ...this.params()!,
+          body: { an: null, standortId: id, aus: !this.sperreAus(id) },
+        }),
+      )
+    ) {
+      this.bild.reload();
+    }
+  }
+
+  protected markierungStarten(): void {
+    this.modusStart({ art: 'markierung', punkte: [] });
+  }
+
+  protected punktZurueck(): void {
+    const m = this.modus();
+    if (m?.art === 'markierung') {
+      this.modus.set({ art: 'markierung', punkte: m.punkte.slice(0, -1) });
+      this.entwurfZeichnen();
+    }
+  }
+
+  protected async markierungSpeichern(punkte: LL[]): Promise<void> {
+    const body = {
+      form: this.form,
+      name: this.markierungName.trim() || null,
+      farbe: this.markierungFarbe,
+      symbol: this.form === 'Punkt' ? this.markierungSymbol : null,
+      punkte: punkte.map((p) => [p.lat, p.lon]),
+    };
+    const ok = await this.aktion.ausfuehren('lage.gespeichert', () =>
+      this.api.invoke(markierungSetzen, { ...this.params()!, body }),
+    );
+    this.modusEnde();
+    if (ok) {
+      this.markierungName = '';
+      this.bild.reload();
+    }
+  }
+
+  protected async markierungLoeschen(markierungId: string): Promise<void> {
+    if (
+      await this.aktion.ausfuehren('lage.gespeichert', () =>
+        this.api.invoke(markierungEntfernen, { ...this.params()!, markierungId }),
+      )
+    ) {
+      this.fenster.set(null);
+      this.bild.reload();
+    }
+  }
+
+  /** Objekt am Gewässer mit den Vorgaben seiner Objektart als festen Standort übernehmen (MB-16). */
+  protected async objektUebernehmen(o: ObjektDto): Promise<void> {
+    if (
+      await this.aktion.ausfuehren('lage.objekt_uebernommen', () =>
+        this.api.invoke(standortUebernehmen, {
+          mandant: this.kontext.kennung(),
+          body: { objekte: [o], standort: null },
+        }),
+      )
+    ) {
+      this.fenster.set(null);
+      this.fest.reload();
+    }
+  }
+
+  protected async streckeMarkieren(
+    abschnitte: string[],
+    abgesucht: boolean,
+    laenge: number,
+  ): Promise<void> {
+    if (
+      await this.aktion.ausfuehren('lage.gespeichert', () =>
+        this.api.invoke(abschnitteMarkieren, {
+          ...this.params()!,
+          body: { abschnitte, abgesucht, laengeMeter: laenge },
+        }),
+      )
+    ) {
+      this.fenster.set(null);
+      this.bild.reload();
+    }
+  }
+
+  protected distanzStarten(): void {
+    this.distanzErgebnis.set(null);
+    const k = this.karte();
+    if (k) {
+      this.distanzEbene ??= L.layerGroup().addTo(k);
+      this.distanzEbene.clearLayers();
+    }
+    this.modusStart({ art: 'distanz', a: null });
+  }
+
+  /** Flussdistanz (FD-01): Gewässernetz um beide Punkte, zuerst flussabwärts, sonst flussaufwärts. */
+  private async distanzRechnen(a: LL, b: LL): Promise<void> {
+    this.modus.set(null);
+    this.element().nativeElement.style.cursor = '';
+    this.fenster.set('distanz');
+    const luft = distanz(a, b);
+    this.distanzEbene?.addLayer(
+      L.circleMarker([b.lat, b.lon], {
+        radius: 7,
+        color: '#111',
+        fillColor: '#fff',
+        fillOpacity: 1,
+      }),
+    );
+    const rand = Math.max(1500, luft * 0.3);
+    const la = rand / 111_320;
+    const lo = rand / (111_320 * Math.cos((a.lat * Math.PI) / 180));
+    try {
+      const netz = await this.netze.rechteck(
+        Math.min(a.lat, b.lat) - la,
+        Math.min(a.lon, b.lon) - lo,
+        Math.max(a.lat, b.lat) + la,
+        Math.max(a.lon, b.lon) + lo,
+      );
+      const g = graph(netz);
+      const A = fangen(g, a);
+      const B = fangen(g, b);
+      if (!A || !B || A.e > 300 || B.e > 300) {
+        this.distanzErgebnis.set({
+          luft,
+          fluss: null,
+          abwaerts: true,
+          fehler: 'lage.nicht_am_gewaesser',
+          zeiten: [],
+        });
+        return;
+      }
+      const ab = flussweg(g, A, B, true);
+      const w = ab ?? flussweg(g, A, B, false);
+      if (!w) {
+        this.distanzErgebnis.set({ luft, fluss: null, abwaerts: true, zeiten: [] });
+        return;
+      }
+      this.distanzEbene?.addLayer(
+        L.polyline(
+          w.pts.map((p) => [p.lat, p.lon]),
+          { color: '#111', weight: 4, dashArray: '8 6' },
+        ),
+      );
+      const f = this.fliess();
+      const vergleich = (this.bild.value()?.einstellungen.vergleichsgeschwindigkeiten ?? []).map(
+        Number,
+      );
+      const zeiten = [
+        ...(f ? [{ kmh: f * 3.6, s: w.d / f, aktuell: true }] : []),
+        ...vergleich
+          .filter((v) => v > 0)
+          .map((kmh) => ({ kmh, s: w.d / (kmh / 3.6), aktuell: false })),
+      ];
+      this.distanzErgebnis.set({ luft, fluss: w.d, abwaerts: !!ab, zeiten });
+    } catch (f) {
+      this.distanzErgebnis.set({
+        luft,
+        fluss: null,
+        abwaerts: true,
+        fehler: schluessel(f),
+        zeiten: [],
+      });
+    }
+  }
+
+  /** Positionen, für die die ETA das Gewässernetz weiter laden soll (Markierungen, Externe, feste Standorte im Umkreis). */
+  private weitePunkte(): (LL & { max?: number })[] {
+    const b = this.bild.value();
+    const l = this.lage.value();
+    const aus: (LL & { max?: number })[] = [];
+    b?.markierungen.forEach((m) =>
+      m.punkte.forEach((p) => aus.push({ lat: Number(p[0]), lon: Number(p[1]) })),
+    );
+    l?.externe.forEach((x) => {
+      if (x.breite != null && x.laenge != null) {
+        aus.push({ lat: Number(x.breite), lon: Number(x.laenge) });
+      }
+    });
+    const nahe = Number(b?.einstellungen.standortNaeheKm ?? 10) * 1000;
+    untracked(() => this.fest.value())?.standorte.forEach((f) =>
+      aus.push({ lat: Number(f.breite), lon: Number(f.laenge), max: nahe }),
+    );
+    return aus;
+  }
+}

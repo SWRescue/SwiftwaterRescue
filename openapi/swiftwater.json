@@ -8031,6 +8031,3557 @@
         }
       }
     },
+    "/api/geodaten/gewaessernetz": {
+      "get": {
+        "tags": [
+          "Geodaten"
+        ],
+        "summary": "Gewässernetz eines Umkreises (Radius, Breite, Länge) oder Rechtecks (Süd, West, Nord, Ost) für Suchgebiet und Flussdistanz (SG-10).",
+        "operationId": "GewaessernetzAbfragen",
+        "parameters": [
+          {
+            "name": "radius",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "breite",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "laenge",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "sued",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "west",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "nord",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "ost",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GewaessernetzDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Geodaten"
+        ],
+        "summary": "Gewässernetz aus der direkten Abfrage des Geräts für alle; nur nach einer Antwort «Ausstehend» an dieselbe Person (Rückfall).",
+        "operationId": "GewaessernetzMelden",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GewaessernetzMeldenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/geodaten/gewaessernetz/ergebnisse": {
+      "post": {
+        "tags": [
+          "Geodaten"
+        ],
+        "summary": "Ergebnisse der direkten Abfragen des Geräts bei Overpass für die Statistik (KA-15).",
+        "operationId": "GeraeteergebnisseMelden",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeraeteergebnisseAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/geodaten/objekte/{x}/{y}": {
+      "get": {
+        "tags": [
+          "Geodaten"
+        ],
+        "summary": "Objekte am Gewässer einer Kachel von 0,1 Grad (x = Länge / 0,1, y = Breite / 0,1, abgerundet) (KA-16).",
+        "operationId": "ObjektkachelAbfragen",
+        "parameters": [
+          {
+            "name": "x",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "y",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ObjektkachelDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/geodaten/objektarten": {
+      "get": {
+        "tags": [
+          "Geodaten"
+        ],
+        "summary": "Arten von Objekten am Gewässer mit Kürzel und Symbol (KA-16).",
+        "operationId": "ObjektartenAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ObjektartDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plattform/geodaten/quellen": {
+      "get": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Geodaten-Quellen: Reihenfolge, Ein/Aus, Overpass-Server, Haltedauer des Zwischenspeichers (KA-15).",
+        "operationId": "GeodatenQuellenAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeodatenQuellenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Geodaten-Quellen ändern; Verbindungen und Schlüssel stehen nur in der Konfiguration (ADR 0015).",
+        "operationId": "GeodatenQuellenAendern",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeodatenQuellenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GeodatenQuellenDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plattform/geodaten/quellen/{quelle}/test": {
+      "post": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "PostGIS (postgis) oder PostGIS-API (pgapi) testen: Verbindung, Tabelle bzw. Layer und Beispielabfrage 5 km um den Punkt.",
+        "operationId": "GeodatenQuelleTesten",
+        "parameters": [
+          {
+            "name": "quelle",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuellentestAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuellentestDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plattform/geodaten/statistik": {
+      "get": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Verwendung der Quellen je Server und Herkunft (Server oder Gerät).",
+        "operationId": "GeodatenStatistikAbfragen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuellenstatistikDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/plattform/geodaten/statistik/zuruecksetzen": {
+      "post": {
+        "tags": [
+          "Plattform-Administration"
+        ],
+        "summary": "Statistik der Quellen zurücksetzen.",
+        "operationId": "GeodatenStatistikZuruecksetzen",
+        "responses": {
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/lagebild": {
+      "get": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "PLS, Rettling-PLS, Fliessgeschwindigkeit, Flusssperren, Markierungen, Stand der abgesuchten Strecken und Einstellungen der Karte.",
+        "operationId": "LagebildAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LagebildDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/pls": {
+      "put": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Point Last Seen setzen oder verschieben, mit Zeit (ohne = Alarmzeit) (SG-01 bis SG-03); nur Einsatzleitung.",
+        "operationId": "PlsSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlsAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Point Last Seen entfernen; nur Einsatzleitung.",
+        "operationId": "PlsEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/rettlinge/{rettlingId}/pls": {
+      "put": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Eigener PLS eines Rettlings (Funktion «Rettlinge»); alle Teilnehmenden.",
+        "operationId": "RettlingPlsSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rettlingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlsAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "PLS eines Rettlings entfernen.",
+        "operationId": "RettlingPlsEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "rettlingId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/fliessgeschwindigkeit": {
+      "put": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Fliessgeschwindigkeit in m/s (0 bis 15) mit Quelle, z. B. Messstation (SG-04); alle Teilnehmenden.",
+        "operationId": "FliessgeschwindigkeitSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FliessgeschwindigkeitAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/flusssperren": {
+      "put": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Flusssperren für das Suchgebiet ein-/ausschalten oder einzelne Sperren ausnehmen (SG-18); nur Einsatzleitung.",
+        "operationId": "FlusssperrenSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FlusssperrenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/markierungen": {
+      "post": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Markierung als Punkt mit Symbol, Linie oder Bereich (MB-01, MB-12, MB-13); nur Einsatzleitung.",
+        "operationId": "MarkierungSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MarkierungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarkierungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/markierungen/{markierungId}": {
+      "delete": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Markierung entfernen; nur Einsatzleitung.",
+        "operationId": "MarkierungEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "markierungId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/absuche": {
+      "get": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Besuchte Rasterzellen und von Hand markierte Abschnitte, optional nur seit einer Zeit (SG-20, SG-22).",
+        "operationId": "AbsucheAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "seit",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbsucheDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Abschnitte des Gewässernetzes («Weg:Index») als abgesucht bzw. nicht abgesucht markieren (SG-22); nur Einsatzleitung.",
+        "operationId": "AbschnitteMarkieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AbschnitteAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/lage/standorte": {
+      "get": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Aktive feste Standorte mit Kategorien und Eigenschaften, auch ohne Einsatz (MB-05).",
+        "operationId": "FesteStandorteAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FesteStandorteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/lage/einstellungen": {
+      "get": {
+        "tags": [
+          "Lage"
+        ],
+        "summary": "Kartenanbieter, Symbole, Koordinatensystem und Navigation für die Karte, optional für einen Einsatztyp.",
+        "operationId": "LageeinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatztyp",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LageeinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorte": {
+      "get": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Alle festen Standorte mit Verknüpfung zu den Geodaten (MB-05 bis MB-11, MB-17).",
+        "operationId": "StandorteVerwalten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FesteStandorteDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Festen Standort als Punkt, Linie oder Bereich anlegen.",
+        "operationId": "StandortAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FesterStandortAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FesterStandortDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorte/{id}": {
+      "put": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Festen Standort ändern; ohne Navigationspunkte bleiben diese unverändert.",
+        "operationId": "StandortAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FesterStandortAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FesterStandortDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Festen Standort löschen.",
+        "operationId": "StandortLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorte/{id}/verschieben": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Standort in seiner Kategorie um eine Stelle verschieben.",
+        "operationId": "StandortVerschieben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerschiebenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorte/uebernehmen": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Objekte am Gewässer als festen Standort übernehmen, mehrere zusammengefasst (MB-16).",
+        "operationId": "StandortUebernehmen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UebernehmenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FesterStandortDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorte/{id}/quelle": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Abweichung zur Quelle bestätigen, neuen Stand übernehmen oder Verknüpfung lösen (MB-17).",
+        "operationId": "StandortQuelle",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuelleAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FesterStandortDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorte/abgleichen": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Bis 20 verknüpfte Standorte mit den Geodaten abgleichen, die seit einem Tag nicht geprüft wurden (MB-17).",
+        "operationId": "StandorteAbgleichen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AbgleichDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standortkategorien": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Kategorie fester Standorte anlegen (MB-07).",
+        "operationId": "StandortkategorieAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandortkategorieAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandortkategorieDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standortkategorien/{id}": {
+      "put": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Kategorie ändern.",
+        "operationId": "StandortkategorieAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandortkategorieAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandortkategorieDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Kategorie löschen, sofern kein Standort sie verwendet.",
+        "operationId": "StandortkategorieLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standortkategorien/{id}/verschieben": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Kategorie um eine Stelle verschieben.",
+        "operationId": "StandortkategorieVerschieben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerschiebenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorteigenschaften": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Eigenschaft fester Standorte mit Wirkung (Anzeige, Warnung, Sperre, Schwall) anlegen (MB-09, SG-18).",
+        "operationId": "StandorteigenschaftAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandorteigenschaftAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandorteigenschaftDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorteigenschaften/{id}": {
+      "put": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Eigenschaft ändern.",
+        "operationId": "StandorteigenschaftAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StandorteigenschaftAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StandorteigenschaftDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Eigenschaft löschen, sofern kein Standort sie verwendet.",
+        "operationId": "StandorteigenschaftLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/standorteigenschaften/{id}/verschieben": {
+      "post": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Eigenschaft um eine Stelle verschieben.",
+        "operationId": "StandorteigenschaftVerschieben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerschiebenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/lage": {
+      "get": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Einstellungen der Karte, der Funktionen und der Objektarten mit Katalogen.",
+        "operationId": "LageverwaltungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LageverwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/lage/karte": {
+      "put": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Kartenanbieter (auch je Einsatztyp), Koordinatensystem, Symbole (KA-13 bis KA-15, MB-13).",
+        "operationId": "KarteneinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KarteneinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/lage/funktionen": {
+      "put": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Navigations-Apps, Vergleichsgeschwindigkeiten, Sichtweite und Verblassen der abgesuchten Strecken.",
+        "operationId": "LagefunktionenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LagefunktionenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/lage/objektarten": {
+      "put": {
+        "tags": [
+          "Lage-Verwaltung"
+        ],
+        "summary": "Vorgaben je Objektart beim Übernehmen und Anzeige in der Einsatz-App (MB-16).",
+        "operationId": "ObjektartenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ObjektartVorgabeDto"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -8319,6 +11870,283 @@
   },
   "components": {
     "schemas": {
+      "AbgleichDto": {
+        "required": [
+          "geprueft",
+          "geaendert",
+          "entfernt",
+          "fehlgeschlagen"
+        ],
+        "type": "object",
+        "properties": {
+          "geprueft": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Geprüfte Standorte.",
+            "format": "int32"
+          },
+          "geaendert": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Mit Abweichung.",
+            "format": "int32"
+          },
+          "entfernt": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Nicht mehr vorhanden.",
+            "format": "int32"
+          },
+          "fehlgeschlagen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Quelle nicht erreichbar.",
+            "format": "int32"
+          }
+        },
+        "description": "Ergebnis eines Abgleichs."
+      },
+      "Abgleichstatus": {
+        "enum": [
+          "Aktuell",
+          "Geaendert",
+          "Entfernt",
+          null
+        ]
+      },
+      "AbschnittDto": {
+        "required": [
+          "schluessel",
+          "zeit",
+          "abgesucht",
+          "kontoId"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string",
+            "description": "«OSM-Weg-ID:Nummer»."
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          },
+          "abgesucht": {
+            "type": "boolean",
+            "description": "Abgesucht bzw. zurückgesetzt."
+          },
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Wer.",
+            "format": "uuid"
+          }
+        },
+        "description": "Von Hand markierter Abschnitt (SG-22)."
+      },
+      "AbschnitteAnfrage": {
+        "required": [
+          "abschnitte",
+          "abgesucht",
+          "laengeMeter"
+        ],
+        "type": "object",
+        "properties": {
+          "abschnitte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Schlüssel, höchstens 5000."
+          },
+          "abgesucht": {
+            "type": "boolean",
+            "description": "Abgesucht bzw. zurücksetzen."
+          },
+          "laengeMeter": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Länge für das Log.",
+            "format": "double"
+          }
+        },
+        "description": "Abschnitte als abgesucht bzw. nicht abgesucht markieren (SG-22)."
+      },
+      "AbsucheDto": {
+        "required": [
+          "punkte",
+          "abschnitte",
+          "jetzt"
+        ],
+        "type": "object",
+        "properties": {
+          "punkte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbsuchepunktDto"
+            },
+            "description": "Rasterzellen."
+          },
+          "abschnitte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbschnittDto"
+            },
+            "description": "Abschnitte."
+          },
+          "jetzt": {
+            "type": "string",
+            "description": "Serverzeit für die nächste Abfrage.",
+            "format": "date-time"
+          }
+        },
+        "description": "Zeilen der abgesuchten Strecken ab einem Zeitpunkt."
+      },
+      "AbsuchepunktDto": {
+        "required": [
+          "breite",
+          "laenge",
+          "zeit",
+          "kontoId"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Zelle.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Zelle.",
+            "format": "double"
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Letzte Meldung.",
+            "format": "date-time"
+          },
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Wer zuletzt.",
+            "format": "uuid"
+          }
+        },
+        "description": "Besuchte Rasterzelle (SG-20)."
+      },
+      "AbsuchestandDto": {
+        "required": [
+          "stand",
+          "sichtweite",
+          "verblassen"
+        ],
+        "type": "object",
+        "properties": {
+          "stand": {
+            "type": "string",
+            "description": "Ändert sich mit jeder Zeile oder Meldung."
+          },
+          "sichtweite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Sichtweite über das Ufergebiet hinaus (m).",
+            "format": "int32"
+          },
+          "verblassen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Stunden bis zum Verblassen.",
+            "format": "int32"
+          }
+        },
+        "description": "Stand der abgesuchten Strecken (SG-20, SG-24); die Geräte laden die Zeilen nur bei geändertem Stand."
+      },
+      "AbweichungDto": {
+        "required": [
+          "ref",
+          "neuerName",
+          "merkmale",
+          "form",
+          "verschoben",
+          "entfernt"
+        ],
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "OSM-Kennung."
+          },
+          "neuerName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neuer Name."
+          },
+          "merkmale": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Geänderte Merkmale."
+          },
+          "form": {
+            "type": "boolean",
+            "description": "Form geändert."
+          },
+          "verschoben": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Verschiebung in Metern.",
+            "format": "int32"
+          },
+          "entfernt": {
+            "type": "boolean",
+            "description": "Nicht mehr vorhanden."
+          }
+        },
+        "description": "Abweichung eines Objekts (MB-17)."
+      },
       "AbwesenheitDto": {
         "required": [
           "id",
@@ -8771,6 +12599,84 @@
         },
         "description": "Übersicht Personen × Fähigkeiten (AU-05)."
       },
+      "AusschnittAnfrage": {
+        "required": [
+          "radius",
+          "breite",
+          "laenge",
+          "sued",
+          "west",
+          "nord",
+          "ost"
+        ],
+        "type": "object",
+        "properties": {
+          "radius": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "sued": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "west": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "nord": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "ost": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Ausschnitt: Umkreis (Radius in Metern um Breite/Länge) oder Rechteck (Süd, West, Nord, Ost)."
+      },
       "BeitrittAnfrage": {
         "required": [
           "erlaubt"
@@ -8832,6 +12738,41 @@
           }
         },
         "description": "Beendeter Einsatz, auf den sich ein Folgeeinsatz beziehen kann (EI-28)."
+      },
+      "DatenbankquelleDto": {
+        "required": [
+          "eingerichtet",
+          "an",
+          "ziel",
+          "wege",
+          "objekte",
+          "mitSchluessel"
+        ],
+        "type": "object",
+        "properties": {
+          "eingerichtet": {
+            "type": "boolean"
+          },
+          "an": {
+            "type": "boolean"
+          },
+          "ziel": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "wege": {
+            "type": "string"
+          },
+          "objekte": {
+            "type": "string"
+          },
+          "mitSchluessel": {
+            "type": "boolean"
+          }
+        },
+        "description": "Eine Datenbankquelle, wie sie die Konfiguration einrichtet (Verbindungen und Schlüssel nie im Klartext)."
       },
       "EinrueckoptionDto": {
         "required": [
@@ -9493,6 +13434,39 @@
           }
         },
         "description": "Einsatz starten (EI-01, EI-02, EI-14)."
+      },
+      "EinsatzsymbolDto": {
+        "required": [
+          "schluessel",
+          "satz",
+          "kategorie",
+          "name",
+          "ankerUnten"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string",
+            "description": "Datei sym/Schlüssel.svg."
+          },
+          "satz": {
+            "type": "string",
+            "description": "Symbolsatz."
+          },
+          "kategorie": {
+            "type": "string",
+            "description": "Gruppe."
+          },
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "ankerUnten": {
+            "type": "boolean",
+            "description": "Steht auf dem Punkt."
+          }
+        },
+        "description": "Einsatzsymbol (MB-13)."
       },
       "EinsatztypDto": {
         "required": [
@@ -10263,6 +14237,358 @@
         },
         "description": "Fähigkeit anlegen oder ändern."
       },
+      "FesterStandortAnfrage": {
+        "required": [
+          "name",
+          "beschreibung",
+          "kuerzel",
+          "farbe",
+          "form",
+          "punkte",
+          "aktiv",
+          "kategorieId",
+          "eigenschaften",
+          "navigation"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name; leer beim Übernehmen = Name des Objekts."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "#rrggbb."
+          },
+          "form": {
+            "description": "Form.",
+            "$ref": "#/components/schemas/Lageform"
+          },
+          "punkte": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge] je Punkt; beim Übernehmen leer = aus dem Objekt."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "kategorieId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kategorie.",
+            "format": "uuid"
+          },
+          "eigenschaften": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Eigenschaften."
+          },
+          "navigation": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/NavigationspunktDto"
+            },
+            "description": "Navigationspunkte; null = unverändert."
+          }
+        },
+        "description": "Festen Standort anlegen oder ändern."
+      },
+      "FesterStandortDto": {
+        "required": [
+          "id",
+          "name",
+          "beschreibung",
+          "kuerzel",
+          "farbe",
+          "form",
+          "punkte",
+          "breite",
+          "laenge",
+          "aktiv",
+          "kategorieId",
+          "sortierung",
+          "eigenschaften",
+          "navigation",
+          "quelle"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "#rrggbb."
+          },
+          "form": {
+            "description": "Form.",
+            "$ref": "#/components/schemas/Lageform"
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge] je Punkt."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Bezugspunkt.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Bezugspunkt.",
+            "format": "double"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "kategorieId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kategorie.",
+            "format": "uuid"
+          },
+          "sortierung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Reihenfolge in der Kategorie.",
+            "format": "int32"
+          },
+          "eigenschaften": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Eigenschaften."
+          },
+          "navigation": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NavigationspunktDto"
+            },
+            "description": "Navigationspunkte."
+          },
+          "quelle": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Verknüpfung mit den Geodaten (nur in der Verwaltung).",
+                "$ref": "#/components/schemas/StandortquelleDto"
+              }
+            ]
+          }
+        },
+        "description": "Fester Standort (MB-03, MB-08, MB-11)."
+      },
+      "FesteStandorteDto": {
+        "required": [
+          "kategorien",
+          "eigenschaften",
+          "standorte"
+        ],
+        "type": "object",
+        "properties": {
+          "kategorien": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StandortkategorieDto"
+            },
+            "description": "Kategorien."
+          },
+          "eigenschaften": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StandorteigenschaftDto"
+            },
+            "description": "Eigenschaften."
+          },
+          "standorte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FesterStandortDto"
+            },
+            "description": "Standorte (in der Einsatz-App nur aktive)."
+          }
+        },
+        "description": "Feste Standorte mit Kategorien und Eigenschaften (MB-05: auch ohne Einsatz)."
+      },
+      "FliessgeschwindigkeitAnfrage": {
+        "required": [
+          "meterProSekunde",
+          "quelle"
+        ],
+        "type": "object",
+        "properties": {
+          "meterProSekunde": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "0 bis 15 m/s; km/h rechnet das Gerät um.",
+            "format": "double"
+          },
+          "quelle": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Übernommen aus einer Vorhersage, z. B. Name der Messstation."
+          }
+        },
+        "description": "Fliessgeschwindigkeit setzen (SG-04)."
+      },
+      "FlusssperrenAnfrage": {
+        "required": [
+          "an",
+          "standortId",
+          "aus"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Alle berücksichtigen bzw. nicht."
+          },
+          "standortId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einzelner fester Standort.",
+            "format": "uuid"
+          },
+          "aus": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Standort ausnehmen (true) bzw. wieder berücksichtigen."
+          }
+        },
+        "description": "Flusssperren schalten (SG-18): alle (An) und/oder einen Standort (StandortId, Aus)."
+      },
+      "FlusssperrenDto": {
+        "required": [
+          "an",
+          "aus"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean",
+            "description": "Flusssperren werden berücksichtigt."
+          },
+          "aus": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einzeln ausgenommene feste Standorte."
+          }
+        },
+        "description": "Flusssperren im Einsatz (SG-18)."
+      },
       "GelesenAnfrage": {
         "required": [
           "bis"
@@ -10277,12 +14603,143 @@
         },
         "description": "Nachrichten gelesen bis (NA-04)."
       },
+      "GeodatenQuellenAnfrage": {
+        "required": [
+          "reihenfolge",
+          "postGisAn",
+          "postGisApiAn",
+          "overpassAn",
+          "overpassServer",
+          "overpassAus",
+          "cacheMinuten"
+        ],
+        "type": "object",
+        "properties": {
+          "reihenfolge": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "postGisAn": {
+            "type": "boolean"
+          },
+          "postGisApiAn": {
+            "type": "boolean"
+          },
+          "overpassAn": {
+            "type": "boolean"
+          },
+          "overpassServer": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "overpassAus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cacheMinuten": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        }
+      },
+      "GeodatenQuellenDto": {
+        "required": [
+          "reihenfolge",
+          "postGis",
+          "postGisApi",
+          "overpass",
+          "cacheMinuten"
+        ],
+        "type": "object",
+        "properties": {
+          "reihenfolge": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "postGis": {
+            "$ref": "#/components/schemas/DatenbankquelleDto"
+          },
+          "postGisApi": {
+            "$ref": "#/components/schemas/DatenbankquelleDto"
+          },
+          "overpass": {
+            "$ref": "#/components/schemas/OverpassQuelleDto"
+          },
+          "cacheMinuten": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        },
+        "description": "Geodaten-Quellen der Plattform (KA-15). Reihenfolge mit den Schlüsseln postgis, pgapi, overpass."
+      },
       "GeraeteartDto": {
         "enum": [
           "Browser",
           "App"
         ],
         "description": "Art des Geräts einer Anmeldung: Browser verfallen nach 90, Apps nach 180 Tagen ohne Verwendung (KO-13)."
+      },
+      "GeraeteergebnisDto": {
+        "required": [
+          "adresse",
+          "ok",
+          "ms",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "adresse": {
+            "type": "string"
+          },
+          "ok": {
+            "type": "boolean"
+          },
+          "ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Ergebnis einer direkten Abfrage des Geräts bei einem Overpass-Server."
+      },
+      "GeraeteergebnisseAnfrage": {
+        "required": [
+          "ergebnisse"
+        ],
+        "type": "object",
+        "properties": {
+          "ergebnisse": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeraeteergebnisDto"
+            }
+          }
+        }
       },
       "GerettetAnfrage": {
         "required": [
@@ -10296,6 +14753,119 @@
           }
         },
         "description": "«Gerettet» melden oder zurücknehmen (RE-02)."
+      },
+      "GewaessernetzDto": {
+        "required": [
+          "wege",
+          "stand",
+          "quelle",
+          "abfrage",
+          "server"
+        ],
+        "type": "object",
+        "properties": {
+          "wege": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GewaesserwegDto"
+            }
+          },
+          "stand": {
+            "$ref": "#/components/schemas/NetzStand"
+          },
+          "quelle": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "abfrage": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "server": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Gewässernetz eines Ausschnitts (SG-10). Bei NetzStand.Ausstehend ist die Liste leer; das Gerät fragt dann die\nIReadOnlyList&lt;string&gt; GewaessernetzDto.Server mit der string? GewaessernetzDto.Abfrage direkt und liefert das Ergebnis mit «GewaessernetzMelden» für alle."
+      },
+      "GewaessernetzMeldenAnfrage": {
+        "required": [
+          "ausschnitt",
+          "wege"
+        ],
+        "type": "object",
+        "properties": {
+          "ausschnitt": {
+            "$ref": "#/components/schemas/AusschnittAnfrage"
+          },
+          "wege": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GewaesserwegDto"
+            }
+          }
+        }
+      },
+      "GewaesserwegDto": {
+        "required": [
+          "id",
+          "knoten",
+          "punkte",
+          "art",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "knoten": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int64"
+            }
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            }
+          },
+          "art": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Wasserlauf wie bei Overpass: Knoten-IDs und Punkte ([Breite, Länge]) gleich lang; Art river, stream oder canal."
       },
       "GruppeDto": {
         "required": [
@@ -10578,6 +15148,511 @@
         },
         "description": "Eintrag im Kalender (EI-40)."
       },
+      "KarteDto": {
+        "required": [
+          "schluessel",
+          "name",
+          "art",
+          "url",
+          "subdomains",
+          "quellenangabe",
+          "quellenLink",
+          "maxZoom",
+          "nativZoom",
+          "abdeckung"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string",
+            "description": "Kennung."
+          },
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "art": {
+            "type": "string",
+            "description": "sat, topo, street oder vec."
+          },
+          "url": {
+            "type": "string",
+            "description": "Kachel-Adresse."
+          },
+          "subdomains": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Werte für {s}."
+          },
+          "quellenangabe": {
+            "type": "string",
+            "description": "Quellenangabe."
+          },
+          "quellenLink": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Link der Quellenangabe."
+          },
+          "maxZoom": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Grösste Zoomstufe.",
+            "format": "int32"
+          },
+          "nativZoom": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Grösste Zoomstufe des Anbieters.",
+            "format": "int32"
+          },
+          "abdeckung": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "[Süd, West, Nord, Ost] oder null."
+          }
+        },
+        "description": "Kartenanbieter für die Karte (KA-13)."
+      },
+      "KarteneinstellungenDto": {
+        "required": [
+          "karten",
+          "reihenfolge",
+          "standardKarte",
+          "kartenJeTyp",
+          "koordinatensystem",
+          "standortNaeheKm",
+          "symbolsaetze",
+          "symboleAus",
+          "ohneSymbol"
+        ],
+        "type": "object",
+        "properties": {
+          "karten": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eingeschaltete Anbieter."
+          },
+          "reihenfolge": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Reihenfolge aller Anbieter."
+          },
+          "standardKarte": {
+            "type": "string",
+            "description": "Standard."
+          },
+          "kartenJeTyp": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypKartenDto"
+            },
+            "description": "Abweichungen je Einsatztyp."
+          },
+          "koordinatensystem": {
+            "type": "string",
+            "description": "lv95, lv03, wgs84, wgs84dms."
+          },
+          "standortNaeheKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Distanz «im Einsatzgebiet».",
+            "format": "double"
+          },
+          "symbolsaetze": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eingeschaltete Symbolsätze."
+          },
+          "symboleAus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ausgeschaltete Symbole."
+          },
+          "ohneSymbol": {
+            "type": "boolean",
+            "description": "Markierungen ohne Symbol erlaubt."
+          }
+        },
+        "description": "Einstellungen «Karte» (Recht «Karte einstellen»)."
+      },
+      "KartenkatalogDto": {
+        "required": [
+          "karte",
+          "website",
+          "bedingungen",
+          "lizenz",
+          "gebiet",
+          "hinweis",
+          "verfuegbar"
+        ],
+        "type": "object",
+        "properties": {
+          "karte": {
+            "description": "Anbieter.",
+            "$ref": "#/components/schemas/KarteDto"
+          },
+          "website": {
+            "type": "string",
+            "description": "Website."
+          },
+          "bedingungen": {
+            "type": "string",
+            "description": "Nutzungsbedingungen."
+          },
+          "lizenz": {
+            "type": "string",
+            "description": "Lizenz."
+          },
+          "gebiet": {
+            "type": "string",
+            "description": "Abdeckung in Worten."
+          },
+          "hinweis": {
+            "type": "string",
+            "description": "Hinweis."
+          },
+          "verfuegbar": {
+            "type": "boolean",
+            "description": "Wählbar (eigene Karte nur, wenn eingerichtet)."
+          }
+        },
+        "description": "Kartenanbieter im Katalog der Verwaltung (KA-13, KA-15)."
+      },
+      "LagebildDto": {
+        "required": [
+          "einsatzId",
+          "pls",
+          "rettlingPls",
+          "fliessgeschwindigkeit",
+          "fliessQuelle",
+          "flusssperren",
+          "markierungen",
+          "absuche",
+          "einstellungen"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatzId": {
+            "type": "string",
+            "description": "Einsatz.",
+            "format": "uuid"
+          },
+          "pls": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "PLS des Einsatzes.",
+                "$ref": "#/components/schemas/PlsDto"
+              }
+            ]
+          },
+          "rettlingPls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RettlingPlsDto"
+            },
+            "description": "PLS der Rettlinge."
+          },
+          "fliessgeschwindigkeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "m/s.",
+            "format": "double"
+          },
+          "fliessQuelle": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Quelle, wenn aus einer Vorhersage übernommen."
+          },
+          "flusssperren": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Flusssperren (Funktion Suchgebiet).",
+                "$ref": "#/components/schemas/FlusssperrenDto"
+              }
+            ]
+          },
+          "markierungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MarkierungDto"
+            },
+            "description": "Markierungen (Funktion «poi»)."
+          },
+          "absuche": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Abgesuchte Strecken (Funktionen «swept» und «area»).",
+                "$ref": "#/components/schemas/AbsuchestandDto"
+              }
+            ]
+          },
+          "einstellungen": {
+            "description": "Kartenanbieter des Typs und Einstellungen der Organisation.",
+            "$ref": "#/components/schemas/LageeinstellungenDto"
+          }
+        },
+        "description": "Lage eines Einsatzes für die Karte; Teile ausgeschalteter Funktionen fehlen (FU-02)."
+      },
+      "LageeinstellungenDto": {
+        "required": [
+          "karten",
+          "standardKarte",
+          "koordinatensystem",
+          "standortNaeheKm",
+          "symbole",
+          "ohneSymbol",
+          "navigationsApps",
+          "navigationStandard",
+          "vergleichsgeschwindigkeiten",
+          "objektartenImEinsatz"
+        ],
+        "type": "object",
+        "properties": {
+          "karten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KarteDto"
+            },
+            "description": "Anbieter in der Reihenfolge."
+          },
+          "standardKarte": {
+            "type": "string",
+            "description": "Standard."
+          },
+          "koordinatensystem": {
+            "type": "string",
+            "description": "Vorgabe der Organisation."
+          },
+          "standortNaeheKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Distanz «im Einsatzgebiet».",
+            "format": "double"
+          },
+          "symbole": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatzsymbolDto"
+            },
+            "description": "Wählbare Symbole."
+          },
+          "ohneSymbol": {
+            "type": "boolean",
+            "description": "Markierungen ohne Symbol erlaubt."
+          },
+          "navigationsApps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eingeschaltete Navigations-Apps."
+          },
+          "navigationStandard": {
+            "type": "string",
+            "description": "Standard."
+          },
+          "vergleichsgeschwindigkeiten": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "km/h."
+          },
+          "objektartenImEinsatz": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "In der Geodaten-Ebene angebotene Objektarten."
+          }
+        },
+        "description": "Einstellungen der Lage für die Einsatz-App."
+      },
+      "Lageform": {
+        "enum": [
+          "Punkt",
+          "Bereich",
+          "Linie"
+        ],
+        "description": "Form einer Markierung oder eines festen Standorts."
+      },
+      "LagefunktionenDto": {
+        "required": [
+          "navigationAus",
+          "navigationStandard",
+          "vergleichsgeschwindigkeiten",
+          "absucheSichtweite",
+          "absucheVerblassen"
+        ],
+        "type": "object",
+        "properties": {
+          "navigationAus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ausgeschaltete Navigations-Apps."
+          },
+          "navigationStandard": {
+            "type": "string",
+            "description": "Standard."
+          },
+          "vergleichsgeschwindigkeiten": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "km/h, höchstens 5."
+          },
+          "absucheSichtweite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "m, 0 bis 200.",
+            "format": "int32"
+          },
+          "absucheVerblassen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Stunden, 1 bis 48.",
+            "format": "int32"
+          }
+        },
+        "description": "Einstellungen der Funktionen (Recht «Funktionen einstellen»)."
+      },
+      "LageverwaltungDto": {
+        "required": [
+          "karte",
+          "funktionen",
+          "objektarten",
+          "katalog",
+          "symbole",
+          "symbolsaetze",
+          "navigationsApps",
+          "koordinatensysteme"
+        ],
+        "type": "object",
+        "properties": {
+          "karte": {
+            "description": "Einstellungen «Karte».",
+            "$ref": "#/components/schemas/KarteneinstellungenDto"
+          },
+          "funktionen": {
+            "description": "Einstellungen der Funktionen.",
+            "$ref": "#/components/schemas/LagefunktionenDto"
+          },
+          "objektarten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjektartVorgabeDto"
+            },
+            "description": "Vorgaben je Objektart."
+          },
+          "katalog": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KartenkatalogDto"
+            },
+            "description": "Kartenanbieter."
+          },
+          "symbole": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatzsymbolDto"
+            },
+            "description": "Alle Einsatzsymbole."
+          },
+          "symbolsaetze": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "description": "Symbolsätze (Schlüssel, Name)."
+          },
+          "navigationsApps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alle Navigations-Apps."
+          },
+          "koordinatensysteme": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Alle Koordinatensysteme."
+          }
+        },
+        "description": "Alle Einstellungen der Lage mit Katalogen für die Verwaltung."
+      },
       "LogeintragDto": {
         "required": [
           "id",
@@ -10727,6 +15802,127 @@
           }
         },
         "description": "Öffentliche Angaben eines Mandanten, z. B. für die Anmeldeseite; ohne Anmeldung abrufbar."
+      },
+      "MarkierungAnfrage": {
+        "required": [
+          "form",
+          "name",
+          "farbe",
+          "symbol",
+          "punkte"
+        ],
+        "type": "object",
+        "properties": {
+          "form": {
+            "description": "Punkt, Bereich oder Linie.",
+            "$ref": "#/components/schemas/Lageform"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezeichnung; mit Symbol optional."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "#rrggbb."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatzsymbol (nur Punkte)."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge] je Punkt."
+          }
+        },
+        "description": "Markierung setzen (MB-01, MB-12, MB-13)."
+      },
+      "MarkierungDto": {
+        "required": [
+          "id",
+          "form",
+          "name",
+          "farbe",
+          "symbol",
+          "punkte",
+          "erstelltVon",
+          "erstellt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "form": {
+            "description": "Punkt, Bereich oder Linie.",
+            "$ref": "#/components/schemas/Lageform"
+          },
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "#rrggbb."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatzsymbol (MB-13)."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge] je Punkt."
+          },
+          "erstelltVon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Konto.",
+            "format": "uuid"
+          },
+          "erstellt": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          }
+        },
+        "description": "Markierung, Bereich oder Linie der Einsatzleitung (MB-01, MB-12)."
       },
       "MeineAusbildungDto": {
         "required": [
@@ -11176,6 +16372,251 @@
         },
         "description": "Nachricht (NA-01)."
       },
+      "NavigationspunktDto": {
+        "required": [
+          "breite",
+          "laenge",
+          "notiz"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "notiz": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kommentar."
+          }
+        },
+        "description": "Navigationspunkt (MB-15)."
+      },
+      "NetzStand": {
+        "enum": [
+          "Neu",
+          "Zwischenspeicher",
+          "Veraltet",
+          "Ausstehend"
+        ],
+        "description": "Stand des gelieferten Gewässernetzes."
+      },
+      "ObjektartDto": {
+        "required": [
+          "schluessel",
+          "bezeichnung",
+          "kuerzel",
+          "symbol"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string"
+          },
+          "bezeichnung": {
+            "type": "string"
+          },
+          "kuerzel": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          }
+        }
+      },
+      "ObjektartVorgabeDto": {
+        "required": [
+          "art",
+          "kategorieId",
+          "eigenschaften",
+          "farbe",
+          "kuerzel",
+          "imEinsatz",
+          "nurPunkt"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "Objektart."
+          },
+          "kategorieId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kategorie.",
+            "format": "uuid"
+          },
+          "eigenschaften": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Eigenschaften."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "imEinsatz": {
+            "type": "boolean",
+            "description": "In der Einsatz-App angeboten."
+          },
+          "nurPunkt": {
+            "type": "boolean",
+            "description": "Immer als Punkt übernehmen."
+          }
+        },
+        "description": "Vorgaben je Objektart (MB-16)."
+      },
+      "ObjektDto": {
+        "required": [
+          "ref",
+          "art",
+          "name",
+          "gewaesser",
+          "merkmale",
+          "breite",
+          "laenge",
+          "punkte",
+          "linie"
+        ],
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string"
+          },
+          "art": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "gewaesser": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "merkmale": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "punkte": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            }
+          },
+          "linie": {
+            "type": "boolean"
+          }
+        },
+        "description": "Objekt am Gewässer (KA-16); Punkte als [Breite, Länge], null bei einem Punkt."
+      },
+      "ObjektkachelDto": {
+        "required": [
+          "x",
+          "y",
+          "objekte",
+          "quelle",
+          "zeit",
+          "veraltet"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "y": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "objekte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ObjektDto"
+            }
+          },
+          "quelle": {
+            "type": "string"
+          },
+          "zeit": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "veraltet": {
+            "type": "boolean"
+          }
+        },
+        "description": "Objekte einer Kachel von 0,1 Grad; bool ObjektkachelDto.Veraltet, wenn keine Quelle geantwortet hat und ältere Daten kommen."
+      },
       "OptionImEinsatzDto": {
         "required": [
           "id",
@@ -11244,6 +16685,38 @@
           }
         },
         "description": "Ort setzen oder löschen."
+      },
+      "OverpassQuelleDto": {
+        "required": [
+          "an",
+          "server",
+          "aus",
+          "standard"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean"
+          },
+          "server": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "aus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "standard": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
       },
       "PasswortAendernAnfrage": {
         "required": [
@@ -11383,6 +16856,82 @@
         },
         "description": "Ausbildungen einer Person (AU-04)."
       },
+      "PlsAnfrage": {
+        "required": [
+          "breite",
+          "laenge",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beginn der Drift.",
+            "format": "date-time"
+          }
+        },
+        "description": "PLS setzen oder verschieben; ohne Zeit gilt der Alarmeingang."
+      },
+      "PlsDto": {
+        "required": [
+          "breite",
+          "laenge",
+          "zeit",
+          "alarmzeit"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Beginn der Drift.",
+            "format": "date-time"
+          },
+          "alarmzeit": {
+            "type": "boolean",
+            "description": "Zeit = Alarmeingang (nicht eigens gesetzt)."
+          }
+        },
+        "description": "PLS des Einsatzes (SG-01, SG-03)."
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -11520,6 +17069,239 @@
           }
         },
         "description": "Öffentliche Konfiguration für Web-Push über Firebase; leer, wenn Push nicht eingerichtet ist."
+      },
+      "QuelleAnfrage": {
+        "required": [
+          "aktion"
+        ],
+        "type": "object",
+        "properties": {
+          "aktion": {
+            "type": "string",
+            "description": "«bestaetigen», «loesen» oder «uebernehmen» (Lage und Name aus dem neuen Stand)."
+          }
+        },
+        "description": "Abweichung bestätigen, Verknüpfung lösen oder neuen Stand übernehmen."
+      },
+      "QuellenstatistikDto": {
+        "required": [
+          "seit",
+          "zeilen"
+        ],
+        "type": "object",
+        "properties": {
+          "seit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "zeilen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatistikZeileDto"
+            }
+          }
+        }
+      },
+      "QuellentestAnfrage": {
+        "required": [
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        }
+      },
+      "QuellentestDto": {
+        "required": [
+          "ok",
+          "fehler",
+          "hinweis",
+          "version",
+          "srid",
+          "zeilen",
+          "wege",
+          "namen",
+          "ms",
+          "abfrageMs"
+        ],
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "hinweis": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "srid": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "zeilen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int64"
+          },
+          "wege": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "namen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "abfrageMs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        },
+        "description": "Ergebnis eines Tests einer Datenbankquelle mit einer Beispielabfrage von 5 km um den Punkt (Standard Bern)."
+      },
+      "QuellstandDto": {
+        "required": [
+          "ref",
+          "art",
+          "name",
+          "gewaesser",
+          "merkmale",
+          "breite",
+          "laenge",
+          "punkte",
+          "linie"
+        ],
+        "type": "object",
+        "properties": {
+          "ref": {
+            "type": "string",
+            "description": "OSM-Kennung."
+          },
+          "art": {
+            "type": "string",
+            "description": "Objektart."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "gewaesser": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gewässer."
+          },
+          "merkmale": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "OSM-Merkmale."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Bezugspunkt.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Bezugspunkt.",
+            "format": "double"
+          },
+          "punkte": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Linie oder Fläche."
+          },
+          "linie": {
+            "type": "boolean",
+            "description": "Punkte bilden eine Linie."
+          }
+        },
+        "description": "Stand eines Objekts der Geodaten (MB-16)."
       },
       "RechtDto": {
         "required": [
@@ -11799,6 +17581,46 @@
         },
         "description": "Rettling (RE-01)."
       },
+      "RettlingPlsDto": {
+        "required": [
+          "rettlingId",
+          "breite",
+          "laenge",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "rettlingId": {
+            "type": "string",
+            "description": "Rettling.",
+            "format": "uuid"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Beginn der Drift.",
+            "format": "date-time"
+          }
+        },
+        "description": "PLS eines Rettlings (SG-02)."
+      },
       "RichtlinieDto": {
         "required": [
           "minLaenge",
@@ -11922,7 +17744,8 @@
           "name",
           "farbe",
           "leitung",
-          "aktiv"
+          "aktiv",
+          "posten"
         ],
         "type": "object",
         "properties": {
@@ -11946,6 +17769,10 @@
           "aktiv": {
             "type": "boolean",
             "description": "Wählbar."
+          },
+          "posten": {
+            "type": "boolean",
+            "description": "Posten: der Standort beendet das Suchgebiet (SG-08)."
           }
         },
         "description": "Spezialrolle im Einsatz."
@@ -12267,6 +18094,304 @@
         },
         "description": "Eigener Standort (EK-01)."
       },
+      "StandorteigenschaftAnfrage": {
+        "required": [
+          "name",
+          "symbol",
+          "farbe",
+          "wirkung",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kurzzeichen oder Emoji."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "#rrggbb."
+          },
+          "wirkung": {
+            "description": "Wirkung.",
+            "$ref": "#/components/schemas/StandortWirkung"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Eigenschaft anlegen oder ändern."
+      },
+      "StandorteigenschaftDto": {
+        "required": [
+          "id",
+          "name",
+          "symbol",
+          "farbe",
+          "wirkung",
+          "aktiv",
+          "sortierung"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kurzzeichen oder Emoji."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "#rrggbb."
+          },
+          "wirkung": {
+            "description": "Wirkung.",
+            "$ref": "#/components/schemas/StandortWirkung"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "sortierung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Reihenfolge.",
+            "format": "int32"
+          }
+        },
+        "description": "Eigenschaft fester Standorte (MB-14)."
+      },
+      "StandortkategorieAnfrage": {
+        "required": [
+          "name",
+          "eingeblendet"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name."
+          },
+          "eingeblendet": {
+            "type": "boolean",
+            "description": "Standardmässig eingeblendet."
+          }
+        },
+        "description": "Kategorie anlegen oder ändern."
+      },
+      "StandortkategorieDto": {
+        "required": [
+          "id",
+          "name",
+          "eingeblendet",
+          "sortierung"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "eingeblendet": {
+            "type": "boolean",
+            "description": "Standardmässig eingeblendet."
+          },
+          "sortierung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Reihenfolge.",
+            "format": "int32"
+          }
+        },
+        "description": "Kategorie fester Standorte (MB-07)."
+      },
+      "StandortquelleDto": {
+        "required": [
+          "objekte",
+          "uebernommen",
+          "geprueft",
+          "status",
+          "neu",
+          "abweichungen"
+        ],
+        "type": "object",
+        "properties": {
+          "objekte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuellstandDto"
+            },
+            "description": "Übernommener Stand."
+          },
+          "uebernommen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          },
+          "geprueft": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter Abgleich.",
+            "format": "date-time"
+          },
+          "status": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Ergebnis des Abgleichs.",
+                "$ref": "#/components/schemas/Abgleichstatus"
+              }
+            ]
+          },
+          "neu": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuellstandDto"
+            },
+            "description": "Neuer Stand bei Abweichung."
+          },
+          "abweichungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AbweichungDto"
+            },
+            "description": "Abweichungen."
+          }
+        },
+        "description": "Verknüpfung mit den Geodaten (MB-17)."
+      },
+      "StandortWirkung": {
+        "enum": [
+          "Anzeige",
+          "Warnung",
+          "Sperre",
+          "Schwall"
+        ],
+        "description": "Wirkung einer Eigenschaft fester Standorte (MB-14)."
+      },
+      "StatistikZeileDto": {
+        "required": [
+          "adresse",
+          "herkunft",
+          "nutzungen",
+          "erfolge",
+          "fehler",
+          "mittelMs",
+          "letzterErfolg",
+          "letzterFehler",
+          "fehlertext"
+        ],
+        "type": "object",
+        "properties": {
+          "adresse": {
+            "type": "string"
+          },
+          "herkunft": {
+            "type": "string"
+          },
+          "nutzungen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "erfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "fehler": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "mittelMs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "letzterErfolg": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "letzterFehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "fehlertext": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
       "SystemadministratorAnfrage": {
         "required": [
           "anmeldename",
@@ -12402,6 +18527,64 @@
         },
         "description": "Ton für kritische Alarme."
       },
+      "TypKartenDto": {
+        "required": [
+          "einsatztypId",
+          "aus",
+          "standard"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypId": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "aus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ausgeschaltete Anbieter."
+          },
+          "standard": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Standard des Typs."
+          }
+        },
+        "description": "Kartenanbieter je Einsatztyp."
+      },
+      "UebernehmenAnfrage": {
+        "required": [
+          "objekte",
+          "standort"
+        ],
+        "type": "object",
+        "properties": {
+          "objekte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuellstandDto"
+            },
+            "description": "1 bis 20 Objekte."
+          },
+          "standort": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Angaben; fehlende aus dem Objekt und den Vorgaben der Objektart.",
+                "$ref": "#/components/schemas/FesterStandortAnfrage"
+              }
+            ]
+          }
+        },
+        "description": "Objekte der Geodaten als festen Standort übernehmen (MB-16); mehrere = zusammengefasst."
+      },
       "VerfuegbarkeitDto": {
         "required": [
           "staende",
@@ -12433,6 +18616,24 @@
           }
         },
         "description": "Verfügbarkeit aller Personen für die Verwaltung (EI-20, EI-39)."
+      },
+      "VerschiebenAnfrage": {
+        "required": [
+          "richtung"
+        ],
+        "type": "object",
+        "properties": {
+          "richtung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "-1 = nach oben, 1 = nach unten.",
+            "format": "int32"
+          }
+        },
+        "description": "Eintrag um eine Stelle verschieben."
       },
       "VorlageExterneDto": {
         "required": [
@@ -12702,7 +18903,16 @@
       "name": "Push"
     },
     {
+      "name": "Geodaten"
+    },
+    {
       "name": "Plattform-Administration"
+    },
+    {
+      "name": "Lage"
+    },
+    {
+      "name": "Lage-Verwaltung"
     }
   ]
 }

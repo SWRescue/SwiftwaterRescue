@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Anwendungsfälle als Vertical Slices; Abhängigkeiten nur nach innen und zu Contracts anderer Module -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Swiftwater.Lage.Domain\Swiftwater.Lage.Domain.csproj" />
+    <ProjectReference Include="..\Swiftwater.Lage.Contracts\Swiftwater.Lage.Contracts.csproj" />
+    <ProjectReference Include="..\..\Einsaetze\Swiftwater.Einsaetze.Contracts\Swiftwater.Einsaetze.Contracts.csproj" />
+    <ProjectReference Include="..\..\Geodaten\Swiftwater.Geodaten.Contracts\Swiftwater.Geodaten.Contracts.csproj" />
+  </ItemGroup>
+</Project>

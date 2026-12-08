@@ -121,6 +121,24 @@ Push läuft über das bestehende Firebase-Projekt (Firebase Cloud Messaging, HTT
 - Web-Push braucht HTTPS und auf iPhone/iPad eine zum Home-Bildschirm hinzugefügte App (ab iOS 16.4).
 - Prüfen: Seite «Einsätze» → «Benachrichtigungen» → «Einschalten», dann «Testalarm an mich».
 
+## Geodaten
+Gewässernetz und Objekte am Gewässer (ADR 0020) holt die API aus den Quellen, die die Plattformadministration unter «Plattform → Geodaten-Quellen» einschaltet und ordnet. Die Verbindungsangaben stehen nur in der Konfiguration:
+
+| Einstellung | Bedeutung |
+|---|---|
+| `ConnectionStrings:PostGis` | Verbindung zur eigenen PostGIS-Datenbank (Npgsql). **Geheim**, nur App-Einstellung bzw. Key Vault. |
+| `Geodaten:PostGis:Tabelle`, `ObjektTabelle` | Tabellen der Wasserläufe und der Objekte (Standard `sw_waterways`, `sw_features`). |
+| `Geodaten:PostGisApi:Adresse`, `Layer`, `ObjektLayer` | Adresse und Layer der PostGIS-API. |
+| `Geodaten:PostGisApi:Schluessel` | API-Key der PostGIS-API. **Geheim.** |
+| `Geodaten:InterneAdressenErlaubt` | Quellen im internen Netz erlauben (Standard aus; nur für Tests und eigene Server im lokalen Netz). |
+| `Lage:EigeneKarte` | Adresse der eigenen PMTiles-Karte (relativ oder `https`); leer = nicht angeboten. |
+
+- Ohne eingerichtete Quelle fragt die Oberfläche Overpass direkt vom Gerät ab und meldet das Ergebnis für die Statistik.
+- Prüfen: «Plattform → Geodaten-Quellen» → «Testen» (fragt 5 km um Bern ab), danach steht die Quelle in der Statistik.
+
+## Native App (CI)
+Der Workflow `mobile.yml` läuft bei Änderungen in `mobile/`: `flutter analyze`, `flutter test`, dann Android-APK (Linux) und iOS-IPA (macOS) **ohne Signatur** als Artefakte des Laufs. Signaturschlüssel, Firebase-Angaben der App und Zugänge zu App Store Connect und Google Play kommen später nur als Secrets dazu, nie ins Repository.
+
 ## Prüfadressen
 - `/api/health` – Zustand des Prozesses, ohne Datenbank (für Azure Health Check und Überwachung)
 - `/api/health/bereit` – Zustand mit Datenbank

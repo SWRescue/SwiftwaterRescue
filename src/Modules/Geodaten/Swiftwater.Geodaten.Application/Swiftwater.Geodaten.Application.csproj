@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Anwendungsfälle als Vertical Slices; Abhängigkeiten nur nach innen -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Swiftwater.Geodaten.Domain\Swiftwater.Geodaten.Domain.csproj" />
+    <ProjectReference Include="..\Swiftwater.Geodaten.Contracts\Swiftwater.Geodaten.Contracts.csproj" />
+  </ItemGroup>
+</Project>

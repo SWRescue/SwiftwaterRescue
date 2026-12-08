@@ -65,6 +65,12 @@ import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
           @if (einsatz() || einstellungen()) {
             <a routerLink="funktionen" routerLinkActive="aktiv">{{ t('funktion.titel') }}</a>
           }
+          @if (karte() || geo()) {
+            <a routerLink="standorte" routerLinkActive="aktiv">{{ t('standorte.titel') }}</a>
+          }
+          @if (karte() || einstellungen() || geo()) {
+            <a routerLink="lage" routerLinkActive="aktiv">{{ t('lageeinstellungen.titel') }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -90,6 +96,8 @@ export class Organisation {
   protected readonly einstellungen = this.kontext.darf('cfg_func');
   protected readonly applog = this.kontext.darf('applog');
   protected readonly einsatz = this.kontext.darf('cfg_inc');
+  protected readonly karte = this.kontext.darf('cfg_map');
+  protected readonly geo = this.kontext.darf('geo');
 
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();

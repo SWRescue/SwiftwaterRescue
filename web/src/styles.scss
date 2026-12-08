@@ -403,3 +403,45 @@ sw-karte > form > :last-child {
   margin-inline-end: 0.4rem;
   vertical-align: middle;
 }
+
+/* Symbole auf der Lagekarte (Leaflet divIcon) */
+.sw-marke {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  img {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 auto;
+  }
+  b {
+    font-size: 0.75rem;
+    padding: 0 0.25rem;
+    border-radius: 0.25rem;
+    background: #fffd;
+    color: #111;
+  }
+}
+.sw-punkt {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  margin: 8px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 2px #000;
+}
+.sw-kuerzel {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 3px;
+  border-radius: 13px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 3px #000a;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+}

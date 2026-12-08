@@ -17,11 +17,23 @@
     <Project Path="src/Modules/Einsatzkonfiguration/Swiftwater.Einsatzkonfiguration.Domain/Swiftwater.Einsatzkonfiguration.Domain.csproj" />
     <Project Path="src/Modules/Einsatzkonfiguration/Swiftwater.Einsatzkonfiguration.Infrastructure/Swiftwater.Einsatzkonfiguration.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Geodaten/">
+    <Project Path="src/Modules/Geodaten/Swiftwater.Geodaten.Application/Swiftwater.Geodaten.Application.csproj" />
+    <Project Path="src/Modules/Geodaten/Swiftwater.Geodaten.Contracts/Swiftwater.Geodaten.Contracts.csproj" />
+    <Project Path="src/Modules/Geodaten/Swiftwater.Geodaten.Domain/Swiftwater.Geodaten.Domain.csproj" />
+    <Project Path="src/Modules/Geodaten/Swiftwater.Geodaten.Infrastructure/Swiftwater.Geodaten.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Identitaet/">
     <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Application/Swiftwater.Identitaet.Application.csproj" />
     <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Contracts/Swiftwater.Identitaet.Contracts.csproj" />
     <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Domain/Swiftwater.Identitaet.Domain.csproj" />
     <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Infrastructure/Swiftwater.Identitaet.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Lage/">
+    <Project Path="src/Modules/Lage/Swiftwater.Lage.Application/Swiftwater.Lage.Application.csproj" />
+    <Project Path="src/Modules/Lage/Swiftwater.Lage.Contracts/Swiftwater.Lage.Contracts.csproj" />
+    <Project Path="src/Modules/Lage/Swiftwater.Lage.Domain/Swiftwater.Lage.Domain.csproj" />
+    <Project Path="src/Modules/Lage/Swiftwater.Lage.Infrastructure/Swiftwater.Lage.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/src/Modules/Organisation/">
     <Project Path="src/Modules/Organisation/Swiftwater.Organisation.Application/Swiftwater.Organisation.Application.csproj" />
@@ -43,7 +55,9 @@
     <Project Path="tests/Swiftwater.Architecture.Tests/Swiftwater.Architecture.Tests.csproj" />
     <Project Path="tests/Swiftwater.Einsaetze.Tests/Swiftwater.Einsaetze.Tests.csproj" />
     <Project Path="tests/Swiftwater.Einsatzkonfiguration.Tests/Swiftwater.Einsatzkonfiguration.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Geodaten.Tests/Swiftwater.Geodaten.Tests.csproj" />
     <Project Path="tests/Swiftwater.Identitaet.Tests/Swiftwater.Identitaet.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Lage.Tests/Swiftwater.Lage.Tests.csproj" />
     <Project Path="tests/Swiftwater.Organisation.Tests/Swiftwater.Organisation.Tests.csproj" />
     <Project Path="tests/Swiftwater.Plattform.Tests/Swiftwater.Plattform.Tests.csproj" />
     <Project Path="tests/Swiftwater.SharedKernel.Tests/Swiftwater.SharedKernel.Tests.csproj" />

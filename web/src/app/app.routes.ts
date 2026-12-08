@@ -50,7 +50,7 @@ export const routes: Routes = [
       },
       {
         path: 'einsaetze/:id',
-        loadComponent: () => import('./features/einsatz/einsatz').then((m) => m.Einsatz),
+        loadComponent: () => import('./features/einsatz/lagekarte').then((m) => m.Lagekarte),
       },
       {
         path: 'mitglieder',
@@ -97,6 +97,16 @@ export const routes: Routes = [
         path: 'vorlagen-externe',
         loadComponent: () =>
           import('./features/einsatzkonfiguration/vorlagen-externe').then((m) => m.VorlagenExterne),
+      },
+      {
+        path: 'standorte',
+        loadComponent: () =>
+          import('./features/lage-verwaltung/standorte').then((m) => m.FesteStandorte),
+      },
+      {
+        path: 'lage',
+        loadComponent: () =>
+          import('./features/lage-verwaltung/lage-einstellungen').then((m) => m.LageEinstellungen),
       },
       {
         path: 'applog',

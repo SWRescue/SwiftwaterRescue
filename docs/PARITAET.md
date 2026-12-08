@@ -103,10 +103,10 @@ Regeln:
 | EI-40 | Einsatz | 8 | offen | Kalender (admin.html#kalender, ohne Verwaltungsrecht): Monatsansicht und Liste mit allen terminlichen … | Etappe 2: Monatsansicht mit Abwesenheiten, Regeln und Ausbildungen; Einsätze im Kalender und Übungsplan mit Etappe 8 |
 | EI-41 | Einsatz | 4 | offen | Die Alarm-Meldung (Web-App rote Benachrichtigung, native App Vollbild) erscheint bei jedem Einsatztyp und … | Web: Banner bei jeder Stufe mit Ton gemäss Stufe; Annehmen direkt aus dem Banner und Vollbild nativ mit Etappe 5 |
 | EI-42 | Einsatz | 4 | offen | Persönlicher Testalarm im Profil (Karte «Alarmierung»): Stufe wählen (Kritisch, Hoch, Normal, Leise), nach … | Testalarm an sich selbst (Web und Push), sofort statt nach 30 s und ohne Abbrechen; im Profil mit Etappe 5 |
-| KA-01 | Lage | 5 | offen | Karte im Vollbild; alle Bedienelemente in einem versteckten Menü (☰) (AG). |  |
-| KA-02 | Lage | 5 | offen | Grundkarte swisstopo Luftbild (Standard), umschaltbar auf die in der Verwaltung eingeschalteten … |  |
-| KA-03 | Lage | 5 | offen | Fenster «Ansicht»: Grundkarte und je Kategorie ein Häkchen (Einsatzkräfte, Externe, Rettlinge, PLS, … |  |
-| KA-04 | Lage | 5 | offen | Karte drehbar (zwei Finger, Shift + Mausrad, Kompass); Klick auf den Kompass richtet nach Norden aus (AG). |  |
+| KA-01 | Lage | 5 | umgesetzt | Karte im Vollbild; alle Bedienelemente in einem versteckten Menü (☰) (AG). | Web: Lagekarte im Vollbild mit Menü und Seitenfenstern |
+| KA-02 | Lage | 5 | umgesetzt | Grundkarte swisstopo Luftbild (Standard), umschaltbar auf die in der Verwaltung eingeschalteten … | Web; Wahl pro Gerät |
+| KA-03 | Lage | 5 | offen | Fenster «Ansicht»: Grundkarte und je Kategorie ein Häkchen (Einsatzkräfte, Externe, Rettlinge, PLS, … | teilweise: Grundkarte und Ebenen; Messstationen und Helikopter mit Etappe 6 |
+| KA-04 | Lage | 5 | offen | Karte drehbar (zwei Finger, Shift + Mausrad, Kompass); Klick auf den Kompass richtet nach Norden aus (AG). | Drehen der Karte (leaflet-rotate) und Kompass fehlen |
 | KA-05 | Lage | 5 | offen | Startansicht beim Öffnen eines Einsatzes: Übersicht über alle aktiven Positionen (AG). |  |
 | KA-06 | Lage | 5 | offen | Kamerafokus: Suchgebiet (ganz und je Teilgebiet), Einsatzkräfte, Auto-Übersicht (hält alle sichtbaren … |  |
 | KA-07 | Lage | 5 | offen | Kartenknöpfe rechts unten einklappbar; eingeklappt zeigen sie die Summe der roten Zähler |  |
@@ -115,10 +115,10 @@ Regeln:
 | KA-10 | Lage | 5 | offen | Startansicht beim Öffnen der App ohne laufenden Einsatz: eigener Standort und alle eingeblendeten festen … |  |
 | KA-11 | Lage | 5 | offen | Das Menü (☰) zeigt im Einsatz oben den Einsatz mit Alarmzeit, Alarmstufe, PLS, Fliessgeschwindigkeit, … |  |
 | KA-12 | Lage | 5 | offen | Wird eine Benachrichtigung zum laufenden Einsatz geöffnet (Alarm, Nachricht, Entfernen; als … |  |
-| KA-13 | Lage | 5 | offen | Kartenanbieter (#106): Katalog freier Anbieter ohne Schlüssel mit Angabe von Abdeckung, Lizenz, … |  |
-| KA-14 | Lage | 5 | offen | Eigene OSM-Karte (#106): Vektorkarte aus OpenStreetMap als PMTiles-Datei auf dem eigenen Webserver, ohne … |  |
-| KA-15 | Lage | 5 | offen | Kartenanbieter in der Verwaltung einstellbar: ein/aus, Reihenfolge, Standard, Test einer Beispielkachel im … |  |
-| KA-16 | Lage | 5 | offen | Geodaten-Ebene: Objekte am Gewässer aus OpenStreetMap (Wehre, Staumauern, Kraftwerke, Schleusen, Brücken … |  |
+| KA-13 | Lage | 5 | umgesetzt | Kartenanbieter (#106): Katalog freier Anbieter ohne Schlüssel mit Angabe von Abdeckung, Lizenz, … | Katalog im Modul Lage |
+| KA-14 | Lage | 5 | offen | Eigene OSM-Karte (#106): Vektorkarte aus OpenStreetMap als PMTiles-Datei auf dem eigenen Webserver, ohne … | eigene PMTiles-Karte noch nicht |
+| KA-15 | Lage | 5 | umgesetzt | Kartenanbieter in der Verwaltung einstellbar: ein/aus, Reihenfolge, Standard, Test einer Beispielkachel im … | Verwaltung → Lage; je Einsatztyp |
+| KA-16 | Lage | 5 | umgesetzt | Geodaten-Ebene: Objekte am Gewässer aus OpenStreetMap (Wehre, Staumauern, Kraftwerke, Schleusen, Brücken … | Geodaten-Ebene mit Übernahme als fester Standort (Recht `geo`) |
 | KA-17 | Lage | 5 | offen | Richtungskegel am eigenen Standort (#317): Am blauen Punkt zeigt ein nach aussen verblassender blauer … |  |
 | EK-01 | Einsatz | 4 | offen | Teilnehmende teilen ihren Standort (sofern die Einrückoption es vorsieht) und können ihn manuell setzen … | Standort teilen im Web (alle 20 s, gemäss Einrückoption); von Hand setzen mit der Karte (Etappe 5) |
 | EK-02 | Einsatz | 4 | offen | Fenster «Einsatzkräfte»: Liste nach Spezialrolle gruppiert (Reihenfolge wie in der Verwaltung, ohne Rolle … | Liste mit Spezialrolle und Einrückoption; Gruppierung und Zähler am Knopf mit Etappe 5 |
@@ -134,32 +134,32 @@ Regeln:
 | EX-02 | Einsatz | 4 | umgesetzt | Vorlagen in der Verwaltung (Name, Beschreibung, Spezialrolle, Kürzel, Farbe, optional Standort in … | Etappe 3: Verwaltung; Etappe 4: Übernahme beim Erfassen |
 | EX-03 | Einsatz | 4 | offen | Eigene Darstellung auf der Karte (eckig, gestrichelt, Farbe, Kürzel); Posten-Rollen begrenzen das Suchgebiet | Mit Etappe 5 (Karte) |
 | EX-04 | Einsatz | 4 | umgesetzt | Ein- und ausschaltbar als Funktion | Funktion `ext` |
-| SG-01 | Lage | 5 | offen | Point last seen (PLS) des Einsatzes optional; die Einsatzleitung setzt, verschiebt oder entfernt ihn |  |
-| SG-02 | Lage | 5 | offen | Jeder Rettling kann einen eigenen PLS mit Zeitpunkt haben |  |
-| SG-03 | Lage | 5 | offen | Ein PLS gilt immer mit Zeitpunkt (Beginn der Drift), Standard Alarmeingang |  |
-| SG-04 | Lage | 5 | offen | Fliessgeschwindigkeit: von allen Teilnehmenden manuell setzbar (AG; BAFU-Vorschlag auf Wunsch entfernt). |  |
-| SG-05 | Lage | 5 | offen | Das Suchgebiet folgt dem Flusslauf (OSM-Gewässernetz), Ufergebiet 30 m je Seite, Länge aus … |  |
-| SG-06 | Lage | 5 | offen | An Gabelungen folgt das Suchgebiet allen Armen |  |
-| SG-07 | Lage | 5 | offen | Das Suchgebiet endet am ersten Sicherungs- bzw. Beobachtungsposten auf dem jeweiligen Arm, auch wenn er … |  |
-| SG-08 | Lage | 5 | offen | Mehrere PLS ergeben die Vereinigung ihrer Gebiete; es zählen nur vermisste Rettlinge; Hinweis mit … |  |
-| SG-09 | Lage | 5 | offen | Rückfall ohne Gewässernetz: Kreis um den PLS (AG). |  |
-| SG-10 | Lage | 5 | offen | Gewässernetz über den Server mit Cache, Sperre gegen doppelte Abfragen, abgelaufene Daten als Rückfall, … |  |
-| SG-11 | Lage | 5 | offen | Statistik der Overpass-Abfragen je Server und Quelle, zurücksetzbar |  |
-| SG-12 | Lage | 5 | offen | Zugriff auf Overpass gesamt und je Server abschaltbar |  |
-| SG-13 | Lage | 5 | offen | Hauptquelle für das Gewässernetz ist eine eigene PostGIS-Datenbank mit dem OSM-Auszug der Schweiz … |  |
-| SG-14 | Lage | 5 | offen | PostGIS in der Verwaltung einstellbar (Verbindung, Tabelle, Verschlüsselung, Passwort nie sichtbar), mit … |  |
-| SG-15 | Lage | 5 | offen | Weitere Quelle für das Gewässernetz: die PostGIS-API … |  |
-| SG-16 | Lage | 5 | offen | Die Reihenfolge der Quellen (PostGIS direkt, PostGIS-API, Overpass-Server) ist in der Verwaltung … |  |
-| SG-17 | Lage | 5 | offen | Flusssperren: Feste Standorte mit einer Eigenschaft der Wirkung «begrenzt Suchgebiet» (z. B. … |  |
-| SG-18 | Lage | 5 | offen | Die Einsatzleitung schaltet die Flusssperren im laufenden Einsatz für alle oder für einzelne Standorte aus … |  |
-| SG-19 | Lage | 5 | offen | ETA des Suchgebiets: Bei Einsatzkräften mit Standort, externen Einsatzkräften, Markierungen, Bereichen, … |  |
-| SG-20 | Lage | 5 | offen | Abgesuchte Strecken (#243): Die Karte zeigt, welche Strecken des Suchgebiets schon abgesucht wurden. Das … |  |
-| SG-21 | Lage | 5 | offen | Kartenebene «Abgesuchte Strecken» (im Fenster «Ansicht» ein- und ausblendbar): grün = abgesucht, die Farbe … |  |
-| SG-22 | Lage | 5 | offen | Die Einsatzleitung kann Abschnitte und ganze zusammenhängende Strecken von Hand als «abgesucht», «nicht … |  |
-| SG-23 | Lage | 5 | offen | Der Hinweis zum Suchgebiet nennt den Anteil des Abgesuchten, die Gesamtlänge und die grösste Lücke mit … |  |
-| SG-24 | Lage | 5 | offen | Verwaltung → Funktionen → «Abgesuchte Strecken»: Sichtweite über das Ufergebiet hinaus und Zeit bis zum … |  |
-| SG-25 | Lage | 5 | offen | Das gespeicherte Standortraster (Zeitpunkt und wer) erscheint im Datenschutzauszug, wird mit dem Einsatz … |  |
-| SG-26 | Lage | 5 | offen | Offen: Abdeckung im Replay über die Zeit |  |
+| SG-01 | Lage | 5 | umgesetzt | Point last seen (PLS) des Einsatzes optional; die Einsatzleitung setzt, verschiebt oder entfernt ihn | Berechnung im Client (ADR 0020) |
+| SG-02 | Lage | 5 | umgesetzt | Jeder Rettling kann einen eigenen PLS mit Zeitpunkt haben | Berechnung im Client (ADR 0020) |
+| SG-03 | Lage | 5 | umgesetzt | Ein PLS gilt immer mit Zeitpunkt (Beginn der Drift), Standard Alarmeingang | Berechnung im Client (ADR 0020) |
+| SG-04 | Lage | 5 | umgesetzt | Fliessgeschwindigkeit: von allen Teilnehmenden manuell setzbar (AG; BAFU-Vorschlag auf Wunsch entfernt). | Berechnung im Client (ADR 0020) |
+| SG-05 | Lage | 5 | umgesetzt | Das Suchgebiet folgt dem Flusslauf (OSM-Gewässernetz), Ufergebiet 30 m je Seite, Länge aus … | Berechnung im Client (ADR 0020) |
+| SG-06 | Lage | 5 | umgesetzt | An Gabelungen folgt das Suchgebiet allen Armen | Berechnung im Client (ADR 0020) |
+| SG-07 | Lage | 5 | umgesetzt | Das Suchgebiet endet am ersten Sicherungs- bzw. Beobachtungsposten auf dem jeweiligen Arm, auch wenn er … | Berechnung im Client (ADR 0020) |
+| SG-08 | Lage | 5 | umgesetzt | Mehrere PLS ergeben die Vereinigung ihrer Gebiete; es zählen nur vermisste Rettlinge; Hinweis mit … | Berechnung im Client (ADR 0020) |
+| SG-09 | Lage | 5 | umgesetzt | Rückfall ohne Gewässernetz: Kreis um den PLS (AG). | Berechnung im Client (ADR 0020) |
+| SG-10 | Lage | 5 | umgesetzt | Gewässernetz über den Server mit Cache, Sperre gegen doppelte Abfragen, abgelaufene Daten als Rückfall, … | Modul Geodaten, Cache und Ergebnis der Abfrage vom Gerät (ADR 0020) |
+| SG-11 | Lage | 5 | umgesetzt | Statistik der Overpass-Abfragen je Server und Quelle, zurücksetzbar | Plattform → Geodaten-Quellen |
+| SG-12 | Lage | 5 | umgesetzt | Zugriff auf Overpass gesamt und je Server abschaltbar | Plattform → Geodaten-Quellen |
+| SG-13 | Lage | 5 | umgesetzt | Hauptquelle für das Gewässernetz ist eine eigene PostGIS-Datenbank mit dem OSM-Auszug der Schweiz … | durch SG-16 abgelöst; PostGIS als einstellbare Quelle |
+| SG-14 | Lage | 5 | umgesetzt | PostGIS in der Verwaltung einstellbar (Verbindung, Tabelle, Verschlüsselung, Passwort nie sichtbar), mit … | Verbindung nur in der Konfiguration (ADR 0015), Test in der Plattform |
+| SG-15 | Lage | 5 | umgesetzt | Weitere Quelle für das Gewässernetz: die PostGIS-API … | Schlüssel nur in der Konfiguration (ADR 0015) |
+| SG-16 | Lage | 5 | umgesetzt | Die Reihenfolge der Quellen (PostGIS direkt, PostGIS-API, Overpass-Server) ist in der Verwaltung … | Plattform → Geodaten-Quellen |
+| SG-17 | Lage | 5 | umgesetzt | Flusssperren: Feste Standorte mit einer Eigenschaft der Wirkung «begrenzt Suchgebiet» (z. B. … | Berechnung im Client (ADR 0020) |
+| SG-18 | Lage | 5 | umgesetzt | Die Einsatzleitung schaltet die Flusssperren im laufenden Einsatz für alle oder für einzelne Standorte aus … | |
+| SG-19 | Lage | 5 | umgesetzt | ETA des Suchgebiets: Bei Einsatzkräften mit Standort, externen Einsatzkräften, Markierungen, Bereichen, … | Berechnung im Client (ADR 0020) |
+| SG-20 | Lage | 5 | umgesetzt | Abgesuchte Strecken (#243): Die Karte zeigt, welche Strecken des Suchgebiets schon abgesucht wurden. Das … | Raster serverseitig aus Standortmeldungen |
+| SG-21 | Lage | 5 | umgesetzt | Kartenebene «Abgesuchte Strecken» (im Fenster «Ansicht» ein- und ausblendbar): grün = abgesucht, die Farbe … | |
+| SG-22 | Lage | 5 | umgesetzt | Die Einsatzleitung kann Abschnitte und ganze zusammenhängende Strecken von Hand als «abgesucht», «nicht … | |
+| SG-23 | Lage | 5 | umgesetzt | Der Hinweis zum Suchgebiet nennt den Anteil des Abgesuchten, die Gesamtlänge und die grösste Lücke mit … | |
+| SG-24 | Lage | 5 | umgesetzt | Verwaltung → Funktionen → «Abgesuchte Strecken»: Sichtweite über das Ufergebiet hinaus und Zeit bis zum … | Verwaltung → Lage → Funktionen |
+| SG-25 | Lage | 5 | offen | Das gespeicherte Standortraster (Zeitpunkt und wer) erscheint im Datenschutzauszug, wird mit dem Einsatz … | Raster gespeichert und anonymisierbar; Datenschutzauszug und Bereinigung mit Etappe 9 |
+| SG-26 | Lage | 5 | offen | Offen: Abdeckung im Replay über die Zeit | mit dem Replay (Etappe 9) |
 | RE-01 | Einsatz | 4 | umgesetzt | Mehrere Rettlinge pro Einsatz mit Name und Beschreibung; ohne Namen «Unbekannter Rettling» fortlaufend … | Fortlaufende Nummer; «Unbekannter Rettling» übersetzt die Oberfläche |
 | RE-02 | Einsatz | 4 | offen | Erfassen, bearbeiten, Fundort markieren (eigener Standort oder Karte) und «gerettet» melden bzw. … | Erfassen, gerettet und zurücknehmen durch Teilnehmende, entfernen durch die Leitung; Fundort über die Karte mit Etappe 5 |
 | RE-03 | Einsatz | 4 | offen | Fenster «Rettlinge» gruppiert Vermisst → Standort bekannt → Gerettet (einklappbar), Zähler = nicht … | Liste mit Stand; Gruppierung und Zähler im Seitenfenster mit Etappe 5 |
@@ -169,28 +169,28 @@ Regeln:
 | NA-03 | Einsatz | 4 | umgesetzt | Optional lesen auch nicht Teilnehmende alle Nachrichten (nur lesend, ohne Benachrichtigung) (AG). | Einstellung «alle Nachrichten lesen» aus Etappe 3 |
 | NA-04 | Einsatz | 4 | offen | Eigenes Seitenfenster mit Zähler für Ungelesenes; an einen selbst gerichtete sind markiert (AG). | Zähler Ungelesenes und Markierung im Web; Seitenfenster mit Etappe 5 |
 | NA-05 | Einsatz | 4 | offen | Nachrichten speichern den Standort der sendenden Person und können eine Kartenmarkierung tragen (eigener … | Standort wird gespeichert; Kartenmarkierung mit Etappe 5 |
-| MB-01 | Lage | 5 | offen | Die Einsatzleitung setzt Markierungen (Punkt) und Bereiche (Polygon, 3–200 Eckpunkte) mit Bezeichnung und … |  |
-| MB-02 | Lage | 5 | offen | Fenster «Markierungen» in drei Gruppen: PLS, «Lage» (Markierungen, Bereiche und Linien der Einsatzleitung … |  |
-| MB-18 | Lage | 5 | offen | Im Fenster «Markierungen» stehen die festen Standorte während eines Einsatzes mit Suchgebiet getrennt «Im … |  |
-| MB-03 | Lage | 5 | offen | Feste Standorte: in der Verwaltung gepflegte Orte (Name, Beschreibung, Kürzel, Farbe, Standort, … |  |
-| MB-04 | Lage | 5 | offen | Vorbereitete Übungen wählen, welche festen Standorte gelten (alle aktiven oder eine Auswahl), und können … |  |
-| MB-05 | Lage | 5 | offen | Feste Standorte stehen auch ohne laufenden Einsatz auf der Karte der Einsatz-App (alle aktiven … |  |
-| MB-06 | Lage | 5 | offen | Auswahl- und Vorschaukarten der Verwaltung sind gross genug zum Wählen und bieten alle Kartenanbieter zur … |  |
-| MB-07 | Lage | 5 | offen | Kategorien fester Standorte (z. B. Bootseinwasserungen, Magazine): in der Verwaltung angelegt, je Standort … |  |
-| MB-10 | Lage | 5 | offen | Namen fester Standorte: Im Fenster «Ansicht» lässt sich unter «Feste Standorte» einstellen, ob die Namen … |  |
-| MB-09 | Lage | 5 | offen | Reihenfolge fester Standorte: In der Verwaltung lassen sich die Kategorien und innerhalb jeder Kategorie … |  |
-| MB-08 | Lage | 5 | offen | Feste Bereiche: Ein fester Standort kann statt eines Punkts eine Fläche sein (3–200 Eckpunkte, in der … |  |
-| MB-11 | Lage | 5 | offen | Feste Linien, z. B. Fahrrinnen: Ein fester Standort kann statt eines Punkts oder einer Fläche eine Linie … |  |
-| MB-12 | Lage | 5 | offen | Linien im Einsatz: Die Einsatzleitung zeichnet neben Markierungen und Bereichen auch Linien (2–200 Punkte … |  |
-| MB-13 | Lage | 5 | offen | Einsatzsymbole: Beim Setzen einer Markierung wählt die Einsatzleitung ein Symbol (Suche, «Zuletzt … |  |
-| MB-14 | Lage | 5 | offen | Eigenschaften fester Standorte: in der Verwaltung gepflegt (Name, Symbol, Farbe, Wirkung «nur Anzeige», … |  |
-| MB-15 | Lage | 5 | offen | Navigationspunkte: Ein fester Standort kann bis zu 10 Navigationspunkte mit Kommentar haben (z. B. … |  |
-| MB-16 | Lage | 5 | offen | Vorbereitungsansicht «Geodaten übernehmen» (Verwaltung → Karte & Daten): Objekte am Gewässer aus … |  |
-| MB-17 | Lage | 5 | offen | Abgleich mit der Quelle: Übernommene Standorte bleiben mit dem OSM-Objekt verknüpft und werden täglich … |  |
-| WZ-01 | Lage | 5 | offen | Flussdistanz: zwei Punkte antippen, Distanz entlang Gewässer und Luftlinie, Richtung, Koordinaten, … |  |
-| WZ-02 | Lage | 5 | offen | Navigation: Knopf 🧭 bei allen Positionen öffnet die Navigations-App (Google Maps, Apple Karten, Waze, … |  |
-| WZ-03 | Lage | 5 | offen | Koordinaten in allen Listen im gewählten System (LV95 Standard, LV03, WGS84 dezimal, WGS84 Grad/Min/Sek, … |  |
-| WZ-04 | Lage | 5 | offen | Die Flussdistanz nennt feste Standorte mit Wirkung «Warnung» oder «begrenzt Suchgebiet», die der Weg passiert |  |
+| MB-01 | Lage | 5 | umgesetzt | Die Einsatzleitung setzt Markierungen (Punkt) und Bereiche (Polygon, 3–200 Eckpunkte) mit Bezeichnung und … | |
+| MB-02 | Lage | 5 | offen | Fenster «Markierungen» in drei Gruppen: PLS, «Lage» (Markierungen, Bereiche und Linien der Einsatzleitung … | teilweise: Gruppen PLS, Lage und feste Standorte; Zusammenklappen pro Gerät fehlt |
+| MB-18 | Lage | 5 | offen | Im Fenster «Markierungen» stehen die festen Standorte während eines Einsatzes mit Suchgebiet getrennt «Im … | Distanz einstellbar; Aufteilung im Fenster «Markierungen» fehlt |
+| MB-03 | Lage | 5 | umgesetzt | Feste Standorte: in der Verwaltung gepflegte Orte (Name, Beschreibung, Kürzel, Farbe, Standort, … | Verwaltung → Feste Standorte |
+| MB-04 | Lage | 5 | offen | Vorbereitete Übungen wählen, welche festen Standorte gelten (alle aktiven oder eine Auswahl), und können … | mit den vorbereiteten Übungen (Etappe 8) |
+| MB-05 | Lage | 5 | offen | Feste Standorte stehen auch ohne laufenden Einsatz auf der Karte der Einsatz-App (alle aktiven … | Karte ohne Einsatz fehlt noch |
+| MB-06 | Lage | 5 | offen | Auswahl- und Vorschaukarten der Verwaltung sind gross genug zum Wählen und bieten alle Kartenanbieter zur … | Auswahlkarte in der Verwaltung fehlt; Koordinaten als Text |
+| MB-07 | Lage | 5 | offen | Kategorien fester Standorte (z. B. Bootseinwasserungen, Magazine): in der Verwaltung angelegt, je Standort … | Kategorien mit Standard umgesetzt; Wahl wird pro Gerät statt pro Person gespeichert |
+| MB-10 | Lage | 5 | offen | Namen fester Standorte: Im Fenster «Ansicht» lässt sich unter «Feste Standorte» einstellen, ob die Namen … | |
+| MB-09 | Lage | 5 | umgesetzt | Reihenfolge fester Standorte: In der Verwaltung lassen sich die Kategorien und innerhalb jeder Kategorie … | |
+| MB-08 | Lage | 5 | umgesetzt | Feste Bereiche: Ein fester Standort kann statt eines Punkts eine Fläche sein (3–200 Eckpunkte, in der … | |
+| MB-11 | Lage | 5 | umgesetzt | Feste Linien, z. B. Fahrrinnen: Ein fester Standort kann statt eines Punkts oder einer Fläche eine Linie … | |
+| MB-12 | Lage | 5 | umgesetzt | Linien im Einsatz: Die Einsatzleitung zeichnet neben Markierungen und Bereichen auch Linien (2–200 Punkte … | |
+| MB-13 | Lage | 5 | umgesetzt | Einsatzsymbole: Beim Setzen einer Markierung wählt die Einsatzleitung ein Symbol (Suche, «Zuletzt … | Symbole in `web/public/sym`; Ein- und Ausschalten in Verwaltung → Lage |
+| MB-14 | Lage | 5 | umgesetzt | Eigenschaften fester Standorte: in der Verwaltung gepflegt (Name, Symbol, Farbe, Wirkung «nur Anzeige», … | |
+| MB-15 | Lage | 5 | offen | Navigationspunkte: Ein fester Standort kann bis zu 10 Navigationspunkte mit Kommentar haben (z. B. … | Navigationspunkte gepflegt; Auswahl mit 🧭 fehlt (WZ-02) |
+| MB-16 | Lage | 5 | offen | Vorbereitungsansicht «Geodaten übernehmen» (Verwaltung → Karte & Daten): Objekte am Gewässer aus … | Übernahme aus der Lagekarte; eigene Vorbereitungsansicht in der Verwaltung fehlt |
+| MB-17 | Lage | 5 | offen | Abgleich mit der Quelle: Übernommene Standorte bleiben mit dem OSM-Objekt verknüpft und werden täglich … | Abgleich auf Knopfdruck umgesetzt; täglicher Lauf im Hintergrund fehlt |
+| WZ-01 | Lage | 5 | umgesetzt | Flussdistanz: zwei Punkte antippen, Distanz entlang Gewässer und Luftlinie, Richtung, Koordinaten, … | Vergleichsgeschwindigkeiten in Verwaltung → Lage |
+| WZ-02 | Lage | 5 | offen | Navigation: Knopf 🧭 bei allen Positionen öffnet die Navigations-App (Google Maps, Apple Karten, Waze, … | Navigations-Apps einstellbar; Knopf 🧭 auf der Karte fehlt |
+| WZ-03 | Lage | 5 | offen | Koordinaten in allen Listen im gewählten System (LV95 Standard, LV03, WGS84 dezimal, WGS84 Grad/Min/Sek, … | Koordinatensystem einstellbar; Anzeige in den Listen fehlt |
+| WZ-04 | Lage | 5 | offen | Die Flussdistanz nennt feste Standorte mit Wirkung «Warnung» oder «begrenzt Suchgebiet», die der Weg passiert | |
 | HE-01 | Mittel | 6 | offen | Luftfahrzeuge aus offenen ADS-B-Daten auf der Karte, über den Server abgefragt |  |
 | HE-02 | Mittel | 6 | offen | Hauptschalter, Ein/Aus je Einsatz mit Vorauswahl je Art; die Einsatzleitung schaltet im Einsatz um |  |
 | HE-03 | Mittel | 6 | offen | Konfigurierbar: Quellen (nur gratis und ohne Schlüssel), Filter (Rettungshelikopter, Helikopter, alle), … |  |
@@ -278,13 +278,13 @@ Regeln:
 | RC-07 | Datenschutz | 9 | offen | Datenschutzauszug je Person (Auskunftsbegehren nach DSG): alle zu einer Person gespeicherten Daten lesbar … |  |
 | RC-08 | Datenschutz | 9 | offen | Datenexport der Organisation: alle Daten der App als ZIP (je Tabelle JSON und CSV, optional … |  |
 | RC-09 | Datenschutz | 9 | offen | Jeder Auszug und Export wird mit Zeitpunkt, erstellender Person, betroffener Person und Format im Verlauf … |  |
-| NT-01 | Native App | 5 | offen | Native Apps für Android und iOS (Flutter), die die Einsatz-App des gewählten Backends nativ zeigen (ohne … |  |
+| NT-01 | Native App | 5 | offen | Native Apps für Android und iOS (Flutter), die die Einsatz-App des gewählten Backends nativ zeigen (ohne … | App übernommen (`mobile/`), spricht noch die alte API; Datenschicht `lib/neu` für die neue API |
 | NT-02 | Native App | 5 | offen | In der App lassen sich mehrere Backends (Server der Organisationen) hinzufügen, je mit eigener Anmeldung; … |  |
 | NT-03 | Native App | 5 | offen | Alarmstufen wie in der Web-App (EI-03): kritisch mit Vollbild und Dauerton (Android als Wecker, auch … |  |
 | NT-04 | Native App | 5 | offen | Android: Die App fragt alle aktiven Backends in einem Vordergrunddienst im eingestellten Abstand ab (10–60 … |  |
 | NT-05 | Native App | 5 | offen | Optional Push über Firebase Cloud Messaging (Android und iOS), sobald der Server ein Firebase-Dienstkonto … |  |
 | NT-06 | Native App | 5 | offen | Anmeldeschlüssel nur im sicheren Speicher des Geräts; jedes Konto spricht nur mit seinem Backend, fremde … |  |
-| NT-07 | Native App | 5 | offen | Eine GitHub-Actions-Pipeline baut die fertigen Pakete (Android APK und AAB, iOS IPA), signiert, sofern die … |  |
+| NT-07 | Native App | 5 | offen | Eine GitHub-Actions-Pipeline baut die fertigen Pakete (Android APK und AAB, iOS IPA), signiert, sofern die … | Pipeline baut APK und IPA ohne Signatur; Signatur, TestFlight und Google Play folgen |
 | NT-08 | Native App | 5 | offen | Standortfreigabe, eigener Standort und «Mein Standort» nutzen den Standort des Geräts, sobald die App ihn darf |  |
 | NT-09 | Native App | 5 | offen | Im Einsatz teilt die App den Standort auch bei gesperrtem Bildschirm oder geschlossener App, solange man … |  |
 | NT-11 | Native App | 5 | offen | Verwaltung, «Meine Einsätze» und Rechtliches öffnen sich in der nativen App in einer WebView, angemeldet … |  |
