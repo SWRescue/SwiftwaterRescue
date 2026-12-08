@@ -23,3 +23,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0017](0017-organisation-umsetzung.md) | Umsetzung der Organisation (Gruppen, Verfügbarkeit, Ausbildung, Applog) | vorgeschlagen |
 | [0018](0018-einsatzkonfiguration-umsetzung.md) | Umsetzung der Einsatzkonfiguration und des Migrationswerkzeugs | vorgeschlagen |
 | [0019](0019-einsatz-echtzeit-push.md) | Einsatz-Kern, Echtzeit und Push | vorgeschlagen |
+| [0020](0020-lage-geodaten.md) | Lage, Geodaten und Start der Flutter-Umstellung | vorgeschlagen |
