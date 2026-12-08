@@ -1,36 +1,40 @@
 using System.Net;
 using System.Net.Sockets;
 
-namespace Swiftwater.Geodaten.Infrastructure.Quellen;
+namespace Swiftwater.Infrastructure;
 
 /// <summary>
-/// Verbindungen zu einstellbaren Adressen (Overpass-Server) nur ins öffentliche Internet: Die Adresse wird beim Verbinden aufgelöst
+/// Verbindungen zu einstellbaren Adressen (Overpass-Server, Postfach, Medienserver, Transkription) nur ins öffentliche Internet: Die Adresse wird beim Verbinden aufgelöst
 /// und geprüft, damit niemand über die Einstellung interne Dienste erreicht (auch nicht über wechselnde DNS-Antworten).
 /// </summary>
-internal static class Netzschutz
+public static class Netzschutz
 {
     public static SocketsHttpHandler Handler(bool interneErlaubt) => new()
     {
         AllowAutoRedirect = false,
         ConnectTimeout = TimeSpan.FromSeconds(5),
         ConnectCallback = async (kontext, ct) =>
-        {
-            var adressen = await Dns.GetHostAddressesAsync(kontext.DnsEndPoint.Host, ct);
-            var ziel = adressen.FirstOrDefault(a => interneErlaubt || Oeffentlich(a))
-                ?? throw new HttpRequestException("Adresse im internen Netz nicht erlaubt");
-            var socket = new Socket(ziel.AddressFamily, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
-            try
-            {
-                await socket.ConnectAsync(new IPEndPoint(ziel, kontext.DnsEndPoint.Port), ct);
-                return new NetworkStream(socket, ownsSocket: true);
-            }
-            catch
-            {
-                socket.Dispose();
-                throw;
-            }
-        },
+            new NetworkStream(await VerbindenAsync(kontext.DnsEndPoint.Host, kontext.DnsEndPoint.Port, interneErlaubt, ct), ownsSocket: true),
     };
+
+    /// <summary>Verbindet einen Socket zum ersten erlaubten Ziel des Hosts (z. B. für IMAP).</summary>
+    public static async Task<Socket> VerbindenAsync(string host, int port, bool interneErlaubt, CancellationToken ct)
+    {
+        var adressen = await Dns.GetHostAddressesAsync(host, ct);
+        var ziel = adressen.FirstOrDefault(a => interneErlaubt || Oeffentlich(a))
+            ?? throw new HttpRequestException("Adresse im internen Netz nicht erlaubt");
+        var socket = new Socket(ziel.AddressFamily, SocketType.Stream, ProtocolType.Tcp) { NoDelay = true };
+        try
+        {
+            await socket.ConnectAsync(new IPEndPoint(ziel, port), ct);
+            return socket;
+        }
+        catch
+        {
+            socket.Dispose();
+            throw;
+        }
+    }
 
     public static bool Oeffentlich(IPAddress a)
     {

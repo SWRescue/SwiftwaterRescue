@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  effect,
+  inject,
+  input,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { fehlerSchluessel } from '../../core/fehler';
@@ -6,6 +13,11 @@ import { OrganisationKontext } from './organisation-kontext';
 import { Meldung } from '../../shared/meldung/meldung';
 import { Alarm } from '../../core/echtzeit/alarm';
 import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
+import { Api } from '../../core/api/generiert/api';
+import { faelligkeitenAusfuehren } from '../../core/api/generiert/fn/kommunikation/faelligkeiten-ausfuehren';
+
+/** Abstand, in dem offene Seiten fällige Arbeiten anstossen (IMAP-Abruf, stiller Test, Probealarm; ADR 0022). */
+export const FAELLIGKEITEN_MS = 60_000;
 
 /** Rahmen der Verwaltung einer Organisation mit den Bereichen, die die eigenen Rechte erlauben. */
 @Component({
@@ -76,6 +88,16 @@ import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
               t('sicherheitseinstellungen.titel')
             }}</a>
           }
+          @if (konnektivitaet()) {
+            <a routerLink="konnektivitaet" routerLinkActive="aktiv">{{
+              t('konnektivitaet.titel')
+            }}</a>
+          }
+          @if (erreichbarkeit()) {
+            <a routerLink="erreichbarkeit" routerLinkActive="aktiv">{{
+              t('erreichbarkeit.titel')
+            }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -103,6 +125,8 @@ export class Organisation {
   protected readonly einsatz = this.kontext.darf('cfg_inc');
   protected readonly karte = this.kontext.darf('cfg_map');
   protected readonly geo = this.kontext.darf('geo');
+  protected readonly konnektivitaet = this.kontext.darf('cfg_conn');
+  protected readonly erreichbarkeit = this.kontext.darf('reach');
 
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();
@@ -115,6 +139,14 @@ export class Organisation {
         void this.echtzeit.verbinden(this.mandant());
       }
     });
+    // Ohne Dauerprozess beim Hosting stossen offene Seiten die fälligen Arbeiten an; der Server sperrt Doppelläufe.
+    const api = inject(Api);
+    const zeitgeber = setInterval(() => {
+      if (document.visibilityState === 'visible' && this.kontext.meineRechte.hasValue()) {
+        api.invoke(faelligkeitenAusfuehren, { mandant: this.mandant() }).catch(() => undefined);
+      }
+    }, FAELLIGKEITEN_MS);
+    inject(DestroyRef).onDestroy(() => clearInterval(zeitgeber));
   }
 
   protected readonly fehler = fehlerSchluessel;

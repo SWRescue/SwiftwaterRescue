@@ -1,4 +1,5 @@
 using Azure.Monitor.OpenTelemetry.AspNetCore;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Infrastructure.Datenbank;
@@ -22,6 +23,16 @@ public static class Infrastruktur
         services.AddSingleton(TimeProvider.System);
         services.AddMemoryCache();
         services.AddSingleton<IMailVersand, MailVersand>();
+
+        // Schlüssel für Geheimnisse der Organisationen: in einem Ordner ausserhalb der Datenbank (Azure: Laufwerk der
+        // App, das alle Instanzen teilen; IIS: Ordner mit Rechten nur für den App-Pool), sonst Standard von ASP.NET Core.
+        var schutz = services.AddDataProtection().SetApplicationName("Swiftwater");
+        if (konfiguration["DataProtection:Pfad"] is { Length: > 0 } pfad)
+        {
+            schutz.PersistKeysToFileSystem(new DirectoryInfo(pfad));
+        }
+
+        services.AddSingleton<IGeheimnisschutz, Geheimnisschutz>();
 
         services.AddScoped<MandantKontext>();
         services.AddScoped<IMandantKontext>(sp => sp.GetRequiredService<MandantKontext>());

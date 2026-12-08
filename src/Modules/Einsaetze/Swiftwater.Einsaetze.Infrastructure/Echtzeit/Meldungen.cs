@@ -58,6 +58,14 @@ internal sealed partial class Meldungen(
         }
     }
 
+    public async Task StillAsync(IReadOnlyCollection<Guid> konten, MeldungDto meldung, CancellationToken ct)
+    {
+        if (konten.Count > 0 && await KennungAsync(ct) is { } kennung)
+        {
+            warteschlange.Einreihen(new PushAuftrag(konten, meldung with { Mandant = kennung }, Still: true));
+        }
+    }
+
     private async Task<string?> KennungAsync(CancellationToken ct) =>
         mandant.IstGesetzt ? (await katalog.NachIdAsync(mandant.MandantId, ct))?.Kennung : null;
 

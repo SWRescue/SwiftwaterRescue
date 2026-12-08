@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Modules\Kommunikation\Swiftwater.Kommunikation.Infrastructure\Swiftwater.Kommunikation.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>

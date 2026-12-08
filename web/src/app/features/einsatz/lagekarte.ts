@@ -72,6 +72,7 @@ import {
 import { Gewaessernetze, schluessel } from '../lage/gewaessernetze';
 import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
 import { posten, quellen, rettlingName, sperren } from '../lage/quellen';
+import { Funk } from '../funk/funk';
 import { Einsatz } from './einsatz';
 
 type Fenster =
@@ -85,7 +86,8 @@ type Fenster =
   | 'distanz'
   | 'gebiet'
   | 'wasserzeit'
-  | 'pegel';
+  | 'pegel'
+  | 'funk';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -161,6 +163,7 @@ const merken = (k: string, v: string) => {
     Sicherheitsleiste,
     Wasserzeit,
     Pegel,
+    Funk,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
   template: `
@@ -278,6 +281,11 @@ const merken = (k: string, v: string) => {
                 @if (an('wtime') || (an('dman') && leitung())) {
                   <button data-test="wasserzeit-fenster" (click)="fenster.set('wasserzeit')">
                     {{ t(an('wtime') ? 'sicherheit.wasserzeit' : 'sicherheit.totmann') }}
+                  </button>
+                }
+                @if (an('voice') && (teilnehmend() || leitung())) {
+                  <button data-test="funk-fenster" (click)="fenster.set('funk')">
+                    {{ t('funk.titel') }}
                   </button>
                 }
                 @if (an('hydro')) {
@@ -464,6 +472,9 @@ const merken = (k: string, v: string) => {
                 [ich]="ich()"
                 [kraefte]="lage.value()?.einsatzkraefte ?? []"
               />
+            }
+            @case ('funk') {
+              <sw-funk [einsatzId]="id()" />
             }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />

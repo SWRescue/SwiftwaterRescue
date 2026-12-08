@@ -249,4 +249,7 @@ internal sealed class OrteFake : IEinsatzorte
     public Task<IReadOnlyList<OrtDto>> LageorteAsync(Guid einsatzId, CancellationToken ct) => Task.FromResult<IReadOnlyList<OrtDto>>(Orte);
 
     public Task<IReadOnlyList<OrtDto>> FesteStandorteAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<OrtDto>>(Orte);
+
+    public Task<Swiftwater.SharedKernel.Result> SystemPlsAsync(Guid einsatzId, DateTimeOffset alarmzeit, double breite, double laenge, CancellationToken ct) =>
+        Task.FromResult(Swiftwater.SharedKernel.Result.Erfolg());
 }

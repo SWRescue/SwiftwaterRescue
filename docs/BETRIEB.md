@@ -148,6 +148,20 @@ Messdaten des BAFU (ADR 0021) holt die API für alle Mandanten gemeinsam und hä
 - Stand der Quellen: «Sicherheit und Umwelt» in der Verwaltung der Organisation (Messstationen und ADS-B).
 - Helikopter: Quellen, Filter und Umkreis stellt jede Organisation ein; fallen alle Quellen aus, pausiert die Abfrage 20 s.
 
+## Kommunikation
+Funk, E-Mail-Alarm und Erreichbarkeit (ADR 0022) stellt jede Organisation in der Verwaltung unter «Konnektivität» bzw. «Erreichbarkeit» ein.
+
+| Einstellung | Bedeutung |
+|---|---|
+| `DataProtection:Pfad` | Ordner für die Schlüssel von ASP.NET Data Protection. Damit verschlüsselt die API Postfach-Passwort, LiveKit-Geheimnis und Schlüssel der Transkription. **Muss dauerhaft und für alle Instanzen gleich sein**, sonst sind gespeicherte Geheimnisse nach einem Neustart unlesbar und müssen neu eingegeben werden. Nur für das Konto des App-Pools lesbar, nie im Repository. |
+| `Kommunikation:InterneAdressenErlaubt` | Nur Entwicklung und Tests: Postfach, Medienserver und Transkription auch im internen Netz erlauben (Standard aus). |
+
+- **Medienserver**: Für Live-Konferenzen braucht es einen eigenen [LiveKit](https://livekit.io)-Server (selbst betrieben oder LiveKit Cloud). Adresse (`wss://…`), API-Schlüssel und Geheimnis trägt die Organisation ein; «Medienserver testen» prüft die Anmeldung. Ohne Medienserver gibt es nur Durchsagen.
+- **Transkription**: Dienst mit OpenAI-kompatibler Schnittstelle (`/audio/transcriptions`), z. B. OpenAI oder ein eigener Whisper-Server.
+- **E-Mail-Alarm**: Postfach über IMAP (SSL/TLS oder STARTTLS) oder Weiterleitung der rohen E-Mail an den Webhook. «Neuen Schlüssel erzeugen» zeigt die Adressen von Webhook und Cron-Job einmal an.
+- **Cron-Job**: `POST https://<server>/api/t/<mandant>/faelligkeiten/cron?schluessel=<schlüssel>` jede Minute. Er ruft das Postfach ab und sendet stillen Test und Probealarm, auch wenn niemand die App offen hat. Ohne Cron-Job erledigen das die offenen Apps und Seiten.
+- Ausgehende Verbindungen nur zu den eingetragenen Adressen, nur auf öffentliche IP-Adressen.
+
 ## Native App (CI)
 Der Workflow `mobile.yml` läuft bei Änderungen in `mobile/`: `flutter analyze`, `flutter test`, dann Android-APK (Linux) und iOS-IPA (macOS) **ohne Signatur** als Artefakte des Laufs. Signaturschlüssel, Firebase-Angaben der App und Zugänge zu App Store Connect und Google Play kommen später nur als Secrets dazu, nie ins Repository.
 

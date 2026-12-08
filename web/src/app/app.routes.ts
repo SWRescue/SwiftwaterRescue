@@ -35,6 +35,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/plattform/plattform').then((m) => m.Plattform),
   },
   {
+    // Funk für Externe (FK-10): ohne Anmeldung, der Token im Link ist der Zugang.
+    path: 'gast/funk/:mandant/:token',
+    loadComponent: () => import('./features/funk/gast-funk').then((m) => m.GastFunk),
+  },
+  {
     path: 'o/:mandant',
     canMatch: [angemeldet],
     loadComponent: () => import('./features/organisation/organisation').then((m) => m.Organisation),
@@ -113,6 +118,20 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./features/sicherheit-verwaltung/sicherheit-einstellungen').then(
             (m) => m.SicherheitEinstellungen,
+          ),
+      },
+      {
+        path: 'konnektivitaet',
+        loadComponent: () =>
+          import('./features/kommunikation-verwaltung/konnektivitaet').then(
+            (m) => m.Konnektivitaet,
+          ),
+      },
+      {
+        path: 'erreichbarkeit',
+        loadComponent: () =>
+          import('./features/kommunikation-verwaltung/erreichbarkeit').then(
+            (m) => m.Erreichbarkeit,
           ),
       },
       {

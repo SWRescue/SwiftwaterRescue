@@ -453,6 +453,15 @@ public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeB
         await TeilnahmeEnde.MeldenAsync(beendet, k.Einsatz.Id, null, ct);
         var stufe = k.Typ?.WirksameStufeEnde ?? "Normal";
         await dienst.MeldenAsync(teilnehmende, new MeldungDto("ende", string.Empty, k.Einsatz.Id, stufe, k.Einsatz.Typname, k.Einsatz.Meldung, k.Einsatz.Typfarbe, null), ct);
+
+        // PW-06: Übrige Alarmierte (bei Stufe «Keine» auch die Teilnehmenden) erhalten nur die Rücknahme des Alarms
+        var ruecknahme = (await dienst.AufgeboteneAsync(k.Einsatz, k.Typ, null, ct))
+            .Where(x => x != anfrage.Akteur && (stufe == "Keine" || !teilnehmende.Contains(x))).ToList();
+        if (ruecknahme.Count > 0 && k.Einsatz.Kategorie != "Sekundaer")
+        {
+            await dienst.Meldungen.SendenAsync(ruecknahme, new MeldungDto("ruecknahme", string.Empty, k.Einsatz.Id, "Leise", k.Einsatz.Typname, k.Einsatz.Meldung, k.Einsatz.Typfarbe, null), push: true, ct);
+        }
+
         await dienst.Meldungen.GeaendertAsync(k.Einsatz.Id, ct);
         return Erledigt.Wert;
     }

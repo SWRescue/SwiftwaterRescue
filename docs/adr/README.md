@@ -25,3 +25,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0019](0019-einsatz-echtzeit-push.md) | Einsatz-Kern, Echtzeit und Push | vorgeschlagen |
 | [0020](0020-lage-geodaten.md) | Lage, Geodaten und Start der Flutter-Umstellung | vorgeschlagen |
 | [0021](0021-sicherheit-umwelt-mittel.md) | Sicherheit, Umwelt und Mittel | vorgeschlagen |
+| [0022](0022-kommunikation.md) | Kommunikation (Funk, E-Mail-Alarm, Erreichbarkeit) | vorgeschlagen |
