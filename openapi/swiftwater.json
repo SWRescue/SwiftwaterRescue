@@ -17923,7 +17923,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VerschiebenAnfrage"
+                "$ref": "#/components/schemas/EinordnenAnfrage"
               }
             }
           },
@@ -19828,7 +19828,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/VerschiebenAnfrage"
+                "$ref": "#/components/schemas/EinordnenAnfrage"
               }
             }
           },
@@ -22613,6 +22613,33 @@
           }
         },
         "description": "Eine Durchsage (FK-07)."
+      },
+      "EinordnenAnfrage": {
+        "required": [
+          "ziel",
+          "reihenfolge"
+        ],
+        "type": "object",
+        "properties": {
+          "ziel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neuer übergeordneter Ordner (bei Einträgen Pflicht).",
+            "format": "uuid"
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Position (nur Ordner).",
+            "format": "int32"
+          }
+        },
+        "description": "Ordner oder Eintrag verschieben (DO-14)."
       },
       "EinrueckoptionDto": {
         "required": [

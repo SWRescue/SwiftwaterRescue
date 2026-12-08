@@ -38,6 +38,9 @@ export const FAELLIGKEITEN_MS = 60_000;
           <a routerLink="einsaetze" routerLinkActive="aktiv" data-test="nav-einsaetze">{{
             t('einsatz.titel')
           }}</a>
+          <a routerLink="dokumente" routerLinkActive="aktiv" data-test="nav-dokumente">{{
+            t('dokumente.titel')
+          }}</a>
           @if (benutzer()) {
             <a routerLink="mitglieder" routerLinkActive="aktiv">{{
               t('organisation.mitglieder')
@@ -98,6 +101,12 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('erreichbarkeit.titel')
             }}</a>
           }
+          @if (dokumente()) {
+            <a routerLink="ablage" routerLinkActive="aktiv">{{ t('ablageverwaltung.titel') }}</a>
+          }
+          @if (einstellungen()) {
+            <a routerLink="fotos" routerLinkActive="aktiv">{{ t('fotoeinstellungen.titel') }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -127,6 +136,7 @@ export class Organisation {
   protected readonly geo = this.kontext.darf('geo');
   protected readonly konnektivitaet = this.kontext.darf('cfg_conn');
   protected readonly erreichbarkeit = this.kontext.darf('reach');
+  protected readonly dokumente = this.kontext.darf('docs');
 
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();

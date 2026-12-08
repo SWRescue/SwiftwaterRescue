@@ -400,20 +400,20 @@ Regeln:
 | PO-11 | Foederation | 10 | offen | Die native App zeigt gemeinsame Einsätze wie die Web-App (Karte «Gemeinsamer Einsatz», Lage, Listen, … |  |
 | PO-12 | Foederation | 10 | offen | Datenschutzerklärung nennt die eingetragenen Partner mit Host als Empfänger; Export der Organisation und … |  |
 | PO-13 | Foederation | 10 | offen | Signierte Anfragen zwischen Partnern gelten nur einmal (Einmalwert) und nur 2 Minuten; eine abgefangene … |  |
-| DO-01 | Dokumente | 8 | offen | Eine Ablage je Organisation für Unterlagen (Einsatzpläne, Checklisten, Merkblätter, Reglemente) mit … |  |
-| DO-02 | Dokumente | 8 | offen | Drei Arten von Einträgen: Datei mit Versionen (frühere wiederherstellbar, Anzahl einstellbar), Seite (Text … |  |
-| DO-03 | Dokumente | 8 | offen | Lesen je Ordner für alle Angemeldeten oder nur für bestimmte Einsatzgruppen bzw. Benutzerrollen; … |  |
-| DO-04 | Dokumente | 8 | offen | Einträge lassen sich Einsatztypen («Für diesen Einsatz») und festen Standorten zuordnen; im Popup bzw. … |  |
-| DO-05 | Dokumente | 8 | offen | Suche über Titel, Beschreibung, Schlagwörter, Text der Seiten und Text der PDFs (beim Hochladen … |  |
-| DO-06 | Dokumente | 8 | offen | Lesebestätigung je Eintrag: von allen Lesenden, nur von bestimmten Einsatzgruppen/Benutzerrollen oder … |  |
-| DO-07 | Dokumente | 8 | offen | Einsatzkräfte schlagen der Redaktion neue Einträge, neue Versionen oder Hinweise vor (höchstens 10 offene … |  |
-| DO-08 | Dokumente | 8 | offen | Favoriten je Person; Favoriten und von der Redaktion bestimmte Einträge werden auf dem Gerät offline … |  |
-| DO-09 | Dokumente | 8 | offen | Abschnitte des Fensters «Dokumente» (Lesebestätigung offen, Favoriten, An Standorten im Einsatzgebiet, Für … |  |
-| DO-10 | Dokumente | 8 | offen | Erlaubte Dateitypen aus einem Katalog ein-/ausschaltbar plus freie Endungen (nur zum Herunterladen); … |  |
-| DO-11 | Dokumente | 8 | offen | Die Einsatzleitung gibt einzelne Einträge (wahlweise nur aus «mit Externen teilbaren» Ordnern) an Externe … |  |
-| DO-12 | Dokumente | 8 | offen | Datenschutzauszug, Export der Organisation, endgültiges Löschen, Applikationslog und Datenschutzerklärung … |  |
-| DO-13 | Dokumente | 8 | offen | Native App: dieselbe Ablage mit Suche, Favoriten, Lesebestätigung, Vorschlägen (ohne Datei) und … |  |
-| DO-14 | Dokumente | 8 | offen | Verwaltung der Ablage mit Ordnerbaum (Anzahl Einträge, eingeschränkte Ordner gekennzeichnet, «Alle … |  |
+| DO-01 | Dokumente | 8 | offen | Eine Ablage je Organisation für Unterlagen (Einsatzpläne, Checklisten, Merkblätter, Reglemente) mit … | Seite «Dokumente» im Web für alle Mitglieder; Kartenknopf in der Einsatz-App und native App (DO-13) folgen |
+| DO-02 | Dokumente | 8 | offen | Drei Arten von Einträgen: Datei mit Versionen (frühere wiederherstellbar, Anzahl einstellbar), Seite (Text … | Datei mit Versionen, Seite und Link umgesetzt; Seiten als Text, Markdown mit Bildern folgt |
+| DO-03 | Dokumente | 8 | umgesetzt | Lesen je Ordner für alle Angemeldeten oder nur für bestimmte Einsatzgruppen bzw. Benutzerrollen; … | Lesen, Redaktion und Vorschlagen je Ordner (Gruppen, Benutzerrollen), Prüfung im Server |
+| DO-04 | Dokumente | 8 | offen | Einträge lassen sich Einsatztypen («Für diesen Einsatz») und festen Standorten zuordnen; im Popup bzw. … | Zuordnung im Server gespeichert; Auswahl im Formular und Anzeige bei Standort und Einsatz folgen |
+| DO-05 | Dokumente | 8 | umgesetzt | Suche über Titel, Beschreibung, Schlagwörter, Text der Seiten und Text der PDFs (beim Hochladen … | Volltext mit PdfPig beim Hochladen, Fundstelle und Seite (ADR 0023) |
+| DO-06 | Dokumente | 8 | offen | Lesebestätigung je Eintrag: von allen Lesenden, nur von bestimmten Einsatzgruppen/Benutzerrollen oder … | Alle oder Gruppen, Frist mit Erinnerung, neue Version (wahlweise nur wesentlich), Übersicht mit «Erinnern»; Fähigkeit, später Hinzukommende und CSV folgen |
+| DO-07 | Dokumente | 8 | umgesetzt | Einsatzkräfte schlagen der Redaktion neue Einträge, neue Versionen oder Hinweise vor (höchstens 10 offene … | Vorschläge mit Datei, Eingang mit Übernehmen, Ablehnen (mit Begründung), Erledigt; Push an beide Seiten |
+| DO-08 | Dokumente | 8 | offen | Favoriten je Person; Favoriten und von der Redaktion bestimmte Einträge werden auf dem Gerät offline … | Favoriten umgesetzt; Offline-Speicher auf dem Gerät folgt |
+| DO-09 | Dokumente | 8 | offen | Abschnitte des Fensters «Dokumente» (Lesebestätigung offen, Favoriten, An Standorten im Einsatzgebiet, Für … | Abschnitte als Vorgabe ein/aus und sortiert; je Einsatztyp und Ordnung je Person folgen |
+| DO-10 | Dokumente | 8 | umgesetzt | Erlaubte Dateitypen aus einem Katalog ein-/ausschaltbar plus freie Endungen (nur zum Herunterladen); … | Katalog, freie Endungen, Inhaltsprüfung, Grössen (höchstens 100 MB je Datei) |
+| DO-11 | Dokumente | 8 | offen | Die Einsatzleitung gibt einzelne Einträge (wahlweise nur aus «mit Externen teilbaren» Ordnern) an Externe … | Eigener Link je Dokument mit Rücknahme, Abrufen je Stunde und Einsatzlog; Freigabe auf der Gastseite des Funks folgt |
+| DO-12 | Dokumente | 8 | offen | Datenschutzauszug, Export der Organisation, endgültiges Löschen, Applikationslog und Datenschutzerklärung … | Funktion `docs` je Einsatztyp schaltbar; Datenschutzauszug, Export und Löschen mit Etappe 9, Demo mit Etappe 10 |
+| DO-13 | Dokumente | 8 | offen | Native App: dieselbe Ablage mit Suche, Favoriten, Lesebestätigung, Vorschlägen (ohne Datei) und … | Native App folgt; API bereit |
+| DO-14 | Dokumente | 8 | offen | Verwaltung der Ablage mit Ordnerbaum (Anzahl Einträge, eingeschränkte Ordner gekennzeichnet, «Alle … | Ordnerbaum mit Zahl der Einträge und Personen, Zugriffe, Reihenfolge; Ziehen, Mehrfach-Upload und «Überprüfung fällig» folgen |
 | ML-01 | Plattform | 1 | offen | Web-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, Dokumentseite, Rechtliches, Bedienungsanleitung … |  |
 | ML-02 | Plattform | 2 | umgesetzt | Jede Person wählt ihre Sprache (bei der Anmeldung, im Profil, im Konto-Menü der Verwaltung, in den … | Wahl im Profil, gilt für das Konto; in der nativen App mit Etappe 5 |
 | ML-03 | Plattform | 2 | umgesetzt | Die Organisation legt eine Vorgabesprache fest (Verwaltung → Funktionen → «Sprache») | Verwaltung → Einstellungen |
@@ -480,17 +480,17 @@ Regeln:
 | TM-07 | Sicherheit | 6 | umgesetzt | Verwaltung → Funktionen → «Totmann»: überwachte Rollen und Einrückoptionen, Wasserzeit, Stillstand und … |  |
 | TM-08 | Sicherheit | 6 | umgesetzt | Funktion «Totmann» je Einsatztyp ein-/ausschaltbar, standardmässig aus (AG); Web, PWA und native App mit … |  |
 | TM-09 | Sicherheit | 6 | offen | Gespeicherte Totmann-Meldungen (mit letztem Standort und Zeitpunkt) erscheinen im Datenschutzauszug, … | Datenschutzauszug mit Etappe 9 |
-| FO-01 | Dokumente | 8 | offen | Einsatzkräfte nehmen im Einsatz mit der Kamera des Geräts ein Foto auf (Fenster «Fotos», Knopf «Foto … |  |
-| FO-02 | Dokumente | 8 | offen | Das Gerät verkleinert das Foto vor dem Senden (Standard: längste Seite 1600 Pixel, JPEG-Qualität 75 %) und … |  |
-| FO-03 | Dokumente | 8 | offen | Ohne Verbindung wartet das Foto auf dem Gerät und wird nachgesendet, sobald die Verbindung zurück ist; als … |  |
-| FO-04 | Dokumente | 8 | offen | Die Fotos erscheinen als Kartenebene «Fotos» (Vorschaubild mit Blickkegel, Popup, im Fenster «Ansicht» … |  |
-| FO-05 | Dokumente | 8 | offen | Die Grossansicht erlaubt Blättern, «Auf der Karte», Navigieren zum Aufnahmeort, Speichern, Bemerkung … |  |
-| FO-06 | Dokumente | 8 | offen | Sichtbar sind die Fotos für aktive Teilnehmende und die Einsatzleitung; nie in der öffentlichen Ansicht … |  |
-| FO-07 | Dokumente | 8 | offen | Die Bilder liegen nur auf dem Server, nicht im Webroot, und sind nur über die API mit Anmeldung abrufbar |  |
-| FO-08 | Dokumente | 8 | offen | Verwaltung → Funktionen → «Fotos» (Recht «Funktionen»): Speicher je Einsatz (Standard 200 MB), Bildgrösse … |  |
-| FO-09 | Dokumente | 8 | offen | Das Lagebild (PDF) kann ausgewählte Fotos mit Zeit, Person (nicht bei anonymer Ausgabe), Standort, … |  |
-| FO-10 | Dokumente | 8 | offen | Datenschutz: Fotos mit Standort sind Personendaten und können Dritte zeigen. Sie werden mit dem Einsatz … |  |
-| FO-11 | Dokumente | 8 | offen | Funktion «Fotos mit Standort» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus … |  |
+| FO-01 | Dokumente | 8 | umgesetzt | Einsatzkräfte nehmen im Einsatz mit der Kamera des Geräts ein Foto auf (Fenster «Fotos», Knopf «Foto … | Aufnahme mit Bemerkung, Standort und Genauigkeit (abwählbar); Blickrichtung aus dem GPS, Kompass mit der nativen App |
+| FO-02 | Dokumente | 8 | umgesetzt | Das Gerät verkleinert das Foto vor dem Senden (Standard: längste Seite 1600 Pixel, JPEG-Qualität 75 %) und … | Verkleinern auf dem Gerät mit Vorschau; der Server entfernt EXIF ohne Bildbibliothek (ADR 0023) |
+| FO-03 | Dokumente | 8 | offen | Ohne Verbindung wartet das Foto auf dem Gerät und wird nachgesendet, sobald die Verbindung zurück ist; als … | Server prüft 24 Stunden und Einsatzende; Warteschlange ohne Verbindung folgt |
+| FO-04 | Dokumente | 8 | offen | Die Fotos erscheinen als Kartenebene «Fotos» (Vorschaubild mit Blickkegel, Popup, im Fenster «Ansicht» … | Kartenebene «Fotos» und Liste im Seitenfenster; Blickkegel und Zähler neuer Fotos folgen |
+| FO-05 | Dokumente | 8 | offen | Die Grossansicht erlaubt Blättern, «Auf der Karte», Navigieren zum Aufnahmeort, Speichern, Bemerkung … | Öffnen, Auf der Karte, Bemerkung ändern, Löschen mit Einsatzlog; Blättern und Navigieren folgen |
+| FO-06 | Dokumente | 8 | offen | Sichtbar sind die Fotos für aktive Teilnehmende und die Einsatzleitung; nie in der öffentlichen Ansicht … | Im Einsatz für aktive Teilnehmende und Einsatzleitung; nach dem Einsatz und im AAR mit Etappe 9 |
+| FO-07 | Dokumente | 8 | umgesetzt | Die Bilder liegen nur auf dem Server, nicht im Webroot, und sind nur über die API mit Anmeldung abrufbar | Bilder in der Datenbank, Abruf nur über die API mit Anmeldung |
+| FO-08 | Dokumente | 8 | umgesetzt | Verwaltung → Funktionen → «Fotos» (Recht «Funktionen»): Speicher je Einsatz (Standard 200 MB), Bildgrösse … | Seite «Fotos» in der Verwaltung (Recht `cfg_func`) |
+| FO-09 | Dokumente | 8 | offen | Das Lagebild (PDF) kann ausgewählte Fotos mit Zeit, Person (nicht bei anonymer Ausgabe), Standort, … | Lagebild und AAR mit Etappe 9 |
+| FO-10 | Dokumente | 8 | offen | Datenschutz: Fotos mit Standort sind Personendaten und können Dritte zeigen. Sie werden mit dem Einsatz … | Löschen und Anonymisierung mit Etappe 9 |
+| FO-11 | Dokumente | 8 | offen | Funktion «Fotos mit Standort» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus … | Funktion `photos` je Einsatztyp schaltbar; native App und Demo folgen |
 | ER-01 | Kommunikation | 7 | offen | Jede native App (Android, iOS; Browser werden nicht verfolgt) meldet beim Start und bei Änderungen seinen … | Server bereit (`/geraete/zustand`); Meldung aus der nativen App folgt |
 | ER-02 | Kommunikation | 7 | umgesetzt | Der Server bewertet jedes Gerät mit einer Ampel (erreichbar, eingeschränkt, nicht erreichbar) samt … | Ampel mit Gründen im Server |
 | ER-03 | Kommunikation | 7 | umgesetzt | Stiller Test: In einstellbarem Abstand (Standard alle 7 Tage, ein-/ausschaltbar) sendet der Server ohne … | stiller Push, Quittung `/geraete/quittung` |

@@ -73,6 +73,10 @@ import { Gewaessernetze, schluessel } from '../lage/gewaessernetze';
 import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
 import { posten, quellen, rettlingName, sperren } from '../lage/quellen';
 import { Funk } from '../funk/funk';
+import { ExterneDokumente } from '../dokumente/externe-dokumente';
+import { Fotos } from '../dokumente/fotos';
+import { fotosAbfragen } from '../../core/api/generiert/fn/dokumente/fotos-abfragen';
+import { FotoDto } from '../../core/api/generiert/models/foto-dto';
 import { Einsatz } from './einsatz';
 
 type Fenster =
@@ -87,7 +91,9 @@ type Fenster =
   | 'gebiet'
   | 'wasserzeit'
   | 'pegel'
-  | 'funk';
+  | 'funk'
+  | 'fotos'
+  | 'dokumente';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -115,7 +121,8 @@ type Ebene =
   | 'personen'
   | 'objekte'
   | 'pegel'
-  | 'helikopter';
+  | 'helikopter'
+  | 'fotos';
 
 const EBENEN: Ebene[] = [
   'gebiet',
@@ -126,6 +133,7 @@ const EBENEN: Ebene[] = [
   'objekte',
   'pegel',
   'helikopter',
+  'fotos',
 ];
 const GEBIET = '#ff4d2e';
 const sek = (iso: string) => Math.floor(Date.parse(iso) / 1000);
@@ -164,6 +172,8 @@ const merken = (k: string, v: string) => {
     Wasserzeit,
     Pegel,
     Funk,
+    Fotos,
+    ExterneDokumente,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
   template: `
@@ -286,6 +296,16 @@ const merken = (k: string, v: string) => {
                 @if (an('voice') && (teilnehmend() || leitung())) {
                   <button data-test="funk-fenster" (click)="fenster.set('funk')">
                     {{ t('funk.titel') }}
+                  </button>
+                }
+                @if (an('photos') && (teilnehmend() || leitung() || fotos.value()?.fotos?.length)) {
+                  <button data-test="fotos-fenster" (click)="fenster.set('fotos')">
+                    {{ t('fotos.titel') }}
+                  </button>
+                }
+                @if (an('docs') && leitung()) {
+                  <button data-test="dokumente-fenster" (click)="fenster.set('dokumente')">
+                    {{ t('externedokumente.titel') }}
                   </button>
                 }
                 @if (an('hydro')) {
@@ -475,6 +495,19 @@ const merken = (k: string, v: string) => {
             }
             @case ('funk') {
               <sw-funk [einsatzId]="id()" />
+            }
+            @case ('fotos') {
+              <sw-fotos
+                [einsatzId]="id()"
+                [daten]="fotos.value() ?? null"
+                [senden]="teilnehmend() || leitung()"
+                [gewaehlt]="fotoGewaehlt()"
+                (geaendert)="fotos.reload()"
+                (zeigen)="fotoZeigen($event)"
+              />
+            }
+            @case ('dokumente') {
+              <sw-externe-dokumente [einsatzId]="id()" />
             }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
@@ -791,9 +824,10 @@ export class Lagekarte {
   protected readonly jetzt = signal(Math.floor(Date.now() / 1000));
   protected readonly sichtbar = signal(
     new Set<Ebene>(
-      gemerkt('sw_ebenen', 'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter').split(
-        ',',
-      ) as Ebene[],
+      gemerkt(
+        'sw_ebenen',
+        'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter,fotos',
+      ).split(',') as Ebene[],
     ),
   );
   protected readonly karteGewaehlt = signal(gemerkt('sw_grundkarte', ''));
@@ -866,6 +900,15 @@ export class Lagekarte {
     params: () => (this.an('hydro') ? this.params() : undefined),
     loader: ({ params }) => this.api.invoke(einsatzMessstationenAbfragen, params),
   });
+  /** Fotos des Einsatzes mit Standort (FO-01 bis FO-05). */
+  protected readonly fotos = resource({
+    params: () => {
+      const p = this.params();
+      return p && this.an('photos') ? { mandant: p.mandant, einsatzId: p.id } : undefined;
+    },
+    loader: ({ params }) => this.api.invoke(fotosAbfragen, params),
+  });
+  protected readonly fotoGewaehlt = signal<string | null>(null);
   /** Helikopter in der Relevanzzone (HE-01 bis HE-04). */
   protected readonly heli = resource({
     params: () =>
@@ -990,6 +1033,9 @@ export class Lagekarte {
       () => {
         this.lage.reload();
         this.bild.reload();
+        if (this.an('photos')) {
+          this.fotos.reload();
+        }
       },
       () => this.id(),
     );
@@ -1033,6 +1079,7 @@ export class Lagekarte {
     effect(() => this.objekteZeichnen());
     effect(() => this.pegelZeichnen());
     effect(() => this.heliZeichnen());
+    effect(() => this.fotosZeichnen());
     effect(() => this.einpassen());
   }
 
@@ -1566,6 +1613,40 @@ export class Lagekarte {
       });
       z.addLayer(mk);
     }
+  }
+
+  private fotosZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('fotos');
+    z.clearLayers();
+    for (const f of this.fotos.value()?.fotos ?? []) {
+      if (f.breite === null || f.laenge === null) {
+        continue;
+      }
+      const mk = this.textMarker(
+        [Number(f.breite), Number(f.laenge)],
+        '📷',
+        '#455a64',
+        f.bemerkung ?? f.person,
+      );
+      mk.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        this.fotoGewaehlt.set(f.id);
+        this.fenster.set('fotos');
+      });
+      z.addLayer(mk);
+    }
+  }
+
+  protected fotoZeigen(f: FotoDto): void {
+    if (f.breite === null || f.laenge === null) {
+      return;
+    }
+    this.fotoGewaehlt.set(f.id);
+    this.karte()?.setView([Number(f.breite), Number(f.laenge)], Math.max(this.zoom(), 16));
   }
 
   protected stationZeigen(s: MessstationDto): void {

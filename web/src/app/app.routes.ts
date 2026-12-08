@@ -40,6 +40,10 @@ export const routes: Routes = [
     loadComponent: () => import('./features/funk/gast-funk').then((m) => m.GastFunk),
   },
   {
+    path: 'gast/dokumente/:mandant/:token',
+    loadComponent: () => import('./features/dokumente/gast-dokument').then((m) => m.GastDokument),
+  },
+  {
     path: 'o/:mandant',
     canMatch: [angemeldet],
     loadComponent: () => import('./features/organisation/organisation').then((m) => m.Organisation),
@@ -133,6 +137,20 @@ export const routes: Routes = [
           import('./features/kommunikation-verwaltung/erreichbarkeit').then(
             (m) => m.Erreichbarkeit,
           ),
+      },
+      {
+        path: 'dokumente',
+        loadComponent: () => import('./features/dokumente/ablage').then((m) => m.Ablage),
+      },
+      {
+        path: 'ablage',
+        loadComponent: () =>
+          import('./features/dokumente/ablage-verwaltung').then((m) => m.AblageVerwaltung),
+      },
+      {
+        path: 'fotos',
+        loadComponent: () =>
+          import('./features/dokumente/foto-einstellungen').then((m) => m.FotoEinstellungen),
       },
       {
         path: 'applog',

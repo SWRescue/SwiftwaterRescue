@@ -59,7 +59,7 @@ internal static class DokumenteEndpunkte
                 (await h.Handle(new EintragLoeschenBefehl(Akteur(http), id), ct)).AlsAntwort()),
             "EintragLoeschen", "Eintrag mit allen Versionen löschen (DO-05).");
 
-        Doku<Erledigt>(g.MapPut("/eintraege/{id:guid}/ordner", async (Guid id, VerschiebenAnfrage daten, HttpContext http, IHandler<EintragVerschiebenBefehl, Erledigt> h, CancellationToken ct) =>
+        Doku<Erledigt>(g.MapPut("/eintraege/{id:guid}/ordner", async (Guid id, EinordnenAnfrage daten, HttpContext http, IHandler<EintragVerschiebenBefehl, Erledigt> h, CancellationToken ct) =>
                 daten.Ziel is not { } ziel
                     ? ResultAntworten.AlsProblem(OhneZiel)
                     : (await h.Handle(new EintragVerschiebenBefehl(Akteur(http), id, ziel), ct)).AlsAntwort()),
@@ -159,7 +159,7 @@ internal static class DokumenteEndpunkte
                 (await h.Handle(new OrdnerAendernBefehl(Akteur(http), id, daten), ct)).AlsAntwort()),
             "OrdnerAendern", "Name und Rechte eines Ordners ändern (DO-03).");
 
-        Doku<Erledigt>(v.MapPut("/ordner/{id:guid}/position", async (Guid id, VerschiebenAnfrage daten, HttpContext http, IHandler<OrdnerVerschiebenBefehl, Erledigt> h, CancellationToken ct) =>
+        Doku<Erledigt>(v.MapPut("/ordner/{id:guid}/position", async (Guid id, EinordnenAnfrage daten, HttpContext http, IHandler<OrdnerVerschiebenBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new OrdnerVerschiebenBefehl(Akteur(http), id, daten), ct)).AlsAntwort()),
             "OrdnerVerschieben", "Ordner verschieben oder neu einordnen (DO-03).");
 

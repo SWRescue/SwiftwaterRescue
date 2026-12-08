@@ -10,7 +10,7 @@ public sealed record OrdnerAnlegenBefehl(Guid Akteur, OrdnerAnfrage Daten);
 
 public sealed record OrdnerAendernBefehl(Guid Akteur, Guid Id, OrdnerAnfrage Daten);
 
-public sealed record OrdnerVerschiebenBefehl(Guid Akteur, Guid Id, VerschiebenAnfrage Daten);
+public sealed record OrdnerVerschiebenBefehl(Guid Akteur, Guid Id, EinordnenAnfrage Daten);
 
 public sealed record OrdnerLoeschenBefehl(Guid Akteur, Guid Id);
 

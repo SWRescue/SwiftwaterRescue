@@ -162,6 +162,11 @@ Funk, E-Mail-Alarm und Erreichbarkeit (ADR 0022) stellt jede Organisation in der
 - **Cron-Job**: `POST https://<server>/api/t/<mandant>/faelligkeiten/cron?schluessel=<schlüssel>` jede Minute. Er ruft das Postfach ab und sendet stillen Test und Probealarm, auch wenn niemand die App offen hat. Ohne Cron-Job erledigen das die offenen Apps und Seiten.
 - Ausgehende Verbindungen nur zu den eingetragenen Adressen, nur auf öffentliche IP-Adressen.
 
+## Dokumente und Fotos
+- Hochgeladene Dateien liegen in der Datenbank (Schema `dokumente`); die Grösse je Datei (höchstens 100 MB) und der Speicher je Organisation stehen in der Verwaltung «Ablage», der Speicher je Einsatz für Fotos in «Fotos». Die Datenbank und die Sicherung entsprechend bemessen.
+- Die API hebt die Grenze für den Body je Anfrage auf die eingestellte Dateigrösse an. Unter IIS zusätzlich `requestLimits maxAllowedContentLength` (Byte) in `web.config` mindestens so gross setzen, sonst antwortet IIS mit 413; ebenso `client_max_body_size` bzw. die Grenze eines Reverse Proxy.
+- Links für Externe zeigen auf `/gast/dokumente/<Organisation>/<Token>` der Web-App.
+
 ## Native App (CI)
 Der Workflow `mobile.yml` läuft bei Änderungen in `mobile/`: `flutter analyze`, `flutter test`, dann Android-APK (Linux) und iOS-IPA (macOS) **ohne Signatur** als Artefakte des Laufs. Signaturschlüssel, Firebase-Angaben der App und Zugänge zu App Store Connect und Google Play kommen später nur als Secrets dazu, nie ins Repository.
 

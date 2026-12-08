@@ -54,7 +54,7 @@ public sealed record OrdnerAnfrage(Guid? ElternId, string? Name, ZugriffDto? Les
 /// <summary>Ordner oder Eintrag verschieben (DO-14).</summary>
 /// <param name="Ziel">Neuer übergeordneter Ordner (bei Einträgen Pflicht).</param>
 /// <param name="Reihenfolge">Position (nur Ordner).</param>
-public sealed record VerschiebenAnfrage(Guid? Ziel, int Reihenfolge);
+public sealed record EinordnenAnfrage(Guid? Ziel, int Reihenfolge);
 
 /// <summary>Ein Eintrag aus Sicht der Person.</summary>
 /// <param name="Id">Kennung.</param>
