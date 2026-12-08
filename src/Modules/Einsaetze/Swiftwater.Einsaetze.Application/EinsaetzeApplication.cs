@@ -11,6 +11,7 @@ public static class EinsaetzeApplication
     {
         services.AddScoped<EinsatzDienst>();
         services.AddScoped<IEinsatzVerzeichnis, EinsatzVerzeichnis>();
+        services.AddScoped<IEinsatzZugriff, EinsatzZugriff>();
         services.AddScoped<IHandler<EinsaetzeAbfrage, IReadOnlyList<EinsatzKurzDto>>, EinsaetzeAbfrageHandler>();
         services.AddScoped<IHandler<AufgebotOptionenAbfrage, AufgebotOptionenDto>, AufgebotOptionenAbfrageHandler>();
         services.AddScoped<IHandler<LageAbfrage, EinsatzLageDto>, LageAbfrageHandler>();

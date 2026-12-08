@@ -10,8 +10,10 @@ using Swiftwater.Api.Mandanten;
 using Swiftwater.Api.Sicherheit;
 using Swiftwater.Einsaetze.Infrastructure;
 using Swiftwater.Einsatzkonfiguration.Infrastructure;
+using Swiftwater.Geodaten.Infrastructure;
 using Swiftwater.Identitaet.Infrastructure;
 using Swiftwater.Infrastructure;
+using Swiftwater.Lage.Infrastructure;
 using Swiftwater.Organisation.Infrastructure;
 using Swiftwater.Plattform.Infrastructure;
 using Swiftwater.Plattform.Infrastructure.Persistenz;
@@ -26,6 +28,8 @@ builder.Services.AddIdentitaetModul();
 builder.Services.AddOrganisationModul();
 builder.Services.AddEinsatzkonfigurationModul();
 builder.Services.AddEinsaetzeModul(builder.Configuration);
+builder.Services.AddGeodatenModul(builder.Configuration);
+builder.Services.AddLageModul(builder.Configuration);
 builder.Services.AddSwiftwaterAnmeldung();
 
 // Aufzählungen als Text («Browser», «App»), nicht als Zahl: lesbarer und stabil gegen Umsortieren.
@@ -111,6 +115,8 @@ app.MapOrganisationEndpunkte();
 app.MapVerwaltungEndpunkte();
 app.MapEinsatzkonfigurationEndpunkte();
 app.MapEinsaetzeEndpunkte();
+app.MapGeodatenEndpunkte();
+app.MapLageEndpunkte();
 app.MapPlattformVerwaltungEndpunkte();
 
 // Alles unter /api, das keine Route trifft, ist ein 404 als ProblemDetails, nie die Angular-Seite.

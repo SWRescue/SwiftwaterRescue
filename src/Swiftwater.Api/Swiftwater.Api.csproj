@@ -25,5 +25,7 @@
     <ProjectReference Include="..\Modules\Organisation\Swiftwater.Organisation.Infrastructure\Swiftwater.Organisation.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Einsatzkonfiguration\Swiftwater.Einsatzkonfiguration.Infrastructure\Swiftwater.Einsatzkonfiguration.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Einsaetze\Swiftwater.Einsaetze.Infrastructure\Swiftwater.Einsaetze.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Geodaten\Swiftwater.Geodaten.Infrastructure\Swiftwater.Geodaten.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Lage\Swiftwater.Lage.Infrastructure\Swiftwater.Lage.Infrastructure.csproj" />
   </ItemGroup>
 </Project>
