@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Anwendungsfälle als Vertical Slices; Abhängigkeiten nur nach innen und zu Contracts anderer Module -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Swiftwater.Checklisten.Domain\Swiftwater.Checklisten.Domain.csproj" />
+    <ProjectReference Include="..\Swiftwater.Checklisten.Contracts\Swiftwater.Checklisten.Contracts.csproj" />
+    <ProjectReference Include="..\..\Einsaetze\Swiftwater.Einsaetze.Contracts\Swiftwater.Einsaetze.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identitaet\Swiftwater.Identitaet.Contracts\Swiftwater.Identitaet.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Swiftwater.Checklisten.Tests" />
+  </ItemGroup>
+</Project>

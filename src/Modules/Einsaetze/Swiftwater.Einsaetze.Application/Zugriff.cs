@@ -60,3 +60,37 @@ internal sealed class EinsatzZugriff(EinsatzDienst dienst) : IEinsatzZugriff
         await dienst.MeldenAsync(konten, new MeldungDto(art, string.Empty, einsatzId, stufe, titel, text, einsatz?.Typfarbe, null), ct);
     }
 }
+
+/// <summary>Frühere Teilnahmen für andere Module (z. B. Checklisten nach dem Einsatzende).</summary>
+internal sealed class TeilnahmeVerlauf(EinsatzDienst dienst) : ITeilnahmeVerlauf
+{
+    public async Task<IReadOnlyList<BeendeteTeilnahmeDto>> BeendeteAsync(Guid kontoId, DateTimeOffset seit, CancellationToken ct)
+    {
+        var einsaetze = (await dienst.Speicher.EinsaetzeAsync(seit, ct)).Where(e => e.Beendet is { } b && b >= seit).ToList();
+        if (einsaetze.Count == 0)
+        {
+            return [];
+        }
+
+        var teilnahmen = (await dienst.Speicher.TeilnahmenAsync([.. einsaetze.Select(e => e.Id)], ct))
+            .Where(t => t.KontoId == kontoId)
+            .GroupBy(t => t.EinsatzId)
+            .ToDictionary(g => g.Key, g => g.OrderBy(t => t.Angenommen).Last());
+        var konfig = await dienst.KonfigurationAsync(ct);
+        var liste = new List<BeendeteTeilnahmeDto>();
+        foreach (var e in einsaetze.Where(e => teilnahmen.ContainsKey(e.Id)))
+        {
+            var typ = await dienst.Einsatzkonfiguration.EinsatztypAsync(e.EinsatztypId, ct);
+            liste.Add(new BeendeteTeilnahmeDto(
+                e.Id,
+                e.EinsatztypId,
+                e.Typname,
+                e.Meldung,
+                e.Beendet!.Value,
+                teilnahmen[e.Id].SpezialrolleId,
+                [.. konfig.Funktionen.Where(f => typ?.FunktionenAus.Contains(f) != true)]));
+        }
+
+        return liste;
+    }
+}

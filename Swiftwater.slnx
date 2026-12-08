@@ -23,6 +23,12 @@
     <Project Path="src/Modules/Geodaten/Swiftwater.Geodaten.Domain/Swiftwater.Geodaten.Domain.csproj" />
     <Project Path="src/Modules/Geodaten/Swiftwater.Geodaten.Infrastructure/Swiftwater.Geodaten.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Checklisten/">
+    <Project Path="src/Modules/Checklisten/Swiftwater.Checklisten.Application/Swiftwater.Checklisten.Application.csproj" />
+    <Project Path="src/Modules/Checklisten/Swiftwater.Checklisten.Contracts/Swiftwater.Checklisten.Contracts.csproj" />
+    <Project Path="src/Modules/Checklisten/Swiftwater.Checklisten.Domain/Swiftwater.Checklisten.Domain.csproj" />
+    <Project Path="src/Modules/Checklisten/Swiftwater.Checklisten.Infrastructure/Swiftwater.Checklisten.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Dokumente/">
     <Project Path="src/Modules/Dokumente/Swiftwater.Dokumente.Application/Swiftwater.Dokumente.Application.csproj" />
     <Project Path="src/Modules/Dokumente/Swiftwater.Dokumente.Contracts/Swiftwater.Dokumente.Contracts.csproj" />
@@ -86,6 +92,7 @@
     <Project Path="tests/Swiftwater.Einsaetze.Tests/Swiftwater.Einsaetze.Tests.csproj" />
     <Project Path="tests/Swiftwater.Einsatzkonfiguration.Tests/Swiftwater.Einsatzkonfiguration.Tests.csproj" />
     <Project Path="tests/Swiftwater.Geodaten.Tests/Swiftwater.Geodaten.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Checklisten.Tests/Swiftwater.Checklisten.Tests.csproj" />
     <Project Path="tests/Swiftwater.Dokumente.Tests/Swiftwater.Dokumente.Tests.csproj" />
     <Project Path="tests/Swiftwater.Kommunikation.Tests/Swiftwater.Kommunikation.Tests.csproj" />
     <Project Path="tests/Swiftwater.Identitaet.Tests/Swiftwater.Identitaet.Tests.csproj" />
