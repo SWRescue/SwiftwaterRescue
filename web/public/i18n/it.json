@@ -1127,6 +1127,124 @@
       "markierung": "Segnaposto",
       "distanz": "Distanza lungo il fiume",
       "gebiet": "Area di ricerca"
+    },
+    "objekt_uebernehmen": "Riprendi come luogo fisso",
+    "objekt_uebernommen": "Ripreso come luogo fisso."
+  },
+  "standorte": {
+    "titel": "Luoghi fissi",
+    "hinweis": "I luoghi fissi appaiono sulla mappa in ogni intervento. Proprietà come «Sbarramento» terminano l’area di ricerca.",
+    "neu": "Aggiungi luogo",
+    "abgleichen": "Confronta con i geodati",
+    "abgleich_ergebnis": "{{ geprueft }} verificati, {{ geaendert }} modificati, {{ entfernt }} rimossi, {{ fehlgeschlagen }} non raggiungibili.",
+    "name": "Nome",
+    "kategorie": "Categoria",
+    "ohne_kategorie": "Senza categoria",
+    "punkte": "Coordinate",
+    "punkte_hinweis": "Una riga per punto: latitudine, longitudine (WGS84). Punto: una riga, linea: due o più, area: tre o più.",
+    "eigenschaften": "Proprietà",
+    "eigenschaften_hinweis": "L’effetto determina cosa provoca una proprietà durante un intervento.",
+    "eigenschaft_neu": "Aggiungi proprietà",
+    "navigation": "Punti di navigazione",
+    "navigation_hinweis": "Accesso per la navigazione, una riga per punto: latitudine, longitudine, nota.",
+    "keine": "Nessun luogo.",
+    "geloescht": "Eliminato.",
+    "hoch": "Sposta su",
+    "runter": "Sposta giù",
+    "kategorien": "Categorie",
+    "kategorien_hinweis": "Le categorie nascoste possono essere mostrate nell’app di intervento.",
+    "kategorie_neu": "Aggiungi categoria",
+    "eingeblendet": "Mostrata sulla mappa",
+    "ausgeblendet": "nascosta",
+    "bestaetigen": "Conferma la differenza",
+    "uebernehmen": "Applica la nuova versione",
+    "loesen": "Scollega",
+    "wirkung_titel": "Effetto",
+    "quelle": {
+      "Ungeprueft": "Geodati: non verificato",
+      "Aktuell": "Geodati: aggiornato",
+      "Geaendert": "Geodati: modificato",
+      "Entfernt": "Geodati: rimosso"
+    },
+    "wirkung": {
+      "Anzeige": "Visualizzazione",
+      "Warnung": "Avviso",
+      "Sperre": "Sbarramento",
+      "Schwall": "Ondata"
+    },
+    "wirkung_hinweis": {
+      "Anzeige": "Mostra solo sulla mappa.",
+      "Warnung": "Evidenzia sulla mappa e avvisa al tocco.",
+      "Sperre": "L’area di ricerca termina qui (sbarramento).",
+      "Schwall": "Attenzione ondata: il livello può salire rapidamente."
+    }
+  },
+  "lageeinstellungen": {
+    "titel": "Situazione",
+    "karten": "Mappe e simboli",
+    "karten_hinweis": "Le mappe attive sono selezionabili nell’app di intervento, in quest’ordine.",
+    "standard": "Predefinito",
+    "je_typ": "Per tipo di intervento",
+    "wie_org": "Come l’organizzazione",
+    "koordinatensystem": "Sistema di coordinate visualizzato",
+    "ks": {
+      "lv95": "CH1903+ / MN95",
+      "lv03": "CH1903 / MN03",
+      "wgs84": "WGS84 (gradi decimali)",
+      "wgs84dms": "WGS84 (gradi, minuti, secondi)"
+    },
+    "naehe": "Luoghi fissi entro (km)",
+    "naehe_hinweis": "L’app di intervento carica solo i luoghi entro questo raggio; 0 = tutti.",
+    "symbole": "Simboli per i segnaposti",
+    "ohne_symbol": "Consenti segnaposti senza simbolo",
+    "funktionen": "Funzioni",
+    "vergleich": "Velocità di confronto (km/h)",
+    "vergleich_hinweis": "Per la distanza lungo il fiume, ad es. «3; 6; 10». Al massimo cinque valori.",
+    "sichtweite": "Tratti perlustrati: visibilità (m)",
+    "verblassen": "I tratti perlustrati sbiadiscono dopo (ore)",
+    "navigation": "App di navigazione",
+    "nav": {
+      "google": "Google Maps",
+      "apple": "Mappe di Apple",
+      "waze": "Waze",
+      "geo": "Altra app (geo:)"
+    },
+    "objektarten": "Oggetti lungo il corso d’acqua",
+    "objektarten_hinweis": "Quali tipi di oggetti mostra l’app di intervento e quali impostazioni valgono quando li si riprende come luogo fisso.",
+    "objektart": "Tipo di oggetto",
+    "im_einsatz": "Mostra nell’intervento",
+    "nur_punkt": "Solo punto"
+  },
+  "geodaten": {
+    "titel": "Fonti di geodati",
+    "hinweis": "La rete idrografica è cercata in quest’ordine. Connessioni e chiavi sono nella configurazione del server.",
+    "quelle": {
+      "postgis": "PostGIS",
+      "pgapi": "API PostGIS",
+      "overpass": "Overpass (OpenStreetMap)"
+    },
+    "nicht_eingerichtet": "Non configurato.",
+    "testen": "Prova",
+    "test_ok": "Connessione corretta: {{ wege }} corsi d’acqua in {{ ms }} ms.",
+    "test_fehler": "Prova non riuscita: {{ fehler }}",
+    "server": "Server Overpass",
+    "server_hinweis": "Un indirizzo per riga; vuoto = elenco predefinito.",
+    "server_aktiv": "Server attivi",
+    "cache": "Cache (minuti)",
+    "statistik": "Statistiche",
+    "zuruecksetzen": "Azzera le statistiche",
+    "zurueckgesetzt": "Azzerato.",
+    "seit": "Dal {{ zeit }}",
+    "adresse": "Fonte",
+    "herkunft": "Richiesta da",
+    "nutzungen": "Utilizzi",
+    "erfolge": "Successi",
+    "fehler": "Errori",
+    "mittel": "Media (ms)",
+    "keine_statistik": "Nessuna richiesta finora.",
+    "von": {
+      "server": "Server",
+      "geraet": "Dispositivo"
     }
   }
 }

@@ -20,6 +20,7 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import * as L from 'leaflet';
 import { Api } from '../../core/api/generiert/api';
 import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
+import { standortUebernehmen } from '../../core/api/generiert/fn/lage-verwaltung/standort-uebernehmen';
 import { objektkachelAbfragen } from '../../core/api/generiert/fn/geodaten/objektkachel-abfragen';
 import { abschnitteMarkieren } from '../../core/api/generiert/fn/lage/abschnitte-markieren';
 import { absucheAbfragen } from '../../core/api/generiert/fn/lage/absuche-abfragen';
@@ -445,6 +446,16 @@ const merken = (k: string, v: string) => {
                         · <span translate="no">{{ a.o.gewaesser }}</span>
                       }
                     </p>
+                    @if (geoRecht()) {
+                      <button
+                        type="button"
+                        [disabled]="aktion.laeuft()"
+                        (click)="objektUebernehmen(a.o)"
+                        data-test="objekt-uebernehmen"
+                      >
+                        {{ t('lage.objekt_uebernehmen') }}
+                      </button>
+                    }
                   }
                   @case ('person') {
                     <h3 translate="no">{{ a.name }}</h3>
@@ -646,6 +657,7 @@ const merken = (k: string, v: string) => {
 export class Lagekarte {
   private readonly api = inject(Api);
   private readonly kontext = inject(OrganisationKontext);
+  protected readonly geoRecht = this.kontext.darf('geo');
   private readonly transloco = inject(TranslocoService);
   private readonly netze = inject(Gewaessernetze);
   protected readonly aktion = new Aktion();
@@ -1577,6 +1589,21 @@ export class Lagekarte {
     ) {
       this.fenster.set(null);
       this.bild.reload();
+    }
+  }
+
+  /** Objekt am Gewässer mit den Vorgaben seiner Objektart als festen Standort übernehmen (MB-16). */
+  protected async objektUebernehmen(o: ObjektDto): Promise<void> {
+    if (
+      await this.aktion.ausfuehren('lage.objekt_uebernommen', () =>
+        this.api.invoke(standortUebernehmen, {
+          mandant: this.kontext.kennung(),
+          body: { objekte: [o], standort: null },
+        }),
+      )
+    ) {
+      this.fenster.set(null);
+      this.fest.reload();
     }
   }
 

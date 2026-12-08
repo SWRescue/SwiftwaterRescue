@@ -517,7 +517,7 @@ export class Einsatz {
 
   /**
    * Standort teilen, solange die Person mit einer Einrückoption teilnimmt, die das vorsieht (EK-01, EI-36).
-   * Höchstens alle 20 s; die Karte und das Setzen von Hand folgen mit Etappe 5.
+   * Höchstens alle 20 s; die Lagekarte zeigt die Standorte (Etappe 5).
    */
   private standortTeilen(): void {
     let beobachtung: number | null = null;

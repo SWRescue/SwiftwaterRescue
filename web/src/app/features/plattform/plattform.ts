@@ -11,11 +11,12 @@ import { MandantDto } from '../../core/api/generiert/models/mandant-dto';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
+import { GeodatenQuellen } from './geodaten-quellen';
 
 /** Plattform-Administration: Organisationen anlegen, umbenennen, sperren, Systemadministration einsetzen. */
 @Component({
   selector: 'sw-plattform',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung, GeodatenQuellen],
   templateUrl: './plattform.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

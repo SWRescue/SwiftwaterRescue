@@ -99,6 +99,16 @@ export const routes: Routes = [
           import('./features/einsatzkonfiguration/vorlagen-externe').then((m) => m.VorlagenExterne),
       },
       {
+        path: 'standorte',
+        loadComponent: () =>
+          import('./features/lage-verwaltung/standorte').then((m) => m.FesteStandorte),
+      },
+      {
+        path: 'lage',
+        loadComponent: () =>
+          import('./features/lage-verwaltung/lage-einstellungen').then((m) => m.LageEinstellungen),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

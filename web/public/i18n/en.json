@@ -1127,6 +1127,124 @@
       "markierung": "Marker",
       "distanz": "River distance",
       "gebiet": "Search area"
+    },
+    "objekt_uebernehmen": "Adopt as fixed location",
+    "objekt_uebernommen": "Adopted as fixed location."
+  },
+  "standorte": {
+    "titel": "Fixed locations",
+    "hinweis": "Fixed locations appear on the map in every mission. Properties such as “Barrier” end the search area.",
+    "neu": "Add location",
+    "abgleichen": "Compare with geodata",
+    "abgleich_ergebnis": "{{ geprueft }} checked, {{ geaendert }} changed, {{ entfernt }} removed, {{ fehlgeschlagen }} unreachable.",
+    "name": "Name",
+    "kategorie": "Category",
+    "ohne_kategorie": "No category",
+    "punkte": "Coordinates",
+    "punkte_hinweis": "One line per point: latitude, longitude (WGS84). Point: one line, line: two or more, area: three or more.",
+    "eigenschaften": "Properties",
+    "eigenschaften_hinweis": "The effect determines what a property does during a mission.",
+    "eigenschaft_neu": "Add property",
+    "navigation": "Navigation points",
+    "navigation_hinweis": "Access for navigation, one line per point: latitude, longitude, note.",
+    "keine": "No locations.",
+    "geloescht": "Deleted.",
+    "hoch": "Move up",
+    "runter": "Move down",
+    "kategorien": "Categories",
+    "kategorien_hinweis": "Hidden categories can be shown in the mission app.",
+    "kategorie_neu": "Add category",
+    "eingeblendet": "Shown on the map",
+    "ausgeblendet": "hidden",
+    "bestaetigen": "Confirm difference",
+    "uebernehmen": "Apply new version",
+    "loesen": "Unlink",
+    "wirkung_titel": "Effect",
+    "quelle": {
+      "Ungeprueft": "Geodata: not checked",
+      "Aktuell": "Geodata: up to date",
+      "Geaendert": "Geodata: changed",
+      "Entfernt": "Geodata: removed"
+    },
+    "wirkung": {
+      "Anzeige": "Display",
+      "Warnung": "Warning",
+      "Sperre": "Barrier",
+      "Schwall": "Surge"
+    },
+    "wirkung_hinweis": {
+      "Anzeige": "Only show on the map.",
+      "Warnung": "Highlight on the map and warn when tapped.",
+      "Sperre": "The search area ends here (river barrier).",
+      "Schwall": "Caution surge: water level can rise quickly."
+    }
+  },
+  "lageeinstellungen": {
+    "titel": "Situation",
+    "karten": "Maps and symbols",
+    "karten_hinweis": "Enabled maps can be chosen in the mission app, in this order.",
+    "standard": "Default",
+    "je_typ": "Per mission type",
+    "wie_org": "Same as organisation",
+    "koordinatensystem": "Coordinate system for display",
+    "ks": {
+      "lv95": "CH1903+ / LV95",
+      "lv03": "CH1903 / LV03",
+      "wgs84": "WGS84 (decimal degrees)",
+      "wgs84dms": "WGS84 (degrees, minutes, seconds)"
+    },
+    "naehe": "Fixed locations within (km)",
+    "naehe_hinweis": "The mission app only loads locations within this radius of the mission; 0 = all.",
+    "symbole": "Symbols for markers",
+    "ohne_symbol": "Allow markers without symbol",
+    "funktionen": "Functions",
+    "vergleich": "Comparison speeds (km/h)",
+    "vergleich_hinweis": "For the river distance, e.g. “3; 6; 10”. At most five values.",
+    "sichtweite": "Searched stretches: visibility (m)",
+    "verblassen": "Searched stretches fade after (hours)",
+    "navigation": "Navigation apps",
+    "nav": {
+      "google": "Google Maps",
+      "apple": "Apple Maps",
+      "waze": "Waze",
+      "geo": "Other app (geo:)"
+    },
+    "objektarten": "Objects along the water",
+    "objektarten_hinweis": "Which object types the mission app shows and which defaults apply when adopting one as a fixed location.",
+    "objektart": "Object type",
+    "im_einsatz": "Show in mission",
+    "nur_punkt": "Point only"
+  },
+  "geodaten": {
+    "titel": "Geodata sources",
+    "hinweis": "The river network is looked up in this order. Connections and keys are in the server configuration.",
+    "quelle": {
+      "postgis": "PostGIS",
+      "pgapi": "PostGIS API",
+      "overpass": "Overpass (OpenStreetMap)"
+    },
+    "nicht_eingerichtet": "Not set up.",
+    "testen": "Test",
+    "test_ok": "Connection OK: {{ wege }} watercourses in {{ ms }} ms.",
+    "test_fehler": "Test failed: {{ fehler }}",
+    "server": "Overpass servers",
+    "server_hinweis": "One address per line; empty = default list.",
+    "server_aktiv": "Enabled servers",
+    "cache": "Cache (minutes)",
+    "statistik": "Statistics",
+    "zuruecksetzen": "Reset statistics",
+    "zurueckgesetzt": "Reset.",
+    "seit": "Since {{ zeit }}",
+    "adresse": "Source",
+    "herkunft": "Queried by",
+    "nutzungen": "Uses",
+    "erfolge": "Successes",
+    "fehler": "Errors",
+    "mittel": "Average (ms)",
+    "keine_statistik": "No queries yet.",
+    "von": {
+      "server": "Server",
+      "geraet": "Device"
     }
   }
 }

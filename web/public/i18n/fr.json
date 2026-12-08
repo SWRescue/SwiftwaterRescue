@@ -1127,6 +1127,124 @@
       "markierung": "Repère",
       "distanz": "Distance le long du cours d’eau",
       "gebiet": "Zone de recherche"
+    },
+    "objekt_uebernehmen": "Reprendre comme emplacement fixe",
+    "objekt_uebernommen": "Repris comme emplacement fixe."
+  },
+  "standorte": {
+    "titel": "Emplacements fixes",
+    "hinweis": "Les emplacements fixes apparaissent sur la carte dans chaque intervention. Des propriétés comme « Barrage » terminent la zone de recherche.",
+    "neu": "Ajouter un emplacement",
+    "abgleichen": "Comparer avec les géodonnées",
+    "abgleich_ergebnis": "{{ geprueft }} vérifiés, {{ geaendert }} modifiés, {{ entfernt }} supprimés, {{ fehlgeschlagen }} injoignables.",
+    "name": "Nom",
+    "kategorie": "Catégorie",
+    "ohne_kategorie": "Sans catégorie",
+    "punkte": "Coordonnées",
+    "punkte_hinweis": "Une ligne par point : latitude, longitude (WGS84). Point : une ligne, ligne : deux ou plus, zone : trois ou plus.",
+    "eigenschaften": "Propriétés",
+    "eigenschaften_hinweis": "L’effet détermine ce qu’une propriété provoque pendant une intervention.",
+    "eigenschaft_neu": "Ajouter une propriété",
+    "navigation": "Points de navigation",
+    "navigation_hinweis": "Accès pour la navigation, une ligne par point : latitude, longitude, note.",
+    "keine": "Aucun emplacement.",
+    "geloescht": "Supprimé.",
+    "hoch": "Monter",
+    "runter": "Descendre",
+    "kategorien": "Catégories",
+    "kategorien_hinweis": "Les catégories masquées peuvent être affichées dans l’application d’intervention.",
+    "kategorie_neu": "Ajouter une catégorie",
+    "eingeblendet": "Affichée sur la carte",
+    "ausgeblendet": "masquée",
+    "bestaetigen": "Confirmer l’écart",
+    "uebernehmen": "Reprendre la nouvelle version",
+    "loesen": "Supprimer le lien",
+    "wirkung_titel": "Effet",
+    "quelle": {
+      "Ungeprueft": "Géodonnées : non vérifié",
+      "Aktuell": "Géodonnées : à jour",
+      "Geaendert": "Géodonnées : modifié",
+      "Entfernt": "Géodonnées : supprimé"
+    },
+    "wirkung": {
+      "Anzeige": "Affichage",
+      "Warnung": "Avertissement",
+      "Sperre": "Barrage",
+      "Schwall": "Éclusée"
+    },
+    "wirkung_hinweis": {
+      "Anzeige": "Afficher uniquement sur la carte.",
+      "Warnung": "Mettre en évidence sur la carte et avertir au toucher.",
+      "Sperre": "La zone de recherche se termine ici (barrage).",
+      "Schwall": "Attention éclusée : le niveau peut monter rapidement."
+    }
+  },
+  "lageeinstellungen": {
+    "titel": "Situation",
+    "karten": "Cartes et symboles",
+    "karten_hinweis": "Les cartes activées sont proposées dans l’application d’intervention, dans cet ordre.",
+    "standard": "Par défaut",
+    "je_typ": "Par type d’intervention",
+    "wie_org": "Comme l’organisation",
+    "koordinatensystem": "Système de coordonnées affiché",
+    "ks": {
+      "lv95": "CH1903+ / MN95",
+      "lv03": "CH1903 / MN03",
+      "wgs84": "WGS84 (degrés décimaux)",
+      "wgs84dms": "WGS84 (degrés, minutes, secondes)"
+    },
+    "naehe": "Emplacements fixes dans un rayon de (km)",
+    "naehe_hinweis": "L’application d’intervention ne charge que les emplacements dans ce rayon ; 0 = tous.",
+    "symbole": "Symboles pour les repères",
+    "ohne_symbol": "Autoriser les repères sans symbole",
+    "funktionen": "Fonctions",
+    "vergleich": "Vitesses de comparaison (km/h)",
+    "vergleich_hinweis": "Pour la distance le long du cours d’eau, p. ex. « 3; 6; 10 ». Cinq valeurs au plus.",
+    "sichtweite": "Tronçons fouillés : visibilité (m)",
+    "verblassen": "Les tronçons fouillés s’estompent après (heures)",
+    "navigation": "Applications de navigation",
+    "nav": {
+      "google": "Google Maps",
+      "apple": "Plans d’Apple",
+      "waze": "Waze",
+      "geo": "Autre application (geo:)"
+    },
+    "objektarten": "Objets le long du cours d’eau",
+    "objektarten_hinweis": "Quels types d’objets l’application d’intervention affiche et quelles valeurs par défaut s’appliquent lors de la reprise comme emplacement fixe.",
+    "objektart": "Type d’objet",
+    "im_einsatz": "Afficher en intervention",
+    "nur_punkt": "Point uniquement"
+  },
+  "geodaten": {
+    "titel": "Sources de géodonnées",
+    "hinweis": "Le réseau hydrographique est recherché dans cet ordre. Connexions et clés se trouvent dans la configuration du serveur.",
+    "quelle": {
+      "postgis": "PostGIS",
+      "pgapi": "API PostGIS",
+      "overpass": "Overpass (OpenStreetMap)"
+    },
+    "nicht_eingerichtet": "Non configuré.",
+    "testen": "Tester",
+    "test_ok": "Connexion correcte : {{ wege }} cours d’eau en {{ ms }} ms.",
+    "test_fehler": "Échec du test : {{ fehler }}",
+    "server": "Serveurs Overpass",
+    "server_hinweis": "Une adresse par ligne ; vide = liste par défaut.",
+    "server_aktiv": "Serveurs activés",
+    "cache": "Cache (minutes)",
+    "statistik": "Statistiques",
+    "zuruecksetzen": "Réinitialiser les statistiques",
+    "zurueckgesetzt": "Réinitialisé.",
+    "seit": "Depuis {{ zeit }}",
+    "adresse": "Source",
+    "herkunft": "Requête par",
+    "nutzungen": "Utilisations",
+    "erfolge": "Succès",
+    "fehler": "Erreurs",
+    "mittel": "Moyenne (ms)",
+    "keine_statistik": "Aucune requête pour l’instant.",
+    "von": {
+      "server": "Serveur",
+      "geraet": "Appareil"
     }
   }
 }

@@ -1127,6 +1127,124 @@
       "markierung": "Markierung",
       "distanz": "Flussdistanz",
       "gebiet": "Suchgebiet"
+    },
+    "objekt_uebernehmen": "Als festen Standort übernehmen",
+    "objekt_uebernommen": "Als fester Standort übernommen."
+  },
+  "standorte": {
+    "titel": "Feste Standorte",
+    "hinweis": "Feste Standorte erscheinen in jedem Einsatz auf der Karte. Eigenschaften wie «Sperre» beenden das Suchgebiet.",
+    "neu": "Standort hinzufügen",
+    "abgleichen": "Mit Geodaten abgleichen",
+    "abgleich_ergebnis": "{{ geprueft }} geprüft, {{ geaendert }} geändert, {{ entfernt }} entfernt, {{ fehlgeschlagen }} nicht erreichbar.",
+    "name": "Name",
+    "kategorie": "Kategorie",
+    "ohne_kategorie": "Ohne Kategorie",
+    "punkte": "Koordinaten",
+    "punkte_hinweis": "Eine Zeile je Punkt: Breite, Länge (WGS84). Punkt: eine Zeile, Linie: ab zwei, Bereich: ab drei.",
+    "eigenschaften": "Eigenschaften",
+    "eigenschaften_hinweis": "Die Wirkung bestimmt, was eine Eigenschaft im Einsatz bewirkt.",
+    "eigenschaft_neu": "Eigenschaft hinzufügen",
+    "navigation": "Navigationspunkte",
+    "navigation_hinweis": "Zufahrt für die Navigation, eine Zeile je Punkt: Breite, Länge, Notiz.",
+    "keine": "Keine Standorte.",
+    "geloescht": "Gelöscht.",
+    "hoch": "Nach oben",
+    "runter": "Nach unten",
+    "kategorien": "Kategorien",
+    "kategorien_hinweis": "Ausgeblendete Kategorien lassen sich in der Einsatz-App einblenden.",
+    "kategorie_neu": "Kategorie hinzufügen",
+    "eingeblendet": "Auf der Karte eingeblendet",
+    "ausgeblendet": "ausgeblendet",
+    "bestaetigen": "Abweichung bestätigen",
+    "uebernehmen": "Neuen Stand übernehmen",
+    "loesen": "Verknüpfung lösen",
+    "wirkung_titel": "Wirkung",
+    "quelle": {
+      "Ungeprueft": "Geodaten: ungeprüft",
+      "Aktuell": "Geodaten: aktuell",
+      "Geaendert": "Geodaten: geändert",
+      "Entfernt": "Geodaten: entfernt"
+    },
+    "wirkung": {
+      "Anzeige": "Anzeige",
+      "Warnung": "Warnung",
+      "Sperre": "Sperre",
+      "Schwall": "Schwall"
+    },
+    "wirkung_hinweis": {
+      "Anzeige": "Nur auf der Karte zeigen.",
+      "Warnung": "Auf der Karte hervorheben und beim Antippen warnen.",
+      "Sperre": "Das Suchgebiet endet hier (Flusssperre).",
+      "Schwall": "Achtung Schwall: Wasserstand kann rasch steigen."
+    }
+  },
+  "lageeinstellungen": {
+    "titel": "Lage",
+    "karten": "Karten und Symbole",
+    "karten_hinweis": "Eingeschaltete Karten stehen in der Einsatz-App zur Wahl, in dieser Reihenfolge.",
+    "standard": "Standard",
+    "je_typ": "Je Einsatztyp",
+    "wie_org": "Wie die Organisation",
+    "koordinatensystem": "Koordinatensystem der Anzeige",
+    "ks": {
+      "lv95": "CH1903+ / LV95",
+      "lv03": "CH1903 / LV03",
+      "wgs84": "WGS84 (Dezimalgrad)",
+      "wgs84dms": "WGS84 (Grad, Minuten, Sekunden)"
+    },
+    "naehe": "Feste Standorte im Umkreis (km)",
+    "naehe_hinweis": "Die Einsatz-App lädt nur Standorte in diesem Umkreis um den Einsatz; 0 = alle.",
+    "symbole": "Symbole für Markierungen",
+    "ohne_symbol": "Markierungen ohne Symbol erlauben",
+    "funktionen": "Funktionen",
+    "vergleich": "Vergleichsgeschwindigkeiten (km/h)",
+    "vergleich_hinweis": "Für die Flussdistanz, z. B. «3; 6; 10». Höchstens fünf Werte.",
+    "sichtweite": "Abgesuchte Strecken: Sichtweite (m)",
+    "verblassen": "Abgesuchte Strecken verblassen nach (Stunden)",
+    "navigation": "Navigations-Apps",
+    "nav": {
+      "google": "Google Maps",
+      "apple": "Apple Karten",
+      "waze": "Waze",
+      "geo": "Andere App (geo:)"
+    },
+    "objektarten": "Objekte am Gewässer",
+    "objektarten_hinweis": "Welche Objektarten die Einsatz-App zeigt und welche Vorgaben beim Übernehmen als fester Standort gelten.",
+    "objektart": "Objektart",
+    "im_einsatz": "Im Einsatz zeigen",
+    "nur_punkt": "Nur als Punkt"
+  },
+  "geodaten": {
+    "titel": "Geodaten-Quellen",
+    "hinweis": "Das Gewässernetz wird in dieser Reihenfolge gesucht. Verbindungen und Schlüssel stehen in der Serverkonfiguration.",
+    "quelle": {
+      "postgis": "PostGIS",
+      "pgapi": "PostGIS-API",
+      "overpass": "Overpass (OpenStreetMap)"
+    },
+    "nicht_eingerichtet": "Nicht eingerichtet.",
+    "testen": "Testen",
+    "test_ok": "Verbindung in Ordnung: {{ wege }} Wasserläufe in {{ ms }} ms.",
+    "test_fehler": "Test fehlgeschlagen: {{ fehler }}",
+    "server": "Overpass-Server",
+    "server_hinweis": "Eine Adresse je Zeile; leer = Standardliste.",
+    "server_aktiv": "Eingeschaltete Server",
+    "cache": "Zwischenspeicher (Minuten)",
+    "statistik": "Statistik",
+    "zuruecksetzen": "Statistik zurücksetzen",
+    "zurueckgesetzt": "Zurückgesetzt.",
+    "seit": "Seit {{ zeit }}",
+    "adresse": "Quelle",
+    "herkunft": "Abfrage durch",
+    "nutzungen": "Nutzungen",
+    "erfolge": "Erfolge",
+    "fehler": "Fehler",
+    "mittel": "Mittel (ms)",
+    "keine_statistik": "Noch keine Abfragen.",
+    "von": {
+      "server": "Server",
+      "geraet": "Gerät"
     }
   }
 }
