@@ -105,6 +105,11 @@ public sealed class Geraeteversand(EinsatzDienst dienst) : IGeraeteversand
     public Task StillerTestAsync(IReadOnlyCollection<Guid> konten, Guid kennung, CancellationToken ct) =>
         dienst.Meldungen.StillAsync(konten, new MeldungDto("stilltest", string.Empty, null, "Keine", string.Empty, kennung.ToString(), null, null), ct);
 
+    public Task HinweisAsync(IReadOnlyCollection<Guid> konten, string art, string titel, string text, CancellationToken ct) =>
+        konten.Count == 0
+            ? Task.CompletedTask
+            : dienst.Meldungen.SendenAsync(konten, new MeldungDto(art, string.Empty, null, "Leise", titel, text, null, null), push: true, ct);
+
     public async Task<IReadOnlyList<PersonGruppenDto>> PersonenAsync(CancellationToken ct)
     {
         var gruppen = await dienst.GruppenAsync(ct);

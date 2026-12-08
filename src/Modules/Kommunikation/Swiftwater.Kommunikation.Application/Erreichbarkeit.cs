@@ -186,7 +186,7 @@ public sealed class Erreichbarkeit(
 }
 
 /// <summary>
-/// Fällige Arbeiten ohne Dauerprozess: IMAP-Abruf (EM-07), stiller Test (ER-03) und Probealarm (ER-05).
+/// Fällige Arbeiten ohne Dauerprozess: IMAP-Abruf (EM-07), stiller Test (ER-03), Probealarm (ER-05) und <see cref="IFaelligkeit"/> anderer Module.
 /// Offene Apps rufen sie etwa jede Minute auf, ein Cron-Job mit Schlüssel ergänzt; je Mandant läuft höchstens ein Durchgang.
 /// </summary>
 public sealed class Faelligkeiten(
@@ -195,7 +195,8 @@ public sealed class Faelligkeiten(
     IGeraeteversand versand,
     IMandantKontext mandant,
     TimeProvider zeit,
-    IApplikationslog log) : IHandler<FaelligkeitenBefehl, Erledigt>
+    IApplikationslog log,
+    IEnumerable<IFaelligkeit> weitere) : IHandler<FaelligkeitenBefehl, Erledigt>
 {
     private static readonly ConcurrentDictionary<MandantId, SemaphoreSlim> Sperren = new();
 
@@ -238,6 +239,12 @@ public sealed class Faelligkeiten(
                     var n = await versand.ProbealarmAsync(e.Gruppen, e.Stufe, ct);
                     await log.SchreibenAsync(Logstufe.Info, "erreichbarkeit", $"Probealarm an {n} Personen", null, ct);
                 }
+            }
+
+            // Fälligkeiten anderer Module (z. B. Erinnerungen an Lesebestätigungen)
+            foreach (var f in weitere)
+            {
+                await f.AusfuehrenAsync(jetzt, ct);
             }
         }
         finally

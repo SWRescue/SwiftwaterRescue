@@ -17,7 +17,12 @@ internal sealed class SicherheitsHeader(RequestDelegate weiter)
             var h = http.Response.Headers;
             h["X-Content-Type-Options"] = "nosniff";
             h["X-Frame-Options"] = "DENY";
-            h["Content-Security-Policy"] = "frame-ancestors 'none'";
+            // Endpunkte mit eigener, strengerer Richtlinie (z. B. hochgeladene Dateien) behalten diese
+            if (!h.ContainsKey("Content-Security-Policy"))
+            {
+                h["Content-Security-Policy"] = "frame-ancestors 'none'";
+            }
+
             h["Referrer-Policy"] = "strict-origin";
             h["Permissions-Policy"] = Geraetefunktionen;
             h["Cross-Origin-Opener-Policy"] = "same-origin";
