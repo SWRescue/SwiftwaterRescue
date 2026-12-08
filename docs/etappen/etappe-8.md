@@ -1,6 +1,6 @@
 # Etappe 8: Vorbereitung und Dokumente
 
-Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etappe kommt in aufbauenden PRs: 8a Dokumente und Fotos, 8b Vorbereitung in drei Teilen (Checklisten, Übungen, Einsatzkonzepte). Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0023](../adr/0023-dokumente-fotos.md) und [ADR 0024](../adr/0024-checklisten.md) und [ADR 0025](../adr/0025-planungen.md) und [ADR 0026](../adr/0026-uebungselemente.md).
+Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etappe kommt in aufbauenden PRs: 8a Dokumente und Fotos, 8b Vorbereitung in drei Teilen (Checklisten, Übungen, Einsatzkonzepte). Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0023](../adr/0023-dokumente-fotos.md) und [ADR 0024](../adr/0024-checklisten.md) und [ADR 0025](../adr/0025-planungen.md) und [ADR 0026](../adr/0026-uebungselemente.md) und [ADR 0027](../adr/0027-einsatzkonzepte.md).
 
 ## Umfang
 
@@ -18,7 +18,7 @@ Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etapp
 | 10 | Checklisten | Modul `Checklisten`: Vorlagen mit Punkten (Haken, Zahl, Text), Einsatztypen, Zielgruppe (alle oder Spezialrollen), Zeitpunkt (Annehmen, Abfahrt, Ende), Reihenfolge (Recht `checks`); Seitenfenster «Checklisten» in der Lagekarte, Mängel mit Bemerkung und Einsatzrelevanz, Abschliessen; «Meine Checklisten» für Listen nach Einsatzende (30 Tage) | CL-01, CL-05; teilweise CL-02 bis CL-04, CL-06, CL-10, CL-11 | 8b umgesetzt (ohne Fahrzeuge) |
 | 11 | Übungen | Modul `Planungen`: Verwaltung «Übungen» (Recht `ex_plan`) mit Titel, Aufgebotsmeldung, Einsatztyp mit «Planungen erlaubt», Übungsleitung, Aufgebot, Übungsplan (Beginn, Ende, Ort, Angaben) und Anmeldung; kopieren, nach dem Ende zurücksetzen; Karte «Übungsplan» in Übersicht und Einsätzen mit Anmeldung und Start durch die Übungsleitung; Übungsleitung leitet ohne Teilnahme und wird nicht alarmiert | UE-01, UE-04 bis UE-09; teilweise EI-33 | 8b umgesetzt |
 | 11a | Übungselemente | Elemente je Planung: PLS (mit Zeitpunkt), Rettling, Sichtung, externe Einsatzkraft, Entfernen; Bezüge, Meldung, automatische Freigabe nach Minuten; Seitenfenster «Übung» und Vorschau auf der Karte der Übungsleitung | UE-02, UE-03 | 8b umgesetzt |
-| 12 | Einsatzkonzepte | | KZ-01 bis KZ-11 | 8b offen |
+| 12 | Einsatzkonzepte | Modul `Konzepte`: Verwaltung «Einsatzkonzepte» (Recht `concepts`) mit Geltungsbereich (Bereich oder Abschnitt A–B mit Puffer, im Browser über das Gewässernetz berechnet), Elementen (Posten mit Auftrag und Zuteilung, Markierung, Bereich, Linie, Externe, Nachricht, Nachbieten), Verhalten je Konzept und Einsatztyp, «Aus Einsatz übernehmen»; Vorschlag oder automatisches Laden beim PLS, Fenster «Einsatzkonzepte» in der Lagekarte mit Vorschau, Auswahl, Auslösen offener Elemente und Entfernen; Anschlusskonzepte über das Suchgebiet | KZ-01, KZ-02, KZ-04 bis KZ-10; teilweise KZ-03, KZ-11 | 8b umgesetzt |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Seiten als Text**: Seiten werden vorerst als Text mit Zeilenumbrüchen gezeigt; Markdown mit Bildern (DO-02) folgt.
@@ -43,10 +43,13 @@ Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etapp
 - Einheitstests `Swiftwater.Planungen.Tests`: Prüfungen der Angaben, Übungsplan und Anmeldeschluss, Sperre, Kopie und Zurücksetzen, Start nur durch die Übungsleitung mit den Angemeldeten, Namen nur für die Übungsleitung.
 - Integrationstest `PlanungenTests`: Auswahl, Typ ohne Planungen, 403 ohne Recht, Anmeldung und Absage, Start durch die Übungsleitung, Alarm nur der Angemeldeten, Leitung ohne Teilnahme, Sperre, Kopie, Zurücksetzen nach dem Ende.
 - Web: `planungen.spec.ts` (Anfrage aus dem Formular, Entwurf, Farben).
+- Einheitstests `Swiftwater.Konzepte.Tests`: Prüfung der Konzepte und Elemente, Geltungsbereich, Vorschlag und automatisches Laden mit offenen Elementen, Auslösen und Verwerfen, Entfernen, Anschluss.
+- Integrationstest `KonzepteTests`: Konzept anlegen, Vorschlag nach dem PLS, Laden, Markierung mit Herkunft im Lagebild, Entfernen, Einsatzlog, Löschen.
+- Web: `konzepte.spec.ts` (Koordinaten, Anfrage und Entwurf, Abschnitt A–B über das Gewässernetz, Geltungsbereich und Anschluss, Besetzung der Posten, Reihenfolge).
 
-## Offen nach Etappe 8a und 8b (Checklisten, Übungen)
+## Offen nach Etappe 8a und 8b
 - DO-02 (Markdown), DO-04 (Anzeige), DO-06 (Fähigkeit, CSV), DO-08 (offline), DO-09 (je Einsatztyp, je Person), DO-11 (Funk-Gastseite), DO-12 (Etappe 9/10), DO-13 (native App), DO-14 (Ziehen, Mehrfach-Upload, Überprüfung fällig).
 - FO-03 (Warteschlange), FO-04 (Blickkegel, Zähler), FO-05 (Blättern, Navigieren), FO-06, FO-09, FO-10 (Etappe 9), FO-11 (native App, Demo).
 - Checklisten: Fahrzeuge (CL-02 bis CL-04, CL-07 bis CL-09), Hinweis im Menü (CL-06), AAR und Datenschutz (CL-10, Etappe 9), native App und Demo (CL-11).
-- Übungen: Elemente (UE-02, UE-03), Aufzeichnung, Kalender, Replay, MB-04, PO-10, native App und Demo.
-- Vorbereitung (8b): KZ.
+- Übungen: Elemente aus der Karte wählen, Aufzeichnung, Kalender, Replay, MB-04, PO-10, native App und Demo.
+- Einsatzkonzepte: Elemente Dokumente, Flusssperre, Funkkanäle, Helikopter und Aufzeichnung (KZ-03), native App und Demo-Modus (KZ-11).

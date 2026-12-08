@@ -52,7 +52,9 @@ public sealed record RettlingPlsDto(Guid RettlingId, double Breite, double Laeng
 /// <param name="Punkte">[Breite, Länge] je Punkt.</param>
 /// <param name="ErstelltVon">Konto.</param>
 /// <param name="Erstellt">Zeitpunkt.</param>
-public sealed record MarkierungDto(Guid Id, Lageform Form, string Name, string Farbe, string? Symbol, IReadOnlyList<double[]> Punkte, Guid? ErstelltVon, DateTimeOffset Erstellt);
+/// <param name="KonzeptId">Aus diesem Einsatzkonzept geladen (KZ-06).</param>
+/// <param name="AuftragRolleId">Posten: Spezialrolle als Auftrag (KZ-03).</param>
+public sealed record MarkierungDto(Guid Id, Lageform Form, string Name, string Farbe, string? Symbol, IReadOnlyList<double[]> Punkte, Guid? ErstelltVon, DateTimeOffset Erstellt, Guid? KonzeptId = null, Guid? AuftragRolleId = null);
 
 /// <summary>Flusssperren im Einsatz (SG-18).</summary>
 /// <param name="An">Flusssperren werden berücksichtigt.</param>
@@ -432,4 +434,39 @@ public interface IEinsatzorte
     /// mit Zeitpunkt; <paramref name="akteur"/> leer = automatische Freigabe, im Log «System».
     /// </summary>
     Task<Result> UebungsPlsAsync(Guid einsatzId, Guid? rettlingId, int? rettlingNummer, double breite, double laenge, DateTimeOffset plsZeit, Guid? akteur, CancellationToken ct);
+}
+
+/// <summary>Markierung, Bereich, Linie oder Posten aus einem Einsatzkonzept (KZ-05, KZ-06).</summary>
+/// <param name="KonzeptId">Konzept.</param>
+/// <param name="ElementId">Element des Konzepts.</param>
+/// <param name="Form">Punkt, Linie oder Bereich.</param>
+/// <param name="Name">Bezeichnung.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Symbol">Einsatzsymbol (nur Punkte; nicht mehr aktive fallen weg).</param>
+/// <param name="Punkte">[Breite, Länge].</param>
+/// <param name="AuftragRolleId">Posten: Spezialrolle als Auftrag.</param>
+public sealed record KonzeptmarkierungAnfrage(Guid KonzeptId, Guid ElementId, Lageform Form, string Name, string? Farbe, string? Symbol, IReadOnlyList<double[]> Punkte, Guid? AuftragRolleId);
+
+/// <summary>Aktive Markierung eines Einsatzes für andere Module.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="KonzeptId">Herkunft aus einem Konzept.</param>
+/// <param name="ElementId">Element des Konzepts.</param>
+/// <param name="Form">Punkt, Linie oder Bereich.</param>
+/// <param name="Name">Bezeichnung.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Symbol">Einsatzsymbol.</param>
+/// <param name="Punkte">[Breite, Länge].</param>
+public sealed record EinsatzmarkierungDto(Guid Id, Guid? KonzeptId, Guid? ElementId, Lageform Form, string Name, string Farbe, string? Symbol, IReadOnlyList<double[]> Punkte);
+
+/// <summary>Lage eines Einsatzes für Einsatzkonzepte (KZ-05, KZ-06, KZ-09, KZ-10); Rechte prüft das Modul Konzepte.</summary>
+public interface IKonzeptlage
+{
+    /// <summary>Setzt eine Markierung aus einem Konzept mit Log wie von Hand.</summary>
+    Task<Result<Guid>> MarkierungAsync(Guid einsatzId, Guid? akteur, KonzeptmarkierungAnfrage daten, CancellationToken ct);
+
+    /// <summary>Aktive Markierungen, Bereiche und Linien des Einsatzes.</summary>
+    Task<IReadOnlyList<EinsatzmarkierungDto>> MarkierungenAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Entfernt alle aktiven Markierungen eines Konzepts; gibt die Anzahl zurück.</summary>
+    Task<int> KonzeptEntfernenAsync(Guid einsatzId, Guid konzeptId, Guid? akteur, CancellationToken ct);
 }

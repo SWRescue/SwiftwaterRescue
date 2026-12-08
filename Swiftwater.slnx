@@ -29,6 +29,12 @@
     <Project Path="src/Modules/Checklisten/Swiftwater.Checklisten.Domain/Swiftwater.Checklisten.Domain.csproj" />
     <Project Path="src/Modules/Checklisten/Swiftwater.Checklisten.Infrastructure/Swiftwater.Checklisten.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Konzepte/">
+    <Project Path="src/Modules/Konzepte/Swiftwater.Konzepte.Application/Swiftwater.Konzepte.Application.csproj" />
+    <Project Path="src/Modules/Konzepte/Swiftwater.Konzepte.Contracts/Swiftwater.Konzepte.Contracts.csproj" />
+    <Project Path="src/Modules/Konzepte/Swiftwater.Konzepte.Domain/Swiftwater.Konzepte.Domain.csproj" />
+    <Project Path="src/Modules/Konzepte/Swiftwater.Konzepte.Infrastructure/Swiftwater.Konzepte.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Planungen/">
     <Project Path="src/Modules/Planungen/Swiftwater.Planungen.Application/Swiftwater.Planungen.Application.csproj" />
     <Project Path="src/Modules/Planungen/Swiftwater.Planungen.Contracts/Swiftwater.Planungen.Contracts.csproj" />
@@ -100,6 +106,7 @@
     <Project Path="tests/Swiftwater.Geodaten.Tests/Swiftwater.Geodaten.Tests.csproj" />
     <Project Path="tests/Swiftwater.Checklisten.Tests/Swiftwater.Checklisten.Tests.csproj" />
     <Project Path="tests/Swiftwater.Planungen.Tests/Swiftwater.Planungen.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Konzepte.Tests/Swiftwater.Konzepte.Tests.csproj" />
     <Project Path="tests/Swiftwater.Dokumente.Tests/Swiftwater.Dokumente.Tests.csproj" />
     <Project Path="tests/Swiftwater.Kommunikation.Tests/Swiftwater.Kommunikation.Tests.csproj" />
     <Project Path="tests/Swiftwater.Identitaet.Tests/Swiftwater.Identitaet.Tests.csproj" />

@@ -45,8 +45,16 @@ public sealed class Markierung : Entity<Guid>, IMandantGebunden
 
     public DateTimeOffset? Entfernt { get; private set; }
 
+    /// <summary>Aus einem Einsatzkonzept geladen (KZ-06).</summary>
+    public Guid? KonzeptId { get; private set; }
+
+    public Guid? KonzeptElementId { get; private set; }
+
+    /// <summary>Posten eines Einsatzkonzepts: Spezialrolle als Auftrag (KZ-03).</summary>
+    public Guid? AuftragRolleId { get; private set; }
+
     /// <summary>Setzt eine Markierung; ein Symbol gibt ohne Namen dessen Bezeichnung.</summary>
-    public static Result<Markierung> Setzen(Guid einsatzId, Form form, string? name, string? farbe, Einsatzsymbol? symbol, IReadOnlyList<Koordinate>? punkte, Guid kontoId, DateTimeOffset jetzt)
+    public static Result<Markierung> Setzen(Guid einsatzId, Form form, string? name, string? farbe, Einsatzsymbol? symbol, IReadOnlyList<Koordinate>? punkte, Guid? kontoId, DateTimeOffset jetzt)
     {
         var geprueft = Geometrie.Pruefen(form, punkte);
         if (!geprueft.IstErfolg)
@@ -76,6 +84,14 @@ public sealed class Markierung : Entity<Guid>, IMandantGebunden
             ErstelltVon = kontoId,
             Erstellt = jetzt,
         };
+    }
+
+    /// <summary>Herkunft aus einem Einsatzkonzept merken (KZ-06).</summary>
+    public void AusKonzept(Guid konzeptId, Guid elementId, Guid? auftragRolleId)
+    {
+        KonzeptId = konzeptId;
+        KonzeptElementId = elementId;
+        AuftragRolleId = auftragRolleId;
     }
 
     public void Entfernen(DateTimeOffset jetzt) => Entfernt ??= jetzt;

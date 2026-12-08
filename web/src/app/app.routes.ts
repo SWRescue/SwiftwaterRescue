@@ -165,6 +165,11 @@ export const routes: Routes = [
           import('./features/planungen/planungen-verwaltung').then((m) => m.PlanungenVerwaltung),
       },
       {
+        path: 'konzepte',
+        loadComponent: () =>
+          import('./features/konzepte/konzepte-verwaltung').then((m) => m.KonzepteVerwaltung),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

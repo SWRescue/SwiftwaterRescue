@@ -232,22 +232,7 @@ public sealed class LageImEinsatz(ILageSpeicher speicher, IEinsatzZugriff einsae
         var m = gesetzt.Wert;
         speicher.Hinzufuegen(m);
         await speicher.SpeichernAsync(ct);
-        var daten = new Dictionary<string, string> { ["name"] = m.Name, ["punkte"] = m.Punkte.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) };
-        switch (m.Form)
-        {
-            case Form.Linie:
-                daten["km"] = Abbildung.Zahl(Geometrie.Laenge(m.Punkte) / 1000, "0.##");
-                break;
-            case Form.Bereich:
-                daten["ha"] = Abbildung.Zahl(Geometrie.FlaecheHektaren(m.Punkte), "0.#");
-                break;
-            default:
-                daten["breite"] = Abbildung.Zahl(m.Punkte[0].Breite);
-                daten["laenge"] = Abbildung.Zahl(m.Punkte[0].Laenge);
-                break;
-        }
-
-        await einsaetze.LoggenAsync(z.Id, anfrage.Akteur, m.Form switch { Form.Linie => "linie", Form.Bereich => "bereich", _ => "markierung" }, daten, ct);
+        await einsaetze.LoggenAsync(z.Id, anfrage.Akteur, Abbildung.Logart(m), Abbildung.Logdaten(m), ct);
         await einsaetze.GeaendertAsync(z.Id, ct);
         return m.AlsDto();
     }

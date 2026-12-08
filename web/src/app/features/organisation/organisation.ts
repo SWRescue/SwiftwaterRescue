@@ -111,6 +111,11 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('planungen.titel')
             }}</a>
           }
+          @if (konzepte()) {
+            <a routerLink="konzepte" routerLinkActive="aktiv" data-test="nav-konzepte">{{
+              t('konzepte.titel')
+            }}</a>
+          }
           @if (dokumente()) {
             <a routerLink="ablage" routerLinkActive="aktiv">{{ t('ablageverwaltung.titel') }}</a>
           }
@@ -149,6 +154,7 @@ export class Organisation {
   protected readonly dokumente = this.kontext.darf('docs');
   protected readonly checklisten = this.kontext.darf('checks');
   protected readonly planungen = this.kontext.darf('ex_plan');
+  protected readonly konzepte = this.kontext.darf('concepts');
 
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();

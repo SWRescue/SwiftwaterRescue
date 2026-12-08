@@ -30,8 +30,32 @@ internal static class Abbildung
 
     public static Wirkung AlsWirkung(this StandortWirkung w) => (Wirkung)(int)w;
 
+    /// <summary>Art des Log-Eintrags einer neuen Markierung.</summary>
+    public static string Logart(Markierung m) => m.Form switch { Form.Linie => "linie", Form.Bereich => "bereich", _ => "markierung" };
+
+    /// <summary>Angaben des Log-Eintrags einer neuen Markierung (Länge, Fläche bzw. Standort).</summary>
+    public static Dictionary<string, string> Logdaten(Markierung m)
+    {
+        var daten = new Dictionary<string, string> { ["name"] = m.Name, ["punkte"] = m.Punkte.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) };
+        switch (m.Form)
+        {
+            case Form.Linie:
+                daten["km"] = Zahl(Geometrie.Laenge(m.Punkte) / 1000, "0.##");
+                break;
+            case Form.Bereich:
+                daten["ha"] = Zahl(Geometrie.FlaecheHektaren(m.Punkte), "0.#");
+                break;
+            default:
+                daten["breite"] = Zahl(m.Punkte[0].Breite);
+                daten["laenge"] = Zahl(m.Punkte[0].Laenge);
+                break;
+        }
+
+        return daten;
+    }
+
     public static MarkierungDto AlsDto(this Markierung m) =>
-        new(m.Id, m.Form.AlsDto(), m.Name, m.Farbe, m.Symbol, m.Punkte.AlsDto(), m.ErstelltVon, m.Erstellt);
+        new(m.Id, m.Form.AlsDto(), m.Name, m.Farbe, m.Symbol, m.Punkte.AlsDto(), m.ErstelltVon, m.Erstellt, m.KonzeptId, m.AuftragRolleId);
 
     public static StandortkategorieDto AlsDto(this Standortkategorie k) => new(k.Id, k.Name, k.Eingeblendet, k.Sortierung);
 
