@@ -318,14 +318,14 @@ Regeln:
 | PA-18 | Umwelt | 6 | offen | Warnung bei steigendem Pegel oder Abfluss im Einsatz (#246): Während eines Einsatzes überwacht die App die … |  |
 | PA-19 | Umwelt | 6 | offen | Einstellungen der Warnung in der Verwaltung («Pegel & Abfluss»): ein/aus, Anstieg des Abflusses in %, … |  |
 | PA-20 | Umwelt | 6 | offen | Schwallbetriebe: Feste Standorte mit einer Eigenschaft der Wirkung «Schwallbetrieb» (z. B. Kraftwerke mit … |  |
-| EM-01 | Kommunikation | 7 | offen | Ein Einsatz kann über eine eingehende E-Mail gestartet werden; je Einsatztyp ein- und ausschaltbar |  |
-| EM-02 | Kommunikation | 7 | offen | Je Einsatztyp sind Schlüsselwörter definierbar; eine E-Mail startet den ersten Einsatztyp (Reihenfolge der … |  |
-| EM-03 | Kommunikation | 7 | offen | Nur E-Mails von je Einsatztyp erlaubten Absendern (Adressen oder Domains, Domains inklusive Subdomains) … |  |
-| EM-04 | Kommunikation | 7 | offen | Gestartet wird ohne Person (im Log «System», mit Absender) mit Alarmstufe, Aufzeichnung und Helikoptern … |  |
-| EM-05 | Kommunikation | 7 | offen | Koordinaten in der E-Mail (LV95, LV03, WGS84 dezimal, auch in Kartenlinks) werden optional zum PLS |  |
-| EM-06 | Kommunikation | 7 | offen | Läuft bereits ein Einsatz desselben Einsatztyps, startet keiner; die E-Mail wird in seinem Log vermerkt … |  |
-| EM-07 | Kommunikation | 7 | offen | Eingang über ein IMAP-Postfach (SSL/TLS, STARTTLS), abgerufen bei Anfragen offener Apps in einstellbarem … |  |
-| EM-08 | Kommunikation | 7 | offen | Alle Einstellungen in der Verwaltung unter der neuen Kategorie «Konnektivität» (eigenes Recht … |  |
+| EM-01 | Kommunikation | 7 | umgesetzt | Ein Einsatz kann über eine eingehende E-Mail gestartet werden; je Einsatztyp ein- und ausschaltbar | Regel je Einsatztyp, Verwaltung «Konnektivität» |
+| EM-02 | Kommunikation | 7 | umgesetzt | Je Einsatztyp sind Schlüsselwörter definierbar; eine E-Mail startet den ersten Einsatztyp (Reihenfolge der … | Reihenfolge der Einsatztypen, optional auch im Text |
+| EM-03 | Kommunikation | 7 | umgesetzt | Nur E-Mails von je Einsatztyp erlaubten Absendern (Adressen oder Domains, Domains inklusive Subdomains) … | Adressen und Domains inkl. Subdomains, optional nur bestätigt (SPF/DKIM/DMARC) |
+| EM-04 | Kommunikation | 7 | umgesetzt | Gestartet wird ohne Person (im Log «System», mit Absender) mit Alarmstufe, Aufzeichnung und Helikoptern … | Start ohne Person über `IEinsatzZugriff` |
+| EM-05 | Kommunikation | 7 | umgesetzt | Koordinaten in der E-Mail (LV95, LV03, WGS84 dezimal, auch in Kartenlinks) werden optional zum PLS | LV95, LV03, WGS84, Kartenlinks |
+| EM-06 | Kommunikation | 7 | umgesetzt | Läuft bereits ein Einsatz desselben Einsatztyps, startet keiner; die E-Mail wird in seinem Log vermerkt … | Vermerk im Einsatzlog (`mail`) |
+| EM-07 | Kommunikation | 7 | umgesetzt | Eingang über ein IMAP-Postfach (SSL/TLS, STARTTLS), abgerufen bei Anfragen offener Apps in einstellbarem … | IMAP (MailKit), Webhook und Cron mit Schlüssel (ADR 0022) |
+| EM-08 | Kommunikation | 7 | umgesetzt | Alle Einstellungen in der Verwaltung unter der neuen Kategorie «Konnektivität» (eigenes Recht … | Recht `cfg_conn`, Verlauf und Prüfen ohne Alarm |
 | VS-01 | Plattform | 1 | offen | Web-App, Server und native App haben eine gemeinsame Versionsnummer MAJOR.MINOR.PATCH, vor dem … |  |
 | VS-02 | Plattform | 1 | offen | Releases sind im Quellcode als Tag vX.Y.Z auf main markiert und als GitHub-Release mit Release Notes … |  |
 | VS-03 | Plattform | 1 | offen | Test- und Entwicklungssysteme zeigen zwischen zwei Releases den Abstand zum letzten Release und den Commit … |  |
@@ -345,24 +345,24 @@ Regeln:
 | DM-06 | Oeffentlich | 10 | offen | Die Demo ist dauernd gekennzeichnet («DEMO»); darüber lassen sich die Simulation und die Rechte der … |  |
 | DM-07 | Oeffentlich | 10 | offen | Der Alarm des Beispieleinsatzes erscheint mit Alarmstufe «Hoch» (Vollbild bzw. rote Meldung, einmaliger … |  |
 | DM-08 | Oeffentlich | 10 | offen | Startet man angemeldet ein Demo «ohne Daten», übernimmt es als Vorgaben alle aktiven festen Standorte der … |  |
-| FK-01 | Kommunikation | 7 | offen | Im laufenden Einsatz sprechen Teilnehmende per Sprechtaste auf einem Kanal (gedrückt halten = sprechen, … |  |
-| FK-02 | Kommunikation | 7 | offen | Kanäle sind in der Verwaltung frei definierbar: Name, Reihenfolge, wer hört und wer spricht (alle … |  |
-| FK-03 | Kommunikation | 7 | offen | Sprechen dürfen je Spezialrolle (Verwaltung) bzw. Personen ohne Spezialrolle gemäss Einstellung; … |  |
-| FK-04 | Kommunikation | 7 | offen | Live-Konferenz je Kanal in Echtzeit über einen eigenen Medienserver (LiveKit), je Einsatztyp ein- und … |  |
-| FK-13 | Kommunikation | 7 | offen | Das Funk-Fenster trennt «Live-Konferenz» (Standard, sofern eingerichtet) und «Durchsagen», je mit eigener … |  |
-| FK-14 | Kommunikation | 7 | offen | Die Einsatzleitung kann Personen und Externe in der Konferenz eines Kanals stumm schalten und die … |  |
-| FK-15 | Kommunikation | 7 | offen | Beim Beitreten und Verlassen der Konferenz (eigenes und das der anderen) ertönt ein kurzer, leiser Ton: … |  |
-| FK-16 | Kommunikation | 7 | offen | Ist die Konferenz eingerichtet, steht auf der Karte über den Sprechtasten ein Knopf, mit dem man der … |  |
-| FK-17 | Kommunikation | 7 | offen | Durchsagen lassen sich in der Verwaltung ausschalten, gesamt und je Einsatztyp. Ohne Durchsagen gibt es … |  |
-| FK-18 | Kommunikation | 7 | offen | In der Konferenz lässt sich das Mikrofon auch ohne Sprechtaste öffnen und wieder stumm schalten, im … |  |
-| FK-05 | Kommunikation | 7 | offen | Wer nicht in der Konferenz ist, erhält dieselben Beiträge als Durchsagen; mit «Mithören» (Vorgabe der … |  |
-| FK-06 | Kommunikation | 7 | offen | Ohne Verbindung aufgenommene Durchsagen werden nachgesendet, sobald die Verbindung zurück ist, und mit … |  |
-| FK-07 | Kommunikation | 7 | offen | Durchsagen stehen mit Kanal, Dauer und Transkript im Einsatzlog (live, Verwaltung, «Meine Einsätze», … |  |
-| FK-08 | Kommunikation | 7 | offen | Transkription je Einsatztyp ein- und ausschaltbar, über einen Dienst mit OpenAI-kompatibler Schnittstelle … |  |
-| FK-09 | Kommunikation | 7 | offen | Aufbewahrung je Einsatztyp: Aufnahme und Transkript, nur Transkript (Aufnahme nach dem Einsatzende … |  |
-| FK-10 | Kommunikation | 7 | offen | Die Einsatzleitung erstellt je Organisation einen Link für Externe (Kanal, nur hören oder hören und … |  |
-| FK-11 | Kommunikation | 7 | offen | Verwaltung → Konnektivität → «Funk & Konferenz» (Recht «Konnektivität einstellen»): Medienserver mit … |  |
-| FK-12 | Kommunikation | 7 | offen | Funk auch in der nativen App: Kartenknopf und Seitenfenster «Funk», Sprechtaste auf der Karte, Mithören, … |  |
+| FK-01 | Kommunikation | 7 | umgesetzt | Im laufenden Einsatz sprechen Teilnehmende per Sprechtaste auf einem Kanal (gedrückt halten = sprechen, … | Sprechtaste im Fenster «Funk» |
+| FK-02 | Kommunikation | 7 | umgesetzt | Kanäle sind in der Verwaltung frei definierbar: Name, Reihenfolge, wer hört und wer spricht (alle … | Zielgruppen: alle, Einsatzleitung, Spezialrollen, Einrückoptionen |
+| FK-03 | Kommunikation | 7 | umgesetzt | Sprechen dürfen je Spezialrolle (Verwaltung) bzw. Personen ohne Spezialrolle gemäss Einstellung; … | `sprechenOhneRolle` |
+| FK-04 | Kommunikation | 7 | umgesetzt | Live-Konferenz je Kanal in Echtzeit über einen eigenen Medienserver (LiveKit), je Einsatztyp ein- und … | LiveKit-Token aus der API, ein/aus je Einsatztyp |
+| FK-13 | Kommunikation | 7 | offen | Das Funk-Fenster trennt «Live-Konferenz» (Standard, sofern eingerichtet) und «Durchsagen», je mit eigener … | Konferenz und Durchsagen getrennt im Fenster; Tasten auf der Karte folgen |
+| FK-14 | Kommunikation | 7 | umgesetzt | Die Einsatzleitung kann Personen und Externe in der Konferenz eines Kanals stumm schalten und die … | Stummschaltung bleibt bis zur Aufhebung, Einsatzlog |
+| FK-15 | Kommunikation | 7 | umgesetzt | Beim Beitreten und Verlassen der Konferenz (eigenes und das der anderen) ertönt ein kurzer, leiser Ton: … | Web Audio, hoher Ton beim Beitritt, tiefer beim Verlassen |
+| FK-16 | Kommunikation | 7 | offen | Ist die Konferenz eingerichtet, steht auf der Karte über den Sprechtasten ein Knopf, mit dem man der … | Beitritt im Fenster «Funk»; Knopf auf der Karte folgt |
+| FK-17 | Kommunikation | 7 | umgesetzt | Durchsagen lassen sich in der Verwaltung ausschalten, gesamt und je Einsatztyp. Ohne Durchsagen gibt es … | gesamt und je Einsatztyp |
+| FK-18 | Kommunikation | 7 | offen | In der Konferenz lässt sich das Mikrofon auch ohne Sprechtaste öffnen und wieder stumm schalten, im … | nur Sprechtaste; offenes Mikrofon folgt |
+| FK-05 | Kommunikation | 7 | offen | Wer nicht in der Konferenz ist, erhält dieselben Beiträge als Durchsagen; mit «Mithören» (Vorgabe der … | Einstellung «Mithören» vorhanden; automatisches Abspielen folgt |
+| FK-06 | Kommunikation | 7 | umgesetzt | Ohne Verbindung aufgenommene Durchsagen werden nachgesendet, sobald die Verbindung zurück ist, und mit … | Warteschlange in der Web-App, Aufnahme- und Sendezeitpunkt |
+| FK-07 | Kommunikation | 7 | umgesetzt | Durchsagen stehen mit Kanal, Dauer und Transkript im Einsatzlog (live, Verwaltung, «Meine Einsätze», … | Einsatzlog mit Kanal und Dauer; Replay und anonymisierte Ansicht mit Etappe 9 |
+| FK-08 | Kommunikation | 7 | umgesetzt | Transkription je Einsatztyp ein- und ausschaltbar, über einen Dienst mit OpenAI-kompatibler Schnittstelle … | OpenAI-kompatibel, mit Verbindungstest |
+| FK-09 | Kommunikation | 7 | umgesetzt | Aufbewahrung je Einsatztyp: Aufnahme und Transkript, nur Transkript (Aufnahme nach dem Einsatzende … | Aufbewahrung beim Einsatzende |
+| FK-10 | Kommunikation | 7 | umgesetzt | Die Einsatzleitung erstellt je Organisation einen Link für Externe (Kanal, nur hören oder hören und … | Link mit QR-Code, Gastseite `/gast/funk/<mandant>/<token>` |
+| FK-11 | Kommunikation | 7 | umgesetzt | Verwaltung → Konnektivität → «Funk & Konferenz» (Recht «Konnektivität einstellen»): Medienserver mit … | Verwaltung «Konnektivität» |
+| FK-12 | Kommunikation | 7 | offen | Funk auch in der nativen App: Kartenknopf und Seitenfenster «Funk», Sprechtaste auf der Karte, Mithören, … | native Oberfläche folgt; Server bereit |
 | FZ-01 | Mittel | 6 | offen | Fahrzeuge mit einem BLE-Beacon (iBeacon: UUID, Major, Minor) erscheinen auf der Karte. Den Standort … |  |
 | FZ-02 | Mittel | 6 | offen | Fahrzeugarten frei konfigurierbar (Name, Symbol, Reihenfolge, aktiv): nimmt Personen auf ja/nein, welche … |  |
 | FZ-03 | Mittel | 6 | offen | Fahrzeuge erfassen in der Verwaltung (Karte & Daten → «Fahrzeuge»): Name, Beschreibung, Art, Kürzel, … |  |
@@ -491,16 +491,16 @@ Regeln:
 | FO-09 | Dokumente | 8 | offen | Das Lagebild (PDF) kann ausgewählte Fotos mit Zeit, Person (nicht bei anonymer Ausgabe), Standort, … |  |
 | FO-10 | Dokumente | 8 | offen | Datenschutz: Fotos mit Standort sind Personendaten und können Dritte zeigen. Sie werden mit dem Einsatz … |  |
 | FO-11 | Dokumente | 8 | offen | Funktion «Fotos mit Standort» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus … |  |
-| ER-01 | Kommunikation | 7 | offen | Jede native App (Android, iOS; Browser werden nicht verfolgt) meldet beim Start und bei Änderungen seinen … |  |
-| ER-02 | Kommunikation | 7 | offen | Der Server bewertet jedes Gerät mit einer Ampel (erreichbar, eingeschränkt, nicht erreichbar) samt … |  |
-| ER-03 | Kommunikation | 7 | offen | Stiller Test: In einstellbarem Abstand (Standard alle 7 Tage, ein-/ausschaltbar) sendet der Server ohne … |  |
-| ER-04 | Kommunikation | 7 | offen | Verwaltung → Personen → «Erreichbarkeit» (eigenes Recht «Erreichbarkeit der Geräte prüfen»): Zählung nach … |  |
-| ER-05 | Kommunikation | 7 | offen | Optionaler regelmässiger Probealarm: sichtbarer Testalarm (wie der persönliche Testalarm, EI-42) mit … |  |
-| ER-06 | Kommunikation | 7 | offen | Ohne Cron: Fälligkeiten prüft der Server bei angemeldeten Aufrufen; mehrere gleichzeitige Anfragen lösen … |  |
-| ER-07 | Kommunikation | 7 | offen | «Meine Einsätze» zeigt der Person einen Hinweis mit Gründen, wenn eigene Apps nicht oder nur eingeschränkt … |  |
-| ER-08 | Kommunikation | 7 | offen | Datenschutz: Der Gerätezustand ist Personendaten; er ist in Datenauskunft und Löschung enthalten, entfällt … |  |
-| ER-09 | Kommunikation | 7 | offen | Grenze: Der Probealarm wird nicht je Person quittiert; Browser werden nicht verfolgt |  |
-| ER-10 | Kommunikation | 7 | offen | Stiller Test der Partnerorganisationen (#60): Einmal am Tag (ein-/ausschaltbar, Standard ein) prüft der … |  |
+| ER-01 | Kommunikation | 7 | offen | Jede native App (Android, iOS; Browser werden nicht verfolgt) meldet beim Start und bei Änderungen seinen … | Server bereit (`/geraete/zustand`); Meldung aus der nativen App folgt |
+| ER-02 | Kommunikation | 7 | umgesetzt | Der Server bewertet jedes Gerät mit einer Ampel (erreichbar, eingeschränkt, nicht erreichbar) samt … | Ampel mit Gründen im Server |
+| ER-03 | Kommunikation | 7 | umgesetzt | Stiller Test: In einstellbarem Abstand (Standard alle 7 Tage, ein-/ausschaltbar) sendet der Server ohne … | stiller Push, Quittung `/geraete/quittung` |
+| ER-04 | Kommunikation | 7 | umgesetzt | Verwaltung → Personen → «Erreichbarkeit» (eigenes Recht «Erreichbarkeit der Geräte prüfen»): Zählung nach … | Verwaltung «Erreichbarkeit», Recht `reach` |
+| ER-05 | Kommunikation | 7 | umgesetzt | Optionaler regelmässiger Probealarm: sichtbarer Testalarm (wie der persönliche Testalarm, EI-42) mit … | Rhythmus, Wochentag, Uhrzeit, Gruppen; entfällt bei laufendem Einsatz |
+| ER-06 | Kommunikation | 7 | umgesetzt | Ohne Cron: Fälligkeiten prüft der Server bei angemeldeten Aufrufen; mehrere gleichzeitige Anfragen lösen … | `POST /faelligkeiten` und Cron (ADR 0022) |
+| ER-07 | Kommunikation | 7 | umgesetzt | «Meine Einsätze» zeigt der Person einen Hinweis mit Gründen, wenn eigene Apps nicht oder nur eingeschränkt … | Hinweis in der Übersicht der Organisation |
+| ER-08 | Kommunikation | 7 | offen | Datenschutz: Der Gerätezustand ist Personendaten; er ist in Datenauskunft und Löschung enthalten, entfällt … | Datenauskunft und Löschung mit Etappe 9 |
+| ER-09 | Kommunikation | 7 | umgesetzt | Grenze: Der Probealarm wird nicht je Person quittiert; Browser werden nicht verfolgt | Grenze übernommen |
+| ER-10 | Kommunikation | 7 | offen | Stiller Test der Partnerorganisationen (#60): Einmal am Tag (ein-/ausschaltbar, Standard ein) prüft der … | mit den Partnerorganisationen (Etappe 10) |
 | FS-01 | Plattform | 2 | umgesetzt | Alle Seiten der Web-Oberfläche (Einsatz-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, … | Alle bisherigen Seiten; neue Seiten verwenden die gemeinsamen Farbvariablen |
 | FS-02 | Plattform | 2 | umgesetzt | Jede Person wählt das Farbschema je Gerät und Browser: «Automatisch (wie Gerät)» (Standard), «Dunkel» oder … | Wahl im Profil, Knopf ☀️/🌙 in der Kopfzeile |
 | FS-03 | Plattform | 2 | umgesetzt | Bei «Automatisch» folgt die Oberfläche der Geräteeinstellung auch während der Anzeige; die Farbe der … | |

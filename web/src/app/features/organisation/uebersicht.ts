@@ -4,12 +4,14 @@ import { OrganisationKontext } from './organisation-kontext';
 import { Karte } from '../../shared/karte/karte';
 import { MeineAngaben } from './meine-angaben';
 import { MeineSicherheit } from '../sicherheit/meine-sicherheit';
+import { MeineErreichbarkeit } from '../kommunikation-verwaltung/meine-erreichbarkeit';
 
 /** Eigene Angaben (Verfügbarkeit, Gruppen, Ausbildung) und Rechte in der Organisation. */
 @Component({
   selector: 'sw-organisation-uebersicht',
-  imports: [TranslocoDirective, Karte, MeineAngaben, MeineSicherheit],
+  imports: [TranslocoDirective, Karte, MeineAngaben, MeineSicherheit, MeineErreichbarkeit],
   template: `
+    <sw-meine-erreichbarkeit />
     <sw-meine-angaben />
     <sw-meine-sicherheit />
     <sw-karte *transloco="let t" [titel]="t('organisation.meine_rechte')">
