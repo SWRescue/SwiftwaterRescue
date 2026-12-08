@@ -332,7 +332,7 @@ public sealed class TestalarmHandler(IMeldungen meldungen) : IHandler<TestalarmB
 }
 
 /// <summary>Einsatzdaten für andere Module (BE-06, BE-07).</summary>
-public sealed class EinsatzVerzeichnis(IEinsatzSpeicher speicher, IMeldungen meldungen, TimeProvider zeit) : IEinsatzVerzeichnis
+public sealed class EinsatzVerzeichnis(IEinsatzSpeicher speicher, IMeldungen meldungen, TimeProvider zeit, IEnumerable<ITeilnahmeBeendet> beendet) : IEinsatzVerzeichnis
 {
     public Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct) => speicher.KommtVorAsync(kontoId, ct);
 
@@ -350,6 +350,7 @@ public sealed class EinsatzVerzeichnis(IEinsatzSpeicher speicher, IMeldungen mel
             await speicher.SpeichernAsync(ct);
             foreach (var t in aktive)
             {
+                await TeilnahmeEnde.MeldenAsync(beendet, t.EinsatzId, kontoId, ct);
                 await meldungen.GeaendertAsync(t.EinsatzId, ct);
             }
         }

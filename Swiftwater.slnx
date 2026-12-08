@@ -35,6 +35,12 @@
     <Project Path="src/Modules/Lage/Swiftwater.Lage.Domain/Swiftwater.Lage.Domain.csproj" />
     <Project Path="src/Modules/Lage/Swiftwater.Lage.Infrastructure/Swiftwater.Lage.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Mittel/">
+    <Project Path="src/Modules/Mittel/Swiftwater.Mittel.Application/Swiftwater.Mittel.Application.csproj" />
+    <Project Path="src/Modules/Mittel/Swiftwater.Mittel.Contracts/Swiftwater.Mittel.Contracts.csproj" />
+    <Project Path="src/Modules/Mittel/Swiftwater.Mittel.Domain/Swiftwater.Mittel.Domain.csproj" />
+    <Project Path="src/Modules/Mittel/Swiftwater.Mittel.Infrastructure/Swiftwater.Mittel.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Organisation/">
     <Project Path="src/Modules/Organisation/Swiftwater.Organisation.Application/Swiftwater.Organisation.Application.csproj" />
     <Project Path="src/Modules/Organisation/Swiftwater.Organisation.Contracts/Swiftwater.Organisation.Contracts.csproj" />
@@ -47,6 +53,18 @@
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Domain/Swiftwater.Plattform.Domain.csproj" />
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Infrastructure/Swiftwater.Plattform.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Sicherheit/">
+    <Project Path="src/Modules/Sicherheit/Swiftwater.Sicherheit.Application/Swiftwater.Sicherheit.Application.csproj" />
+    <Project Path="src/Modules/Sicherheit/Swiftwater.Sicherheit.Contracts/Swiftwater.Sicherheit.Contracts.csproj" />
+    <Project Path="src/Modules/Sicherheit/Swiftwater.Sicherheit.Domain/Swiftwater.Sicherheit.Domain.csproj" />
+    <Project Path="src/Modules/Sicherheit/Swiftwater.Sicherheit.Infrastructure/Swiftwater.Sicherheit.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Umwelt/">
+    <Project Path="src/Modules/Umwelt/Swiftwater.Umwelt.Application/Swiftwater.Umwelt.Application.csproj" />
+    <Project Path="src/Modules/Umwelt/Swiftwater.Umwelt.Contracts/Swiftwater.Umwelt.Contracts.csproj" />
+    <Project Path="src/Modules/Umwelt/Swiftwater.Umwelt.Domain/Swiftwater.Umwelt.Domain.csproj" />
+    <Project Path="src/Modules/Umwelt/Swiftwater.Umwelt.Infrastructure/Swiftwater.Umwelt.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/tools/">
     <Project Path="tools/Swiftwater.Migration/Swiftwater.Migration.csproj" />
   </Folder>
@@ -58,8 +76,11 @@
     <Project Path="tests/Swiftwater.Geodaten.Tests/Swiftwater.Geodaten.Tests.csproj" />
     <Project Path="tests/Swiftwater.Identitaet.Tests/Swiftwater.Identitaet.Tests.csproj" />
     <Project Path="tests/Swiftwater.Lage.Tests/Swiftwater.Lage.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Mittel.Tests/Swiftwater.Mittel.Tests.csproj" />
     <Project Path="tests/Swiftwater.Organisation.Tests/Swiftwater.Organisation.Tests.csproj" />
     <Project Path="tests/Swiftwater.Plattform.Tests/Swiftwater.Plattform.Tests.csproj" />
     <Project Path="tests/Swiftwater.SharedKernel.Tests/Swiftwater.SharedKernel.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Sicherheit.Tests/Swiftwater.Sicherheit.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Umwelt.Tests/Swiftwater.Umwelt.Tests.csproj" />
   </Folder>
 </Solution>

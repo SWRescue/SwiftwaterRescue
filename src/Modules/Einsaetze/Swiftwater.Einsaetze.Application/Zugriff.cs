@@ -29,4 +29,34 @@ internal sealed class EinsatzZugriff(EinsatzDienst dienst) : IEinsatzZugriff
     }
 
     public Task GeaendertAsync(Guid einsatzId, CancellationToken ct) => dienst.Meldungen.GeaendertAsync(einsatzId, ct);
+
+    public async Task<Result<IReadOnlyList<EinsatzkraftStandDto>>> EinsatzkraefteAsync(Guid akteur, Guid einsatzId, CancellationToken ct)
+    {
+        var geladen = await dienst.LadenAsync(akteur, einsatzId, ct);
+        if (!geladen.IstErfolg)
+        {
+            return geladen.Fehler!;
+        }
+
+        var k = geladen.Wert;
+        var namen = (await dienst.MitgliederAsync(ct)).ToDictionary(m => m.KontoId, m => m.Name);
+        IReadOnlyList<EinsatzkraftStandDto> liste = [.. k.Aktive.Select(t => new EinsatzkraftStandDto(
+            t.KontoId,
+            namen.GetValueOrDefault(t.KontoId, "?"),
+            k.IstLeitung(t.KontoId),
+            t.EinrueckoptionId,
+            t.SpezialrolleId,
+            k.Konfig.Einrueckoptionen.FirstOrDefault(o => o.Id == t.EinrueckoptionId)?.StandortTeilen == true,
+            t.Breite,
+            t.Laenge,
+            t.StandortZeit,
+            t.StandortManuell))];
+        return Result<IReadOnlyList<EinsatzkraftStandDto>>.Erfolg(liste);
+    }
+
+    public async Task MeldenAsync(IReadOnlyCollection<Guid> konten, Guid einsatzId, string art, string stufe, string titel, string text, CancellationToken ct)
+    {
+        var einsatz = await dienst.Speicher.EinsatzAsync(einsatzId, ct);
+        await dienst.MeldenAsync(konten, new MeldungDto(art, string.Empty, einsatzId, stufe, titel, text, einsatz?.Typfarbe, null), ct);
+    }
 }

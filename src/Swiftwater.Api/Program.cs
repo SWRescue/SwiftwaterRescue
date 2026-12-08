@@ -14,9 +14,12 @@ using Swiftwater.Geodaten.Infrastructure;
 using Swiftwater.Identitaet.Infrastructure;
 using Swiftwater.Infrastructure;
 using Swiftwater.Lage.Infrastructure;
+using Swiftwater.Mittel.Infrastructure;
 using Swiftwater.Organisation.Infrastructure;
 using Swiftwater.Plattform.Infrastructure;
 using Swiftwater.Plattform.Infrastructure.Persistenz;
+using Swiftwater.Sicherheit.Infrastructure;
+using Swiftwater.Umwelt.Infrastructure;
 
 const string BereitTag = "bereit";
 
@@ -30,6 +33,9 @@ builder.Services.AddEinsatzkonfigurationModul();
 builder.Services.AddEinsaetzeModul(builder.Configuration);
 builder.Services.AddGeodatenModul(builder.Configuration);
 builder.Services.AddLageModul(builder.Configuration);
+builder.Services.AddSicherheitModul();
+builder.Services.AddUmweltModul(builder.Configuration);
+builder.Services.AddMittelModul();
 builder.Services.AddSwiftwaterAnmeldung();
 
 // Aufzählungen als Text («Browser», «App»), nicht als Zahl: lesbarer und stabil gegen Umsortieren.
@@ -117,6 +123,8 @@ app.MapEinsatzkonfigurationEndpunkte();
 app.MapEinsaetzeEndpunkte();
 app.MapGeodatenEndpunkte();
 app.MapLageEndpunkte();
+app.MapSicherheitEndpunkte();
+app.MapMittelEndpunkte();
 app.MapPlattformVerwaltungEndpunkte();
 
 // Alles unter /api, das keine Route trifft, ist ein 404 als ProblemDetails, nie die Angular-Seite.

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain: kennt weder EF Core noch HTTP, nur den SharedKernel -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Swiftwater.SharedKernel\Swiftwater.SharedKernel.csproj" />
+  </ItemGroup>
+</Project>
