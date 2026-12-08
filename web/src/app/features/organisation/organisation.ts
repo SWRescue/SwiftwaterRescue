@@ -71,6 +71,11 @@ import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
           @if (karte() || einstellungen() || geo()) {
             <a routerLink="lage" routerLinkActive="aktiv">{{ t('lageeinstellungen.titel') }}</a>
           }
+          @if (karte() || einstellungen()) {
+            <a routerLink="sicherheit" routerLinkActive="aktiv">{{
+              t('sicherheitseinstellungen.titel')
+            }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }

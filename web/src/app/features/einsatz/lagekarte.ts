@@ -20,6 +20,16 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import * as L from 'leaflet';
 import { Api } from '../../core/api/generiert/api';
 import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
+import { helikopterAbfragen } from '../../core/api/generiert/fn/mittel/helikopter-abfragen';
+import { helikopterSchalten } from '../../core/api/generiert/fn/mittel/helikopter-schalten';
+import { einsatzMessstationenAbfragen } from '../../core/api/generiert/fn/sicherheit/einsatz-messstationen-abfragen';
+import { LuftfahrzeugDto } from '../../core/api/generiert/models/luftfahrzeug-dto';
+import { MessstationDto } from '../../core/api/generiert/models/messstation-dto';
+import { SitzungService } from '../../core/anmeldung/sitzung.service';
+import { Sicherheitsleiste } from '../sicherheit/sicherheitsleiste';
+import { Sicherheitsstand } from '../sicherheit/sicherheitsstand';
+import { Wasserzeit } from '../sicherheit/wasserzeit';
+import { Pegel, stationText } from '../umwelt/pegel';
 import { standortUebernehmen } from '../../core/api/generiert/fn/lage-verwaltung/standort-uebernehmen';
 import { objektkachelAbfragen } from '../../core/api/generiert/fn/geodaten/objektkachel-abfragen';
 import { abschnitteMarkieren } from '../../core/api/generiert/fn/lage/abschnitte-markieren';
@@ -73,7 +83,9 @@ type Fenster =
   | 'fliess'
   | 'markierung'
   | 'distanz'
-  | 'gebiet';
+  | 'gebiet'
+  | 'wasserzeit'
+  | 'pegel';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -83,6 +95,8 @@ type Auswahl =
   | { art: 'standort'; f: FesterStandortDto }
   | { art: 'objekt'; o: ObjektDto }
   | { art: 'person'; name: string; p: LL; zeit: string | null }
+  | { art: 'station'; s: MessstationDto }
+  | { art: 'heli'; h: LuftfahrzeugDto }
   | {
       art: 'strecke';
       keys: string[];
@@ -91,9 +105,26 @@ type Auswahl =
       zeit: number | null;
       konto: string | null;
     };
-type Ebene = 'gebiet' | 'absuche' | 'markierungen' | 'standorte' | 'personen' | 'objekte';
+type Ebene =
+  | 'gebiet'
+  | 'absuche'
+  | 'markierungen'
+  | 'standorte'
+  | 'personen'
+  | 'objekte'
+  | 'pegel'
+  | 'helikopter';
 
-const EBENEN: Ebene[] = ['gebiet', 'absuche', 'markierungen', 'standorte', 'personen', 'objekte'];
+const EBENEN: Ebene[] = [
+  'gebiet',
+  'absuche',
+  'markierungen',
+  'standorte',
+  'personen',
+  'objekte',
+  'pegel',
+  'helikopter',
+];
 const GEBIET = '#ff4d2e';
 const sek = (iso: string) => Math.floor(Date.parse(iso) / 1000);
 const symbolOk = (s: string | null | undefined) => !!s && /^[a-z0-9-]{1,40}$/.test(s);
@@ -119,8 +150,19 @@ const merken = (k: string, v: string) => {
  */
 @Component({
   selector: 'sw-lagekarte',
-  imports: [TranslocoDirective, FormsModule, DatePipe, DecimalPipe, RouterLink, Meldung, Einsatz],
-  providers: [Gewaessernetze],
+  imports: [
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    DecimalPipe,
+    RouterLink,
+    Meldung,
+    Einsatz,
+    Sicherheitsleiste,
+    Wasserzeit,
+    Pegel,
+  ],
+  providers: [Gewaessernetze, Sicherheitsstand],
   template: `
     <div class="karte" #karte data-test="karte"></div>
     <ng-container *transloco="let t">
@@ -231,6 +273,21 @@ const merken = (k: string, v: string) => {
                 @if (an('poi') && leitung()) {
                   <button data-test="markierung-fenster" (click)="fenster.set('markierung')">
                     {{ t('lage.markierung_neu') }}
+                  </button>
+                }
+                @if (an('wtime') || (an('dman') && leitung())) {
+                  <button data-test="wasserzeit-fenster" (click)="fenster.set('wasserzeit')">
+                    {{ t(an('wtime') ? 'sicherheit.wasserzeit' : 'sicherheit.totmann') }}
+                  </button>
+                }
+                @if (an('hydro')) {
+                  <button data-test="pegel-fenster" (click)="fenster.set('pegel')">
+                    {{ t('umwelt.pegel') }}
+                  </button>
+                }
+                @if (heli.value()?.schaltbar) {
+                  <button data-test="heli-schalten" (click)="heliSchalten(!heli.value()!.an)">
+                    {{ t(heli.value()!.an ? 'heli.aus' : 'heli.an') }}
                   </button>
                 }
                 @if (an('rd')) {
@@ -400,6 +457,17 @@ const merken = (k: string, v: string) => {
               }
               <button (click)="distanzStarten()">{{ t('lage.neu_messen') }}</button>
             }
+            @case ('wasserzeit') {
+              <sw-wasserzeit
+                [leitung]="leitung()"
+                [teilnehmend]="teilnehmend()"
+                [ich]="ich()"
+                [kraefte]="lage.value()?.einsatzkraefte ?? []"
+              />
+            }
+            @case ('pegel') {
+              <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
+            }
             @case ('auswahl') {
               @if (auswahl(); as a) {
                 @switch (a.art) {
@@ -466,6 +534,37 @@ const merken = (k: string, v: string) => {
                       <p class="eta">⏱ {{ e }}</p>
                     }
                   }
+                  @case ('station') {
+                    <h3 translate="no">{{ a.s.gewaesser }}, {{ a.s.name }}</h3>
+                    <p>{{ stationText(a.s) }}</p>
+                    @if (a.s.messzeit) {
+                      <p class="hinweis">
+                        {{ t('umwelt.messzeit', { zeit: (a.s.messzeit | date: 'short') }) }}
+                      </p>
+                    }
+                  }
+                  @case ('heli') {
+                    <h3 translate="no">
+                      {{ a.h.rettung || a.h.rufzeichen || a.h.kennzeichen || a.h.hex }}
+                    </h3>
+                    <p translate="no">{{ a.h.rufzeichen }} {{ a.h.kennzeichen }} {{ a.h.typ }}</p>
+                    <p>
+                      @if (a.h.amBoden) {
+                        {{ t('heli.am_boden') }}
+                      } @else if (a.h.hoeheM !== null && a.h.hoeheM !== undefined) {
+                        {{ t('heli.hoehe', { m: (a.h.hoeheM | number: '1.0-0') }) }}
+                      }
+                      @if (a.h.geschwindigkeitMs !== null && a.h.geschwindigkeitMs !== undefined) {
+                        ·
+                        {{
+                          t('heli.tempo', { kmh: (+a.h.geschwindigkeitMs * 3.6 | number: '1.0-0') })
+                        }}
+                      }
+                    </p>
+                    <p class="hinweis">
+                      {{ t('heli.gesehen', { zeit: (a.h.gesehen | date: 'mediumTime') }) }}
+                    </p>
+                  }
                   @case ('strecke') {
                     <h3>{{ t(a.abgesucht ? 'lage.strecke_abgesucht' : 'lage.strecke_offen') }}</h3>
                     <p>{{ t('lage.strecke_laenge', { m: (a.laenge | number: '1.0-0') }) }}</p>
@@ -497,6 +596,7 @@ const merken = (k: string, v: string) => {
           }
         </aside>
       }
+      <sw-sicherheitsleiste [teilnehmend]="teilnehmend()" />
       <aside
         class="fenster breit"
         role="dialog"
@@ -660,6 +760,10 @@ export class Lagekarte {
   protected readonly geoRecht = this.kontext.darf('geo');
   private readonly transloco = inject(TranslocoService);
   private readonly netze = inject(Gewaessernetze);
+  private readonly sicherheit = inject(Sicherheitsstand);
+  private readonly sitzung = inject(SitzungService);
+  protected readonly ich = computed(() => this.sitzung.ich()?.id ?? null);
+  protected readonly stationText = (s: MessstationDto) => stationText(s, (k, p) => this.text(k, p));
   protected readonly aktion = new Aktion();
   protected readonly fehler = fehlerSchluessel;
   protected readonly ebenen = EBENEN;
@@ -676,7 +780,9 @@ export class Lagekarte {
   protected readonly jetzt = signal(Math.floor(Date.now() / 1000));
   protected readonly sichtbar = signal(
     new Set<Ebene>(
-      gemerkt('sw_ebenen', 'gebiet,absuche,markierungen,standorte,personen').split(',') as Ebene[],
+      gemerkt('sw_ebenen', 'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter').split(
+        ',',
+      ) as Ebene[],
     ),
   );
   protected readonly karteGewaehlt = signal(gemerkt('sw_grundkarte', ''));
@@ -742,6 +848,18 @@ export class Lagekarte {
       };
       return daten;
     },
+  });
+
+  /** Nächste Messstationen und Werte zu Beginn und Ende (PA-01 bis PA-07). */
+  protected readonly pegel = resource({
+    params: () => (this.an('hydro') ? this.params() : undefined),
+    loader: ({ params }) => this.api.invoke(einsatzMessstationenAbfragen, params),
+  });
+  /** Helikopter in der Relevanzzone (HE-01 bis HE-04). */
+  protected readonly heli = resource({
+    params: () =>
+      this.lage.value() && !this.lage.value()!.einsatz.beendet ? this.params() : undefined,
+    loader: ({ params }) => this.api.invoke(helikopterAbfragen, params),
   });
 
   protected readonly leitung = computed(
@@ -871,8 +989,25 @@ export class Lagekarte {
         this.lage.reload();
       }
     }, 15_000);
+    // Helikopter im eingestellten Intervall, Messwerte alle 5 Minuten (der Server hält sie zwischen)
+    let sekunden = 0;
+    const sekundentakt = setInterval(() => {
+      sekunden++;
+      if (document.visibilityState !== 'visible') {
+        return;
+      }
+      const h = this.heli.value();
+      if (h?.an && h.sichtbar && sekunden % Math.max(5, Number(h.intervallS)) === 0) {
+        this.heli.reload();
+      }
+      if (sekunden % 300 === 0 && this.an('hydro')) {
+        this.pegel.reload();
+      }
+    }, 1000);
+    effect(() => this.sicherheit.einsatzId.set(this.id()));
     inject(DestroyRef).onDestroy(() => {
       clearInterval(zeitgeber);
+      clearInterval(sekundentakt);
       this.karte()?.remove();
     });
 
@@ -885,6 +1020,8 @@ export class Lagekarte {
     effect(() => this.standorteZeichnen());
     effect(() => this.personenZeichnen());
     effect(() => this.objekteZeichnen());
+    effect(() => this.pegelZeichnen());
+    effect(() => this.heliZeichnen());
     effect(() => this.einpassen());
   }
 
@@ -1349,6 +1486,92 @@ export class Lagekarte {
           z.addLayer(mk);
         }
       }
+    }
+  }
+
+  private pegelZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('pegel');
+    z.clearLayers();
+    for (const s of this.pegel.value()?.stationen ?? []) {
+      const farbe = ['#2e7d32', '#9ccc65', '#fbc02d', '#ef6c00', '#c62828'][
+        Math.min(4, Math.max(0, Number(s.gefahrenstufe ?? 1) - 1))
+      ];
+      const mk = this.textMarker(
+        [Number(s.breite), Number(s.laenge)],
+        '≈',
+        farbe,
+        `${s.gewaesser}, ${s.name}`,
+      );
+      mk.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        this.waehlen({ art: 'station', s });
+      });
+      z.addLayer(mk);
+    }
+  }
+
+  private heliZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('helikopter');
+    z.clearLayers();
+    const h = this.heli.value();
+    if (!h?.an) {
+      return;
+    }
+    for (const lf of h.luftfahrzeuge) {
+      if (lf.spur.length > 1) {
+        z.addLayer(
+          L.polyline(
+            lf.spur.map((p) => [Number(p.breite), Number(p.laenge)] as [number, number]),
+            {
+              color: lf.rettung ? '#c62828' : '#6a1b9a',
+              weight: 2,
+              dashArray: '4 4',
+              interactive: false,
+            },
+          ),
+        );
+      }
+      const kurs = Number(lf.kurs ?? 0);
+      const mk = L.marker([Number(lf.breite), Number(lf.laenge)], {
+        title: lf.rettung || lf.rufzeichen || lf.hex,
+        icon: L.divIcon({
+          className: 'sw-marke',
+          html: `<span class="sw-heli" style="background:${lf.rettung ? '#c62828' : '#6a1b9a'};transform:rotate(${Number.isFinite(kurs) ? kurs : 0}deg)" translate="no">✈</span>`,
+          iconSize: [30, 30],
+          iconAnchor: [15, 15],
+        }),
+      });
+      mk.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        this.waehlen({ art: 'heli', h: lf });
+      });
+      z.addLayer(mk);
+    }
+  }
+
+  protected stationZeigen(s: MessstationDto): void {
+    this.karte()?.setView([Number(s.breite), Number(s.laenge)], Math.max(this.zoom(), 13));
+    this.waehlen({ art: 'station', s });
+  }
+
+  protected async heliSchalten(an: boolean): Promise<void> {
+    const p = this.params();
+    if (!p) {
+      return;
+    }
+    const ok = await this.aktion.ausfuehren(null, () =>
+      this.api.invoke(helikopterSchalten, { ...p, body: { an } }),
+    );
+    if (ok) {
+      this.heli.reload();
     }
   }
 

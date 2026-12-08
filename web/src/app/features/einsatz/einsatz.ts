@@ -12,7 +12,7 @@ import {
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { beitrittErlauben } from '../../core/api/generiert/fn/einsatz/beitritt-erlauben';
 import { einsatzAnnehmen } from '../../core/api/generiert/fn/einsatz/einsatz-annehmen';
@@ -42,6 +42,21 @@ import { Meldung } from '../../shared/meldung/meldung';
 import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
 
 /** Einsatzansicht ohne Karte (EI-05…EI-40, NA, RE, EX): Lage, Annahme, Nachrichten, Rettlinge, Externe und Log. */
+/** Werte eines Logeintrags für die Übersetzung; Schlüssel (Kälteschutz, Grund) werden übersetzt. */
+export function logWerte(
+  z: Pick<EinsatzlogDto, 'daten'>,
+  t: (schluessel: string) => string,
+): Record<string, string> {
+  const w: Record<string, string> = { ...z.daten };
+  if (w['kaelteschutz']) {
+    w['kaelteschutz'] = t('sicherheit.schutz.' + w['kaelteschutz']);
+  }
+  if (w['grund']) {
+    w['grund'] = t('sicherheit.grund.' + w['grund']);
+  }
+  return w;
+}
+
 @Component({
   selector: 'sw-einsatz',
   imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung],
@@ -434,6 +449,7 @@ import { OrganisationKontext, farbe } from '../organisation/organisation-kontext
 })
 export class Einsatz {
   private readonly api = inject(Api);
+  private readonly transloco = inject(TranslocoService);
   private readonly kontext = inject(OrganisationKontext);
   protected readonly aktion = new Aktion();
   protected readonly farbe = farbe;
@@ -583,7 +599,7 @@ export class Einsatz {
   }
 
   protected werte(z: EinsatzlogDto): Record<string, string> {
-    return { ...z.daten };
+    return logWerte(z, (k) => this.transloco.translate(k));
   }
 
   protected umschalten(menge: Set<string>, id: string): void {

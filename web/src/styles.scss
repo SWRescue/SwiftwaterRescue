@@ -445,3 +445,15 @@ sw-karte > form > :last-child {
   font-size: 0.7rem;
   font-weight: 700;
 }
+/* Luftfahrzeug auf der Karte, gedreht nach Kurs (HE-01) */
+.sw-heli {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 3px #000a;
+  color: #fff;
+  font-size: 0.9rem;
+}

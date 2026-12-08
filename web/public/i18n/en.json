@@ -449,6 +449,33 @@
       "server_ungueltig": "Invalid Overpass server address (http or https, at most 10).",
       "umkreis_ungueltig": "Invalid radius (100 m to 30 km).",
       "nicht_verfuegbar": "The river network is not available."
+    },
+    "heli": {
+      "aus": "The helicopter display is disabled.",
+      "bereich": "A value is out of range.",
+      "kennung": "A rescue call sign is invalid (2 to 8 characters A–Z, 0–9, -; name at most 60 characters).",
+      "leitung": "Only the incident command of a running operation may do this.",
+      "liste_lang": "The rescue call sign list is too long (max. 60).",
+      "quelle": "Unknown data source.",
+      "wahl": "Invalid choice."
+    },
+    "sicherheit": {
+      "antwort": "Invalid response.",
+      "baender": "The temperature limits are invalid (1 to 8 ascending values from −2 to 35 °C).",
+      "kaelteschutz": "This thermal protection does not exist.",
+      "kaelteschutz_aus": "This thermal protection is disabled.",
+      "minuten": "The limits are invalid (one more value than temperature limits, 1 to 600 min).",
+      "notruf_beendet": "The emergency call has already ended.",
+      "notruf_eigener": "You cannot acknowledge your own emergency call.",
+      "notruf_nicht_gefunden": "This emergency call does not exist.",
+      "ort": "The location is invalid.",
+      "temperatur": "The water temperature must be between −2 and 35 °C."
+    },
+    "umwelt": {
+      "anzahl": "The number of stations must be between 1 and 10.",
+      "station": "This gauging station does not exist.",
+      "umkreis": "The radius must be between 1 and 100 km.",
+      "zu_viele": "Too many personal gauging stations (max. 20)."
     }
   },
   "recht": {
@@ -1030,7 +1057,31 @@
     "linie_entfernt": "removed the line “{{ name }}”",
     "bereich_entfernt": "removed the area “{{ name }}”",
     "abgesucht": "marked {{ m }} m as searched",
-    "abgesucht_zurueck": "marked {{ m }} m as not searched"
+    "abgesucht_zurueck": "marked {{ m }} m as not searched",
+    "sos": "triggered an emergency call",
+    "sos_auto": "automatic emergency call (man-down)",
+    "sos_quittiert": "is responding to the emergency call of {{ person }}",
+    "sos_ende": "ended the emergency call of {{ person }}",
+    "wz_start": "Water time {{ person }} started ({{ kaelteschutz }}, limit {{ minuten }} min)",
+    "wz_auto_start": "Water time {{ person }} started automatically ({{ kaelteschutz }}, limit {{ minuten }} min)",
+    "wz_ende": "Water time {{ person }} ended after {{ minuten }} min",
+    "wz_auto_ende": "Water time {{ person }} ended automatically after {{ minuten }} min",
+    "wz_kaelteschutz": "Thermal protection {{ person }}: {{ kaelteschutz }}",
+    "wz_temperatur": "Water temperature set: {{ grad }} °C",
+    "wz_temperatur_station": "Water temperature from gauging station: {{ grad }} °C",
+    "wz_vorwarnung": "Water time pre-warning {{ person }} ({{ minuten }} of {{ richtwert }} min)",
+    "wz_richtwert": "Water time limit {{ person }} reached ({{ minuten }} of {{ richtwert }} min)",
+    "tm_frage": "Man-down: check on {{ person }} ({{ minuten }} min no movement, {{ grund }})",
+    "tm_verloren": "Man-down: location of {{ person }} lost for {{ minuten }} min ({{ grund }})",
+    "tm_eskaliert": "Man-down: no response from {{ person }}, emergency call triggered",
+    "tm_ok": "Man-down: {{ person }} confirmed",
+    "tm_kontakt": "Man-down: contact made with {{ person }}",
+    "tm_wieder": "Man-down: location of {{ person }} restored",
+    "tm_bewegt": "Man-down: {{ person }} is moving again",
+    "pa_beginn": "Values at start of operation: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "pa_ende": "Values at end of operation: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "heli_an": "enabled the helicopter display",
+    "heli_aus": "disabled the helicopter display"
   },
   "lage": {
     "menue": "Menu",
@@ -1115,7 +1166,9 @@
       "markierungen": "Markers",
       "standorte": "Fixed locations",
       "personen": "Responders and casualties",
-      "objekte": "Objects along the water"
+      "objekte": "Objects along the water",
+      "pegel": "Gauging stations",
+      "helikopter": "Helicopters"
     },
     "fenster": {
       "menue": "Menu",
@@ -1126,7 +1179,9 @@
       "fliess": "Flow speed",
       "markierung": "Marker",
       "distanz": "River distance",
-      "gebiet": "Search area"
+      "gebiet": "Search area",
+      "wasserzeit": "Water time and man-down",
+      "pegel": "Water level and discharge"
     },
     "objekt_uebernehmen": "Adopt as fixed location",
     "objekt_uebernommen": "Adopted as fixed location."
@@ -1246,5 +1301,157 @@
       "server": "Server",
       "geraet": "Device"
     }
+  },
+  "sicherheit": {
+    "notruf": "Emergency call",
+    "notruf_auto": "Emergency call (automatic)",
+    "kommt": "{{ name }} is coming",
+    "ich_komme": "I’m coming",
+    "beenden": "End",
+    "totmann_frage": "Are you OK? Please confirm.",
+    "alles_ok": "All OK",
+    "hinweis": {
+      "wasserzeit_richtwert": "{{ name }}: water time limit reached",
+      "wasserzeit_vorwarnung": "{{ name }}: water time almost reached"
+    },
+    "countdown": "Emergency call in {{ s }} s",
+    "sofort": "Send now",
+    "sos_hinweis": "Emergency call: hold for {{ s }} s",
+    "notruf_gesendet": "Emergency call sent",
+    "temperatur": "Water temperature {{ grad }} °C",
+    "quelle": {
+      "manuell": "manual",
+      "station": "gauging station"
+    },
+    "temperatur_unbekannt": "Water temperature unknown",
+    "temperatur_setzen": "Set temperature",
+    "temperatur_station": "From gauging station",
+    "kaelteschutz": "Thermal protection",
+    "schutz": {
+      "none": "None",
+      "wet": "Wetsuit",
+      "dry": "Drysuit"
+    },
+    "grund": {
+      "rolle": "special role",
+      "option": "response option",
+      "wasser": "in the water"
+    },
+    "keine_vorgabe": "No default",
+    "wasserzeit_ende": "Out of the water",
+    "wasserzeit_start": "Into the water",
+    "im_wasser": "In the water",
+    "niemand_im_wasser": "Nobody is in the water.",
+    "automatisch": "automatic",
+    "fuer": "For",
+    "totmann": "Man-down alert",
+    "totmann_keine": "No alerts.",
+    "totmann_art": {
+      "stillstand": "No movement",
+      "verloren": "Location lost"
+    },
+    "kontakt": "Contact made",
+    "ueberwacht": "Your location is being monitored (man-down alert).",
+    "wasserzeit": "Water time",
+    "meine_titel": "My safety",
+    "stationen_suchen": "Search gauging station (river, place, number)"
+  },
+  "umwelt": {
+    "pegel": "Water level and discharge",
+    "messzeit": "Measured {{ zeit }}",
+    "abfluss": "{{ wert }} m³/s",
+    "pegel_mum": "{{ wert }} m a.s.l.",
+    "pegel_m": "Level {{ wert }} m",
+    "temperatur": "{{ wert }} °C",
+    "gefahrenstufe": "Danger level {{ stufe }}",
+    "keine_werte": "No current values",
+    "nicht_erreichbar": "Measurement data is currently unavailable; showing the last values.",
+    "keine_stationen": "No gauging stations nearby.",
+    "protokoll": "Recorded values",
+    "phase": {
+      "beginn": "Start of operation",
+      "ende": "End of operation"
+    },
+    "abgerufen": "Retrieved at {{ zeit }}",
+    "quelle": "Source: Federal Office for the Environment FOEN"
+  },
+  "heli": {
+    "titel": "Helicopters",
+    "an": "Show helicopters",
+    "aus": "Hide helicopters",
+    "am_boden": "on the ground",
+    "hoehe": "{{ m }} m",
+    "tempo": "{{ kmh }} km/h",
+    "gesehen": "seen {{ zeit }}",
+    "hauptschalter": "Helicopter display enabled",
+    "filter": "Show",
+    "filter_rettung": "Rescue helicopters only (list)",
+    "filter_heli": "All helicopters",
+    "filter_alle": "All aircraft",
+    "sichtbarkeit": "Visible to",
+    "sicht_alle": "All members",
+    "sicht_teilnehmende": "Participants",
+    "sicht_leitung": "Incident command",
+    "sicht_niemand": "Nobody",
+    "oeffentlich": "Also in the public view",
+    "replay": "Store tracks for review",
+    "max_hoehe": "Maximum altitude (m)",
+    "max_alter": "Maximum position age (s)",
+    "spur": "Track length (min)",
+    "intervall": "Query interval (s)",
+    "heim": "Radius without operation (km)",
+    "heim_hinweis": "0 = no display without an operation; otherwise around the fixed locations.",
+    "liste": "Rescue call signs",
+    "liste_hinweis": "One line per call sign: call sign prefix, then the name (e.g. “RGA Rega”).",
+    "je_typ": "Enabled for these incident types",
+    "quelle": {
+      "adsbfi": "adsb.fi",
+      "adsblol": "adsb.lol"
+    }
+  },
+  "sicherheitseinstellungen": {
+    "titel": "Safety and environment",
+    "notruf": "Emergency call, water time and man-down",
+    "empfaenger": "Emergency call goes to",
+    "empf": {
+      "nahe": "Nearby responders and incident command",
+      "leitung": "Incident command only",
+      "alle": "All participants"
+    },
+    "umkreis_km": "Radius (km)",
+    "halten": "Hold button (s)",
+    "countdown": "Countdown (s)",
+    "bestaetigen": "Require acknowledgement",
+    "baender": "Temperature limits (°C)",
+    "baender_hinweis": "Ascending, separated by “;”, e.g. “5; 10; 15; 20”.",
+    "minuten": "Limits in minutes ({{ schutz }})",
+    "minuten_hinweis": "Per thermal protection one value more than temperature limits, from cold to warm. Deselected protections are not offered.",
+    "standard": "Default thermal protection",
+    "vorwarnung": "Pre-warning at (% of limit)",
+    "stufe": "Alert level",
+    "automatisch": "Detect water time automatically (location at the water)",
+    "automatisch_s": "Start after (s) in the water",
+    "stopp_s": "End after (s) outside",
+    "abstand_m": "Distance to river axis (m)",
+    "temperatur_umkreis": "Water temperature from stations within (km)",
+    "totmann_hinweis": "Monitored are people with one of these special roles or response options and, if chosen, everyone in the water.",
+    "totmann_wasser": "Monitor everyone in the water",
+    "still_min": "No movement after (min)",
+    "still_m": "Movement below (m)",
+    "antwort_s": "Time to respond (s)",
+    "notruf_s": "Automatic emergency call after (s), 0 = never",
+    "verloren": "Alert when location is lost",
+    "verloren_min": "Location lost after (min)",
+    "bewegung": "Movement ends the question automatically",
+    "anzahl": "Number of stations",
+    "seen": "Include lake stations",
+    "quellen": "Data sources",
+    "quelle": {
+      "schnittstelle": "FOEN interface",
+      "webseite": "FOEN website"
+    },
+    "ausgeschaltet": "(disabled)",
+    "erfolgreich": "last successful {{ zeit }}",
+    "nie": "never queried"
   }
 }
