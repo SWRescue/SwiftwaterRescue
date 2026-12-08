@@ -14,7 +14,10 @@ using Swiftwater.Einsaetze.Contracts;
 namespace Swiftwater.Einsaetze.Infrastructure.Push;
 
 /// <summary>Auftrag an den Push-Versand; der Anwendungsfall wartet nie auf Firebase.</summary>
-internal sealed record PushAuftrag(IReadOnlyCollection<Guid> Konten, MeldungDto Meldung);
+/// <param name="Konten">Empfänger.</param>
+/// <param name="Meldung">Inhalt.</param>
+/// <param name="Still">Nur Daten ohne Anzeige an native Apps (stiller Test, ER-03).</param>
+internal sealed record PushAuftrag(IReadOnlyCollection<Guid> Konten, MeldungDto Meldung, bool Still = false);
 
 internal sealed class PushWarteschlange
 {
@@ -39,6 +42,9 @@ internal sealed partial class FirebaseVersand(
     ILogger<FirebaseVersand> log) : BackgroundService
 {
     public const string HttpClientName = "firebase";
+
+    /// <summary>Art der Meldung, die beim Einsatzende den Alarm auf den Geräten zurücknimmt (PW-06).</summary>
+    public const string Ruecknahme = "ruecknahme";
     private const string Scope = "https://www.googleapis.com/auth/firebase.messaging";
     private const string StandardTokenUri = "https://oauth2.googleapis.com/token";
 
@@ -69,7 +75,7 @@ internal sealed partial class FirebaseVersand(
 
         await using var scope = scopes.CreateAsyncScope();
         var speicher = scope.ServiceProvider.GetRequiredService<IPushGeraeteSpeicher>();
-        var geraete = await speicher.VonKontenAsync(auftrag.Konten, ct);
+        var geraete = (await speicher.VonKontenAsync(auftrag.Konten, ct)).Where(g => !auftrag.Still || g.Plattform != "Web").ToList();
         if (geraete.Count == 0)
         {
             return;
@@ -83,7 +89,7 @@ internal sealed partial class FirebaseVersand(
         {
             using var anfrage = new HttpRequestMessage(HttpMethod.Post, adresse)
             {
-                Content = JsonContent.Create(Nachricht(geraet.Token, auftrag.Meldung)),
+                Content = JsonContent.Create(auftrag.Still || (auftrag.Meldung.Art == Ruecknahme && geraet.Plattform == "Android") ? Datennachricht(geraet.Token, auftrag.Meldung) : Nachricht(geraet.Token, auftrag.Meldung)),
             };
             anfrage.Headers.Authorization = new("Bearer", zugriff);
             using var antwort = await http.SendAsync(anfrage, ct);
@@ -119,6 +125,58 @@ internal sealed partial class FirebaseVersand(
     internal static JsonObject Nachricht(string token, MeldungDto m)
     {
         var dringend = m.Stufe is "Kritisch" or "Hoch";
+        // PW-06: Meldungen eines Einsatzes ersetzen sich gegenseitig (gleiche Kennung auf allen Systemen)
+        var kennung = m.EinsatzId?.ToString() ?? m.Art;
+        var daten = Daten(m);
+
+        return new JsonObject
+        {
+            ["message"] = new JsonObject
+            {
+                ["token"] = token,
+                ["notification"] = new JsonObject { ["title"] = m.Titel, ["body"] = m.Text },
+                ["data"] = daten,
+                ["android"] = new JsonObject
+                {
+                    ["priority"] = dringend ? "high" : "normal",
+                    ["collapse_key"] = kennung,
+                    ["notification"] = new JsonObject { ["tag"] = kennung },
+                },
+                ["apns"] = new JsonObject
+                {
+                    ["headers"] = new JsonObject { ["apns-priority"] = dringend ? "10" : "5", ["apns-collapse-id"] = kennung },
+                    ["payload"] = new JsonObject { ["aps"] = m.Art == Ruecknahme ? new JsonObject() : new JsonObject { ["sound"] = "default" } },
+                },
+                ["webpush"] = new JsonObject
+                {
+                    ["headers"] = new JsonObject { ["Urgency"] = dringend ? "high" : "normal" },
+                    ["notification"] = new JsonObject { ["requireInteraction"] = m.Stufe == "Kritisch", ["tag"] = kennung, ["renotify"] = false, ["silent"] = m.Art == Ruecknahme },
+                },
+            },
+        };
+    }
+
+    /// <summary>
+    /// Nur Daten, ohne Anzeige (stiller Test ER-03, Rücknahme auf Android PW-06): Hohe Priorität weckt die App
+    /// auf Android, iOS erhält einen Hintergrund-Push (content-available).
+    /// </summary>
+    internal static JsonObject Datennachricht(string token, MeldungDto m) => new()
+    {
+        ["message"] = new JsonObject
+        {
+            ["token"] = token,
+            ["data"] = Daten(m),
+            ["android"] = new JsonObject { ["priority"] = "high" },
+            ["apns"] = new JsonObject
+            {
+                ["headers"] = new JsonObject { ["apns-priority"] = "5", ["apns-push-type"] = "background" },
+                ["payload"] = new JsonObject { ["aps"] = new JsonObject { ["content-available"] = 1 } },
+            },
+        },
+    };
+
+    private static JsonObject Daten(MeldungDto m)
+    {
         var daten = new JsonObject
         {
             ["art"] = m.Art,
@@ -142,26 +200,7 @@ internal sealed partial class FirebaseVersand(
             daten["ton"] = m.Ton;
         }
 
-        return new JsonObject
-        {
-            ["message"] = new JsonObject
-            {
-                ["token"] = token,
-                ["notification"] = new JsonObject { ["title"] = m.Titel, ["body"] = m.Text },
-                ["data"] = daten,
-                ["android"] = new JsonObject { ["priority"] = dringend ? "high" : "normal" },
-                ["apns"] = new JsonObject
-                {
-                    ["headers"] = new JsonObject { ["apns-priority"] = dringend ? "10" : "5" },
-                    ["payload"] = new JsonObject { ["aps"] = new JsonObject { ["sound"] = "default" } },
-                },
-                ["webpush"] = new JsonObject
-                {
-                    ["headers"] = new JsonObject { ["Urgency"] = dringend ? "high" : "normal" },
-                    ["notification"] = new JsonObject { ["requireInteraction"] = m.Stufe == "Kritisch", ["tag"] = m.EinsatzId?.ToString() ?? m.Art },
-                },
-            },
-        };
+        return daten;
     }
 
     /// <summary>OAuth-Zugriff über ein selbst signiertes JWT des Dienstkontos (RS256), eine Stunde gültig.</summary>

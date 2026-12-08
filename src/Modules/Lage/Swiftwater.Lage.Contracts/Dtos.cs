@@ -1,3 +1,5 @@
+using Swiftwater.SharedKernel;
+
 namespace Swiftwater.Lage.Contracts;
 
 /// <summary>Form einer Markierung oder eines festen Standorts.</summary>
@@ -421,4 +423,7 @@ public interface IEinsatzorte
 
     /// <summary>Bezugspunkte der aktiven festen Standorte des Mandanten (HE-05).</summary>
     Task<IReadOnlyList<OrtDto>> FesteStandorteAsync(CancellationToken ct);
+
+    /// <summary>PLS ohne Person setzen, z. B. aus den Koordinaten eines E-Mail-Alarms (EM-05); im Log «System».</summary>
+    Task<Result> SystemPlsAsync(Guid einsatzId, DateTimeOffset alarmzeit, double breite, double laenge, CancellationToken ct);
 }

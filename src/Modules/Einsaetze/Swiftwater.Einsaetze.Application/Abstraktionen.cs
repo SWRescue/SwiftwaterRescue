@@ -56,4 +56,7 @@ public interface IMeldungen
 
     /// <summary>Meldung an Konten: immer an offene Apps, als Push nur mit <paramref name="push"/>.</summary>
     Task SendenAsync(IReadOnlyCollection<Guid> konten, MeldungDto meldung, bool push, CancellationToken ct);
+
+    /// <summary>Push ohne Anzeige nur an native Apps (stiller Test, ER-03); keine Meldung an offene Apps.</summary>
+    Task StillAsync(IReadOnlyCollection<Guid> konten, MeldungDto meldung, CancellationToken ct);
 }

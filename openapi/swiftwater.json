@@ -13760,6 +13760,3536 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/funk": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Funk im Einsatz: Kanäle mit den Rechten der Person, Stummschaltungen und Gastlinks (FK-01 bis FK-18).",
+        "operationId": "FunkAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FunkDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/durchsagen": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Durchsagen der hörbaren Kanäle mit Transkript, auch nach dem Einsatzende (FK-07, FK-09).",
+        "operationId": "DurchsagenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DurchsageDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Durchsage senden: Aufnahme als Rohdaten mit Audio-Content-Type, Kanal, Dauer und Aufnahmezeitpunkt (FK-01, FK-05, FK-06).",
+        "operationId": "DurchsageSenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "kanal",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "dauerMs",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "aufgenommen",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "audio/webm": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/ogg": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/mp4": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/aac": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/mpeg": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/wav": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "*/*": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DurchsageDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/durchsagen/{durchsageId}/audio": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Aufnahme einer Durchsage abspielen.",
+        "operationId": "DurchsageAudio",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "durchsageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/kanaele": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Kanäle des Einsatzes anpassen (FK-02); nur Einsatzleitung.",
+        "operationId": "FunkKanaeleSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinsatzKanaeleAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/konferenz/{kanalId}": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Zugang zur Live-Konferenz eines Kanals (FK-12, FK-13).",
+        "operationId": "KonferenzToken",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "kanalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonferenzDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/konferenz/beitritt": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Beitritt oder Austritt der Konferenz im Einsatzlog vermerken (FK-15).",
+        "operationId": "KonferenzBeitritt",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonferenzBeitrittAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/stumm": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Person oder Externe in einem Kanal stumm- oder lautschalten (FK-14); nur Einsatzleitung.",
+        "operationId": "FunkStumm",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StummAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/gaeste": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Link für Externe in einen Kanal anlegen (FK-10); der Token wird nur jetzt angezeigt.",
+        "operationId": "GastlinkAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GastlinkAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastlinkNeuDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/funk/gaeste/{linkId}": {
+      "delete": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Link für Externe entfernen (FK-10).",
+        "operationId": "GastlinkEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "linkId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/faelligkeiten": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Fällige Arbeiten ausführen (IMAP-Abruf, stiller Test, Probealarm); offene Apps rufen das etwa jede Minute auf.",
+        "operationId": "FaelligkeitenAusfuehren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/geraete/zustand": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Zustand der nativen App melden (ER-01).",
+        "operationId": "GeraetezustandMelden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeraetezustandAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/geraete/quittung": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Empfang eines stillen Tests quittieren (ER-03).",
+        "operationId": "StillerTestQuittieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuittungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/geraete/zustand/{geraet}": {
+      "delete": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Gerät abmelden, z. B. beim Abmelden in der App.",
+        "operationId": "GeraetezustandEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "geraet",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/erreichbarkeit": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Eigene Erreichbarkeit und nächster Probealarm (ER-07).",
+        "operationId": "MeineErreichbarkeit",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeineErreichbarkeitDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gast/funk/{token}": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Funk für Externe: Kanal, Rechte und Einsatzkräfte ohne Namen (FK-10).",
+        "operationId": "GastFunkAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastFunkDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gast/funk/{token}/konferenz": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Zugang zur Live-Konferenz für Externe.",
+        "operationId": "GastKonferenzToken",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonferenzDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gast/funk/{token}/durchsagen": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Durchsagen des Kanals seit dem Anlegen des Links.",
+        "operationId": "GastDurchsagenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DurchsageDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Durchsage als Externe senden, wenn der Link Sprechen erlaubt.",
+        "operationId": "GastDurchsageSenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dauerMs",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "aufgenommen",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "audio/webm": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/ogg": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/mp4": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/aac": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/mpeg": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "audio/wav": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "*/*": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DurchsageDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gast/funk/{token}/durchsagen/{durchsageId}/audio": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Aufnahme einer Durchsage für Externe.",
+        "operationId": "GastDurchsageAudio",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "durchsageId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/faelligkeiten/cron": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Fällige Arbeiten für den Cron-Job des Hostings; Schlüssel im Header X-Swiftwater-Schluessel oder als ?schluessel= (EM-07).",
+        "operationId": "FaelligkeitenCron",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mailalarm/webhook": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Rohe E-Mail (RFC 5322) im Body; Schlüssel im Header X-Swiftwater-Schluessel oder als ?schluessel= (EM-07).",
+        "operationId": "MailWebhook",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "message/rfc822": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "*/*": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailabrufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Funkeinstellungen, Kanäle und Funk je Einsatztyp (FK-11).",
+        "operationId": "FunkVerwaltungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FunkVerwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk/einstellungen": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Funkeinstellungen, Medienserver und Transkription ändern (FK-11, FK-17).",
+        "operationId": "FunkeinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FunkeinstellungenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk/kanaele": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Funkkanal anlegen (FK-02).",
+        "operationId": "KanalAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KanalAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KanalDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk/kanaele/{kanalId}": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Funkkanal ändern oder deaktivieren (FK-02).",
+        "operationId": "KanalAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kanalId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KanalAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk/kanaele/reihenfolge": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Reihenfolge der Funkkanäle setzen.",
+        "operationId": "KanalReihenfolge",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinsatzKanaeleAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk/typen/{typId}": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Funk je Einsatztyp: Konferenz, Durchsagen, Transkription, Externe, Kanäle, Aufbewahrung, Stufe (FK-11).",
+        "operationId": "FunkTypAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "typId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FunkTypDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk/test/medien": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Verbindung zum Medienserver prüfen.",
+        "operationId": "MedienserverTesten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerbindungstestDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/funk/test/transkription": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Transkriptionsdienst mit einer kurzen Stille prüfen.",
+        "operationId": "TranskriptionTesten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerbindungstestDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/mailalarm": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Postfach, Regeln je Einsatztyp und Verlauf der letzten 30 E-Mails (EM-08).",
+        "operationId": "MailalarmAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailalarmDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/mailalarm/postfach": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "IMAP-Postfach ändern (EM-07); ein leeres Passwort behält das bisherige.",
+        "operationId": "MailpostfachAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MailpostfachAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/mailalarm/regeln/{typId}": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Regel des E-Mail-Alarms je Einsatztyp (EM-01 bis EM-05).",
+        "operationId": "MailregelAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "typId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MailregelDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/mailalarm/schluessel": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Neuen Schlüssel für Webhook und Cron-Job erzeugen; wird nur jetzt angezeigt (EM-07).",
+        "operationId": "MailschluesselErneuern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailschluesselDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/mailalarm/test": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Verbindung zum Postfach prüfen (EM-08).",
+        "operationId": "MailpostfachTesten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerbindungstestDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/mailalarm/abrufen": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Postfach jetzt abrufen (EM-08).",
+        "operationId": "MailpostfachAbrufen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailabrufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/mailalarm/pruefen": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Beispiel-E-Mail gegen die Regeln prüfen, ohne zu starten (EM-08).",
+        "operationId": "MailPruefen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MailpruefungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MailpruefungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/erreichbarkeit": {
+      "get": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Ampel je Person und Gerät mit Gründen (ER-02, ER-04).",
+        "operationId": "ErreichbarkeitAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErreichbarkeitDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/erreichbarkeit/einstellungen": {
+      "put": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Stiller Test, Mindestversion und Probealarm einstellen (ER-03, ER-05).",
+        "operationId": "ErreichbarkeitseinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ErreichbarkeitseinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/erreichbarkeit/test": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Stillen Test jetzt an alle gemeldeten Geräte senden (ER-03).",
+        "operationId": "StillerTestSenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersandDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/erreichbarkeit/probealarm": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Probealarm jetzt auslösen; nicht während eines scharfen Einsatzes (ER-05, ER-06).",
+        "operationId": "ProbealarmAusloesen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersandDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -15006,6 +18536,90 @@
         },
         "description": "Eine Datenbankquelle, wie sie die Konfiguration einrichtet (Verbindungen und Schlüssel nie im Klartext)."
       },
+      "DurchsageDto": {
+        "required": [
+          "id",
+          "kanalId",
+          "kanal",
+          "kontoId",
+          "name",
+          "extern",
+          "aufgenommen",
+          "gesendet",
+          "dauerMs",
+          "aufnahme",
+          "transkript",
+          "transkriptStand"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kanalId": {
+            "type": "string",
+            "description": "Kanal.",
+            "format": "uuid"
+          },
+          "kanal": {
+            "type": "string",
+            "description": "Name des Kanals."
+          },
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Sprechende Person oder leer bei Externen.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der sprechenden Person."
+          },
+          "extern": {
+            "type": "boolean",
+            "description": "Von einem Gastlink."
+          },
+          "aufgenommen": {
+            "type": "string",
+            "description": "Aufnahmezeitpunkt (FK-06).",
+            "format": "date-time"
+          },
+          "gesendet": {
+            "type": "string",
+            "description": "Sendezeitpunkt.",
+            "format": "date-time"
+          },
+          "dauerMs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Dauer.",
+            "format": "int32"
+          },
+          "aufnahme": {
+            "type": "boolean",
+            "description": "Die Aufnahme besteht noch."
+          },
+          "transkript": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Transkript oder leer."
+          },
+          "transkriptStand": {
+            "type": "string",
+            "description": "offen, fertig, fehler oder aus."
+          }
+        },
+        "description": "Eine Durchsage (FK-07)."
+      },
       "EinrueckoptionDto": {
         "required": [
           "id",
@@ -15260,6 +18874,23 @@
           }
         },
         "description": "Stand der Einsatzfähigkeit einer Person in dieser Organisation."
+      },
+      "EinsatzKanaeleAnfrage": {
+        "required": [
+          "kanaele"
+        ],
+        "type": "object",
+        "properties": {
+          "kanaele": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aktive Kanäle des Einsatzes."
+          }
+        },
+        "description": "Kanäle des Einsatzes anpassen (FK-02)."
       },
       "EinsatzkonfigurationDto": {
         "required": [
@@ -16228,6 +19859,130 @@
         },
         "description": "Neuer Zugriffstoken mit dem Erneuerungstoken der Sitzung."
       },
+      "ErreichbarkeitDto": {
+        "required": [
+          "personen",
+          "einstellungen",
+          "letzterTest",
+          "naechsterProbealarm"
+        ],
+        "type": "object",
+        "properties": {
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PersonErreichbarkeitDto"
+            },
+            "description": "Personen."
+          },
+          "einstellungen": {
+            "description": "Einstellungen.",
+            "$ref": "#/components/schemas/ErreichbarkeitseinstellungenDto"
+          },
+          "letzterTest": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter stiller Test.",
+            "format": "date-time"
+          },
+          "naechsterProbealarm": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nächster Probealarm.",
+            "format": "date-time"
+          }
+        },
+        "description": "Übersicht der Erreichbarkeit (ER-04)."
+      },
+      "ErreichbarkeitseinstellungenDto": {
+        "required": [
+          "stillerTest",
+          "testTage",
+          "mindestversion",
+          "probealarm",
+          "wochentag",
+          "uhrzeit",
+          "rhythmus",
+          "monatsWoche",
+          "stufe",
+          "gruppen"
+        ],
+        "type": "object",
+        "properties": {
+          "stillerTest": {
+            "type": "boolean",
+            "description": "Stiller Test an."
+          },
+          "testTage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Abstand in Tagen.",
+            "format": "int32"
+          },
+          "mindestversion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Mindestversion der App."
+          },
+          "probealarm": {
+            "type": "boolean",
+            "description": "Probealarm an."
+          },
+          "wochentag": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "0 = Sonntag bis 6.",
+            "format": "int32"
+          },
+          "uhrzeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Minuten nach Mitternacht (Ortszeit).",
+            "format": "int32"
+          },
+          "rhythmus": {
+            "type": "string",
+            "description": "woche, zweiwochen, vierwochen oder monat."
+          },
+          "monatsWoche": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "1 bis 4, 5 = letzter.",
+            "format": "int32"
+          },
+          "stufe": {
+            "type": "string",
+            "description": "Stufe des Probealarms."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatzgruppen; leer = alle aktiven Personen."
+          }
+        },
+        "description": "Einstellungen der Erreichbarkeit und des Probealarms (ER-03, ER-05)."
+      },
       "ExterneAnfrage": {
         "required": [
           "name",
@@ -16947,6 +20702,504 @@
         },
         "description": "Flusssperren im Einsatz (SG-18)."
       },
+      "FunkDto": {
+        "required": [
+          "an",
+          "durchsagen",
+          "konferenz",
+          "externe",
+          "leitung",
+          "maxSekunden",
+          "mithoeren",
+          "kanaele",
+          "alleKanaele",
+          "stumm",
+          "gaeste"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean",
+            "description": "Funk ist beim Einsatztyp eingeschaltet."
+          },
+          "durchsagen": {
+            "type": "boolean",
+            "description": "Durchsagen möglich (FK-17)."
+          },
+          "konferenz": {
+            "type": "boolean",
+            "description": "Live-Konferenz eingerichtet und eingeschaltet."
+          },
+          "externe": {
+            "type": "boolean",
+            "description": "Gastlinks erlaubt."
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Die Person hat Rechte der Einsatzleitung."
+          },
+          "maxSekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höchste Länge einer Durchsage.",
+            "format": "int32"
+          },
+          "mithoeren": {
+            "type": "boolean",
+            "description": "Vorgabe «Mithören»."
+          },
+          "kanaele": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FunkKanalDto"
+            },
+            "description": "Kanäle des Einsatzes mit den Rechten der Person."
+          },
+          "alleKanaele": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FunkKanalDto"
+            },
+            "description": "Für die Leitung: alle aktiven Kanäle zur Auswahl."
+          },
+          "stumm": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Stummgeschaltete Identitäten je Kanal («kanal:identität»)."
+          },
+          "gaeste": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GastlinkDto"
+            },
+            "description": "Aktive Gastlinks (nur Leitung)."
+          }
+        },
+        "description": "Funk im Einsatz (FK-01 bis FK-18)."
+      },
+      "FunkeinstellungenAnfrage": {
+        "required": [
+          "durchsagenAn",
+          "maxSekunden",
+          "mithoeren",
+          "sprechenOhneRolle",
+          "medienUrl",
+          "medienSchluessel",
+          "medienGeheimnis",
+          "transkriptionUrl",
+          "transkriptionModell",
+          "transkriptionSchluessel"
+        ],
+        "type": "object",
+        "properties": {
+          "durchsagenAn": {
+            "type": "boolean",
+            "description": "Durchsagen gesamt an."
+          },
+          "maxSekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "5 bis 300.",
+            "format": "int32"
+          },
+          "mithoeren": {
+            "type": "boolean",
+            "description": "Vorgabe «Mithören»."
+          },
+          "sprechenOhneRolle": {
+            "type": "boolean",
+            "description": "Ohne Spezialrolle sprechen."
+          },
+          "medienUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "LiveKit-Server (wss:// oder https://), leer = keine Konferenz."
+          },
+          "medienSchluessel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "API-Key."
+          },
+          "medienGeheimnis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neues API-Secret oder leer."
+          },
+          "transkriptionUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Basisadresse (…/v1), leer = keine Transkription."
+          },
+          "transkriptionModell": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Modell, Standard whisper-1."
+          },
+          "transkriptionSchluessel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neuer Schlüssel, leer = behalten, «-» = löschen."
+          }
+        },
+        "description": "Funkeinstellungen ändern; leere Geheimnisse behalten die bisherigen, «-» löscht den Schlüssel der Transkription."
+      },
+      "FunkeinstellungenDto": {
+        "required": [
+          "durchsagenAn",
+          "maxSekunden",
+          "mithoeren",
+          "sprechenOhneRolle",
+          "medienUrl",
+          "medienSchluessel",
+          "medienGeheimnisGesetzt",
+          "transkriptionUrl",
+          "transkriptionModell",
+          "transkriptionSchluesselGesetzt"
+        ],
+        "type": "object",
+        "properties": {
+          "durchsagenAn": {
+            "type": "boolean",
+            "description": "Durchsagen gesamt an (FK-17)."
+          },
+          "maxSekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höchste Länge einer Durchsage.",
+            "format": "int32"
+          },
+          "mithoeren": {
+            "type": "boolean",
+            "description": "Vorgabe «Mithören»."
+          },
+          "sprechenOhneRolle": {
+            "type": "boolean",
+            "description": "Personen ohne Spezialrolle dürfen sprechen."
+          },
+          "medienUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "LiveKit-Server."
+          },
+          "medienSchluessel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "API-Key."
+          },
+          "medienGeheimnisGesetzt": {
+            "type": "boolean",
+            "description": "API-Secret ist hinterlegt."
+          },
+          "transkriptionUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Basisadresse des Transkriptionsdienstes (…/v1)."
+          },
+          "transkriptionModell": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Modell."
+          },
+          "transkriptionSchluesselGesetzt": {
+            "type": "boolean",
+            "description": "Schlüssel ist hinterlegt."
+          }
+        },
+        "description": "Funkeinstellungen der Organisation; Geheimnisse nur als «gesetzt» (FK-11)."
+      },
+      "FunkKanalDto": {
+        "required": [
+          "id",
+          "name",
+          "hoeren",
+          "sprechen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "hoeren": {
+            "type": "boolean",
+            "description": "Darf hören."
+          },
+          "sprechen": {
+            "type": "boolean",
+            "description": "Darf sprechen."
+          }
+        },
+        "description": "Kanal im Einsatz aus Sicht der Person."
+      },
+      "FunkTypDto": {
+        "required": [
+          "einsatztypId",
+          "konferenz",
+          "durchsagen",
+          "transkription",
+          "externe",
+          "kanaele",
+          "aufbewahrung",
+          "stufe"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypId": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "konferenz": {
+            "type": "boolean",
+            "description": "Live-Konferenz."
+          },
+          "durchsagen": {
+            "type": "boolean",
+            "description": "Durchsagen."
+          },
+          "transkription": {
+            "type": "boolean",
+            "description": "Transkription."
+          },
+          "externe": {
+            "type": "boolean",
+            "description": "Links für Externe erlaubt."
+          },
+          "kanaele": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Kanäle des Einsatzes; leer = alle aktiven."
+          },
+          "aufbewahrung": {
+            "type": "string",
+            "description": "beides, transkript, aufnahme oder nichts."
+          },
+          "stufe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Stufe der Meldung neuer Durchsagen; leer = wie Nachrichten."
+          }
+        },
+        "description": "Funk je Einsatztyp (FK-11)."
+      },
+      "FunkVerwaltungDto": {
+        "required": [
+          "einstellungen",
+          "kanaele",
+          "typen"
+        ],
+        "type": "object",
+        "properties": {
+          "einstellungen": {
+            "description": "Einstellungen.",
+            "$ref": "#/components/schemas/FunkeinstellungenDto"
+          },
+          "kanaele": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KanalDto"
+            },
+            "description": "Kanäle."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FunkTypDto"
+            },
+            "description": "Einstellungen je Einsatztyp (alle Typen)."
+          }
+        },
+        "description": "Alles zur Verwaltung «Funk &amp; Konferenz»."
+      },
+      "GastFunkDto": {
+        "required": [
+          "typname",
+          "kanal",
+          "kanalId",
+          "name",
+          "sprechen",
+          "laeuft",
+          "konferenz",
+          "durchsagen",
+          "maxSekunden",
+          "einsatzkraefte"
+        ],
+        "type": "object",
+        "properties": {
+          "typname": {
+            "type": "string",
+            "description": "Einsatztyp."
+          },
+          "kanal": {
+            "type": "string",
+            "description": "Kanal."
+          },
+          "kanalId": {
+            "type": "string",
+            "description": "Kanal.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Externen."
+          },
+          "sprechen": {
+            "type": "boolean",
+            "description": "Darf sprechen."
+          },
+          "laeuft": {
+            "type": "boolean",
+            "description": "Einsatz läuft noch."
+          },
+          "konferenz": {
+            "type": "boolean",
+            "description": "Konferenz verfügbar."
+          },
+          "durchsagen": {
+            "type": "boolean",
+            "description": "Durchsagen verfügbar."
+          },
+          "maxSekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höchste Länge einer Durchsage.",
+            "format": "int32"
+          },
+          "einsatzkraefte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Einsatzkräfte nur als Spezialrolle bzw. Einrückoption."
+          }
+        },
+        "description": "Gastseite (FK-10): kein Ort, keine Karte, keine Namen."
+      },
+      "GastlinkAnfrage": {
+        "required": [
+          "kanalId",
+          "name",
+          "sprechen"
+        ],
+        "type": "object",
+        "properties": {
+          "kanalId": {
+            "type": "string",
+            "description": "Kanal.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der Organisation."
+          },
+          "sprechen": {
+            "type": "boolean",
+            "description": "Hören und sprechen statt nur hören."
+          }
+        },
+        "description": "Gastlink anlegen."
+      },
+      "GastlinkDto": {
+        "required": [
+          "id",
+          "kanalId",
+          "name",
+          "sprechen",
+          "erstellt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kanalId": {
+            "type": "string",
+            "description": "Kanal.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation."
+          },
+          "sprechen": {
+            "type": "boolean",
+            "description": "Hören und sprechen."
+          },
+          "erstellt": {
+            "type": "string",
+            "description": "Erstellt.",
+            "format": "date-time"
+          }
+        },
+        "description": "Link für Externe (FK-10)."
+      },
+      "GastlinkNeuDto": {
+        "required": [
+          "link",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "link": {
+            "description": "Der Link.",
+            "$ref": "#/components/schemas/GastlinkDto"
+          },
+          "token": {
+            "type": "string",
+            "description": "Token für die Gastseite."
+          }
+        },
+        "description": "Neuer Gastlink mit dem Token (wird nur einmal angezeigt)."
+      },
       "GelesenAnfrage": {
         "required": [
           "bis"
@@ -17046,6 +21299,65 @@
         },
         "description": "Geodaten-Quellen der Plattform (KA-15). Reihenfolge mit den Schlüsseln postgis, pgapi, overpass."
       },
+      "GeraetDto": {
+        "required": [
+          "geraet",
+          "plattform",
+          "modell",
+          "version",
+          "stufe",
+          "gruende",
+          "gemeldet",
+          "testQuittiert"
+        ],
+        "type": "object",
+        "properties": {
+          "geraet": {
+            "type": "string",
+            "description": "Kennung."
+          },
+          "plattform": {
+            "type": "string",
+            "description": "Android oder Ios."
+          },
+          "modell": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Modell."
+          },
+          "version": {
+            "type": "string",
+            "description": "App-Version."
+          },
+          "stufe": {
+            "type": "string",
+            "description": "gruen, gelb oder rot."
+          },
+          "gruende": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Codes der Gründe."
+          },
+          "gemeldet": {
+            "type": "string",
+            "description": "Letzte Meldung.",
+            "format": "date-time"
+          },
+          "testQuittiert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte Quittung.",
+            "format": "date-time"
+          }
+        },
+        "description": "Bewertetes Gerät (ER-02)."
+      },
       "GeraeteartDto": {
         "enum": [
           "Browser",
@@ -17098,6 +21410,85 @@
             }
           }
         }
+      },
+      "GeraetezustandAnfrage": {
+        "required": [
+          "geraet",
+          "plattform",
+          "modell",
+          "version",
+          "benachrichtigungen",
+          "push",
+          "standort",
+          "kritisch",
+          "akkuOptimiert",
+          "hintergrund",
+          "letzterPush"
+        ],
+        "type": "object",
+        "properties": {
+          "geraet": {
+            "type": "string",
+            "description": "Kennung der Installation."
+          },
+          "plattform": {
+            "type": "string",
+            "description": "Android oder Ios."
+          },
+          "modell": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gerätemodell."
+          },
+          "version": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "App-Version."
+          },
+          "benachrichtigungen": {
+            "type": "boolean",
+            "description": "Benachrichtigungen erlaubt."
+          },
+          "push": {
+            "type": "boolean",
+            "description": "Push eingerichtet."
+          },
+          "standort": {
+            "type": "string",
+            "description": "immer, app oder nie."
+          },
+          "kritisch": {
+            "type": "boolean",
+            "description": "Kritische Hinweise bzw. «Nicht stören» umgehen erlaubt."
+          },
+          "akkuOptimiert": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Android: Akku-Optimierung aktiv."
+          },
+          "hintergrund": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Abfrage im Hintergrund erlaubt."
+          },
+          "letzterPush": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zuletzt empfangener Push.",
+            "format": "date-time"
+          }
+        },
+        "description": "Zustand einer nativen App (ER-01)."
       },
       "GerettetAnfrage": {
         "required": [
@@ -17758,6 +22149,95 @@
         },
         "description": "Eintrag im Kalender (EI-40)."
       },
+      "KanalAnfrage": {
+        "required": [
+          "name",
+          "aktiv",
+          "hoeren",
+          "sprechen"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name, bis 40 Zeichen."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "hoeren": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Wer hört.",
+                "$ref": "#/components/schemas/ZielgruppeDto"
+              }
+            ]
+          },
+          "sprechen": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Wer spricht.",
+                "$ref": "#/components/schemas/ZielgruppeDto"
+              }
+            ]
+          }
+        },
+        "description": "Kanal anlegen oder ändern."
+      },
+      "KanalDto": {
+        "required": [
+          "id",
+          "name",
+          "reihenfolge",
+          "aktiv",
+          "hoeren",
+          "sprechen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Position.",
+            "format": "int32"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "hoeren": {
+            "description": "Wer hört.",
+            "$ref": "#/components/schemas/ZielgruppeDto"
+          },
+          "sprechen": {
+            "description": "Wer spricht.",
+            "$ref": "#/components/schemas/ZielgruppeDto"
+          }
+        },
+        "description": "Kanal in der Verwaltung."
+      },
       "KarteDto": {
         "required": [
           "schluessel",
@@ -17958,6 +22438,58 @@
           }
         },
         "description": "Kartenanbieter im Katalog der Verwaltung (KA-13, KA-15)."
+      },
+      "KonferenzBeitrittAnfrage": {
+        "required": [
+          "kanalId",
+          "beigetreten"
+        ],
+        "type": "object",
+        "properties": {
+          "kanalId": {
+            "type": "string",
+            "description": "Kanal.",
+            "format": "uuid"
+          },
+          "beigetreten": {
+            "type": "boolean",
+            "description": "Beigetreten (sonst verlassen)."
+          }
+        },
+        "description": "Konferenz eines Kanals betreten bzw. verlassen."
+      },
+      "KonferenzDto": {
+        "required": [
+          "url",
+          "token",
+          "raum",
+          "identitaet",
+          "sprechen"
+        ],
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Adresse des Medienservers."
+          },
+          "token": {
+            "type": "string",
+            "description": "Zugangstoken (kurz gültig)."
+          },
+          "raum": {
+            "type": "string",
+            "description": "Raum."
+          },
+          "identitaet": {
+            "type": "string",
+            "description": "Eigene Identität im Raum."
+          },
+          "sprechen": {
+            "type": "boolean",
+            "description": "Darf senden."
+          }
+        },
+        "description": "Zugang zur Konferenz eines Kanals (FK-04)."
       },
       "LagebildDto": {
         "required": [
@@ -18460,6 +22992,475 @@
         },
         "description": "Ein Luftfahrzeug auf der Karte (HE-01); Einheiten SI."
       },
+      "MailabrufDto": {
+        "required": [
+          "anzahl",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "anzahl": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Verarbeitete E-Mails.",
+            "format": "int32"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Code des Fehlers oder leer."
+          }
+        },
+        "description": "Ergebnis eines Abrufs."
+      },
+      "MailalarmDto": {
+        "required": [
+          "postfach",
+          "regeln",
+          "verlauf"
+        ],
+        "type": "object",
+        "properties": {
+          "postfach": {
+            "description": "Postfach.",
+            "$ref": "#/components/schemas/MailpostfachDto"
+          },
+          "regeln": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MailregelDto"
+            },
+            "description": "Regeln aller Einsatztypen."
+          },
+          "verlauf": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MaileingangDto"
+            },
+            "description": "Die letzten 30 E-Mails."
+          }
+        },
+        "description": "Alles zur Verwaltung «E-Mail-Alarm»."
+      },
+      "MaileingangDto": {
+        "required": [
+          "zeit",
+          "datum",
+          "absender",
+          "betreff",
+          "weg",
+          "ergebnis",
+          "einsatztypId",
+          "einsatzId"
+        ],
+        "type": "object",
+        "properties": {
+          "zeit": {
+            "type": "string",
+            "description": "Verarbeitet.",
+            "format": "date-time"
+          },
+          "datum": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Datum der E-Mail.",
+            "format": "date-time"
+          },
+          "absender": {
+            "type": "string",
+            "description": "Absender."
+          },
+          "betreff": {
+            "type": "string",
+            "description": "Betreff."
+          },
+          "weg": {
+            "type": "string",
+            "description": "imap oder webhook."
+          },
+          "ergebnis": {
+            "type": "string",
+            "description": "Ergebnis-Code."
+          },
+          "einsatztypId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gewählter Einsatztyp.",
+            "format": "uuid"
+          },
+          "einsatzId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gestarteter bzw. vermerkter Einsatz.",
+            "format": "uuid"
+          }
+        },
+        "description": "Eine E-Mail im Verlauf."
+      },
+      "MailpostfachAnfrage": {
+        "required": [
+          "imapAn",
+          "host",
+          "port",
+          "sicherheit",
+          "benutzer",
+          "passwort",
+          "ordner",
+          "intervallS",
+          "maxAlterMin"
+        ],
+        "type": "object",
+        "properties": {
+          "imapAn": {
+            "type": "boolean",
+            "description": "Abruf an."
+          },
+          "host": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Server."
+          },
+          "port": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Port.",
+            "format": "int32"
+          },
+          "sicherheit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ssl oder starttls."
+          },
+          "benutzer": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Benutzer."
+          },
+          "passwort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neues Passwort oder leer."
+          },
+          "ordner": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ordner, Standard INBOX."
+          },
+          "intervallS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "30 bis 3600.",
+            "format": "int32"
+          },
+          "maxAlterMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "1 bis 1440.",
+            "format": "int32"
+          }
+        },
+        "description": "Postfach ändern; leeres Passwort behält das bisherige."
+      },
+      "MailpostfachDto": {
+        "required": [
+          "imapAn",
+          "host",
+          "port",
+          "sicherheit",
+          "benutzer",
+          "passwortGesetzt",
+          "ordner",
+          "intervallS",
+          "maxAlterMin",
+          "schluesselGesetzt",
+          "letzterAbruf",
+          "letzterFehler"
+        ],
+        "type": "object",
+        "properties": {
+          "imapAn": {
+            "type": "boolean",
+            "description": "Abruf eingeschaltet."
+          },
+          "host": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Server."
+          },
+          "port": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Port.",
+            "format": "int32"
+          },
+          "sicherheit": {
+            "type": "string",
+            "description": "ssl oder starttls."
+          },
+          "benutzer": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Benutzer."
+          },
+          "passwortGesetzt": {
+            "type": "boolean",
+            "description": "Passwort hinterlegt."
+          },
+          "ordner": {
+            "type": "string",
+            "description": "Ordner."
+          },
+          "intervallS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Abstand des Abrufs.",
+            "format": "int32"
+          },
+          "maxAlterMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höchstalter einer E-Mail.",
+            "format": "int32"
+          },
+          "schluesselGesetzt": {
+            "type": "boolean",
+            "description": "Schlüssel für Webhook und Cron-Job vorhanden."
+          },
+          "letzterAbruf": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter Abruf.",
+            "format": "date-time"
+          },
+          "letzterFehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Code des letzten Fehlers."
+          }
+        },
+        "description": "Postfach des E-Mail-Alarms; Passwort und Schlüssel nur als «gesetzt» (EM-08)."
+      },
+      "MailpruefungAnfrage": {
+        "required": [
+          "roh",
+          "absender",
+          "betreff",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "roh": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Rohe E-Mail (Kopfzeilen und Text) oder leer."
+          },
+          "absender": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Absender, wenn keine rohe E-Mail."
+          },
+          "betreff": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Betreff."
+          },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Text."
+          }
+        },
+        "description": "Beispiel-E-Mail prüfen, ohne zu starten (EM-08)."
+      },
+      "MailpruefungDto": {
+        "required": [
+          "ergebnis",
+          "einsatztypId",
+          "meldung",
+          "breite",
+          "laenge",
+          "laeuft"
+        ],
+        "type": "object",
+        "properties": {
+          "ergebnis": {
+            "type": "string",
+            "description": "Ergebnis-Code."
+          },
+          "einsatztypId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Meldung des Einsatzes."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "PLS aus Koordinaten.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "PLS aus Koordinaten.",
+            "format": "double"
+          },
+          "laeuft": {
+            "type": "boolean",
+            "description": "Ein Einsatz dieses Typs läuft bereits (würde vermerkt)."
+          }
+        },
+        "description": "Ergebnis der Prüfung."
+      },
+      "MailregelDto": {
+        "required": [
+          "einsatztypId",
+          "an",
+          "schluesselwoerter",
+          "auchImText",
+          "absender",
+          "nurBestaetigt",
+          "mitText",
+          "pls",
+          "gruppen"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypId": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "an": {
+            "type": "boolean",
+            "description": "Eingeschaltet."
+          },
+          "schluesselwoerter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Schlüsselwörter; leer = jede E-Mail der erlaubten Absender."
+          },
+          "auchImText": {
+            "type": "boolean",
+            "description": "Auch im Text suchen."
+          },
+          "absender": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Erlaubte Adressen oder Domains."
+          },
+          "nurBestaetigt": {
+            "type": "boolean",
+            "description": "Nur mit SPF, DKIM oder DMARC «pass»."
+          },
+          "mitText": {
+            "type": "boolean",
+            "description": "Meldung mit Text."
+          },
+          "pls": {
+            "type": "boolean",
+            "description": "Koordinaten werden zum PLS."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aufgebot; leer = alle aufbietbaren."
+          }
+        },
+        "description": "Regel je Einsatztyp (EM-01 bis EM-05)."
+      },
+      "MailschluesselDto": {
+        "required": [
+          "schluessel"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string",
+            "description": "Schlüssel."
+          }
+        },
+        "description": "Neuer Schlüssel für Webhook und Cron-Job (nur einmal angezeigt)."
+      },
       "MandantAendernAnfrage": {
         "required": [
           "name",
@@ -18695,6 +23696,36 @@
           }
         },
         "description": "Eigene Ausbildungen mit den Fähigkeiten."
+      },
+      "MeineErreichbarkeitDto": {
+        "required": [
+          "stufe",
+          "geraete",
+          "naechsterProbealarm"
+        ],
+        "type": "object",
+        "properties": {
+          "stufe": {
+            "type": "string",
+            "description": "gruen, gelb, rot; «keine» ohne gemeldete App."
+          },
+          "geraete": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeraetDto"
+            },
+            "description": "Eigene Geräte."
+          },
+          "naechsterProbealarm": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nächster Probealarm.",
+            "format": "date-time"
+          }
+        },
+        "description": "Eigene Erreichbarkeit für «Meine Einsätze» (ER-07)."
       },
       "MeineOrganisationDto": {
         "required": [
@@ -20027,6 +25058,47 @@
         },
         "description": "Ausbildungen einer Person (AU-04)."
       },
+      "PersonErreichbarkeitDto": {
+        "required": [
+          "kontoId",
+          "name",
+          "gruppen",
+          "stufe",
+          "geraete"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatzgruppen."
+          },
+          "stufe": {
+            "type": "string",
+            "description": "Nach dem besten Gerät; ohne App rot."
+          },
+          "geraete": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeraetDto"
+            },
+            "description": "Geräte."
+          }
+        },
+        "description": "Person mit ihren Geräten (ER-04)."
+      },
       "PlsAnfrage": {
         "required": [
           "breite",
@@ -20543,6 +25615,19 @@
           }
         },
         "description": "Stand eines Objekts der Geodaten (MB-16)."
+      },
+      "QuittungAnfrage": {
+        "required": [
+          "geraet"
+        ],
+        "type": "object",
+        "properties": {
+          "geraet": {
+            "type": "string",
+            "description": "Kennung der Installation."
+          }
+        },
+        "description": "Quittung eines stillen Tests (ER-03)."
       },
       "RechtDto": {
         "required": [
@@ -21827,6 +26912,30 @@
           }
         }
       },
+      "StummAnfrage": {
+        "required": [
+          "kanalId",
+          "identitaet",
+          "stumm"
+        ],
+        "type": "object",
+        "properties": {
+          "kanalId": {
+            "type": "string",
+            "description": "Kanal.",
+            "format": "uuid"
+          },
+          "identitaet": {
+            "type": "string",
+            "description": "Konto-Kennung oder «gast-…»."
+          },
+          "stumm": {
+            "type": "boolean",
+            "description": "Stumm schalten oder aufheben."
+          }
+        },
+        "description": "Stummschaltung in der Konferenz (FK-14)."
+      },
       "SystemadministratorAnfrage": {
         "required": [
           "anmeldename",
@@ -22239,6 +27348,27 @@
         },
         "description": "Einstellungen «Pegel und Abfluss» (PA-05)."
       },
+      "VerbindungstestDto": {
+        "required": [
+          "ok",
+          "meldung"
+        ],
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "Erfolgreich."
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Code der Meldung (fehler.* bzw. Text des Dienstes)."
+          }
+        },
+        "description": "Ergebnis eines Verbindungstests."
+      },
       "VerfuegbarkeitDto": {
         "required": [
           "staende",
@@ -22270,6 +27400,24 @@
           }
         },
         "description": "Verfügbarkeit aller Personen für die Verwaltung (EI-20, EI-39)."
+      },
+      "VersandDto": {
+        "required": [
+          "empfaenger"
+        ],
+        "type": "object",
+        "properties": {
+          "empfaenger": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl Personen bzw. Geräte.",
+            "format": "int32"
+          }
+        },
+        "description": "Ergebnis eines Probealarms bzw. stillen Tests."
       },
       "VerschiebenAnfrage": {
         "required": [
@@ -22711,6 +27859,42 @@
         },
         "description": "Zehn einmal gültige Wiederherstellungscodes; werden nur jetzt angezeigt."
       },
+      "ZielgruppeDto": {
+        "required": [
+          "alle",
+          "leitung",
+          "rollen",
+          "optionen"
+        ],
+        "type": "object",
+        "properties": {
+          "alle": {
+            "type": "boolean",
+            "description": "Alle Teilnehmenden."
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Einsatzleitung."
+          },
+          "rollen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Spezialrollen."
+          },
+          "optionen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einrückoptionen."
+          }
+        },
+        "description": "Zielgruppe eines Kanals (FK-02)."
+      },
       "ZweiFaktorAnmeldenAnfrage": {
         "required": [
           "vorgang",
@@ -22834,6 +28018,9 @@
     },
     {
       "name": "Mittel-Verwaltung"
+    },
+    {
+      "name": "Kommunikation"
     }
   ]
 }
