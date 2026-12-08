@@ -1,6 +1,6 @@
 # Etappe 8: Vorbereitung und Dokumente
 
-Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etappe kommt in aufbauenden PRs: 8a Dokumente und Fotos, 8b Vorbereitung in drei Teilen (Checklisten, Übungen, Einsatzkonzepte). Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0023](../adr/0023-dokumente-fotos.md) und [ADR 0024](../adr/0024-checklisten.md) und [ADR 0025](../adr/0025-planungen.md).
+Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etappe kommt in aufbauenden PRs: 8a Dokumente und Fotos, 8b Vorbereitung in drei Teilen (Checklisten, Übungen, Einsatzkonzepte). Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0023](../adr/0023-dokumente-fotos.md) und [ADR 0024](../adr/0024-checklisten.md) und [ADR 0025](../adr/0025-planungen.md) und [ADR 0026](../adr/0026-uebungselemente.md).
 
 ## Umfang
 
@@ -16,7 +16,8 @@ Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etapp
 | 8 | Fotos | Seitenfenster «Fotos» in der Lagekarte: Aufnahme mit Bemerkung, Standort und Richtung (abwählbar), Verkleinern auf dem Gerät, Kartenebene, Bemerkung ändern, Löschen mit Einsatzlog | FO-01, FO-02, FO-04, FO-05, FO-07 | 8a umgesetzt |
 | 9 | Verwaltung «Fotos» | Speicher je Einsatz, Kantenlänge, JPEG-Qualität (Recht `cfg_func`) | FO-08 | 8a umgesetzt |
 | 10 | Checklisten | Modul `Checklisten`: Vorlagen mit Punkten (Haken, Zahl, Text), Einsatztypen, Zielgruppe (alle oder Spezialrollen), Zeitpunkt (Annehmen, Abfahrt, Ende), Reihenfolge (Recht `checks`); Seitenfenster «Checklisten» in der Lagekarte, Mängel mit Bemerkung und Einsatzrelevanz, Abschliessen; «Meine Checklisten» für Listen nach Einsatzende (30 Tage) | CL-01, CL-05; teilweise CL-02 bis CL-04, CL-06, CL-10, CL-11 | 8b umgesetzt (ohne Fahrzeuge) |
-| 11 | Übungen | Modul `Planungen`: Verwaltung «Übungen» (Recht `ex_plan`) mit Titel, Aufgebotsmeldung, Einsatztyp mit «Planungen erlaubt», Übungsleitung, Aufgebot, Übungsplan (Beginn, Ende, Ort, Angaben) und Anmeldung; kopieren, nach dem Ende zurücksetzen; Karte «Übungsplan» in Übersicht und Einsätzen mit Anmeldung und Start durch die Übungsleitung; Übungsleitung leitet ohne Teilnahme und wird nicht alarmiert | UE-01, UE-04 bis UE-09; teilweise EI-33 | 8b umgesetzt (ohne Übungselemente) |
+| 11 | Übungen | Modul `Planungen`: Verwaltung «Übungen» (Recht `ex_plan`) mit Titel, Aufgebotsmeldung, Einsatztyp mit «Planungen erlaubt», Übungsleitung, Aufgebot, Übungsplan (Beginn, Ende, Ort, Angaben) und Anmeldung; kopieren, nach dem Ende zurücksetzen; Karte «Übungsplan» in Übersicht und Einsätzen mit Anmeldung und Start durch die Übungsleitung; Übungsleitung leitet ohne Teilnahme und wird nicht alarmiert | UE-01, UE-04 bis UE-09; teilweise EI-33 | 8b umgesetzt |
+| 11a | Übungselemente | Elemente je Planung: PLS (mit Zeitpunkt), Rettling, Sichtung, externe Einsatzkraft, Entfernen; Bezüge, Meldung, automatische Freigabe nach Minuten; Seitenfenster «Übung» und Vorschau auf der Karte der Übungsleitung | UE-02, UE-03 | 8b umgesetzt |
 | 12 | Einsatzkonzepte | | KZ-01 bis KZ-11 | 8b offen |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
@@ -28,7 +29,7 @@ Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etapp
 - **Datenschutz, AAR und Lagebild** (DO-12, FO-06, FO-09, FO-10) mit Etappe 9, Demo mit Etappe 10.
 - **Checklisten nur je Person**: Fahrzeuge fehlen im Neubau noch (FZ offen). Listen für Fahrzeugarten, periodische Kontrollen (CL-07), Mängelliste je Fahrzeug (CL-08) und «nicht einsatzbereit» (CL-09) folgen mit den Fahrzeugen.
 - **Listen nach Einsatzende** stehen unter «Meine Checklisten» in der Übersicht, bis sie abgeschlossen sind, höchstens 30 Tage; Listen «beim Annehmen» und «vor der Abfahrt» nur, solange der Einsatz läuft.
-- **Übungen**: Übungselemente (UE-02, UE-03) folgen im nächsten PR. Aufzeichnung und öffentlicher Link (Etappe 10), Kalendereintrag, Replay (Etappe 9), feste Standorte je Planung (MB-04), gemeinsame Übungen (PO-10) und die native App folgen später. Antworten der Anmeldung werden beim Zurücksetzen und beim Ausschalten der Anmeldung gelöscht.
+- **Übungen**: Übungselemente wählen den Standort als Koordinaten (Kartenauswahl folgt). Aufzeichnung und öffentlicher Link (Etappe 10), Kalendereintrag, Replay (Etappe 9), feste Standorte je Planung (MB-04), gemeinsame Übungen (PO-10) und die native App folgen später. Antworten der Anmeldung werden beim Zurücksetzen und beim Ausschalten der Anmeldung gelöscht.
 - **Mängel** bleiben beim Ausfüllen in der Liste; das Einsatzlog nennt Liste, Punkt und Bemerkung. AAR, Datenschutzauszug und Anonymisierung (CL-10) mit Etappe 9, native App und Demo (CL-11) später.
 
 ## Tests

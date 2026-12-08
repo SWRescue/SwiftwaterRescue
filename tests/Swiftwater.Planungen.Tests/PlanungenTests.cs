@@ -116,6 +116,61 @@ public sealed class PlanungenTests
         Assert.Empty(w.Anmeldungen);
     }
 
+    [Fact]
+    public void Uebungselement_prueft_Angaben_und_Freigabe()
+    {
+        var p = Guid.NewGuid();
+        ElementDaten Ort(Elementart art) => new(art, 47.1, 8.2, null, null, null, null, null, null, null, null, null, null);
+
+        Assert.True(Uebungselement.Neu(p, 1, Ort(Elementart.Pls)).IstErfolg);
+        Assert.Equal("planungen.element_ort", Uebungselement.Neu(p, 1, Ort(Elementart.Pls) with { Breite = null }).Fehler!.Code);
+        Assert.Equal("planungen.element_minuten", Uebungselement.Neu(p, 1, Ort(Elementart.Pls) with { Automatisch = 2000 }).Fehler!.Code);
+        Assert.Equal("planungen.element_name", Uebungselement.Neu(p, 1, Ort(Elementart.Extern)).Fehler!.Code);
+        Assert.Equal("planungen.element_farbe", Uebungselement.Neu(p, 1, Ort(Elementart.Extern) with { Name = "Posten", Farbe = "rot" }).Fehler!.Code);
+        Assert.Equal("planungen.element_bezug", Uebungselement.Neu(p, 1, new ElementDaten(Elementart.ExternWeg, null, null, null, null, null, null, null, null, null, null, null, null)).Fehler!.Code);
+
+        var e = Uebungselement.Neu(p, 1, Ort(Elementart.Rettling) with { Automatisch = 10, Name = "Anna" }).Wert;
+        Assert.False(e.Faellig(Jetzt, Jetzt.AddMinutes(9)));
+        Assert.True(e.Faellig(Jetzt, Jetzt.AddMinutes(10)));
+        Assert.True(e.Freigeben(Jetzt).IstErfolg);
+        Assert.Equal("planungen.element_freigegeben", e.Freigeben(Jetzt).Fehler!.Code);
+        Assert.Equal("planungen.element_freigegeben", e.Aendern(Ort(Elementart.Rettling), false).Fehler!.Code);
+        Assert.False(e.Faellig(Jetzt, Jetzt.AddHours(1)));
+        e.Zuruecksetzen();
+        Assert.True(e.Aendern(Ort(Elementart.Sichtung), false).IstErfolg);
+        Assert.Equal("planungen.element_referenziert", e.Aendern(Ort(Elementart.Pls), true).Fehler!.Code);
+    }
+
+    [Fact]
+    public async Task Elemente_mit_Bezuegen_verwalten_und_kopieren()
+    {
+        var w = new Welt();
+        var p = Planung.Neu(Daten(), Leiter, Jetzt).Wert;
+        w.Planungen.Add(p);
+        var v = new UebungselementeVerwaltung(w);
+        UebungselementAnfrage Ort(string art, Guid? bezug = null) => new(art, art == "extern_weg" ? null : 47.1, art == "extern_weg" ? null : 8.2, null, null, null, bezug, art == "extern" ? "Posten" : null, null, null, null, null, null);
+
+        var rettling = (await v.Handle(new UebungselementNeuBefehl(p.Id, Ort("rettling")), Ct)).Wert;
+        var externe = (await v.Handle(new UebungselementNeuBefehl(p.Id, Ort("extern")), Ct)).Wert;
+        Assert.Equal("planungen.element_bezug", (await v.Handle(new UebungselementNeuBefehl(p.Id, Ort("sichtung", externe.Id)), Ct)).Fehler!.Code);
+        Assert.Equal("planungen.element_art", (await v.Handle(new UebungselementNeuBefehl(p.Id, Ort("boot")), Ct)).Fehler!.Code);
+        var sichtung = (await v.Handle(new UebungselementNeuBefehl(p.Id, Ort("sichtung", rettling.Id)), Ct)).Wert;
+        Assert.True((await v.Handle(new UebungselementNeuBefehl(p.Id, Ort("extern_weg", externe.Id)), Ct)).IstErfolg);
+
+        // Bezüge schützen Art und Bestand.
+        Assert.Equal("planungen.element_referenziert", (await v.Handle(new UebungselementLoeschenBefehl(p.Id, rettling.Id), Ct)).Fehler!.Code);
+        Assert.Equal("planungen.element_referenziert", (await v.Handle(new UebungselementAendernBefehl(p.Id, rettling.Id, Ort("pls")), Ct)).Fehler!.Code);
+        Assert.True((await v.Handle(new UebungselementLoeschenBefehl(p.Id, sichtung.Id), Ct)).IstErfolg);
+        Assert.True((await v.Handle(new UebungselementAendernBefehl(p.Id, rettling.Id, Ort("pls")), Ct)).IstErfolg);
+
+        // Die Kopie schreibt Bezüge auf die neuen Elemente um.
+        var verwaltung = new PlanungenVerwaltung(w, w, w, w, w, new FakeTimeProvider(Jetzt));
+        var kopie = (await verwaltung.Handle(new PlanungKopierenBefehl(p.Id, Leiter), Ct)).Wert;
+        var neu = await w.ElementeAsync([kopie.Id], Ct);
+        Assert.Equal(3, neu.Count);
+        Assert.Equal(neu.Single(e => e.Art == Elementart.Extern).Id, neu.Single(e => e.Art == Elementart.ExternWeg).BezugId);
+    }
+
     private sealed class Welt : IPlanungenSpeicher, IEinsatzkonfiguration, IGruppenVerzeichnis, IMitgliederVerzeichnis, IBerechtigungen, ISystemstart, IPlanungsstart
     {
         public Welt() => Handler = new PlanungenMitglieder(this, this, this, this, this, this, this, new FakeTimeProvider(Jetzt));
@@ -128,6 +183,8 @@ public sealed class PlanungenTests
 
         public List<Planungsstart> Starts { get; } = [];
 
+        public List<Uebungselement> Elemente { get; } = [];
+
         public Task<IReadOnlyList<Planung>> PlanungenAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<Planung>>([.. Planungen]);
 
         public Task<Planung?> PlanungAsync(Guid id, CancellationToken ct) => Task.FromResult(Planungen.FirstOrDefault(p => p.Id == id));
@@ -138,10 +195,21 @@ public sealed class PlanungenTests
         public Task<IReadOnlyList<Anmeldung>> AnmeldungenVonAsync(Guid kontoId, CancellationToken ct) =>
             Task.FromResult<IReadOnlyList<Anmeldung>>([.. Anmeldungen.Where(a => a.KontoId == kontoId)]);
 
+        public Task<Planung?> PlanungZuEinsatzAsync(Guid einsatzId, CancellationToken ct) => Task.FromResult(Planungen.FirstOrDefault(p => p.EinsatzId == einsatzId));
+
+        public Task<IReadOnlyList<Uebungselement>> ElementeAsync(IReadOnlyCollection<Guid> planungIds, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<Uebungselement>>([.. Elemente.Where(e => planungIds.Contains(e.PlanungId)).OrderBy(e => e.Reihenfolge)]);
+
+        public Task<bool> FreigabeSpeichernAsync(CancellationToken ct) => Task.FromResult(true);
+
         public void Hinzufuegen<T>(T eintrag)
             where T : class
         {
-            if (eintrag is Anmeldung a)
+            if (eintrag is Uebungselement e)
+            {
+                Elemente.Add(e);
+            }
+            else if (eintrag is Anmeldung a)
             {
                 Anmeldungen.Add(a);
             }
@@ -154,7 +222,11 @@ public sealed class PlanungenTests
         public void Entfernen<T>(T eintrag)
             where T : class
         {
-            if (eintrag is Anmeldung a)
+            if (eintrag is Uebungselement e)
+            {
+                Elemente.Remove(e);
+            }
+            else if (eintrag is Anmeldung a)
             {
                 Anmeldungen.Remove(a);
             }
@@ -176,6 +248,8 @@ public sealed class PlanungenTests
         public Task<EinsatzkonfigurationDto> KonfigurationAsync(CancellationToken ct) => throw new NotSupportedException();
 
         public Task<VorlageExterneDto?> VorlageAsync(Guid id, CancellationToken ct) => Task.FromResult<VorlageExterneDto?>(null);
+
+        public Task<IReadOnlyList<VorlageExterneDto>> VorlagenAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<VorlageExterneDto>>([]);
 
         public Task<IReadOnlyList<GruppeDto>> GruppenAsync(CancellationToken ct) =>
             Task.FromResult<IReadOnlyList<GruppeDto>>([new GruppeDto(Gruppe, "Boot", "#ff0000", false, true, [Helfer])]);

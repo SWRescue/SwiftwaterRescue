@@ -22562,6 +22562,595 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/planungen/{id}/elemente": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Übungselemente einer Planung (UE-02).",
+        "operationId": "UebungselementeAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UebungselementDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Übungselement anlegen: PLS, Rettling, Sichtung, externe Einsatzkraft oder deren Entfernen (UE-02, UE-03).",
+        "operationId": "UebungselementAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UebungselementAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UebungselementDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/planungen/{id}/elemente/{elementId}": {
+      "put": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Übungselement ändern; freigegebene sind gesperrt, die Art bleibt bei Bezügen.",
+        "operationId": "UebungselementAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "elementId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UebungselementAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UebungselementDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Übungselement löschen; nicht freigegeben und ohne Bezüge anderer Elemente.",
+        "operationId": "UebungselementLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "elementId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/uebung": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Übung im Einsatz; gibt fällige Elemente automatisch frei, die Elemente sieht nur die Übungsleitung (UE-02, UE-03).",
+        "operationId": "UebungsstandAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UebungsstandDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/uebung/elemente/{elementId}/freigabe": {
+      "post": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Element als Übungsleitung freigeben; die Meldung geht als Nachricht an alle (UE-03).",
+        "operationId": "UebungselementFreigeben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "elementId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ElementfreigabeAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UebungselementDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/planungen": {
       "get": {
         "tags": [
@@ -26517,6 +27106,34 @@
           }
         },
         "description": "Ein Eintrag aus Sicht der Person."
+      },
+      "ElementfreigabeAnfrage": {
+        "required": [
+          "minutenVorher",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "minutenVorher": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "PLS-Zeitpunkt in Minuten vor jetzt.",
+            "format": "int32"
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "PLS-Zeitpunkt als Uhrzeit (geht den Minuten vor).",
+            "format": "date-time"
+          }
+        },
+        "description": "Element freigeben (UE-03); ohne vorbereiteten PLS-Zeitpunkt gilt die Angabe hier, sonst jetzt."
       },
       "EntferntDto": {
         "required": [
@@ -32892,7 +33509,9 @@
         "required": [
           "typen",
           "gruppen",
-          "personen"
+          "personen",
+          "spezialrollen",
+          "vorlagen"
         ],
         "type": "object",
         "properties": {
@@ -32916,6 +33535,20 @@
               "$ref": "#/components/schemas/PlanungswahlDto"
             },
             "description": "Personen."
+          },
+          "spezialrollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanungswahlDto"
+            },
+            "description": "Aktive Spezialrollen (externe Einsatzkräfte der Übungselemente)."
+          },
+          "vorlagen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanungswahlDto"
+            },
+            "description": "Aktive Vorlagen für Externe."
           }
         },
         "description": "Auswahl für das Formular: Einsatztypen mit «Planungen erlaubt», aktive Gruppen, aktive und eingeladene Personen."
@@ -35264,6 +35897,215 @@
           }
         },
         "description": "Objekte der Geodaten als festen Standort übernehmen (MB-16); mehrere = zusammengefasst."
+      },
+      "UebungselementAnfrage": {
+        "required": [
+          "art",
+          "breite",
+          "laenge",
+          "vorlauf",
+          "automatisch",
+          "meldung",
+          "bezugId",
+          "name",
+          "beschreibung",
+          "kuerzel",
+          "farbe",
+          "spezialrolleId",
+          "vorlageId"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "pls, rettling, sichtung, extern oder extern_weg."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort (bei extern_weg leer).",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "vorlauf": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "PLS-Zeitpunkt in Minuten vor der Freigabe; leer = bei der Freigabe angeben.",
+            "format": "int32"
+          },
+          "automatisch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Automatische Freigabe Minuten nach dem Start; leer = von Hand.",
+            "format": "int32"
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Meldung an alle bei der Freigabe (höchstens 500 Zeichen)."
+          },
+          "bezugId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Sichtung: Element «rettling» (leer = neuer Rettling); extern_weg: Element «extern».",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name des Rettlings bzw. der externen Einsatzkraft."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel der externen Einsatzkraft."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe der externen Einsatzkraft (#rrggbb)."
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle der externen Einsatzkraft.",
+            "format": "uuid"
+          },
+          "vorlageId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Vorlage der externen Einsatzkraft.",
+            "format": "uuid"
+          }
+        },
+        "description": "Übungselement anlegen oder ändern (UE-02, UE-03)."
+      },
+      "UebungselementDto": {
+        "required": [
+          "id",
+          "daten",
+          "freigegeben",
+          "referenziert"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "daten": {
+            "description": "Angaben.",
+            "$ref": "#/components/schemas/UebungselementAnfrage"
+          },
+          "freigegeben": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt der Freigabe oder leer.",
+            "format": "date-time"
+          },
+          "referenziert": {
+            "type": "boolean",
+            "description": "Andere Elemente beziehen sich darauf (Art fest, nicht löschbar)."
+          }
+        },
+        "description": "Ein Übungselement."
+      },
+      "UebungsstandDto": {
+        "required": [
+          "uebung",
+          "leitung",
+          "planungId",
+          "titel",
+          "start",
+          "elemente"
+        ],
+        "type": "object",
+        "properties": {
+          "uebung": {
+            "type": "boolean",
+            "description": "Der Einsatz ist aus einer Planung gestartet."
+          },
+          "leitung": {
+            "type": "boolean",
+            "description": "Die Person gehört zur Übungsleitung."
+          },
+          "planungId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Planung oder leer.",
+            "format": "uuid"
+          },
+          "titel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Titel der Planung (nur Übungsleitung)."
+          },
+          "start": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Start der Übung (nur Übungsleitung).",
+            "format": "date-time"
+          },
+          "elemente": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UebungselementDto"
+            },
+            "description": "Elemente (nur Übungsleitung)."
+          }
+        },
+        "description": "Übung im laufenden Einsatz; die Elemente sieht nur die Übungsleitung."
       },
       "UmwelteinstellungenDto": {
         "required": [

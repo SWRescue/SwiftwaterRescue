@@ -113,4 +113,61 @@ public sealed record PlanungswahlDto(Guid Id, string Name, string? Farbe);
 /// <param name="Typen">Einsatztypen.</param>
 /// <param name="Gruppen">Einsatzgruppen.</param>
 /// <param name="Personen">Personen.</param>
-public sealed record PlanungsauswahlDto(IReadOnlyList<PlanungswahlDto> Typen, IReadOnlyList<PlanungswahlDto> Gruppen, IReadOnlyList<PlanungswahlDto> Personen);
+/// <param name="Spezialrollen">Aktive Spezialrollen (externe Einsatzkräfte der Übungselemente).</param>
+/// <param name="Vorlagen">Aktive Vorlagen für Externe.</param>
+public sealed record PlanungsauswahlDto(
+    IReadOnlyList<PlanungswahlDto> Typen,
+    IReadOnlyList<PlanungswahlDto> Gruppen,
+    IReadOnlyList<PlanungswahlDto> Personen,
+    IReadOnlyList<PlanungswahlDto> Spezialrollen,
+    IReadOnlyList<PlanungswahlDto> Vorlagen);
+
+/// <summary>Übungselement anlegen oder ändern (UE-02, UE-03).</summary>
+/// <param name="Art">pls, rettling, sichtung, extern oder extern_weg.</param>
+/// <param name="Breite">Standort (bei extern_weg leer).</param>
+/// <param name="Laenge">Standort.</param>
+/// <param name="Vorlauf">PLS-Zeitpunkt in Minuten vor der Freigabe; leer = bei der Freigabe angeben.</param>
+/// <param name="Automatisch">Automatische Freigabe Minuten nach dem Start; leer = von Hand.</param>
+/// <param name="Meldung">Meldung an alle bei der Freigabe (höchstens 500 Zeichen).</param>
+/// <param name="BezugId">Sichtung: Element «rettling» (leer = neuer Rettling); extern_weg: Element «extern».</param>
+/// <param name="Name">Name des Rettlings bzw. der externen Einsatzkraft.</param>
+/// <param name="Beschreibung">Beschreibung.</param>
+/// <param name="Kuerzel">Kürzel der externen Einsatzkraft.</param>
+/// <param name="Farbe">Farbe der externen Einsatzkraft (#rrggbb).</param>
+/// <param name="SpezialrolleId">Spezialrolle der externen Einsatzkraft.</param>
+/// <param name="VorlageId">Vorlage der externen Einsatzkraft.</param>
+public sealed record UebungselementAnfrage(
+    string Art,
+    double? Breite,
+    double? Laenge,
+    int? Vorlauf,
+    int? Automatisch,
+    string? Meldung,
+    Guid? BezugId,
+    string? Name,
+    string? Beschreibung,
+    string? Kuerzel,
+    string? Farbe,
+    Guid? SpezialrolleId,
+    Guid? VorlageId);
+
+/// <summary>Ein Übungselement.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Daten">Angaben.</param>
+/// <param name="Freigegeben">Zeitpunkt der Freigabe oder leer.</param>
+/// <param name="Referenziert">Andere Elemente beziehen sich darauf (Art fest, nicht löschbar).</param>
+public sealed record UebungselementDto(Guid Id, UebungselementAnfrage Daten, DateTimeOffset? Freigegeben, bool Referenziert);
+
+/// <summary>Übung im laufenden Einsatz; die Elemente sieht nur die Übungsleitung.</summary>
+/// <param name="Uebung">Der Einsatz ist aus einer Planung gestartet.</param>
+/// <param name="Leitung">Die Person gehört zur Übungsleitung.</param>
+/// <param name="PlanungId">Planung oder leer.</param>
+/// <param name="Titel">Titel der Planung (nur Übungsleitung).</param>
+/// <param name="Start">Start der Übung (nur Übungsleitung).</param>
+/// <param name="Elemente">Elemente (nur Übungsleitung).</param>
+public sealed record UebungsstandDto(bool Uebung, bool Leitung, Guid? PlanungId, string? Titel, DateTimeOffset? Start, IReadOnlyList<UebungselementDto> Elemente);
+
+/// <summary>Element freigeben (UE-03); ohne vorbereiteten PLS-Zeitpunkt gilt die Angabe hier, sonst jetzt.</summary>
+/// <param name="MinutenVorher">PLS-Zeitpunkt in Minuten vor jetzt.</param>
+/// <param name="Zeit">PLS-Zeitpunkt als Uhrzeit (geht den Minuten vor).</param>
+public sealed record ElementfreigabeAnfrage(int? MinutenVorher, DateTimeOffset? Zeit);

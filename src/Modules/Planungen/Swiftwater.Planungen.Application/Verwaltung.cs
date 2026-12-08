@@ -138,6 +138,15 @@ public sealed class PlanungenVerwaltung(
 
         var kopie = p.Kopieren(anfrage.Akteur, zeit.GetUtcNow());
         speicher.Hinzufuegen(kopie);
+
+        // Elemente ohne Freigabe mitkopieren, Bezüge auf die neuen Elemente umschreiben.
+        var elemente = await speicher.ElementeAsync([p.Id], ct);
+        var neueIds = elemente.ToDictionary(e => e.Id, _ => Guid.CreateVersion7());
+        foreach (var e in elemente)
+        {
+            speicher.Hinzufuegen(e.Kopieren(kopie.Id, neueIds));
+        }
+
         await speicher.SpeichernAsync(ct);
         return await DtoAsync(kopie, ct);
     }
@@ -155,10 +164,15 @@ public sealed class PlanungenVerwaltung(
             return r.Fehler!;
         }
 
-        // Neue Durchführung: Antworten der letzten gelten nicht mehr (UE-08).
+        // Neue Durchführung: Antworten der letzten gelten nicht mehr (UE-08), Elemente wieder offen (UE-03).
         foreach (var a in await speicher.AnmeldungenAsync([p.Id], ct))
         {
             speicher.Entfernen(a);
+        }
+
+        foreach (var e in await speicher.ElementeAsync([p.Id], ct))
+        {
+            e.Zuruecksetzen();
         }
 
         await speicher.SpeichernAsync(ct);
@@ -194,7 +208,9 @@ public sealed class PlanungenVerwaltung(
         return new PlanungsauswahlDto(
             [.. k.Einsatztypen.Where(t => t is { Aktiv: true, Planungen: true }).OrderBy(t => t.Reihenfolge).Select(t => new PlanungswahlDto(t.Id, t.Name, t.Farbe))],
             [.. (await gruppen.GruppenAsync(ct)).Where(g => g.Aktiv).OrderBy(g => g.Name, vergleich).Select(g => new PlanungswahlDto(g.Id, g.Name, g.Farbe))],
-            [.. (await mitglieder.ImMandantAsync(ct)).Where(m => m.Status != MitgliedStatus.Deaktiviert).OrderBy(m => m.Name, vergleich).Select(m => new PlanungswahlDto(m.KontoId, m.Name, null))]);
+            [.. (await mitglieder.ImMandantAsync(ct)).Where(m => m.Status != MitgliedStatus.Deaktiviert).OrderBy(m => m.Name, vergleich).Select(m => new PlanungswahlDto(m.KontoId, m.Name, null))],
+            [.. k.Spezialrollen.Where(r => r.Aktiv).OrderBy(r => r.Name, vergleich).Select(r => new PlanungswahlDto(r.Id, r.Name, r.Farbe))],
+            [.. (await konfiguration.VorlagenAsync(ct)).Where(v => v.Aktiv).OrderBy(v => v.Name, vergleich).Select(v => new PlanungswahlDto(v.Id, v.Name, v.Farbe))]);
     }
 
     internal static PlanungDto Dto(Planung p, string typname, bool laeuft, IReadOnlyList<PlanungsanmeldungDto> anmeldungen) =>

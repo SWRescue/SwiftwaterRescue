@@ -16,6 +16,15 @@ public interface IPlanungenSpeicher
     /// <summary>Alle Anmeldungen einer Person.</summary>
     Task<IReadOnlyList<Anmeldung>> AnmeldungenVonAsync(Guid kontoId, CancellationToken ct);
 
+    /// <summary>Planung, aus der der Einsatz gestartet wurde, oder leer.</summary>
+    Task<Planung?> PlanungZuEinsatzAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Übungselemente der Planungen, nach Reihenfolge.</summary>
+    Task<IReadOnlyList<Uebungselement>> ElementeAsync(IReadOnlyCollection<Guid> planungIds, CancellationToken ct);
+
+    /// <summary>Speichert eine Freigabe; false, wenn eine andere Anfrage das Element gleichzeitig freigegeben hat.</summary>
+    Task<bool> FreigabeSpeichernAsync(CancellationToken ct);
+
     void Hinzufuegen<T>(T eintrag)
         where T : class;
 
@@ -51,6 +60,8 @@ public static class PlanungenApplication
     {
         Handler<PlanungenVerwaltung>(services);
         Handler<PlanungenMitglieder>(services);
+        Handler<UebungselementeVerwaltung>(services);
+        Handler<UebungImEinsatz>(services);
         services.AddScoped<IPersonEntfernt, PlanungenPersonEntfernt>();
         return services;
     }

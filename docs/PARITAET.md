@@ -233,8 +233,8 @@ Regeln:
 | OE-04 | Oeffentlich | 10 | offen | Fenster «Ansicht», Zentrieren/Folgen und Auto-Übersicht wie in der Einsatz-App |  |
 | OE-05 | Oeffentlich | 10 | offen | Nach dem Einsatzende zeigt der Link nur «beendet»; bei vorbereiteten Übungen vor dem Start eine Warteseite |  |
 | UE-01 | Vorbereitung | 8 | umgesetzt | Übungen in der Verwaltung vorbereiten: Titel, Aufgebotsmeldung, Übungsleitung, aufgebotene Personen, … | Verwaltung «Übungen» (Recht `ex_plan`), Modul `Planungen` |
-| UE-02 | Vorbereitung | 8 | offen | Elemente: PLS, neuer Rettling, Sichtung, neue externe Einsatzkraft, Entfernen einer externen Einsatzkraft; … | nächster PR (Übungselemente) |
-| UE-03 | Vorbereitung | 8 | offen | Freigabe von Hand oder automatisch nach Minuten ab Start; erst dann sichtbar; Meldung geht als Nachricht … | nächster PR (Übungselemente) |
+| UE-02 | Vorbereitung | 8 | umgesetzt | Elemente: PLS, neuer Rettling, Sichtung, neue externe Einsatzkraft, Entfernen einer externen Einsatzkraft; … | Elemente je Planung (Verwaltung «Übungen»), Vorschau auf der Karte der Übungsleitung; Standort als Koordinaten |
+| UE-03 | Vorbereitung | 8 | umgesetzt | Freigabe von Hand oder automatisch nach Minuten ab Start; erst dann sichtbar; Meldung geht als Nachricht … | Seitenfenster «Übung»; automatische Freigabe beim Abfragen (ADR 0026) |
 | UE-04 | Vorbereitung | 8 | umgesetzt | Die Übungsleitung hat die Rechte der Einsatzleitung, wird nicht alarmiert und kann zusätzlich teilnehmen | Start auf der Karte «Übungsplan»; Leitung ohne Teilnahme, kein Alarm |
 | UE-05 | Vorbereitung | 8 | umgesetzt | Nur Aufgebotene (Einsatzgruppen und Einzelpersonen) werden alarmiert; teilnehmen dürfen alle gemäss EI-17 | Alarm nur an Aufgebotene; Sichtbarkeit gemäss Typ |
 | UE-06 | Vorbereitung | 8 | umgesetzt | Gestartete Übungen sind gesperrt, können kopiert und nach dem Ende zurückgesetzt werden; alle … | Sperre, Kopie, Zurücksetzen nach dem Ende (Anmeldungen werden gelöscht) |

@@ -26,6 +26,7 @@ import { Meldung } from '../../shared/meldung/meldung';
 import { umschalten } from '../checklisten/checklisten-verwaltung';
 import { iso, lokal } from '../organisation/verfuegbarkeit-formulare';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
+import { UebungselementeVerwaltung } from './uebungselemente-verwaltung';
 
 /** Planung im Formular; Zeiten als Wert von datetime-local, ohne Id = neu. */
 export interface PlanungsEntwurf {
@@ -128,7 +129,7 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
  */
 @Component({
   selector: 'sw-planungen-verwaltung',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung, UebungselementeVerwaltung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('planungen.titel') }}</h2>
@@ -188,6 +189,9 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
                       </ul>
                     </details>
                   }
+                  @if (elementeVon() === p.id) {
+                    <sw-uebungselemente-verwaltung [planungId]="p.id" [auswahl]="auswahl.value()" />
+                  }
                 </td>
                 <td class="knoepfe">
                   @if (!p.einsatzId) {
@@ -199,6 +203,13 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
                       {{ t('planungen.zuruecksetzen') }}
                     </button>
                   }
+                  <button
+                    type="button"
+                    data-test="elemente-zeigen"
+                    (click)="elementeVon.set(elementeVon() === p.id ? null : p.id)"
+                  >
+                    {{ t('uebung.elemente') }}
+                  </button>
                   <button type="button" (click)="kopieren(p)">
                     {{ t('planungen.kopieren') }}
                   </button>
@@ -415,6 +426,7 @@ export class PlanungenVerwaltung {
   protected readonly umschalten = umschalten;
   protected readonly entwurf = signal<PlanungsEntwurf | null>(null);
   protected readonly nachfrage = signal<string | null>(null);
+  protected readonly elementeVon = signal<string | null>(null);
 
   protected readonly liste = resource({
     params: () => this.kontext.kennung() || undefined,

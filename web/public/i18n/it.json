@@ -636,7 +636,22 @@
       "person": "Una persona scelta non è un membro attivo.",
       "anmeldung_geschlossen": "Le iscrizioni sono chiuse.",
       "anmeldung_nicht_erlaubt": "Solo determinati gruppi possono iscriversi a questa esercitazione.",
-      "niemand": "Nessuno è mobilitato o iscritto."
+      "niemand": "Nessuno è mobilitato o iscritto.",
+      "element_art": "Tipo di elemento d’esercizio sconosciuto.",
+      "element_bezug": "L’elemento di riferimento scelto non è adatto.",
+      "element_farbe": "Colore nel formato #rrggbb.",
+      "element_freigegeben": "Gli elementi attivati sono bloccati.",
+      "element_minuten": "Minuti: da 0 a 1440.",
+      "element_name": "Nome: al massimo 100 caratteri (obbligatorio per le forze esterne), sigla al massimo 6.",
+      "element_nicht_gefunden": "Questo elemento d’esercizio non esiste.",
+      "element_ort": "Indicare una posizione valida.",
+      "element_referenziert": "Un altro elemento si riferisce a questo elemento.",
+      "element_text": "Messaggio e descrizione: al massimo 500 caratteri.",
+      "element_zeit": "L’ora dell’UPN non può essere nel futuro né risalire a più di 24 ore fa.",
+      "bezug_offen": "Attivare prima l’elemento a cui questo si riferisce.",
+      "keine_uebungsleitung": "Solo la direzione dell’esercizio può attivare elementi.",
+      "rettling_weg": "La persona da soccorrere di questo avvistamento non è più nell’intervento.",
+      "zu_viele_elemente": "Al massimo 100 elementi per pianificazione."
     }
   },
   "recht": {
@@ -2110,5 +2125,42 @@
     "nicht_teilnehmen": "Non partecipo",
     "zurueckziehen": "Ritira risposta",
     "anmeldung_geschlossen": "Le iscrizioni sono chiuse."
+  },
+  "uebung": {
+    "titel": "Esercizio",
+    "start": "Inizio {{zeit}}",
+    "freigegeben": "Attivato {{zeit}}",
+    "automatisch": "Automaticamente dopo {{n}} min",
+    "von_hand": "Manuale",
+    "pls_vor": "UPN prima (min)",
+    "freigeben": "Attiva",
+    "keine": "Nessun elemento d’esercizio.",
+    "freigegeben_ok": "Attivato.",
+    "elemente": "Elementi",
+    "neues_element": "Nuovo elemento",
+    "art_feld": "Tipo",
+    "bezug_rettling": "Persona da soccorrere",
+    "bezug_extern": "Forza esterna",
+    "neuer_rettling": "Nuova persona da soccorrere",
+    "ort": "Posizione (latitudine, longitudine)",
+    "ort_hinweis": "Per esempio 47.3769, 8.5417 (copiato da un servizio di mappe).",
+    "vorlauf": "Ora dell’UPN (minuti prima dell’attivazione)",
+    "vorlauf_hinweis": "Vuoto = da indicare all’attivazione.",
+    "name": "Nome",
+    "beschreibung": "Descrizione",
+    "kuerzel": "Sigla",
+    "farbe": "Colore",
+    "spezialrolle": "Ruolo speciale",
+    "vorlage": "Modello",
+    "meldung": "Messaggio a tutti all’attivazione",
+    "automatisch_feld": "Attivazione automatica (minuti dopo l’inizio)",
+    "automatisch_hinweis": "Vuoto = solo a mano dalla direzione dell’esercizio.",
+    "art": {
+      "pls": "UPN",
+      "rettling": "Persona da soccorrere",
+      "sichtung": "Avvistamento",
+      "extern": "Forza esterna",
+      "extern_weg": "Rimuovi esterna"
+    }
   }
 }

@@ -636,7 +636,22 @@
       "person": "A selected person is not an active member.",
       "anmeldung_geschlossen": "Sign-up is closed.",
       "anmeldung_nicht_erlaubt": "Only certain groups can sign up for this exercise.",
-      "niemand": "Nobody is called out or signed up."
+      "niemand": "Nobody is called out or signed up.",
+      "element_art": "Unknown exercise element type.",
+      "element_bezug": "The selected related element does not fit.",
+      "element_farbe": "Colour in the format #rrggbb.",
+      "element_freigegeben": "Released elements are locked.",
+      "element_minuten": "Minutes: 0 to 1440.",
+      "element_name": "Name: at most 100 characters (required for external responders), abbreviation at most 6.",
+      "element_nicht_gefunden": "This exercise element does not exist.",
+      "element_ort": "Please enter a valid location.",
+      "element_referenziert": "Another element refers to this element.",
+      "element_text": "Message and description: at most 500 characters.",
+      "element_zeit": "The LKP time must not be in the future and at most 24 hours ago.",
+      "bezug_offen": "First release the element this one refers to.",
+      "keine_uebungsleitung": "Only exercise control can release elements.",
+      "rettling_weg": "The person to rescue of this sighting is no longer in the incident.",
+      "zu_viele_elemente": "At most 100 elements per plan."
     }
   },
   "recht": {
@@ -2110,5 +2125,42 @@
     "nicht_teilnehmen": "Not attending",
     "zurueckziehen": "Withdraw answer",
     "anmeldung_geschlossen": "Sign-up is closed."
+  },
+  "uebung": {
+    "titel": "Exercise",
+    "start": "Start {{zeit}}",
+    "freigegeben": "Released {{zeit}}",
+    "automatisch": "Automatically after {{n}} min",
+    "von_hand": "Manual",
+    "pls_vor": "LKP before (min)",
+    "freigeben": "Release",
+    "keine": "No exercise elements.",
+    "freigegeben_ok": "Released.",
+    "elemente": "Elements",
+    "neues_element": "New element",
+    "art_feld": "Type",
+    "bezug_rettling": "Person to rescue",
+    "bezug_extern": "External responder",
+    "neuer_rettling": "New person to rescue",
+    "ort": "Location (latitude, longitude)",
+    "ort_hinweis": "For example 47.3769, 8.5417 (copied from a map service).",
+    "vorlauf": "LKP time (minutes before release)",
+    "vorlauf_hinweis": "Empty = enter on release.",
+    "name": "Name",
+    "beschreibung": "Description",
+    "kuerzel": "Abbreviation",
+    "farbe": "Colour",
+    "spezialrolle": "Special role",
+    "vorlage": "Template",
+    "meldung": "Message to everyone on release",
+    "automatisch_feld": "Automatic release (minutes after start)",
+    "automatisch_hinweis": "Empty = only manually by exercise control.",
+    "art": {
+      "pls": "LKP",
+      "rettling": "Person to rescue",
+      "sichtung": "Sighting",
+      "extern": "External responder",
+      "extern_weg": "Remove external"
+    }
   }
 }

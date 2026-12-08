@@ -156,7 +156,98 @@ namespace Swiftwater.Planungen.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Planungen", "planungen");
                 });
 
+            modelBuilder.Entity("Swiftwater.Planungen.Domain.Uebungselement", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Art")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int?>("Automatisch")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Beschreibung")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid?>("BezugId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double?>("Breite")
+                        .HasColumnType("float");
+
+                    b.Property<Guid?>("ErgebnisId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("ErgebnisNummer")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Farbe")
+                        .HasMaxLength(7)
+                        .HasColumnType("nvarchar(7)");
+
+                    b.Property<DateTimeOffset?>("Freigegeben")
+                        .IsConcurrencyToken()
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Kuerzel")
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
+                    b.Property<double?>("Laenge")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Meldung")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("PlanungId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Reihenfolge")
+                        .HasColumnType("int");
+
+                    b.Property<Guid?>("SpezialrolleId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<Guid?>("VorlageId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("Vorlauf")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PlanungId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "PlanungId");
+
+                    b.ToTable("Elemente", "planungen");
+                });
+
             modelBuilder.Entity("Swiftwater.Planungen.Domain.Anmeldung", b =>
+                {
+                    b.HasOne("Swiftwater.Planungen.Domain.Planung", null)
+                        .WithMany()
+                        .HasForeignKey("PlanungId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Planungen.Domain.Uebungselement", b =>
                 {
                     b.HasOne("Swiftwater.Planungen.Domain.Planung", null)
                         .WithMany()
