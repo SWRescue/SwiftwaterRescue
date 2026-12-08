@@ -8677,7 +8677,7 @@
         "tags": [
           "Einsatz"
         ],
-        "summary": "Beendete Einsätze und Kennzahlen je Einsatztyp, gefiltert nach Alarmzeit, Typ und Art (LO-02).",
+        "summary": "Beendete Einsätze und Kennzahlen je Einsatztyp mit dem Zustand des After Action Review, gefiltert nach Alarmzeit, Typ und Art (LO-02); auch mit den Rechten des Review.",
         "operationId": "EinsatzstatistikAbfragen",
         "parameters": [
           {
@@ -9742,6 +9742,1366 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReplayDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/{id}/review": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Freigegebenes After Action Review eines eigenen Einsatzes, Namen gemäss Einsicht (LO-12).",
+        "operationId": "MeinReviewAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/{id}/review/bilder/{bild}": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Bild eines freigegebenen eigenen Review.",
+        "operationId": "MeinReviewbildAbrufen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bild",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/{id}/review/dokument": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Word oder PDF eines freigegebenen eigenen Review, ohne Rückfrage (LO-13).",
+        "operationId": "MeinReviewDokumentAbrufen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sprache",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/{id}/review/gesichert": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Gesichertes PDF eines eigenen Einsatzes mit dem Recht «Gesicherte After Action Reviews abrufen» (LO-14).",
+        "operationId": "MeineReviewsicherungAbrufen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/review-einrichtung": {
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Titel, Logo, Abschnitte, Felder und erlaubte Dokumente des After Action Review (LO-13).",
+        "operationId": "RevieweinrichtungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevieweinrichtungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Einrichtung speichern; neue Felder ohne Kennung erhalten eine nie wieder vergebene (LO-13).",
+        "operationId": "RevieweinrichtungSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevieweinrichtungDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RevieweinrichtungDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}": {
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "After Action Review eines beendeten Einsatzes mit Einsatzdaten; 409, wenn gesichert oder gesperrt (LO-11, LO-15).",
+        "operationId": "ReviewAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Werte speichern, auf Wunsch zugleich freigeben (Recht «freigeben»); nicht bei freigegebenen (LO-13).",
+        "operationId": "ReviewSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewSpeichernDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/status": {
+      "post": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "In Arbeit, freigegeben oder nicht relevant; Freigeben und Zurücknehmen nur mit «freigeben».",
+        "operationId": "ReviewStatusSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewStatusDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/bilder": {
+      "post": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Bild (PNG oder JPEG bis 3 MB, höchstens 50 je Review) in ein Bildfeld oder einen mehrzeiligen Text.",
+        "operationId": "ReviewbildHinzufuegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewbildNeuDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewbildDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/bilder/{bild}": {
+      "put": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Beschriftung eines Bildes ändern.",
+        "operationId": "ReviewbildBeschriften",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bild",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewbildBeschriftungDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReviewbildDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Bild entfernen, samt seinen Marken im Text.",
+        "operationId": "ReviewbildEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bild",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Inhalt eines Bildes.",
+        "operationId": "ReviewbildAbrufen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "bild",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/dokument": {
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Word (format=docx) oder PDF (format=pdf), sofern für den Zustand erlaubt; Namen auf Wunsch anonym (LO-13).",
+        "operationId": "ReviewDokumentAbrufen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anonym",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sprache",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              },
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/gesichert": {
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Vor der Anonymisierung gesichertes PDF (LO-11).",
+        "operationId": "ReviewsicherungAbrufen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
                 }
               }
             }
@@ -36287,7 +37647,9 @@
           "uebung",
           "einrueckoption",
           "sekunden",
-          "replay"
+          "replay",
+          "reviewFreigegeben",
+          "reviewGesichert"
         ],
         "type": "object",
         "properties": {
@@ -36338,6 +37700,14 @@
           "replay": {
             "type": "boolean",
             "description": "Es gibt ein Replay."
+          },
+          "reviewFreigegeben": {
+            "type": "boolean",
+            "description": "Das After Action Review ist freigegeben (auch wenn es gesichert ist)."
+          },
+          "reviewGesichert": {
+            "type": "boolean",
+            "description": "Es gibt das gesicherte PDF; nur mit dem Recht «Gesicherte After Action Reviews abrufen» (LO-14)."
           }
         },
         "description": "Eigener beendeter Einsatz unter «Meine Einsätze» (LO-04)."
@@ -39706,6 +41076,438 @@
           }
         }
       },
+      "ReviewbildBeschriftungDto": {
+        "required": [
+          "beschriftung"
+        ],
+        "type": "object",
+        "properties": {
+          "beschriftung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschriftung."
+          }
+        },
+        "description": "Beschriftung ändern."
+      },
+      "ReviewbildDto": {
+        "required": [
+          "id",
+          "feldId",
+          "beschriftung",
+          "breite",
+          "hoehe"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung; Marke im Text `[Bild &lt;Id&gt;]`.",
+            "format": "uuid"
+          },
+          "feldId": {
+            "type": "string",
+            "description": "Feld (Bilder oder mehrzeiliger Text)."
+          },
+          "beschriftung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschriftung."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Breite in Pixeln.",
+            "format": "int32"
+          },
+          "hoehe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höhe in Pixeln.",
+            "format": "int32"
+          }
+        },
+        "description": "Bild eines Review ohne Inhalt."
+      },
+      "ReviewbildNeuDto": {
+        "required": [
+          "feldId",
+          "daten",
+          "beschriftung"
+        ],
+        "type": "object",
+        "properties": {
+          "feldId": {
+            "type": "string",
+            "description": "Feld."
+          },
+          "daten": {
+            "type": "string",
+            "description": "PNG- oder JPEG-Data-URL."
+          },
+          "beschriftung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschriftung."
+          }
+        },
+        "description": "Bild hinzufügen."
+      },
+      "ReviewDto": {
+        "required": [
+          "einsatzId",
+          "typname",
+          "meldung",
+          "alarmzeit",
+          "beendet",
+          "uebung",
+          "einrichtung",
+          "vorhanden",
+          "status",
+          "werte",
+          "geaendert",
+          "geaendertVon",
+          "freigegeben",
+          "freigegebenVon",
+          "bilder",
+          "einsatzkraefte",
+          "rettlinge",
+          "externe",
+          "darfBearbeiten",
+          "darfFreigeben"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatzId": {
+            "type": "string",
+            "description": "Einsatz.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Typ beim Start."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarm.",
+            "format": "date-time"
+          },
+          "beendet": {
+            "type": "string",
+            "description": "Ende.",
+            "format": "date-time"
+          },
+          "uebung": {
+            "type": "boolean",
+            "description": "Übung."
+          },
+          "einrichtung": {
+            "description": "Einrichtung.",
+            "$ref": "#/components/schemas/RevieweinrichtungDto"
+          },
+          "vorhanden": {
+            "type": "boolean",
+            "description": "Es wurde schon etwas erfasst."
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "0 in Arbeit, 1 freigegeben, 2 nicht relevant.",
+            "format": "int32"
+          },
+          "werte": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Werte je Feldkennung."
+          },
+          "geaendert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte Änderung.",
+            "format": "date-time"
+          },
+          "geaendertVon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der Person der letzten Änderung."
+          },
+          "freigegeben": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Freigabe.",
+            "format": "date-time"
+          },
+          "freigegebenVon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der freigebenden Person."
+          },
+          "bilder": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewbildDto"
+            },
+            "description": "Bilder ohne Inhalt."
+          },
+          "einsatzkraefte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewpersonDto"
+            },
+            "description": "Einsatzkräfte."
+          },
+          "rettlinge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RevieweintragDto"
+            },
+            "description": "Rettlinge."
+          },
+          "externe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RevieweintragDto"
+            },
+            "description": "Externe."
+          },
+          "darfBearbeiten": {
+            "type": "boolean",
+            "description": "Recht «After Action Reviews erstellen» und nicht freigegeben."
+          },
+          "darfFreigeben": {
+            "type": "boolean",
+            "description": "Recht «After Action Reviews freigeben»."
+          }
+        },
+        "description": "After Action Review eines beendeten Einsatzes mit Einsatzdaten (LO-13)."
+      },
+      "RevieweinrichtungDto": {
+        "required": [
+          "titel",
+          "organisation",
+          "logo",
+          "felder",
+          "abschnitte",
+          "downloads"
+        ],
+        "type": "object",
+        "properties": {
+          "titel": {
+            "type": "string",
+            "description": "Titel der Dokumente."
+          },
+          "organisation": {
+            "type": "string",
+            "description": "Name der Organisation im Dokument."
+          },
+          "logo": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Logo als PNG- oder JPEG-Data-URL."
+          },
+          "felder": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewfeldDto"
+            },
+            "description": "Felder in ihrer Reihenfolge."
+          },
+          "abschnitte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Abschnitte aus dem Einsatz: inc, people, res, ext, log."
+          },
+          "downloads": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Erlaubte Dokumente als `format:zustand` (docx/pdf × wip/rel/nr)."
+          }
+        },
+        "description": "Einrichtung des After Action Review (LO-13)."
+      },
+      "RevieweintragDto": {
+        "required": [
+          "name",
+          "beschreibung",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name oder Pseudonym."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gerettet (nur Rettlinge).",
+            "format": "date-time"
+          }
+        },
+        "description": "Rettling oder Externe im Review."
+      },
+      "ReviewfeldDto": {
+        "required": [
+          "id",
+          "art",
+          "bezeichnung",
+          "hinweis",
+          "optionen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kennung `f&lt;n&gt;`; leer für ein neues Feld."
+          },
+          "art": {
+            "type": "string",
+            "description": "head, text, area, date, time, number, select, check oder img."
+          },
+          "bezeichnung": {
+            "type": "string",
+            "description": "Frage oder Titel."
+          },
+          "hinweis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Hinweis, nur im Formular."
+          },
+          "optionen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Werte einer Auswahl."
+          }
+        },
+        "description": "Feld eines After Action Review."
+      },
+      "ReviewpersonDto": {
+        "required": [
+          "name",
+          "einrueckoption",
+          "angenommen",
+          "sekunden"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name oder Pseudonym."
+          },
+          "einrueckoption": {
+            "type": "string",
+            "description": "Zuletzt gewählte Einrückoption."
+          },
+          "angenommen": {
+            "type": "string",
+            "description": "Erster Eintritt.",
+            "format": "date-time"
+          },
+          "sekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Einsatzzeit.",
+            "format": "double"
+          }
+        },
+        "description": "Einsatzkraft im Review."
+      },
+      "ReviewSpeichernDto": {
+        "required": [
+          "werte",
+          "freigeben"
+        ],
+        "type": "object",
+        "properties": {
+          "werte": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Werte je Feldkennung; leer entfernt den Wert."
+          },
+          "freigeben": {
+            "type": "boolean",
+            "description": "Speichern und freigeben."
+          }
+        },
+        "description": "Werte speichern; mit Freigeben zugleich freigeben (Recht «freigeben»)."
+      },
+      "ReviewStatusDto": {
+        "required": [
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "0 in Arbeit, 1 freigegeben, 2 nicht relevant.",
+            "format": "int32"
+          }
+        },
+        "description": "Zustand setzen."
+      },
       "RichtlinieDto": {
         "required": [
           "minLaenge",
@@ -40756,6 +42558,11 @@
           "aufgezeichnet": {
             "type": "boolean",
             "description": "Es gibt ein Replay."
+          },
+          "review": {
+            "type": "string",
+            "description": "After Action Review: keins, wip, rel, nr, gesichert (nur als PDF) oder gesperrt (anonymisiert, LO-15).",
+            "default": "keins"
           }
         },
         "description": "Beendeter Einsatz in der Statistik (LO-02)."
@@ -42562,6 +44369,9 @@
     },
     {
       "name": "Einsatz"
+    },
+    {
+      "name": "Review"
     },
     {
       "name": "Push"

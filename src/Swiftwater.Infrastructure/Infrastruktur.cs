@@ -6,6 +6,7 @@ using Swiftwater.Infrastructure.Datenbank;
 using Swiftwater.Infrastructure.EMail;
 using Swiftwater.Infrastructure.Mandanten;
 using Swiftwater.SharedKernel;
+using Swiftwater.SharedKernel.Druck;
 
 namespace Swiftwater.Infrastructure;
 
@@ -33,6 +34,8 @@ public static class Infrastruktur
         }
 
         services.AddSingleton<IGeheimnisschutz, Geheimnisschutz>();
+        services.AddSingleton<IDokumentSchreiber, Dokumente.PdfSchreiber>();
+        services.AddSingleton<ITexte, Dokumente.Texte>();
 
         services.AddScoped<MandantKontext>();
         services.AddScoped<IMandantKontext>(sp => sp.GetRequiredService<MandantKontext>());

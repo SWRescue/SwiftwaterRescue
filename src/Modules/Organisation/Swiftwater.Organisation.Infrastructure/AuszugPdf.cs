@@ -20,19 +20,10 @@ internal sealed class AuszugPdf : IAuszugPdf
     /// <summary>Zeichen je Zeile bei 9 pt auf A4 (Liberation Sans, vorsichtig geschätzt).</summary>
     private const int ZeichenJeZeile = 100;
 
-    private static readonly Lazy<byte[]> Schrift = new(() =>
-    {
-        using var s = typeof(AuszugPdf).Assembly.GetManifestResourceStream("Schriften.LiberationSans-Regular.ttf")
-            ?? throw new InvalidOperationException("Schrift Liberation Sans fehlt.");
-        using var ms = new MemoryStream();
-        s.CopyTo(ms);
-        return ms.ToArray();
-    });
-
     public byte[] Erstellen(PdfInhalt inhalt)
     {
         var builder = new PdfDocumentBuilder();
-        var normal = builder.AddTrueTypeFont(Schrift.Value);
+        var normal = builder.AddTrueTypeFont(Swiftwater.Infrastructure.Dokumente.Schrift.Daten);
         var seiten = new List<PdfPageBuilder>();
         PdfPageBuilder seite = null!;
         double y = 0;

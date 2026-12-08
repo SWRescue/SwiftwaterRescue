@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.SharedKernel;
+using Swiftwater.SharedKernel.Druck;
 
 namespace Swiftwater.Einsaetze.Application;
 
@@ -30,6 +31,23 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<EinsichtAbfrage, EinsichtDto>, EinsichtAbfrageHandler>();
         services.AddScoped<IHandler<EinsichtSpeichernBefehl, EinsichtDto>, EinsichtSpeichernHandler>();
         services.AddScoped<Anonymisierer>();
+        services.AddScoped<Reviewsiegel>();
+        services.AddScoped<IHandler<RevieweinrichtungAbfrage, RevieweinrichtungDto>, RevieweinrichtungAbfrageHandler>();
+        services.AddScoped<IHandler<RevieweinrichtungSpeichernBefehl, RevieweinrichtungDto>, RevieweinrichtungSpeichernHandler>();
+        services.AddScoped<IHandler<ReviewAbfrage, ReviewDto>, ReviewAbfrageHandler>();
+        services.AddScoped<IHandler<ReviewSpeichernBefehl, ReviewDto>, ReviewSpeichernHandler>();
+        services.AddScoped<IHandler<ReviewStatusBefehl, ReviewDto>, ReviewStatusHandler>();
+        services.AddScoped<ReviewbildHandler>();
+        services.AddScoped<IHandler<ReviewbildHinzufuegenBefehl, ReviewbildDto>>(sp => sp.GetRequiredService<ReviewbildHandler>());
+        services.AddScoped<IHandler<ReviewbildAendernBefehl, ReviewbildDto>>(sp => sp.GetRequiredService<ReviewbildHandler>());
+        services.AddScoped<IHandler<ReviewbildEntfernenBefehl, Erledigt>>(sp => sp.GetRequiredService<ReviewbildHandler>());
+        services.AddScoped<IHandler<ReviewbildAbfrage, Dokumentdatei>, ReviewbildAbfrageHandler>();
+        services.AddScoped<IHandler<ReviewDokumentAbfrage, Dokumentdatei>, ReviewDokumentAbfrageHandler>();
+        services.AddScoped<IHandler<ReviewsicherungAbfrage, Dokumentdatei>, ReviewsicherungAbfrageHandler>();
+        services.AddScoped<IHandler<MeinReviewAbfrage, ReviewDto>, MeinReviewAbfrageHandler>();
+        services.AddScoped<IHandler<MeinReviewbildAbfrage, Dokumentdatei>, MeinReviewbildAbfrageHandler>();
+        services.AddScoped<IHandler<MeinReviewDokumentAbfrage, Dokumentdatei>, MeinReviewDokumentAbfrageHandler>();
+        services.AddScoped<IHandler<MeineReviewsicherungAbfrage, Dokumentdatei>, MeineReviewsicherungAbfrageHandler>();
         services.AddScoped<IHandler<AnonymisierungAbfrage, AnonymisierungDto>, AnonymisierungAbfrageHandler>();
         services.AddScoped<IHandler<AnonymisierungSpeichernBefehl, AnonymisierungDto>, AnonymisierungSpeichernHandler>();
         services.AddScoped<IHandler<AnonymisierbareAbfrage, IReadOnlyList<AnonymisierbarerEinsatzDto>>, AnonymisierbareAbfrageHandler>();

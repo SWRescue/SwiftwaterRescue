@@ -119,7 +119,7 @@ public sealed class Anonymisierungskontext
 }
 
 /// <summary>Wendet Stufen der Anonymisierung auf beendete Einsätze an (LO-07 bis LO-09, LO-23).</summary>
-public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicherung, IEnumerable<IEinsatzAnonymisierung> module)
+public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicherung, Reviewsiegel siegel, IEnumerable<IEinsatzAnonymisierung> module)
 {
     public const string Manuell = "manuell";
     public const string Automatisch = "automatisch";
@@ -191,6 +191,17 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
 
             // Der Export liest ohne Nachverfolgung und leert dabei die Nachverfolgung: neu laden
             e = await dienst.Speicher.EinsatzAsync(einsatzId, ct) ?? throw new InvalidOperationException("Einsatz nach der Sicherung nicht gefunden.");
+        }
+
+        // LO-11: vor der ersten Stufe ausser «Aufzeichnung» ein freigegebenes Review als PDF sichern (nach dem Export,
+        // der die Nachverfolgung leert); scheitert das, wird nicht anonymisiert
+        if (stufe != Anonymisierungsstufen.Aufzeichnung)
+        {
+            var versiegelt = await siegel.SichernAsync(e, ct);
+            if (!versiegelt.IstErfolg)
+            {
+                return versiegelt.Fehler;
+            }
         }
 
         var angewendet = 0;
