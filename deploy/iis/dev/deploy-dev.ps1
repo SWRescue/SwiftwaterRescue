@@ -260,6 +260,17 @@ function Remove-Stand($name) {
   if ($offen) { Write-Warning "$name nur teilweise entfernt, übrig: $($offen -join ', ')" } else { Write-Host "   $name entfernt" }
 }
 
+# Fragt /api/health/bereit (mit Datenbank) ab. Gibt bei Erfolg nichts zurück, sonst die Fehlermeldung.
+function Test-Bereit($port) {
+  try {
+    $antwort = Invoke-WebRequest "http://localhost:$port/api/health/bereit" -UseBasicParsing -TimeoutSec 120
+    Write-Host "   /api/health/bereit (mit Datenbank): $($antwort.Content)"
+    return $null
+  } catch {
+    return $_.Exception.Message
+  }
+}
+
 function Deploy-Stand($name, $ref, $port) {
   Write-Host "=== $name ($ref) -> http://localhost:$port"
   # Vor dem Bauen, damit ein belegter Port nicht erst nach Minuten auffällt
@@ -305,11 +316,17 @@ function Deploy-Stand($name, $ref, $port) {
     Start-WebAppPool -Name $pool -ErrorAction SilentlyContinue
     if ((Get-WebsiteState -Name $pool).Value -ne 'Started') { Start-Website -Name $pool }
 
-    try {
-      $antwort = Invoke-WebRequest "http://localhost:$port/api/health/bereit" -UseBasicParsing -TimeoutSec 120
-      Write-Host "   /api/health/bereit (mit Datenbank): $($antwort.Content)"
-    } catch {
-      Write-Warning "   /api/health/bereit antwortet nicht: $($_.Exception.Message). Für Details stdoutLogEnabled in $ordner\web.config einschalten."
+    # Entsteht die Datenbank leer, scheitert der erste Start gelegentlich mit «Database ... already exists»
+    # (zwei Starts kurz nacheinander legen sie gleichzeitig an). Die Datenbank ist dann da: einmal neu starten.
+    $fehler = Test-Bereit $port
+    if ($fehler) {
+      Write-Host "   Fehlstart ($fehler), App-Pool $pool wird neu gestartet"
+      Restart-WebAppPool -Name $pool
+      Start-Sleep -Seconds 2
+      $fehler = Test-Bereit $port
+    }
+    if ($fehler) {
+      Write-Warning "   /api/health/bereit antwortet nicht: $fehler. Ursache im Ereignisprotokoll (Anwendung, «IIS AspNetCore Module V2») oder mit stdoutLogEnabled in $ordner\web.config."
     }
   } finally {
     git -C $repo worktree remove --force $tmp 2>$null
