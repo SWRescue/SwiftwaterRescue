@@ -11,6 +11,7 @@ public static class SicherheitModul
     public static IServiceCollection AddSicherheitModul(this IServiceCollection services)
     {
         services.AddSicherheitApplication();
+        services.AddScoped<Swiftwater.SharedKernel.IEinsatzAnonymisierung, SicherheitAnonymisierung>();
         services.AddMandantDbContext<SicherheitDbContext>();
         services.AddScoped<ISicherheitsSpeicher, SicherheitSpeicher>();
         return services;

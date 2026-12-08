@@ -1,6 +1,6 @@
 # Etappe 9: Auswertung und Datenschutz
 
-Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**. Die Etappe kommt in aufbauenden PRs: 9a Aufzeichnung und Replay, 9b Impressum, Lizenzen und Datenschutz, 9c Datenschutzauszug und Datenexport, 9d Statistik und «Meine Einsätze», danach Anonymisierung sowie AAR und Archiv. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0028](../adr/0028-aufzeichnung-replay.md), [ADR 0029](../adr/0029-rechtliches.md) [ADR 0030](../adr/0030-datenschutzauszug-export.md) und [ADR 0031](../adr/0031-statistik-meine-einsaetze.md).
+Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**. Die Etappe kommt in aufbauenden PRs: 9a Aufzeichnung und Replay, 9b Impressum, Lizenzen und Datenschutz, 9c Datenschutzauszug und Datenexport, 9d Statistik und «Meine Einsätze», 9e Anonymisierung, danach AAR und Archiv. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0028](../adr/0028-aufzeichnung-replay.md), [ADR 0029](../adr/0029-rechtliches.md), [ADR 0030](../adr/0030-datenschutzauszug-export.md) [ADR 0031](../adr/0031-statistik-meine-einsaetze.md) und [ADR 0032](../adr/0032-anonymisierung.md).
 
 ## Umfang
 
@@ -12,6 +12,7 @@ Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**.
 | 4 | Rechtliches | Seite «Impressum, Lizenzen & Datenschutz» ohne Anmeldung (`/rechtliches`, mit Organisation `/rechtliches/{mandant}`), Verwendungseinschränkungen, Bibliotheken, eingeschaltete Daten und Dienste der Module, Datenschutzerklärung; Verwaltung «Rechtliches» (Recht `legal`) mit Logo; Logo in der Kopfzeile der Verwaltung | RC-01 bis RC-06 | 9b umgesetzt (RC-04 ohne Anonymisierungsfristen, RC-06 ohne native App und öffentliche Ansicht) |
 | 5 | Auszug und Export | Verwaltung «Datenschutz»: Datenschutzauszug je Person als PDF oder ZIP (JSON, CSV, Standorte als GeoJSON, Profilbild, eigene Aufnahmen; Recht `dsar`), Datenexport der Organisation als ZIP mit optionalen Dateien oder Übersicht als PDF (Recht `dsar_org`), ohne Passwörter, Schlüssel und Token; Verlauf mit höchstens 200 Einträgen und Applikationslog | RC-07 bis RC-09 | 9c umgesetzt (AAR im Export folgt mit dem AAR) |
 | 6 | Statistik und Meine Einsätze | Verwaltung «Statistik» (Recht `stats`): Einsätze je Typ mit gemerktem Typfilter, Personen mit Einsatzzeit, Reaktionszeit, Strecke zu Fuss, Einrückoptionen, Monatsbalken und CSV; «Meine Einsätze» für alle Mitglieder mit eigener Statistik, Log und Replay; Verwaltung «Einsicht» (Recht `cfg_my`): aus, anonym oder vollständig und sichtbare Knöpfe | LO-02, LO-04 bis LO-06, LO-12 | 9d umgesetzt (LO-05/06 ohne Fahrten und Suchgebiet erreicht) |
+| 7 | Anonymisierung | Verwaltung «Anonymisierung» (Recht `anon`): Stufen Anzeige, Sprachaufnahmen, Replay, Protokoll, Freitexte, Teilnahmen, Fotos und Aufzeichnung, angeboten ja/nein, Fristen je Einsatztyp für Einsätze und Übungen mit Vorgaben, Sicherung je Typ; Einsätze filtern und mehrere oder einzeln anonymisieren, Anzeige aufheben; automatischer Lauf ohne Cron; Pseudonyme ohne Zuordnungstabelle in allen Modulen; Sicherung vor der ersten endgültigen Stufe; Fristen in der Datenschutzerklärung; «Meine Einsätze» ohne Stufen | LO-03, LO-07 bis LO-10, LO-16, LO-23, RC-04 | 9e umgesetzt (LO-11 und LO-15 folgen mit dem AAR) |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Ohne Suchgebiet**: Das Replay zeigt den PLS, nicht das Suchgebiet (siehe ADR 0028).
@@ -21,6 +22,8 @@ Ziel laut Konzept: **Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge**.
 - **Seite ohne Organisation**: `/rechtliches` bei der Anmeldung zeigt nur die allgemeinen Teile, weil die Organisation noch nicht feststeht.
 - **Auszug ohne Tabellenliste**: Zeilen gehören zur Person, wenn das Konto darin vorkommt oder sie auf eine solche Zeile verweisen (ADR 0030).
 - **PDF auf Deutsch** mit technischen Tabellen- und Spaltennamen.
+- **Sicherung** des Einsatzes ist ein ZIP wie der Datenexport, eingeschränkt auf den Einsatz; zugänglich wird sie mit dem Einsatzarchiv (9f).
+- **Automatischer Lauf** höchstens alle 10 Minuten je Organisation und 20 Stufen je Lauf (ADR 0032).
 - **Logo** wird bei den rechtlichen Angaben gespeichert (PNG, JPEG, WebP bis 300 KB) und später vom AAR mitbenutzt.
 
 - **Einsatzzeit** wird je Teilnahme summiert (`Sekunden`), weil ein Wiedereintritt die Annahmezeit überschreibt; ältere Teilnahmen rechnen mit Austritt minus Annahme.

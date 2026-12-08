@@ -146,6 +146,14 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('einsicht.titel')
             }}</a>
           }
+          @if (anonymisierung()) {
+            <a
+              routerLink="anonymisierung"
+              routerLinkActive="aktiv"
+              data-test="nav-anonymisierung"
+              >{{ t('anonymisierung.titel') }}</a
+            >
+          }
           @if (aufzeichnungen()) {
             <a
               routerLink="aufzeichnungen"
@@ -213,6 +221,7 @@ export class Organisation {
   protected readonly applog = this.kontext.darf('applog');
   protected readonly aufzeichnungen = this.kontext.darf('stats');
   protected readonly einsicht = this.kontext.darf('cfg_my');
+  protected readonly anonymisierung = this.kontext.darf('anon');
   protected readonly rechtliches = this.kontext.darf('legal');
   private readonly datenschutzAuszug = this.kontext.darf('dsar');
   private readonly datenschutzExport = this.kontext.darf('dsar_org');

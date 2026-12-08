@@ -11,6 +11,7 @@ public static class ChecklistenModul
     public static IServiceCollection AddChecklistenModul(this IServiceCollection services)
     {
         services.AddChecklistenApplication();
+        services.AddScoped<Swiftwater.SharedKernel.IEinsatzAnonymisierung, ChecklistenAnonymisierung>();
         services.AddMandantDbContext<ChecklistenDbContext>();
         services.AddScoped<IChecklistenSpeicher, ChecklistenSpeicher>();
         return services;

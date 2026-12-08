@@ -117,7 +117,7 @@ public sealed class AuswertungTests
     }
 
     [Fact]
-    public void Pseudonyme_ersetzen_Namen_ausser_dem_eigenen()
+    public void Pseudonyme_ersetzen_Namen_ausser_dem_eigenen_und_zaehlen_alle_Teilnehmenden()
     {
         var ich = Guid.NewGuid();
         var anna = Guid.NewGuid();
@@ -126,13 +126,13 @@ public sealed class AuswertungTests
         var p = new Pseudonyme(ich, [bea, ich, anna], namen, [(1, "Hans Fluss")]);
 
         Assert.Equal("Einsatzkraft 1", p.Person(bea));
-        Assert.Equal("Einsatzkraft 2", p.Person(anna));
+        Assert.Equal("Einsatzkraft 3", p.Person(anna));
         Assert.Equal(Guid.Empty, p.Konto(anna));
         Assert.Equal(ich, p.Konto(ich));
-        Assert.Equal("Einsatzkraft 2 sieht Rettling 1, Ich Selbst hilft", p.Text("Anna Muster sieht Hans Fluss, Ich Selbst hilft"));
+        Assert.Equal("Einsatzkraft 3 sieht Rettling 1, Ich Selbst hilft", p.Text("Anna Muster sieht Hans Fluss, Ich Selbst hilft"));
 
         var log = p.Log(new EinsatzlogDto(1, Alarm, anna, "Anna Muster", "entfernt", new Dictionary<string, string> { ["person"] = "Bea" }));
-        Assert.Equal("Einsatzkraft 2", log.Person);
+        Assert.Equal("Einsatzkraft 3", log.Person);
         Assert.Equal(Guid.Empty, log.KontoId);
         Assert.Equal("Einsatzkraft 1", log.Daten["person"]);
         var eigen = p.Log(new EinsatzlogDto(2, Alarm, ich, "Ich Selbst", "annahme", new Dictionary<string, string>()));

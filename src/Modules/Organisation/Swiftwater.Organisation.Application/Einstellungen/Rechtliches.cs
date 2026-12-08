@@ -14,7 +14,7 @@ public sealed record RechtlichesSpeichernBefehl(Guid Akteur, RechtlichesDto Date
 /// <summary>Seite «Impressum, Lizenzen &amp; Datenschutz» ohne Anmeldung (RC-01).</summary>
 public sealed record RechtlicheSeiteAbfrage;
 
-public sealed class RechtlichesHandler(IOrganisationSpeicher speicher, IEnumerable<IDatenquellen> quellen, IApplikationslog log, TimeProvider zeit)
+public sealed class RechtlichesHandler(IOrganisationSpeicher speicher, IEnumerable<IDatenquellen> quellen, IEnumerable<IAufbewahrungsfristen> fristen, IApplikationslog log, TimeProvider zeit)
     : IHandler<RechtlichesAbfrage, RechtlichesDto>,
       IHandler<RechtlichesSpeichernBefehl, RechtlichesDto>,
       IHandler<RechtlicheSeiteAbfrage, RechtlicheSeiteDto>
@@ -54,7 +54,13 @@ public sealed class RechtlichesHandler(IOrganisationSpeicher speicher, IEnumerab
             .OrderBy(q => Array.IndexOf(Reihenfolge, q.Bereich) is var i and >= 0 ? i : Reihenfolge.Length)
             .ThenBy(q => q.Name, StringComparer.CurrentCulture)
             .ToList();
-        return new RechtlicheSeiteDto(AlsDto(r), sortiert, r.Geaendert);
+        var aufbewahrung = new List<Aufbewahrungsfrist>();
+        foreach (var f in fristen)
+        {
+            aufbewahrung.AddRange(await f.FristenAsync(ct));
+        }
+
+        return new RechtlicheSeiteDto(AlsDto(r), sortiert, r.Geaendert, aufbewahrung);
     }
 
     private static RechtlichesDto AlsDto(RechtlicheAngaben r) =>

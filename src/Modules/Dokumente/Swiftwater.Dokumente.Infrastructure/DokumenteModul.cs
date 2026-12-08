@@ -14,6 +14,7 @@ public static class DokumenteModul
     {
         _ = konfiguration;
         services.AddDokumenteApplication();
+        services.AddScoped<Swiftwater.SharedKernel.IEinsatzAnonymisierung, FotoAnonymisierung>();
         services.AddMandantDbContext<DokumenteDbContext>();
         services.AddScoped<IDokumenteSpeicher, DokumenteSpeicher>();
         services.AddSingleton<ITextauszug, Textauszug>();

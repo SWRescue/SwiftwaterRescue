@@ -56,6 +56,18 @@ public sealed class EinsatzDienst(
     public async Task<IReadOnlyDictionary<Guid, string>> AlleNamenAsync(CancellationToken ct) =>
         (await mitglieder.ImMandantAsync(ct)).GroupBy(m => m.KontoId).ToDictionary(g => g.Key, g => g.First().Name);
 
+    /// <summary>Namen aller Mitglieder und Bezeichnungen der Pseudonyme des Einsatzes (LO-07).</summary>
+    public async Task<IReadOnlyDictionary<Guid, string>> NamenAsync(Guid einsatzId, IEnumerable<Teilnahme> teilnahmen, CancellationToken ct)
+    {
+        var namen = (await AlleNamenAsync(ct)).ToDictionary();
+        foreach (var (id, bezeichnung) in Anonymisierungskontext.Bezeichnungen(einsatzId, teilnahmen))
+        {
+            namen.TryAdd(id, bezeichnung);
+        }
+
+        return namen;
+    }
+
     public async Task<string> NameAsync(Guid kontoId, CancellationToken ct) =>
         (await mitglieder.ImMandantAsync(ct)).FirstOrDefault(m => m.KontoId == kontoId)?.Name ?? "?";
 

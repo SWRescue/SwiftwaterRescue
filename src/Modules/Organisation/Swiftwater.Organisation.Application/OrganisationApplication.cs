@@ -23,6 +23,7 @@ public static class OrganisationApplication
         services.AddScoped<IHandler<RechtlichesSpeichernBefehl, RechtlichesDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
         services.AddScoped<IHandler<RechtlicheSeiteAbfrage, RechtlicheSeiteDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
         services.AddScoped<DatenschutzHandler>();
+        services.AddScoped<IEinsatzsicherung, Einsatzsicherer>();
         services.AddScoped<IHandler<DatenschutzauszugBefehl, Exportdownload>>(sp => sp.GetRequiredService<DatenschutzHandler>());
         services.AddScoped<IHandler<DatenexportBefehl, Exportdownload>>(sp => sp.GetRequiredService<DatenschutzHandler>());
         services.AddScoped<IHandler<DatenschutzverlaufAbfrage, IReadOnlyList<DatenschutzauszugDto>>>(sp => sp.GetRequiredService<DatenschutzHandler>());

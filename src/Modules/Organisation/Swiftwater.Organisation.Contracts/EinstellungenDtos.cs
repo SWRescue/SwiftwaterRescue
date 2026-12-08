@@ -58,4 +58,5 @@ public sealed record RechtlichesDto(
 /// <param name="Angaben">Angaben der Organisation.</param>
 /// <param name="Quellen">Datenquellen und Dienste gemäss den aktuellen Einstellungen.</param>
 /// <param name="Geaendert">Letzte Änderung der Angaben.</param>
-public sealed record RechtlicheSeiteDto(RechtlichesDto Angaben, IReadOnlyList<Datenquelle> Quellen, DateTimeOffset? Geaendert);
+/// <param name="Fristen">Fristen der automatischen Anonymisierung je aktivem Einsatztyp (RC-04).</param>
+public sealed record RechtlicheSeiteDto(RechtlichesDto Angaben, IReadOnlyList<Datenquelle> Quellen, DateTimeOffset? Geaendert, IReadOnlyList<Aufbewahrungsfrist> Fristen);

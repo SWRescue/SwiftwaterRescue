@@ -697,6 +697,15 @@
       "aus": "Cette vue est désactivée dans l'organisation.",
       "art_ungueltig": "Type de consultation inconnu.",
       "knopf_ungueltig": "Bouton inconnu."
+    },
+    "anonymisierung": {
+      "keine_aufzeichnung": "L'intervention n'a pas d'enregistrement.",
+      "nicht_angeboten": "Cette étape n'est pas proposée.",
+      "stufe_ungueltig": "Étape inconnue.",
+      "einsatz_laeuft": "L'intervention est encore en cours.",
+      "anzahl": "Choisir entre 1 et 1000 interventions.",
+      "frist_ungueltig": "Délai non valable.",
+      "sicherung": "La sauvegarde a échoué ; rien n'a été anonymisé."
     }
   },
   "recht": {
@@ -1323,7 +1332,9 @@
     "konzept_geladen": "Concept d’intervention «{{ name }}» chargé ({{ anzahl }} éléments)",
     "konzept_entfernt": "Concept d’intervention «{{ name }}» retiré ({{ anzahl }} objets)",
     "konzept_vorschlag": "Concept d’intervention «{{ name }}» proposé",
-    "aufzeichnung": "Enregistrement {{ aktion }}"
+    "aufzeichnung": "Enregistrement {{ aktion }}",
+    "anonymisiert": "Anonymisé : {{ stufe }} ({{ wie }})",
+    "anonymisierung_aufgehoben": "Affichage anonyme annulé"
   },
   "lage": {
     "menue": "Menu",
@@ -2411,7 +2422,15 @@
     "logo": "Logo",
     "logo_entfernen": "Supprimer le logo",
     "logo_hinweis": "PNG, JPEG ou WebP jusqu'à 300 Ko ; affiché sur fond clair.",
-    "logo_zu_gross": "Le logo dépasse 300 Ko."
+    "logo_zu_gross": "Le logo dépasse 300 Ko.",
+    "fristen": "Conservation des données des interventions",
+    "fristen_hinweis": "Les données personnelles des interventions terminées sont anonymisées automatiquement après ces délais :",
+    "frist_typ": "Type d'intervention",
+    "frist_stufe": "Étape",
+    "frist_einsatz": "Interventions",
+    "frist_uebung": "Exercices",
+    "frist_nie": "jamais automatiquement",
+    "frist_tage": "après {{ n }} jours"
   },
   "datenschutz": {
     "titel": "Protection des données",
@@ -2495,5 +2514,53 @@
     "knopf_aar_word": "After Action Review en Word",
     "knopf_aar_pdf": "After Action Review en PDF",
     "hinweis_review": "Les boutons de l'After Action Review prennent effet dès qu'il existe des reviews."
+  },
+  "anonymisierung": {
+    "titel": "Anonymisation",
+    "hinweis": "Anonymiser par étapes les données personnelles des interventions terminées, manuellement ou automatiquement après des délais. Chaque étape sauf l'affichage est définitive.",
+    "reiter_einsaetze": "Interventions",
+    "reiter_einstellung": "Étapes et délais",
+    "fehler_einsaetze": "Cela n'a pas fonctionné pour ces interventions ; elles restent inchangées dans l'étape concernée :",
+    "fristen_hinweis": "Délais en jours après la fin de l'intervention. Un champ vide signifie : jamais automatiquement. Les étapes non proposées ne peuvent être appliquées ni manuellement ni automatiquement.",
+    "stufe_anzeige": "Affichage",
+    "stufe_sprache": "Enregistrements vocaux",
+    "stufe_replay": "Replay",
+    "stufe_protokoll": "Journal",
+    "stufe_freitexte": "Textes libres",
+    "stufe_teilnahmen": "Participations",
+    "stufe_fotos": "Photos",
+    "stufe_aufzeichnung": "Enregistrement",
+    "stufe_anzeige_text": "Remplacer les noms dans le journal, le replay et «Mes interventions» par des pseudonymes. Peut être annulé.",
+    "stufe_sprache_text": "Supprimer les enregistrements vocaux et les annonces radio.",
+    "stufe_replay_text": "Passer les traces de déplacement aux pseudonymes ; supprimer les traces des personnes sans participation et les dernières positions.",
+    "stufe_protokoll_text": "Remplacer les noms dans le journal, les messages, la radio, les marquages, les check-lists et les photos par des pseudonymes.",
+    "stufe_freitexte_text": "Retirer les textes libres (messages, remarques, transcriptions) et supprimer les indications sur les victimes et les externes.",
+    "stufe_teilnahmen_text": "Détacher les participations des comptes ; l'intervention ne compte alors plus dans la statistique personnelle.",
+    "stufe_fotos_text": "Supprimer les photos de l'intervention.",
+    "stufe_aufzeichnung_text": "Supprimer entièrement l'enregistrement (replay).",
+    "endgueltig": "Définitif",
+    "typ": "Type d'intervention",
+    "frist_einsatz": "Interventions (jours)",
+    "frist_uebung": "Exercices (jours)",
+    "nie": "jamais",
+    "vorgabe": "Reprendre la valeur par défaut (interventions {{ einsatz }}, exercices {{ uebung }} jours)",
+    "sicherung": "Sauvegarde avant l'anonymisation",
+    "sicherung_hinweis": "Avant la première étape définitive, l'intervention est entièrement sauvegardée (toutes les données avec noms, positions et fichiers). Si la sauvegarde échoue, rien n'est anonymisé. La sauvegarde ne fait pas partie de l'export de données de l'organisation. S'applique par type d'intervention.",
+    "stufen": "Étapes à appliquer",
+    "bestaetigen": "J'ai compris que les étapes définitives ne peuvent pas être annulées.",
+    "anwenden": "Appliquer à {{ n }} interventions",
+    "aufheben": "Annuler l'affichage",
+    "alle": "Tout sélectionner",
+    "alarmzeit": "Alarme",
+    "einsatz": "Intervention",
+    "stand": "État",
+    "uebung": "Exercice",
+    "erledigt_anzahl": "{{ n }} sur {{ von }} étapes",
+    "keine": "Aucune intervention terminée pendant la période choisie.",
+    "erst_bestaetigen": "Sélectionner et confirmer d'abord les étapes définitives ci-dessus.",
+    "angewendet": "{{ n }} étapes appliquées.",
+    "aufgehoben": "Affichage annulé.",
+    "wie_manuell": "manuellement",
+    "wie_automatisch": "automatiquement"
   }
 }

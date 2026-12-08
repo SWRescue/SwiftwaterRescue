@@ -25,6 +25,19 @@ public sealed class OrganisationDbContext(DbContextOptions<OrganisationDbContext
     public DbSet<RechtlicheAngaben> Rechtliches => Set<RechtlicheAngaben>();
 
     public DbSet<Datenschutzauszug> Datenschutzauszuege => Set<Datenschutzauszug>();
+
+    public DbSet<Einsatzsicherung> Einsatzsicherungen => Set<Einsatzsicherung>();
+}
+
+internal sealed class EinsatzsicherungKonfiguration : IEntityTypeConfiguration<Einsatzsicherung>
+{
+    public void Configure(EntityTypeBuilder<Einsatzsicherung> builder)
+    {
+        builder.ToTable("Einsatzsicherungen");
+        builder.HasKey(s => s.Id);
+        builder.Property(s => s.Id).ValueGeneratedNever();
+        builder.HasIndex(s => s.EinsatzId);
+    }
 }
 
 internal sealed class EinsatzgruppeKonfiguration : IEntityTypeConfiguration<Einsatzgruppe>

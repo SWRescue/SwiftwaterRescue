@@ -23,6 +23,33 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Anonymisierungseinstellung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("LetzterLauf")
+                        .HasColumnType("datetimeoffset");
+
+                    b.PrimitiveCollection<string>("OhneSicherung")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StufenJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Anonymisierungseinstellungen", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Aufzeichnungsabschnitt", b =>
                 {
                     b.Property<Guid>("Id")
@@ -60,6 +87,10 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
 
                     b.Property<bool>("AlleAufgeboten")
                         .HasColumnType("bit");
+
+                    b.PrimitiveCollection<string>("Anonymisiert")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("Aufgezeichnet")
                         .HasColumnType("bit");

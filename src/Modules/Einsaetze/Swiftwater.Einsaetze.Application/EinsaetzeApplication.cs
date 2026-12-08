@@ -29,6 +29,14 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<MeinReplayAbfrage, ReplayDto>, MeinReplayAbfrageHandler>();
         services.AddScoped<IHandler<EinsichtAbfrage, EinsichtDto>, EinsichtAbfrageHandler>();
         services.AddScoped<IHandler<EinsichtSpeichernBefehl, EinsichtDto>, EinsichtSpeichernHandler>();
+        services.AddScoped<Anonymisierer>();
+        services.AddScoped<IHandler<AnonymisierungAbfrage, AnonymisierungDto>, AnonymisierungAbfrageHandler>();
+        services.AddScoped<IHandler<AnonymisierungSpeichernBefehl, AnonymisierungDto>, AnonymisierungSpeichernHandler>();
+        services.AddScoped<IHandler<AnonymisierbareAbfrage, IReadOnlyList<AnonymisierbarerEinsatzDto>>, AnonymisierbareAbfrageHandler>();
+        services.AddScoped<IHandler<AnonymisierenBefehl, AnonymisierungsergebnisDto>, AnonymisierenHandler>();
+        services.AddScoped<IHandler<AnzeigeAufhebenBefehl, AnonymisierungsergebnisDto>, AnzeigeAufhebenHandler>();
+        services.AddScoped<IFaelligkeit, Anonymisierungslauf>();
+        services.AddScoped<IAufbewahrungsfristen, Aufbewahrungsfristen>();
         services.AddScoped<IHandler<AufzeichnungLoeschenBefehl, Erledigt>, AufzeichnungLoeschenHandler>();
         services.AddScoped<IHandler<EinsaetzeAbfrage, IReadOnlyList<EinsatzKurzDto>>, EinsaetzeAbfrageHandler>();
         services.AddScoped<IHandler<AufgebotOptionenAbfrage, AufgebotOptionenDto>, AufgebotOptionenAbfrageHandler>();

@@ -697,6 +697,15 @@
       "aus": "This view is switched off in the organisation.",
       "art_ungueltig": "Unknown type of access.",
       "knopf_ungueltig": "Unknown button."
+    },
+    "anonymisierung": {
+      "keine_aufzeichnung": "The incident has no recording.",
+      "nicht_angeboten": "This stage is not offered.",
+      "stufe_ungueltig": "Unknown stage.",
+      "einsatz_laeuft": "The incident is still running.",
+      "anzahl": "Select between 1 and 1000 incidents.",
+      "frist_ungueltig": "Invalid period.",
+      "sicherung": "The backup failed; nothing was anonymised."
     }
   },
   "recht": {
@@ -1323,7 +1332,9 @@
     "konzept_geladen": "Incident concept «{{ name }}» loaded ({{ anzahl }} elements)",
     "konzept_entfernt": "Incident concept «{{ name }}» removed ({{ anzahl }} objects)",
     "konzept_vorschlag": "Incident concept «{{ name }}» suggested",
-    "aufzeichnung": "Recording {{ aktion }}"
+    "aufzeichnung": "Recording {{ aktion }}",
+    "anonymisiert": "Anonymised: {{ stufe }} ({{ wie }})",
+    "anonymisierung_aufgehoben": "Anonymous display undone"
   },
   "lage": {
     "menue": "Menu",
@@ -2411,7 +2422,15 @@
     "logo": "Logo",
     "logo_entfernen": "Remove logo",
     "logo_hinweis": "PNG, JPEG or WebP up to 300 KB; shown on a light background.",
-    "logo_zu_gross": "The logo is larger than 300 KB."
+    "logo_zu_gross": "The logo is larger than 300 KB.",
+    "fristen": "Retention of incident data",
+    "fristen_hinweis": "Personal data of completed incidents is anonymised automatically after these periods:",
+    "frist_typ": "Incident type",
+    "frist_stufe": "Stage",
+    "frist_einsatz": "Incidents",
+    "frist_uebung": "Exercises",
+    "frist_nie": "never automatically",
+    "frist_tage": "after {{ n }} days"
   },
   "datenschutz": {
     "titel": "Data protection",
@@ -2495,5 +2514,53 @@
     "knopf_aar_word": "After action review as Word",
     "knopf_aar_pdf": "After action review as PDF",
     "hinweis_review": "The after action review buttons take effect once reviews exist."
+  },
+  "anonymisierung": {
+    "titel": "Anonymisation",
+    "hinweis": "Anonymise personal data of completed incidents in stages, manually or automatically after retention periods. Every stage except the display is final.",
+    "reiter_einsaetze": "Incidents",
+    "reiter_einstellung": "Stages and periods",
+    "fehler_einsaetze": "It did not work for these incidents; they remain unchanged in the affected stage:",
+    "fristen_hinweis": "Periods in days after the end of the incident. An empty field means: never automatically. Stages that are not offered can be applied neither manually nor automatically.",
+    "stufe_anzeige": "Display",
+    "stufe_sprache": "Voice recordings",
+    "stufe_replay": "Replay",
+    "stufe_protokoll": "Log",
+    "stufe_freitexte": "Free texts",
+    "stufe_teilnahmen": "Participations",
+    "stufe_fotos": "Photos",
+    "stufe_aufzeichnung": "Recording",
+    "stufe_anzeige_text": "Replace names in the log, replay and «My incidents» with pseudonyms. Can be undone.",
+    "stufe_sprache_text": "Delete voice recordings and announcements of the radio.",
+    "stufe_replay_text": "Switch movement tracks to pseudonyms; delete tracks of persons without participation and last positions.",
+    "stufe_protokoll_text": "Replace names in the log, messages, radio, markers, checklists and photos with pseudonyms.",
+    "stufe_freitexte_text": "Remove free texts (messages, remarks, transcripts) and delete details of casualties and externals.",
+    "stufe_teilnahmen_text": "Detach participations from the accounts; the incident then no longer counts in personal statistics.",
+    "stufe_fotos_text": "Delete the photos of the incident.",
+    "stufe_aufzeichnung_text": "Delete the recording (replay) completely.",
+    "endgueltig": "Final",
+    "typ": "Incident type",
+    "frist_einsatz": "Incidents (days)",
+    "frist_uebung": "Exercises (days)",
+    "nie": "never",
+    "vorgabe": "Use default (incidents {{ einsatz }}, exercises {{ uebung }} days)",
+    "sicherung": "Backup before anonymising",
+    "sicherung_hinweis": "Before the first final stage, the incident is backed up completely (all data with names, positions and files). If the backup fails, nothing is anonymised. The backup is not part of the organisation data export. Applies per incident type.",
+    "stufen": "Stages to apply",
+    "bestaetigen": "I understand that final stages cannot be undone.",
+    "anwenden": "Apply to {{ n }} incidents",
+    "aufheben": "Undo display",
+    "alle": "Select all",
+    "alarmzeit": "Alarm",
+    "einsatz": "Incident",
+    "stand": "Status",
+    "uebung": "Exercise",
+    "erledigt_anzahl": "{{ n }} of {{ von }} stages",
+    "keine": "No completed incidents in the selected period.",
+    "erst_bestaetigen": "Select and confirm final stages above first.",
+    "angewendet": "{{ n }} stages applied.",
+    "aufgehoben": "Display undone.",
+    "wie_manuell": "manually",
+    "wie_automatisch": "automatically"
   }
 }

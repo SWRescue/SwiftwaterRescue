@@ -234,13 +234,33 @@ public sealed class Pseudonyme
     private readonly Guid _ich;
     private readonly Dictionary<Guid, string> _personen = [];
     private readonly List<(string Name, string Ersatz)> _ersetzen = [];
+    private int _nummer;
 
-    public Pseudonyme(Guid ich, IEnumerable<Guid> reihenfolge, IReadOnlyDictionary<Guid, string> namen, IEnumerable<(int Nummer, string? Name)> rettlinge)
+    /// <param name="ich">Die eigene Person; <see cref="Guid.Empty"/> für die Verwaltung (Stufe «Anzeige»).</param>
+    /// <param name="reihenfolge">Teilnehmende nach erstem Eintritt; die Nummern stimmen mit den Pseudonymen der Anonymisierung überein.</param>
+    /// <param name="namen">Namen der Mitglieder und Bezeichnungen der Pseudonyme.</param>
+    /// <param name="rettlinge">Rettlinge.</param>
+    /// <param name="fest">Feste Bezeichnungen (Pseudonyme bereits anonymisierter Einsätze).</param>
+    public Pseudonyme(
+        Guid ich,
+        IEnumerable<Guid> reihenfolge,
+        IReadOnlyDictionary<Guid, string> namen,
+        IEnumerable<(int Nummer, string? Name)> rettlinge,
+        IEnumerable<KeyValuePair<Guid, string>>? fest = null)
     {
         _ich = ich;
-        foreach (var id in reihenfolge.Distinct().Where(id => id != ich))
+        foreach (var (id, bezeichnung) in fest ?? [])
         {
-            _personen[id] = $"Einsatzkraft {_personen.Count + 1}";
+            _personen[id] = bezeichnung;
+        }
+
+        foreach (var id in reihenfolge.Distinct())
+        {
+            _nummer++;
+            if (id != ich)
+            {
+                _personen.TryAdd(id, $"Einsatzkraft {_nummer}");
+            }
         }
 
         foreach (var (id, name) in namen)
@@ -267,7 +287,7 @@ public sealed class Pseudonyme
     {
         if (!_personen.TryGetValue(id, out var p))
         {
-            p = $"Einsatzkraft {_personen.Count + 1}";
+            p = $"Einsatzkraft {++_nummer}";
             _personen[id] = p;
         }
 
@@ -276,6 +296,20 @@ public sealed class Pseudonyme
 
     /// <summary>Kennung für die Anzeige: die eigene bleibt, andere werden leer.</summary>
     public Guid Konto(Guid id) => id == _ich ? id : Guid.Empty;
+
+    /// <summary>Pseudonyme eines Einsatzes mit den Namen der Organisation, für die eigene Person oder die Verwaltung.</summary>
+    internal static async Task<Pseudonyme> FuerAsync(EinsatzDienst dienst, Guid ich, Guid einsatzId, CancellationToken ct)
+    {
+        var teilnahmen = await dienst.Speicher.TeilnahmenAsync([einsatzId], ct);
+        var namen = await dienst.NamenAsync(einsatzId, teilnahmen, ct);
+        var rettlinge = await dienst.Speicher.RettlingeAsync(einsatzId, ct);
+        return new Pseudonyme(
+            ich,
+            Anonymisierungskontext.Reihenfolge(teilnahmen),
+            namen,
+            rettlinge.Select(r => (r.Nummer, r.Name)),
+            Anonymisierungskontext.Bezeichnungen(einsatzId, teilnahmen));
+    }
 
     public string Text(string text)
     {
@@ -363,7 +397,9 @@ public sealed class PersonenstatistikAbfrageHandler(EinsatzDienst dienst) : IHan
 
         var einsaetze = (await dienst.Speicher.BeendeteAsync(anfrage.Filter.Von, anfrage.Filter.Bis, ct)).Where(anfrage.Filter.Passt).ToList();
         var ids = einsaetze.Select(e => e.Id).ToList();
-        var teilnahmen = await dienst.Speicher.TeilnahmenAsync(ids, ct);
+        // LO-07: Teilnahmen, die vom Konto gelöst sind, zählen nicht mehr für eine Person
+        var geloest = einsaetze.Where(e => e.IstAnonymisiert(Anonymisierungsstufen.Teilnahmen)).Select(e => e.Id).ToHashSet();
+        var teilnahmen = (await dienst.Speicher.TeilnahmenAsync(ids, ct)).Where(t => !geloest.Contains(t.EinsatzId)).ToList();
         var wege = Statistik.Wege(await dienst.Speicher.PersonenspurenAsync(ids, null, ct));
         var namen = await dienst.AlleNamenAsync(ct);
         var optionen = Auswertungshilfe.Optionen(await dienst.KonfigurationAsync(ct));
@@ -466,15 +502,13 @@ internal static class MeinZugriff
             return EinsatzDienst.NichtGefunden;
         }
 
-        if (einsicht.Art == Einsichtsart.Vollstaendig)
+        // LO-16: Nach jeder Stufe ausser «Aufzeichnung» ist der Einsatz für Einsatzkräfte anonym
+        if (einsicht.Art == Einsichtsart.Vollstaendig && !e.FuerEinsatzkraefteAnonym)
         {
             return (e, null);
         }
 
-        var namen = await dienst.AlleNamenAsync(ct);
-        var rettlinge = await dienst.Speicher.RettlingeAsync(einsatzId, ct);
-        var reihenfolge = teilnahmen.OrderBy(t => t.ErstAngenommen ?? t.Angenommen).Select(t => t.KontoId);
-        return (e, new Pseudonyme(akteur, reihenfolge, namen, rettlinge.Select(r => (r.Nummer, r.Name))));
+        return (e, await Pseudonyme.FuerAsync(dienst, akteur, einsatzId, ct));
     }
 }
 
@@ -491,7 +525,7 @@ public sealed class MeinLogAbfrageHandler(EinsatzDienst dienst) : IHandler<MeinL
             return zugriff.Fehler;
         }
 
-        var namen = await dienst.AlleNamenAsync(ct);
+        var namen = await dienst.NamenAsync(anfrage.EinsatzId, await dienst.Speicher.TeilnahmenAsync([anfrage.EinsatzId], ct), ct);
         var log = (await dienst.Speicher.LogAsync(anfrage.EinsatzId, ct)).OrderBy(l => l.Id)
             .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? namen.GetValueOrDefault(id, "?") : null, l.Art, EinsatzDienst.Daten(l.Daten)));
         return zugriff.Wert.Anonym is { } p ? log.Select(p.Log).ToList() : log.ToList();

@@ -56,6 +56,22 @@ public sealed class Nachricht : Entity<Guid>, IMandantGebunden
         nachricht._empfaenger.AddRange(empfaenger.Distinct());
         return nachricht;
     }
+
+    /// <summary>Konten durch Pseudonyme und Namen im Text ersetzen (Stufe «Einsatzprotokoll pseudonymisieren»).</summary>
+    public void Anonymisieren(Func<Guid, Guid> pseudonym, Func<string, string> text)
+    {
+        ArgumentNullException.ThrowIfNull(pseudonym);
+        ArgumentNullException.ThrowIfNull(text);
+        KontoId = pseudonym(KontoId);
+        var empfaenger = _empfaenger.Select(pseudonym).Distinct().ToList();
+        _empfaenger.Clear();
+        _empfaenger.AddRange(empfaenger);
+        var neu = text(Text);
+        Text = neu.Length > TextMaxLaenge ? neu[..TextMaxLaenge] : neu;
+    }
+
+    /// <summary>Text entfernen (Stufe «Personenangaben und Freitexte entfernen»).</summary>
+    public void TextEntfernen(string ersatz) => Text = ersatz;
 }
 
 /// <summary>Bis wann eine Person die Nachrichten eines Einsatzes gelesen hat (NA-04).</summary>
@@ -90,4 +106,7 @@ public sealed class Lesestand : Entity<Guid>, IMandantGebunden
             GelesenBis = bis;
         }
     }
+
+    /// <summary>Konto durch Pseudonym ersetzen.</summary>
+    public void KontoErsetzen(Guid pseudonym) => KontoId = pseudonym;
 }

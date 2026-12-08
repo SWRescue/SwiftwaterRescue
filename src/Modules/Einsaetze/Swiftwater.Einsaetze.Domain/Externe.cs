@@ -85,6 +85,13 @@ public sealed class Externe : Entity<Guid>, IMandantGebunden
     }
 
     public void Entfernen() => Entfernt = true;
+
+    /// <summary>Name durch eine Bezeichnung ersetzen, Beschreibung entfernen (Stufe «Personenangaben und Freitexte entfernen»).</summary>
+    public void Anonymisieren(string bezeichnung)
+    {
+        Name = bezeichnung;
+        Beschreibung = null;
+    }
 }
 
 /// <summary>Angaben zu einer externen Einsatzkraft.</summary>

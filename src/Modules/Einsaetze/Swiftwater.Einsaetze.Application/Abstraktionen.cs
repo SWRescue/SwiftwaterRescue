@@ -55,6 +55,17 @@ public interface IEinsatzSpeicher
 
     void Hinzufuegen(Einsichtseinstellung einstellung);
 
+    /// <summary>Einstellung der Anonymisierung oder <c>null</c> (LO-07).</summary>
+    Task<Anonymisierungseinstellung?> AnonymisierungAsync(CancellationToken ct);
+
+    void Hinzufuegen(Anonymisierungseinstellung einstellung);
+
+    /// <summary>Lesestände eines Einsatzes (zum Anonymisieren).</summary>
+    Task<IReadOnlyList<Lesestand>> LesestaendeAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Spur einer Person auf ein Pseudonym umschreiben oder, ohne <paramref name="neu"/>, löschen (Stufe «Replay»).</summary>
+    Task PersonenspurErsetzenAsync(Guid einsatzId, string alt, string? neu, CancellationToken ct);
+
     /// <summary>Löscht Spurpunkte und Zeiträume sofort (AR-05).</summary>
     Task AufzeichnungLoeschenAsync(Guid einsatzId, CancellationToken ct);
 
