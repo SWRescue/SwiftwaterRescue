@@ -39,9 +39,10 @@ interface Start {
 export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
 
 /** Einsätze der Organisation (EI-01, EI-11), Einsatz starten mit Aufgebot (EI-02, EI-04) und Testalarm (EI-42). */
+import { Uebungsplan } from '../planungen/uebungsplan';
 @Component({
   selector: 'sw-einsaetze',
-  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung, Uebungsplan],
   template: `
     <section *transloco="let t">
       <div class="knoepfe">
@@ -57,6 +58,7 @@ export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
           t(m.text)
         }}</sw-meldung>
       }
+      <sw-uebungsplan />
       @if (einsaetze.error()) {
         <sw-meldung>{{ t(fehler(einsaetze.error())) }}</sw-meldung>
       }

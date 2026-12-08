@@ -14,6 +14,7 @@ public static class EinsaetzeApplication
         services.AddScoped<IEinsatzZugriff, EinsatzZugriff>();
         services.AddScoped<ITeilnahmeVerlauf, TeilnahmeVerlauf>();
         services.AddScoped<ISystemstart, Systemstarter>();
+        services.AddScoped<IPlanungsstart, Planungsstarter>();
         services.AddScoped<IGeraeteversand, Geraeteversand>();
         services.AddScoped<IHandler<EinsaetzeAbfrage, IReadOnlyList<EinsatzKurzDto>>, EinsaetzeAbfrageHandler>();
         services.AddScoped<IHandler<AufgebotOptionenAbfrage, AufgebotOptionenDto>, AufgebotOptionenAbfrageHandler>();

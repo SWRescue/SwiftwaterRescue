@@ -93,7 +93,7 @@ Regeln:
 | EI-30 | Einsatz | 4 | umgesetzt | Einrückoptionen und Spezialrollen gelten je für eine Kategorie. Sekundäreinsätze haben eigene (angelegt: … | Server lehnt Einrückoptionen und Rollen anderer Kategorien ab |
 | EI-31 | Einsatz | 4 | offen | Sekundäreinsätze lassen sich planen wie vorbereitete Übungen (Typ mit «Planung erlaubt»), mit Einsatzplan … | Planungen mit Etappe 8 (Übungen) |
 | EI-32 | Einsatz | 4 | umgesetzt | Dritte Kategorie «Freies Ereignis» (z. B. Veranstaltung, Bereitschaft): Alarmstufe frei wählbar wie bei … | Freie Ereignisse mit Alarmstufe und Bezug; Planung mit Etappe 8 |
-| EI-33 | Einsatz | 4 | offen | Die Verwaltung nennt vorbereitete Übungen und geplante Einsätze gemeinsam «Planungen» (Kategorie und … | Planungen mit Etappe 8 (Übungen) |
+| EI-33 | Einsatz | 4 | offen | Die Verwaltung nennt vorbereitete Übungen und geplante Einsätze gemeinsam «Planungen» (Kategorie und … | teilweise: Modul `Planungen` für Typen mit «Planungen erlaubt»; geplante Einsätze (Sekundär) offen |
 | EI-34 | Einsatz | 4 | umgesetzt | Mehrere Einsätze können parallel laufen; ein weiterer Einsatz (bzw. eine Planung) lässt sich auch starten, … | |
 | EI-35 | Einsatz | 4 | offen | Laufen mehrere Einsätze, wählt man im Menü (Karte «Laufende Einsätze») den angezeigten; die Wahl bleibt … | Web: Liste der Einsätze, Alarm zu anderem Einsatz als Banner; Auswahl in der Einsatz-App mit Etappe 5 |
 | EI-36 | Einsatz | 4 | umgesetzt | Man nimmt höchstens an einem Einsatz gleichzeitig teil: Wer einen anderen annimmt, verlässt nach Rückfrage … | Wechsel mit Bestätigung und Log; Standort geht an den Einsatz mit Teilnahme |
@@ -232,15 +232,15 @@ Regeln:
 | OE-03 | Oeffentlich | 10 | offen | Standardmässig anonym (Spezialrolle bzw. Einrückoption statt Namen) |  |
 | OE-04 | Oeffentlich | 10 | offen | Fenster «Ansicht», Zentrieren/Folgen und Auto-Übersicht wie in der Einsatz-App |  |
 | OE-05 | Oeffentlich | 10 | offen | Nach dem Einsatzende zeigt der Link nur «beendet»; bei vorbereiteten Übungen vor dem Start eine Warteseite |  |
-| UE-01 | Vorbereitung | 8 | offen | Übungen in der Verwaltung vorbereiten: Titel, Aufgebotsmeldung, Übungsleitung, aufgebotene Personen, … |  |
-| UE-02 | Vorbereitung | 8 | offen | Elemente: PLS, neuer Rettling, Sichtung, neue externe Einsatzkraft, Entfernen einer externen Einsatzkraft; … |  |
-| UE-03 | Vorbereitung | 8 | offen | Freigabe von Hand oder automatisch nach Minuten ab Start; erst dann sichtbar; Meldung geht als Nachricht … |  |
-| UE-04 | Vorbereitung | 8 | offen | Die Übungsleitung hat die Rechte der Einsatzleitung, wird nicht alarmiert und kann zusätzlich teilnehmen |  |
-| UE-05 | Vorbereitung | 8 | offen | Nur Aufgebotene (Einsatzgruppen und Einzelpersonen) werden alarmiert; teilnehmen dürfen alle gemäss EI-17 |  |
-| UE-06 | Vorbereitung | 8 | offen | Gestartete Übungen sind gesperrt, können kopiert und nach dem Ende zurückgesetzt werden; alle … |  |
-| UE-07 | Vorbereitung | 8 | offen | Übungsplan: Vorbereitete Übungen können mit Beginn, optionalem Ende, Ort und Angaben im Übungsplan … |  |
-| UE-08 | Vorbereitung | 8 | offen | Anmeldung zu geplanten Übungen: je Übung ein-/ausschaltbar, für alle oder nur für Mitglieder gewählter … |  |
-| UE-09 | Vorbereitung | 8 | offen | Optional werden beim Start die Angemeldeten alarmiert (zusätzlich zum Aufgebot, ohne Auswahl nur sie); … |  |
+| UE-01 | Vorbereitung | 8 | umgesetzt | Übungen in der Verwaltung vorbereiten: Titel, Aufgebotsmeldung, Übungsleitung, aufgebotene Personen, … | Verwaltung «Übungen» (Recht `ex_plan`), Modul `Planungen` |
+| UE-02 | Vorbereitung | 8 | offen | Elemente: PLS, neuer Rettling, Sichtung, neue externe Einsatzkraft, Entfernen einer externen Einsatzkraft; … | nächster PR (Übungselemente) |
+| UE-03 | Vorbereitung | 8 | offen | Freigabe von Hand oder automatisch nach Minuten ab Start; erst dann sichtbar; Meldung geht als Nachricht … | nächster PR (Übungselemente) |
+| UE-04 | Vorbereitung | 8 | umgesetzt | Die Übungsleitung hat die Rechte der Einsatzleitung, wird nicht alarmiert und kann zusätzlich teilnehmen | Start auf der Karte «Übungsplan»; Leitung ohne Teilnahme, kein Alarm |
+| UE-05 | Vorbereitung | 8 | umgesetzt | Nur Aufgebotene (Einsatzgruppen und Einzelpersonen) werden alarmiert; teilnehmen dürfen alle gemäss EI-17 | Alarm nur an Aufgebotene; Sichtbarkeit gemäss Typ |
+| UE-06 | Vorbereitung | 8 | umgesetzt | Gestartete Übungen sind gesperrt, können kopiert und nach dem Ende zurückgesetzt werden; alle … | Sperre, Kopie, Zurücksetzen nach dem Ende (Anmeldungen werden gelöscht) |
+| UE-07 | Vorbereitung | 8 | umgesetzt | Übungsplan: Vorbereitete Übungen können mit Beginn, optionalem Ende, Ort und Angaben im Übungsplan … | Karte «Übungsplan» in Übersicht und Einsätzen; Kalender folgt |
+| UE-08 | Vorbereitung | 8 | umgesetzt | Anmeldung zu geplanten Übungen: je Übung ein-/ausschaltbar, für alle oder nur für Mitglieder gewählter … | Anmeldung mit Bemerkung, Gruppen, Anmeldeschluss; Namen nur für Übungsleitung und `ex_plan` |
+| UE-09 | Vorbereitung | 8 | umgesetzt | Optional werden beim Start die Angemeldeten alarmiert (zusätzlich zum Aufgebot, ohne Auswahl nur sie); … | Zusagen zum Aufgebot; mit «alle» nur die Angemeldeten |
 | PW-01 | Kommunikation | 7 | offen | Installierbar als App (Manifest, Service Worker, Symbole für alle Systeme) |  |
 | PW-02 | Kommunikation | 7 | offen | Web-Push für Alarme, Nachrichten an einen selbst und das Einsatzende, auch bei geschlossener App; ein/aus … |  |
 | PW-03 | Kommunikation | 7 | offen | Keine doppelten Benachrichtigungen zwischen App und Push |  |

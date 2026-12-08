@@ -117,3 +117,48 @@ public sealed class Geraeteversand(EinsatzDienst dienst) : IGeraeteversand
             .Select(m => new PersonGruppenDto(m.KontoId, m.Name, [.. gruppen.Where(g => g.Mitglieder.Contains(m.KontoId)).Select(g => g.Id)]))];
     }
 }
+
+/// <summary>
+/// Start aus einer Planung (UE-01, UE-04, UE-05): Typ mit «Planungen erlaubt», Aufgebot der Planung (nur beim Typ
+/// aufbietbare Gruppen, aktive Personen), Alarm ohne Übungsleitung. Die Rechte prüft das Modul Planungen.
+/// </summary>
+public sealed class Planungsstarter(EinsatzDienst dienst) : IPlanungsstart
+{
+    public async Task<Result<Guid>> StartenAsync(Planungsstart start, CancellationToken ct)
+    {
+        var typ = await dienst.Einsatzkonfiguration.EinsatztypAsync(start.EinsatztypId, ct);
+        if (typ is not { Aktiv: true, Planungen: true })
+        {
+            return Fehler.Validierung("einsatz.typ_ohne_planungen", "Dieser Einsatztyp erlaubt keine Planungen.");
+        }
+
+        var aufbietbar = await dienst.AufbietbareGruppenAsync(typ, ct);
+        var aktive = (await dienst.MitgliederAsync(ct)).Select(m => m.KontoId).ToHashSet();
+        var gruppen = start.Gruppen.Where(g => aufbietbar.Any(a => a.Id == g)).Distinct().ToList();
+        var personen = start.Personen.Where(aktive.Contains).Distinct().ToList();
+        var neu = Einsatz.Starten(new EinsatzStart(
+            typ.Id, typ.Name, typ.Farbe, typ.Kategorie, start.Meldung, null, dienst.Jetzt, start.Akteur,
+            gruppen, personen, start.Alle, null, start.Uebungsleitung, start.PlanungId));
+        if (!neu.IstErfolg)
+        {
+            return neu.Fehler;
+        }
+
+        var einsatz = neu.Wert;
+        dienst.Speicher.Hinzufuegen(einsatz);
+        dienst.Loggen(einsatz.Id, start.Akteur, "start", new Dictionary<string, string>
+        {
+            ["typ"] = typ.Name,
+            ["meldung"] = einsatz.Meldung,
+            ["alarmzeit"] = einsatz.Alarmzeit.ToString("O"),
+            ["gruppen"] = string.Join(", ", aufbietbar.Where(g => einsatz.Gruppen.Contains(g.Id)).Select(g => g.Name)),
+            ["alle"] = einsatz.AlleAufgeboten ? "1" : "0",
+            ["bezug"] = string.Empty,
+            ["planung"] = start.Titel,
+        });
+        await dienst.Speicher.SpeichernAsync(ct);
+        await EinsatzStartenHandler.AlarmierenAsync(dienst, einsatz, typ, null, start.Akteur, ct);
+        await dienst.Meldungen.GeaendertAsync(einsatz.Id, ct);
+        return einsatz.Id;
+    }
+}

@@ -160,6 +160,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'planungen',
+        loadComponent: () =>
+          import('./features/planungen/planungen-verwaltung').then((m) => m.PlanungenVerwaltung),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

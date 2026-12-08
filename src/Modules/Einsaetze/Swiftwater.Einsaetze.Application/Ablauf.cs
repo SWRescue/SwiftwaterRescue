@@ -133,7 +133,8 @@ public sealed class EinsatzStartenHandler(EinsatzDienst dienst) : IHandler<Einsa
     /// </summary>
     internal static async Task AlarmierenAsync(EinsatzDienst dienst, Einsatz einsatz, EinsatztypDto typ, Aufgebot? nur, Guid akteur, CancellationToken ct)
     {
-        var aufgebotene = (await dienst.AufgeboteneAsync(einsatz, typ, nur, ct)).Where(k => k != akteur).ToList();
+        // UE-04: Die Übungsleitung wird nicht alarmiert.
+        var aufgebotene = (await dienst.AufgeboteneAsync(einsatz, typ, nur, ct)).Where(k => k != akteur && !einsatz.Uebungsleitung.Contains(k)).ToList();
         var staende = await dienst.Verfuegbarkeit.StaendeAsync(aufgebotene, ct);
         var empfaenger = aufgebotene.Where(k => staende.FirstOrDefault(s => s.KontoId == k) is not { Einsatzfaehig: false }).ToList();
         if (empfaenger.Count == 0)
