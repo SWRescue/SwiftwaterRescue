@@ -1,6 +1,6 @@
 # Etappe 8: Vorbereitung und Dokumente
 
-Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etappe kommt in zwei aufbauenden PRs: 8a Dokumente und Fotos, 8b Vorbereitung (Checklisten, Übungen, Einsatzkonzepte). Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0023](../adr/0023-dokumente-fotos.md).
+Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etappe kommt in aufbauenden PRs: 8a Dokumente und Fotos, 8b Vorbereitung in drei Teilen (Checklisten, Übungen, Einsatzkonzepte). Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0023](../adr/0023-dokumente-fotos.md) und [ADR 0024](../adr/0024-checklisten.md).
 
 ## Umfang
 
@@ -15,7 +15,7 @@ Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etapp
 | 7 | Dokumente für Externe | Link und QR-Code je Dokument im Einsatz, Rücknahme, Abrufe je Stunde, Gastseite ohne Anmeldung, Einsatzlog | DO-11 | 8a umgesetzt (ohne Funk-Gastseite) |
 | 8 | Fotos | Seitenfenster «Fotos» in der Lagekarte: Aufnahme mit Bemerkung, Standort und Richtung (abwählbar), Verkleinern auf dem Gerät, Kartenebene, Bemerkung ändern, Löschen mit Einsatzlog | FO-01, FO-02, FO-04, FO-05, FO-07 | 8a umgesetzt |
 | 9 | Verwaltung «Fotos» | Speicher je Einsatz, Kantenlänge, JPEG-Qualität (Recht `cfg_func`) | FO-08 | 8a umgesetzt |
-| 10 | Checklisten | | CL-01 bis CL-11 | 8b offen |
+| 10 | Checklisten | Modul `Checklisten`: Vorlagen mit Punkten (Haken, Zahl, Text), Einsatztypen, Zielgruppe (alle oder Spezialrollen), Zeitpunkt (Annehmen, Abfahrt, Ende), Reihenfolge (Recht `checks`); Seitenfenster «Checklisten» in der Lagekarte, Mängel mit Bemerkung und Einsatzrelevanz, Abschliessen; «Meine Checklisten» für Listen nach Einsatzende (30 Tage) | CL-01, CL-05; teilweise CL-02 bis CL-04, CL-06, CL-10, CL-11 | 8b umgesetzt (ohne Fahrzeuge) |
 | 11 | Übungen | | UE-01 bis UE-09 | 8b offen |
 | 12 | Einsatzkonzepte | | KZ-01 bis KZ-11 | 8b offen |
 
@@ -26,14 +26,21 @@ Ziel laut Konzept: **Konzepte, Checklisten, Übungen, Ablage, Fotos**. Die Etapp
 - **Fotos ohne Verbindung** (FO-03): Der Server nimmt Fotos bis 24 Stunden nach der Aufnahme und bis zum Einsatzende an; die Warteschlange im Gerät folgt.
 - **Blickrichtung**: Im Web aus dem GPS (`heading`), der Kompass kommt mit der nativen App.
 - **Datenschutz, AAR und Lagebild** (DO-12, FO-06, FO-09, FO-10) mit Etappe 9, Demo mit Etappe 10.
+- **Checklisten nur je Person**: Fahrzeuge fehlen im Neubau noch (FZ offen). Listen für Fahrzeugarten, periodische Kontrollen (CL-07), Mängelliste je Fahrzeug (CL-08) und «nicht einsatzbereit» (CL-09) folgen mit den Fahrzeugen.
+- **Listen nach Einsatzende** stehen unter «Meine Checklisten» in der Übersicht, bis sie abgeschlossen sind, höchstens 30 Tage; Listen «beim Annehmen» und «vor der Abfahrt» nur, solange der Einsatz läuft.
+- **Mängel** bleiben beim Ausfüllen in der Liste; das Einsatzlog nennt Liste, Punkt und Bemerkung. AAR, Datenschutzauszug und Anonymisierung (CL-10) mit Etappe 9, native App und Demo (CL-11) später.
 
 ## Tests
 - Einheitstests `Swiftwater.Dokumente.Tests`: Zugriff je Ordner, Suche, Lesebestätigung mit Fristen, Vorschläge, Dateitypen und Grössen, Bereinigen von JPEG, Freigaben mit Abrufgrenze.
 - Integrationstests `DokumenteTests`: Ablage mit Hochladen, Suche und Bestätigung, Fotos im Einsatz, Freigabe für Externe mit Gastabruf.
 - Architekturtest `Vertragstypen_haben_eindeutige_Namen`: OpenAPI kennt keine Namensräume, gleiche Namen in zwei Modulen überschreiben sich.
 - Web: `dokumente.spec.ts` (Ordnerbaum, Teilbarkeit, Grössen, sichere Links, Gastadresse, Bildmasse, Base64).
+- Einheitstests `Swiftwater.Checklisten.Tests`: Gültigkeit je Einsatztyp und Rolle, Werte je Art, Mängel, Abschliessen, Zugang nach Einsatzende und Ablauf nach 30 Tagen.
+- Integrationstest `ChecklistenTests`: Vorlagen, 403 ohne Teilnahme, Ausfüllen mit Zahlenfehler, Mangel, Abschliessen, Einsatzlog, Deaktivieren beim Löschen, Listen nach Einsatzende unter `/meine/checklisten`.
+- Web: `checklisten.spec.ts` (Rollen nach Kategorie, Anfrage, Fortschritt, Gruppen nach Einsatz).
 
-## Offen nach Etappe 8a
+## Offen nach Etappe 8a und 8b (Checklisten)
 - DO-02 (Markdown), DO-04 (Anzeige), DO-06 (Fähigkeit, CSV), DO-08 (offline), DO-09 (je Einsatztyp, je Person), DO-11 (Funk-Gastseite), DO-12 (Etappe 9/10), DO-13 (native App), DO-14 (Ziehen, Mehrfach-Upload, Überprüfung fällig).
 - FO-03 (Warteschlange), FO-04 (Blickkegel, Zähler), FO-05 (Blättern, Navigieren), FO-06, FO-09, FO-10 (Etappe 9), FO-11 (native App, Demo).
-- Vorbereitung (8b): CL, UE, KZ.
+- Checklisten: Fahrzeuge (CL-02 bis CL-04, CL-07 bis CL-09), Hinweis im Menü (CL-06), AAR und Datenschutz (CL-10, Etappe 9), native App und Demo (CL-11).
+- Vorbereitung (8b): UE, KZ.

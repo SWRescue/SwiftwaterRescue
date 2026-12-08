@@ -17,7 +17,8 @@ internal static class EinsatzkonfigurationEndpunkte
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
         var einstellen = Policies.Recht(Rechte.EinsatzEinstellen);
-        var lesen = Policies.Recht(Rechte.EinsatzEinstellen, Rechte.FunktionenEinstellen);
+        // Checklisten brauchen Einsatztypen und Spezialrollen zur Auswahl (CL-03).
+        var lesen = Policies.Recht(Rechte.EinsatzEinstellen, Rechte.FunktionenEinstellen, Rechte.ChecklistenVerwalten);
 
         gruppe.MapGet("/einsatzkonfiguration", async (IHandler<KonfigurationAbfrage, EinsatzkonfigurationDto> handler, CancellationToken ct) =>
                 (await handler.Handle(new KonfigurationAbfrage(), ct)).AlsAntwort())

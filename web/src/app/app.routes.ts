@@ -153,6 +153,13 @@ export const routes: Routes = [
           import('./features/dokumente/foto-einstellungen').then((m) => m.FotoEinstellungen),
       },
       {
+        path: 'checklisten',
+        loadComponent: () =>
+          import('./features/checklisten/checklisten-verwaltung').then(
+            (m) => m.ChecklistenVerwaltung,
+          ),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

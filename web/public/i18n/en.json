@@ -591,6 +591,27 @@
       "standort": "Invalid location or direction.",
       "zeit": "The photo is more than 24 hours old or in the future.",
       "bemerkung": "Remark: at most 500 characters."
+    },
+    "checklisten": {
+      "abgelaufen": "This checklist can no longer be filled in (30 days after the incident).",
+      "bemerkung": "Remark: 1 to 500 characters.",
+      "beschreibung": "Description: at most 500 characters.",
+      "erledigt": "The checklist is completed; reopen it first.",
+      "funktion_aus": "Checklists are switched off for this incident type.",
+      "kein_zugriff": "Only participants fill in checklists.",
+      "mangel_fehlt": "This defect does not exist.",
+      "name": "Name: 1 to 80 characters.",
+      "nicht_gefunden": "This checklist does not exist.",
+      "nur_eigene": "Only your own defects can be withdrawn.",
+      "punkt": "Each item needs a text (at most 200 characters) and a valid type.",
+      "punkt_fehlt": "This item does not exist.",
+      "punkte": "A checklist needs 1 to 100 items.",
+      "reihenfolge": "The order must contain every checklist exactly once.",
+      "rollen": "Please choose at least one special role.",
+      "wert": "The value is too long (at most 500 characters).",
+      "zahl": "Please enter a number.",
+      "zeitpunkt": "Invalid time.",
+      "zu_viele": "At most 200 checklists."
     }
   },
   "recht": {
@@ -1209,7 +1230,11 @@
     "foto": "sent a photo",
     "foto_geloescht": "deleted a photo",
     "dok_extern": "shared «{{ titel }}» with externals",
-    "dok_extern_ende": "revoked a share for externals ({{ abrufe }} views)"
+    "dok_extern_ende": "revoked a share for externals ({{ abrufe }} views)",
+    "checkliste_mangel": "reported a defect in «{{ liste }}»: {{ punkt }} – {{ bemerkung }}",
+    "checkliste_mangel_zurueck": "withdrew a defect in «{{ liste }}»: {{ punkt }}",
+    "checkliste_erledigt": "completed the checklist «{{ liste }}»",
+    "checkliste_geoeffnet": "reopened the checklist «{{ liste }}»"
   },
   "lage": {
     "menue": "Menu",
@@ -1313,7 +1338,8 @@
       "pegel": "Water level and discharge",
       "funk": "Radio",
       "fotos": "Photos",
-      "dokumente": "Documents for externals"
+      "dokumente": "Documents for externals",
+      "checklisten": "Checklists"
     },
     "objekt_uebernehmen": "Adopt as fixed location",
     "objekt_uebernommen": "Adopted as fixed location."
@@ -1963,5 +1989,52 @@
     "kante": "Longest side (pixels)",
     "qualitaet": "JPEG quality (%)",
     "hinweis": "The device shrinks photos before sending and removes embedded data such as the capture location."
+  },
+  "checklisten": {
+    "titel": "Checklists",
+    "vorlagen": "Templates",
+    "keine": "No checklists yet.",
+    "neu": "New checklist",
+    "bearbeiten": "Edit checklist",
+    "hoch": "Move up",
+    "runter": "Move down",
+    "name": "Name",
+    "beschreibung": "Description",
+    "zeitpunkt_feld": "When to fill in",
+    "zeitpunkt": {
+      "annehmen": "On accepting",
+      "abfahrt": "Before departure",
+      "ende": "After the incident"
+    },
+    "einsatztypen": "Incident types",
+    "einsatztypen_hinweis": "Without a selection the list applies to all incident types.",
+    "gilt_fuer": "Applies to",
+    "ziel": {
+      "alle": "All participants",
+      "rollen": "Only certain special roles"
+    },
+    "keine_rollen": "No matching special roles.",
+    "punkte": "Items",
+    "punkt": "Item text",
+    "art": "Type",
+    "art_haken": "Tick off",
+    "art_zahl": "Number",
+    "art_text": "Text",
+    "punkt_neu": "Add item",
+    "punkte_anzahl": "{{ anzahl }} items",
+    "ausgefuellt": "filled in {{ anzahl }}×",
+    "geloescht": "The checklist has been deleted.",
+    "deaktiviert": "The checklist has already been filled in and is now only deactivated.",
+    "erledigt_von": "completed by {{ name }}",
+    "einsatzrelevant": "Relevant to the incident",
+    "zurueckziehen": "Withdraw",
+    "bemerkung": "Remark",
+    "mangel": "Report defect",
+    "mangel_melden": "Report",
+    "abschliessen": "Complete",
+    "wieder_oeffnen": "Reopen",
+    "keine_offenen": "There are no checklists here for your role.",
+    "meine": "My checklists",
+    "beendet_am": "ended {{ zeit }}"
   }
 }

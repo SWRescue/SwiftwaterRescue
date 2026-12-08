@@ -20914,6 +20914,1039 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/checklisten": {
+      "get": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Vorlagen der Checklisten mit Anzahl ausgefüllter Listen (CL-01).",
+        "operationId": "ChecklistenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ChecklisteDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Vorlage anlegen: Punkte, Einsatztypen, Spezialrollen und Zeitpunkt (CL-01 bis CL-03).",
+        "operationId": "ChecklisteAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChecklisteAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklisteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/checklisten/{id}": {
+      "put": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Vorlage ändern; ausgefüllte Listen behalten ihren Stand (CL-01).",
+        "operationId": "ChecklisteAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChecklisteAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklisteDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Vorlage löschen; mit ausgefüllten Listen nur deaktivieren (CL-01).",
+        "operationId": "ChecklisteLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/checklisten/reihenfolge": {
+      "put": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Reihenfolge der Vorlagen (CL-01).",
+        "operationId": "ChecklistenEinordnen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChecklistenReihenfolgeAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/checklisten": {
+      "get": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Eigene Checklisten im Einsatz bzw. nach dem Einsatzende (CL-04, CL-06).",
+        "operationId": "EinsatzChecklistenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzChecklistenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/checklisten/{checklisteId}/punkte/{punktId}": {
+      "put": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Wert eines Punkts sofort speichern (CL-04).",
+        "operationId": "ChecklistenpunktSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "checklisteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "punktId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PunktwertAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/checklisten/{checklisteId}/maengel": {
+      "post": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Mangel zu einem Punkt melden (CL-05).",
+        "operationId": "MangelMelden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "checklisteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MangelAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/checklisten/maengel/{id}": {
+      "delete": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Eigenen Mangel zurückziehen, solange die Liste offen ist (CL-05).",
+        "operationId": "MangelZurueckziehen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/checklisten/{checklisteId}/erledigt": {
+      "put": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Liste abschliessen oder wieder öffnen (CL-04).",
+        "operationId": "ChecklisteErledigen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "checklisteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChecklisteErledigtAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/checklisten": {
+      "get": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Offene Listen «nach Einsatzende» bis 30 Tage nach dem Ende (CL-06).",
+        "operationId": "MeineChecklistenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeineChecklistenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -22469,6 +23502,328 @@
         },
         "description": "Beendeter Einsatz, auf den sich ein Folgeeinsatz beziehen kann (EI-28)."
       },
+      "ChecklisteAnfrage": {
+        "required": [
+          "name",
+          "beschreibung",
+          "punkte",
+          "einsatztypen",
+          "ziel",
+          "rollen",
+          "zeitpunkt",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name (1 bis 80 Zeichen)."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung (höchstens 500 Zeichen)."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistenpunktDto"
+            },
+            "description": "1 bis 100 Punkte."
+          },
+          "einsatztypen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatztypen; leer = alle."
+          },
+          "ziel": {
+            "type": "string",
+            "description": "alle oder rollen."
+          },
+          "rollen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Spezialrollen bei «rollen»."
+          },
+          "zeitpunkt": {
+            "type": "string",
+            "description": "annehmen, abfahrt oder ende."
+          },
+          "aktiv": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Aktiv; leer = ja."
+          }
+        },
+        "description": "Vorlage anlegen oder ändern."
+      },
+      "ChecklisteDto": {
+        "required": [
+          "id",
+          "name",
+          "beschreibung",
+          "punkte",
+          "einsatztypen",
+          "ziel",
+          "rollen",
+          "zeitpunkt",
+          "reihenfolge",
+          "aktiv",
+          "ausgefuellt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung oder leer."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistenpunktDto"
+            },
+            "description": "Punkte in Reihenfolge."
+          },
+          "einsatztypen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatztypen; leer = alle."
+          },
+          "ziel": {
+            "type": "string",
+            "description": "alle oder rollen."
+          },
+          "rollen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Spezialrollen bei «rollen»."
+          },
+          "zeitpunkt": {
+            "type": "string",
+            "description": "annehmen, abfahrt oder ende."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Position in der Liste.",
+            "format": "int32"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "ausgefuellt": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl ausgefüllter Listen (dann wird beim Löschen nur deaktiviert).",
+            "format": "int32"
+          }
+        },
+        "description": "Vorlage einer Checkliste in der Verwaltung (CL-01 bis CL-03)."
+      },
+      "ChecklisteErledigtAnfrage": {
+        "required": [
+          "erledigt"
+        ],
+        "type": "object",
+        "properties": {
+          "erledigt": {
+            "type": "boolean",
+            "description": "true = erledigt, false = wieder öffnen."
+          }
+        },
+        "description": "Liste abschliessen oder wieder öffnen."
+      },
+      "ChecklistenlaufDto": {
+        "required": [
+          "checklisteId",
+          "name",
+          "beschreibung",
+          "zeitpunkt",
+          "punkte",
+          "begonnen",
+          "erledigt",
+          "erledigtVon"
+        ],
+        "type": "object",
+        "properties": {
+          "checklisteId": {
+            "type": "string",
+            "description": "Vorlage.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung der Vorlage oder leer."
+          },
+          "zeitpunkt": {
+            "type": "string",
+            "description": "annehmen, abfahrt oder ende."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaufpunktDto"
+            },
+            "description": "Punkte mit Werten."
+          },
+          "begonnen": {
+            "type": "boolean",
+            "description": "Mindestens ein Wert oder Mangel ist gespeichert."
+          },
+          "erledigt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Abgeschlossen am oder leer.",
+            "format": "date-time"
+          },
+          "erledigtVon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Wer abgeschlossen hat."
+          }
+        },
+        "description": "Eine Checkliste der Person in einem Einsatz (CL-04)."
+      },
+      "ChecklistenmangelDto": {
+        "required": [
+          "id",
+          "punktId",
+          "bemerkung",
+          "einsatzrelevant",
+          "von",
+          "gemeldet",
+          "zurueckziehbar"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "punktId": {
+            "type": "string",
+            "description": "Punkt."
+          },
+          "bemerkung": {
+            "type": "string",
+            "description": "Bemerkung."
+          },
+          "einsatzrelevant": {
+            "type": "boolean",
+            "description": "Für den Einsatz relevant."
+          },
+          "von": {
+            "type": "string",
+            "description": "Meldende Person."
+          },
+          "gemeldet": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          },
+          "zurueckziehbar": {
+            "type": "boolean",
+            "description": "Die handelnde Person kann ihn zurückziehen (eigener Mangel, Liste offen)."
+          }
+        },
+        "description": "Gemeldeter Mangel zu einem Punkt (CL-05)."
+      },
+      "ChecklistenpunktDto": {
+        "required": [
+          "id",
+          "text",
+          "art"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kurze Kennung; leer = neu."
+          },
+          "text": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "art": {
+            "type": "string",
+            "description": "haken, zahl oder text."
+          }
+        },
+        "description": "Ein Punkt einer Vorlage (CL-01)."
+      },
+      "ChecklistenReihenfolgeAnfrage": {
+        "required": [
+          "ids"
+        ],
+        "type": "object",
+        "properties": {
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Alle Vorlagen in der gewünschten Reihenfolge."
+          }
+        },
+        "description": "Neue Reihenfolge der Vorlagen."
+      },
       "DateitypDto": {
         "required": [
           "code",
@@ -22727,6 +24082,22 @@
           }
         },
         "description": "Einrückoption anlegen oder ändern."
+      },
+      "EinsatzChecklistenDto": {
+        "required": [
+          "listen"
+        ],
+        "type": "object",
+        "properties": {
+          "listen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistenlaufDto"
+            },
+            "description": "Listen in der Reihenfolge der Verwaltung."
+          }
+        },
+        "description": "Checklisten der Person in einem Einsatz."
       },
       "EinsatzDto": {
         "required": [
@@ -27591,6 +28962,54 @@
         },
         "description": "Alle Einstellungen der Lage mit Katalogen für die Verwaltung."
       },
+      "LaufpunktDto": {
+        "required": [
+          "id",
+          "text",
+          "art",
+          "wert",
+          "zeit",
+          "maengel"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Punkt."
+          },
+          "text": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "art": {
+            "type": "string",
+            "description": "haken, zahl oder text."
+          },
+          "wert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Wert oder leer."
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte Änderung oder leer.",
+            "format": "date-time"
+          },
+          "maengel": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistenmangelDto"
+            },
+            "description": "Gemeldete Mängel."
+          }
+        },
+        "description": "Ein Punkt einer Liste mit Wert und Mängeln."
+      },
       "LogeintragDto": {
         "required": [
           "id",
@@ -28351,6 +29770,29 @@
         },
         "description": "Öffentliche Angaben eines Mandanten, z. B. für die Anmeldeseite; ohne Anmeldung abrufbar."
       },
+      "MangelAnfrage": {
+        "required": [
+          "punktId",
+          "bemerkung",
+          "einsatzrelevant"
+        ],
+        "type": "object",
+        "properties": {
+          "punktId": {
+            "type": "string",
+            "description": "Punkt."
+          },
+          "bemerkung": {
+            "type": "string",
+            "description": "Bemerkung (1 bis 500 Zeichen)."
+          },
+          "einsatzrelevant": {
+            "type": "boolean",
+            "description": "Für den Einsatz relevant."
+          }
+        },
+        "description": "Mangel melden (CL-05)."
+      },
       "MarkierungAnfrage": {
         "required": [
           "form",
@@ -28492,6 +29934,22 @@
           }
         },
         "description": "Eigene Ausbildungen mit den Fähigkeiten."
+      },
+      "MeineChecklistenDto": {
+        "required": [
+          "listen"
+        ],
+        "type": "object",
+        "properties": {
+          "listen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OffeneChecklisteDto"
+            },
+            "description": "Listen nach dem Einsatzende, neueste zuerst."
+          }
+        },
+        "description": "Offene Listen der Person ausserhalb von Einsätzen."
       },
       "MeineErreichbarkeitDto": {
         "required": [
@@ -29591,6 +31049,41 @@
         },
         "description": "Objekte einer Kachel von 0,1 Grad; bool ObjektkachelDto.Veraltet, wenn keine Quelle geantwortet hat und ältere Daten kommen."
       },
+      "OffeneChecklisteDto": {
+        "required": [
+          "einsatzId",
+          "typname",
+          "meldung",
+          "beendet",
+          "liste"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatzId": {
+            "type": "string",
+            "description": "Einsatz.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Einsatztyp."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Alarmmeldung."
+          },
+          "beendet": {
+            "type": "string",
+            "description": "Ende des Einsatzes.",
+            "format": "date-time"
+          },
+          "liste": {
+            "description": "Die Liste.",
+            "$ref": "#/components/schemas/ChecklistenlaufDto"
+          }
+        },
+        "description": "Offene Liste «nach Einsatzende» (CL-06)."
+      },
       "OptionImEinsatzDto": {
         "required": [
           "id",
@@ -30221,6 +31714,22 @@
           }
         },
         "description": "Profilbild setzen oder entfernen (KO-11)."
+      },
+      "PunktwertAnfrage": {
+        "required": [
+          "wert"
+        ],
+        "type": "object",
+        "properties": {
+          "wert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "«1» bzw. leer bei Häkchen, Zahl oder Text."
+          }
+        },
+        "description": "Wert eines Punkts setzen; leer = zurücksetzen."
       },
       "PushGeraetAnfrage": {
         "required": [
@@ -33286,6 +34795,9 @@
     },
     {
       "name": "Dokumente"
+    },
+    {
+      "name": "Checklisten"
     }
   ]
 }

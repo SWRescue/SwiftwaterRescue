@@ -591,6 +591,27 @@
       "standort": "Posizione o direzione non valida.",
       "zeit": "La foto risale a più di 24 ore fa o è nel futuro.",
       "bemerkung": "Osservazione: al massimo 500 caratteri."
+    },
+    "checklisten": {
+      "abgelaufen": "Questa checklist non può più essere compilata (30 giorni dopo l’intervento).",
+      "bemerkung": "Osservazione: da 1 a 500 caratteri.",
+      "beschreibung": "Descrizione: al massimo 500 caratteri.",
+      "erledigt": "La checklist è conclusa; prima riaprirla.",
+      "funktion_aus": "Le checklist sono disattivate per questo tipo d’intervento.",
+      "kein_zugriff": "Solo i partecipanti compilano le checklist.",
+      "mangel_fehlt": "Questo difetto non esiste.",
+      "name": "Nome: da 1 a 80 caratteri.",
+      "nicht_gefunden": "Questa checklist non esiste.",
+      "nur_eigene": "Si possono ritirare solo i propri difetti.",
+      "punkt": "Ogni punto richiede un testo (al massimo 200 caratteri) e un tipo valido.",
+      "punkt_fehlt": "Questo punto non esiste.",
+      "punkte": "Una checklist richiede da 1 a 100 punti.",
+      "reihenfolge": "L’ordine deve contenere ogni checklist esattamente una volta.",
+      "rollen": "Scegli almeno un ruolo speciale.",
+      "wert": "Il valore è troppo lungo (al massimo 500 caratteri).",
+      "zahl": "Inserisci un numero.",
+      "zeitpunkt": "Momento non valido.",
+      "zu_viele": "Al massimo 200 checklist."
     }
   },
   "recht": {
@@ -1209,7 +1230,11 @@
     "foto": "ha inviato una foto",
     "foto_geloescht": "ha eliminato una foto",
     "dok_extern": "ha condiviso «{{ titel }}» con esterni",
-    "dok_extern_ende": "ha revocato una condivisione per esterni ({{ abrufe }} accessi)"
+    "dok_extern_ende": "ha revocato una condivisione per esterni ({{ abrufe }} accessi)",
+    "checkliste_mangel": "ha segnalato un difetto in «{{ liste }}»: {{ punkt }} – {{ bemerkung }}",
+    "checkliste_mangel_zurueck": "ha ritirato un difetto in «{{ liste }}»: {{ punkt }}",
+    "checkliste_erledigt": "ha concluso la checklist «{{ liste }}»",
+    "checkliste_geoeffnet": "ha riaperto la checklist «{{ liste }}»"
   },
   "lage": {
     "menue": "Menu",
@@ -1313,7 +1338,8 @@
       "pegel": "Livello e portata",
       "funk": "Radio",
       "fotos": "Foto",
-      "dokumente": "Documenti per esterni"
+      "dokumente": "Documenti per esterni",
+      "checklisten": "Checklist"
     },
     "objekt_uebernehmen": "Riprendi come luogo fisso",
     "objekt_uebernommen": "Ripreso come luogo fisso."
@@ -1963,5 +1989,52 @@
     "kante": "Lato più lungo (pixel)",
     "qualitaet": "Qualità JPEG (%)",
     "hinweis": "Il dispositivo riduce le foto prima dell'invio e rimuove i dati incorporati come il luogo di scatto."
+  },
+  "checklisten": {
+    "titel": "Checklist",
+    "vorlagen": "Modelli",
+    "keine": "Ancora nessuna checklist.",
+    "neu": "Nuova checklist",
+    "bearbeiten": "Modifica checklist",
+    "hoch": "Sposta su",
+    "runter": "Sposta giù",
+    "name": "Nome",
+    "beschreibung": "Descrizione",
+    "zeitpunkt_feld": "Quando compilare",
+    "zeitpunkt": {
+      "annehmen": "All’accettazione",
+      "abfahrt": "Prima della partenza",
+      "ende": "Dopo l’intervento"
+    },
+    "einsatztypen": "Tipi d’intervento",
+    "einsatztypen_hinweis": "Senza selezione la lista vale per tutti i tipi d’intervento.",
+    "gilt_fuer": "Vale per",
+    "ziel": {
+      "alle": "Tutti i partecipanti",
+      "rollen": "Solo determinati ruoli speciali"
+    },
+    "keine_rollen": "Nessun ruolo speciale adatto.",
+    "punkte": "Punti",
+    "punkt": "Testo del punto",
+    "art": "Tipo",
+    "art_haken": "Spuntare",
+    "art_zahl": "Numero",
+    "art_text": "Testo",
+    "punkt_neu": "Aggiungi punto",
+    "punkte_anzahl": "{{ anzahl }} punti",
+    "ausgefuellt": "compilata {{ anzahl }}×",
+    "geloescht": "La checklist è stata eliminata.",
+    "deaktiviert": "La checklist è già stata compilata ed è ora solo disattivata.",
+    "erledigt_von": "conclusa da {{ name }}",
+    "einsatzrelevant": "Rilevante per l’intervento",
+    "zurueckziehen": "Ritira",
+    "bemerkung": "Osservazione",
+    "mangel": "Segnala difetto",
+    "mangel_melden": "Segnala",
+    "abschliessen": "Concludi",
+    "wieder_oeffnen": "Riapri",
+    "keine_offenen": "Qui non ci sono checklist per il tuo ruolo.",
+    "meine": "Le mie checklist",
+    "beendet_am": "terminato {{ zeit }}"
   }
 }

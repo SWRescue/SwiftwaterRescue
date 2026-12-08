@@ -110,3 +110,20 @@ public sealed record StandortMeldung(
     DateTimeOffset Zeit,
     double? AbstandGewaesser = null,
     string? Bewegung = null);
+
+/// <summary>Frühere Teilnahmen einer Person, z. B. für Checklisten nach dem Einsatzende (CL-06).</summary>
+public interface ITeilnahmeVerlauf
+{
+    /// <summary>Einsätze, die seit <paramref name="seit"/> beendet wurden und an denen die Person teilgenommen hat.</summary>
+    Task<IReadOnlyList<BeendeteTeilnahmeDto>> BeendeteAsync(Guid kontoId, DateTimeOffset seit, CancellationToken ct);
+}
+
+/// <summary>Teilnahme an einem beendeten Einsatz.</summary>
+/// <param name="EinsatzId">Einsatz.</param>
+/// <param name="EinsatztypId">Einsatztyp.</param>
+/// <param name="Typname">Name des Einsatztyps.</param>
+/// <param name="Meldung">Alarmmeldung.</param>
+/// <param name="Beendet">Ende des Einsatzes.</param>
+/// <param name="SpezialrolleId">Letzte Spezialrolle der Person oder leer.</param>
+/// <param name="Funktionen">Beim Einsatztyp eingeschaltete Funktionen.</param>
+public sealed record BeendeteTeilnahmeDto(Guid EinsatzId, Guid EinsatztypId, string Typname, string Meldung, DateTimeOffset Beendet, Guid? SpezialrolleId, IReadOnlyList<string> Funktionen);
