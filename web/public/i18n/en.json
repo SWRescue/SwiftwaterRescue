@@ -688,6 +688,15 @@
     "datenschutz": {
       "format": "The format must be PDF or ZIP.",
       "person_unbekannt": "The person does not belong to the organisation."
+    },
+    "statistik": {
+      "art_ungueltig": "Unknown type.",
+      "zeitraum_ungueltig": "The start is after the end."
+    },
+    "einsicht": {
+      "aus": "This view is switched off in the organisation.",
+      "art_ungueltig": "Unknown type of access.",
+      "knopf_ungueltig": "Unknown button."
     }
   },
   "recht": {
@@ -2428,5 +2437,63 @@
     "art_organisation": "Data export",
     "mit_dateien": "with files",
     "erstellt": "The file has been created."
+  },
+  "statistik": {
+    "titel": "Statistics",
+    "zeitraum": "Period",
+    "gesamt": "All time",
+    "jahr": "Calendar year",
+    "bereich": "From–to",
+    "von": "From",
+    "bis": "To",
+    "art": "Type",
+    "art_alle": "Incidents and exercises",
+    "art_einsatz": "Incidents",
+    "art_uebung": "Exercises",
+    "typ": "Incident type",
+    "alle_typen": "All incident types",
+    "einsaetze": "Incidents",
+    "personen": "Per person",
+    "je_typ": "Key figures per incident type",
+    "anzahl": "Count",
+    "dauer_mittel": "Avg. duration (h:min)",
+    "dauer_summe": "Total duration (h:min)",
+    "teilnehmende_mittel": "Avg. participants",
+    "reaktion": "Avg. response time (min)",
+    "rettlinge": "Casualties",
+    "keine": "No completed incidents in the selected period.",
+    "teilnehmende_n": "{{ n }} participants",
+    "nur_einsatz": "Only one incident is selected.",
+    "alle_einsaetze": "Show all incidents",
+    "pro_monat": "Participations per month",
+    "csv": "Download as CSV",
+    "person": "Person",
+    "einsatzzeit": "Time on duty (h:min)",
+    "weg": "Distance (km)",
+    "einrueckoptionen": "Response options",
+    "hinweis_personen": "Time on duty from acceptance until leaving or the end of the incident; response time from alarm to first acceptance (without exercises); distance as recorded."
+  },
+  "meine_einsaetze": {
+    "titel": "My incidents",
+    "statistik": "My statistics",
+    "aus": "Viewing completed incidents is switched off in this organisation.",
+    "anonym": "Other persons and casualties are shown anonymously.",
+    "log": "Log",
+    "keine": "No completed incidents yet."
+  },
+  "einsicht": {
+    "titel": "Configure my incidents",
+    "hinweis": "Defines what responders see about their completed incidents under «My incidents». They always see their own statistics.",
+    "art": "Access",
+    "art_aus": "Off",
+    "art_anonym": "Anonymous (other persons and casualties without names)",
+    "art_vollstaendig": "Full",
+    "knoepfe": "Visible buttons",
+    "knopf_log": "Log",
+    "knopf_replay": "Replay",
+    "knopf_aar": "View after action review",
+    "knopf_aar_word": "After action review as Word",
+    "knopf_aar_pdf": "After action review as PDF",
+    "hinweis_review": "The after action review buttons take effect once reviews exist."
   }
 }

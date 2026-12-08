@@ -203,6 +203,26 @@ export const routes: Routes = [
           import('./features/auswertung/replay-ansicht').then((m) => m.ReplayAnsicht),
       },
       {
+        path: 'statistik',
+        loadComponent: () => import('./features/auswertung/statistik').then((m) => m.Statistik),
+      },
+      {
+        path: 'einsicht',
+        loadComponent: () =>
+          import('./features/auswertung/einsicht-verwaltung').then((m) => m.EinsichtVerwaltung),
+      },
+      {
+        path: 'meine-einsaetze',
+        loadComponent: () =>
+          import('./features/auswertung/meine-einsaetze').then((m) => m.MeineEinsaetze),
+      },
+      {
+        path: 'meine-einsaetze/:id',
+        data: { meine: true },
+        loadComponent: () =>
+          import('./features/auswertung/replay-ansicht').then((m) => m.ReplayAnsicht),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

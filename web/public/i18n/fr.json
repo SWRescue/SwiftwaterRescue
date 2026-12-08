@@ -688,6 +688,15 @@
     "datenschutz": {
       "format": "Le format doit être PDF ou ZIP.",
       "person_unbekannt": "La personne n'appartient pas à l'organisation."
+    },
+    "statistik": {
+      "art_ungueltig": "Type inconnu.",
+      "zeitraum_ungueltig": "Le début est postérieur à la fin."
+    },
+    "einsicht": {
+      "aus": "Cette vue est désactivée dans l'organisation.",
+      "art_ungueltig": "Type de consultation inconnu.",
+      "knopf_ungueltig": "Bouton inconnu."
     }
   },
   "recht": {
@@ -2428,5 +2437,63 @@
     "art_organisation": "Export des données",
     "mit_dateien": "avec fichiers",
     "erstellt": "Le fichier a été créé."
+  },
+  "statistik": {
+    "titel": "Statistiques",
+    "zeitraum": "Période",
+    "gesamt": "Total",
+    "jahr": "Année civile",
+    "bereich": "Du…au",
+    "von": "Du",
+    "bis": "Au",
+    "art": "Type",
+    "art_alle": "Interventions et exercices",
+    "art_einsatz": "Interventions",
+    "art_uebung": "Exercices",
+    "typ": "Type d'intervention",
+    "alle_typen": "Tous les types d'intervention",
+    "einsaetze": "Interventions",
+    "personen": "Par personne",
+    "je_typ": "Chiffres clés par type d'intervention",
+    "anzahl": "Nombre",
+    "dauer_mittel": "Durée moy. (h:min)",
+    "dauer_summe": "Durée totale (h:min)",
+    "teilnehmende_mittel": "Participants moy.",
+    "reaktion": "Temps de réaction moy. (min)",
+    "rettlinge": "Victimes",
+    "keine": "Aucune intervention terminée pendant la période choisie.",
+    "teilnehmende_n": "{{ n }} participants",
+    "nur_einsatz": "Une seule intervention est sélectionnée.",
+    "alle_einsaetze": "Afficher toutes les interventions",
+    "pro_monat": "Participations par mois",
+    "csv": "Télécharger en CSV",
+    "person": "Personne",
+    "einsatzzeit": "Temps d'intervention (h:min)",
+    "weg": "Distance (km)",
+    "einrueckoptionen": "Options d'engagement",
+    "hinweis_personen": "Temps d'intervention de l'acceptation jusqu'à la sortie ou la fin de l'intervention ; temps de réaction de l'alarme à la première acceptation (sans exercices) ; distance selon l'enregistrement."
+  },
+  "meine_einsaetze": {
+    "titel": "Mes interventions",
+    "statistik": "Mes statistiques",
+    "aus": "La consultation des interventions terminées est désactivée dans l'organisation.",
+    "anonym": "Les autres personnes et victimes apparaissent de manière anonyme.",
+    "log": "Journal",
+    "keine": "Aucune intervention terminée pour le moment."
+  },
+  "einsicht": {
+    "titel": "Configurer mes interventions",
+    "hinweis": "Définit ce que les intervenants voient de leurs interventions terminées sous «Mes interventions». Ils voient toujours leurs propres statistiques.",
+    "art": "Consultation",
+    "art_aus": "Désactivée",
+    "art_anonym": "Anonyme (autres personnes et victimes sans nom)",
+    "art_vollstaendig": "Complète",
+    "knoepfe": "Boutons visibles",
+    "knopf_log": "Journal",
+    "knopf_replay": "Replay",
+    "knopf_aar": "Voir l'After Action Review",
+    "knopf_aar_word": "After Action Review en Word",
+    "knopf_aar_pdf": "After Action Review en PDF",
+    "hinweis_review": "Les boutons de l'After Action Review prennent effet dès qu'il existe des reviews."
   }
 }

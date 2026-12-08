@@ -688,6 +688,15 @@
     "datenschutz": {
       "format": "Il formato deve essere PDF o ZIP.",
       "person_unbekannt": "La persona non appartiene all'organizzazione."
+    },
+    "statistik": {
+      "art_ungueltig": "Tipo sconosciuto.",
+      "zeitraum_ungueltig": "L'inizio è successivo alla fine."
+    },
+    "einsicht": {
+      "aus": "Questa vista è disattivata nell'organizzazione.",
+      "art_ungueltig": "Tipo di consultazione sconosciuto.",
+      "knopf_ungueltig": "Pulsante sconosciuto."
     }
   },
   "recht": {
@@ -2428,5 +2437,63 @@
     "art_organisation": "Esportazione dei dati",
     "mit_dateien": "con file",
     "erstellt": "Il file è stato creato."
+  },
+  "statistik": {
+    "titel": "Statistica",
+    "zeitraum": "Periodo",
+    "gesamt": "Totale",
+    "jahr": "Anno civile",
+    "bereich": "Dal…al",
+    "von": "Dal",
+    "bis": "Al",
+    "art": "Tipo",
+    "art_alle": "Interventi ed esercitazioni",
+    "art_einsatz": "Interventi",
+    "art_uebung": "Esercitazioni",
+    "typ": "Tipo di intervento",
+    "alle_typen": "Tutti i tipi di intervento",
+    "einsaetze": "Interventi",
+    "personen": "Per persona",
+    "je_typ": "Indicatori per tipo di intervento",
+    "anzahl": "Numero",
+    "dauer_mittel": "Durata media (h:min)",
+    "dauer_summe": "Durata totale (h:min)",
+    "teilnehmende_mittel": "Partecipanti medi",
+    "reaktion": "Tempo di reazione medio (min)",
+    "rettlinge": "Vittime",
+    "keine": "Nessun intervento concluso nel periodo scelto.",
+    "teilnehmende_n": "{{ n }} partecipanti",
+    "nur_einsatz": "È selezionato un solo intervento.",
+    "alle_einsaetze": "Mostra tutti gli interventi",
+    "pro_monat": "Partecipazioni al mese",
+    "csv": "Scarica come CSV",
+    "person": "Persona",
+    "einsatzzeit": "Tempo di intervento (h:min)",
+    "weg": "Percorso (km)",
+    "einrueckoptionen": "Opzioni di ingaggio",
+    "hinweis_personen": "Tempo di intervento dall'accettazione all'uscita o alla fine dell'intervento; tempo di reazione dall'allarme alla prima accettazione (senza esercitazioni); percorso secondo la registrazione."
+  },
+  "meine_einsaetze": {
+    "titel": "I miei interventi",
+    "statistik": "La mia statistica",
+    "aus": "La consultazione degli interventi conclusi è disattivata nell'organizzazione.",
+    "anonym": "Le altre persone e le vittime appaiono in forma anonima.",
+    "log": "Registro",
+    "keine": "Ancora nessun intervento concluso."
+  },
+  "einsicht": {
+    "titel": "Configurare i miei interventi",
+    "hinweis": "Stabilisce cosa vedono le forze d'intervento dei loro interventi conclusi in «I miei interventi». La propria statistica è sempre visibile.",
+    "art": "Consultazione",
+    "art_aus": "Disattivata",
+    "art_anonym": "Anonima (altre persone e vittime senza nome)",
+    "art_vollstaendig": "Completa",
+    "knoepfe": "Pulsanti visibili",
+    "knopf_log": "Registro",
+    "knopf_replay": "Replay",
+    "knopf_aar": "Visualizzare l'After Action Review",
+    "knopf_aar_word": "After Action Review come Word",
+    "knopf_aar_pdf": "After Action Review come PDF",
+    "hinweis_review": "I pulsanti dell'After Action Review sono attivi non appena esistono review."
   }
 }

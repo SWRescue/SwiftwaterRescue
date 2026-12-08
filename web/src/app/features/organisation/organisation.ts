@@ -49,6 +49,12 @@ export const FAELLIGKEITEN_MS = 60_000;
           <a routerLink="dokumente" routerLinkActive="aktiv" data-test="nav-dokumente">{{
             t('dokumente.titel')
           }}</a>
+          <a
+            routerLink="meine-einsaetze"
+            routerLinkActive="aktiv"
+            data-test="nav-meine-einsaetze"
+            >{{ t('meine_einsaetze.titel') }}</a
+          >
           @if (benutzer()) {
             <a routerLink="mitglieder" routerLinkActive="aktiv">{{
               t('organisation.mitglieder')
@@ -131,6 +137,16 @@ export const FAELLIGKEITEN_MS = 60_000;
             <a routerLink="fotos" routerLinkActive="aktiv">{{ t('fotoeinstellungen.titel') }}</a>
           }
           @if (aufzeichnungen()) {
+            <a routerLink="statistik" routerLinkActive="aktiv" data-test="nav-statistik">{{
+              t('statistik.titel')
+            }}</a>
+          }
+          @if (einsicht()) {
+            <a routerLink="einsicht" routerLinkActive="aktiv" data-test="nav-einsicht">{{
+              t('einsicht.titel')
+            }}</a>
+          }
+          @if (aufzeichnungen()) {
             <a
               routerLink="aufzeichnungen"
               routerLinkActive="aktiv"
@@ -196,6 +212,7 @@ export class Organisation {
   protected readonly einstellungen = this.kontext.darf('cfg_func');
   protected readonly applog = this.kontext.darf('applog');
   protected readonly aufzeichnungen = this.kontext.darf('stats');
+  protected readonly einsicht = this.kontext.darf('cfg_my');
   protected readonly rechtliches = this.kontext.darf('legal');
   private readonly datenschutzAuszug = this.kontext.darf('dsar');
   private readonly datenschutzExport = this.kontext.darf('dsar_org');

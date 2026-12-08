@@ -19,6 +19,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import * as L from 'leaflet';
 import { Api } from '../../core/api/generiert/api';
+import { meinReplayAbfragen } from '../../core/api/generiert/fn/einsatz/mein-replay-abfragen';
 import { replayAbfragen } from '../../core/api/generiert/fn/einsatz/replay-abfragen';
 import { lageeinstellungenAbfragen } from '../../core/api/generiert/fn/lage/lageeinstellungen-abfragen';
 import { EinsatzlogDto } from '../../core/api/generiert/models/einsatzlog-dto';
@@ -79,7 +80,9 @@ const schreiben = (k: string, v: string) => globalThis.localStorage?.setItem(k, 
   template: `
     <section *transloco="let t" class="replay">
       <p>
-        <a routerLink=".." data-test="replay-zurueck">← {{ t('aufzeichnung.verwaltung') }}</a>
+        <a routerLink=".." data-test="replay-zurueck"
+          >← {{ t(meine() ? 'meine_einsaetze.titel' : 'aufzeichnung.verwaltung') }}</a
+        >
       </p>
       @if (daten.error(); as e) {
         <sw-meldung>{{ t(fehler(e)) }}</sw-meldung>
@@ -310,6 +313,8 @@ const schreiben = (k: string, v: string) => globalThis.localStorage?.setItem(k, 
 })
 export class ReplayAnsicht {
   readonly id = input.required<string>();
+  /** Unter «Meine Einsätze» (LO-04): eigener Einsatz, je nach Einstellung anonym. */
+  readonly meine = input(false);
   private readonly api = inject(Api);
   private readonly kontext = inject(OrganisationKontext);
   private readonly transloco = inject(TranslocoService);
@@ -341,9 +346,10 @@ export class ReplayAnsicht {
   protected readonly daten = resource({
     params: () => {
       const mandant = this.kontext.kennung();
-      return mandant ? { mandant, id: this.id() } : undefined;
+      return mandant ? { mandant, id: this.id(), meine: this.meine() } : undefined;
     },
-    loader: ({ params }) => this.api.invoke(replayAbfragen, params),
+    loader: ({ params: { meine, ...p } }) =>
+      this.api.invoke(meine ? meinReplayAbfragen : replayAbfragen, p),
   });
   private readonly einstellungen = resource({
     params: () => this.kontext.kennung() || undefined,

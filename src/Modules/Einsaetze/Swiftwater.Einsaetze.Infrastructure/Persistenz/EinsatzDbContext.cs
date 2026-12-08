@@ -30,6 +30,8 @@ public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options,
 
     public DbSet<Spurpunkt> Spurpunkte => Set<Spurpunkt>();
 
+    public DbSet<Einsichtseinstellung> Einsichtseinstellungen => Set<Einsichtseinstellung>();
+
     /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
     protected override bool KonfigurationGehoertZu(Type konfiguration) =>
         base.KonfigurationGehoertZu(konfiguration) && konfiguration.Namespace?.EndsWith(".Push", StringComparison.Ordinal) != true;
@@ -66,6 +68,18 @@ internal sealed class TeilnahmeKonfiguration : IEntityTypeConfiguration<Teilnahm
         builder.HasOne<Einsatz>().WithMany().HasForeignKey(t => t.EinsatzId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(t => new { t.EinsatzId, t.KontoId }).IsUnique();
         builder.HasIndex(t => new { t.KontoId, t.Ausgetreten });
+    }
+}
+
+internal sealed class EinsichtseinstellungKonfiguration : IEntityTypeConfiguration<Einsichtseinstellung>
+{
+    public void Configure(EntityTypeBuilder<Einsichtseinstellung> builder)
+    {
+        builder.ToTable("Einsichtseinstellungen");
+        builder.HasKey(e => e.Id);
+        builder.Property(e => e.Id).ValueGeneratedNever();
+        builder.Property(e => e.Art).HasMaxLength(20);
+        builder.PrimitiveCollection(e => e.Knoepfe).HasField("_knoepfe");
     }
 }
 

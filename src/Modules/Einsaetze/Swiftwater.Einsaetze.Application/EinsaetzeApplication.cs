@@ -21,6 +21,14 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<AufzeichnungSteuernBefehl, Erledigt>, AufzeichnungSteuernHandler>();
         services.AddScoped<IHandler<AufzeichnungenAbfrage, IReadOnlyList<AufgezeichneterEinsatzDto>>, AufzeichnungenAbfrageHandler>();
         services.AddScoped<IHandler<ReplayAbfrage, ReplayDto>, ReplayAbfrageHandler>();
+        services.AddScoped<IHandler<EinsatzstatistikAbfrage, EinsatzstatistikDto>, EinsatzstatistikAbfrageHandler>();
+        services.AddScoped<IHandler<PersonenstatistikAbfrage, PersonenstatistikDto>, PersonenstatistikAbfrageHandler>();
+        services.AddScoped<IHandler<MeineStatistikAbfrage, PersonenstatistikDto>, MeineStatistikAbfrageHandler>();
+        services.AddScoped<IHandler<MeineEinsaetzeAbfrage, MeineEinsaetzeDto>, MeineEinsaetzeAbfrageHandler>();
+        services.AddScoped<IHandler<MeinLogAbfrage, IReadOnlyList<EinsatzlogDto>>, MeinLogAbfrageHandler>();
+        services.AddScoped<IHandler<MeinReplayAbfrage, ReplayDto>, MeinReplayAbfrageHandler>();
+        services.AddScoped<IHandler<EinsichtAbfrage, EinsichtDto>, EinsichtAbfrageHandler>();
+        services.AddScoped<IHandler<EinsichtSpeichernBefehl, EinsichtDto>, EinsichtSpeichernHandler>();
         services.AddScoped<IHandler<AufzeichnungLoeschenBefehl, Erledigt>, AufzeichnungLoeschenHandler>();
         services.AddScoped<IHandler<EinsaetzeAbfrage, IReadOnlyList<EinsatzKurzDto>>, EinsaetzeAbfrageHandler>();
         services.AddScoped<IHandler<AufgebotOptionenAbfrage, AufgebotOptionenDto>, AufgebotOptionenAbfrageHandler>();
