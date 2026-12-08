@@ -123,6 +123,54 @@ namespace Swiftwater.Organisation.Infrastructure.Persistenz.Organisation.Migrati
                     b.ToTable("Faehigkeiten", "organisation");
                 });
 
+            modelBuilder.Entity("Swiftwater.Organisation.Domain.Einstellungen.Datenschutzauszug", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Art")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid?>("Betroffen")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("BetroffenName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<bool>("Dateien")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("ErstelltVon")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ErstelltVonName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Format")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<DateTimeOffset>("Zeit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("Zeit");
+
+                    b.ToTable("Datenschutzauszuege", "organisation");
+                });
+
             modelBuilder.Entity("Swiftwater.Organisation.Domain.Einstellungen.Organisationseinstellungen", b =>
                 {
                     b.Property<Guid>("Id")

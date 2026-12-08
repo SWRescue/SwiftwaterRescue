@@ -4,6 +4,7 @@ using Swiftwater.Api.Fehlerbehandlung;
 using Swiftwater.Api.Mandanten;
 using Swiftwater.Identitaet.Contracts;
 using Swiftwater.Organisation.Application.Ausbildung;
+using Swiftwater.Organisation.Application.Datenschutz;
 using Swiftwater.Organisation.Application.Einstellungen;
 using Swiftwater.Organisation.Application.Gruppen;
 using Swiftwater.Organisation.Application.Verfuegbarkeit;
@@ -327,5 +328,32 @@ internal static class VerwaltungEndpunkte
             .WithSummary("Impressum, Lizenzen und Datenschutz der Organisation mit den Datenquellen gemäss den Einstellungen; ohne Anmeldung (RC-01 bis RC-04).")
             .Produces<RechtlicheSeiteDto>()
             .AllowAnonymous();
+
+        gruppe.MapPost("/verwaltung/datenschutz/personen/{kontoId:guid}/auszug", async (Guid kontoId, string format, HttpContext http, IHandler<DatenschutzauszugBefehl, Exportdownload> handler, CancellationToken ct) =>
+                Download(await handler.Handle(new DatenschutzauszugBefehl(http.User.KontoId().Wert, kontoId, format), ct)))
+            .WithName("DatenschutzauszugErstellen")
+            .WithSummary("Datenschutzauszug einer Person als PDF oder ZIP (JSON, CSV, Standorte als GeoJSON, Profilbild, eigene Aufnahmen); format = pdf | zip (RC-07).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/pdf", "application/zip")
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(Policies.Recht(Rechte.DatenschutzauszugErstellen));
+
+        gruppe.MapPost("/verwaltung/datenschutz/export", async (string format, bool? dateien, HttpContext http, IHandler<DatenexportBefehl, Exportdownload> handler, CancellationToken ct) =>
+                Download(await handler.Handle(new DatenexportBefehl(http.User.KontoId().Wert, format, dateien ?? false), ct)))
+            .WithName("DatenexportErstellen")
+            .WithSummary("Datenexport der Organisation als ZIP (je Tabelle JSON und CSV, optional Dateien) oder Übersicht als PDF; ohne Passwörter, Schlüssel und Token (RC-08).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/pdf", "application/zip")
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(Policies.Recht(Rechte.DatenexportErstellen));
+
+        gruppe.MapGet("/verwaltung/datenschutz/verlauf", async (IHandler<DatenschutzverlaufAbfrage, IReadOnlyList<DatenschutzauszugDto>> handler, CancellationToken ct) =>
+                (await handler.Handle(new DatenschutzverlaufAbfrage(), ct)).AlsAntwort())
+            .WithName("DatenschutzverlaufAbfragen")
+            .WithSummary("Verlauf der Datenschutzauszüge und Datenexporte, höchstens 200 Einträge (RC-09).")
+            .Produces<IReadOnlyList<DatenschutzauszugDto>>()
+            .RequireAuthorization(Policies.Recht(Rechte.DatenschutzauszugErstellen, Rechte.DatenexportErstellen));
     }
+
+    private static IResult Download(Result<Exportdownload> r) =>
+        r.IstErfolg ? TypedResults.File(r.Wert.Daten, r.Wert.Inhaltstyp, r.Wert.Dateiname) : ResultAntworten.AlsProblem(r.Fehler);
 }

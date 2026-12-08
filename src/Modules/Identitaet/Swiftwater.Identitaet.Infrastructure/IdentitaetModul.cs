@@ -7,6 +7,7 @@ using Swiftwater.Identitaet.Infrastructure.Persistenz;
 using Swiftwater.Identitaet.Infrastructure.Persistenz.Katalog;
 using Swiftwater.Identitaet.Infrastructure.Persistenz.Organisation;
 using Swiftwater.Infrastructure.Datenbank;
+using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Identitaet.Infrastructure;
 
@@ -22,6 +23,7 @@ public static class IdentitaetModul
         services.AddScoped<IKatalogSpeicher, KatalogSpeicher>();
         services.AddScoped<IRollenSpeicher, RollenSpeicher>();
         services.AddScoped<ISitzungspruefung, Sitzungspruefung>();
+        services.AddScoped<IDatenexport, KontenDatenexport>();
 
         services.AddSingleton<IPasswortHasher, PasswortHasher>();
         services.AddSingleton<ZugriffstokenEinstellungen>();

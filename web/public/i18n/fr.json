@@ -684,6 +684,10 @@
     "rechtliches": {
       "zu_lang": "Un texte est trop long.",
       "logo_ungueltig": "Le logo doit être une image (PNG, JPEG ou WebP) jusqu'à 300 Ko."
+    },
+    "datenschutz": {
+      "format": "Le format doit être PDF ou ZIP.",
+      "person_unbekannt": "La personne n'appartient pas à l'organisation."
     }
   },
   "recht": {
@@ -2399,5 +2403,30 @@
     "logo_entfernen": "Supprimer le logo",
     "logo_hinweis": "PNG, JPEG ou WebP jusqu'à 300 Ko ; affiché sur fond clair.",
     "logo_zu_gross": "Le logo dépasse 300 Ko."
+  },
+  "datenschutz": {
+    "titel": "Protection des données",
+    "hinweis": "Renseignements sur les données enregistrées et export de toutes les données de l'organisation. Les mots de passe, clés et jetons d'accès ne sont jamais inclus.",
+    "auszug": "Extrait de données par personne",
+    "auszug_hinweis": "Toutes les données enregistrées sur une personne : lisibles en PDF ou exploitables par machine en ZIP (JSON, CSV, positions en GeoJSON, photo de profil, enregistrements propres).",
+    "person": "Personne",
+    "format_pdf": "Extrait en PDF",
+    "format_zip": "Extrait en ZIP",
+    "export": "Export des données de l'organisation",
+    "export_hinweis": "Toutes les données de l'application en ZIP (JSON et CSV par table) ou un aperçu en PDF.",
+    "dateien": "Inclure les enregistrements vocaux, photos et documents",
+    "export_zip": "Export en ZIP",
+    "export_pdf": "Aperçu en PDF",
+    "verlauf": "Historique",
+    "verlauf_leer": "Aucun extrait ni export pour l'instant.",
+    "zeit": "Date",
+    "art": "Type",
+    "betroffen": "Personne concernée",
+    "format": "Format",
+    "erstellt_von": "Créé par",
+    "art_person": "Extrait de données",
+    "art_organisation": "Export des données",
+    "mit_dateien": "avec fichiers",
+    "erstellt": "Le fichier a été créé."
   }
 }

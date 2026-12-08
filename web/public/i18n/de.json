@@ -684,6 +684,10 @@
     "rechtliches": {
       "zu_lang": "Ein Text ist zu lang.",
       "logo_ungueltig": "Das Logo muss ein Bild (PNG, JPEG oder WebP) bis 300 KB sein."
+    },
+    "datenschutz": {
+      "format": "Das Format muss PDF oder ZIP sein.",
+      "person_unbekannt": "Die Person gehört nicht zur Organisation."
     }
   },
   "recht": {
@@ -2399,5 +2403,30 @@
     "logo_entfernen": "Logo entfernen",
     "logo_hinweis": "PNG, JPEG oder WebP bis 300 KB; erscheint auf hellem Grund.",
     "logo_zu_gross": "Das Logo ist grösser als 300 KB."
+  },
+  "datenschutz": {
+    "titel": "Datenschutz",
+    "hinweis": "Auskunft über gespeicherte Daten und Export aller Daten der Organisation. Passwörter, Schlüssel und Zugangstoken sind nie enthalten.",
+    "auszug": "Datenschutzauszug je Person",
+    "auszug_hinweis": "Alle zu einer Person gespeicherten Daten: lesbar als PDF oder maschinenlesbar als ZIP (JSON, CSV, Standorte als GeoJSON, Profilbild, eigene Aufnahmen).",
+    "person": "Person",
+    "format_pdf": "Auszug als PDF",
+    "format_zip": "Auszug als ZIP",
+    "export": "Datenexport der Organisation",
+    "export_hinweis": "Alle Daten der App als ZIP (je Tabelle JSON und CSV) oder eine Übersicht als PDF.",
+    "dateien": "Sprachaufnahmen, Fotos und Dokumente mitexportieren",
+    "export_zip": "Export als ZIP",
+    "export_pdf": "Übersicht als PDF",
+    "verlauf": "Verlauf",
+    "verlauf_leer": "Noch keine Auszüge oder Exporte.",
+    "zeit": "Zeitpunkt",
+    "art": "Art",
+    "betroffen": "Betroffene Person",
+    "format": "Format",
+    "erstellt_von": "Erstellt von",
+    "art_person": "Datenschutzauszug",
+    "art_organisation": "Datenexport",
+    "mit_dateien": "mit Dateien",
+    "erstellt": "Die Datei wurde erstellt."
   }
 }

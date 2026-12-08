@@ -4819,6 +4819,258 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/datenschutz/personen/{kontoId}/auszug": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Datenschutzauszug einer Person als PDF oder ZIP (JSON, CSV, Standorte als GeoJSON, Profilbild, eigene Aufnahmen); format = pdf | zip (RC-07).",
+        "operationId": "DatenschutzauszugErstellen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/datenschutz/export": {
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Datenexport der Organisation als ZIP (je Tabelle JSON und CSV, optional Dateien) oder Übersicht als PDF; ohne Passwörter, Schlüssel und Token (RC-08).",
+        "operationId": "DatenexportErstellen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dateien",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/datenschutz/verlauf": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Verlauf der Datenschutzauszüge und Datenexporte, höchstens 200 Einträge (RC-09).",
+        "operationId": "DatenschutzverlaufAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/DatenschutzauszugDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsatzkonfiguration": {
       "get": {
         "tags": [
@@ -27554,6 +27806,72 @@
           }
         },
         "description": "Daten, Dienst oder Anbieter, an den die App Anfragen richtet (RC-03, RC-04)."
+      },
+      "DatenschutzauszugDto": {
+        "required": [
+          "id",
+          "zeit",
+          "art",
+          "format",
+          "dateien",
+          "erstelltVon",
+          "erstelltVonName",
+          "betroffen",
+          "betroffenName"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung des Eintrags.",
+            "format": "uuid"
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeitpunkt der Erstellung.",
+            "format": "date-time"
+          },
+          "art": {
+            "type": "string",
+            "description": "`person` (Datenschutzauszug) oder `organisation` (Datenexport)."
+          },
+          "format": {
+            "type": "string",
+            "description": "`pdf` oder `zip`."
+          },
+          "dateien": {
+            "type": "boolean",
+            "description": "Mit Sprachaufnahmen, Fotos und Dokumenten."
+          },
+          "erstelltVon": {
+            "type": "string",
+            "description": "Konto der erstellenden Person.",
+            "format": "uuid"
+          },
+          "erstelltVonName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der erstellenden Person zum Zeitpunkt der Erstellung."
+          },
+          "betroffen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Konto der betroffenen Person (nur Auszug).",
+            "format": "uuid"
+          },
+          "betroffenName": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der betroffenen Person zum Zeitpunkt der Erstellung."
+          }
+        },
+        "description": "Eintrag im Verlauf der Auszüge und Exporte (RC-09)."
       },
       "DurchsageDto": {
         "required": [

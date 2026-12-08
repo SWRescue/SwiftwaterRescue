@@ -53,6 +53,11 @@ export const BIBLIOTHEKEN: readonly { name: string; lizenz: string; link: string
   { name: 'MailKit', lizenz: 'MIT', link: 'https://github.com/jstedfast/MailKit' },
   { name: 'Npgsql', lizenz: 'PostgreSQL', link: 'https://www.npgsql.org' },
   { name: 'PdfPig', lizenz: 'Apache-2.0', link: 'https://github.com/UglyToad/PdfPig' },
+  {
+    name: 'Liberation Sans (Schrift der PDF)',
+    lizenz: 'OFL-1.1',
+    link: 'https://github.com/liberationfonts/liberation-fonts',
+  },
 ];
 
 /** Bereiche der Datenquellen in der Reihenfolge der Seite. */

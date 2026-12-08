@@ -23,6 +23,8 @@ public sealed class OrganisationDbContext(DbContextOptions<OrganisationDbContext
     public DbSet<Organisationseinstellungen> Einstellungen => Set<Organisationseinstellungen>();
 
     public DbSet<RechtlicheAngaben> Rechtliches => Set<RechtlicheAngaben>();
+
+    public DbSet<Datenschutzauszug> Datenschutzauszuege => Set<Datenschutzauszug>();
 }
 
 internal sealed class EinsatzgruppeKonfiguration : IEntityTypeConfiguration<Einsatzgruppe>
@@ -94,5 +96,20 @@ internal sealed class RechtlichesKonfiguration : IEntityTypeConfiguration<Rechtl
         builder.Property(e => e.ZusatzImpressum).HasMaxLength(RechtlicheAngaben.LangMax);
         builder.Property(e => e.ZusatzDatenschutz).HasMaxLength(RechtlicheAngaben.LangMax);
         builder.HasIndex(e => e.TenantId).IsUnique();
+    }
+}
+
+internal sealed class DatenschutzauszugKonfiguration : IEntityTypeConfiguration<Datenschutzauszug>
+{
+    public void Configure(EntityTypeBuilder<Datenschutzauszug> builder)
+    {
+        builder.ToTable("Datenschutzauszuege");
+        builder.HasKey(a => a.Id);
+        builder.Property(a => a.Id).ValueGeneratedNever();
+        builder.Property(a => a.Art).HasMaxLength(20);
+        builder.Property(a => a.Format).HasMaxLength(10);
+        builder.Property(a => a.ErstelltVonName).HasMaxLength(Datenschutzauszug.NameMax);
+        builder.Property(a => a.BetroffenName).HasMaxLength(Datenschutzauszug.NameMax);
+        builder.HasIndex(a => a.Zeit);
     }
 }

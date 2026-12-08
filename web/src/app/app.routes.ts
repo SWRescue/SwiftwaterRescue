@@ -186,6 +186,13 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'datenschutz',
+        loadComponent: () =>
+          import('./features/datenschutz/datenschutz-verwaltung').then(
+            (m) => m.DatenschutzVerwaltung,
+          ),
+      },
+      {
         path: 'aufzeichnungen',
         loadComponent: () =>
           import('./features/auswertung/aufzeichnungen').then((m) => m.Aufzeichnungen),
