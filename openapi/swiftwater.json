@@ -21947,6 +21947,885 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/planungen": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Alle Planungen mit Stand und Anmeldungen (UE-01, UE-06, UE-08).",
+        "operationId": "PlanungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PlanungDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Planung anlegen (UE-01, UE-07 bis UE-09).",
+        "operationId": "PlanungAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/planungen/auswahl": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Einsatztypen mit «Planungen erlaubt», Einsatzgruppen und Personen für das Formular.",
+        "operationId": "PlanungsauswahlAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanungsauswahlDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/planungen/{id}": {
+      "put": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Planung ändern; gestartete sind gesperrt (UE-06).",
+        "operationId": "PlanungAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Planung löschen; nicht während der Einsatz läuft.",
+        "operationId": "PlanungLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/planungen/{id}/kopie": {
+      "post": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Planung kopieren, im Übungsplan ausgeblendet (UE-06).",
+        "operationId": "PlanungKopieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/planungen/{id}/zuruecksetzen": {
+      "post": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Nach dem Ende des Einsatzes wieder vorbereiten; Anmeldungen werden gelöscht (UE-06).",
+        "operationId": "PlanungZuruecksetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/planungen": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Startbare Planungen der Übungsleitung und Übungsplan mit Anmeldung (UE-04, UE-07, UE-08).",
+        "operationId": "MeinePlanungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeinePlanungenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/planungen/{id}/anmeldung": {
+      "put": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Anmelden, abmelden (mit Bemerkung) oder die Antwort zurückziehen (UE-08).",
+        "operationId": "PlanungsanmeldungSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanungsanmeldungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/planungen/{id}/start": {
+      "post": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Planung als Übungsleitung starten; alarmiert das Aufgebot bzw. die Angemeldeten (UE-04, UE-05, UE-09).",
+        "operationId": "PlanungStarten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanungGestartetDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -22931,6 +23810,80 @@
           }
         },
         "description": "Anmeldung mit Anmeldename oder E-Mail und Passwort (KO-01)."
+      },
+      "AnmeldestandDto": {
+        "required": [
+          "offen",
+          "darf",
+          "schluss",
+          "meine",
+          "meineBemerkung",
+          "ja",
+          "nein",
+          "liste"
+        ],
+        "type": "object",
+        "properties": {
+          "offen": {
+            "type": "boolean",
+            "description": "Anmelden ist möglich."
+          },
+          "darf": {
+            "type": "boolean",
+            "description": "Die Person darf sich anmelden."
+          },
+          "schluss": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Anmeldeschluss oder leer.",
+            "format": "date-time"
+          },
+          "meine": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Eigene Antwort: teil, nicht teil oder leer."
+          },
+          "meineBemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eigene Bemerkung."
+          },
+          "ja": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl Zusagen.",
+            "format": "int32"
+          },
+          "nein": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl Absagen.",
+            "format": "int32"
+          },
+          "liste": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PlanungsanmeldungDto"
+            },
+            "description": "Antworten mit Namen; nur für Übungsleitung und Recht «Übungen vorbereiten»."
+          }
+        },
+        "description": "Stand der Anmeldung aus Sicht der Person."
       },
       "AnmeldungDto": {
         "required": [
@@ -30015,6 +30968,30 @@
         },
         "description": "Eine Organisation des angemeldeten Kontos."
       },
+      "MeinePlanungenDto": {
+        "required": [
+          "startbar",
+          "plan"
+        ],
+        "type": "object",
+        "properties": {
+          "startbar": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StartbarePlanungDto"
+            },
+            "description": "Startbare Planungen."
+          },
+          "plan": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlaneintragDto"
+            },
+            "description": "Übungsplan nach Beginn."
+          }
+        },
+        "description": "Planungen für die Einsatz-App: startbare (als Übungsleitung) und der Übungsplan."
+      },
       "MeineRechteDto": {
         "required": [
           "kennung",
@@ -31547,6 +32524,428 @@
           }
         },
         "description": "Person mit ihren Geräten (ER-04)."
+      },
+      "PlaneintragDto": {
+        "required": [
+          "id",
+          "titel",
+          "typname",
+          "typfarbe",
+          "beginn",
+          "ende",
+          "ort",
+          "angaben",
+          "laeuft",
+          "einsatzId",
+          "anmeldung"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "titel": {
+            "type": "string",
+            "description": "Titel."
+          },
+          "typname": {
+            "type": "string",
+            "description": "Einsatztyp."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe des Typs."
+          },
+          "beginn": {
+            "type": "string",
+            "description": "Beginn.",
+            "format": "date-time"
+          },
+          "ende": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende oder leer.",
+            "format": "date-time"
+          },
+          "ort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ort."
+          },
+          "angaben": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Angaben."
+          },
+          "laeuft": {
+            "type": "boolean",
+            "description": "Gestartet und läuft."
+          },
+          "einsatzId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatz, solange er läuft.",
+            "format": "uuid"
+          },
+          "anmeldung": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Anmeldung oder leer, wenn ausgeschaltet.",
+                "$ref": "#/components/schemas/AnmeldestandDto"
+              }
+            ]
+          }
+        },
+        "description": "Eintrag im Übungsplan (UE-07), ohne Aufgebotsmeldung."
+      },
+      "PlanungAnfrage": {
+        "required": [
+          "titel",
+          "meldung",
+          "einsatztypId",
+          "uebungsleitung",
+          "gruppen",
+          "personen",
+          "alle",
+          "imPlan",
+          "beginn",
+          "ende",
+          "ort",
+          "angaben",
+          "anmeldungAn",
+          "anmeldungFuerAlle",
+          "anmeldungGruppen",
+          "anmeldeschluss",
+          "angemeldeteAufbieten"
+        ],
+        "type": "object",
+        "properties": {
+          "titel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Titel (1–100 Zeichen)."
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Aufgebotsmeldung beim Start (1–500 Zeichen)."
+          },
+          "einsatztypId": {
+            "type": "string",
+            "description": "Einsatztyp mit «Planungen erlaubt».",
+            "format": "uuid"
+          },
+          "uebungsleitung": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Personen der Übungsleitung (1–20)."
+          },
+          "gruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aufgebotene Einsatzgruppen."
+          },
+          "personen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aufgebotene Einzelpersonen."
+          },
+          "alle": {
+            "type": "boolean",
+            "description": "Alle beim Typ aufbietbaren Gruppen aufbieten."
+          },
+          "imPlan": {
+            "type": "boolean",
+            "description": "Im Übungsplan zeigen."
+          },
+          "beginn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beginn (Pflicht im Übungsplan).",
+            "format": "date-time"
+          },
+          "ende": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende oder leer.",
+            "format": "date-time"
+          },
+          "ort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ort oder leer."
+          },
+          "angaben": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Weitere Angaben oder leer."
+          },
+          "anmeldungAn": {
+            "type": "boolean",
+            "description": "Anmeldung eingeschaltet (braucht den Übungsplan)."
+          },
+          "anmeldungFuerAlle": {
+            "type": "boolean",
+            "description": "Alle dürfen sich anmelden, sonst nur die Gruppen."
+          },
+          "anmeldungGruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Gruppen für die Anmeldung."
+          },
+          "anmeldeschluss": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Schluss oder leer = bis zum Start.",
+            "format": "date-time"
+          },
+          "angemeldeteAufbieten": {
+            "type": "boolean",
+            "description": "Beim Start die Angemeldeten alarmieren."
+          }
+        },
+        "description": "Planung (vorbereitete Übung) anlegen oder ändern (UE-01, UE-07, UE-08, UE-09)."
+      },
+      "PlanungDto": {
+        "required": [
+          "id",
+          "daten",
+          "typname",
+          "einsatzId",
+          "gestartet",
+          "laeuft",
+          "anmeldungen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "daten": {
+            "description": "Angaben wie im Formular.",
+            "$ref": "#/components/schemas/PlanungAnfrage"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Name des Einsatztyps."
+          },
+          "einsatzId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatz der Durchführung oder leer.",
+            "format": "uuid"
+          },
+          "gestartet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Startzeit oder leer.",
+            "format": "date-time"
+          },
+          "laeuft": {
+            "type": "boolean",
+            "description": "Der Einsatz läuft."
+          },
+          "anmeldungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanungsanmeldungDto"
+            },
+            "description": "Antworten mit Namen."
+          }
+        },
+        "description": "Planung in der Verwaltung."
+      },
+      "PlanungGestartetDto": {
+        "required": [
+          "einsatzId"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatzId": {
+            "type": "string",
+            "description": "Neuer Einsatz.",
+            "format": "uuid"
+          }
+        },
+        "description": "Gestartete Planung."
+      },
+      "PlanungsanmeldungAnfrage": {
+        "required": [
+          "teilnahme",
+          "bemerkung"
+        ],
+        "type": "object",
+        "properties": {
+          "teilnahme": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "true = nehme teil, false = nehme nicht teil, leer = Antwort zurückziehen."
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung (höchstens 200 Zeichen)."
+          }
+        },
+        "description": "Anmelden, abmelden oder zurückziehen."
+      },
+      "PlanungsanmeldungDto": {
+        "required": [
+          "kontoId",
+          "name",
+          "teilnahme",
+          "bemerkung",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Anzeigename."
+          },
+          "teilnahme": {
+            "type": "boolean",
+            "description": "Nimmt teil."
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung oder leer."
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeit der Antwort.",
+            "format": "date-time"
+          }
+        },
+        "description": "Antwort einer Person."
+      },
+      "PlanungsauswahlDto": {
+        "required": [
+          "typen",
+          "gruppen",
+          "personen"
+        ],
+        "type": "object",
+        "properties": {
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanungswahlDto"
+            },
+            "description": "Einsatztypen."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanungswahlDto"
+            },
+            "description": "Einsatzgruppen."
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanungswahlDto"
+            },
+            "description": "Personen."
+          }
+        },
+        "description": "Auswahl für das Formular: Einsatztypen mit «Planungen erlaubt», aktive Gruppen, aktive und eingeladene Personen."
+      },
+      "PlanungswahlDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung (Einsatztyp, Gruppe oder Konto).",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe oder leer."
+          }
+        },
+        "description": "Wählbarer Eintrag im Formular einer Planung."
       },
       "PlsAnfrage": {
         "required": [
@@ -33302,6 +34701,49 @@
         ],
         "description": "Wirkung einer Eigenschaft fester Standorte (MB-14)."
       },
+      "StartbarePlanungDto": {
+        "required": [
+          "id",
+          "titel",
+          "meldung",
+          "typname",
+          "typfarbe",
+          "beginn"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "titel": {
+            "type": "string",
+            "description": "Titel."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Aufgebotsmeldung."
+          },
+          "typname": {
+            "type": "string",
+            "description": "Einsatztyp."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe des Typs."
+          },
+          "beginn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Geplanter Beginn oder leer.",
+            "format": "date-time"
+          }
+        },
+        "description": "Planung, die die Person als Übungsleitung starten kann."
+      },
       "StatistikZeileDto": {
         "required": [
           "adresse",
@@ -34798,6 +36240,9 @@
     },
     {
       "name": "Checklisten"
+    },
+    {
+      "name": "Planungen"
     }
   ]
 }

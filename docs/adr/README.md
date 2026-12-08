@@ -28,3 +28,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0022](0022-kommunikation.md) | Kommunikation (Funk, E-Mail-Alarm, Erreichbarkeit) | vorgeschlagen |
 | [0023](0023-dokumente-fotos.md) | Dokumente und Fotos | vorgeschlagen |
 | [0024](0024-checklisten.md) | Checklisten | vorgeschlagen |
+| [0025](0025-planungen.md) | Planungen (Übungen) | vorgeschlagen |

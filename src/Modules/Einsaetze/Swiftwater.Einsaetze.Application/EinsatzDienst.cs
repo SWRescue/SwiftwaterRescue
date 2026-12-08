@@ -108,6 +108,7 @@ public sealed class EinsatzDienst(
     public async Task<bool> SichtbarAsync(EinsatzKontext k, CancellationToken ct)
     {
         if (k.Einsatz.GestartetVon == k.Akteur || k.Teilnahmen.Any(t => t.KontoId == k.Akteur) || k.Einsatz.BeitrittFuerAlle
+            || k.Einsatz.Uebungsleitung.Contains(k.Akteur)
             || k.Rechte.Rechte.Contains(Rechte.JedenEinsatzLeiten))
         {
             return true;
@@ -203,9 +204,17 @@ public sealed class EinsatzKontext(
 
     public bool FunktionAn(string funktion) => Funktionen.Contains(funktion);
 
-    /// <summary>EI-10: Leitung nur mit Teilnahme, über Spezialrolle, Einrückoption, Recht oder als Ersteller.</summary>
+    /// <summary>
+    /// EI-10: Leitung nur mit Teilnahme, über Spezialrolle, Einrückoption, Recht oder als Ersteller. Ausnahme ist die
+    /// Übungsleitung einer gestarteten Planung (UE-04).
+    /// </summary>
     public bool IstLeitung(Guid kontoId)
     {
+        if (einsatz.Laeuft && einsatz.Uebungsleitung.Contains(kontoId))
+        {
+            return true;
+        }
+
         if (!einsatz.Laeuft || teilnahmen.FirstOrDefault(t => t.KontoId == kontoId && t.Aktiv) is not { } t)
         {
             return false;
@@ -224,6 +233,11 @@ public sealed class EinsatzKontext(
     {
         get
         {
+            if (einsatz.Laeuft && einsatz.Uebungsleitung.Contains(akteur))
+            {
+                return true;
+            }
+
             if (!Teilnehmend)
             {
                 return false;
@@ -241,5 +255,5 @@ public sealed class EinsatzKontext(
     }
 
     /// <summary>NA-01, NA-03: Teilnehmende (auch ausgetretene) und, falls eingestellt, alle, die den Einsatz sehen.</summary>
-    public bool DarfNachrichtenLesen => Ich is not null || konfig.Einstellungen.AlleNachrichtenLesen;
+    public bool DarfNachrichtenLesen => Ich is not null || einsatz.Uebungsleitung.Contains(akteur) || konfig.Einstellungen.AlleNachrichtenLesen;
 }

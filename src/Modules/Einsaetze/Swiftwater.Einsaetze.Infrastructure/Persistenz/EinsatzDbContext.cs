@@ -44,7 +44,9 @@ internal sealed class EinsatzKonfiguration : IEntityTypeConfiguration<Einsatz>
         builder.Property(e => e.Meldung).HasMaxLength(Einsatz.MeldungMaxLaenge);
         builder.PrimitiveCollection(e => e.Gruppen).HasField("_gruppen");
         builder.PrimitiveCollection(e => e.Personen).HasField("_personen");
+        builder.PrimitiveCollection(e => e.Uebungsleitung).HasField("_uebungsleitung");
         builder.HasIndex(e => e.Beendet);
+        builder.HasIndex(e => e.PlanungId);
     }
 }
 

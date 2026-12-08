@@ -12,6 +12,7 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
 
     private readonly List<Guid> _gruppen = [];
     private readonly List<Guid> _personen = [];
+    private readonly List<Guid> _uebungsleitung = [];
 
     private Einsatz(Guid id)
         : base(id)
@@ -65,6 +66,12 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
 
     public IReadOnlyList<Guid> Personen => _personen;
 
+    /// <summary>Übungsleitung einer gestarteten Planung: Rechte der Einsatzleitung ohne Teilnahme, kein Alarm (UE-04).</summary>
+    public IReadOnlyList<Guid> Uebungsleitung => _uebungsleitung;
+
+    /// <summary>Vorbereitete Planung, aus der der Einsatz gestartet wurde (UE-01, EI-33).</summary>
+    public Guid? PlanungId { get; private set; }
+
     public bool Laeuft => Beendet is null;
 
     public static Result<Einsatz> Starten(EinsatzStart start)
@@ -94,9 +101,11 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
             GestartetVon = start.Von,
             BezugId = start.BezugId,
             AlleAufgeboten = start.Alle,
+            PlanungId = start.PlanungId,
         };
         einsatz._gruppen.AddRange(start.Gruppen.Distinct());
         einsatz._personen.AddRange(start.Personen.Distinct());
+        einsatz._uebungsleitung.AddRange((start.Uebungsleitung ?? []).Distinct());
         return einsatz;
     }
 
@@ -160,7 +169,9 @@ public sealed record EinsatzStart(
     IReadOnlyCollection<Guid> Gruppen,
     IReadOnlyCollection<Guid> Personen,
     bool Alle,
-    Guid? BezugId);
+    Guid? BezugId,
+    IReadOnlyCollection<Guid>? Uebungsleitung = null,
+    Guid? PlanungId = null);
 
 /// <summary>Neu aufgebotene Gruppen und Personen.</summary>
 public sealed record Aufgebot(IReadOnlyList<Guid> Gruppen, IReadOnlyList<Guid> Personen, bool Alle)

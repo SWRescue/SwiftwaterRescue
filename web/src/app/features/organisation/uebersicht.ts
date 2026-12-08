@@ -6,6 +6,7 @@ import { MeineAngaben } from './meine-angaben';
 import { MeineSicherheit } from '../sicherheit/meine-sicherheit';
 import { MeineErreichbarkeit } from '../kommunikation-verwaltung/meine-erreichbarkeit';
 import { MeineChecklisten } from '../checklisten/meine-checklisten';
+import { Uebungsplan } from '../planungen/uebungsplan';
 
 /** Eigene Angaben (Verfügbarkeit, Gruppen, Ausbildung) und Rechte in der Organisation. */
 @Component({
@@ -17,8 +18,10 @@ import { MeineChecklisten } from '../checklisten/meine-checklisten';
     MeineSicherheit,
     MeineErreichbarkeit,
     MeineChecklisten,
+    Uebungsplan,
   ],
   template: `
+    <sw-uebungsplan />
     <sw-meine-checklisten />
     <sw-meine-erreichbarkeit />
     <sw-meine-angaben />
