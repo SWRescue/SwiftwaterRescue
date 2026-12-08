@@ -37,6 +37,9 @@ public interface IOrganisationSpeicher
     /// <summary>Einstellungen des Mandanten; fehlen sie, werden Standardwerte angelegt (gespeichert erst mit <see cref="SpeichernAsync"/>).</summary>
     Task<Organisationseinstellungen> EinstellungenAsync(CancellationToken ct);
 
+    /// <summary>Angaben für Impressum und Datenschutz; fehlen sie, leer (beim Speichern angelegt).</summary>
+    Task<RechtlicheAngaben> RechtlichesAsync(CancellationToken ct);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 

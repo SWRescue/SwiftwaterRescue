@@ -52,16 +52,28 @@ internal sealed class OrganisationSpeicher(OrganisationDbContext db) : IOrganisa
         return neu;
     }
 
+    public async Task<RechtlicheAngaben> RechtlichesAsync(CancellationToken ct)
+    {
+        if (await db.Rechtliches.FirstOrDefaultAsync(ct) is { } vorhanden)
+        {
+            return vorhanden;
+        }
+
+        var neu = RechtlicheAngaben.Standard();
+        db.Rechtliches.Add(neu);
+        return neu;
+    }
+
     public async Task SpeichernAsync(CancellationToken ct)
     {
         try
         {
             await db.SaveChangesAsync(ct);
         }
-        catch (DbUpdateException) when (db.ChangeTracker.Entries<Organisationseinstellungen>().Any(e => e.State == EntityState.Added))
+        catch (DbUpdateException) when (NeueEinzelzeilen().Any())
         {
             // Einstellungen gleichzeitig angelegt (eindeutiger Index): die anderen übernehmen und erneut speichern
-            foreach (var neu in db.ChangeTracker.Entries<Organisationseinstellungen>().Where(e => e.State == EntityState.Added).ToList())
+            foreach (var neu in NeueEinzelzeilen().ToList())
             {
                 neu.State = EntityState.Detached;
             }
@@ -69,6 +81,9 @@ internal sealed class OrganisationSpeicher(OrganisationDbContext db) : IOrganisa
             await db.SaveChangesAsync(ct);
         }
     }
+
+    private IEnumerable<Microsoft.EntityFrameworkCore.ChangeTracking.EntityEntry> NeueEinzelzeilen() =>
+        db.ChangeTracker.Entries().Where(e => e.State == EntityState.Added && e.Entity is Organisationseinstellungen or RechtlicheAngaben);
 }
 
 internal sealed class VerfuegbarkeitSpeicher(VerfuegbarkeitDbContext db) : IVerfuegbarkeitSpeicher

@@ -258,4 +258,28 @@ public sealed class OrganisationTests(SwiftwaterApi api) : IClassFixture<Swiftwa
         Assert.Equal(HttpStatusCode.BadRequest, (await admin.ErsetzenAsync($"{Org}/einstellungen", new EinstellungenDto("de", "ms", 0))).StatusCode);
         Assert.Equal(HttpStatusCode.Forbidden, (await client.HolenAsync($"{Org}/applog")).StatusCode);
     }
+
+    [Fact]
+    public async Task Rechtliches_einstellen_und_ohne_Anmeldung_lesen()
+    {
+        var admin = await AdminAsync();
+        var daten = new RechtlichesDto("SLRG Muster", "Seeweg 1", "info@example.ch", "Vorstand", "datenschutz@example.ch", "Schweiz", null, "Zusatz", "data:image/png;base64,iVBORw0KGgo=");
+        var gespeichert = await (await admin.ErsetzenAsync($"{Org}/verwaltung/rechtliches", daten)).LesenAsync<RechtlichesDto>();
+        Assert.Equal("SLRG Muster", gespeichert.Name);
+
+        // RC-05: Logo nur als Bild
+        var falsch = await admin.ErsetzenAsync($"{Org}/verwaltung/rechtliches", daten with { Logo = "javascript:alert(1)" });
+        Assert.Equal(HttpStatusCode.BadRequest, falsch.StatusCode);
+
+        // RC-01: ohne Anmeldung, mit Datenquellen gemäss Einstellungen (RC-03)
+        var seite = await (await _client.HolenAsync($"{Org}/rechtliches")).LesenAsync<RechtlicheSeiteDto>();
+        Assert.Equal("datenschutz@example.ch", seite.Angaben.Datenschutzkontakt);
+        Assert.Contains(seite.Quellen, q => q.Bereich == "geodaten" && q.Name == "OpenStreetMap");
+        Assert.Contains(seite.Quellen, q => q.Bereich == "karte");
+        Assert.NotNull(seite.Geaendert);
+
+        // Verwaltung nur mit dem Recht «legal»
+        var (mitglied, _) = await MitgliedAsync("rechtlich");
+        Assert.Equal(HttpStatusCode.Forbidden, (await mitglied.HolenAsync($"{Org}/verwaltung/rechtliches")).StatusCode);
+    }
 }

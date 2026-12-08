@@ -42,6 +42,7 @@ public static class UmweltApplication
         Handler<Messstationen>(services);
         services.AddScoped<ITeilnahmeBeendet, UmweltEinsatzEnde>();
         services.AddScoped<IWassertemperatur, Wassertemperatur>();
+        services.AddScoped<IDatenquellen, UmweltDatenquellen>();
         services.AddScoped<IPersonEntfernt, UmweltPersonEntfernt>();
         return services;
     }

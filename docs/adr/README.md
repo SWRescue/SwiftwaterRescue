@@ -32,3 +32,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0026](0026-uebungselemente.md) | Übungselemente | vorgeschlagen |
 | [0027](0027-einsatzkonzepte.md) | Einsatzkonzepte | vorgeschlagen |
 | [0028](0028-aufzeichnung-replay.md) | Aufzeichnung und Replay | vorgeschlagen |
+| [0029](0029-rechtliches.md) | Impressum, Lizenzen und Datenschutz | vorgeschlagen |

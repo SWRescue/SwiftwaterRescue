@@ -1,3 +1,5 @@
+using Swiftwater.SharedKernel;
+
 namespace Swiftwater.Organisation.Contracts;
 
 /// <summary>Allgemeine Einstellungen der Organisation.</summary>
@@ -30,3 +32,30 @@ public sealed record ApplogDto(IReadOnlyList<LogeintragDto> Eintraege, bool Weit
 /// <param name="Bemerkung">Bemerkung.</param>
 /// <param name="Stand">Bei Ausbildungen: Stand am Ablauftag.</param>
 public sealed record KalenderEintragDto(string Art, Guid KontoId, DateTimeOffset Von, DateTimeOffset? Bis, string Text, string? Bemerkung, string? Stand);
+
+/// <summary>Angaben für Impressum und Datenschutz (RC-05) und Logo (RC-06); leere Felder = keine Angabe.</summary>
+/// <param name="Name">Name im Impressum; leer = Name der Organisation.</param>
+/// <param name="Adresse">Adresse (mehrzeilig).</param>
+/// <param name="Kontakt">E-Mail, Telefon, Website.</param>
+/// <param name="Verantwortlich">Verantwortliche Person bzw. Stelle.</param>
+/// <param name="Datenschutzkontakt">Kontakt für Datenschutzfragen.</param>
+/// <param name="Hosting">Hosting bzw. Ort der Daten.</param>
+/// <param name="ZusatzImpressum">Zusätzlicher Text im Impressum.</param>
+/// <param name="ZusatzDatenschutz">Zusätzlicher Text in der Datenschutzerklärung.</param>
+/// <param name="Logo">Logo als data-URL (PNG, JPEG oder WebP, bis 300 KB).</param>
+public sealed record RechtlichesDto(
+    string? Name,
+    string? Adresse,
+    string? Kontakt,
+    string? Verantwortlich,
+    string? Datenschutzkontakt,
+    string? Hosting,
+    string? ZusatzImpressum,
+    string? ZusatzDatenschutz,
+    string? Logo);
+
+/// <summary>Inhalt der Seite «Impressum, Lizenzen &amp; Datenschutz» einer Organisation (RC-01 bis RC-04).</summary>
+/// <param name="Angaben">Angaben der Organisation.</param>
+/// <param name="Quellen">Datenquellen und Dienste gemäss den aktuellen Einstellungen.</param>
+/// <param name="Geaendert">Letzte Änderung der Angaben.</param>
+public sealed record RechtlicheSeiteDto(RechtlichesDto Angaben, IReadOnlyList<Datenquelle> Quellen, DateTimeOffset? Geaendert);

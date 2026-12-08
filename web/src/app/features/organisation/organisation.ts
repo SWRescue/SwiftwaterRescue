@@ -1,10 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   effect,
   inject,
   input,
+  resource,
 } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -15,6 +17,7 @@ import { Alarm } from '../../core/echtzeit/alarm';
 import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
 import { Api } from '../../core/api/generiert/api';
 import { faelligkeitenAusfuehren } from '../../core/api/generiert/fn/kommunikation/faelligkeiten-ausfuehren';
+import { rechtlicheSeiteAbfragen } from '../../core/api/generiert/fn/verwaltung/rechtliche-seite-abfragen';
 
 /** Abstand, in dem offene Seiten fällige Arbeiten anstossen (IMAP-Abruf, stiller Test, Probealarm; ADR 0022). */
 export const FAELLIGKEITEN_MS = 60_000;
@@ -30,7 +33,12 @@ export const FAELLIGKEITEN_MS = 60_000;
       @if (rechte.error()) {
         <sw-meldung>{{ t(fehler(rechte.error())) }}</sw-meldung>
       } @else if (rechte.hasValue()) {
-        <h1 translate="no">{{ rechte.value().name }}</h1>
+        <div class="org-kopf">
+          @if (logo(); as l) {
+            <img class="org-logo" [src]="l" alt="" data-test="org-logo" />
+          }
+          <h1 translate="no">{{ rechte.value().name }}</h1>
+        </div>
         <nav class="reiter" [attr.aria-label]="t('organisation.bereiche')">
           <a routerLink="." [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="aktiv">
             {{ t('organisation.uebersicht') }}
@@ -130,6 +138,11 @@ export const FAELLIGKEITEN_MS = 60_000;
               >{{ t('aufzeichnung.verwaltung') }}</a
             >
           }
+          @if (rechtliches()) {
+            <a routerLink="rechtliches" routerLinkActive="aktiv" data-test="nav-rechtliches">{{
+              t('rechtliches.verwaltung')
+            }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -137,10 +150,33 @@ export const FAELLIGKEITEN_MS = 60_000;
         </nav>
         <router-outlet />
         <sw-alarm [mandant]="mandant()" />
+        <footer class="org-fuss">
+          <a [routerLink]="['/rechtliches', mandant()]" data-test="link-rechtliches">{{
+            t('rechtliches.titel')
+          }}</a>
+        </footer>
       } @else {
         <p>{{ t('allgemein.laedt') }}</p>
       }
     </main>
+  `,
+  styles: `
+    .org-kopf {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .org-logo {
+      max-height: 3rem;
+      max-width: 9rem;
+      background: #fff;
+      padding: 0.2rem;
+      border-radius: 0.25rem;
+    }
+    .org-fuss {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -155,6 +191,7 @@ export class Organisation {
   protected readonly einstellungen = this.kontext.darf('cfg_func');
   protected readonly applog = this.kontext.darf('applog');
   protected readonly aufzeichnungen = this.kontext.darf('stats');
+  protected readonly rechtliches = this.kontext.darf('legal');
   protected readonly einsatz = this.kontext.darf('cfg_inc');
   protected readonly karte = this.kontext.darf('cfg_map');
   protected readonly geo = this.kontext.darf('geo');
@@ -168,6 +205,18 @@ export class Organisation {
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();
 
+  private readonly api = inject(Api);
+  private readonly rechtlicheSeite = resource({
+    params: () => this.mandant(),
+    loader: ({ params: mandant }) => this.api.invoke(rechtlicheSeiteAbfragen, { mandant }),
+  });
+
+  /** Logo der Organisation (RC-06), nur als Bild. */
+  protected readonly logo = computed(() => {
+    const l = this.rechtlicheSeite.value()?.angaben.logo;
+    return l && /^data:image\/(png|jpeg|webp);base64,/.test(l) ? l : null;
+  });
+
   constructor() {
     effect(() => this.kontext.kennung.set(this.mandant()));
     // Echtzeit erst nach bestätigter Mitgliedschaft (sonst lehnt der Hub ab).
@@ -177,7 +226,7 @@ export class Organisation {
       }
     });
     // Ohne Dauerprozess beim Hosting stossen offene Seiten die fälligen Arbeiten an; der Server sperrt Doppelläufe.
-    const api = inject(Api);
+    const api = this.api;
     const zeitgeber = setInterval(() => {
       if (document.visibilityState === 'visible' && this.kontext.meineRechte.hasValue()) {
         api.invoke(faelligkeitenAusfuehren, { mandant: this.mandant() }).catch(() => undefined);

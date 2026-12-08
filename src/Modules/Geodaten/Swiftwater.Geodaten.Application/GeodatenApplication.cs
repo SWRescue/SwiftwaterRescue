@@ -11,6 +11,7 @@ public static class GeodatenApplication
     {
         services.AddScoped<GewaessernetzDienst>();
         services.AddScoped<ObjektDienst>();
+        services.AddScoped<IDatenquellen, GeodatenDatenquellen>();
         services.AddScoped<IGeodaten>(sp => sp.GetRequiredService<ObjektDienst>());
         services.AddScoped<IHandler<GewaessernetzAbfrage, GewaessernetzDto>, GewaessernetzAbfrageHandler>();
         services.AddScoped<IHandler<GewaessernetzMeldenBefehl, Erledigt>, GewaessernetzMeldenHandler>();

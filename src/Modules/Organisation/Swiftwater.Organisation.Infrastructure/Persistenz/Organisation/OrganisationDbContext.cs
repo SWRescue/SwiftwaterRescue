@@ -21,6 +21,8 @@ public sealed class OrganisationDbContext(DbContextOptions<OrganisationDbContext
     public DbSet<Ausbildungseintrag> Ausbildungen => Set<Ausbildungseintrag>();
 
     public DbSet<Organisationseinstellungen> Einstellungen => Set<Organisationseinstellungen>();
+
+    public DbSet<RechtlicheAngaben> Rechtliches => Set<RechtlicheAngaben>();
 }
 
 internal sealed class EinsatzgruppeKonfiguration : IEntityTypeConfiguration<Einsatzgruppe>
@@ -72,6 +74,25 @@ internal sealed class EinstellungenKonfiguration : IEntityTypeConfiguration<Orga
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Id).ValueGeneratedNever();
         builder.Property(e => e.Vorgabesprache).HasMaxLength(2);
+        builder.HasIndex(e => e.TenantId).IsUnique();
+    }
+}
+
+internal sealed class RechtlichesKonfiguration : IEntityTypeConfiguration<RechtlicheAngaben>
+{
+    public void Configure(EntityTypeBuilder<RechtlicheAngaben> builder)
+    {
+        builder.ToTable("Rechtliches");
+        builder.HasKey(e => e.Id);
+        builder.Property(e => e.Id).ValueGeneratedNever();
+        builder.Property(e => e.Name).HasMaxLength(RechtlicheAngaben.KurzMax);
+        builder.Property(e => e.Verantwortlich).HasMaxLength(RechtlicheAngaben.KurzMax);
+        builder.Property(e => e.Adresse).HasMaxLength(RechtlicheAngaben.MittelMax);
+        builder.Property(e => e.Kontakt).HasMaxLength(RechtlicheAngaben.MittelMax);
+        builder.Property(e => e.Datenschutzkontakt).HasMaxLength(RechtlicheAngaben.MittelMax);
+        builder.Property(e => e.Hosting).HasMaxLength(RechtlicheAngaben.MittelMax);
+        builder.Property(e => e.ZusatzImpressum).HasMaxLength(RechtlicheAngaben.LangMax);
+        builder.Property(e => e.ZusatzDatenschutz).HasMaxLength(RechtlicheAngaben.LangMax);
         builder.HasIndex(e => e.TenantId).IsUnique();
     }
 }

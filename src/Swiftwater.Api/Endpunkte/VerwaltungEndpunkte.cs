@@ -305,5 +305,27 @@ internal static class VerwaltungEndpunkte
             .WithSummary("Applikationslog, neuste zuerst, je 200 Einträge (VW-06).")
             .Produces<ApplogDto>()
             .RequireAuthorization(Policies.Recht(Rechte.ApplikationslogEinsehen));
+
+        gruppe.MapGet("/verwaltung/rechtliches", async (IHandler<RechtlichesAbfrage, RechtlichesDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RechtlichesAbfrage(), ct)).AlsAntwort())
+            .WithName("RechtlichesAbfragen")
+            .WithSummary("Angaben für Impressum und Datenschutz und Logo der Organisation (RC-05).")
+            .Produces<RechtlichesDto>()
+            .RequireAuthorization(Policies.Recht(Rechte.ImpressumEinstellen));
+
+        gruppe.MapPut("/verwaltung/rechtliches", async (RechtlichesDto daten, HttpContext http, IHandler<RechtlichesSpeichernBefehl, RechtlichesDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RechtlichesSpeichernBefehl(http.User.KontoId().Wert, daten), ct)).AlsAntwort())
+            .WithName("RechtlichesSpeichern")
+            .WithSummary("Angaben für Impressum und Datenschutz speichern (RC-05, RC-06).")
+            .Produces<RechtlichesDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(Policies.Recht(Rechte.ImpressumEinstellen));
+
+        gruppe.MapGet("/rechtliches", async (IHandler<RechtlicheSeiteAbfrage, RechtlicheSeiteDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RechtlicheSeiteAbfrage(), ct)).AlsAntwort())
+            .WithName("RechtlicheSeiteAbfragen")
+            .WithSummary("Impressum, Lizenzen und Datenschutz der Organisation mit den Datenquellen gemäss den Einstellungen; ohne Anmeldung (RC-01 bis RC-04).")
+            .Produces<RechtlicheSeiteDto>()
+            .AllowAnonymous();
     }
 }

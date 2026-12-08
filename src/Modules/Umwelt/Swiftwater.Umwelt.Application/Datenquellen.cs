@@ -1,0 +1,14 @@
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Umwelt.Application;
+
+/// <summary>Hydrologische Daten des BAFU (RC-03).</summary>
+internal sealed class UmweltDatenquellen : IDatenquellen
+{
+    public Task<IReadOnlyList<Datenquelle>> QuellenAsync(CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<Datenquelle>>(
+        [
+            new("hydro", "Hydrologische Daten", "Bundesamt für Umwelt BAFU", "https://www.hydrodaten.admin.ch", "Open Government Data, mit Quellenangabe"),
+            new("hydro", "existenz.ch API", "BAFU über existenz.ch", "https://api.existenz.ch", "Open Government Data, mit Quellenangabe"),
+        ]);
+}
