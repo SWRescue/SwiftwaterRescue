@@ -109,6 +109,13 @@ export const routes: Routes = [
           import('./features/lage-verwaltung/lage-einstellungen').then((m) => m.LageEinstellungen),
       },
       {
+        path: 'sicherheit',
+        loadComponent: () =>
+          import('./features/sicherheit-verwaltung/sicherheit-einstellungen').then(
+            (m) => m.SicherheitEinstellungen,
+          ),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

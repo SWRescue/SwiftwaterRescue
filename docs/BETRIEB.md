@@ -136,6 +136,18 @@ Gewässernetz und Objekte am Gewässer (ADR 0020) holt die API aus den Quellen, 
 - Ohne eingerichtete Quelle fragt die Oberfläche Overpass direkt vom Gerät ab und meldet das Ergebnis für die Statistik.
 - Prüfen: «Plattform → Geodaten-Quellen» → «Testen» (fragt 5 km um Bern ab), danach steht die Quelle in der Statistik.
 
+## Umwelt
+Messdaten des BAFU (ADR 0021) holt die API für alle Mandanten gemeinsam und hält sie zwischen. Ausgehende Verbindungen: `api.existenz.ch` und `www.hydrodaten.admin.ch` (Messstationen), `opendata.adsb.fi` und `api.adsb.lol` (Helikopter). Alle ohne Schlüssel.
+
+| Einstellung | Bedeutung |
+|---|---|
+| `Umwelt:Schnittstelle` | Schnittstelle api.existenz.ch verwenden (Standard ein). |
+| `Umwelt:Webseite` | Daten der Karte auf hydrodaten.admin.ch für Gefahrenstufe, Einordnung und als Ersatz (Standard ein). |
+| `Umwelt:ZwischenspeicherS` | Messwerte zwischenspeichern in Sekunden (Standard 300; das BAFU misst alle 10 Minuten). |
+
+- Stand der Quellen: «Sicherheit und Umwelt» in der Verwaltung der Organisation (Messstationen und ADS-B).
+- Helikopter: Quellen, Filter und Umkreis stellt jede Organisation ein; fallen alle Quellen aus, pausiert die Abfrage 20 s.
+
 ## Native App (CI)
 Der Workflow `mobile.yml` läuft bei Änderungen in `mobile/`: `flutter analyze`, `flutter test`, dann Android-APK (Linux) und iOS-IPA (macOS) **ohne Signatur** als Artefakte des Laufs. Signaturschlüssel, Firebase-Angaben der App und Zugänge zu App Store Connect und Google Play kommen später nur als Secrets dazu, nie ins Repository.
 

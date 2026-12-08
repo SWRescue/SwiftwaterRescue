@@ -404,3 +404,21 @@ public sealed record LageverwaltungDto(
     IReadOnlyList<string[]> Symbolsaetze,
     IReadOnlyList<string> NavigationsApps,
     IReadOnlyList<string> Koordinatensysteme);
+
+/// <summary>Ein Punkt in WGS84.</summary>
+/// <param name="Breite">Breite.</param>
+/// <param name="Laenge">Länge.</param>
+public sealed record OrtDto(double Breite, double Laenge);
+
+/// <summary>Bezugspunkte eines Einsatzes für andere Module (z. B. Messstationen, Wassertemperatur, Unwetter).</summary>
+public interface IEinsatzorte
+{
+    /// <summary>PLS des Einsatzes und der Rettlinge, ohne Prüfung der Rechte (nur für interne Abläufe).</summary>
+    Task<IReadOnlyList<OrtDto>> PlsAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>PLS, Rettlinge und alle Punkte der Markierungen, Bereiche und Linien des Einsatzes (Relevanzzone, HE-04).</summary>
+    Task<IReadOnlyList<OrtDto>> LageorteAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Bezugspunkte der aktiven festen Standorte des Mandanten (HE-05).</summary>
+    Task<IReadOnlyList<OrtDto>> FesteStandorteAsync(CancellationToken ct);
+}

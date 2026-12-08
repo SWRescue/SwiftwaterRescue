@@ -449,6 +449,33 @@
       "server_ungueltig": "Indirizzo del server Overpass non valido (http o https, al massimo 10).",
       "umkreis_ungueltig": "Raggio non valido (da 100 m a 30 km).",
       "nicht_verfuegbar": "La rete idrografica non è disponibile."
+    },
+    "heli": {
+      "aus": "La visualizzazione elicotteri è disattivata.",
+      "bereich": "Un valore è fuori dall’intervallo consentito.",
+      "kennung": "Un nominativo non è valido (da 2 a 8 caratteri A–Z, 0–9, -; nome al massimo 60 caratteri).",
+      "leitung": "Solo la direzione di un intervento in corso può farlo.",
+      "liste_lang": "La lista dei nominativi è troppo lunga (max. 60).",
+      "quelle": "Fonte di dati sconosciuta.",
+      "wahl": "Scelta non valida."
+    },
+    "sicherheit": {
+      "antwort": "Risposta non valida.",
+      "baender": "I limiti di temperatura non sono validi (da 1 a 8 valori crescenti da −2 a 35 °C).",
+      "kaelteschutz": "Questa protezione termica non esiste.",
+      "kaelteschutz_aus": "Questa protezione termica è disattivata.",
+      "minuten": "I valori indicativi non sono validi (uno in più dei limiti, da 1 a 600 min).",
+      "notruf_beendet": "La chiamata d’emergenza è già terminata.",
+      "notruf_eigener": "Non puoi confermare la tua chiamata d’emergenza.",
+      "notruf_nicht_gefunden": "Questa chiamata d’emergenza non esiste.",
+      "ort": "La posizione non è valida.",
+      "temperatur": "La temperatura dell’acqua deve essere tra −2 e 35 °C."
+    },
+    "umwelt": {
+      "anzahl": "Il numero di stazioni deve essere tra 1 e 10.",
+      "station": "Questa stazione di misura non esiste.",
+      "umkreis": "Il raggio deve essere tra 1 e 100 km.",
+      "zu_viele": "Troppe stazioni personali (max. 20)."
     }
   },
   "recht": {
@@ -1030,7 +1057,31 @@
     "linie_entfernt": "ha rimosso la linea «{{ name }}»",
     "bereich_entfernt": "ha rimosso l’area «{{ name }}»",
     "abgesucht": "ha segnato {{ m }} m come perlustrati",
-    "abgesucht_zurueck": "ha segnato {{ m }} m come non perlustrati"
+    "abgesucht_zurueck": "ha segnato {{ m }} m come non perlustrati",
+    "sos": "ha attivato una chiamata d’emergenza",
+    "sos_auto": "chiamata d’emergenza automatica (uomo a terra)",
+    "sos_quittiert": "risponde alla chiamata d’emergenza di {{ person }}",
+    "sos_ende": "ha terminato la chiamata d’emergenza di {{ person }}",
+    "wz_start": "Tempo in acqua {{ person }} avviato ({{ kaelteschutz }}, valore {{ minuten }} min)",
+    "wz_auto_start": "Tempo in acqua {{ person }} avviato automaticamente ({{ kaelteschutz }}, valore {{ minuten }} min)",
+    "wz_ende": "Tempo in acqua {{ person }} terminato dopo {{ minuten }} min",
+    "wz_auto_ende": "Tempo in acqua {{ person }} terminato automaticamente dopo {{ minuten }} min",
+    "wz_kaelteschutz": "Protezione termica {{ person }}: {{ kaelteschutz }}",
+    "wz_temperatur": "Temperatura dell’acqua impostata: {{ grad }} °C",
+    "wz_temperatur_station": "Temperatura dell’acqua dalla stazione: {{ grad }} °C",
+    "wz_vorwarnung": "Preavviso tempo in acqua {{ person }} ({{ minuten }} di {{ richtwert }} min)",
+    "wz_richtwert": "Valore del tempo in acqua {{ person }} raggiunto ({{ minuten }} di {{ richtwert }} min)",
+    "tm_frage": "Uomo a terra: domanda a {{ person }} ({{ minuten }} min di immobilità, {{ grund }})",
+    "tm_verloren": "Uomo a terra: posizione di {{ person }} persa da {{ minuten }} min ({{ grund }})",
+    "tm_eskaliert": "Uomo a terra: nessuna risposta da {{ person }}, chiamata d’emergenza attivata",
+    "tm_ok": "Uomo a terra: {{ person }} ha confermato",
+    "tm_kontakt": "Uomo a terra: contatto stabilito con {{ person }}",
+    "tm_wieder": "Uomo a terra: posizione di {{ person }} ripristinata",
+    "tm_bewegt": "Uomo a terra: {{ person }} si muove di nuovo",
+    "pa_beginn": "Valori all’inizio: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "pa_ende": "Valori alla fine: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "heli_an": "ha attivato la visualizzazione elicotteri",
+    "heli_aus": "ha disattivato la visualizzazione elicotteri"
   },
   "lage": {
     "menue": "Menu",
@@ -1115,7 +1166,9 @@
       "markierungen": "Segnaposti",
       "standorte": "Luoghi fissi",
       "personen": "Soccorritori e persone da soccorrere",
-      "objekte": "Oggetti lungo il corso d’acqua"
+      "objekte": "Oggetti lungo il corso d’acqua",
+      "pegel": "Stazioni di misura",
+      "helikopter": "Elicotteri"
     },
     "fenster": {
       "menue": "Menu",
@@ -1126,7 +1179,9 @@
       "fliess": "Velocità della corrente",
       "markierung": "Segnaposto",
       "distanz": "Distanza lungo il fiume",
-      "gebiet": "Area di ricerca"
+      "gebiet": "Area di ricerca",
+      "wasserzeit": "Tempo in acqua e uomo a terra",
+      "pegel": "Livello e portata"
     },
     "objekt_uebernehmen": "Riprendi come luogo fisso",
     "objekt_uebernommen": "Ripreso come luogo fisso."
@@ -1246,5 +1301,157 @@
       "server": "Server",
       "geraet": "Dispositivo"
     }
+  },
+  "sicherheit": {
+    "notruf": "Chiamata d’emergenza",
+    "notruf_auto": "Chiamata d’emergenza (automatica)",
+    "kommt": "{{ name }} sta arrivando",
+    "ich_komme": "Arrivo",
+    "beenden": "Termina",
+    "totmann_frage": "Tutto a posto? Conferma per favore.",
+    "alles_ok": "Tutto ok",
+    "hinweis": {
+      "wasserzeit_richtwert": "{{ name }}: valore indicativo del tempo in acqua raggiunto",
+      "wasserzeit_vorwarnung": "{{ name }}: tempo in acqua quasi raggiunto"
+    },
+    "countdown": "Chiamata d’emergenza tra {{ s }} s",
+    "sofort": "Invia subito",
+    "sos_hinweis": "Chiamata d’emergenza: tenere premuto {{ s }} s",
+    "notruf_gesendet": "Chiamata d’emergenza inviata",
+    "temperatur": "Temperatura dell’acqua {{ grad }} °C",
+    "quelle": {
+      "manuell": "manuale",
+      "station": "stazione di misura"
+    },
+    "temperatur_unbekannt": "Temperatura dell’acqua sconosciuta",
+    "temperatur_setzen": "Imposta temperatura",
+    "temperatur_station": "Dalla stazione di misura",
+    "kaelteschutz": "Protezione termica",
+    "schutz": {
+      "none": "Nessuna",
+      "wet": "Muta umida",
+      "dry": "Muta stagna"
+    },
+    "grund": {
+      "rolle": "ruolo speciale",
+      "option": "opzione d’intervento",
+      "wasser": "in acqua"
+    },
+    "keine_vorgabe": "Nessuna preimpostazione",
+    "wasserzeit_ende": "Fuori dall’acqua",
+    "wasserzeit_start": "In acqua",
+    "im_wasser": "In acqua",
+    "niemand_im_wasser": "Nessuno è in acqua.",
+    "automatisch": "automatico",
+    "fuer": "Per",
+    "totmann": "Uomo a terra",
+    "totmann_keine": "Nessun avviso.",
+    "totmann_art": {
+      "stillstand": "Immobilità",
+      "verloren": "Posizione persa"
+    },
+    "kontakt": "Contatto stabilito",
+    "ueberwacht": "La tua posizione è monitorata (uomo a terra).",
+    "wasserzeit": "Tempo in acqua",
+    "meine_titel": "La mia sicurezza",
+    "stationen_suchen": "Cerca stazione (corso d’acqua, luogo, numero)"
+  },
+  "umwelt": {
+    "pegel": "Livello e portata",
+    "messzeit": "Misura {{ zeit }}",
+    "abfluss": "{{ wert }} m³/s",
+    "pegel_mum": "{{ wert }} m s.l.m.",
+    "pegel_m": "Livello {{ wert }} m",
+    "temperatur": "{{ wert }} °C",
+    "gefahrenstufe": "Grado di pericolo {{ stufe }}",
+    "keine_werte": "Nessun valore attuale",
+    "nicht_erreichbar": "I dati di misura non sono disponibili; sono mostrati gli ultimi valori.",
+    "keine_stationen": "Nessuna stazione di misura nelle vicinanze.",
+    "protokoll": "Valori registrati",
+    "phase": {
+      "beginn": "Inizio dell’intervento",
+      "ende": "Fine dell’intervento"
+    },
+    "abgerufen": "Recuperato alle {{ zeit }}",
+    "quelle": "Fonte: Ufficio federale dell’ambiente UFAM"
+  },
+  "heli": {
+    "titel": "Elicotteri",
+    "an": "Mostra elicotteri",
+    "aus": "Nascondi elicotteri",
+    "am_boden": "a terra",
+    "hoehe": "{{ m }} m",
+    "tempo": "{{ kmh }} km/h",
+    "gesehen": "visto {{ zeit }}",
+    "hauptschalter": "Visualizzazione elicotteri attivata",
+    "filter": "Mostra",
+    "filter_rettung": "Solo elicotteri di soccorso (lista)",
+    "filter_heli": "Tutti gli elicotteri",
+    "filter_alle": "Tutti gli aeromobili",
+    "sichtbarkeit": "Visibile per",
+    "sicht_alle": "Tutti i membri",
+    "sicht_teilnehmende": "Partecipanti",
+    "sicht_leitung": "Direzione d’intervento",
+    "sicht_niemand": "Nessuno",
+    "oeffentlich": "Anche nella vista pubblica",
+    "replay": "Salva le tracce per la revisione",
+    "max_hoehe": "Quota massima (m)",
+    "max_alter": "Età massima della posizione (s)",
+    "spur": "Lunghezza della traccia (min)",
+    "intervall": "Intervallo di interrogazione (s)",
+    "heim": "Raggio senza intervento (km)",
+    "heim_hinweis": "0 = nessuna visualizzazione senza intervento; altrimenti attorno alle ubicazioni fisse.",
+    "liste": "Nominativi di soccorso",
+    "liste_hinweis": "Una riga per nominativo: prefisso, poi il nome (p. es. «RGA Rega»).",
+    "je_typ": "Attivato per questi tipi d’intervento",
+    "quelle": {
+      "adsbfi": "adsb.fi",
+      "adsblol": "adsb.lol"
+    }
+  },
+  "sicherheitseinstellungen": {
+    "titel": "Sicurezza e ambiente",
+    "notruf": "Chiamata d’emergenza, tempo in acqua e uomo a terra",
+    "empfaenger": "La chiamata d’emergenza va a",
+    "empf": {
+      "nahe": "Soccorritori vicini e direzione",
+      "leitung": "Solo direzione",
+      "alle": "Tutti i partecipanti"
+    },
+    "umkreis_km": "Raggio (km)",
+    "halten": "Tenere premuto (s)",
+    "countdown": "Conto alla rovescia (s)",
+    "bestaetigen": "Richiedi conferma di ricezione",
+    "baender": "Limiti di temperatura (°C)",
+    "baender_hinweis": "Crescenti, separati da «;», p. es. «5; 10; 15; 20».",
+    "minuten": "Valori indicativi in minuti ({{ schutz }})",
+    "minuten_hinweis": "Per protezione un valore in più dei limiti, dal freddo al caldo. Le protezioni deselezionate non sono offerte.",
+    "standard": "Protezione termica predefinita",
+    "vorwarnung": "Preavviso a (% del valore)",
+    "stufe": "Livello d’allarme",
+    "automatisch": "Rilevare automaticamente il tempo in acqua (posizione)",
+    "automatisch_s": "Inizio dopo (s) in acqua",
+    "stopp_s": "Fine dopo (s) fuori",
+    "abstand_m": "Distanza dall’asse del corso d’acqua (m)",
+    "temperatur_umkreis": "Temperatura da stazioni nel raggio di (km)",
+    "totmann_hinweis": "Sono monitorate le persone con uno di questi ruoli o opzioni e, a scelta, tutte quelle in acqua.",
+    "totmann_wasser": "Monitorare tutti in acqua",
+    "still_min": "Immobilità dopo (min)",
+    "still_m": "Movimento inferiore a (m)",
+    "antwort_s": "Tempo di risposta (s)",
+    "notruf_s": "Chiamata automatica dopo (s), 0 = mai",
+    "verloren": "Avvisare se la posizione è persa",
+    "verloren_min": "Posizione persa dopo (min)",
+    "bewegung": "Il movimento chiude la domanda",
+    "anzahl": "Numero di stazioni",
+    "seen": "Includere stazioni sui laghi",
+    "quellen": "Fonti di dati",
+    "quelle": {
+      "schnittstelle": "Interfaccia UFAM",
+      "webseite": "Sito web UFAM"
+    },
+    "ausgeschaltet": "(disattivata)",
+    "erfolgreich": "ultimo successo {{ zeit }}",
+    "nie": "mai interrogata"
   }
 }

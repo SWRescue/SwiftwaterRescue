@@ -11582,6 +11582,2184 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/sicherheit": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Laufende Notrufe, Wasserzeiten, Kälteschutz, Wassertemperatur, offene Totmann-Meldungen und Hinweise; prüft dabei Warnungen und Totmann.",
+        "operationId": "SicherheitsstandAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SicherheitsstandDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/notrufe": {
+      "post": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Notruf mit eigenem Standort auslösen (SO-01 bis SO-03); nur Teilnehmende.",
+        "operationId": "NotrufAusloesen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NotrufAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/notrufe/{notrufId}/quittieren": {
+      "post": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Notruf quittieren: «Ich komme» (SO-04).",
+        "operationId": "NotrufQuittieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "notrufId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/notrufe/{notrufId}/beenden": {
+      "post": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Notruf beenden; die auslösende Person oder die Einsatzleitung (SO-05).",
+        "operationId": "NotrufBeenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "notrufId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/wasserzeit/start": {
+      "post": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Wasserzeit starten, für sich selbst oder als Einsatzleitung für andere (WZT-01).",
+        "operationId": "WasserzeitStarten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WasserzeitAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/wasserzeit/ende": {
+      "post": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Wasserzeit beenden (WZT-01).",
+        "operationId": "WasserzeitBeenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WasserzeitAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/kaelteschutz": {
+      "put": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Kälteschutz im Einsatz setzen, für sich oder als Einsatzleitung für andere (WZT-03).",
+        "operationId": "KaelteschutzSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KaelteschutzAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/wassertemperatur": {
+      "put": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Wassertemperatur von Hand setzen oder entfernen (WZT-04); nur Einsatzleitung.",
+        "operationId": "WassertemperaturSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WassertemperaturAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/totmann/{meldungId}": {
+      "post": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Totmann-Meldung beantworten: «ok» von der Person, «kontakt» von der Einsatzleitung (TM-03, TM-05).",
+        "operationId": "TotmannAntworten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "meldungId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TotmannAntwortAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/umwelt/messstationen": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Alle Messstationen des BAFU mit aktuellen Werten und die persönlichen Stationen (PA-01, PA-02, PA-07).",
+        "operationId": "MessstationenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessstationenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/messstationen": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Nächste Messstationen zu den PLS und die zu Beginn und am Ende festgehaltenen Werte (PA-04, PA-06).",
+        "operationId": "EinsatzMessstationenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzMessstationenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/umwelt/meine-messstationen": {
+      "put": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Persönliche Messstationen (höchstens 20) (PA-07).",
+        "operationId": "MeineMessstationenSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeineStationenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/ich/kaelteschutz": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Persönliche Vorgabe des Kälteschutzes und zuletzt verwendeter (WZT-03).",
+        "operationId": "MeinKaelteschutzAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PersoenlicherKaelteschutzDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Persönliche Vorgabe des Kälteschutzes setzen oder entfernen (WZT-03).",
+        "operationId": "MeinKaelteschutzSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeinKaelteschutzAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/sicherheit": {
+      "get": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen von Notruf, Wasserzeit und Totmann (SO-06, WZT-02, TM-01).",
+        "operationId": "SicherheitseinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SicherheitseinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen von Notruf, Wasserzeit und Totmann ändern.",
+        "operationId": "SicherheitseinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SicherheitseinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/umwelt": {
+      "get": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen «Pegel und Abfluss»: Umkreis, Stationen je PLS, Seen (PA-05).",
+        "operationId": "UmwelteinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UmwelteinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen «Pegel und Abfluss» ändern.",
+        "operationId": "UmwelteinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UmwelteinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/umwelt/quellen": {
+      "get": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Stand der Datenquellen der Messstationen (PA-08).",
+        "operationId": "UmweltquellenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/QuellenstandDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/helikopter": {
+      "get": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Helikopter in der Relevanzzone des Einsatzes (HE-01, HE-04).",
+        "operationId": "HelikopterAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelikopterDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Helikopter im Einsatz ein- oder ausschalten; nur Einsatzleitung (HE-02).",
+        "operationId": "HelikopterSchalten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelikopterSchaltenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/helikopter": {
+      "get": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Helikopter um die aktiven festen Standorte, ohne Einsatz (HE-05).",
+        "operationId": "HelikopterUmgebungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelikopterDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/helikopter": {
+      "get": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Einstellungen der Helikopter-Anzeige (HE-02, HE-03, HE-05).",
+        "operationId": "HelikoptereinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelikoptereinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Einstellungen der Helikopter-Anzeige ändern.",
+        "operationId": "HelikoptereinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HelikoptereinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/helikopter/quellen": {
+      "get": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Stand der ADS-B-Quellen.",
+        "operationId": "AdsbQuellenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdsbQuellenstandDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -12256,6 +14434,60 @@
           }
         },
         "description": "Abwesenheit erfassen oder ändern."
+      },
+      "AdsbQuellenstandDto": {
+        "required": [
+          "quelle",
+          "versucht",
+          "erfolgreich",
+          "luftfahrzeuge",
+          "millisekunden",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "quelle": {
+            "type": "string"
+          },
+          "versucht": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "erfolgreich": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "luftfahrzeuge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "millisekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Stand einer ADS-B-Quelle für die Verwaltung."
       },
       "AnmeldenAnfrage": {
         "required": [
@@ -13368,6 +15600,132 @@
           }
         },
         "description": "Eintrag im Einsatzlog."
+      },
+      "EinsatzMessstationenDto": {
+        "required": [
+          "stationen",
+          "protokoll",
+          "abgerufen",
+          "erreichbar"
+        ],
+        "type": "object",
+        "properties": {
+          "stationen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessstationDto"
+            }
+          },
+          "protokoll": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatzmessungDto"
+            }
+          },
+          "abgerufen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "erreichbar": {
+            "type": "boolean"
+          }
+        },
+        "description": "Messstationen eines Einsatzes: die nächsten zu den PLS und die festgehaltenen Werte."
+      },
+      "EinsatzmessungDto": {
+        "required": [
+          "phase",
+          "zeit",
+          "stationId",
+          "name",
+          "distanzM",
+          "abfluss",
+          "pegelMeereshoehe",
+          "pegel",
+          "temperatur",
+          "gefahrenstufe",
+          "messzeit"
+        ],
+        "type": "object",
+        "properties": {
+          "phase": {
+            "type": "string"
+          },
+          "zeit": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "stationId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "distanzM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "pegelMeereshoehe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "pegel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "temperatur": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "gefahrenstufe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "messzeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          }
+        },
+        "description": "Werte einer Station zu Beginn oder am Ende des Einsatzes (PA-06)."
       },
       "EinsatzStartenAnfrage": {
         "required": [
@@ -14950,6 +17308,217 @@
         },
         "description": "Einsatzgruppe anlegen oder ändern."
       },
+      "HelikopterDto": {
+        "required": [
+          "an",
+          "sichtbar",
+          "schaltbar",
+          "intervallS",
+          "luftfahrzeuge",
+          "abgerufen",
+          "erreichbar"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean",
+            "description": "Anzeige eingeschaltet (Hauptschalter und Schalter des Einsatzes)."
+          },
+          "sichtbar": {
+            "type": "boolean",
+            "description": "Die Person darf sie sehen."
+          },
+          "schaltbar": {
+            "type": "boolean",
+            "description": "Die Person darf im Einsatz ein- und ausschalten."
+          },
+          "intervallS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Abfrageintervall der App.",
+            "format": "int32"
+          },
+          "luftfahrzeuge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LuftfahrzeugDto"
+            },
+            "description": "Gefilterte Luftfahrzeuge in der Relevanzzone."
+          },
+          "abgerufen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte erfolgreiche Abfrage der Quellen.",
+            "format": "date-time"
+          },
+          "erreichbar": {
+            "type": "boolean",
+            "description": "Mindestens eine Quelle hat geantwortet."
+          }
+        },
+        "description": "Helikopter im Einsatz bzw. in der Umgebung."
+      },
+      "HelikoptereinstellungenDto": {
+        "required": [
+          "an",
+          "quellen",
+          "filter",
+          "sichtbarkeit",
+          "oeffentlich",
+          "replay",
+          "umkreisKm",
+          "maxHoeheM",
+          "maxAlterS",
+          "spurMin",
+          "intervallS",
+          "heimKm",
+          "rettungsliste",
+          "einsatztypenAus",
+          "bekannteQuellen"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean"
+          },
+          "quellen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filter": {
+            "type": "string"
+          },
+          "sichtbarkeit": {
+            "type": "string"
+          },
+          "oeffentlich": {
+            "type": "boolean"
+          },
+          "replay": {
+            "type": "boolean"
+          },
+          "umkreisKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maxHoeheM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "maxAlterS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "spurMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "intervallS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "heimKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "rettungsliste": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RettungskennungDto"
+            }
+          },
+          "einsatztypenAus": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "bekannteQuellen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Einstellungen der Helikopter-Anzeige (HE-02, HE-03, HE-05)."
+      },
+      "HelikopterSchaltenAnfrage": {
+        "required": [
+          "an"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean"
+          }
+        }
+      },
+      "HinweisDto": {
+        "required": [
+          "art",
+          "schluessel",
+          "text",
+          "stufe",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "z. B. «wasserzeit»."
+          },
+          "schluessel": {
+            "type": "string",
+            "description": "Eindeutiger Schlüssel (für das Ausblenden)."
+          },
+          "text": {
+            "type": "string",
+            "description": "Hinweistext."
+          },
+          "stufe": {
+            "type": "string",
+            "description": "Stufe."
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          }
+        },
+        "description": "Hinweis für den Kopf des Menüs."
+      },
       "IchDto": {
         "required": [
           "id",
@@ -15092,6 +17661,47 @@
           }
         },
         "description": "Die eigene Lage im Einsatz."
+      },
+      "KaelteschutzAnfrage": {
+        "required": [
+          "kontoId",
+          "kaelteschutz"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Andere Person (nur Einsatzleitung).",
+            "format": "uuid"
+          },
+          "kaelteschutz": {
+            "type": "string",
+            "description": "none, wet oder dry."
+          }
+        },
+        "description": "Kälteschutz im Einsatz setzen."
+      },
+      "KaelteschutzDto": {
+        "required": [
+          "kontoId",
+          "kaelteschutz"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "kaelteschutz": {
+            "type": "string",
+            "description": "none, wet oder dry."
+          }
+        },
+        "description": "Kälteschutz einer Person im Einsatz."
       },
       "KalenderEintragDto": {
         "required": [
@@ -15709,6 +18319,147 @@
         },
         "description": "Eintrag im Applikationslog (VW-06)."
       },
+      "LuftfahrzeugDto": {
+        "required": [
+          "hex",
+          "rufzeichen",
+          "kennzeichen",
+          "typ",
+          "beschreibung",
+          "rettung",
+          "helikopter",
+          "breite",
+          "laenge",
+          "hoeheM",
+          "amBoden",
+          "geschwindigkeitMs",
+          "kurs",
+          "steigrateMs",
+          "gesehen",
+          "spur"
+        ],
+        "type": "object",
+        "properties": {
+          "hex": {
+            "type": "string",
+            "description": "ICAO-Adresse."
+          },
+          "rufzeichen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Callsign."
+          },
+          "kennzeichen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Registrierung."
+          },
+          "typ": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "ICAO-Typ."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Typbezeichnung."
+          },
+          "rettung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name aus der Liste der Rettungshelikopter oder leer."
+          },
+          "helikopter": {
+            "type": "boolean",
+            "description": "Drehflügler (Kategorie A7) oder Rettungshelikopter."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "hoeheM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Höhe in Metern.",
+            "format": "double"
+          },
+          "amBoden": {
+            "type": "boolean",
+            "description": "Am Boden."
+          },
+          "geschwindigkeitMs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Geschwindigkeit über Grund in m/s.",
+            "format": "double"
+          },
+          "kurs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Kurs in Grad.",
+            "format": "double"
+          },
+          "steigrateMs": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Steig- oder Sinkrate in m/s.",
+            "format": "double"
+          },
+          "gesehen": {
+            "type": "string",
+            "description": "Zeit der Position.",
+            "format": "date-time"
+          },
+          "spur": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpurpunktDto"
+            },
+            "description": "Spur der letzten Minuten, älteste zuerst."
+          }
+        },
+        "description": "Ein Luftfahrzeug auf der Karte (HE-01); Einheiten SI."
+      },
       "MandantAendernAnfrage": {
         "required": [
           "name",
@@ -16010,6 +18761,21 @@
         },
         "description": "Rechte des angemeldeten Kontos in einer Organisation; die Oberfläche blendet danach aus (BE-08)."
       },
+      "MeineStationenAnfrage": {
+        "required": [
+          "stationen"
+        ],
+        "type": "object",
+        "properties": {
+          "stationen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "description": "Persönliche Messstationen."
+      },
       "MeineVerfuegbarkeitDto": {
         "required": [
           "stand",
@@ -16038,6 +18804,191 @@
           }
         },
         "description": "Eigene Verfügbarkeit: Stand, Abwesenheiten und Regeln."
+      },
+      "MeinKaelteschutzAnfrage": {
+        "required": [
+          "kaelteschutz"
+        ],
+        "type": "object",
+        "properties": {
+          "kaelteschutz": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "none, wet oder dry; leer entfernt die Vorgabe."
+          }
+        },
+        "description": "Persönliche Vorgabe des Kälteschutzes setzen."
+      },
+      "MessstationDto": {
+        "required": [
+          "id",
+          "name",
+          "gewaesser",
+          "see",
+          "breite",
+          "laenge",
+          "abfluss",
+          "pegelMeereshoehe",
+          "pegel",
+          "temperatur",
+          "gefahrenstufe",
+          "einordnung",
+          "messzeit",
+          "distanzM"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Stationsnummer des BAFU."
+          },
+          "name": {
+            "type": "string",
+            "description": "Ort der Station."
+          },
+          "gewaesser": {
+            "type": "string",
+            "description": "Gewässer, leer wenn unbekannt."
+          },
+          "see": {
+            "type": "boolean",
+            "description": "Station an einem See."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "m³/s.",
+            "format": "double"
+          },
+          "pegelMeereshoehe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Pegel in m ü. M.",
+            "format": "double"
+          },
+          "pegel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Pegel in m über dem Nullpunkt.",
+            "format": "double"
+          },
+          "temperatur": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Wassertemperatur in °C.",
+            "format": "double"
+          },
+          "gefahrenstufe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "1 bis 5.",
+            "format": "int32"
+          },
+          "einordnung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einordnung des BAFU (Deutsch)."
+          },
+          "messzeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Jüngste Messung.",
+            "format": "date-time"
+          },
+          "distanzM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Distanz zum nächsten Bezugspunkt in m, nur bei Stationen eines Einsatzes.",
+            "format": "double"
+          }
+        },
+        "description": "Messstation mit aktuellen Werten (PA-01, PA-02)."
+      },
+      "MessstationenDto": {
+        "required": [
+          "stationen",
+          "abgerufen",
+          "erreichbar",
+          "meine"
+        ],
+        "type": "object",
+        "properties": {
+          "stationen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessstationDto"
+            },
+            "description": "Stationen mit ihren aktuellen Werten."
+          },
+          "abgerufen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter erfolgreicher Abruf.",
+            "format": "date-time"
+          },
+          "erreichbar": {
+            "type": "boolean",
+            "description": "Die Quellen haben zuletzt geantwortet."
+          },
+          "meine": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Persönliche Stationen der angemeldeten Person (PA-07)."
+          }
+        },
+        "description": "Alle Messstationen (Karte, Auswahl der persönlichen Stationen)."
       },
       "MitgliedAufnehmenAnfrage": {
         "required": [
@@ -16416,6 +19367,202 @@
           "Ausstehend"
         ],
         "description": "Stand des gelieferten Gewässernetzes."
+      },
+      "NotrufAnfrage": {
+        "required": [
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          }
+        },
+        "description": "Notruf auslösen mit Standort (falls bekannt)."
+      },
+      "NotrufbedienungDto": {
+        "required": [
+          "haltenS",
+          "countdownS",
+          "bestaetigen"
+        ],
+        "type": "object",
+        "properties": {
+          "haltenS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Dauer des Drückens in Sekunden.",
+            "format": "int32"
+          },
+          "countdownS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Countdown in Sekunden (0 = ohne).",
+            "format": "int32"
+          },
+          "bestaetigen": {
+            "type": "boolean",
+            "description": "Vor dem Auslösen bestätigen."
+          }
+        },
+        "description": "Bedienung des SOS-Knopfs."
+      },
+      "NotrufDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "name",
+          "breite",
+          "laenge",
+          "ausgeloest",
+          "automatisch",
+          "quittiertVon",
+          "quittiert",
+          "eigener",
+          "darfBeenden"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Auslösende Person.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name der Person."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort beim Auslösen.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort beim Auslösen.",
+            "format": "double"
+          },
+          "ausgeloest": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          },
+          "automatisch": {
+            "type": "boolean",
+            "description": "Vom Totmann ausgelöst."
+          },
+          "quittiertVon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der ersten Person, die quittiert hat."
+          },
+          "quittiert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit der Quittung.",
+            "format": "date-time"
+          },
+          "eigener": {
+            "type": "boolean",
+            "description": "Von der handelnden Person ausgelöst."
+          },
+          "darfBeenden": {
+            "type": "boolean",
+            "description": "Die handelnde Person darf ihn beenden (selbst oder Einsatzleitung)."
+          }
+        },
+        "description": "Ein laufender Notruf."
+      },
+      "NotrufeinstellungenDto": {
+        "required": [
+          "empfaenger",
+          "umkreisKm",
+          "haltenS",
+          "countdownS",
+          "bestaetigen"
+        ],
+        "type": "object",
+        "properties": {
+          "empfaenger": {
+            "type": "string",
+            "description": "nahe, leitung oder alle."
+          },
+          "umkreisKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "0.1 bis 50.",
+            "format": "double"
+          },
+          "haltenS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "1 bis 5.",
+            "format": "int32"
+          },
+          "countdownS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "0 bis 10.",
+            "format": "int32"
+          },
+          "bestaetigen": {
+            "type": "boolean",
+            "description": "Bestätigen."
+          }
+        },
+        "description": "Einstellungen des Notrufs (SO-06)."
       },
       "ObjektartDto": {
         "required": [
@@ -16826,6 +19973,30 @@
         },
         "description": "Administrator setzt ein Passwort zurück; die Person muss beim nächsten Anmelden ein eigenes setzen (KO-03)."
       },
+      "PersoenlicherKaelteschutzDto": {
+        "required": [
+          "kaelteschutz",
+          "angeboten"
+        ],
+        "type": "object",
+        "properties": {
+          "kaelteschutz": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Vorgabe oder leer."
+          },
+          "angeboten": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Angebotene Kälteschutze."
+          }
+        },
+        "description": "Persönlicher Kälteschutz im Profil."
+      },
       "PersonAusbildungDto": {
         "required": [
           "kontoId",
@@ -17082,6 +20253,76 @@
           }
         },
         "description": "Abweichung bestätigen, Verknüpfung lösen oder neuen Stand übernehmen."
+      },
+      "QuellenstandDto": {
+        "required": [
+          "quelle",
+          "eingeschaltet",
+          "erreichbar",
+          "versucht",
+          "erfolgreich",
+          "stationen",
+          "werte",
+          "millisekunden",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "quelle": {
+            "type": "string"
+          },
+          "eingeschaltet": {
+            "type": "boolean"
+          },
+          "erreichbar": {
+            "type": "boolean"
+          },
+          "versucht": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "erfolgreich": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "stationen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "werte": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "millisekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Stand einer Datenquelle (PA-08)."
       },
       "QuellenstatistikDto": {
         "required": [
@@ -17621,6 +20862,21 @@
         },
         "description": "PLS eines Rettlings (SG-02)."
       },
+      "RettungskennungDto": {
+        "required": [
+          "kennung",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kennung": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
       "RichtlinieDto": {
         "required": [
           "minLaenge",
@@ -17835,6 +21091,127 @@
         },
         "description": "Rolle anlegen oder ändern."
       },
+      "SicherheitseinstellungenDto": {
+        "required": [
+          "notruf",
+          "wasserzeit",
+          "totmann"
+        ],
+        "type": "object",
+        "properties": {
+          "notruf": {
+            "description": "Notruf.",
+            "$ref": "#/components/schemas/NotrufeinstellungenDto"
+          },
+          "wasserzeit": {
+            "description": "Wasserzeit.",
+            "$ref": "#/components/schemas/WasserzeiteinstellungenDto"
+          },
+          "totmann": {
+            "description": "Totmann.",
+            "$ref": "#/components/schemas/TotmanneinstellungenDto"
+          }
+        },
+        "description": "Einstellungen der Sicherheit (Recht «Funktionen einstellen»)."
+      },
+      "SicherheitsstandDto": {
+        "required": [
+          "notrufAn",
+          "notrufbedienung",
+          "notrufe",
+          "wasserzeitAn",
+          "kaelteschutze",
+          "meinKaelteschutz",
+          "temperatur",
+          "wasserzeiten",
+          "kaelteschutz",
+          "totmannAn",
+          "ichUeberwacht",
+          "totmann",
+          "hinweise"
+        ],
+        "type": "object",
+        "properties": {
+          "notrufAn": {
+            "type": "boolean",
+            "description": "Funktion «Notruf (SOS)» beim Einsatztyp eingeschaltet."
+          },
+          "notrufbedienung": {
+            "description": "Dauer des Drückens, Countdown und Bestätigung (SO-01, SO-06).",
+            "$ref": "#/components/schemas/NotrufbedienungDto"
+          },
+          "notrufe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NotrufDto"
+            },
+            "description": "Laufende Notrufe (SO-03)."
+          },
+          "wasserzeitAn": {
+            "type": "boolean",
+            "description": "Funktion «Wasserzeit» eingeschaltet."
+          },
+          "kaelteschutze": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Angebotene Kälteschutze."
+          },
+          "meinKaelteschutz": {
+            "type": "string",
+            "description": "Vorgewählter Kälteschutz der handelnden Person (WZT-02)."
+          },
+          "temperatur": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Geltende Wassertemperatur (WZT-04).",
+                "$ref": "#/components/schemas/WassertemperaturDto"
+              }
+            ]
+          },
+          "wasserzeiten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WasserzeitDto"
+            },
+            "description": "Laufende Wasserzeiten (WZT-05)."
+          },
+          "kaelteschutz": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KaelteschutzDto"
+            },
+            "description": "Im Einsatz gesetzter Kälteschutz je Person (WZT-10)."
+          },
+          "totmannAn": {
+            "type": "boolean",
+            "description": "Funktion «Totmann» eingeschaltet."
+          },
+          "ichUeberwacht": {
+            "type": "boolean",
+            "description": "Die handelnde Person wird überwacht (Hinweis, Bewegungssensor)."
+          },
+          "totmann": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TotmannDto"
+            },
+            "description": "Offene Meldungen: die eigene Rückfrage, der Einsatzleitung alle."
+          },
+          "hinweise": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HinweisDto"
+            },
+            "description": "Aktuelle Warnungen für den Kopf des Menüs."
+          }
+        },
+        "description": "Sicherheit im Einsatz für die Einsatz-App: Notrufe, Wasserzeit, Totmann und Hinweise."
+      },
       "SitzungDto": {
         "required": [
           "id",
@@ -18006,6 +21383,47 @@
         },
         "description": "Spezialrolle anlegen oder ändern."
       },
+      "SpurpunktDto": {
+        "required": [
+          "breite",
+          "laenge",
+          "hoeheM",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "hoeheM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "zeit": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "description": "Punkt der Spur eines Luftfahrzeugs."
+      },
       "StandDto": {
         "required": [
           "faehigkeitId",
@@ -18090,6 +21508,23 @@
           "manuell": {
             "type": "boolean",
             "description": "Von Hand gesetzt."
+          },
+          "abstandGewaesser": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Abstand zum nächsten Gewässer in Metern, vom Gerät berechnet (WZ-04).",
+            "format": "double"
+          },
+          "bewegung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Erkannte Bewegung: «fahrzeug», «schnell», «bewegt» (Bewegungssensor), «still» oder leer (WZ-04, TM-02)."
           }
         },
         "description": "Eigener Standort (EK-01)."
@@ -18527,6 +21962,192 @@
         },
         "description": "Ton für kritische Alarme."
       },
+      "TotmannAntwortAnfrage": {
+        "required": [
+          "antwort"
+        ],
+        "type": "object",
+        "properties": {
+          "antwort": {
+            "type": "string",
+            "description": "ok oder kontakt."
+          }
+        },
+        "description": "Antwort auf eine Totmann-Meldung: «ok» (Person) oder «kontakt» (Einsatzleitung)."
+      },
+      "TotmannDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "name",
+          "art",
+          "beginn",
+          "eskaliert",
+          "breite",
+          "laenge",
+          "standortZeit",
+          "eigene"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Überwachte Person.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "art": {
+            "type": "string",
+            "description": "«stillstand» oder «verloren»."
+          },
+          "beginn": {
+            "type": "string",
+            "description": "Beginn der Meldung.",
+            "format": "date-time"
+          },
+          "eskaliert": {
+            "type": "boolean",
+            "description": "Der Einsatzleitung gemeldet."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Letzter Standort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Letzter Standort.",
+            "format": "double"
+          },
+          "standortZeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit des letzten Standorts.",
+            "format": "date-time"
+          },
+          "eigene": {
+            "type": "boolean",
+            "description": "Rückfrage an die handelnde Person."
+          }
+        },
+        "description": "Offene Totmann-Meldung."
+      },
+      "TotmanneinstellungenDto": {
+        "required": [
+          "rollen",
+          "optionen",
+          "wasser",
+          "stillMin",
+          "stillM",
+          "antwortS",
+          "notrufS",
+          "verloren",
+          "verlorenMin",
+          "verlorenStufe",
+          "bewegung"
+        ],
+        "type": "object",
+        "properties": {
+          "rollen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Überwachte Spezialrollen."
+          },
+          "optionen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Überwachte Einrückoptionen."
+          },
+          "wasser": {
+            "type": "boolean",
+            "description": "Laufende Wasserzeit überwachen."
+          },
+          "stillMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "1 bis 60.",
+            "format": "int32"
+          },
+          "stillM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "5 bis 200.",
+            "format": "int32"
+          },
+          "antwortS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "15 bis 600.",
+            "format": "int32"
+          },
+          "notrufS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "0 bis 1800, 0 = nie.",
+            "format": "int32"
+          },
+          "verloren": {
+            "type": "boolean",
+            "description": "Fehlende Standorte melden."
+          },
+          "verlorenMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "1 bis 60.",
+            "format": "int32"
+          },
+          "verlorenStufe": {
+            "type": "string",
+            "description": "Stufe."
+          },
+          "bewegung": {
+            "type": "boolean",
+            "description": "Bewegungssensor zählt."
+          }
+        },
+        "description": "Einstellungen des Totmanns (TM-07)."
+      },
       "TypKartenDto": {
         "required": [
           "einsatztypId",
@@ -18584,6 +22205,39 @@
           }
         },
         "description": "Objekte der Geodaten als festen Standort übernehmen (MB-16); mehrere = zusammengefasst."
+      },
+      "UmwelteinstellungenDto": {
+        "required": [
+          "umkreisKm",
+          "anzahl",
+          "seen"
+        ],
+        "type": "object",
+        "properties": {
+          "umkreisKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Umkreis um jeden PLS (1 bis 100 km).",
+            "format": "int32"
+          },
+          "anzahl": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Stationen je PLS (1 bis 10).",
+            "format": "int32"
+          },
+          "seen": {
+            "type": "boolean",
+            "description": "Auch Stationen an Seen."
+          }
+        },
+        "description": "Einstellungen «Pegel und Abfluss» (PA-05)."
       },
       "VerfuegbarkeitDto": {
         "required": [
@@ -18787,6 +22441,261 @@
         },
         "description": "Vorlage anlegen oder ändern; Standort beide Werte oder keiner."
       },
+      "WassertemperaturAnfrage": {
+        "required": [
+          "grad"
+        ],
+        "type": "object",
+        "properties": {
+          "grad": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "°C (−2 bis 35).",
+            "format": "double"
+          }
+        },
+        "description": "Wassertemperatur von Hand; leer = wieder von der Messstation."
+      },
+      "WassertemperaturDto": {
+        "required": [
+          "grad",
+          "quelle",
+          "station",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "grad": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "°C.",
+            "format": "double"
+          },
+          "quelle": {
+            "type": "string",
+            "description": "«manuell» oder «station»."
+          },
+          "station": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Messstation mit Distanz."
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gesetzt bzw. gemessen.",
+            "format": "date-time"
+          }
+        },
+        "description": "Wassertemperatur des Einsatzes."
+      },
+      "WasserzeitAnfrage": {
+        "required": [
+          "kontoId",
+          "kaelteschutz"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Andere Person (nur Einsatzleitung).",
+            "format": "uuid"
+          },
+          "kaelteschutz": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kälteschutz beim Start."
+          }
+        },
+        "description": "Wasserzeit starten bzw. beenden; ohne Person für sich selbst."
+      },
+      "WasserzeitDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "name",
+          "start",
+          "kaelteschutz",
+          "richtwertS",
+          "stufe",
+          "automatisch"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "start": {
+            "type": "string",
+            "description": "Beginn.",
+            "format": "date-time"
+          },
+          "kaelteschutz": {
+            "type": "string",
+            "description": "none, wet oder dry."
+          },
+          "richtwertS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Richtwert in Sekunden.",
+            "format": "int32"
+          },
+          "stufe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "0 im Rahmen, 1 Vorwarnung, 2 Richtwert erreicht.",
+            "format": "int32"
+          },
+          "automatisch": {
+            "type": "boolean",
+            "description": "Über den Standort erkannt."
+          }
+        },
+        "description": "Eine laufende Wasserzeit."
+      },
+      "WasserzeiteinstellungenDto": {
+        "required": [
+          "baender",
+          "minuten",
+          "aus",
+          "standard",
+          "vorwarnungProzent",
+          "stufe",
+          "automatisch",
+          "automatischS",
+          "stoppS",
+          "abstandM",
+          "umkreisKm"
+        ],
+        "type": "object",
+        "properties": {
+          "baender": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Temperaturgrenzen in °C."
+          },
+          "minuten": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)$",
+                "type": [
+                  "integer",
+                  "string"
+                ],
+                "format": "int32"
+              }
+            },
+            "description": "Richtwerte je Kälteschutz."
+          },
+          "aus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Nicht angebotene Kälteschutze."
+          },
+          "standard": {
+            "type": "string",
+            "description": "Vorgabe der Organisation."
+          },
+          "vorwarnungProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "50 bis 95.",
+            "format": "int32"
+          },
+          "stufe": {
+            "type": "string",
+            "description": "Stufe der Meldungen."
+          },
+          "automatisch": {
+            "type": "boolean",
+            "description": "Aufenthalt im Wasser erkennen."
+          },
+          "automatischS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "10 bis 600.",
+            "format": "int32"
+          },
+          "stoppS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "30 bis 1800.",
+            "format": "int32"
+          },
+          "abstandM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "5 bis 80.",
+            "format": "int32"
+          },
+          "umkreisKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "1 bis 100.",
+            "format": "int32"
+          }
+        },
+        "description": "Einstellungen der Wasserzeit."
+      },
       "WiederherstellungscodesDto": {
         "required": [
           "codes"
@@ -18913,6 +22822,18 @@
     },
     {
       "name": "Lage-Verwaltung"
+    },
+    {
+      "name": "Sicherheit"
+    },
+    {
+      "name": "Sicherheit-Verwaltung"
+    },
+    {
+      "name": "Mittel"
+    },
+    {
+      "name": "Mittel-Verwaltung"
     }
   ]
 }

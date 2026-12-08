@@ -105,7 +105,7 @@ Regeln:
 | EI-42 | Einsatz | 4 | offen | Persönlicher Testalarm im Profil (Karte «Alarmierung»): Stufe wählen (Kritisch, Hoch, Normal, Leise), nach … | Testalarm an sich selbst (Web und Push), sofort statt nach 30 s und ohne Abbrechen; im Profil mit Etappe 5 |
 | KA-01 | Lage | 5 | umgesetzt | Karte im Vollbild; alle Bedienelemente in einem versteckten Menü (☰) (AG). | Web: Lagekarte im Vollbild mit Menü und Seitenfenstern |
 | KA-02 | Lage | 5 | umgesetzt | Grundkarte swisstopo Luftbild (Standard), umschaltbar auf die in der Verwaltung eingeschalteten … | Web; Wahl pro Gerät |
-| KA-03 | Lage | 5 | offen | Fenster «Ansicht»: Grundkarte und je Kategorie ein Häkchen (Einsatzkräfte, Externe, Rettlinge, PLS, … | teilweise: Grundkarte und Ebenen; Messstationen und Helikopter mit Etappe 6 |
+| KA-03 | Lage | 5 | offen | Fenster «Ansicht»: Grundkarte und je Kategorie ein Häkchen (Einsatzkräfte, Externe, Rettlinge, PLS, … | teilweise: Grundkarte und Ebenen inkl. Messstationen und Helikopter; Fahrzeuge und Unwetter offen |
 | KA-04 | Lage | 5 | offen | Karte drehbar (zwei Finger, Shift + Mausrad, Kompass); Klick auf den Kompass richtet nach Norden aus (AG). | Drehen der Karte (leaflet-rotate) und Kompass fehlen |
 | KA-05 | Lage | 5 | offen | Startansicht beim Öffnen eines Einsatzes: Übersicht über alle aktiven Positionen (AG). |  |
 | KA-06 | Lage | 5 | offen | Kamerafokus: Suchgebiet (ganz und je Teilgebiet), Einsatzkräfte, Auto-Übersicht (hält alle sichtbaren … |  |
@@ -191,11 +191,11 @@ Regeln:
 | WZ-02 | Lage | 5 | offen | Navigation: Knopf 🧭 bei allen Positionen öffnet die Navigations-App (Google Maps, Apple Karten, Waze, … | Navigations-Apps einstellbar; Knopf 🧭 auf der Karte fehlt |
 | WZ-03 | Lage | 5 | offen | Koordinaten in allen Listen im gewählten System (LV95 Standard, LV03, WGS84 dezimal, WGS84 Grad/Min/Sek, … | Koordinatensystem einstellbar; Anzeige in den Listen fehlt |
 | WZ-04 | Lage | 5 | offen | Die Flussdistanz nennt feste Standorte mit Wirkung «Warnung» oder «begrenzt Suchgebiet», die der Weg passiert | |
-| HE-01 | Mittel | 6 | offen | Luftfahrzeuge aus offenen ADS-B-Daten auf der Karte, über den Server abgefragt |  |
-| HE-02 | Mittel | 6 | offen | Hauptschalter, Ein/Aus je Einsatz mit Vorauswahl je Art; die Einsatzleitung schaltet im Einsatz um |  |
-| HE-03 | Mittel | 6 | offen | Konfigurierbar: Quellen (nur gratis und ohne Schlüssel), Filter (Rettungshelikopter, Helikopter, alle), … |  |
-| HE-04 | Mittel | 6 | offen | Abfrage nur in der Relevanzzone um PLS, Einsatzkräfte, Rettlinge, Markierungen und Bereiche (#73); weit … |  |
-| HE-05 | Mittel | 6 | offen | Auch ohne Einsatz: Helikopter im einstellbaren Umkreis um die aktiven permanenten festen Standorte, für … |  |
+| HE-01 | Mittel | 6 | umgesetzt | Luftfahrzeuge aus offenen ADS-B-Daten auf der Karte, über den Server abgefragt |  |
+| HE-02 | Mittel | 6 | umgesetzt | Hauptschalter, Ein/Aus je Einsatz mit Vorauswahl je Art; die Einsatzleitung schaltet im Einsatz um |  |
+| HE-03 | Mittel | 6 | umgesetzt | Konfigurierbar: Quellen (nur gratis und ohne Schlüssel), Filter (Rettungshelikopter, Helikopter, alle), … |  |
+| HE-04 | Mittel | 6 | umgesetzt | Abfrage nur in der Relevanzzone um PLS, Einsatzkräfte, Rettlinge, Markierungen und Bereiche (#73); weit … |  |
+| HE-05 | Mittel | 6 | umgesetzt | Auch ohne Einsatz: Helikopter im einstellbaren Umkreis um die aktiven permanenten festen Standorte, für … |  |
 | FU-01 | Einsatzkonfiguration | 3 | umgesetzt | In der Verwaltung je Einsatztyp ein- und ausschaltbar: Suchgebiet, Rettlinge, Nachrichten, Markierungen & … | Seite «Funktionen» (Matrix je Einsatztyp), `FunktionenAus` am Typ |
 | FU-02 | Einsatzkonfiguration | 3 | umgesetzt | Gilt sofort, auch im laufenden Einsatz; der Server liefert keine Daten ausgeschalteter Funktionen und … | Speichern wirkt sofort; alle Routen des Einsatzes prüfen die Funktion im Server |
 | FU-03 | Einsatzkonfiguration | 3 | umgesetzt | Neue Funktionen sind standardmässig eingeschaltet | Liste der ausgeschalteten Funktionen, neue sind damit eingeschaltet (ADR 0018) |
@@ -298,14 +298,14 @@ Regeln:
 | NT-14 | Native App | 5 | offen | Den Ton kritischer Alarme wählt man in der nativen App im Profil (Karte «Alarmierung») je Backend und … |  |
 | NT-10 | Native App | 5 | offen | Die Einsatz-App ist in der nativen App ganz nativ gebaut, ohne WebView (Feedback zu #108): Karte mit … |  |
 | NT-20 | Native App | 5 | offen | Vorhersage der Fliessgeschwindigkeit auch in der nativen App: Diagramm und Kennzahlen im Menü, Abschnitte … |  |
-| PA-01 | Umwelt | 6 | offen | Abfluss, Pegel, Wassertemperatur und Gefahrenstufe der Messstationen des BAFU (offene Daten), über den … |  |
-| PA-02 | Umwelt | 6 | offen | Zu Beginn eines Einsatzes (sobald ein PLS bekannt ist) und am Einsatzende werden die Werte der nächsten … |  |
-| PA-03 | Umwelt | 6 | offen | Die erfassten Werte sind danach sichtbar: im Einsatzlog (Verwaltung, «Meine Einsätze», After Action … |  |
-| PA-04 | Umwelt | 6 | offen | Jede Person definiert im Profil persönliche Messstationen (Suche nach Ort, Gewässer oder Nummer, … |  |
-| PA-05 | Umwelt | 6 | offen | In der Verwaltung einstellbar: Umkreis um jeden PLS, Anzahl Stationen je PLS, Seen ja/nein; Stand des … |  |
-| PA-06 | Umwelt | 6 | offen | Je Station die Gefahrenstufe (1–5, aus den Schwellen des BAFU) und die Einordnung (sehr tief … sehr hoch); … |  |
-| PA-07 | Umwelt | 6 | offen | Zwei Datenquellen, je in der Verwaltung ein- und ausschaltbar, mit Lizenz, Hinweis, Stand und Test: die … |  |
-| PA-08 | Umwelt | 6 | offen | Kartenknopf «Messstationen» rechts unten (Schnellzugriff): Seitenfenster mit denselben Stationen wie im … |  |
+| PA-01 | Umwelt | 6 | umgesetzt | Abfluss, Pegel, Wassertemperatur und Gefahrenstufe der Messstationen des BAFU (offene Daten), über den … |  |
+| PA-02 | Umwelt | 6 | umgesetzt | Zu Beginn eines Einsatzes (sobald ein PLS bekannt ist) und am Einsatzende werden die Werte der nächsten … |  |
+| PA-03 | Umwelt | 6 | umgesetzt | Die erfassten Werte sind danach sichtbar: im Einsatzlog (Verwaltung, «Meine Einsätze», After Action … |  |
+| PA-04 | Umwelt | 6 | umgesetzt | Jede Person definiert im Profil persönliche Messstationen (Suche nach Ort, Gewässer oder Nummer, … |  |
+| PA-05 | Umwelt | 6 | umgesetzt | In der Verwaltung einstellbar: Umkreis um jeden PLS, Anzahl Stationen je PLS, Seen ja/nein; Stand des … |  |
+| PA-06 | Umwelt | 6 | umgesetzt | Je Station die Gefahrenstufe (1–5, aus den Schwellen des BAFU) und die Einordnung (sehr tief … sehr hoch); … |  |
+| PA-07 | Umwelt | 6 | umgesetzt | Zwei Datenquellen, je in der Verwaltung ein- und ausschaltbar, mit Lizenz, Hinweis, Stand und Test: die … |  |
+| PA-08 | Umwelt | 6 | umgesetzt | Kartenknopf «Messstationen» rechts unten (Schnellzugriff): Seitenfenster mit denselben Stationen wie im … |  |
 | PA-09 | Umwelt | 6 | offen | Vorhersage der Fliessgeschwindigkeit an der massgebenden Station des Einsatzes: Kennlinie v(Q) je Station … |  |
 | PA-10 | Umwelt | 6 | offen | Relevante Veränderungen (Abweichung vom eingestellten Wert innerhalb des Horizonts, Anstieg des Abflusses, … |  |
 | PA-11 | Umwelt | 6 | offen | Abschnitte je Gewässer (Stau, Schwellen, Engstelle, frei) mit eigener Geschwindigkeit; auf der Karte als … |  |
@@ -421,13 +421,13 @@ Regeln:
 | ML-05 | Plattform | 1 | offen | Datum und Zahlen erscheinen im Format der gewählten Sprache; der AI-Assistent antwortet in der Sprache der … |  |
 | ML-06 | Plattform | 1 | offen | Übersetzt werden die Texte der App; Eingaben der Organisation (Einsatztypen, Rollen, Meldungen, Dokumente … |  |
 | ML-07 | Plattform | 1 | offen | Kapitel der Bedienungsanleitung können je Sprache übersetzt vorliegen; fehlt ein Kapitel, erscheint das … |  |
-| SO-01 | Sicherheit | 6 | offen | Wer an einem Einsatz teilnimmt, kann über den Kartenknopf «SOS» einen Notruf auslösen: langes Drücken … |  |
-| SO-02 | Sicherheit | 6 | offen | Der Notruf alarmiert kritisch (Push x:<id>, Vollbild in der App) je nach Einstellung die Einsatzleitung … |  |
-| SO-03 | Sicherheit | 6 | offen | Laufende Notrufe stehen bei allen Teilnehmenden als rote Leiste oben und als blinkender Marker auf der … |  |
-| SO-04 | Sicherheit | 6 | offen | Die auslösende Person sieht, wer quittiert hat. Beenden können sie selbst und die Einsatzleitung; … |  |
-| SO-05 | Sicherheit | 6 | offen | Auslösen, Quittieren und Beenden stehen im Einsatzlog; das Replay zeigt laufende Notrufe an der Person |  |
-| SO-06 | Sicherheit | 6 | offen | Funktion «Notruf (SOS)» je Einsatztyp ein-/ausschaltbar; Empfänger, Umkreis, Dauer des Drückens, Countdown … |  |
-| SO-07 | Sicherheit | 6 | offen | Im Demo-Modus löst eine simulierte Einsatzkraft im Beispiel einen Notruf aus, die Einsatzleitung quittiert … |  |
+| SO-01 | Sicherheit | 6 | umgesetzt | Wer an einem Einsatz teilnimmt, kann über den Kartenknopf «SOS» einen Notruf auslösen: langes Drücken … | Web; native App offen |
+| SO-02 | Sicherheit | 6 | umgesetzt | Der Notruf alarmiert kritisch (Push x:<id>, Vollbild in der App) je nach Einstellung die Einsatzleitung … | Web; native App offen |
+| SO-03 | Sicherheit | 6 | umgesetzt | Laufende Notrufe stehen bei allen Teilnehmenden als rote Leiste oben und als blinkender Marker auf der … | Web; native App offen |
+| SO-04 | Sicherheit | 6 | umgesetzt | Die auslösende Person sieht, wer quittiert hat. Beenden können sie selbst und die Einsatzleitung; … | Web; native App offen |
+| SO-05 | Sicherheit | 6 | offen | Auslösen, Quittieren und Beenden stehen im Einsatzlog; das Replay zeigt laufende Notrufe an der Person | teilweise: Einsatzlog; Replay mit Etappe 9 |
+| SO-06 | Sicherheit | 6 | umgesetzt | Funktion «Notruf (SOS)» je Einsatztyp ein-/ausschaltbar; Empfänger, Umkreis, Dauer des Drückens, Countdown … | Web; native App offen |
+| SO-07 | Sicherheit | 6 | offen | Im Demo-Modus löst eine simulierte Einsatzkraft im Beispiel einen Notruf aus, die Einsatzleitung quittiert … | Demo-Modus mit Etappe 10 |
 | KZ-01 | Vorbereitung | 8 | offen | Die Verwaltung legt Einsatzkonzepte an: vorbereitete Lagen für einen Gewässerabschnitt mit Bezeichnung, … |  |
 | KZ-02 | Vorbereitung | 8 | offen | Der Geltungsbereich ist ein Bereich auf der Karte oder ein Abschnitt entlang des Gewässers von A bis B … |  |
 | KZ-03 | Vorbereitung | 8 | offen | Elemente: Posten (Symbol, Spezialrolle als Auftrag, Zuteilung an Personen und Einsatzgruppen, optional … |  |
@@ -439,17 +439,17 @@ Regeln:
 | KZ-09 | Vorbereitung | 8 | offen | Die Einsatzleitung entfernt ein geladenes Konzept; seine Markierungen, Bereiche, Linien und Externen … |  |
 | KZ-10 | Vorbereitung | 8 | offen | «Aus Einsatz übernehmen» macht aus der Lage eines Einsatzes oder einer Übung einen Entwurf; geladene … |  |
 | KZ-11 | Vorbereitung | 8 | offen | Funktion «Einsatzkonzepte» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus ein … |  |
-| WZT-01 | Sicherheit | 6 | offen | Wer im Wasser arbeitet, startet im Einsatz die Wasserzeit («Ich gehe ins Wasser») und beendet sie («Zurück … |  |
-| WZT-02 | Sicherheit | 6 | offen | Beim Start wählt die Person ihren Kälteschutz (ohne, Neoprenanzug, Trockenanzug); vorgewählt ist die … |  |
-| WZT-03 | Sicherheit | 6 | offen | Der Richtwert in Minuten hängt vom Kälteschutz und von der Wassertemperatur ab; die Tabelle … |  |
-| WZT-04 | Sicherheit | 6 | offen | Die Wassertemperatur kommt von der nächsten BAFU-Station mit Wassertemperatur; die Einsatzleitung kann sie … |  |
-| WZT-05 | Sicherheit | 6 | offen | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … |  |
-| WZT-06 | Sicherheit | 6 | offen | Bei der Vorwarnung und beim Erreichen des Richtwerts erhalten die Person und die Einsatzleitung eine … |  |
-| WZT-07 | Sicherheit | 6 | offen | Optional erkennt die App den Aufenthalt im Wasser selbst über den Standort nahe der Gewässerachse (ohne … |  |
-| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … |  |
-| WZT-09 | Sicherheit | 6 | offen | Austritt, Entfernen aus dem Einsatz und Einsatzende beenden eine laufende Wasserzeit. Im Demo-Modus ist … |  |
-| WZT-10 | Sicherheit | 6 | offen | Die Einsatzleitung setzt den Kälteschutz der übrigen Einsatzkräfte, auch bevor sie ins Wasser gehen; das … |  |
-| WZT-11 | Sicherheit | 6 | offen | Die Wassertemperatur sucht die nächste Station um die PLS und um die Standorte der Einsatzkräfte; solange … |  |
+| WZT-01 | Sicherheit | 6 | umgesetzt | Wer im Wasser arbeitet, startet im Einsatz die Wasserzeit («Ich gehe ins Wasser») und beendet sie («Zurück … |  |
+| WZT-02 | Sicherheit | 6 | umgesetzt | Beim Start wählt die Person ihren Kälteschutz (ohne, Neoprenanzug, Trockenanzug); vorgewählt ist die … |  |
+| WZT-03 | Sicherheit | 6 | umgesetzt | Der Richtwert in Minuten hängt vom Kälteschutz und von der Wassertemperatur ab; die Tabelle … |  |
+| WZT-04 | Sicherheit | 6 | umgesetzt | Die Wassertemperatur kommt von der nächsten BAFU-Station mit Wassertemperatur; die Einsatzleitung kann sie … |  |
+| WZT-05 | Sicherheit | 6 | offen | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … | teilweise: Fenster «Wasserzeit und Totmann»; Chip an der Person mit der Personeninfo |
+| WZT-06 | Sicherheit | 6 | umgesetzt | Bei der Vorwarnung und beim Erreichen des Richtwerts erhalten die Person und die Einsatzleitung eine … |  |
+| WZT-07 | Sicherheit | 6 | umgesetzt | Optional erkennt die App den Aufenthalt im Wasser selbst über den Standort nahe der Gewässerachse (ohne … |  |
+| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | Statistik mit Etappe 9 |
+| WZT-09 | Sicherheit | 6 | umgesetzt | Austritt, Entfernen aus dem Einsatz und Einsatzende beenden eine laufende Wasserzeit. Im Demo-Modus ist … |  |
+| WZT-10 | Sicherheit | 6 | umgesetzt | Die Einsatzleitung setzt den Kälteschutz der übrigen Einsatzkräfte, auch bevor sie ins Wasser gehen; das … |  |
+| WZT-11 | Sicherheit | 6 | umgesetzt | Die Wassertemperatur sucht die nächste Station um die PLS und um die Standorte der Einsatzkräfte; solange … |  |
 | CL-01 | Vorbereitung | 8 | offen | Die Verwaltung legt Vorlagen für Checklisten an (Verwaltung → Einsatz → «Checklisten», Recht «Checklisten … |  |
 | CL-02 | Vorbereitung | 8 | offen | Eine Vorlage gilt für alle Einsatzkräfte oder bestimmte Spezialrollen (je Person) oder für Fahrzeugarten … |  |
 | CL-03 | Vorbereitung | 8 | offen | Zeitpunkte: beim Annehmen, vor der Abfahrt, nach Einsatzende oder periodisch alle n Tage je Fahrzeug ohne … |  |
@@ -471,15 +471,15 @@ Regeln:
 | UW-08 | Umwelt | 6 | offen | Funktion «Unwetterwarnungen» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App mit demselben … |  |
 | UW-09 | Umwelt | 6 | offen | Im Fenster «Ansicht» lassen sich unter «Unwetterwarnungen» die Gefahrentypen einzeln ein- und ausblenden … |  |
 | UW-10 | Umwelt | 6 | offen | Im Fenster «Ansicht» sind die Gruppen mit Unterlisten zuklappbar («Feste Standorte», «Geodaten», … |  |
-| TM-01 | Sicherheit | 6 | offen | Die App überwacht Einsatzkräfte bei fehlender Bewegung oder Meldung: überwacht wird, wer eine in der … |  |
-| TM-02 | Sicherheit | 6 | offen | Bewegt sich eine überwachte Person über die eingestellte Zeit (Standard 5 min) weniger als die … |  |
-| TM-03 | Sicherheit | 6 | offen | Antwortet die Person nicht mit «OK» innert der eingestellten Zeit (Standard 60 s), meldet die App dies der … |  |
-| TM-04 | Sicherheit | 6 | offen | Bleibt auch danach (Standard 60 s) jede Reaktion aus, löst die App automatisch einen Notruf aus wie bei … |  |
-| TM-05 | Sicherheit | 6 | offen | Meldet ein Gerät über die eingestellte Zeit (Standard 5 min) keinen Standort mehr, erhält nur die … |  |
-| TM-06 | Sicherheit | 6 | offen | Eine Meldung endet mit «OK» der Person, mit erkannter Bewegung, mit «Kontakt hergestellt» der … |  |
-| TM-07 | Sicherheit | 6 | offen | Verwaltung → Funktionen → «Totmann»: überwachte Rollen und Einrückoptionen, Wasserzeit, Stillstand und … |  |
-| TM-08 | Sicherheit | 6 | offen | Funktion «Totmann» je Einsatztyp ein-/ausschaltbar, standardmässig aus (AG); Web, PWA und native App mit … |  |
-| TM-09 | Sicherheit | 6 | offen | Gespeicherte Totmann-Meldungen (mit letztem Standort und Zeitpunkt) erscheinen im Datenschutzauszug, … |  |
+| TM-01 | Sicherheit | 6 | umgesetzt | Die App überwacht Einsatzkräfte bei fehlender Bewegung oder Meldung: überwacht wird, wer eine in der … |  |
+| TM-02 | Sicherheit | 6 | umgesetzt | Bewegt sich eine überwachte Person über die eingestellte Zeit (Standard 5 min) weniger als die … |  |
+| TM-03 | Sicherheit | 6 | umgesetzt | Antwortet die Person nicht mit «OK» innert der eingestellten Zeit (Standard 60 s), meldet die App dies der … |  |
+| TM-04 | Sicherheit | 6 | umgesetzt | Bleibt auch danach (Standard 60 s) jede Reaktion aus, löst die App automatisch einen Notruf aus wie bei … |  |
+| TM-05 | Sicherheit | 6 | umgesetzt | Meldet ein Gerät über die eingestellte Zeit (Standard 5 min) keinen Standort mehr, erhält nur die … |  |
+| TM-06 | Sicherheit | 6 | umgesetzt | Eine Meldung endet mit «OK» der Person, mit erkannter Bewegung, mit «Kontakt hergestellt» der … |  |
+| TM-07 | Sicherheit | 6 | umgesetzt | Verwaltung → Funktionen → «Totmann»: überwachte Rollen und Einrückoptionen, Wasserzeit, Stillstand und … |  |
+| TM-08 | Sicherheit | 6 | umgesetzt | Funktion «Totmann» je Einsatztyp ein-/ausschaltbar, standardmässig aus (AG); Web, PWA und native App mit … |  |
+| TM-09 | Sicherheit | 6 | offen | Gespeicherte Totmann-Meldungen (mit letztem Standort und Zeitpunkt) erscheinen im Datenschutzauszug, … | Datenschutzauszug mit Etappe 9 |
 | FO-01 | Dokumente | 8 | offen | Einsatzkräfte nehmen im Einsatz mit der Kamera des Geräts ein Foto auf (Fenster «Fotos», Knopf «Foto … |  |
 | FO-02 | Dokumente | 8 | offen | Das Gerät verkleinert das Foto vor dem Senden (Standard: längste Seite 1600 Pixel, JPEG-Qualität 75 %) und … |  |
 | FO-03 | Dokumente | 8 | offen | Ohne Verbindung wartet das Foto auf dem Gerät und wird nachgesendet, sobald die Verbindung zurück ist; als … |  |

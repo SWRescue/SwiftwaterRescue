@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Einsaetze.Contracts;
+using Swiftwater.Lage.Contracts;
 using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Lage.Application;
@@ -14,6 +15,7 @@ public static class LageApplication
         Handler<Einstellungen>(services);
         services.AddScoped<IStandortEmpfaenger>(sp => sp.GetRequiredService<LageImEinsatz>());
         services.AddScoped<IPersonEntfernt, LagePersonEntfernt>();
+        services.AddScoped<IEinsatzorte, Einsatzorte>();
         return services;
     }
 

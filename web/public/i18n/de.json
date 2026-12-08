@@ -449,6 +449,33 @@
       "server_ungueltig": "Ungültige Adresse eines Overpass-Servers (http oder https, höchstens 10).",
       "umkreis_ungueltig": "Ungültiger Umkreis (100 m bis 30 km).",
       "nicht_verfuegbar": "Das Gewässernetz ist nicht verfügbar."
+    },
+    "heli": {
+      "aus": "Die Helikopter-Anzeige ist ausgeschaltet.",
+      "bereich": "Ein Wert liegt ausserhalb des erlaubten Bereichs.",
+      "kennung": "Eine Rettungskennung ist ungültig (2 bis 8 Zeichen A–Z, 0–9, -; Name höchstens 60 Zeichen).",
+      "leitung": "Das darf nur die Einsatzleitung eines laufenden Einsatzes.",
+      "liste_lang": "Die Liste der Rettungskennungen ist zu lang (höchstens 60).",
+      "quelle": "Unbekannte Datenquelle.",
+      "wahl": "Ungültige Auswahl."
+    },
+    "sicherheit": {
+      "antwort": "Ungültige Antwort.",
+      "baender": "Die Temperaturgrenzen sind ungültig (1 bis 8 aufsteigende Werte von −2 bis 35 °C).",
+      "kaelteschutz": "Diesen Kälteschutz gibt es nicht.",
+      "kaelteschutz_aus": "Dieser Kälteschutz ist ausgeschaltet.",
+      "minuten": "Die Richtwerte sind ungültig (je ein Wert mehr als Temperaturgrenzen, 1 bis 600 min).",
+      "notruf_beendet": "Der Notruf ist schon beendet.",
+      "notruf_eigener": "Den eigenen Notruf kann man nicht quittieren.",
+      "notruf_nicht_gefunden": "Diesen Notruf gibt es nicht.",
+      "ort": "Der Standort ist ungültig.",
+      "temperatur": "Die Wassertemperatur muss zwischen −2 und 35 °C liegen."
+    },
+    "umwelt": {
+      "anzahl": "Die Anzahl Stationen muss zwischen 1 und 10 liegen.",
+      "station": "Diese Messstation gibt es nicht.",
+      "umkreis": "Der Umkreis muss zwischen 1 und 100 km liegen.",
+      "zu_viele": "Zu viele persönliche Messstationen (höchstens 20)."
     }
   },
   "recht": {
@@ -1030,7 +1057,31 @@
     "linie_entfernt": "hat die Linie «{{ name }}» entfernt",
     "bereich_entfernt": "hat den Bereich «{{ name }}» entfernt",
     "abgesucht": "hat {{ m }} m als abgesucht markiert",
-    "abgesucht_zurueck": "hat {{ m }} m als nicht abgesucht markiert"
+    "abgesucht_zurueck": "hat {{ m }} m als nicht abgesucht markiert",
+    "sos": "hat einen Notruf ausgelöst",
+    "sos_auto": "automatischer Notruf (Totmann)",
+    "sos_quittiert": "kommt zum Notruf von {{ person }}",
+    "sos_ende": "hat den Notruf von {{ person }} beendet",
+    "wz_start": "Wasserzeit {{ person }} gestartet ({{ kaelteschutz }}, Richtwert {{ minuten }} min)",
+    "wz_auto_start": "Wasserzeit {{ person }} automatisch gestartet ({{ kaelteschutz }}, Richtwert {{ minuten }} min)",
+    "wz_ende": "Wasserzeit {{ person }} beendet nach {{ minuten }} min",
+    "wz_auto_ende": "Wasserzeit {{ person }} automatisch beendet nach {{ minuten }} min",
+    "wz_kaelteschutz": "Kälteschutz {{ person }}: {{ kaelteschutz }}",
+    "wz_temperatur": "Wassertemperatur gesetzt: {{ grad }} °C",
+    "wz_temperatur_station": "Wassertemperatur von der Messstation: {{ grad }} °C",
+    "wz_vorwarnung": "Vorwarnung Wasserzeit {{ person }} ({{ minuten }} von {{ richtwert }} min)",
+    "wz_richtwert": "Richtwert Wasserzeit {{ person }} erreicht ({{ minuten }} von {{ richtwert }} min)",
+    "tm_frage": "Totmann: Frage an {{ person }} ({{ minuten }} min Stillstand, {{ grund }})",
+    "tm_verloren": "Totmann: Standort von {{ person }} seit {{ minuten }} min verloren ({{ grund }})",
+    "tm_eskaliert": "Totmann: keine Antwort von {{ person }}, Notruf ausgelöst",
+    "tm_ok": "Totmann: {{ person }} hat bestätigt",
+    "tm_kontakt": "Totmann: Kontakt mit {{ person }} hergestellt",
+    "tm_wieder": "Totmann: Standort von {{ person }} wieder da",
+    "tm_bewegt": "Totmann: {{ person }} bewegt sich wieder",
+    "pa_beginn": "Messwerte bei Einsatzbeginn: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "pa_ende": "Messwerte bei Einsatzende: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "heli_an": "hat die Helikopter-Anzeige eingeschaltet",
+    "heli_aus": "hat die Helikopter-Anzeige ausgeschaltet"
   },
   "lage": {
     "menue": "Menü",
@@ -1115,7 +1166,9 @@
       "markierungen": "Markierungen",
       "standorte": "Feste Standorte",
       "personen": "Einsatzkräfte und Rettlinge",
-      "objekte": "Objekte am Gewässer"
+      "objekte": "Objekte am Gewässer",
+      "pegel": "Messstationen",
+      "helikopter": "Helikopter"
     },
     "fenster": {
       "menue": "Menü",
@@ -1126,7 +1179,9 @@
       "fliess": "Fliessgeschwindigkeit",
       "markierung": "Markierung",
       "distanz": "Flussdistanz",
-      "gebiet": "Suchgebiet"
+      "gebiet": "Suchgebiet",
+      "wasserzeit": "Wasserzeit und Totmann",
+      "pegel": "Pegel und Abfluss"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
     "objekt_uebernommen": "Als fester Standort übernommen."
@@ -1246,5 +1301,157 @@
       "server": "Server",
       "geraet": "Gerät"
     }
+  },
+  "sicherheit": {
+    "notruf": "Notruf",
+    "notruf_auto": "Notruf (automatisch)",
+    "kommt": "{{ name }} kommt",
+    "ich_komme": "Ich komme",
+    "beenden": "Beenden",
+    "totmann_frage": "Alles in Ordnung? Bitte bestätigen.",
+    "alles_ok": "Alles ok",
+    "hinweis": {
+      "wasserzeit_richtwert": "{{ name }}: Richtwert der Wasserzeit erreicht",
+      "wasserzeit_vorwarnung": "{{ name }}: Wasserzeit bald erreicht"
+    },
+    "countdown": "Notruf in {{ s }} s",
+    "sofort": "Sofort senden",
+    "sos_hinweis": "Notruf: {{ s }} s gedrückt halten",
+    "notruf_gesendet": "Notruf gesendet",
+    "temperatur": "Wassertemperatur {{ grad }} °C",
+    "quelle": {
+      "manuell": "von Hand",
+      "station": "Messstation"
+    },
+    "temperatur_unbekannt": "Wassertemperatur unbekannt",
+    "temperatur_setzen": "Temperatur setzen",
+    "temperatur_station": "Von der Messstation",
+    "kaelteschutz": "Kälteschutz",
+    "schutz": {
+      "none": "Ohne",
+      "wet": "Nassanzug",
+      "dry": "Trockenanzug"
+    },
+    "grund": {
+      "rolle": "Spezialrolle",
+      "option": "Einrückoption",
+      "wasser": "im Wasser"
+    },
+    "keine_vorgabe": "Keine Vorgabe",
+    "wasserzeit_ende": "Aus dem Wasser",
+    "wasserzeit_start": "Ins Wasser",
+    "im_wasser": "Im Wasser",
+    "niemand_im_wasser": "Niemand ist im Wasser.",
+    "automatisch": "automatisch",
+    "fuer": "Für",
+    "totmann": "Totmann",
+    "totmann_keine": "Keine Meldungen.",
+    "totmann_art": {
+      "stillstand": "Stillstand",
+      "verloren": "Standort verloren"
+    },
+    "kontakt": "Kontakt hergestellt",
+    "ueberwacht": "Dein Standort wird überwacht (Totmann).",
+    "wasserzeit": "Wasserzeit",
+    "meine_titel": "Meine Sicherheit",
+    "stationen_suchen": "Messstation suchen (Gewässer, Ort, Nummer)"
+  },
+  "umwelt": {
+    "pegel": "Pegel und Abfluss",
+    "messzeit": "Messung {{ zeit }}",
+    "abfluss": "{{ wert }} m³/s",
+    "pegel_mum": "{{ wert }} m ü. M.",
+    "pegel_m": "Pegel {{ wert }} m",
+    "temperatur": "{{ wert }} °C",
+    "gefahrenstufe": "Gefahrenstufe {{ stufe }}",
+    "keine_werte": "Keine aktuellen Werte",
+    "nicht_erreichbar": "Die Messdaten sind gerade nicht erreichbar; angezeigt werden die letzten Werte.",
+    "keine_stationen": "Keine Messstationen in der Nähe.",
+    "protokoll": "Festgehaltene Werte",
+    "phase": {
+      "beginn": "Einsatzbeginn",
+      "ende": "Einsatzende"
+    },
+    "abgerufen": "Abgerufen um {{ zeit }}",
+    "quelle": "Quelle: Bundesamt für Umwelt BAFU"
+  },
+  "heli": {
+    "titel": "Helikopter",
+    "an": "Helikopter anzeigen",
+    "aus": "Helikopter ausblenden",
+    "am_boden": "am Boden",
+    "hoehe": "{{ m }} m",
+    "tempo": "{{ kmh }} km/h",
+    "gesehen": "gesehen {{ zeit }}",
+    "hauptschalter": "Helikopter-Anzeige eingeschaltet",
+    "filter": "Anzeigen",
+    "filter_rettung": "Nur Rettungshelikopter (Liste)",
+    "filter_heli": "Alle Helikopter",
+    "filter_alle": "Alle Luftfahrzeuge",
+    "sichtbarkeit": "Sichtbar für",
+    "sicht_alle": "Alle Mitglieder",
+    "sicht_teilnehmende": "Teilnehmende",
+    "sicht_leitung": "Einsatzleitung",
+    "sicht_niemand": "Niemand",
+    "oeffentlich": "Auch in der öffentlichen Ansicht",
+    "replay": "Spuren für die Nachbetrachtung speichern",
+    "max_hoehe": "Höchste Flughöhe (m)",
+    "max_alter": "Höchstes Alter der Position (s)",
+    "spur": "Spurlänge (min)",
+    "intervall": "Abfrageintervall (s)",
+    "heim": "Umkreis ohne Einsatz (km)",
+    "heim_hinweis": "0 = ohne Einsatz keine Anzeige; sonst um die festen Standorte.",
+    "liste": "Rettungskennungen",
+    "liste_hinweis": "Eine Zeile je Kennung: Präfix des Rufzeichens, dann der Name (z. B. «RGA Rega»).",
+    "je_typ": "Bei diesen Einsatztypen eingeschaltet",
+    "quelle": {
+      "adsbfi": "adsb.fi",
+      "adsblol": "adsb.lol"
+    }
+  },
+  "sicherheitseinstellungen": {
+    "titel": "Sicherheit und Umwelt",
+    "notruf": "Notruf, Wasserzeit und Totmann",
+    "empfaenger": "Notruf geht an",
+    "empf": {
+      "nahe": "Einsatzkräfte in der Nähe und Einsatzleitung",
+      "leitung": "Nur Einsatzleitung",
+      "alle": "Alle Teilnehmenden"
+    },
+    "umkreis_km": "Umkreis (km)",
+    "halten": "Knopf halten (s)",
+    "countdown": "Countdown (s)",
+    "bestaetigen": "Empfang bestätigen lassen",
+    "baender": "Temperaturgrenzen (°C)",
+    "baender_hinweis": "Aufsteigend, mit «;» getrennt, z. B. «5; 10; 15; 20».",
+    "minuten": "Richtwerte in Minuten ({{ schutz }})",
+    "minuten_hinweis": "Je Kälteschutz ein Wert mehr als Temperaturgrenzen, von kalt nach warm. Abgewählte Kälteschutze werden nicht angeboten.",
+    "standard": "Standard-Kälteschutz",
+    "vorwarnung": "Vorwarnung bei (% des Richtwerts)",
+    "stufe": "Alarmstufe",
+    "automatisch": "Wasserzeit automatisch erkennen (Standort am Gewässer)",
+    "automatisch_s": "Start nach (s) im Wasser",
+    "stopp_s": "Ende nach (s) ausserhalb",
+    "abstand_m": "Abstand zur Gewässerachse (m)",
+    "temperatur_umkreis": "Wassertemperatur von Stationen im Umkreis (km)",
+    "totmann_hinweis": "Überwacht werden Personen mit einer dieser Spezialrollen oder Einrückoptionen und auf Wunsch alle im Wasser.",
+    "totmann_wasser": "Alle im Wasser überwachen",
+    "still_min": "Stillstand ab (min)",
+    "still_m": "Bewegung unter (m)",
+    "antwort_s": "Zeit zum Antworten (s)",
+    "notruf_s": "Automatischer Notruf nach (s), 0 = nie",
+    "verloren": "Melden, wenn der Standort verloren geht",
+    "verloren_min": "Standort verloren ab (min)",
+    "bewegung": "Bewegung beendet die Frage von selbst",
+    "anzahl": "Anzahl Stationen",
+    "seen": "Auch Stationen an Seen",
+    "quellen": "Datenquellen",
+    "quelle": {
+      "schnittstelle": "Schnittstelle BAFU",
+      "webseite": "Webseite BAFU"
+    },
+    "ausgeschaltet": "(ausgeschaltet)",
+    "erfolgreich": "zuletzt erfolgreich {{ zeit }}",
+    "nie": "noch nie abgefragt"
   }
 }

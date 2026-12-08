@@ -118,6 +118,12 @@ internal sealed class EinsatzFake : IEinsatzZugriff
         Geaendert++;
         return Task.CompletedTask;
     }
+
+    public Task<Result<IReadOnlyList<EinsatzkraftStandDto>>> EinsatzkraefteAsync(Guid akteur, Guid einsatzId, CancellationToken ct) =>
+        Task.FromResult(Result.Erfolg<IReadOnlyList<EinsatzkraftStandDto>>([]));
+
+    public Task MeldenAsync(IReadOnlyCollection<Guid> konten, Guid einsatzId, string art, string stufe, string titel, string text, CancellationToken ct) =>
+        Task.CompletedTask;
 }
 
 internal sealed class KarteFake(string? url = null) : IEigeneKarte

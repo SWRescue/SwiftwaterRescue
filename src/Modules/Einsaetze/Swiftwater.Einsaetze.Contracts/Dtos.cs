@@ -234,7 +234,9 @@ public sealed record BeitrittAnfrage(bool Erlaubt);
 /// <param name="Laenge">Länge.</param>
 /// <param name="Genauigkeit">Genauigkeit in Metern.</param>
 /// <param name="Manuell">Von Hand gesetzt.</param>
-public sealed record StandortAnfrage(double? Breite, double? Laenge, double? Genauigkeit, bool Manuell);
+/// <param name="AbstandGewaesser">Abstand zum nächsten Gewässer in Metern, vom Gerät berechnet (WZ-04).</param>
+/// <param name="Bewegung">Erkannte Bewegung: «fahrzeug», «schnell», «bewegt» (Bewegungssensor), «still» oder leer (WZ-04, TM-02).</param>
+public sealed record StandortAnfrage(double? Breite, double? Laenge, double? Genauigkeit, bool Manuell, double? AbstandGewaesser = null, string? Bewegung = null);
 
 /// <summary>Ort setzen oder löschen.</summary>
 /// <param name="Breite">Breite.</param>

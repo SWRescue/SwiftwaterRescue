@@ -150,7 +150,7 @@ public sealed class EinsatzStartenHandler(EinsatzDienst dienst) : IHandler<Einsa
 /// <summary>Annehmen mit Einrückoption oder Option wechseln (EI-04, EI-07, EI-36).</summary>
 public sealed record AnnehmenBefehl(Guid Akteur, Guid EinsatzId, AnnehmenAnfrage Daten);
 
-public sealed class AnnehmenHandler(EinsatzDienst dienst) : IHandler<AnnehmenBefehl, Erledigt>
+public sealed class AnnehmenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet) : IHandler<AnnehmenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(AnnehmenBefehl anfrage, CancellationToken ct)
     {
@@ -202,6 +202,7 @@ public sealed class AnnehmenHandler(EinsatzDienst dienst) : IHandler<AnnehmenBef
         await dienst.Speicher.SpeichernAsync(ct);
         foreach (var t in andere)
         {
+            await TeilnahmeEnde.MeldenAsync(beendet, t.EinsatzId, anfrage.Akteur, ct);
             await dienst.Meldungen.GeaendertAsync(t.EinsatzId, ct);
         }
 
@@ -213,7 +214,7 @@ public sealed class AnnehmenHandler(EinsatzDienst dienst) : IHandler<AnnehmenBef
 /// <summary>Austreten (EI-07).</summary>
 public sealed record AustretenBefehl(Guid Akteur, Guid EinsatzId);
 
-public sealed class AustretenHandler(EinsatzDienst dienst) : IHandler<AustretenBefehl, Erledigt>
+public sealed class AustretenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet) : IHandler<AustretenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(AustretenBefehl anfrage, CancellationToken ct)
     {
@@ -232,6 +233,7 @@ public sealed class AustretenHandler(EinsatzDienst dienst) : IHandler<AustretenB
         k.Ich!.Austreten(dienst.Jetzt, entfernt: false);
         dienst.Loggen(k.Einsatz.Id, anfrage.Akteur, "austritt");
         await dienst.Speicher.SpeichernAsync(ct);
+        await TeilnahmeEnde.MeldenAsync(beendet, k.Einsatz.Id, anfrage.Akteur, ct);
         await dienst.Meldungen.GeaendertAsync(k.Einsatz.Id, ct);
         return Erledigt.Wert;
     }
@@ -288,7 +290,7 @@ public sealed class SpezialrolleSetzenHandler(EinsatzDienst dienst) : IHandler<S
 /// <summary>Einsatzkraft entfernen (EI-11), durch die Einsatzleitung.</summary>
 public sealed record EinsatzkraftEntfernenBefehl(Guid Akteur, Guid EinsatzId, Guid KontoId);
 
-public sealed class EinsatzkraftEntfernenHandler(EinsatzDienst dienst) : IHandler<EinsatzkraftEntfernenBefehl, Erledigt>
+public sealed class EinsatzkraftEntfernenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet) : IHandler<EinsatzkraftEntfernenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(EinsatzkraftEntfernenBefehl anfrage, CancellationToken ct)
     {
@@ -312,6 +314,7 @@ public sealed class EinsatzkraftEntfernenHandler(EinsatzDienst dienst) : IHandle
         teilnahme.Austreten(dienst.Jetzt, entfernt: true);
         dienst.Loggen(k.Einsatz.Id, anfrage.Akteur, "entfernt", new Dictionary<string, string> { ["person"] = await dienst.NameAsync(anfrage.KontoId, ct) });
         await dienst.Speicher.SpeichernAsync(ct);
+        await TeilnahmeEnde.MeldenAsync(beendet, k.Einsatz.Id, anfrage.KontoId, ct);
         await dienst.Meldungen.GeaendertAsync(k.Einsatz.Id, ct);
         return Erledigt.Wert;
     }
@@ -417,7 +420,7 @@ public sealed class BeitrittHandler(EinsatzDienst dienst) : IHandler<BeitrittBef
 /// <summary>Einsatz beenden (EI-11); alle treten aus, die Teilnehmenden erhalten eine Meldung (EI-26).</summary>
 public sealed record BeendenBefehl(Guid Akteur, Guid EinsatzId);
 
-public sealed class BeendenHandler(EinsatzDienst dienst) : IHandler<BeendenBefehl, Erledigt>
+public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet) : IHandler<BeendenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(BeendenBefehl anfrage, CancellationToken ct)
     {
@@ -447,6 +450,7 @@ public sealed class BeendenHandler(EinsatzDienst dienst) : IHandler<BeendenBefeh
 
         dienst.Loggen(k.Einsatz.Id, anfrage.Akteur, "ende");
         await dienst.Speicher.SpeichernAsync(ct);
+        await TeilnahmeEnde.MeldenAsync(beendet, k.Einsatz.Id, null, ct);
         var stufe = k.Typ?.WirksameStufeEnde ?? "Normal";
         await dienst.MeldenAsync(teilnehmende, new MeldungDto("ende", string.Empty, k.Einsatz.Id, stufe, k.Einsatz.Typname, k.Einsatz.Meldung, k.Einsatz.Typfarbe, null), ct);
         await dienst.Meldungen.GeaendertAsync(k.Einsatz.Id, ct);
@@ -488,7 +492,9 @@ public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortE
             var einsatz = await dienst.Speicher.EinsatzAsync(teilnahme.EinsatzId, ct);
             var typ = einsatz is null ? null : await dienst.Einsatzkonfiguration.EinsatztypAsync(einsatz.EinsatztypId, ct);
             var funktionen = konfig.Funktionen.Where(f => typ?.FunktionenAus.Contains(f) != true).ToList();
-            var meldung = new StandortMeldung(teilnahme.EinsatzId, anfrage.Akteur, funktionen, breite, laenge, d.Genauigkeit, d.Manuell, dienst.Jetzt);
+            var bewegung = d.Bewegung is "fahrzeug" or "schnell" or "bewegt" or "still" ? d.Bewegung : null;
+            var abstand = d.AbstandGewaesser is >= 0 and < 100_000 ? d.AbstandGewaesser : null;
+            var meldung = new StandortMeldung(teilnahme.EinsatzId, anfrage.Akteur, funktionen, breite, laenge, d.Genauigkeit, d.Manuell, dienst.Jetzt, abstand, bewegung);
             foreach (var e in empfaenger)
             {
                 await e.StandortAsync(meldung, ct);
@@ -496,5 +502,17 @@ public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortE
         }
 
         return Erledigt.Wert;
+    }
+}
+
+/// <summary>Gibt das Ende einer Teilnahme an andere Module weiter (z. B. Notruf und Wasserzeit beenden).</summary>
+internal static class TeilnahmeEnde
+{
+    public static async Task MeldenAsync(IEnumerable<ITeilnahmeBeendet> empfaenger, Guid einsatzId, Guid? kontoId, CancellationToken ct)
+    {
+        foreach (var e in empfaenger)
+        {
+            await e.BeendetAsync(einsatzId, kontoId, ct);
+        }
     }
 }

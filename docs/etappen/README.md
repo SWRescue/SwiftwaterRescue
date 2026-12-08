@@ -10,7 +10,7 @@ Reihenfolge aus dem Konzept zu Issue #315 (`FACHGEBIETE.md`, Abschnitt «Reihenf
 | 3 | **Einsatzkonfiguration** und Beginn **Migrationswerkzeug** ([Details](etappe-3.md)) | Einsatztypen einstellbar, erste Migration einer echten Organisation | umgesetzt, Abnahme offen |
 | 4 | **Einsatz-Kern**: Alarm, Teilnahme, Einsatzleitung, Nachrichten, Log, Echtzeit über SignalR, Push ([Details](etappe-4.md)) | Einsatz von Alarm bis Ende im Web | umgesetzt, Abnahme offen |
 | 5 | **Lage und Geodaten**: Karte, Markierungen, PLS, Suchgebiet, Flussdistanz, abgesuchte Strecken; Start **Flutter-Umstellung** ([Details](etappe-5.md)) | Einsatz mit Karte im Web und in der App | umgesetzt, Abnahme offen |
-| 6 | **Sicherheit**, **Mittel**, **Standorte**, **Umwelt** | SOS, Totmann, Wasserzeit, Fahrzeuge, Helikopter, Pegel | offen |
+| 6 | **Sicherheit**, **Mittel**, **Umwelt**: SOS, Totmann, Wasserzeit, Helikopter, Pegel ([Details](etappe-6.md)) | Einsatzkräfte geschützt, Messwerte und Helikopter auf der Karte | umgesetzt, Abnahme offen |
 | 7 | **Kommunikation** komplett: E-Mail-Alarm, Funk und Konferenz, Gäste | Alarmierung per E-Mail, Funk | offen |
 | 8 | **Vorbereitung** und **Dokumente** | Konzepte, Checklisten, Übungen, Ablage, Fotos | offen |
 | 9 | **Auswertung** und **Datenschutz** | Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge | offen |

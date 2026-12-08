@@ -16,6 +16,42 @@ public interface IEinsatzZugriff
 
     /// <summary>Alle offenen Apps des Mandanten laden den Einsatz neu.</summary>
     Task GeaendertAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Aktive Einsatzkräfte mit Leitung, Einrückoption, Spezialrolle und letztem Standort.</summary>
+    Task<Result<IReadOnlyList<EinsatzkraftStandDto>>> EinsatzkraefteAsync(Guid akteur, Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Meldung an die genannten Personen; Push gemäss Stufe (Kritisch, Hoch, Normal, Leise, Keine).</summary>
+    Task MeldenAsync(IReadOnlyCollection<Guid> konten, Guid einsatzId, string art, string stufe, string titel, string text, CancellationToken ct);
+}
+
+/// <summary>Eine aktive Einsatzkraft mit letztem Standort.</summary>
+/// <param name="KontoId">Person.</param>
+/// <param name="Name">Anzeigename.</param>
+/// <param name="Leitung">Hat Rechte der Einsatzleitung.</param>
+/// <param name="EinrueckoptionId">Gewählte Einrückoption.</param>
+/// <param name="SpezialrolleId">Spezialrolle oder leer.</param>
+/// <param name="StandortTeilen">Die Einrückoption teilt den Standort.</param>
+/// <param name="Breite">Letzter Standort (WGS84) oder leer.</param>
+/// <param name="Laenge">Letzter Standort.</param>
+/// <param name="StandortZeit">Zeit des letzten Standorts.</param>
+/// <param name="Manuell">Standort von Hand gesetzt.</param>
+public sealed record EinsatzkraftStandDto(
+    Guid KontoId,
+    string Name,
+    bool Leitung,
+    Guid EinrueckoptionId,
+    Guid? SpezialrolleId,
+    bool StandortTeilen,
+    double? Breite,
+    double? Laenge,
+    DateTimeOffset? StandortZeit,
+    bool Manuell);
+
+/// <summary>Wird aufgerufen, wenn eine Teilnahme endet (Austritt, Wechsel, Entfernen) oder der Einsatz beendet wird.</summary>
+public interface ITeilnahmeBeendet
+{
+    /// <summary>Teilnahme beendet; <paramref name="kontoId"/> leer = ganzer Einsatz beendet.</summary>
+    Task BeendetAsync(Guid einsatzId, Guid? kontoId, CancellationToken ct);
 }
 
 /// <summary>Ein Einsatz aus Sicht der handelnden Person.</summary>
@@ -61,6 +97,8 @@ public interface IStandortEmpfaenger
 /// <param name="Genauigkeit">Genauigkeit in Metern.</param>
 /// <param name="Manuell">Von Hand gesetzt.</param>
 /// <param name="Zeit">Zeitpunkt.</param>
+/// <param name="AbstandGewaesser">Vom Gerät gemessener Abstand zum nächsten Gewässer in Metern, falls bekannt.</param>
+/// <param name="Bewegung">Vom Gerät erkannte Bewegung: «fahrzeug», «schnell», «bewegt» (Bewegungssensor), «still» oder leer.</param>
 public sealed record StandortMeldung(
     Guid EinsatzId,
     Guid KontoId,
@@ -69,4 +107,6 @@ public sealed record StandortMeldung(
     double Laenge,
     double? Genauigkeit,
     bool Manuell,
-    DateTimeOffset Zeit);
+    DateTimeOffset Zeit,
+    double? AbstandGewaesser = null,
+    string? Bewegung = null);
