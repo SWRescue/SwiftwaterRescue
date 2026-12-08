@@ -34,6 +34,21 @@ public sealed class KonventionenTests
         Assert.True(ohneMandant.Count == 0, "Ohne TenantId: " + string.Join(", ", ohneMandant));
     }
 
+    /// <summary>Das OpenAPI-Schema benennt Typen ohne Namensraum; gleiche Namen in zwei Modulen überschreiben sich.</summary>
+    [Fact]
+    public void Vertragstypen_haben_eindeutige_Namen()
+    {
+        var doppelt = Loesung.Schicht("Contracts")
+            .SelectMany(a => a.GetExportedTypes())
+            .Where(t => !t.IsNested)
+            .GroupBy(t => t.Name)
+            .Where(g => g.Count() > 1)
+            .Select(g => string.Join(" / ", g.Select(t => t.FullName)))
+            .ToList();
+
+        Assert.True(doppelt.Count == 0, "Gleiche Namen: " + string.Join("; ", doppelt));
+    }
+
     private static bool IstEntitaet(Type typ)
     {
         for (var basis = typ.BaseType; basis is not null; basis = basis.BaseType)

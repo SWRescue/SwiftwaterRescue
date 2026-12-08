@@ -52,6 +52,9 @@ public interface IGeraeteversand
 
     /// <summary>Aktive Mitglieder mit Name und Gruppen, für die Übersicht der Erreichbarkeit.</summary>
     Task<IReadOnlyList<PersonGruppenDto>> PersonenAsync(CancellationToken ct);
+
+    /// <summary>Leise Meldung ohne Einsatz an die Geräte der Konten (z. B. Erinnerung an eine Lesebestätigung).</summary>
+    Task HinweisAsync(IReadOnlyCollection<Guid> konten, string art, string titel, string text, CancellationToken ct);
 }
 
 /// <summary>Aktives Mitglied mit seinen Einsatzgruppen.</summary>

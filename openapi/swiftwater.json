@@ -17290,6 +17290,3630 @@
         }
       }
     },
+    "/api/t/{mandant}/dokumente": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Sichtbare Ordner und Einträge mit Favoriten, Lesebestätigungen und Abschnitten der Startseite (DO-01, DO-03, DO-06, DO-09).",
+        "operationId": "AblageAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AblageDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/suche": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Volltextsuche in Titel, Beschreibung, Schlagwörtern, Seiten und Dateitext mit Seite und Ausschnitt (DO-04).",
+        "operationId": "AblageSuchen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "begriff",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SuchtrefferDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Eintrag mit Inhalt, Versionen und Pfad; vermerkt «zuletzt geöffnet» (DO-01, DO-02).",
+        "operationId": "EintragAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EintragDetailDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Eintrag ändern; eine wesentliche Änderung verlangt eine neue Lesebestätigung (DO-05, DO-06).",
+        "operationId": "EintragAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EintragAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EintragDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Eintrag mit allen Versionen löschen (DO-05).",
+        "operationId": "EintragLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/datei": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Datei eines Eintrags, ohne Angabe die laufende Version (DO-02).",
+        "operationId": "EintragDatei",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege": {
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Seite oder Link anlegen; nur mit Redaktion im Ordner (DO-01, DO-05).",
+        "operationId": "EintragAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EintragAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EintragDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/ordner": {
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Eintrag in einen anderen Ordner verschieben; Redaktion in beiden Ordnern (DO-05).",
+        "operationId": "EintragVerschieben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinordnenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/ordner/{ordnerId}/dateien": {
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Datei als Rohdaten hochladen, Dateiname als Parameter; Typ und Inhalt werden geprüft (DO-01, DO-07).",
+        "operationId": "DateiHochladen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ordnerId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "*/*": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EintragDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/versionen": {
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Neue Version einer Datei hochladen; ältere über der eingestellten Zahl werden gelöscht (DO-02).",
+        "operationId": "VersionHochladen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "wesentlich",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "*/*": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EintragDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/versionen/{versionId}/wiederherstellen": {
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Frühere Version als neue laufende Version übernehmen (DO-02).",
+        "operationId": "VersionWiederherstellen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "versionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EintragDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/bestaetigen": {
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Gelesen bestätigen (DO-06).",
+        "operationId": "EintragBestaetigen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EintragDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/bestaetigungen": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Stand der Lesebestätigungen je Person; nur Redaktion (DO-06).",
+        "operationId": "BestaetigungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestaetigungenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/erinnern": {
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Offene Personen per Push erinnern; nur Redaktion (DO-06).",
+        "operationId": "BestaetigungErinnern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BestaetigungenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eintraege/{id}/favorit": {
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Eintrag als Favorit merken (DO-09).",
+        "operationId": "FavoritSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Favorit entfernen (DO-09).",
+        "operationId": "FavoritEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/vorschlaege": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Eigene Vorschläge mit Stand und Antwort (DO-10).",
+        "operationId": "MeineVorschlaege",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VorschlagDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Neuen Eintrag, neue Version oder Hinweis vorschlagen (DO-10).",
+        "operationId": "VorschlagSenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VorschlagAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VorschlagDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/vorschlaege/{id}/datei": {
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Datei zum eigenen offenen Vorschlag hochladen (DO-10).",
+        "operationId": "VorschlagDatei",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            },
+            "*/*": {
+              "schema": {
+                "type": "string",
+                "format": "byte"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VorschlagDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Datei eines Vorschlags; eigene oder mit Redaktion im Ordner.",
+        "operationId": "VorschlagDateiLaden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eingang": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Vorschläge zu Ordnern mit Redaktion (DO-10).",
+        "operationId": "VorschlaegeEingang",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VorschlagDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/dokumente/eingang/{id}": {
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Vorschlag übernehmen, ablehnen oder erledigen; die Person wird benachrichtigt (DO-10).",
+        "operationId": "VorschlagBearbeiten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VorschlagBearbeitenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VorschlagDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/dokumente": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Einstellungen der Ablage, Katalog der Dateitypen und belegter Speicher (DO-07, DO-08).",
+        "operationId": "AblageVerwaltungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AblageVerwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/dokumente/einstellungen": {
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Dateitypen, Grössen, Versionen, Offline, Externe und Startseite einstellen (DO-07, DO-08, DO-12).",
+        "operationId": "AblageeinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AblageeinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/dokumente/ordner": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Alle Ordner mit Rechten und Zahl der Personen mit Lesezugriff (DO-03).",
+        "operationId": "OrdnerVerwaltungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrdnerDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Ordner anlegen (DO-03).",
+        "operationId": "OrdnerAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdnerAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrdnerDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/dokumente/ordner/{id}": {
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Name und Rechte eines Ordners ändern (DO-03).",
+        "operationId": "OrdnerAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrdnerAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Leeren Ordner löschen (DO-03).",
+        "operationId": "OrdnerLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/dokumente/ordner/{id}/position": {
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Ordner verschieben oder neu einordnen (DO-03).",
+        "operationId": "OrdnerVerschieben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EinordnenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/dokumente/extern": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Freigaben für Externe im Einsatz (DO-11).",
+        "operationId": "DokumentFreigabenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/ExternDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Eintrag für Externe freigeben; der Link wird nur jetzt angezeigt und endet mit dem Einsatz (DO-11).",
+        "operationId": "DokumentFreigeben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExternAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExternNeuDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/dokumente/extern/{id}": {
+      "delete": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Freigabe zurücknehmen (DO-11).",
+        "operationId": "DokumentFreigabeZuruecknehmen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/fotos": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Fotos des Einsatzes mit Standort, Richtung und Bemerkung (FO-01, FO-04).",
+        "operationId": "FotosAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FotosDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Foto mit Vorschau, Aufnahmezeit und Standort senden; Metadaten werden entfernt (FO-01 bis FO-03).",
+        "operationId": "FotoSenden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FotoAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FotoDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/fotos/{id}/bild": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Bild oder Vorschau eines Fotos (FO-04).",
+        "operationId": "FotoBild",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "vorschau",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/fotos/{id}": {
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Bemerkung ändern; eigene Fotos oder Einsatzleitung (FO-05).",
+        "operationId": "FotoAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FotoBemerkungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FotoDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Foto löschen; eigene Fotos oder Einsatzleitung (FO-05).",
+        "operationId": "FotoLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fotos": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Speicher je Einsatz, Bildgrösse und Qualität (FO-08).",
+        "operationId": "FotoeinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FotoeinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Einstellungen der Fotos ändern (FO-08).",
+        "operationId": "FotoeinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FotoeinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gast/dokumente/{token}": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Freigegebener Eintrag für Externe, solange der Einsatz läuft (DO-11).",
+        "operationId": "GastDokumentAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GastDokumentDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/gast/dokumente/{token}/datei": {
+      "get": {
+        "tags": [
+          "Dokumente"
+        ],
+        "summary": "Datei des freigegebenen Eintrags für Externe (DO-11).",
+        "operationId": "GastDokumentDatei",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -17633,6 +21257,223 @@
           "Entfernt",
           null
         ]
+      },
+      "AblageDto": {
+        "required": [
+          "ordner",
+          "eintraege",
+          "zuletzt",
+          "abschnitte",
+          "personenOrdnen",
+          "offlineMb",
+          "verwalten",
+          "offeneVorschlaege"
+        ],
+        "type": "object",
+        "properties": {
+          "ordner": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrdnerDto"
+            },
+            "description": "Sichtbare Ordner."
+          },
+          "eintraege": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EintragDto"
+            },
+            "description": "Sichtbare Einträge (deaktivierte nur für die Redaktion)."
+          },
+          "zuletzt": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Zuletzt geöffnete Einträge, neueste zuerst."
+          },
+          "abschnitte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Abschnitte des Fensters «Dokumente»."
+          },
+          "personenOrdnen": {
+            "type": "boolean",
+            "description": "Personen ordnen die Abschnitte für sich."
+          },
+          "offlineMb": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höchstgrösse des Offline-Stands je Gerät.",
+            "format": "int32"
+          },
+          "verwalten": {
+            "type": "boolean",
+            "description": "Recht «Dokumentenablage verwalten»."
+          },
+          "offeneVorschlaege": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Offene Vorschläge der Person.",
+            "format": "int32"
+          }
+        },
+        "description": "Die Ablage aus Sicht der Person: sichtbare Ordner und Einträge (DO-01, DO-09)."
+      },
+      "AblageeinstellungenDto": {
+        "required": [
+          "dateitypen",
+          "endungen",
+          "dateiMb",
+          "speicherMb",
+          "versionen",
+          "offlineMb",
+          "nurTeilbare",
+          "externHerunterladen",
+          "externProStunde",
+          "abschnitte",
+          "personenOrdnen"
+        ],
+        "type": "object",
+        "properties": {
+          "dateitypen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eingeschaltete Dateitypen."
+          },
+          "endungen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Freie Endungen."
+          },
+          "dateiMb": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höchstgrösse je Datei.",
+            "format": "int32"
+          },
+          "speicherMb": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Speicher insgesamt.",
+            "format": "int32"
+          },
+          "versionen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Aufbewahrte Versionen.",
+            "format": "int32"
+          },
+          "offlineMb": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Offline-Stand je Gerät.",
+            "format": "int32"
+          },
+          "nurTeilbare": {
+            "type": "boolean",
+            "description": "An Externe nur aus teilbaren Ordnern."
+          },
+          "externHerunterladen": {
+            "type": "boolean",
+            "description": "Vorgabe Herunterladen für Externe."
+          },
+          "externProStunde": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Vorgabe Abrufe je Stunde.",
+            "format": "int32"
+          },
+          "abschnitte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Abschnitte des Fensters «Dokumente»."
+          },
+          "personenOrdnen": {
+            "type": "boolean",
+            "description": "Personen ordnen die Abschnitte für sich."
+          }
+        },
+        "description": "Einstellungen der Ablage (DO-08 bis DO-11)."
+      },
+      "AblageVerwaltungDto": {
+        "required": [
+          "einstellungen",
+          "katalog",
+          "alleAbschnitte",
+          "belegtBytes",
+          "offeneVorschlaege"
+        ],
+        "type": "object",
+        "properties": {
+          "einstellungen": {
+            "description": "Einstellungen.",
+            "$ref": "#/components/schemas/AblageeinstellungenDto"
+          },
+          "katalog": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DateitypDto"
+            },
+            "description": "Dateitypen."
+          },
+          "alleAbschnitte": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Mögliche Abschnitte."
+          },
+          "belegtBytes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Belegter Speicher.",
+            "format": "int64"
+          },
+          "offeneVorschlaege": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Offene Vorschläge im Eingang.",
+            "format": "int32"
+          }
+        },
+        "description": "Verwaltung der Ablage: Einstellungen, Katalog, belegter Speicher."
       },
       "AbschnittDto": {
         "required": [
@@ -18471,6 +22312,133 @@
         },
         "description": "Benutzerrolle für Auswahllisten."
       },
+      "BestaetigungDto": {
+        "required": [
+          "pflicht",
+          "zielgruppe",
+          "fristTage",
+          "nurWesentlich"
+        ],
+        "type": "object",
+        "properties": {
+          "pflicht": {
+            "type": "string",
+            "description": "keine, alle oder zielgruppe."
+          },
+          "zielgruppe": {
+            "description": "Einsatzgruppen bzw. Benutzerrollen bei «zielgruppe».",
+            "$ref": "#/components/schemas/ZugriffDto"
+          },
+          "fristTage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Frist in Tagen oder leer.",
+            "format": "int32"
+          },
+          "nurWesentlich": {
+            "type": "boolean",
+            "description": "Neue Bestätigung nur bei wesentlichen Änderungen."
+          }
+        },
+        "description": "Lesebestätigung eines Eintrags (DO-06)."
+      },
+      "BestaetigungenDto": {
+        "required": [
+          "version",
+          "frist",
+          "personen"
+        ],
+        "type": "object",
+        "properties": {
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Geltende Version.",
+            "format": "int32"
+          },
+          "frist": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Frist.",
+            "format": "date-time"
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BestaetigungsstandDto"
+            },
+            "description": "Personen, die den Eintrag lesen dürfen."
+          }
+        },
+        "description": "Übersicht der Lesebestätigungen eines Eintrags."
+      },
+      "BestaetigungsstandDto": {
+        "required": [
+          "kontoId",
+          "name",
+          "pflichtig",
+          "version",
+          "zeit",
+          "aktuell",
+          "erinnert"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": "string",
+            "description": "Person.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "pflichtig": {
+            "type": "boolean",
+            "description": "Muss bestätigen."
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Bestätigte Version.",
+            "format": "int32"
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit der Bestätigung.",
+            "format": "date-time"
+          },
+          "aktuell": {
+            "type": "boolean",
+            "description": "Die geltende Version ist bestätigt."
+          },
+          "erinnert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte Erinnerung.",
+            "format": "date-time"
+          }
+        },
+        "description": "Stand der Lesebestätigung einer Person (DO-06)."
+      },
       "BezugDto": {
         "required": [
           "id",
@@ -18500,6 +22468,32 @@
           }
         },
         "description": "Beendeter Einsatz, auf den sich ein Folgeeinsatz beziehen kann (EI-28)."
+      },
+      "DateitypDto": {
+        "required": [
+          "code",
+          "endungen",
+          "anzeigen"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Kennung."
+          },
+          "endungen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Endungen."
+          },
+          "anzeigen": {
+            "type": "boolean",
+            "description": "Wird in der App angezeigt."
+          }
+        },
+        "description": "Ein Dateityp aus dem Katalog."
       },
       "DatenbankquelleDto": {
         "required": [
@@ -18619,6 +22613,33 @@
           }
         },
         "description": "Eine Durchsage (FK-07)."
+      },
+      "EinordnenAnfrage": {
+        "required": [
+          "ziel",
+          "reihenfolge"
+        ],
+        "type": "object",
+        "properties": {
+          "ziel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neuer übergeordneter Ordner (bei Einträgen Pflicht).",
+            "format": "uuid"
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Position (nur Ordner).",
+            "format": "int32"
+          }
+        },
+        "description": "Ordner oder Eintrag verschieben (DO-14)."
       },
       "EinrueckoptionDto": {
         "required": [
@@ -19833,6 +23854,346 @@
         },
         "description": "Allgemeine Einstellungen der Organisation."
       },
+      "EintragAnfrage": {
+        "required": [
+          "ordnerId",
+          "art",
+          "titel",
+          "beschreibung",
+          "schlagwoerter",
+          "ueberpruefenBis",
+          "aktiv",
+          "einsatztypen",
+          "standorte",
+          "inhalt",
+          "url",
+          "offline",
+          "bestaetigung",
+          "wesentlich"
+        ],
+        "type": "object",
+        "properties": {
+          "ordnerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ordner (nur beim Anlegen).",
+            "format": "uuid"
+          },
+          "art": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "seite oder link (nur beim Anlegen; Dateien entstehen beim Hochladen)."
+          },
+          "titel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Titel."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "schlagwoerter": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Schlagwörter."
+          },
+          "ueberpruefenBis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Überprüfen bis.",
+            "format": "date"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "einsatztypen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatztypen."
+          },
+          "standorte": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Feste Standorte."
+          },
+          "inhalt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Text einer Seite."
+          },
+          "url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Adresse eines Links."
+          },
+          "offline": {
+            "type": "boolean",
+            "description": "Offline für alle."
+          },
+          "bestaetigung": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Lesebestätigung.",
+                "$ref": "#/components/schemas/BestaetigungDto"
+              }
+            ]
+          },
+          "wesentlich": {
+            "type": "boolean",
+            "description": "Geänderter Text einer Seite ist wesentlich."
+          }
+        },
+        "description": "Eintrag anlegen (Seite, Link) oder ändern."
+      },
+      "EintragDetailDto": {
+        "required": [
+          "eintrag",
+          "inhalt",
+          "versionen",
+          "pfad",
+          "darfVorschlagen"
+        ],
+        "type": "object",
+        "properties": {
+          "eintrag": {
+            "description": "Eintrag.",
+            "$ref": "#/components/schemas/EintragDto"
+          },
+          "inhalt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Text einer Seite (Markdown)."
+          },
+          "versionen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VersionDto"
+            },
+            "description": "Versionen einer Datei, neueste zuerst."
+          },
+          "pfad": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Namen der Ordner von der Wurzel."
+          },
+          "darfVorschlagen": {
+            "type": "boolean",
+            "description": "Die Person macht Vorschläge zu diesem Eintrag."
+          }
+        },
+        "description": "Eintrag mit Text der Seite, Versionen und Ordnerpfad."
+      },
+      "EintragDto": {
+        "required": [
+          "id",
+          "ordnerId",
+          "art",
+          "titel",
+          "beschreibung",
+          "schlagwoerter",
+          "ueberpruefenBis",
+          "aktiv",
+          "einsatztypen",
+          "standorte",
+          "url",
+          "offline",
+          "version",
+          "dateiname",
+          "inhaltstyp",
+          "groesse",
+          "anzeigen",
+          "bestaetigung",
+          "geaendert",
+          "favorit",
+          "pflichtig",
+          "bestaetigt",
+          "frist",
+          "redigieren"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "ordnerId": {
+            "type": "string",
+            "description": "Ordner.",
+            "format": "uuid"
+          },
+          "art": {
+            "type": "string",
+            "description": "datei, seite oder link."
+          },
+          "titel": {
+            "type": "string",
+            "description": "Titel."
+          },
+          "beschreibung": {
+            "type": "string",
+            "description": "Beschreibung."
+          },
+          "schlagwoerter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Schlagwörter."
+          },
+          "ueberpruefenBis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Überprüfen bis.",
+            "format": "date"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "einsatztypen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatztypen («Für diesen Einsatz»)."
+          },
+          "standorte": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Feste Standorte."
+          },
+          "url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Adresse eines Links."
+          },
+          "offline": {
+            "type": "boolean",
+            "description": "Von der Redaktion offline bestimmt."
+          },
+          "version": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Laufende Version.",
+            "format": "int32"
+          },
+          "dateiname": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Dateiname der laufenden Version."
+          },
+          "inhaltstyp": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Inhaltstyp der laufenden Version."
+          },
+          "groesse": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Grösse der laufenden Version in Bytes.",
+            "format": "int64"
+          },
+          "anzeigen": {
+            "type": "boolean",
+            "description": "Die App zeigt die Datei an (PDF, Bild), sonst herunterladen."
+          },
+          "bestaetigung": {
+            "description": "Einstellung der Lesebestätigung.",
+            "$ref": "#/components/schemas/BestaetigungDto"
+          },
+          "geaendert": {
+            "type": "string",
+            "description": "Letzte Änderung.",
+            "format": "date-time"
+          },
+          "favorit": {
+            "type": "boolean",
+            "description": "Favorit der Person."
+          },
+          "pflichtig": {
+            "type": "boolean",
+            "description": "Die Person muss bestätigen."
+          },
+          "bestaetigt": {
+            "type": "boolean",
+            "description": "Die Person hat die geltende Version bestätigt."
+          },
+          "frist": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Frist der Bestätigung.",
+            "format": "date-time"
+          },
+          "redigieren": {
+            "type": "boolean",
+            "description": "Die Person pflegt den Eintrag."
+          }
+        },
+        "description": "Ein Eintrag aus Sicht der Person."
+      },
       "EntferntDto": {
         "required": [
           "ergebnis"
@@ -19982,6 +24343,100 @@
           }
         },
         "description": "Einstellungen der Erreichbarkeit und des Probealarms (ER-03, ER-05)."
+      },
+      "ExternAnfrage": {
+        "required": [
+          "eintragId",
+          "herunterladen",
+          "proStunde"
+        ],
+        "type": "object",
+        "properties": {
+          "eintragId": {
+            "type": "string",
+            "description": "Eintrag.",
+            "format": "uuid"
+          },
+          "herunterladen": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Herunterladen erlaubt; leer = Vorgabe."
+          },
+          "proStunde": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Abrufe je Stunde; leer = Vorgabe.",
+            "format": "int32"
+          }
+        },
+        "description": "Eintrag an Externe freigeben (DO-11)."
+      },
+      "ExternDto": {
+        "required": [
+          "id",
+          "eintragId",
+          "titel",
+          "herunterladen",
+          "proStunde",
+          "abrufe",
+          "erstellt",
+          "gueltig"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "eintragId": {
+            "type": "string",
+            "description": "Eintrag.",
+            "format": "uuid"
+          },
+          "titel": {
+            "type": "string",
+            "description": "Titel des Eintrags."
+          },
+          "herunterladen": {
+            "type": "boolean",
+            "description": "Herunterladen erlaubt."
+          },
+          "proStunde": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Abrufe je Stunde.",
+            "format": "int32"
+          },
+          "abrufe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Bisherige Abrufe.",
+            "format": "int32"
+          },
+          "erstellt": {
+            "type": "string",
+            "description": "Erstellt.",
+            "format": "date-time"
+          },
+          "gueltig": {
+            "type": "boolean",
+            "description": "Nicht zurückgenommen."
+          }
+        },
+        "description": "Freigabe an Externe."
       },
       "ExterneAnfrage": {
         "required": [
@@ -20133,6 +24588,24 @@
           }
         },
         "description": "Externe Einsatzkraft (EX-01)."
+      },
+      "ExternNeuDto": {
+        "required": [
+          "freigabe",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "freigabe": {
+            "description": "Freigabe.",
+            "$ref": "#/components/schemas/ExternDto"
+          },
+          "token": {
+            "type": "string",
+            "description": "Token für die Gastseite."
+          }
+        },
+        "description": "Neue Freigabe mit dem Token (nur einmal sichtbar)."
       },
       "FaehigkeitDto": {
         "required": [
@@ -20702,6 +25175,264 @@
         },
         "description": "Flusssperren im Einsatz (SG-18)."
       },
+      "FotoAnfrage": {
+        "required": [
+          "bild",
+          "vorschau",
+          "aufnahme",
+          "breite",
+          "laenge",
+          "genauigkeit",
+          "richtung",
+          "bemerkung"
+        ],
+        "type": "object",
+        "properties": {
+          "bild": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bild (JPEG, vom Gerät verkleinert)."
+          },
+          "vorschau": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Vorschaubild (JPEG, 320 Pixel); leer = das Bild selbst."
+          },
+          "aufnahme": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt der Aufnahme (höchstens 24 Stunden zurück).",
+            "format": "date-time"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "genauigkeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Genauigkeit in Metern.",
+            "format": "double"
+          },
+          "richtung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Blickrichtung in Grad.",
+            "format": "double"
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung."
+          }
+        },
+        "description": "Foto senden (FO-01 bis FO-03); Bilder als Base64 (JPEG)."
+      },
+      "FotoBemerkungAnfrage": {
+        "required": [
+          "bemerkung"
+        ],
+        "type": "object",
+        "properties": {
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung."
+          }
+        },
+        "description": "Bemerkung eines Fotos ändern."
+      },
+      "FotoDto": {
+        "required": [
+          "id",
+          "kontoId",
+          "person",
+          "aufnahme",
+          "breite",
+          "laenge",
+          "genauigkeit",
+          "richtung",
+          "bemerkung",
+          "aendern"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "kontoId": {
+            "type": "string",
+            "description": "Aufnehmende Person.",
+            "format": "uuid"
+          },
+          "person": {
+            "type": "string",
+            "description": "Name."
+          },
+          "aufnahme": {
+            "type": "string",
+            "description": "Zeitpunkt der Aufnahme.",
+            "format": "date-time"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "genauigkeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Genauigkeit in Metern.",
+            "format": "double"
+          },
+          "richtung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Blickrichtung in Grad.",
+            "format": "double"
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung."
+          },
+          "aendern": {
+            "type": "boolean",
+            "description": "Die Person darf Bemerkung ändern und löschen."
+          }
+        },
+        "description": "Foto im Einsatz (FO-01, FO-04)."
+      },
+      "FotoeinstellungenDto": {
+        "required": [
+          "speicherMb",
+          "kante",
+          "qualitaet"
+        ],
+        "type": "object",
+        "properties": {
+          "speicherMb": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Speicher je Einsatz.",
+            "format": "int32"
+          },
+          "kante": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Längste Seite in Pixeln.",
+            "format": "int32"
+          },
+          "qualitaet": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "JPEG-Qualität in Prozent.",
+            "format": "int32"
+          }
+        },
+        "description": "Einstellungen der Fotos (FO-08)."
+      },
+      "FotosDto": {
+        "required": [
+          "fotos",
+          "einstellungen",
+          "belegtBytes"
+        ],
+        "type": "object",
+        "properties": {
+          "fotos": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FotoDto"
+            },
+            "description": "Fotos, neueste zuerst."
+          },
+          "einstellungen": {
+            "description": "Einstellungen für das Gerät.",
+            "$ref": "#/components/schemas/FotoeinstellungenDto"
+          },
+          "belegtBytes": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Belegter Speicher des Einsatzes.",
+            "format": "int64"
+          }
+        },
+        "description": "Fotos eines Einsatzes."
+      },
       "FunkDto": {
         "required": [
           "an",
@@ -21051,6 +25782,71 @@
           }
         },
         "description": "Alles zur Verwaltung «Funk &amp; Konferenz»."
+      },
+      "GastDokumentDto": {
+        "required": [
+          "titel",
+          "beschreibung",
+          "art",
+          "inhalt",
+          "url",
+          "dateiname",
+          "inhaltstyp",
+          "anzeigen",
+          "herunterladen"
+        ],
+        "type": "object",
+        "properties": {
+          "titel": {
+            "type": "string",
+            "description": "Titel."
+          },
+          "beschreibung": {
+            "type": "string",
+            "description": "Beschreibung."
+          },
+          "art": {
+            "type": "string",
+            "description": "datei, seite oder link."
+          },
+          "inhalt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Text einer Seite."
+          },
+          "url": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Adresse eines Links."
+          },
+          "dateiname": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Dateiname."
+          },
+          "inhaltstyp": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Inhaltstyp."
+          },
+          "anzeigen": {
+            "type": "boolean",
+            "description": "Wird angezeigt."
+          },
+          "herunterladen": {
+            "type": "boolean",
+            "description": "Herunterladen erlaubt."
+          }
+        },
+        "description": "Ein Eintrag auf der Gastseite für Externe."
       },
       "GastFunkDto": {
         "required": [
@@ -24834,6 +29630,166 @@
         },
         "description": "Einrückoption im Einsatz."
       },
+      "OrdnerAnfrage": {
+        "required": [
+          "elternId",
+          "name",
+          "lesen",
+          "redaktion",
+          "vorschlagen",
+          "teilbar"
+        ],
+        "type": "object",
+        "properties": {
+          "elternId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Übergeordneter Ordner (nur beim Anlegen).",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name, bis 80 Zeichen."
+          },
+          "lesen": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Wer liest.",
+                "$ref": "#/components/schemas/ZugriffDto"
+              }
+            ]
+          },
+          "redaktion": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Wer pflegt.",
+                "$ref": "#/components/schemas/ZugriffDto"
+              }
+            ]
+          },
+          "vorschlagen": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Wer vorschlägt.",
+                "$ref": "#/components/schemas/ZugriffDto"
+              }
+            ]
+          },
+          "teilbar": {
+            "type": "boolean",
+            "description": "Mit Externen teilbar."
+          }
+        },
+        "description": "Ordner anlegen oder ändern."
+      },
+      "OrdnerDto": {
+        "required": [
+          "id",
+          "elternId",
+          "name",
+          "reihenfolge",
+          "lesen",
+          "redaktion",
+          "vorschlagen",
+          "teilbar",
+          "eingeschraenkt",
+          "redigieren",
+          "darfVorschlagen",
+          "eintraege",
+          "personen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "elternId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Übergeordneter Ordner oder leer.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Position unter den Geschwistern.",
+            "format": "int32"
+          },
+          "lesen": {
+            "description": "Wer liest.",
+            "$ref": "#/components/schemas/ZugriffDto"
+          },
+          "redaktion": {
+            "description": "Wer pflegt.",
+            "$ref": "#/components/schemas/ZugriffDto"
+          },
+          "vorschlagen": {
+            "description": "Wer vorschlägt.",
+            "$ref": "#/components/schemas/ZugriffDto"
+          },
+          "teilbar": {
+            "type": "boolean",
+            "description": "Mit Externen teilbar."
+          },
+          "eingeschraenkt": {
+            "type": "boolean",
+            "description": "Nicht für alle lesbar (Kennzeichen im Baum)."
+          },
+          "redigieren": {
+            "type": "boolean",
+            "description": "Die Person pflegt die Einträge."
+          },
+          "darfVorschlagen": {
+            "type": "boolean",
+            "description": "Die Person macht Vorschläge."
+          },
+          "eintraege": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl sichtbarer Einträge direkt im Ordner.",
+            "format": "int32"
+          },
+          "personen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl Mitglieder, die den Ordner sehen (nur Verwaltung).",
+            "format": "int32"
+          }
+        },
+        "description": "Ein Ordner der Ablage."
+      },
       "OrtAnfrage": {
         "required": [
           "breite",
@@ -26936,6 +31892,49 @@
         },
         "description": "Stummschaltung in der Konferenz (FK-14)."
       },
+      "SuchtrefferDto": {
+        "required": [
+          "eintragId",
+          "titel",
+          "feld",
+          "ausschnitt",
+          "seite"
+        ],
+        "type": "object",
+        "properties": {
+          "eintragId": {
+            "type": "string",
+            "description": "Eintrag.",
+            "format": "uuid"
+          },
+          "titel": {
+            "type": "string",
+            "description": "Titel."
+          },
+          "feld": {
+            "type": "string",
+            "description": "titel, beschreibung, schlagwort, text oder datei."
+          },
+          "ausschnitt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Text um die Fundstelle."
+          },
+          "seite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Seite im PDF.",
+            "format": "int32"
+          }
+        },
+        "description": "Fundstelle der Suche (DO-05)."
+      },
       "SystemadministratorAnfrage": {
         "required": [
           "anmeldename",
@@ -27437,6 +32436,64 @@
         },
         "description": "Eintrag um eine Stelle verschieben."
       },
+      "VersionDto": {
+        "required": [
+          "id",
+          "nummer",
+          "dateiname",
+          "groesse",
+          "wesentlich",
+          "erstellt",
+          "von"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "nummer": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Nummer.",
+            "format": "int32"
+          },
+          "dateiname": {
+            "type": "string",
+            "description": "Dateiname."
+          },
+          "groesse": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Grösse in Bytes.",
+            "format": "int64"
+          },
+          "wesentlich": {
+            "type": "boolean",
+            "description": "Wesentliche Änderung."
+          },
+          "erstellt": {
+            "type": "string",
+            "description": "Hochgeladen.",
+            "format": "date-time"
+          },
+          "von": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der Person."
+          }
+        },
+        "description": "Version einer Datei."
+      },
       "VorlageExterneDto": {
         "required": [
           "id",
@@ -27588,6 +32645,180 @@
           }
         },
         "description": "Vorlage anlegen oder ändern; Standort beide Werte oder keiner."
+      },
+      "VorschlagAnfrage": {
+        "required": [
+          "ordnerId",
+          "eintragId",
+          "art",
+          "titel",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "ordnerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ordner (bei Einträgen dessen Ordner).",
+            "format": "uuid"
+          },
+          "eintragId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eintrag bei neuer Version oder Hinweis.",
+            "format": "uuid"
+          },
+          "art": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "neu, version oder hinweis."
+          },
+          "titel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Titel."
+          },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Text."
+          }
+        },
+        "description": "Vorschlag machen."
+      },
+      "VorschlagBearbeitenAnfrage": {
+        "required": [
+          "stand",
+          "antwort"
+        ],
+        "type": "object",
+        "properties": {
+          "stand": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "uebernommen, abgelehnt oder erledigt."
+          },
+          "antwort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Begründung (bei Ablehnung Pflicht)."
+          }
+        },
+        "description": "Vorschlag bearbeiten."
+      },
+      "VorschlagDto": {
+        "required": [
+          "id",
+          "ordnerId",
+          "eintragId",
+          "eintragTitel",
+          "art",
+          "titel",
+          "text",
+          "dateiname",
+          "groesse",
+          "stand",
+          "antwort",
+          "erstellt",
+          "person",
+          "eigener"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "ordnerId": {
+            "type": "string",
+            "description": "Ordner.",
+            "format": "uuid"
+          },
+          "eintragId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eintrag bei neuer Version oder Hinweis.",
+            "format": "uuid"
+          },
+          "eintragTitel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Titel des Eintrags."
+          },
+          "art": {
+            "type": "string",
+            "description": "neu, version oder hinweis."
+          },
+          "titel": {
+            "type": "string",
+            "description": "Titel."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text."
+          },
+          "dateiname": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Angehängte Datei."
+          },
+          "groesse": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Grösse der Datei.",
+            "format": "int64"
+          },
+          "stand": {
+            "type": "string",
+            "description": "offen, uebernommen, abgelehnt oder erledigt."
+          },
+          "antwort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Antwort der Redaktion."
+          },
+          "erstellt": {
+            "type": "string",
+            "description": "Erstellt.",
+            "format": "date-time"
+          },
+          "person": {
+            "type": "string",
+            "description": "Name der vorschlagenden Person."
+          },
+          "eigener": {
+            "type": "boolean",
+            "description": "Vorschlag der Person selbst."
+          }
+        },
+        "description": "Ein Vorschlag an die Redaktion (DO-07)."
       },
       "WassertemperaturAnfrage": {
         "required": [
@@ -27895,6 +33126,37 @@
         },
         "description": "Zielgruppe eines Kanals (FK-02)."
       },
+      "ZugriffDto": {
+        "required": [
+          "alle",
+          "gruppen",
+          "rollen"
+        ],
+        "type": "object",
+        "properties": {
+          "alle": {
+            "type": "boolean",
+            "description": "Alle angemeldeten Mitglieder."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatzgruppen."
+          },
+          "rollen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Benutzerrollen."
+          }
+        },
+        "description": "Wer liest, redigiert oder vorschlägt (DO-03)."
+      },
       "ZweiFaktorAnmeldenAnfrage": {
         "required": [
           "vorgang",
@@ -28021,6 +33283,9 @@
     },
     {
       "name": "Kommunikation"
+    },
+    {
+      "name": "Dokumente"
     }
   ]
 }

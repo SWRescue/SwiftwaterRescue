@@ -26,3 +26,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0020](0020-lage-geodaten.md) | Lage, Geodaten und Start der Flutter-Umstellung | vorgeschlagen |
 | [0021](0021-sicherheit-umwelt-mittel.md) | Sicherheit, Umwelt und Mittel | vorgeschlagen |
 | [0022](0022-kommunikation.md) | Kommunikation (Funk, E-Mail-Alarm, Erreichbarkeit) | vorgeschlagen |
+| [0023](0023-dokumente-fotos.md) | Dokumente und Fotos | vorgeschlagen |
