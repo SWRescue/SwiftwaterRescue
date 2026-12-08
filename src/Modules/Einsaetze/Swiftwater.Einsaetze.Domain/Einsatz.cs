@@ -74,6 +74,14 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
 
     public bool Laeuft => Beendet is null;
 
+    /// <summary>Zustand der Aufzeichnung (AR-02): Aus, Laeuft oder Pausiert.</summary>
+    public string Aufzeichnung { get; private set; } = Aufzeichnungszustand.Aus;
+
+    /// <summary>Es gibt Aufzeichnungsdaten, also ein Replay (AR-04).</summary>
+    public bool Aufgezeichnet { get; private set; }
+
+    public bool ZeichnetAuf => Aufzeichnung == Aufzeichnungszustand.Laeuft;
+
     public static Result<Einsatz> Starten(EinsatzStart start)
     {
         ArgumentNullException.ThrowIfNull(start);
@@ -102,6 +110,8 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
             BezugId = start.BezugId,
             AlleAufgeboten = start.Alle,
             PlanungId = start.PlanungId,
+            Aufzeichnung = start.Aufzeichnen ? Aufzeichnungszustand.Laeuft : Aufzeichnungszustand.Aus,
+            Aufgezeichnet = start.Aufzeichnen,
         };
         einsatz._gruppen.AddRange(start.Gruppen.Distinct());
         einsatz._personen.AddRange(start.Personen.Distinct());
@@ -146,7 +156,46 @@ public sealed class Einsatz : Entity<Guid>, IMandantGebunden
 
         Beendet = jetzt;
         BeendetVon = von;
+        Aufzeichnung = Aufzeichnungszustand.Aus;
         return Result.Erfolg();
+    }
+
+    /// <summary>
+    /// Aufzeichnung steuern (AR-02): «start» aus Aus, «pause» aus Laeuft, «fortsetzen» aus Pausiert, «stopp» aus
+    /// Laeuft oder Pausiert. Nach «stopp» kann sie wieder gestartet werden.
+    /// </summary>
+    public Result AufzeichnungSteuern(string aktion)
+    {
+        if (!Laeuft)
+        {
+            return BeendetFehler();
+        }
+
+        var neu = (aktion, Aufzeichnung) switch
+        {
+            (Aufzeichnungsaktion.Start, Aufzeichnungszustand.Aus) => Aufzeichnungszustand.Laeuft,
+            (Aufzeichnungsaktion.Pause, Aufzeichnungszustand.Laeuft) => Aufzeichnungszustand.Pausiert,
+            (Aufzeichnungsaktion.Fortsetzen, Aufzeichnungszustand.Pausiert) => Aufzeichnungszustand.Laeuft,
+            (Aufzeichnungsaktion.Stopp, Aufzeichnungszustand.Laeuft or Aufzeichnungszustand.Pausiert) => Aufzeichnungszustand.Aus,
+            _ => null,
+        };
+        if (neu is null)
+        {
+            return Aufzeichnungsaktion.Alle.Contains(aktion)
+                ? Fehler.Konflikt("einsatz.aufzeichnung_zustand", "Das geht im aktuellen Zustand der Aufzeichnung nicht.")
+                : Fehler.Validierung("einsatz.aufzeichnung_aktion", "Unbekannte Aktion.");
+        }
+
+        Aufzeichnung = neu;
+        Aufgezeichnet = true;
+        return Result.Erfolg();
+    }
+
+    /// <summary>Aufzeichnung löschen (AR-05): beendet auch eine laufende; Log und übrige Daten bleiben.</summary>
+    public void AufzeichnungLoeschen()
+    {
+        Aufzeichnung = Aufzeichnungszustand.Aus;
+        Aufgezeichnet = false;
     }
 
     /// <summary>Ist die Person ausdrücklich aufgeboten (Gruppe oder Einzelperson)? «Alle» prüft der Aufrufer über die aufbietbaren Gruppen.</summary>
@@ -171,7 +220,8 @@ public sealed record EinsatzStart(
     bool Alle,
     Guid? BezugId,
     IReadOnlyCollection<Guid>? Uebungsleitung = null,
-    Guid? PlanungId = null);
+    Guid? PlanungId = null,
+    bool Aufzeichnen = false);
 
 /// <summary>Neu aufgebotene Gruppen und Personen.</summary>
 public sealed record Aufgebot(IReadOnlyList<Guid> Gruppen, IReadOnlyList<Guid> Personen, bool Alle)

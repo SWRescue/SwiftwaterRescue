@@ -8,7 +8,8 @@ namespace Swiftwater.Einsaetze.Contracts;
 /// <param name="Personen">Einzelpersonen, falls der Typ es erlaubt.</param>
 /// <param name="Alle">Alle aufbietbaren Personen.</param>
 /// <param name="BezugId">Beendeter Einsatz, auf den sich ein Folgeeinsatz bezieht (EI-28).</param>
-public sealed record EinsatzStartenAnfrage(Guid EinsatztypId, string Meldung, DateTimeOffset? Alarmzeit, IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle, Guid? BezugId);
+/// <param name="Aufzeichnen">Aufzeichnung starten (AR-01); leer = Vorauswahl des Einsatztyps.</param>
+public sealed record EinsatzStartenAnfrage(Guid EinsatztypId, string Meldung, DateTimeOffset? Alarmzeit, IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle, Guid? BezugId, bool? Aufzeichnen = null);
 
 /// <summary>Einsatzgruppe im Startformular.</summary>
 /// <param name="Id">Kennung.</param>
@@ -73,6 +74,7 @@ public sealed record EinsatzKurzDto(Guid Id, Guid EinsatztypId, string Typname, 
 /// <param name="BeitrittFuerAlle">Beitritt für alle erlaubt (EI-17).</param>
 /// <param name="Gruppen">Aufgebotene Gruppen.</param>
 /// <param name="Personen">Aufgebotene Einzelpersonen.</param>
+/// <param name="Aufzeichnung">Zustand der Aufzeichnung: Aus, Laeuft oder Pausiert (AR-02).</param>
 public sealed record EinsatzDto(
     Guid Id,
     Guid EinsatztypId,
@@ -89,7 +91,8 @@ public sealed record EinsatzDto(
     bool AlleAufgeboten,
     bool BeitrittFuerAlle,
     IReadOnlyList<Guid> Gruppen,
-    IReadOnlyList<Guid> Personen);
+    IReadOnlyList<Guid> Personen,
+    string Aufzeichnung);
 
 /// <summary>Die eigene Lage im Einsatz.</summary>
 /// <param name="Teilnehmend">Nimmt teil.</param>

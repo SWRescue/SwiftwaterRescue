@@ -12,6 +12,9 @@ public interface ILageSpeicher
 
     Task<Markierung?> MarkierungAsync(Guid einsatzId, Guid id, CancellationToken ct);
 
+    /// <summary>Alle Markierungen des Einsatzes, auch entfernte (Replay, AR-04).</summary>
+    Task<IReadOnlyList<Markierung>> AlleMarkierungenAsync(Guid einsatzId, CancellationToken ct);
+
     /// <summary>Anzahl Zeilen und letzte Zeit der abgesuchten Strecken (Stand für die Geräte).</summary>
     Task<(int Anzahl, DateTimeOffset? Letzte)> AbsuchestandAsync(Guid einsatzId, CancellationToken ct);
 

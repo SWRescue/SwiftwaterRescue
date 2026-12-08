@@ -170,6 +170,16 @@ export const routes: Routes = [
           import('./features/konzepte/konzepte-verwaltung').then((m) => m.KonzepteVerwaltung),
       },
       {
+        path: 'aufzeichnungen',
+        loadComponent: () =>
+          import('./features/auswertung/aufzeichnungen').then((m) => m.Aufzeichnungen),
+      },
+      {
+        path: 'aufzeichnungen/:id',
+        loadComponent: () =>
+          import('./features/auswertung/replay-ansicht').then((m) => m.ReplayAnsicht),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

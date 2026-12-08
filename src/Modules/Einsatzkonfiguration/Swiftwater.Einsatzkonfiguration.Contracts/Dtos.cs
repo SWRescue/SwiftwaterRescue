@@ -204,4 +204,5 @@ public sealed record BenutzerrolleKurzDto(Guid Id, string Name);
 /// <param name="Kategorie">Kategorie.</param>
 /// <param name="DarfStarten">Die Person darf ihn starten.</param>
 /// <param name="Funktionen">Eingeschaltete Funktionen.</param>
-public sealed record EinsatztypKurzDto(Guid Id, string Name, string Farbe, string Kategorie, bool DarfStarten, IReadOnlyList<string> Funktionen);
+/// <param name="Aufzeichnung">Vorauswahl «Aufzeichnen» beim Start (AR-01).</param>
+public sealed record EinsatztypKurzDto(Guid Id, string Name, string Farbe, string Kategorie, bool DarfStarten, IReadOnlyList<string> Funktionen, bool Aufzeichnung);

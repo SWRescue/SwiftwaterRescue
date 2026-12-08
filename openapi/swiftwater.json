@@ -6695,6 +6695,98 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/aufzeichnung": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Aufzeichnung starten, pausieren, fortsetzen oder beenden (start, pause, fortsetzen, stopp); nur Einsatzleitung (AR-02).",
+        "operationId": "AufzeichnungSteuern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AufzeichnungAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsaetze/{id}/einsatzkraefte/{konto}/rolle": {
       "put": {
         "tags": [
@@ -7928,6 +8020,201 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/aufzeichnungen": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Einsätze mit Aufzeichnung, neuste zuerst (AR-04).",
+        "operationId": "AufzeichnungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AufgezeichneterEinsatzDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/aufzeichnungen/{id}": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Spuren, Zeiträume, Lage und Log eines aufgezeichneten Einsatzes für das Replay (AR-04).",
+        "operationId": "ReplayAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReplayDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Aufzeichnung eines Einsatzes löschen; Log und übrige Daten bleiben (AR-05).",
+        "operationId": "AufzeichnungLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -26187,6 +26474,91 @@
         },
         "description": "Person im Startformular oder beim Nachbieten (EI-23)."
       },
+      "AufgezeichneterEinsatzDto": {
+        "required": [
+          "id",
+          "typname",
+          "typfarbe",
+          "meldung",
+          "alarmzeit",
+          "beendet",
+          "aufzeichnung"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Typ beim Start."
+          },
+          "typfarbe": {
+            "type": "string",
+            "description": "Farbe beim Start."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarm bzw. Beginn.",
+            "format": "date-time"
+          },
+          "beendet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende oder null.",
+            "format": "date-time"
+          },
+          "aufzeichnung": {
+            "type": "string",
+            "description": "Aus, Laeuft oder Pausiert."
+          }
+        },
+        "description": "Einsatz mit Aufzeichnung in der Verwaltung (AR-04, AR-05)."
+      },
+      "AufzeichnungAnfrage": {
+        "required": [
+          "aktion"
+        ],
+        "type": "object",
+        "properties": {
+          "aktion": {
+            "type": "string",
+            "description": "start, pause, fortsetzen oder stopp."
+          }
+        },
+        "description": "Aufzeichnung steuern (AR-02)."
+      },
+      "AufzeichnungsabschnittDto": {
+        "required": [
+          "von",
+          "bis"
+        ],
+        "type": "object",
+        "properties": {
+          "von": {
+            "type": "string",
+            "description": "Beginn.",
+            "format": "date-time"
+          },
+          "bis": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende; leer = läuft noch.",
+            "format": "date-time"
+          }
+        },
+        "description": "Aufgezeichneter Zeitraum."
+      },
       "AusbildungDto": {
         "required": [
           "id",
@@ -27171,7 +27543,8 @@
           "alleAufgeboten",
           "beitrittFuerAlle",
           "gruppen",
-          "personen"
+          "personen",
+          "aufzeichnung"
         ],
         "type": "object",
         "properties": {
@@ -27259,6 +27632,10 @@
               "format": "uuid"
             },
             "description": "Aufgebotene Einzelpersonen."
+          },
+          "aufzeichnung": {
+            "type": "string",
+            "description": "Zustand der Aufzeichnung: Aus, Laeuft oder Pausiert (AR-02)."
           }
         },
         "description": "Kopf eines Einsatzes."
@@ -28025,6 +28402,13 @@
             ],
             "description": "Beendeter Einsatz, auf den sich ein Folgeeinsatz bezieht (EI-28).",
             "format": "uuid"
+          },
+          "aufzeichnen": {
+            "type": [
+              "null",
+              "boolean"
+            ],
+            "description": "Aufzeichnung starten (AR-01); leer = Vorauswahl des Einsatztyps."
           }
         },
         "description": "Einsatz starten (EI-01, EI-02, EI-14)."
@@ -28227,7 +28611,8 @@
           "farbe",
           "kategorie",
           "darfStarten",
-          "funktionen"
+          "funktionen",
+          "aufzeichnung"
         ],
         "type": "object",
         "properties": {
@@ -28258,6 +28643,10 @@
               "type": "string"
             },
             "description": "Eingeschaltete Funktionen."
+          },
+          "aufzeichnung": {
+            "type": "boolean",
+            "description": "Vorauswahl «Aufzeichnen» beim Start (AR-01)."
           }
         },
         "description": "Einsatztyp für die Einsatz-App: was die Person damit tun darf und welche Funktionen an sind (FU-02)."
@@ -36564,6 +36953,209 @@
         },
         "description": "Neue Reihenfolge der Einsatztypen."
       },
+      "ReplayDto": {
+        "required": [
+          "einsatz",
+          "beginn",
+          "ende",
+          "abschnitte",
+          "spuren",
+          "rollen",
+          "rettlinge",
+          "nachrichten",
+          "markierungen",
+          "pls",
+          "log"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatz": {
+            "description": "Kopf des Einsatzes.",
+            "$ref": "#/components/schemas/EinsatzDto"
+          },
+          "beginn": {
+            "type": "string",
+            "description": "Nullpunkt der Zeitangaben der Spuren (Beginn der ersten Aufzeichnung bzw. Start).",
+            "format": "date-time"
+          },
+          "ende": {
+            "type": "string",
+            "description": "Ende des Zeitreglers.",
+            "format": "date-time"
+          },
+          "abschnitte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AufzeichnungsabschnittDto"
+            },
+            "description": "Aufgezeichnete Zeiträume."
+          },
+          "spuren": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpurDto"
+            },
+            "description": "Spuren."
+          },
+          "rollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RolleImEinsatzDto"
+            },
+            "description": "Spezialrollen in der Reihenfolge der Verwaltung."
+          },
+          "rettlinge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RettlingDto"
+            },
+            "description": "Rettlinge (Stand am Einsatzende)."
+          },
+          "nachrichten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NachrichtDto"
+            },
+            "description": "Nachrichten mit Standort (Nachrichten-Markierungen)."
+          },
+          "markierungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplaymarkierungDto"
+            },
+            "description": "Markierungen, Bereiche und Linien mit Lebensdauer."
+          },
+          "pls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReplayPlsDto"
+            },
+            "description": "PLS des Einsatzes und der Rettlinge."
+          },
+          "log": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatzlogDto"
+            },
+            "description": "Einsatzlog."
+          }
+        },
+        "description": "Alles für das Replay eines Einsatzes (AR-04); das Suchgebiet wird nicht gezeichnet, nur der PLS."
+      },
+      "ReplaymarkierungDto": {
+        "required": [
+          "id",
+          "form",
+          "name",
+          "farbe",
+          "symbol",
+          "punkte",
+          "erstellt",
+          "entfernt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "form": {
+            "type": "string",
+            "description": "Punkt, Linie oder Bereich."
+          },
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatzsymbol."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge]."
+          },
+          "erstellt": {
+            "type": "string",
+            "description": "Gesetzt.",
+            "format": "date-time"
+          },
+          "entfernt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Entfernt oder null.",
+            "format": "date-time"
+          }
+        },
+        "description": "Markierung, Bereich oder Linie mit Lebensdauer für das Replay."
+      },
+      "ReplayPlsDto": {
+        "required": [
+          "rettlingId",
+          "breite",
+          "laenge",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "rettlingId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Rettling oder leer für den Einsatz.",
+            "format": "uuid"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "WGS84.",
+            "format": "double"
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt des PLS.",
+            "format": "date-time"
+          }
+        },
+        "description": "PLS des Einsatzes bzw. eines Rettlings."
+      },
       "RettlingAnfrage": {
         "required": [
           "name",
@@ -37224,6 +37816,54 @@
           }
         },
         "description": "Spezialrolle anlegen oder ändern."
+      },
+      "SpurDto": {
+        "required": [
+          "art",
+          "bezug",
+          "name",
+          "spezialrolleId",
+          "punkte"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "Person, Rettling oder Helikopter."
+          },
+          "bezug": {
+            "type": "string",
+            "description": "Konto, Rettling oder ICAO-Adresse."
+          },
+          "name": {
+            "type": "string",
+            "description": "Anzeigename."
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle am Einsatzende (nur Personen).",
+            "format": "uuid"
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Sekunden seit Beginn des Replays, Breite, Länge], nach Zeit."
+          }
+        },
+        "description": "Spur einer Person, eines Rettlings oder eines Helikopters (AR-03)."
       },
       "SpurpunktDto": {
         "required": [

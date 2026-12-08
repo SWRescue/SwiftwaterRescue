@@ -34,6 +34,7 @@ interface Start {
   personen: Set<string>;
   bezugId: string | null;
   alarmzeit: string;
+  aufzeichnen: boolean;
 }
 
 export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
@@ -145,6 +146,10 @@ import { Uebungsplan } from '../planungen/uebungsplan';
             } @else if (optionen.error()) {
               <sw-meldung>{{ t(fehler(optionen.error())) }}</sw-meldung>
             }
+            <label class="zeile">
+              <input name="aufzeichnen" type="checkbox" [(ngModel)]="s.aufzeichnen" />
+              {{ t('aufzeichnung.beim_start') }}
+            </label>
             <label class="feld">
               {{ t('einsatz.alarmzeit') }}
               <input name="alarmzeit" type="datetime-local" [(ngModel)]="s.alarmzeit" />
@@ -281,6 +286,7 @@ export class Einsaetze {
       personen: new Set(),
       bezugId: null,
       alarmzeit: '',
+      aufzeichnen: typ.aufzeichnung,
     });
     this.typId.set(typ.id);
   }
@@ -291,6 +297,7 @@ export class Einsaetze {
       this.start.set({
         ...s,
         einsatztypId: id,
+        aufzeichnen: this.startbar().find((t) => t.id === id)?.aufzeichnung ?? false,
         gruppen: new Set(),
         personen: new Set(),
         bezugId: null,
@@ -337,6 +344,7 @@ export class Einsaetze {
           personen: s.alle ? null : [...s.personen],
           bezugId: s.bezugId,
           alarmzeit: s.alarmzeit ? new Date(s.alarmzeit).toISOString() : null,
+          aufzeichnen: s.aufzeichnen,
         },
       });
       id = (await kurz).id;

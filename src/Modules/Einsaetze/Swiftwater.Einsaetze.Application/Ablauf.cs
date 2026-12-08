@@ -52,7 +52,7 @@ public sealed class EinsatzStartenHandler(EinsatzDienst dienst) : IHandler<Einsa
 
         var start = Einsatz.Starten(new EinsatzStart(
             typ.Id, typ.Name, typ.Farbe, typ.Kategorie, d.Meldung, d.Alarmzeit, dienst.Jetzt, anfrage.Akteur,
-            d.Gruppen ?? [], d.Personen ?? [], d.Alle, d.BezugId));
+            d.Gruppen ?? [], d.Personen ?? [], d.Alle, d.BezugId, Aufzeichnen: d.Aufzeichnen ?? typ.Aufzeichnung));
         if (!start.IstErfolg)
         {
             return start.Fehler;
@@ -69,6 +69,7 @@ public sealed class EinsatzStartenHandler(EinsatzDienst dienst) : IHandler<Einsa
             ["alle"] = einsatz.AlleAufgeboten ? "1" : "0",
             ["bezug"] = d.BezugId?.ToString() ?? string.Empty,
         });
+        Aufzeichnen.BeimStart(dienst, einsatz, anfrage.Akteur);
         await dienst.Speicher.SpeichernAsync(ct);
 
         await AlarmierenAsync(dienst, einsatz, typ, null, anfrage.Akteur, ct);
@@ -449,6 +450,7 @@ public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeB
             t.Austreten(dienst.Jetzt, entfernt: false);
         }
 
+        await Aufzeichnen.SchliessenAsync(dienst, k.Einsatz.Id, ct);
         dienst.Loggen(k.Einsatz.Id, anfrage.Akteur, "ende");
         await dienst.Speicher.SpeichernAsync(ct);
         await TeilnahmeEnde.MeldenAsync(beendet, k.Einsatz.Id, null, ct);
@@ -493,6 +495,12 @@ public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortE
         if (!ergebnis.IstErfolg)
         {
             return ergebnis.Fehler;
+        }
+
+        if (d is { Breite: { } b, Laenge: { } l })
+        {
+            // AR-03: jede Standortmeldung, solange die Aufzeichnung läuft
+            Aufzeichnen.Punkt(dienst, await dienst.Speicher.EinsatzAsync(teilnahme.EinsatzId, ct), Spurart.Person, anfrage.Akteur.ToString(), null, b, l, dienst.Jetzt);
         }
 
         await dienst.Speicher.SpeichernAsync(ct);

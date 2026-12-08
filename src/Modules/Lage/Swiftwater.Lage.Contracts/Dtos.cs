@@ -470,3 +470,32 @@ public interface IKonzeptlage
     /// <summary>Entfernt alle aktiven Markierungen eines Konzepts; gibt die Anzahl zurück.</summary>
     Task<int> KonzeptEntfernenAsync(Guid einsatzId, Guid konzeptId, Guid? akteur, CancellationToken ct);
 }
+
+/// <summary>Markierung, Bereich oder Linie mit Lebensdauer (Replay, AR-04).</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Form">Punkt, Linie oder Bereich.</param>
+/// <param name="Name">Bezeichnung.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Symbol">Einsatzsymbol.</param>
+/// <param name="Punkte">[Breite, Länge].</param>
+/// <param name="Erstellt">Gesetzt.</param>
+/// <param name="Entfernt">Entfernt oder null.</param>
+public sealed record LageverlaufMarkierung(Guid Id, Lageform Form, string Name, string Farbe, string? Symbol, IReadOnlyList<double[]> Punkte, DateTimeOffset Erstellt, DateTimeOffset? Entfernt);
+
+/// <summary>PLS des Einsatzes (Rettling leer) oder eines Rettlings.</summary>
+/// <param name="RettlingId">Rettling oder leer.</param>
+/// <param name="Breite">WGS84.</param>
+/// <param name="Laenge">WGS84.</param>
+/// <param name="Zeit">Zeitpunkt; leer = Alarmeingang.</param>
+public sealed record LageverlaufPls(Guid? RettlingId, double Breite, double Laenge, DateTimeOffset? Zeit);
+
+/// <summary>Lage eines Einsatzes über die ganze Dauer (Replay, AR-04).</summary>
+/// <param name="Markierungen">Alle Markierungen, auch entfernte.</param>
+/// <param name="Pls">PLS des Einsatzes und der Rettlinge (Stand am Ende).</param>
+public sealed record LageverlaufDto(IReadOnlyList<LageverlaufMarkierung> Markierungen, IReadOnlyList<LageverlaufPls> Pls);
+
+/// <summary>Lage über die ganze Dauer für das Replay; Rechte prüft der Aufrufer.</summary>
+public interface ILageverlauf
+{
+    Task<LageverlaufDto> VerlaufAsync(Guid einsatzId, CancellationToken ct);
+}

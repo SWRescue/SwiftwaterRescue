@@ -122,6 +122,14 @@ export const FAELLIGKEITEN_MS = 60_000;
           @if (einstellungen()) {
             <a routerLink="fotos" routerLinkActive="aktiv">{{ t('fotoeinstellungen.titel') }}</a>
           }
+          @if (aufzeichnungen()) {
+            <a
+              routerLink="aufzeichnungen"
+              routerLinkActive="aktiv"
+              data-test="nav-aufzeichnungen"
+              >{{ t('aufzeichnung.verwaltung') }}</a
+            >
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -146,6 +154,7 @@ export class Organisation {
   protected readonly ausbildung = this.kontext.darf('skills');
   protected readonly einstellungen = this.kontext.darf('cfg_func');
   protected readonly applog = this.kontext.darf('applog');
+  protected readonly aufzeichnungen = this.kontext.darf('stats');
   protected readonly einsatz = this.kontext.darf('cfg_inc');
   protected readonly karte = this.kontext.darf('cfg_map');
   protected readonly geo = this.kontext.darf('geo');

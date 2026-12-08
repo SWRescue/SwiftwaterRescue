@@ -17,6 +17,7 @@ public static class LageApplication
         services.AddScoped<IPersonEntfernt, LagePersonEntfernt>();
         services.AddScoped<IEinsatzorte, Einsatzorte>();
         services.AddScoped<IKonzeptlage, Konzeptlage>();
+        services.AddScoped<ILageverlauf, Lageverlauf>();
         return services;
     }
 

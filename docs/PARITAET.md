@@ -222,11 +222,11 @@ Regeln:
 | LO-21 | Auswertung | 9 | offen | Lagebild (PDF): Die Einsatzleitung erstellt im Register «Leitung» jederzeit einen festen Stand für die … |  |
 | LO-22 | Auswertung | 9 | offen | Einsatzarchiv (#250): Wer das Recht «Einsatzarchiv exportieren» hat, exportiert einen beendeten Einsatz in … |  |
 | LO-23 | Auswertung | 9 | offen | Sicherung vor dem Anonymisieren (#250): Vor der ersten endgültigen Stufe der Anonymisierung (alle ausser … |  |
-| AR-01 | Auswertung | 9 | offen | Aufzeichnung beim Start wählbar, Vorauswahl je Einsatztyp im Dialog des Einsatztyps (Standard: nur Übungen) |  |
-| AR-02 | Auswertung | 9 | offen | Die Einsatzleitung startet, pausiert, setzt fort und beendet die Aufzeichnung jederzeit; der Zustand ist … |  |
-| AR-03 | Auswertung | 9 | offen | Aufgezeichnet werden Standortmeldungen, Rettling-Standorte und Helikopter (AG, #73). |  |
-| AR-04 | Auswertung | 9 | offen | Replay in der Verwaltung: Karte mit Zeitregler, Abspielen 1–120×, Balken der aufgezeichneten Zeiträume, … |  |
-| AR-05 | Auswertung | 9 | offen | Aufzeichnung je Einsatz löschbar; Log und übrige Daten bleiben (AG). |  |
+| AR-01 | Auswertung | 9 | umgesetzt | Aufzeichnung beim Start wählbar, Vorauswahl je Einsatztyp im Dialog des Einsatztyps (Standard: nur Übungen) | Feld `Aufzeichnen` beim Start (Vorauswahl `Einsatztyp.Aufzeichnung`), auch bei Systemstart und Planungsstart |
+| AR-02 | Auswertung | 9 | umgesetzt | Die Einsatzleitung startet, pausiert, setzt fort und beendet die Aufzeichnung jederzeit; der Zustand ist … | `POST /einsaetze/{id}/aufzeichnung` (start, pause, fortsetzen, stopp) nur für die Einsatzleitung; Zustand im Einsatz, Hinweis in Lagekarte und Einsatzkarte, Zeiträume als `Aufzeichnungsabschnitte`, Einsatzlog |
+| AR-03 | Auswertung | 9 | umgesetzt | Aufgezeichnet werden Standortmeldungen, Rettling-Standorte und Helikopter (AG, #73). | Tabelle `Spurpunkte`: Standortmeldungen, Fundorte der Rettlinge und Helikopter über `IAufzeichnungsspur` (je Flugzeug höchstens alle 10 s) |
+| AR-04 | Auswertung | 9 | umgesetzt | Replay in der Verwaltung: Karte mit Zeitregler, Abspielen 1–120×, Balken der aufgezeichneten Zeiträume, … | Verwaltung «Aufzeichnungen» (Recht `stats`) mit Replay: Zeitregler, Abspielen 1–120×, Zeiträume, Spurlänge, Ansicht, Grösse, automatischer Ausschnitt, Folgen, Personen nach Spezialrolle, Markierungen, Nachrichten, PLS und Einsatzlog; ohne Suchgebiet |
+| AR-05 | Auswertung | 9 | umgesetzt | Aufzeichnung je Einsatz löschbar; Log und übrige Daten bleiben (AG). | `DELETE /verwaltung/aufzeichnungen/{id}` (Recht `purge`) löscht Spuren und Zeiträume, Log und übrige Daten bleiben |
 | OE-01 | Oeffentlich | 10 | offen | Die Einsatzleitung schaltet eine öffentliche Ansicht ohne Login ein und aus; Ausschalten macht den Link … |  |
 | OE-02 | Oeffentlich | 10 | offen | Gezeigt werden PLS, Fliessgeschwindigkeit, Suchgebiet, Einsatzkräfte mit Standort, Markierungen & … |  |
 | OE-03 | Oeffentlich | 10 | offen | Standardmässig anonym (Spezialrolle bzw. Einrückoption statt Namen) |  |

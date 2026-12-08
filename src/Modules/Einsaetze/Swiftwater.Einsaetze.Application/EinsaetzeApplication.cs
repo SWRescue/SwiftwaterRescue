@@ -17,6 +17,11 @@ public static class EinsaetzeApplication
         services.AddScoped<IPlanungsstart, Planungsstarter>();
         services.AddScoped<IUebungsablauf, Uebungsablauf>();
         services.AddScoped<IGeraeteversand, Geraeteversand>();
+        services.AddScoped<IAufzeichnungsspur, Aufzeichnungsspur>();
+        services.AddScoped<IHandler<AufzeichnungSteuernBefehl, Erledigt>, AufzeichnungSteuernHandler>();
+        services.AddScoped<IHandler<AufzeichnungenAbfrage, IReadOnlyList<AufgezeichneterEinsatzDto>>, AufzeichnungenAbfrageHandler>();
+        services.AddScoped<IHandler<ReplayAbfrage, ReplayDto>, ReplayAbfrageHandler>();
+        services.AddScoped<IHandler<AufzeichnungLoeschenBefehl, Erledigt>, AufzeichnungLoeschenHandler>();
         services.AddScoped<IHandler<EinsaetzeAbfrage, IReadOnlyList<EinsatzKurzDto>>, EinsaetzeAbfrageHandler>();
         services.AddScoped<IHandler<AufgebotOptionenAbfrage, AufgebotOptionenDto>, AufgebotOptionenAbfrageHandler>();
         services.AddScoped<IHandler<LageAbfrage, EinsatzLageDto>, LageAbfrageHandler>();

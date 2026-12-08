@@ -56,6 +56,7 @@ public sealed class Helikopter(
     IAdsbQuelle quelle,
     IEinsatzZugriff einsaetze,
     IEinsatzorte orte,
+    IAufzeichnungsspur aufzeichnung,
     TimeProvider zeit) :
     IHandler<HelikopterAbfrage, HelikopterDto>,
     IHandler<HelikopterUmgebungAbfrage, HelikopterDto>,
@@ -90,6 +91,10 @@ public sealed class Helikopter(
         }
 
         var (liste, abgerufen, erreichbar) = await AbfragenAsync(e, Zone.Kreise(punkte, e.UmkreisKm * 1000.0), ct);
+
+        // AR-03: Helikopter aufzeichnen, solange die Aufzeichnung läuft (gedrosselt im Modul Einsätze)
+        await aufzeichnung.LuftfahrzeugeAsync(z.Wert.Id, [.. liste.Where(l => l.Helikopter).Select(l => new LuftfahrzeugPosition(
+            l.Hex, l.Rettung ?? l.Rufzeichen ?? l.Kennzeichen ?? l.Hex, l.Breite, l.Laenge, l.Gesehen))], ct);
         return new HelikopterDto(true, true, schaltbar, e.IntervallS, liste, abgerufen, erreichbar);
     }
 

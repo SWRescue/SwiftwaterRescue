@@ -4,6 +4,7 @@ using Swiftwater.Api.Mandanten;
 using Swiftwater.Einsaetze.Application;
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsaetze.Infrastructure.Echtzeit;
+using Swiftwater.Identitaet.Contracts;
 using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Api.Endpunkte;
@@ -69,6 +70,9 @@ internal static class EinsaetzeEndpunkte
         Befehl<BeitrittAnfrage, BeitrittBefehl, Erledigt>(g, "/einsaetze/{id:guid}/beitritt", "BeitrittErlauben",
             "Beitritt für alle Mitglieder erlauben oder wieder auf Aufgebotene beschränken (EI-28).",
             (a, id, d) => new BeitrittBefehl(a, id, d.Erlaubt));
+        Befehl<AufzeichnungAnfrage, AufzeichnungSteuernBefehl, Erledigt>(g, "/einsaetze/{id:guid}/aufzeichnung", "AufzeichnungSteuern",
+            "Aufzeichnung starten, pausieren, fortsetzen oder beenden (start, pause, fortsetzen, stopp); nur Einsatzleitung (AR-02).",
+            (a, id, d) => new AufzeichnungSteuernBefehl(a, id, d.Aktion));
 
         g.MapPut("/einsaetze/{id:guid}/einsatzkraefte/{konto:guid}/rolle", async (Guid id, Guid konto, SpezialrolleAnfrage daten, HttpContext http, IHandler<SpezialrolleSetzenBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new SpezialrolleSetzenBefehl(Akteur(http), id, konto, daten.SpezialrolleId), ct)).AlsAntwort())
@@ -158,6 +162,34 @@ internal static class EinsaetzeEndpunkte
             .WithSummary("Gerät von Push abmelden, z. B. beim Abmelden der Person.")
             .Produces(StatusCodes.Status204NoContent)
             .ProducesProblem(StatusCodes.Status401Unauthorized);
+        // ---------- Aufzeichnung und Replay in der Verwaltung (AR-04, AR-05) ----------
+        var auswertung = mandant.MapGroup("/verwaltung/aufzeichnungen").WithTags("Einsatz")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
+
+        auswertung.MapGet(string.Empty, async (IHandler<AufzeichnungenAbfrage, IReadOnlyList<AufgezeichneterEinsatzDto>> h, CancellationToken ct) =>
+                (await h.Handle(new AufzeichnungenAbfrage(), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten))
+            .WithName("AufzeichnungenAbfragen")
+            .WithSummary("Einsätze mit Aufzeichnung, neuste zuerst (AR-04).")
+            .Produces<IReadOnlyList<AufgezeichneterEinsatzDto>>();
+
+        auswertung.MapGet("/{id:guid}", async (Guid id, IHandler<ReplayAbfrage, ReplayDto> h, CancellationToken ct) =>
+                (await h.Handle(new ReplayAbfrage(id), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten))
+            .WithName("ReplayAbfragen")
+            .WithSummary("Spuren, Zeiträume, Lage und Log eines aufgezeichneten Einsatzes für das Replay (AR-04).")
+            .Produces<ReplayDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        auswertung.MapDelete("/{id:guid}", async (Guid id, HttpContext http, IHandler<AufzeichnungLoeschenBefehl, Erledigt> h, CancellationToken ct) =>
+                Antwort(await h.Handle(new AufzeichnungLoeschenBefehl(Akteur(http), id), ct)))
+            .RequireAuthorization(Policies.Recht(Rechte.EndgueltigLoeschen))
+            .WithName("AufzeichnungLoeschen")
+            .WithSummary("Aufzeichnung eines Einsatzes löschen; Log und übrige Daten bleiben (AR-05).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         return app;
     }
 

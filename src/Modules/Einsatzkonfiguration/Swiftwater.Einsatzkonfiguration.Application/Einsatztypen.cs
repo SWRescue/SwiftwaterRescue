@@ -215,7 +215,7 @@ public sealed class MeineEinsatztypenAbfrageHandler(IKonfigurationSpeicher speic
         var liste = new List<EinsatztypKurzDto>();
         foreach (var t in (await speicher.EinsatztypenAsync(ct)).Where(t => t.Aktiv && !t.Geloescht))
         {
-            liste.Add(new(t.Id, t.Name, t.Farbe, t.Kategorie.ToString(), await konfiguration.DarfStartenAsync(anfrage.KontoId, t.Id, ct), [.. Funktionen.Alle.Where(t.FunktionAn)]));
+            liste.Add(new(t.Id, t.Name, t.Farbe, t.Kategorie.ToString(), await konfiguration.DarfStartenAsync(anfrage.KontoId, t.Id, ct), [.. Funktionen.Alle.Where(t.FunktionAn)], t.Aufzeichnung));
         }
 
         return liste;

@@ -379,7 +379,10 @@
       "standort_nicht_geteilt": "Con questa opzione di risposta non si condivide la posizione.",
       "standort_ungueltig": "La posizione non è valida.",
       "start_verboten": "Non puoi avviare questo tipo di intervento.",
-      "typ_ohne_planungen": "Questo tipo di intervento non consente pianificazioni."
+      "typ_ohne_planungen": "Questo tipo di intervento non consente pianificazioni.",
+      "aufzeichnung_zustand": "La registrazione non è in questo stato.",
+      "aufzeichnung_aktion": "Azione di registrazione sconosciuta.",
+      "keine_aufzeichnung": "Per questo intervento non esiste alcuna registrazione."
     },
     "externe": {
       "angaben_ungueltig": "I dati del soccorritore esterno non sono validi.",
@@ -1302,7 +1305,8 @@
     "checkliste_geoeffnet": "ha riaperto la checklist «{{ liste }}»",
     "konzept_geladen": "Concetto d’intervento «{{ name }}» caricato ({{ anzahl }} elementi)",
     "konzept_entfernt": "Concetto d’intervento «{{ name }}» rimosso ({{ anzahl }} oggetti)",
-    "konzept_vorschlag": "Concetto d’intervento «{{ name }}» proposto"
+    "konzept_vorschlag": "Concetto d’intervento «{{ name }}» proposto",
+    "aufzeichnung": "Registrazione {{ aktion }}"
   },
   "lage": {
     "menue": "Menu",
@@ -2294,5 +2298,50 @@
     "aus_konzept": "Dal concetto d’intervento:",
     "besetzt_durch": "Occupato da:",
     "nicht_besetzt": "Non ancora occupato"
+  },
+  "aufzeichnung": {
+    "titel": "Registrazione",
+    "start": "Avvia registrazione",
+    "pause": "Pausa",
+    "fortsetzen": "Riprendi",
+    "stopp": "Termina registrazione",
+    "beim_start": "Registra l'intervento",
+    "stand_Laeuft": "Registrazione in corso",
+    "stand_Pausiert": "Registrazione in pausa",
+    "aktion_start": "avviata",
+    "aktion_pause": "in pausa",
+    "aktion_fortsetzen": "ripresa",
+    "aktion_stopp": "terminata",
+    "aktion_geloescht": "eliminata",
+    "verwaltung": "Registrazioni",
+    "verwaltung_hinweis": "Riprodurre gli interventi registrati: spostamenti dei soccorritori, delle vittime e degli elicotteri, marcature, messaggi e giornale d'intervento.",
+    "einsatz_laeuft": "Intervento in corso",
+    "replay": "Replay",
+    "loeschen": "Elimina registrazione",
+    "wirklich_loeschen": "Eliminare davvero?",
+    "geloescht": "La registrazione è stata eliminata.",
+    "keine": "Nessun intervento registrato.",
+    "personen": "Soccorritori",
+    "ohne_rolle": "Senza ruolo speciale",
+    "keine_personen": "Nessuna posizione registrata.",
+    "log": "Giornale d'intervento",
+    "abspielen": "Riproduci",
+    "anhalten": "Ferma",
+    "zeitpunkt": "Momento",
+    "tempo": "Velocità",
+    "spurlaenge": "Lunghezza traccia",
+    "spur_ganz": "Intera cronologia",
+    "spur_keine": "Nessuna traccia",
+    "spur_min": "{{ n }} minuti",
+    "ansicht": "Vista",
+    "auto": "Inquadratura automatica",
+    "groesse": "Dimensione delle posizioni",
+    "zeige_personen": "Soccorritori",
+    "zeige_rettlinge": "Vittime",
+    "zeige_helikopter": "Elicotteri",
+    "zeige_markierungen": "Marcature",
+    "zeige_nachrichten": "Messaggi",
+    "zeige_pls": "PLS",
+    "pause_hinweis": "Registrazione in pausa"
   }
 }

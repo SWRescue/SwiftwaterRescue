@@ -29,6 +29,9 @@ internal sealed class SpeicherFake : ILageSpeicher
     public Task<IReadOnlyList<Markierung>> MarkierungenAsync(Guid einsatzId, CancellationToken ct) =>
         Task.FromResult<IReadOnlyList<Markierung>>([.. Markierungen.Where(m => m.EinsatzId == einsatzId && m.Entfernt is null)]);
 
+    public Task<IReadOnlyList<Markierung>> AlleMarkierungenAsync(Guid einsatzId, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<Markierung>>([.. Markierungen.Where(m => m.EinsatzId == einsatzId)]);
+
     public Task<Markierung?> MarkierungAsync(Guid einsatzId, Guid id, CancellationToken ct) =>
         Task.FromResult(Markierungen.FirstOrDefault(m => m.EinsatzId == einsatzId && m.Id == id));
 

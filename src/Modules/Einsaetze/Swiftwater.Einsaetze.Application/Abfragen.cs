@@ -173,7 +173,7 @@ public sealed class EinsatzlogAbfrageHandler(EinsatzDienst dienst) : IHandler<Ei
 internal static class Abbildung
 {
     public static EinsatzDto AlsDto(this Einsatz e, string gestartetVonName) =>
-        new(e.Id, e.EinsatztypId, e.Typname, e.Typfarbe, e.Kategorie, e.Meldung, e.Alarmzeit, e.Gestartet, e.GestartetVon, gestartetVonName, e.Beendet, e.BezugId, e.AlleAufgeboten, e.BeitrittFuerAlle, e.Gruppen, e.Personen);
+        new(e.Id, e.EinsatztypId, e.Typname, e.Typfarbe, e.Kategorie, e.Meldung, e.Alarmzeit, e.Gestartet, e.GestartetVon, gestartetVonName, e.Beendet, e.BezugId, e.AlleAufgeboten, e.BeitrittFuerAlle, e.Gruppen, e.Personen, e.Aufzeichnung);
 
     public static ExterneDto AlsDto(Externe x) => new(x.Id, x.Name, x.Beschreibung, x.SpezialrolleId, x.Kuerzel, x.Farbe, x.Breite, x.Laenge);
 

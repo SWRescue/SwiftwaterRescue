@@ -52,6 +52,10 @@ public sealed class EinsatzDienst(
     public async Task<IReadOnlyList<MitgliedKurz>> MitgliederAsync(CancellationToken ct) =>
         _mitglieder ??= [.. (await mitglieder.ImMandantAsync(ct)).Where(m => m.Status == MitgliedStatus.Aktiv)];
 
+    /// <summary>Namen aller Mitglieder, auch inaktiver (Auswertung).</summary>
+    public async Task<IReadOnlyDictionary<Guid, string>> AlleNamenAsync(CancellationToken ct) =>
+        (await mitglieder.ImMandantAsync(ct)).GroupBy(m => m.KontoId).ToDictionary(g => g.Key, g => g.First().Name);
+
     public async Task<string> NameAsync(Guid kontoId, CancellationToken ct) =>
         (await mitglieder.ImMandantAsync(ct)).FirstOrDefault(m => m.KontoId == kontoId)?.Name ?? "?";
 

@@ -26,7 +26,7 @@ public sealed class Systemstarter(EinsatzDienst dienst) : ISystemstart
         var alle = gruppen.Count == 0;
         var neu = Einsatz.Starten(new EinsatzStart(
             typ.Id, typ.Name, typ.Farbe, typ.Kategorie, start.Meldung, start.Alarmzeit is { } a && a > dienst.Jetzt.AddHours(-24) && a <= dienst.Jetzt ? a : null,
-            dienst.Jetzt, Guid.Empty, gruppen, [], alle, null));
+            dienst.Jetzt, Guid.Empty, gruppen, [], alle, null, Aufzeichnen: typ.Aufzeichnung));
         if (!neu.IstErfolg)
         {
             return neu.Fehler;
@@ -44,6 +44,7 @@ public sealed class Systemstarter(EinsatzDienst dienst) : ISystemstart
             ["bezug"] = string.Empty,
             ["system"] = start.Quelle.Length > 200 ? start.Quelle[..200] : start.Quelle,
         });
+        Aufzeichnen.BeimStart(dienst, einsatz, null);
         await dienst.Speicher.SpeichernAsync(ct);
         await EinsatzStartenHandler.AlarmierenAsync(dienst, einsatz, typ, null, Guid.Empty, ct);
         await dienst.Meldungen.GeaendertAsync(einsatz.Id, ct);
@@ -138,7 +139,7 @@ public sealed class Planungsstarter(EinsatzDienst dienst) : IPlanungsstart
         var personen = start.Personen.Where(aktive.Contains).Distinct().ToList();
         var neu = Einsatz.Starten(new EinsatzStart(
             typ.Id, typ.Name, typ.Farbe, typ.Kategorie, start.Meldung, null, dienst.Jetzt, start.Akteur,
-            gruppen, personen, start.Alle, null, start.Uebungsleitung, start.PlanungId));
+            gruppen, personen, start.Alle, null, start.Uebungsleitung, start.PlanungId, typ.Aufzeichnung));
         if (!neu.IstErfolg)
         {
             return neu.Fehler;
@@ -156,6 +157,7 @@ public sealed class Planungsstarter(EinsatzDienst dienst) : IPlanungsstart
             ["bezug"] = string.Empty,
             ["planung"] = start.Titel,
         });
+        Aufzeichnen.BeimStart(dienst, einsatz, start.Akteur);
         await dienst.Speicher.SpeichernAsync(ct);
         await EinsatzStartenHandler.AlarmierenAsync(dienst, einsatz, typ, null, start.Akteur, ct);
         await dienst.Meldungen.GeaendertAsync(einsatz.Id, ct);

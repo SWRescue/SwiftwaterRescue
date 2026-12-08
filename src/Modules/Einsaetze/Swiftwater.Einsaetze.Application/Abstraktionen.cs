@@ -28,6 +28,19 @@ public interface IEinsatzSpeicher
 
     Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct);
 
+    /// <summary>Einsätze mit Aufzeichnungsdaten, neuste zuerst (AR-04).</summary>
+    Task<IReadOnlyList<Einsatz>> AufgezeichneteAsync(CancellationToken ct);
+
+    Task<IReadOnlyList<Aufzeichnungsabschnitt>> AbschnitteAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Alle Spurpunkte des Einsatzes, nach Zeit; ohne Nachverfolgung.</summary>
+    Task<IReadOnlyList<Spurpunkt>> SpurpunkteAsync(Guid einsatzId, CancellationToken ct);
+
+    Task<DateTimeOffset?> LetzterSpurpunktAsync(Guid einsatzId, string bezug, CancellationToken ct);
+
+    /// <summary>Löscht Spurpunkte und Zeiträume sofort (AR-05).</summary>
+    Task AufzeichnungLoeschenAsync(Guid einsatzId, CancellationToken ct);
+
     void Hinzufuegen(Einsatz einsatz);
 
     void Hinzufuegen(Teilnahme teilnahme);
@@ -41,6 +54,10 @@ public interface IEinsatzSpeicher
     void Hinzufuegen(Externe externe);
 
     void Hinzufuegen(Logeintrag eintrag);
+
+    void Hinzufuegen(Aufzeichnungsabschnitt abschnitt);
+
+    void Hinzufuegen(Spurpunkt punkt);
 
     Task SpeichernAsync(CancellationToken ct);
 }

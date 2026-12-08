@@ -9,5 +9,6 @@
     <ProjectReference Include="..\..\Identitaet\Swiftwater.Identitaet.Contracts\Swiftwater.Identitaet.Contracts.csproj" />
     <ProjectReference Include="..\..\Organisation\Swiftwater.Organisation.Contracts\Swiftwater.Organisation.Contracts.csproj" />
     <ProjectReference Include="..\..\Einsatzkonfiguration\Swiftwater.Einsatzkonfiguration.Contracts\Swiftwater.Einsatzkonfiguration.Contracts.csproj" />
+    <ProjectReference Include="..\..\Lage\Swiftwater.Lage.Contracts\Swiftwater.Lage.Contracts.csproj" />
   </ItemGroup>
 </Project>

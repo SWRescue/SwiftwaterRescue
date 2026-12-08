@@ -26,6 +26,10 @@ public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options,
 
     public DbSet<Logeintrag> Log => Set<Logeintrag>();
 
+    public DbSet<Aufzeichnungsabschnitt> Aufzeichnungsabschnitte => Set<Aufzeichnungsabschnitt>();
+
+    public DbSet<Spurpunkt> Spurpunkte => Set<Spurpunkt>();
+
     /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
     protected override bool KonfigurationGehoertZu(Type konfiguration) =>
         base.KonfigurationGehoertZu(konfiguration) && konfiguration.Namespace?.EndsWith(".Push", StringComparison.Ordinal) != true;
@@ -47,6 +51,8 @@ internal sealed class EinsatzKonfiguration : IEntityTypeConfiguration<Einsatz>
         builder.PrimitiveCollection(e => e.Uebungsleitung).HasField("_uebungsleitung");
         builder.HasIndex(e => e.Beendet);
         builder.HasIndex(e => e.PlanungId);
+        builder.Property(e => e.Aufzeichnung).HasMaxLength(20).HasDefaultValue(Aufzeichnungszustand.Aus);
+        builder.Ignore(e => e.ZeichnetAuf);
     }
 }
 
@@ -129,5 +135,32 @@ internal sealed class LogeintragKonfiguration : IEntityTypeConfiguration<Logeint
         builder.Property(l => l.Daten).HasMaxLength(Logeintrag.DatenMaxLaenge);
         builder.HasOne<Einsatz>().WithMany().HasForeignKey(l => l.EinsatzId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(l => l.KontoId);
+    }
+}
+
+internal sealed class AufzeichnungsabschnittKonfiguration : IEntityTypeConfiguration<Aufzeichnungsabschnitt>
+{
+    public void Configure(EntityTypeBuilder<Aufzeichnungsabschnitt> builder)
+    {
+        builder.ToTable("Aufzeichnungsabschnitte");
+        builder.HasKey(a => a.Id);
+        builder.Property(a => a.Id).ValueGeneratedNever();
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(a => a.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(a => new { a.EinsatzId, a.Von });
+    }
+}
+
+internal sealed class SpurpunktKonfiguration : IEntityTypeConfiguration<Spurpunkt>
+{
+    public void Configure(EntityTypeBuilder<Spurpunkt> builder)
+    {
+        builder.ToTable("Spurpunkte");
+        builder.HasKey(p => p.Id);
+        builder.Property(p => p.Id).ValueGeneratedOnAdd();
+        builder.Property(p => p.Art).HasMaxLength(20);
+        builder.Property(p => p.Bezug).HasMaxLength(Spurpunkt.BezugMaxLaenge);
+        builder.Property(p => p.Name).HasMaxLength(Spurpunkt.NameMaxLaenge);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(p => p.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(p => new { p.EinsatzId, p.Bezug, p.Zeit });
     }
 }
