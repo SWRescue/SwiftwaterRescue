@@ -30,6 +30,7 @@
     <ProjectReference Include="..\Modules\Dokumente\Swiftwater.Dokumente.Infrastructure\Swiftwater.Dokumente.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Checklisten\Swiftwater.Checklisten.Infrastructure\Swiftwater.Checklisten.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Planungen\Swiftwater.Planungen.Infrastructure\Swiftwater.Planungen.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Konzepte\Swiftwater.Konzepte.Infrastructure\Swiftwater.Konzepte.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Lage\Swiftwater.Lage.Infrastructure\Swiftwater.Lage.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Sicherheit\Swiftwater.Sicherheit.Infrastructure\Swiftwater.Sicherheit.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Mittel\Swiftwater.Mittel.Infrastructure\Swiftwater.Mittel.Infrastructure.csproj" />

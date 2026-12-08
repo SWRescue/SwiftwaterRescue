@@ -428,17 +428,17 @@ Regeln:
 | SO-05 | Sicherheit | 6 | offen | Auslösen, Quittieren und Beenden stehen im Einsatzlog; das Replay zeigt laufende Notrufe an der Person | teilweise: Einsatzlog; Replay mit Etappe 9 |
 | SO-06 | Sicherheit | 6 | umgesetzt | Funktion «Notruf (SOS)» je Einsatztyp ein-/ausschaltbar; Empfänger, Umkreis, Dauer des Drückens, Countdown … | Web; native App offen |
 | SO-07 | Sicherheit | 6 | offen | Im Demo-Modus löst eine simulierte Einsatzkraft im Beispiel einen Notruf aus, die Einsatzleitung quittiert … | Demo-Modus mit Etappe 10 |
-| KZ-01 | Vorbereitung | 8 | offen | Die Verwaltung legt Einsatzkonzepte an: vorbereitete Lagen für einen Gewässerabschnitt mit Bezeichnung, … |  |
-| KZ-02 | Vorbereitung | 8 | offen | Der Geltungsbereich ist ein Bereich auf der Karte oder ein Abschnitt entlang des Gewässers von A bis B … |  |
-| KZ-03 | Vorbereitung | 8 | offen | Elemente: Posten (Symbol, Spezialrolle als Auftrag, Zuteilung an Personen und Einsatzgruppen, optional … |  |
-| KZ-04 | Vorbereitung | 8 | offen | Liegt ein PLS (des Einsatzes oder eines Rettlings) im Geltungsbereich, gilt das Verhalten des Konzepts … |  |
-| KZ-05 | Vorbereitung | 8 | offen | Die Einsatzleitung lädt ein Konzept von Hand (Register «Leitung», Hinweis auf der Karte): Vorschau … |  |
-| KZ-06 | Vorbereitung | 8 | offen | Geladene Elemente sind gewöhnliche Markierungen, Bereiche, Linien und Externe des Einsatzes (Log, Replay, … |  |
-| KZ-07 | Vorbereitung | 8 | offen | Nachrichten, Zuteilungen der Posten und Nachbieten löst immer eine Person aus: beim automatischen Laden … |  |
-| KZ-08 | Vorbereitung | 8 | offen | Anschlusskonzepte: erreicht das Suchgebiet den Geltungsbereich eines weiteren Konzepts, schlägt die App es … |  |
-| KZ-09 | Vorbereitung | 8 | offen | Die Einsatzleitung entfernt ein geladenes Konzept; seine Markierungen, Bereiche, Linien und Externen … |  |
-| KZ-10 | Vorbereitung | 8 | offen | «Aus Einsatz übernehmen» macht aus der Lage eines Einsatzes oder einer Übung einen Entwurf; geladene … |  |
-| KZ-11 | Vorbereitung | 8 | offen | Funktion «Einsatzkonzepte» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus ein … |  |
+| KZ-01 | Vorbereitung | 8 | umgesetzt | Die Verwaltung legt Einsatzkonzepte an: vorbereitete Lagen für einen Gewässerabschnitt mit Bezeichnung, … | Modul `Konzepte`, Verwaltung «Einsatzkonzepte» (Recht `concepts`) mit Liste, Reihenfolge, Kopie und Aktivierung |
+| KZ-02 | Vorbereitung | 8 | umgesetzt | Der Geltungsbereich ist ein Bereich auf der Karte oder ein Abschnitt entlang des Gewässers von A bis B … | Bereich per Klick oder Koordinaten; Abschnitt A–B im Browser über das Gewässernetz berechnet, Puffer 10–2000 m |
+| KZ-03 | Vorbereitung | 8 | offen | Elemente: Posten (Symbol, Spezialrolle als Auftrag, Zuteilung an Personen und Einsatzgruppen, optional … | Umgesetzt: Posten (Symbol, Auftrag, Spezialrolle setzen, Zuteilung, Fahrzeug), Markierung, Bereich, Linie, Externe (auch aus Vorlage), Nachricht, Nachbieten, «vorausgewählt». Offen: Dokumente, Flusssperre, Funkkanäle, Helikopter, Aufzeichnung |
+| KZ-04 | Vorbereitung | 8 | umgesetzt | Liegt ein PLS (des Einsatzes oder eines Rettlings) im Geltungsbereich, gilt das Verhalten des Konzepts … | Prüfung beim Abfragen (`GET /einsaetze/{id}/konzepte`), Verhalten je Konzept und Typ, Standard «Nur von Hand» bei Typen mit Planungen, ein Datensatz je Einsatz und Konzept |
+| KZ-05 | Vorbereitung | 8 | umgesetzt | Die Einsatzleitung lädt ein Konzept von Hand (Register «Leitung», Hinweis auf der Karte): Vorschau … | Fenster «Einsatzkonzepte» und Hinweis auf der Lagekarte, Vorschau gestrichelt, Auswahl der Elemente |
+| KZ-06 | Vorbereitung | 8 | umgesetzt | Geladene Elemente sind gewöhnliche Markierungen, Bereiche, Linien und Externe des Einsatzes (Log, Replay, … | Markierungen mit Herkunft; Konzeptname und «besetzt durch» (Spezialrolle im Umkreis von 150 m) in der Auswahl der Markierung statt eigener Gruppe |
+| KZ-07 | Vorbereitung | 8 | umgesetzt | Nachrichten, Zuteilungen der Posten und Nachbieten löst immer eine Person aus: beim automatischen Laden … | Offene Elemente auslösen oder verwerfen; Aufträge als Nachricht, auch nach späterer Annahme |
+| KZ-08 | Vorbereitung | 8 | umgesetzt | Anschlusskonzepte: erreicht das Suchgebiet den Geltungsbereich eines weiteren Konzepts, schlägt die App es … | Die Karte der Einsatzleitung prüft das Suchgebiet und meldet `POST …/anschluss`; je Typ abschaltbar |
+| KZ-09 | Vorbereitung | 8 | umgesetzt | Die Einsatzleitung entfernt ein geladenes Konzept; seine Markierungen, Bereiche, Linien und Externen … |  |
+| KZ-10 | Vorbereitung | 8 | umgesetzt | «Aus Einsatz übernehmen» macht aus der Lage eines Einsatzes oder einer Übung einen Entwurf; geladene … | «Aus Einsatz übernehmen» aus den letzten 100 Einsätzen; Löschen geladener Konzepte nur mit `purge` |
+| KZ-11 | Vorbereitung | 8 | offen | Funktion «Einsatzkonzepte» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App; im Demo-Modus ein … | Funktion `cc` je Typ, Web und PWA umgesetzt; native App und Demo-Modus offen |
 | WZT-01 | Sicherheit | 6 | umgesetzt | Wer im Wasser arbeitet, startet im Einsatz die Wasserzeit («Ich gehe ins Wasser») und beendet sie («Zurück … |  |
 | WZT-02 | Sicherheit | 6 | umgesetzt | Beim Start wählt die Person ihren Kälteschutz (ohne, Neoprenanzug, Trockenanzug); vorgewählt ist die … |  |
 | WZT-03 | Sicherheit | 6 | umgesetzt | Der Richtwert in Minuten hängt vom Kälteschutz und von der Wassertemperatur ab; die Tabelle … |  |

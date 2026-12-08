@@ -34,8 +34,9 @@ public sealed record Planungsstart(
     IReadOnlyList<Guid> Uebungsleitung);
 
 /// <summary>
-/// Freigegebene Übungselemente im laufenden Einsatz ausführen (UE-02, UE-03). Die Rechte prüft das Modul Planungen;
-/// <c>akteur</c> leer = automatische Freigabe, im Log «System».
+/// Vorbereitete Abläufe im laufenden Einsatz ausführen: freigegebene Übungselemente (UE-02, UE-03) und geladene
+/// Einsatzkonzepte (KZ-05 bis KZ-09). Die Rechte prüfen die Module Planungen bzw. Konzepte; <c>akteur</c> leer =
+/// automatisch, im Log «System».
 /// </summary>
 public interface IUebungsablauf
 {
@@ -53,7 +54,24 @@ public interface IUebungsablauf
 
     /// <summary>Nachricht der Person an alle Teilnehmenden (ohne Funktion «Nachrichten» entfällt sie).</summary>
     Task NachrichtAsync(Guid einsatzId, Guid absender, string text, CancellationToken ct);
+
+    /// <summary>Nachricht an einzelne Teilnehmende, optional mit Standort (Auftrag eines Postens, KZ-07).</summary>
+    Task NachrichtAnAsync(Guid einsatzId, Guid absender, string text, IReadOnlyList<Guid> empfaenger, double? breite, double? laenge, CancellationToken ct);
+
+    /// <summary>Spezialrolle einer teilnehmenden Person setzen (Posten mit «Spezialrolle setzen», KZ-07).</summary>
+    Task<Result> RolleSetzenAsync(Guid einsatzId, Guid? akteur, Guid kontoId, Guid spezialrolleId, CancellationToken ct);
+
+    /// <summary>Einsatzgruppen nachbieten; nur durch eine Person der Einsatzleitung mit deren Rechten (KZ-07).</summary>
+    Task<Result> NachbietenAsync(Guid akteur, Guid einsatzId, IReadOnlyList<Guid> gruppen, CancellationToken ct);
+
+    /// <summary>Aktive externe Einsatzkräfte des Einsatzes («Aus Einsatz übernehmen», KZ-10).</summary>
+    Task<IReadOnlyList<ExterneStandDto>> ExterneListeAsync(Guid einsatzId, CancellationToken ct);
 }
+
+/// <summary>Externe Einsatzkraft eines Einsatzes.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Daten">Angaben.</param>
+public sealed record ExterneStandDto(Guid Id, ExterneAnfrage Daten);
 
 /// <summary>Ein Rettling, den ein Übungselement angelegt hat.</summary>
 /// <param name="Id">Kennung.</param>

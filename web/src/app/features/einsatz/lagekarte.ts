@@ -65,6 +65,7 @@ import {
   fangen,
   flussweg,
   graph,
+  korridor,
   netzWunsch,
   strecken,
   suchgebiet,
@@ -81,6 +82,11 @@ import { ChecklistenFenster } from '../checklisten/checklisten-fenster';
 import { UebungFenster } from '../planungen/uebung-fenster';
 import { ARTEN, elementOrt, elementTitel } from '../planungen/uebungselemente';
 import { uebungsstandAbfragen } from '../../core/api/generiert/fn/planungen/uebungsstand-abfragen';
+import { einsatzkonzepteAbfragen } from '../../core/api/generiert/fn/konzepte/einsatzkonzepte-abfragen';
+import { konzeptAnschluss } from '../../core/api/generiert/fn/konzepte/konzept-anschluss';
+import { EinsatzkonzepteDto } from '../../core/api/generiert/models/einsatzkonzepte-dto';
+import { KonzepteFenster } from '../konzepte/konzepte-fenster';
+import { besetzung, erreicht } from '../konzepte/konzepte';
 import { Einsatz } from './einsatz';
 
 type Fenster =
@@ -99,7 +105,8 @@ type Fenster =
   | 'fotos'
   | 'dokumente'
   | 'checklisten'
-  | 'uebung';
+  | 'uebung'
+  | 'konzepte';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -181,6 +188,7 @@ const merken = (k: string, v: string) => {
     Fotos,
     ChecklistenFenster,
     UebungFenster,
+    KonzepteFenster,
     ExterneDokumente,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
@@ -217,6 +225,19 @@ const merken = (k: string, v: string) => {
         </button>
       </div>
 
+      @if (!modus() && fenster() !== 'konzepte' && vorschlaege().length) {
+        <div class="leiste" role="status" data-test="konzept-vorschlag">
+          <span>{{
+            t('konzepte.vorschlag_hinweis', {
+              name: vorschlaege()[0].name,
+              anzahl: vorschlaege().length,
+            })
+          }}</span>
+          <button class="primaer" (click)="fenster.set('konzepte')">
+            {{ t('konzepte.ansehen') }}
+          </button>
+        </div>
+      }
       @if (modus(); as m) {
         <div class="leiste" role="status" data-test="modus">
           @switch (m.art) {
@@ -309,6 +330,11 @@ const merken = (k: string, v: string) => {
                 @if (an('photos') && (teilnehmend() || leitung() || fotos.value()?.fotos?.length)) {
                   <button data-test="fotos-fenster" (click)="fenster.set('fotos')">
                     {{ t('fotos.titel') }}
+                  </button>
+                }
+                @if (an('cc') && konzepte.value()?.konzepte?.length) {
+                  <button data-test="konzepte-fenster" (click)="fenster.set('konzepte')">
+                    {{ t('konzepte.titel') }}
                   </button>
                 }
                 @if (uebung.value()?.leitung) {
@@ -535,6 +561,16 @@ const merken = (k: string, v: string) => {
                 <sw-uebung-fenster [einsatzId]="id()" [stand]="u" (geaendert)="uebungNeu()" />
               }
             }
+            @case ('konzepte') {
+              @if (konzepte.value(); as k) {
+                <sw-konzepte-fenster
+                  [einsatzId]="id()"
+                  [stand]="k"
+                  (geaendert)="konzepteNeu($event)"
+                  (vorschau)="konzeptVorschau.set($event)"
+                />
+              }
+            }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
             }
@@ -544,6 +580,21 @@ const merken = (k: string, v: string) => {
                   @case ('markierung') {
                     <h3 translate="no">{{ a.m.name }}</h3>
                     <p>{{ t('lage.formen.' + a.m.form) }} · {{ a.m.erstellt | date: 'short' }}</p>
+                    @if (konzeptName(a.m.konzeptId); as kn) {
+                      <p data-test="aus-konzept">
+                        {{ t('konzepte.aus_konzept') }} <span translate="no">{{ kn }}</span>
+                      </p>
+                    }
+                    @if (besetzt(a.m); as b) {
+                      <p data-test="besetzung">
+                        @if (b.length) {
+                          {{ t('konzepte.besetzt_durch') }}
+                          <span translate="no">{{ b.join(', ') }}</span>
+                        } @else {
+                          {{ t('konzepte.nicht_besetzt') }}
+                        }
+                      </p>
+                    }
                     @if (eta(a.m.punkte); as e) {
                       <p class="eta">⏱ {{ e }}</p>
                     }
@@ -943,6 +994,23 @@ export class Lagekarte {
     },
     loader: ({ params }) => this.api.invoke(uebungsstandAbfragen, params),
   });
+  /** Einsatzkonzepte (KZ-04 bis KZ-09); die Abfrage lädt automatische Konzepte und schlägt passende vor. */
+  protected readonly konzepte = resource({
+    params: () => {
+      const p = this.params();
+      return p && this.an('cc') ? { mandant: p.mandant, einsatzId: p.id } : undefined;
+    },
+    loader: ({ params }) => this.api.invoke(einsatzkonzepteAbfragen, params),
+  });
+  /** Konzept, dessen Geltungsbereich und Elemente die Karte gestrichelt zeigt (KZ-05). */
+  protected readonly konzeptVorschau = signal<string | null>(null);
+  /** Offene Vorschläge für die Einsatzleitung (Hinweis auf der Karte). */
+  protected readonly vorschlaege = computed(() =>
+    this.konzepte.value()?.leitung && this.leitung()
+      ? this.konzepte.value()!.konzepte.filter((k) => k.zustand === 'vorschlag')
+      : [],
+  );
+  private readonly anschlussGemeldet = new Set<string>();
   /** Helikopter in der Relevanzzone (HE-01 bis HE-04). */
   protected readonly heli = resource({
     params: () =>
@@ -1071,6 +1139,9 @@ export class Lagekarte {
           this.fotos.reload();
         }
         this.uebung.reload();
+        if (this.an('cc')) {
+          this.konzepte.reload();
+        }
       },
       () => this.id(),
     );
@@ -1080,6 +1151,9 @@ export class Lagekarte {
       if (document.visibilityState === 'visible') {
         this.lage.reload();
         this.uebung.reload();
+        if (this.an('cc')) {
+          this.konzepte.reload();
+        }
       }
     }, 15_000);
     // Helikopter im eingestellten Intervall, Messwerte alle 5 Minuten (der Server hält sie zwischen)
@@ -1117,6 +1191,8 @@ export class Lagekarte {
     effect(() => this.heliZeichnen());
     effect(() => this.fotosZeichnen());
     effect(() => this.uebungZeichnen());
+    effect(() => this.konzeptZeichnen());
+    effect(() => this.anschlussPruefen());
     effect(() => this.einpassen());
   }
 
@@ -1145,10 +1221,10 @@ export class Lagekarte {
     }).setView([46.8, 8.2], 8);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(m);
-    for (const e of [...EBENEN, 'pls', 'uebung']) {
+    for (const e of [...EBENEN, 'pls', 'uebung', 'konzept']) {
       const g = L.layerGroup();
       this.ebenenGruppen.set(e, g);
-      if (e === 'pls' || e === 'uebung' || this.sichtbar().has(e as Ebene)) {
+      if (e === 'pls' || e === 'uebung' || e === 'konzept' || this.sichtbar().has(e as Ebene)) {
         g.addTo(m);
       }
     }
@@ -1721,6 +1797,98 @@ export class Lagekarte {
         );
       }
     }
+  }
+
+  /** Vorschau eines Konzepts: Geltungsbereich und Elemente gestrichelt (KZ-05). */
+  private konzeptZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('konzept');
+    z.clearLayers();
+    const id = this.konzeptVorschau();
+    const k = id ? this.konzepte.value()?.konzepte.find((x) => x.id === id) : undefined;
+    if (!k) {
+      return;
+    }
+    const pt = (p: (number | string)[]) => L.latLng(Number(p[0]), Number(p[1]));
+    const stil = { color: '#2563eb', weight: 2, dashArray: '6 6', fillOpacity: 0.06 };
+    if (k.geltung === 'bereich') {
+      z.addLayer(L.polygon(k.bereich.map(pt), stil));
+    } else {
+      for (const l of k.linien) {
+        const pts = l.map((p) => ({ lat: Number(p[0]), lon: Number(p[1]) }));
+        if (pts.length > 1) {
+          z.addLayer(
+            L.polygon(
+              korridor(pts, Number(k.puffer)).map((q) => L.latLng(q.lat, q.lon)),
+              stil,
+            ),
+          );
+        }
+      }
+    }
+    for (const e of k.elemente) {
+      if (k.geladen.includes(e.id) || !e.punkte.length) {
+        continue;
+      }
+      const farbe = farbeOk(e.farbe);
+      const strich = { color: farbe, weight: 3, dashArray: '6 6', fillOpacity: 0.1 };
+      const titel = esc(e.name || this.text('konzepte.art_' + e.art));
+      if (e.art === 'bereich') {
+        z.addLayer(L.polygon(e.punkte.map(pt), strich).bindTooltip(titel));
+      } else if (e.art === 'linie') {
+        z.addLayer(L.polyline(e.punkte.map(pt), strich).bindTooltip(titel));
+      } else {
+        z.addLayer(L.circleMarker(pt(e.punkte[0]), { ...strich, radius: 9 }).bindTooltip(titel));
+      }
+    }
+    const g = L.featureGroup(z.getLayers());
+    if (g.getBounds().isValid()) {
+      m.fitBounds(g.getBounds(), { padding: [40, 40], maxZoom: 16 });
+    }
+  }
+
+  /** Anschlusskonzepte: erreicht das Suchgebiet einen weiteren Geltungsbereich, meldet die Leitung es (KZ-08). */
+  private anschlussPruefen(): void {
+    const s = this.gebiet();
+    const k = this.konzepte.value();
+    const p = this.params();
+    if (!s || !k?.leitung || !k.anschlussVorschlagen || !this.leitung() || !p) {
+      return;
+    }
+    for (const c of k.konzepte) {
+      if (
+        c.zustand !== 'passend' ||
+        c.trifft ||
+        this.anschlussGemeldet.has(c.id) ||
+        !erreicht(s, c)
+      ) {
+        continue;
+      }
+      this.anschlussGemeldet.add(c.id);
+      void this.api
+        .invoke(konzeptAnschluss, { mandant: p.mandant, einsatzId: p.id, konzeptId: c.id })
+        .then(
+          (neu) => this.konzepte.set(neu),
+          () => this.anschlussGemeldet.delete(c.id),
+        );
+    }
+  }
+
+  protected konzepteNeu(neu: EinsatzkonzepteDto): void {
+    this.konzepte.set(neu);
+    this.lage.reload();
+    this.bild.reload();
+  }
+
+  protected konzeptName(id: string | null | undefined): string | null {
+    return (id && this.konzepte.value()?.konzepte.find((k) => k.id === id)?.name) || null;
+  }
+
+  protected besetzt(mk: MarkierungDto): string[] | null {
+    return besetzung(mk, this.lage.value()?.einsatzkraefte ?? []);
   }
 
   protected uebungNeu(): void {

@@ -303,6 +303,9 @@ namespace Swiftwater.Lage.Infrastructure.Persistenz.Migrationen
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("AuftragRolleId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("EinsatzId")
                         .HasColumnType("uniqueidentifier");
 
@@ -324,6 +327,12 @@ namespace Swiftwater.Lage.Infrastructure.Persistenz.Migrationen
                         .IsRequired()
                         .HasMaxLength(10)
                         .HasColumnType("nvarchar(10)");
+
+                    b.Property<Guid?>("KonzeptElementId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("KonzeptId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()

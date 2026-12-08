@@ -23415,6 +23415,1519 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/konzepte": {
+      "get": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzepte mit Statistik, Verhalten je Einsatztyp und Auswahl für das Formular (KZ-01, KZ-04).",
+        "operationId": "KonzepteAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonzepteVerwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzept anlegen (KZ-01 bis KZ-03).",
+        "operationId": "KonzeptAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonzeptAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonzeptDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/konzepte/{id}": {
+      "put": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzept ändern.",
+        "operationId": "KonzeptAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonzeptAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonzeptDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzept löschen; schon geladene nur mit dem Recht «endgültig löschen» (KZ-10).",
+        "operationId": "KonzeptLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/konzepte/{id}/kopie": {
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzept kopieren; die Kopie ist deaktiviert.",
+        "operationId": "KonzeptKopieren",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonzeptDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/konzepte/{id}/aktiv": {
+      "put": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzept aktivieren oder deaktivieren (KZ-10).",
+        "operationId": "KonzeptAktivSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonzeptAktivAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonzeptDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/konzepte/{id}/verschieben": {
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzept in der Liste verschieben.",
+        "operationId": "KonzeptVerschieben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonzeptVerschiebenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/konzepte/typen/{einsatztypId}": {
+      "put": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Verhalten der Einsatzkonzepte bei einem Einsatztyp (KZ-04, KZ-08).",
+        "operationId": "KonzepttypSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatztypId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonzepttypAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonzepttypDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/konzepte/quellen": {
+      "get": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsätze und Übungen für «Aus Einsatz übernehmen» (KZ-10).",
+        "operationId": "KonzeptquellenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KonzeptquelleDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/konzepte/quellen/{einsatzId}": {
+      "get": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Entwurf aus der Lage eines Einsatzes; wird erst mit «Speichern» angelegt (KZ-10).",
+        "operationId": "KonzeptAusEinsatz",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonzeptAnfrage"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/konzepte": {
+      "get": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Einsatzkonzepte des Einsatzes; prüft die PLS, schlägt vor, lädt automatisch und sendet Aufträge (KZ-04 bis KZ-07).",
+        "operationId": "EinsatzkonzepteAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzkonzepteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/konzepte/{konzeptId}/laden": {
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Gewählte Elemente laden; geladene kommen nicht doppelt (KZ-05, Einsatzleitung).",
+        "operationId": "KonzeptLaden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "konzeptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonzeptLadenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzkonzepteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/konzepte/{konzeptId}/offen": {
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Offene Nachrichten, Zuteilungen und Nachbieten auslösen oder verwerfen (KZ-07, Einsatzleitung).",
+        "operationId": "KonzeptOffeneErledigen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "konzeptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KonzeptOffeneAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzkonzepteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/konzepte/{konzeptId}/entfernen": {
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Geladenes Konzept entfernen (KZ-09, Einsatzleitung).",
+        "operationId": "KonzeptEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "konzeptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzkonzepteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/konzepte/{konzeptId}/verwerfen": {
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Vorschlag wegklicken; er kommt nicht wieder (KZ-04, Einsatzleitung).",
+        "operationId": "KonzeptVorschlagVerwerfen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "konzeptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzkonzepteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{einsatzId}/konzepte/{konzeptId}/anschluss": {
+      "post": {
+        "tags": [
+          "Konzepte"
+        ],
+        "summary": "Das Suchgebiet erreicht den Geltungsbereich: Anschlusskonzept vorschlagen (KZ-08, Einsatzleitung).",
+        "operationId": "KonzeptAnschluss",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "konzeptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzkonzepteDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -25886,6 +27399,164 @@
           }
         },
         "description": "Alles für die Verwaltung der Einsatzkonfiguration auf einmal."
+      },
+      "EinsatzkonzeptDto": {
+        "required": [
+          "id",
+          "name",
+          "beschreibung",
+          "zustand",
+          "trifft",
+          "anschluss",
+          "automatisch",
+          "zeit",
+          "geltung",
+          "bereich",
+          "linien",
+          "puffer",
+          "elemente",
+          "geladen",
+          "offen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Konzept.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "zustand": {
+            "type": "string",
+            "description": "passend, vorschlag, verworfen, geladen oder entfernt; «passend» = nicht geladen, von Hand ladbar."
+          },
+          "trifft": {
+            "type": "boolean",
+            "description": "Ein PLS liegt im Geltungsbereich."
+          },
+          "anschluss": {
+            "type": "boolean",
+            "description": "Als Anschlusskonzept vorgeschlagen."
+          },
+          "automatisch": {
+            "type": "boolean",
+            "description": "Automatisch geladen."
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit des Vorschlags bzw. Ladens.",
+            "format": "date-time"
+          },
+          "geltung": {
+            "type": "string",
+            "description": "bereich oder gewaesser."
+          },
+          "bereich": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Polygon des Geltungsbereichs."
+          },
+          "linien": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "format": "double"
+                }
+              }
+            },
+            "description": "Abschnitt entlang des Gewässers."
+          },
+          "puffer": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Puffer in Metern.",
+            "format": "int32"
+          },
+          "elemente": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KonzeptelementDto"
+            },
+            "description": "Elemente (nur für die Einsatzleitung)."
+          },
+          "geladen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Bereits geladene Elemente."
+          },
+          "offen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Elemente, die noch eine Person auslösen muss."
+          }
+        },
+        "description": "Einsatzkonzept im Einsatz (KZ-04 bis KZ-09)."
+      },
+      "EinsatzkonzepteDto": {
+        "required": [
+          "leitung",
+          "anschlussVorschlagen",
+          "konzepte"
+        ],
+        "type": "object",
+        "properties": {
+          "leitung": {
+            "type": "boolean",
+            "description": "Die Person darf Konzepte laden und entfernen."
+          },
+          "anschlussVorschlagen": {
+            "type": "boolean",
+            "description": "Anschlusskonzepte beim Einsatztyp eingeschaltet (KZ-08)."
+          },
+          "konzepte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EinsatzkonzeptDto"
+            },
+            "description": "Für die Einsatzleitung alle passenden, sonst nur geladene Konzepte."
+          }
+        },
+        "description": "Einsatzkonzepte eines Einsatzes."
       },
       "EinsatzkraftDto": {
         "required": [
@@ -30228,6 +31899,579 @@
         },
         "description": "Zugang zur Konferenz eines Kanals (FK-04)."
       },
+      "KonzeptAktivAnfrage": {
+        "required": [
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          }
+        },
+        "description": "Konzept aktivieren oder deaktivieren."
+      },
+      "KonzeptAnfrage": {
+        "required": [
+          "name",
+          "beschreibung",
+          "geltung",
+          "bereich",
+          "linien",
+          "a",
+          "b",
+          "puffer",
+          "km",
+          "verhalten",
+          "einsatztypen",
+          "elemente"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Bezeichnung."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "geltung": {
+            "type": "string",
+            "description": "bereich oder gewaesser."
+          },
+          "bereich": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Polygon [Breite, Länge] (Geltung «bereich»)."
+          },
+          "linien": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "format": "double"
+                }
+              }
+            },
+            "description": "Abschnitt entlang des Gewässers (Geltung «gewaesser»)."
+          },
+          "a": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Anfang des Abschnitts."
+          },
+          "b": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Ende des Abschnitts."
+          },
+          "puffer": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Puffer um den Abschnitt in Metern.",
+            "format": "int32"
+          },
+          "km": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Länge des Abschnitts in Kilometern.",
+            "format": "double"
+          },
+          "verhalten": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "aus, hand, vorschlagen, automatisch; leer = wie beim Einsatztyp."
+          },
+          "einsatztypen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatztypen; leer = alle."
+          },
+          "elemente": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/KonzeptelementDto"
+            },
+            "description": "Elemente."
+          }
+        },
+        "description": "Einsatzkonzept anlegen oder ändern (KZ-01 bis KZ-04)."
+      },
+      "KonzeptDto": {
+        "required": [
+          "id",
+          "daten",
+          "aktiv",
+          "geladen",
+          "zuletztGeladen"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "daten": {
+            "description": "Angaben.",
+            "$ref": "#/components/schemas/KonzeptAnfrage"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "geladen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "In so vielen Einsätzen geladen.",
+            "format": "int32"
+          },
+          "zuletztGeladen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zuletzt geladen.",
+            "format": "date-time"
+          }
+        },
+        "description": "Einsatzkonzept in der Verwaltung."
+      },
+      "KonzeptelementDto": {
+        "required": [
+          "id",
+          "art",
+          "vorausgewaehlt",
+          "name",
+          "farbe",
+          "symbol",
+          "punkte",
+          "text",
+          "spezialrolleId",
+          "rolleSetzen",
+          "personen",
+          "gruppen",
+          "fahrzeug",
+          "kuerzel",
+          "vorlageId"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung; leer = neu.",
+            "format": "uuid"
+          },
+          "art": {
+            "type": "string",
+            "description": "posten, markierung, bereich, linie, extern, nachricht oder nachbieten."
+          },
+          "vorausgewaehlt": {
+            "type": "boolean",
+            "description": "Beim Laden vorausgewählt."
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezeichnung (Markierungen, Externe)."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe als #rrggbb."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatzsymbol (Posten, Markierung)."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge]: ein Punkt, Linie oder Bereich; Externe optional ein Standort."
+          },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Auftrag eines Postens, Beschreibung einer externen Einsatzkraft oder Nachricht."
+          },
+          "spezialrolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Posten: Spezialrolle als Auftrag; Externe: Spezialrolle.",
+            "format": "uuid"
+          },
+          "rolleSetzen": {
+            "type": "boolean",
+            "description": "Posten: zugeteilten Personen die Spezialrolle setzen."
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Posten: zugeteilte Personen."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Posten: zugeteilte Einsatzgruppen; Nachbieten: Einsatzgruppen."
+          },
+          "fahrzeug": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Posten: Fahrzeug."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Externe: Kürzel."
+          },
+          "vorlageId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Externe: Vorlage.",
+            "format": "uuid"
+          }
+        },
+        "description": "Element eines Einsatzkonzepts (KZ-03); welche Angaben gelten, hängt von der Art ab."
+      },
+      "KonzepteVerwaltungDto": {
+        "required": [
+          "konzepte",
+          "typen",
+          "spezialrollen",
+          "gruppen",
+          "personen",
+          "vorlagen",
+          "endgueltigLoeschen"
+        ],
+        "type": "object",
+        "properties": {
+          "konzepte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KonzeptDto"
+            },
+            "description": "Konzepte in ihrer Reihenfolge."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KonzepttypDto"
+            },
+            "description": "Verhalten je Einsatztyp."
+          },
+          "spezialrollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KonzeptwahlDto"
+            },
+            "description": "Aktive Spezialrollen."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KonzeptwahlDto"
+            },
+            "description": "Aktive Einsatzgruppen."
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KonzeptwahlDto"
+            },
+            "description": "Aktive Personen."
+          },
+          "vorlagen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KonzeptwahlDto"
+            },
+            "description": "Aktive Vorlagen für Externe."
+          },
+          "endgueltigLoeschen": {
+            "type": "boolean",
+            "description": "Die Person darf geladene Konzepte endgültig löschen (KZ-10)."
+          }
+        },
+        "description": "Einsatzkonzepte der Verwaltung mit Verhalten je Typ und Auswahl für das Formular."
+      },
+      "KonzeptLadenAnfrage": {
+        "required": [
+          "elemente"
+        ],
+        "type": "object",
+        "properties": {
+          "elemente": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Gewählte Elemente; bereits geladene kommen nicht doppelt."
+          }
+        },
+        "description": "Konzept laden (KZ-05)."
+      },
+      "KonzeptOffeneAnfrage": {
+        "required": [
+          "elemente",
+          "ausloesen"
+        ],
+        "type": "object",
+        "properties": {
+          "elemente": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Offene Elemente."
+          },
+          "ausloesen": {
+            "type": "boolean",
+            "description": "true = auslösen, false = verwerfen."
+          }
+        },
+        "description": "Offene Elemente auslösen oder verwerfen (KZ-07)."
+      },
+      "KonzeptquelleDto": {
+        "required": [
+          "id",
+          "typname",
+          "meldung",
+          "alarmzeit",
+          "laeuft"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Einsatztyp."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarmzeit.",
+            "format": "date-time"
+          },
+          "laeuft": {
+            "type": "boolean",
+            "description": "Läuft noch."
+          }
+        },
+        "description": "Einsatz oder Übung für «Aus Einsatz übernehmen» (KZ-10)."
+      },
+      "KonzepttypAnfrage": {
+        "required": [
+          "verhalten",
+          "anschluss"
+        ],
+        "type": "object",
+        "properties": {
+          "verhalten": {
+            "type": "string",
+            "description": "aus, hand, vorschlagen oder automatisch."
+          },
+          "anschluss": {
+            "type": "boolean",
+            "description": "Anschlusskonzepte vorschlagen."
+          }
+        },
+        "description": "Verhalten eines Einsatztyps speichern."
+      },
+      "KonzepttypDto": {
+        "required": [
+          "einsatztypId",
+          "name",
+          "farbe",
+          "verhalten",
+          "anschluss",
+          "funktion"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypId": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name des Typs."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe des Typs."
+          },
+          "verhalten": {
+            "type": "string",
+            "description": "aus, hand, vorschlagen oder automatisch."
+          },
+          "anschluss": {
+            "type": "boolean",
+            "description": "Anschlusskonzepte vorschlagen."
+          },
+          "funktion": {
+            "type": "boolean",
+            "description": "Funktion «Einsatzkonzepte» beim Typ eingeschaltet."
+          }
+        },
+        "description": "Verhalten der Einsatzkonzepte bei einem Einsatztyp (KZ-04, KZ-08)."
+      },
+      "KonzeptVerschiebenAnfrage": {
+        "required": [
+          "richtung"
+        ],
+        "type": "object",
+        "properties": {
+          "richtung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "-1 = nach oben, 1 = nach unten.",
+            "format": "int32"
+          }
+        },
+        "description": "Konzept in der Liste verschieben."
+      },
+      "KonzeptwahlDto": {
+        "required": [
+          "id",
+          "name",
+          "farbe"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe oder leer."
+          }
+        },
+        "description": "Wählbarer Eintrag im Formular eines Konzepts."
+      },
       "LagebildDto": {
         "required": [
           "einsatzId",
@@ -31480,6 +33724,22 @@
             "type": "string",
             "description": "Zeitpunkt.",
             "format": "date-time"
+          },
+          "konzeptId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Aus diesem Einsatzkonzept geladen (KZ-06).",
+            "format": "uuid"
+          },
+          "auftragRolleId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Posten: Spezialrolle als Auftrag (KZ-03).",
+            "format": "uuid"
           }
         },
         "description": "Markierung, Bereich oder Linie der Einsatzleitung (MB-01, MB-12)."
@@ -37085,6 +39345,9 @@
     },
     {
       "name": "Planungen"
+    },
+    {
+      "name": "Konzepte"
     }
   ]
 }

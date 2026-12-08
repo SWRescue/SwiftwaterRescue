@@ -129,6 +129,79 @@ public sealed class Uebungsablauf(EinsatzDienst dienst) : IUebungsablauf
         await dienst.Meldungen.GeaendertAsync(einsatzId, ct);
     }
 
+    public async Task NachrichtAnAsync(Guid einsatzId, Guid absender, string text, IReadOnlyList<Guid> empfaenger, double? breite, double? laenge, CancellationToken ct)
+    {
+        ArgumentNullException.ThrowIfNull(empfaenger);
+        var geladen = await dienst.LadenAsync(absender, einsatzId, ct);
+        if (!geladen.IstErfolg || !geladen.Wert.FunktionAn(EinsatzDienst.FunktionNachrichten) || !geladen.Wert.Einsatz.Laeuft)
+        {
+            return;
+        }
+
+        var k = geladen.Wert;
+        var aktive = k.Aktive.Select(t => t.KontoId).ToHashSet();
+        var ziel = empfaenger.Where(aktive.Contains).Distinct().ToList();
+        if (ziel.Count == 0)
+        {
+            return;
+        }
+
+        var nachricht = Nachricht.Senden(einsatzId, absender, text, ziel, breite, laenge, dienst.Jetzt);
+        if (!nachricht.IstErfolg)
+        {
+            return;
+        }
+
+        dienst.Speicher.Hinzufuegen(nachricht.Wert);
+        await dienst.Speicher.SpeichernAsync(ct);
+        var name = await dienst.NameAsync(absender, ct);
+        await dienst.MeldenAsync([.. ziel.Where(x => x != absender)], new MeldungDto("nachricht", string.Empty, einsatzId, k.Typ?.WirksameStufeNachrichten ?? "Normal", name, nachricht.Wert.Text, k.Einsatz.Typfarbe, null), ct);
+        await dienst.Meldungen.GeaendertAsync(einsatzId, ct);
+    }
+
+    public async Task<Result> RolleSetzenAsync(Guid einsatzId, Guid? akteur, Guid kontoId, Guid spezialrolleId, CancellationToken ct)
+    {
+        var e = await LaufendAsync(einsatzId, null, ct);
+        if (!e.IstErfolg)
+        {
+            return e;
+        }
+
+        var einsatz = await dienst.Speicher.EinsatzAsync(einsatzId, ct);
+        var rolle = (await dienst.KonfigurationAsync(ct)).Spezialrollen.FirstOrDefault(r => r.Id == spezialrolleId);
+        if (rolle is not { Aktiv: true } || rolle.Kategorie != einsatz!.Kategorie)
+        {
+            return Fehler.Validierung("einsatz.rolle_ungueltig", "Diese Spezialrolle gibt es hier nicht.");
+        }
+
+        var teilnahme = (await dienst.Speicher.TeilnahmenAsync([einsatzId], ct)).FirstOrDefault(t => t.KontoId == kontoId && t.Aktiv);
+        if (teilnahme is null || teilnahme.SpezialrolleId == spezialrolleId)
+        {
+            return Result.Erfolg();
+        }
+
+        teilnahme.RolleSetzen(spezialrolleId);
+        dienst.Loggen(einsatzId, akteur, "rolle", new Dictionary<string, string>
+        {
+            ["person"] = await dienst.NameAsync(kontoId, ct),
+            ["rolle"] = rolle.Name,
+        });
+        await dienst.Speicher.SpeichernAsync(ct);
+        await dienst.Meldungen.GeaendertAsync(einsatzId, ct);
+        return Result.Erfolg();
+    }
+
+    public async Task<Result> NachbietenAsync(Guid akteur, Guid einsatzId, IReadOnlyList<Guid> gruppen, CancellationToken ct)
+    {
+        var r = await new NachbietenHandler(dienst).Handle(new NachbietenBefehl(akteur, einsatzId, new NachbietenAnfrage(gruppen, [], false)), ct);
+        return r.IstErfolg ? Result.Erfolg() : r.Fehler!;
+    }
+
+    public async Task<IReadOnlyList<ExterneStandDto>> ExterneListeAsync(Guid einsatzId, CancellationToken ct) =>
+        [.. (await dienst.Speicher.ExterneAsync(einsatzId, ct))
+            .Where(x => !x.Entfernt)
+            .Select(x => new ExterneStandDto(x.Id, new ExterneAnfrage(x.Name, x.Beschreibung, x.SpezialrolleId, x.Kuerzel, x.Farbe, x.Breite, x.Laenge, null)))];
+
     private async Task<Result> LaufendAsync(Guid einsatzId, string? funktion, CancellationToken ct)
     {
         if (await dienst.Speicher.EinsatzAsync(einsatzId, ct) is not { } e)

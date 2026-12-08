@@ -336,6 +336,12 @@ public sealed class EinsatzVerzeichnis(IEinsatzSpeicher speicher, IMeldungen mel
 {
     public Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct) => speicher.KommtVorAsync(kontoId, ct);
 
+    public async Task<IReadOnlyList<EinsatzEintragDto>> LetzteAsync(int anzahl, CancellationToken ct) =>
+        [.. (await speicher.EinsaetzeAsync(zeit.GetUtcNow().AddYears(-1), ct))
+            .OrderByDescending(e => e.Alarmzeit)
+            .Take(anzahl)
+            .Select(e => new EinsatzEintragDto(e.Id, e.Typname, e.Meldung, e.Alarmzeit, e.Laeuft))];
+
     public async Task AustragenAsync(Guid kontoId, CancellationToken ct)
     {
         var aktive = await speicher.AktiveTeilnahmenAsync(kontoId, ct);
