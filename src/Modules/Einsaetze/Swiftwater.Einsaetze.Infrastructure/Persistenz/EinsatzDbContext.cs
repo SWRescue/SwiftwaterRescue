@@ -34,6 +34,14 @@ public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options,
 
     public DbSet<Anonymisierungseinstellung> Anonymisierungseinstellungen => Set<Anonymisierungseinstellung>();
 
+    public DbSet<Revieweinrichtung> Revieweinrichtungen => Set<Revieweinrichtung>();
+
+    public DbSet<Review> Reviews => Set<Review>();
+
+    public DbSet<Reviewbild> Reviewbilder => Set<Reviewbild>();
+
+    public DbSet<Reviewsicherung> Reviewsicherungen => Set<Reviewsicherung>();
+
     /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
     protected override bool KonfigurationGehoertZu(Type konfiguration) =>
         base.KonfigurationGehoertZu(konfiguration) && konfiguration.Namespace?.EndsWith(".Push", StringComparison.Ordinal) != true;
@@ -191,5 +199,62 @@ internal sealed class AnonymisierungseinstellungKonfiguration : IEntityTypeConfi
         builder.Property(a => a.Id).ValueGeneratedNever();
         builder.Ignore(a => a.Stufen);
         builder.PrimitiveCollection(a => a.OhneSicherung).HasField("_ohneSicherung");
+    }
+}
+
+internal sealed class RevieweinrichtungKonfiguration : IEntityTypeConfiguration<Revieweinrichtung>
+{
+    public void Configure(EntityTypeBuilder<Revieweinrichtung> builder)
+    {
+        builder.ToTable("Revieweinrichtungen");
+        builder.HasKey(r => r.Id);
+        builder.Property(r => r.Id).ValueGeneratedNever();
+        builder.Property(r => r.Titel).HasMaxLength(Revieweinrichtung.TitelMaxLaenge);
+        builder.Property(r => r.Organisation).HasMaxLength(Revieweinrichtung.TitelMaxLaenge);
+        builder.Ignore(r => r.Felder);
+        builder.PrimitiveCollection(r => r.Abschnitte).HasField("_abschnitte");
+        builder.PrimitiveCollection(r => r.Downloads).HasField("_downloads");
+    }
+}
+
+internal sealed class ReviewKonfiguration : IEntityTypeConfiguration<Review>
+{
+    public void Configure(EntityTypeBuilder<Review> builder)
+    {
+        builder.ToTable("Reviews");
+        builder.HasKey(r => r.Id);
+        builder.Property(r => r.Id).ValueGeneratedNever();
+        builder.Ignore(r => r.Werte);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(r => r.EinsatzId).IsUnique();
+    }
+}
+
+internal sealed class ReviewbildKonfiguration : IEntityTypeConfiguration<Reviewbild>
+{
+    public void Configure(EntityTypeBuilder<Reviewbild> builder)
+    {
+        builder.ToTable("Reviewbilder");
+        builder.HasKey(r => r.Id);
+        builder.Property(r => r.Id).ValueGeneratedNever();
+        builder.Property(r => r.FeldId).HasMaxLength(20);
+        builder.Property(r => r.Typ).HasMaxLength(10);
+        builder.Property(r => r.Beschriftung).HasMaxLength(Reviewbild.BeschriftungMaxLaenge);
+        builder.Ignore(r => r.Inhaltstyp);
+        builder.Ignore(r => r.Marke);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(r => r.EinsatzId);
+    }
+}
+
+internal sealed class ReviewsicherungKonfiguration : IEntityTypeConfiguration<Reviewsicherung>
+{
+    public void Configure(EntityTypeBuilder<Reviewsicherung> builder)
+    {
+        builder.ToTable("Reviewsicherungen");
+        builder.HasKey(r => r.Id);
+        builder.Property(r => r.Id).ValueGeneratedNever();
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(r => r.EinsatzId).IsUnique();
     }
 }

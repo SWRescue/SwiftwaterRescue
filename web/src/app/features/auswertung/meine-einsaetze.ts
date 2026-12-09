@@ -14,17 +14,21 @@ import { meinLogAbfragen } from '../../core/api/generiert/fn/einsatz/mein-log-ab
 import { meineEinsaetzeAbfragen } from '../../core/api/generiert/fn/einsatz/meine-einsaetze-abfragen';
 import { meineStatistikAbfragen } from '../../core/api/generiert/fn/einsatz/meine-statistik-abfragen';
 import { EinsatzlogDto } from '../../core/api/generiert/models/einsatzlog-dto';
+import { MeinEinsatzDto } from '../../core/api/generiert/models/mein-einsatz-dto';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
+import { Dateien, speichern } from '../dokumente/dateien';
 import { logWerte } from '../einsatz/einsatz';
 import { farbeOk } from '../lage/grundkarte';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
 import { Monatsbalken, StatistikFilterFelder } from './statistik-filter';
+import { dateiname } from './review';
 import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
 
 /**
- * «Meine Einsätze» (LO-04, LO-06, LO-12): eigene Statistik, beendete Einsätze und je nach Einstellung Log und Replay.
+ * «Meine Einsätze» (LO-04, LO-06, LO-12): eigene Statistik, beendete Einsätze und je nach Einstellung Log, Replay und
+ * das freigegebene After Action Review.
  * Die Oberfläche zeigt keine Stufen der Anonymisierung, nur den Hinweis «anonym» (LO-16).
  */
 @Component({
@@ -89,6 +93,9 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
         }
       </sw-karte>
 
+      @if (meldung(); as m) {
+        <sw-meldung data-test="mein-meldung">{{ t(m) }}</sw-meldung>
+      }
       @if (liste.error(); as e) {
         <sw-meldung>{{ t(fehler(e)) }}</sw-meldung>
       }
@@ -121,6 +128,33 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
                         @if (knopf('log')) {
                           <button type="button" (click)="logZeigen(e.id)" data-test="mein-log">
                             {{ t('meine_einsaetze.log') }}
+                          </button>
+                        }
+                        @if (knopf('aar') && e.reviewFreigegeben) {
+                          <a [routerLink]="[e.id, 'review']" data-test="mein-review">{{
+                            t('review.titel')
+                          }}</a>
+                        }
+                        @if (e.reviewFreigegeben) {
+                          @for (f of formate; track f.knopf) {
+                            @if (knopf(f.knopf)) {
+                              <button
+                                type="button"
+                                (click)="dokument(e, f.format)"
+                                [attr.data-test]="'mein-review-' + f.format"
+                              >
+                                {{ t('review.format_' + f.format) }}
+                              </button>
+                            }
+                          }
+                        }
+                        @if (e.reviewGesichert) {
+                          <button
+                            type="button"
+                            (click)="gesichert(e)"
+                            data-test="mein-review-gesichert"
+                          >
+                            {{ t('review.gesichert_pdf') }}
                           </button>
                         }
                         @if (knopf('replay') && e.replay) {
@@ -195,6 +229,7 @@ export class MeineEinsaetze {
   private readonly api = inject(Api);
   private readonly kontext = inject(OrganisationKontext);
   private readonly transloco = inject(TranslocoService);
+  private readonly dateien = inject(Dateien);
   protected readonly fehler = fehlerSchluessel;
   protected readonly farbe = (f: string) => farbeOk(f);
   protected readonly dauer = dauer;
@@ -204,6 +239,11 @@ export class MeineEinsaetze {
   protected readonly zeitraum = signal<Zeitraum>({ art: 'gesamt' });
   protected readonly art = signal<Art>('alle');
   protected readonly offen = signal<string | null>(null);
+  protected readonly formate = [
+    { knopf: 'aar_word', format: 'docx' },
+    { knopf: 'aar_pdf', format: 'pdf' },
+  ];
+  protected readonly meldung = signal<string | null>(null);
 
   protected readonly statistik = resource({
     params: () => {
@@ -233,6 +273,29 @@ export class MeineEinsaetze {
 
   protected logZeigen(id: string): void {
     this.offen.update((o) => (o === id ? null : id));
+  }
+
+  /** Review als Word oder PDF in der eigenen Sprache (LO-12). */
+  protected dokument(e: MeinEinsatzDto, format: string): Promise<void> {
+    const sprache = this.transloco.getActiveLang();
+    return this.laden(
+      `meine/einsaetze/${e.id}/review/dokument?format=${format}&sprache=${sprache}`,
+      dateiname(e, format),
+    );
+  }
+
+  /** Gesichertes PDF (LO-14). */
+  protected gesichert(e: MeinEinsatzDto): Promise<void> {
+    return this.laden(`meine/einsaetze/${e.id}/review/gesichert`, dateiname(e, 'pdf'));
+  }
+
+  private async laden(pfad: string, name: string): Promise<void> {
+    this.meldung.set(null);
+    try {
+      speichern(await this.dateien.laden(this.kontext.kennung(), pfad), name, false);
+    } catch (f) {
+      this.meldung.set(fehlerSchluessel(f));
+    }
   }
 
   protected werte(l: EinsatzlogDto): Record<string, string> {

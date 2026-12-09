@@ -7,6 +7,7 @@ using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsaetze.Infrastructure.Echtzeit;
 using Swiftwater.Identitaet.Contracts;
 using Swiftwater.SharedKernel;
+using Swiftwater.SharedKernel.Druck;
 
 namespace Swiftwater.Api.Endpunkte;
 
@@ -193,19 +194,20 @@ internal static class EinsaetzeEndpunkte
 
         // ---------- Statistik (LO-02, LO-05) ----------
         var statistik = mandant.MapGroup("/verwaltung/statistik").WithTags("Einsatz")
-            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten))
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);
 
         statistik.MapGet("/einsaetze", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, IHandler<EinsatzstatistikAbfrage, EinsatzstatistikDto> h, CancellationToken ct) =>
                 (await h.Handle(new EinsatzstatistikAbfrage(new StatistikFilter(von, bis, typ, art, null)), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten, Rechte.ReviewsErstellen, Rechte.ReviewsFreigeben))
             .WithName("EinsatzstatistikAbfragen")
-            .WithSummary("Beendete Einsätze und Kennzahlen je Einsatztyp, gefiltert nach Alarmzeit, Typ und Art (LO-02).")
+            .WithSummary("Beendete Einsätze und Kennzahlen je Einsatztyp mit dem Zustand des After Action Review, gefiltert nach Alarmzeit, Typ und Art (LO-02); auch mit den Rechten des Review.")
             .Produces<EinsatzstatistikDto>();
 
         statistik.MapGet("/personen", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, [FromQuery] Guid? einsatz, IHandler<PersonenstatistikAbfrage, PersonenstatistikDto> h, CancellationToken ct) =>
                 (await h.Handle(new PersonenstatistikAbfrage(new StatistikFilter(von, bis, typ, art, einsatz)), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten))
             .WithName("PersonenstatistikAbfragen")
             .WithSummary("Statistik pro Person mit Teilnahmen pro Monat (LO-05).")
             .Produces<PersonenstatistikDto>();
@@ -303,8 +305,142 @@ internal static class EinsaetzeEndpunkte
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+
+        // ---------- After Action Review (LO-11, LO-13 bis LO-15) ----------
+        var einrichtung = mandant.MapGroup("/verwaltung/review-einrichtung").WithTags("Review")
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewEinrichten))
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
+
+        einrichtung.MapGet(string.Empty, async (IHandler<RevieweinrichtungAbfrage, RevieweinrichtungDto> h, CancellationToken ct) =>
+                (await h.Handle(new RevieweinrichtungAbfrage(), ct)).AlsAntwort())
+            .WithName("RevieweinrichtungAbfragen")
+            .WithSummary("Titel, Logo, Abschnitte, Felder und erlaubte Dokumente des After Action Review (LO-13).")
+            .Produces<RevieweinrichtungDto>();
+
+        einrichtung.MapPut(string.Empty, async (RevieweinrichtungDto daten, HttpContext http, IHandler<RevieweinrichtungSpeichernBefehl, RevieweinrichtungDto> h, CancellationToken ct) =>
+                (await h.Handle(new RevieweinrichtungSpeichernBefehl(Akteur(http), daten), ct)).AlsAntwort())
+            .WithName("RevieweinrichtungSpeichern")
+            .WithSummary("Einrichtung speichern; neue Felder ohne Kennung erhalten eine nie wieder vergebene (LO-13).")
+            .Produces<RevieweinrichtungDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        var review = mandant.MapGroup("/verwaltung/reviews/{id:guid}").WithTags("Review")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+        var lesen = Policies.Recht(Rechte.ReviewsErstellen, Rechte.ReviewsFreigeben, Rechte.AlleEinsaetzeAuswerten);
+
+        review.MapGet(string.Empty, async (Guid id, HttpContext http, IHandler<ReviewAbfrage, ReviewDto> h, CancellationToken ct) =>
+                (await h.Handle(new ReviewAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .RequireAuthorization(lesen)
+            .WithName("ReviewAbfragen")
+            .WithSummary("After Action Review eines beendeten Einsatzes mit Einsatzdaten; 409, wenn gesichert oder gesperrt (LO-11, LO-15).")
+            .Produces<ReviewDto>();
+
+        review.MapPut(string.Empty, async (Guid id, ReviewSpeichernDto daten, HttpContext http, IHandler<ReviewSpeichernBefehl, ReviewDto> h, CancellationToken ct) =>
+                (await h.Handle(new ReviewSpeichernBefehl(Akteur(http), id, daten), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsErstellen))
+            .WithName("ReviewSpeichern")
+            .WithSummary("Werte speichern, auf Wunsch zugleich freigeben (Recht «freigeben»); nicht bei freigegebenen (LO-13).")
+            .Produces<ReviewDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        review.MapPost("/status", async (Guid id, ReviewStatusDto daten, HttpContext http, IHandler<ReviewStatusBefehl, ReviewDto> h, CancellationToken ct) =>
+                (await h.Handle(new ReviewStatusBefehl(Akteur(http), id, daten.Status), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsErstellen, Rechte.ReviewsFreigeben))
+            .WithName("ReviewStatusSetzen")
+            .WithSummary("In Arbeit, freigegeben oder nicht relevant; Freigeben und Zurücknehmen nur mit «freigeben».")
+            .Produces<ReviewDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        review.MapPost("/bilder", async (Guid id, ReviewbildNeuDto daten, HttpContext http, IHandler<ReviewbildHinzufuegenBefehl, ReviewbildDto> h, CancellationToken ct) =>
+                (await h.Handle(new ReviewbildHinzufuegenBefehl(Akteur(http), id, daten), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsErstellen))
+            .WithName("ReviewbildHinzufuegen")
+            .WithSummary("Bild (PNG oder JPEG bis 3 MB, höchstens 50 je Review) in ein Bildfeld oder einen mehrzeiligen Text.")
+            .Produces<ReviewbildDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        review.MapPut("/bilder/{bild:guid}", async (Guid id, Guid bild, ReviewbildBeschriftungDto daten, HttpContext http, IHandler<ReviewbildAendernBefehl, ReviewbildDto> h, CancellationToken ct) =>
+                (await h.Handle(new ReviewbildAendernBefehl(Akteur(http), id, bild, daten.Beschriftung), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsErstellen))
+            .WithName("ReviewbildBeschriften")
+            .WithSummary("Beschriftung eines Bildes ändern.")
+            .Produces<ReviewbildDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        review.MapDelete("/bilder/{bild:guid}", async (Guid id, Guid bild, HttpContext http, IHandler<ReviewbildEntfernenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new ReviewbildEntfernenBefehl(Akteur(http), id, bild), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsErstellen))
+            .WithName("ReviewbildEntfernen")
+            .WithSummary("Bild entfernen, samt seinen Marken im Text.")
+            .Produces(StatusCodes.Status204NoContent);
+
+        review.MapGet("/bilder/{bild:guid}", async (Guid id, Guid bild, HttpContext http, IHandler<ReviewbildAbfrage, Dokumentdatei> h, CancellationToken ct) =>
+                Datei(await h.Handle(new ReviewbildAbfrage(Akteur(http), id, bild), ct)))
+            .RequireAuthorization(lesen)
+            .WithName("ReviewbildAbrufen")
+            .WithSummary("Inhalt eines Bildes.")
+            .Produces<byte[]>(StatusCodes.Status200OK, "image/png", "image/jpeg");
+
+        review.MapGet("/dokument", async (Guid id, [FromQuery] string format, [FromQuery] bool? anonym, [FromQuery] string? sprache, HttpContext http, IHandler<ReviewDokumentAbfrage, Dokumentdatei> h, CancellationToken ct) =>
+                Datei(await h.Handle(new ReviewDokumentAbfrage(Akteur(http), id, format, anonym == true, sprache), ct)))
+            .RequireAuthorization(lesen)
+            .WithName("ReviewDokumentAbrufen")
+            .WithSummary("Word (format=docx) oder PDF (format=pdf), sofern für den Zustand erlaubt; Namen auf Wunsch anonym (LO-13).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        review.MapGet("/gesichert", async (Guid id, IHandler<ReviewsicherungAbfrage, Dokumentdatei> h, CancellationToken ct) =>
+                Datei(await h.Handle(new ReviewsicherungAbfrage(id), ct)))
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsGesichertAbrufen))
+            .WithName("ReviewsicherungAbrufen")
+            .WithSummary("Vor der Anonymisierung gesichertes PDF (LO-11).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/pdf");
+
+        meine.MapGet("/{id:guid}/review", async (Guid id, HttpContext http, IHandler<MeinReviewAbfrage, ReviewDto> h, CancellationToken ct) =>
+                (await h.Handle(new MeinReviewAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("MeinReviewAbfragen")
+            .WithSummary("Freigegebenes After Action Review eines eigenen Einsatzes, Namen gemäss Einsicht (LO-12).")
+            .Produces<ReviewDto>()
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        meine.MapGet("/{id:guid}/review/bilder/{bild:guid}", async (Guid id, Guid bild, HttpContext http, IHandler<MeinReviewbildAbfrage, Dokumentdatei> h, CancellationToken ct) =>
+                Datei(await h.Handle(new MeinReviewbildAbfrage(Akteur(http), id, bild), ct)))
+            .WithName("MeinReviewbildAbrufen")
+            .WithSummary("Bild eines freigegebenen eigenen Review.")
+            .Produces<byte[]>(StatusCodes.Status200OK, "image/png", "image/jpeg")
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        meine.MapGet("/{id:guid}/review/dokument", async (Guid id, [FromQuery] string format, [FromQuery] string? sprache, HttpContext http, IHandler<MeinReviewDokumentAbfrage, Dokumentdatei> h, CancellationToken ct) =>
+                Datei(await h.Handle(new MeinReviewDokumentAbfrage(Akteur(http), id, format, sprache), ct)))
+            .WithName("MeinReviewDokumentAbrufen")
+            .WithSummary("Word oder PDF eines freigegebenen eigenen Review, ohne Rückfrage (LO-13).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/pdf", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        meine.MapGet("/{id:guid}/review/gesichert", async (Guid id, HttpContext http, IHandler<MeineReviewsicherungAbfrage, Dokumentdatei> h, CancellationToken ct) =>
+                Datei(await h.Handle(new MeineReviewsicherungAbfrage(Akteur(http), id), ct)))
+            .WithName("MeineReviewsicherungAbrufen")
+            .WithSummary("Gesichertes PDF eines eigenen Einsatzes mit dem Recht «Gesicherte After Action Reviews abrufen» (LO-14).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/pdf")
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         return app;
     }
+
+    private static IResult Datei(Result<Dokumentdatei> r) =>
+        r.IstErfolg ? TypedResults.File(r.Wert.Daten, r.Wert.Inhaltstyp, r.Wert.Dateiname) : ResultAntworten.AlsProblem(r.Fehler);
 
     private static Guid Akteur(HttpContext http) => http.User.KontoId().Wert;
 

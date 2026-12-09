@@ -36,6 +36,7 @@ public sealed record TypKennzahlenDto(
 /// <param name="ReaktionMittel">Mittlere Reaktionszeit in Sekunden.</param>
 /// <param name="Rettlinge">Erfasste Rettlinge.</param>
 /// <param name="Aufgezeichnet">Es gibt ein Replay.</param>
+/// <param name="Review">After Action Review: keins, wip, rel, nr, gesichert (nur als PDF) oder gesperrt (anonymisiert, LO-15).</param>
 public sealed record StatistikEinsatzDto(
     Guid Id,
     Guid EinsatztypId,
@@ -48,7 +49,8 @@ public sealed record StatistikEinsatzDto(
     int Teilnehmende,
     double? ReaktionMittel,
     int Rettlinge,
-    bool Aufgezeichnet);
+    bool Aufgezeichnet,
+    string Review = "keins");
 
 /// <summary>Einsatzstatistik (LO-02): Kennzahlen je Typ getrennt und die Einsätze.</summary>
 /// <param name="Typen">Kennzahlen je Typ, nach Anzahl.</param>
@@ -106,6 +108,8 @@ public sealed record EinsichtDto(string Art, IReadOnlyList<string> Knoepfe);
 /// <param name="Einrueckoption">Eigene Einrückoption.</param>
 /// <param name="Sekunden">Eigene Einsatzzeit.</param>
 /// <param name="Replay">Es gibt ein Replay.</param>
+/// <param name="ReviewFreigegeben">Das After Action Review ist freigegeben (auch wenn es gesichert ist).</param>
+/// <param name="ReviewGesichert">Es gibt das gesicherte PDF; nur mit dem Recht «Gesicherte After Action Reviews abrufen» (LO-14).</param>
 public sealed record MeinEinsatzDto(
     Guid Id,
     string Typname,
@@ -116,7 +120,9 @@ public sealed record MeinEinsatzDto(
     bool Uebung,
     string Einrueckoption,
     double Sekunden,
-    bool Replay);
+    bool Replay,
+    bool ReviewFreigegeben,
+    bool ReviewGesichert);
 
 /// <summary>«Meine Einsätze» (LO-04, LO-12): Einstellung und eigene beendete Einsätze.</summary>
 /// <param name="Einsicht">Art und Knöpfe; bei «aus» bleibt die Liste leer.</param>

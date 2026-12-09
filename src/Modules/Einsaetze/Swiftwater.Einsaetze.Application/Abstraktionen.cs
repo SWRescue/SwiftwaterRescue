@@ -69,6 +69,37 @@ public interface IEinsatzSpeicher
     /// <summary>Löscht Spurpunkte und Zeiträume sofort (AR-05).</summary>
     Task AufzeichnungLoeschenAsync(Guid einsatzId, CancellationToken ct);
 
+    /// <summary>Einrichtung des After Action Review, verfolgt; null, wenn nie gespeichert (LO-13).</summary>
+    Task<Revieweinrichtung?> RevieweinrichtungAsync(CancellationToken ct);
+
+    void Hinzufuegen(Revieweinrichtung einrichtung);
+
+    Task<Review?> ReviewAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Reviews der Einsätze, ohne Nachverfolgung (Statistik, Meine Einsätze).</summary>
+    Task<IReadOnlyList<Review>> ReviewsAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct);
+
+    void Hinzufuegen(Review review);
+
+    /// <summary>Bilder eines Review ohne Inhalt.</summary>
+    Task<IReadOnlyList<ReviewbildInfo>> ReviewbilderAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Bilder eines Review mit Inhalt (für Dokumente).</summary>
+    Task<IReadOnlyList<Reviewbild>> ReviewbilderMitInhaltAsync(Guid einsatzId, CancellationToken ct);
+
+    Task<Reviewbild?> ReviewbildAsync(Guid einsatzId, Guid bildId, CancellationToken ct);
+
+    void Hinzufuegen(Reviewbild bild);
+
+    void Entfernen(Reviewbild bild);
+
+    /// <summary>Einsätze mit gesichertem Review (LO-11).</summary>
+    Task<IReadOnlySet<Guid>> ReviewGesichertAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct);
+
+    Task<Reviewsicherung?> ReviewsicherungAsync(Guid einsatzId, CancellationToken ct);
+
+    void Hinzufuegen(Reviewsicherung sicherung);
+
     void Hinzufuegen(Einsatz einsatz);
 
     void Hinzufuegen(Teilnahme teilnahme);
@@ -89,6 +120,9 @@ public interface IEinsatzSpeicher
 
     Task SpeichernAsync(CancellationToken ct);
 }
+
+/// <summary>Bild eines Review ohne Inhalt.</summary>
+public sealed record ReviewbildInfo(Guid Id, string FeldId, string? Beschriftung, int Breite, int Hoehe);
 
 /// <summary>
 /// Benachrichtigt offene Apps über SignalR und Geräte über Push (ADR 0007). Fehler beim Versand brechen den

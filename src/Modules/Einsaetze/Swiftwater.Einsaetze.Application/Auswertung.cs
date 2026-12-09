@@ -2,6 +2,7 @@ using System.Globalization;
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsaetze.Domain;
 using Swiftwater.Einsatzkonfiguration.Contracts;
+using Swiftwater.Identitaet.Contracts;
 using Swiftwater.Lage.Contracts;
 using Swiftwater.SharedKernel;
 
@@ -378,7 +379,14 @@ public sealed class EinsatzstatistikAbfrageHandler(EinsatzDienst dienst) : IHand
         var ids = einsaetze.Select(e => e.Id).ToList();
         var teilnahmen = await dienst.Speicher.TeilnahmenAsync(ids, ct);
         var rettlinge = await dienst.Speicher.RettlingeZahlAsync(ids, ct);
-        return Statistik.Einsaetze(einsaetze, teilnahmen, rettlinge);
+        var dto = Statistik.Einsaetze(einsaetze, teilnahmen, rettlinge);
+        var reviews = (await dienst.Speicher.ReviewsAsync(ids, ct)).ToDictionary(r => r.EinsatzId);
+        var gesichert = await dienst.Speicher.ReviewGesichertAsync(ids, ct);
+        var jeId = einsaetze.ToDictionary(e => e.Id);
+        return dto with
+        {
+            Einsaetze = [.. dto.Einsaetze.Select(x => x with { Review = Reviewzustand.Von(jeId[x.Id], reviews.GetValueOrDefault(x.Id), gesichert.Contains(x.Id)) })],
+        };
     }
 }
 
@@ -462,8 +470,14 @@ public sealed class MeineEinsaetzeAbfrageHandler(EinsatzDienst dienst) : IHandle
 
         var teilnahmen = (await dienst.Speicher.TeilnahmenVonAsync(anfrage.Akteur, ct)).ToDictionary(t => t.EinsatzId);
         var optionen = Auswertungshilfe.Optionen(await dienst.KonfigurationAsync(ct));
-        var liste = (await dienst.Speicher.BeendeteAsync(null, null, ct))
-            .Where(e => teilnahmen.ContainsKey(e.Id))
+        var eigene = (await dienst.Speicher.BeendeteAsync(null, null, ct)).Where(e => teilnahmen.ContainsKey(e.Id)).ToList();
+        var ids = eigene.Select(e => e.Id).ToList();
+        var freigegeben = (await dienst.Speicher.ReviewsAsync(ids, ct)).Where(r => r.Status == Reviewstatus.Freigegeben).Select(r => r.EinsatzId).ToHashSet();
+        // LO-14: das gesicherte PDF nur mit dem eigenen Recht
+        var gesichert = (await dienst.RechteAsync(anfrage.Akteur, ct)).Hat(Rechte.ReviewsGesichertAbrufen)
+            ? await dienst.Speicher.ReviewGesichertAsync(ids, ct)
+            : new HashSet<Guid>();
+        var liste = eigene
             .Select(e =>
             {
                 var t = teilnahmen[e.Id];
@@ -477,7 +491,9 @@ public sealed class MeineEinsaetzeAbfrageHandler(EinsatzDienst dienst) : IHandle
                     Statistik.IstUebung(e),
                     optionen(t.EinrueckoptionId),
                     Math.Round(t.Einsatzzeit(e.Beendet ?? dienst.Jetzt).TotalSeconds),
-                    e.Aufgezeichnet);
+                    e.Aufgezeichnet,
+                    freigegeben.Contains(e.Id),
+                    gesichert.Contains(e.Id));
             }).ToList();
         return new MeineEinsaetzeDto(Auswertungshilfe.AlsDto(einsicht), liste);
     }

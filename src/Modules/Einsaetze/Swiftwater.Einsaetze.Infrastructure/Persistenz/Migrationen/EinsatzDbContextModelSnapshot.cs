@@ -406,6 +406,165 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Rettlinge", "einsatz");
                 });
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Review", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("Freigegeben")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("FreigegebenVon")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Geaendert")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("GeaendertVon")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("WerteJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Reviews", "einsatz");
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Reviewbild", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Beschriftung")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<int>("Breite")
+                        .HasColumnType("int");
+
+                    b.Property<byte[]>("Daten")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("FeldId")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<int>("Hoehe")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("Typ")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Reviewbilder", "einsatz");
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Revieweinrichtung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.PrimitiveCollection<string>("Abschnitte")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.PrimitiveCollection<string>("Downloads")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FelderJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Logo")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Organisation")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("Seq")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("Titel")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Revieweinrichtungen", "einsatz");
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Reviewsicherung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Erstellt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<byte[]>("Pdf")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Reviewsicherungen", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Spurpunkt", b =>
                 {
                     b.Property<long>("Id")
@@ -562,6 +721,33 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                 });
 
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Rettling", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Review", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Reviewbild", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Reviewsicherung", b =>
                 {
                     b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
                         .WithMany()

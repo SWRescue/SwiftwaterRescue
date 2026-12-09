@@ -103,6 +103,39 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
         || await db.Nachrichten.AnyAsync(n => n.KontoId == kontoId, ct)
         || await db.Log.AnyAsync(l => l.KontoId == kontoId, ct);
 
+    public Task<Revieweinrichtung?> RevieweinrichtungAsync(CancellationToken ct) => db.Revieweinrichtungen.FirstOrDefaultAsync(ct);
+
+    public void Hinzufuegen(Revieweinrichtung einrichtung) => db.Revieweinrichtungen.Add(einrichtung);
+
+    public Task<Review?> ReviewAsync(Guid einsatzId, CancellationToken ct) => db.Reviews.FirstOrDefaultAsync(r => r.EinsatzId == einsatzId, ct);
+
+    public async Task<IReadOnlyList<Review>> ReviewsAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct) =>
+        await db.Reviews.AsNoTracking().Where(r => einsatzIds.Contains(r.EinsatzId)).ToListAsync(ct);
+
+    public void Hinzufuegen(Review review) => db.Reviews.Add(review);
+
+    public async Task<IReadOnlyList<ReviewbildInfo>> ReviewbilderAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Reviewbilder.Where(b => b.EinsatzId == einsatzId).OrderBy(b => b.Id)
+            .Select(b => new ReviewbildInfo(b.Id, b.FeldId, b.Beschriftung, b.Breite, b.Hoehe)).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Reviewbild>> ReviewbilderMitInhaltAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Reviewbilder.AsNoTracking().Where(b => b.EinsatzId == einsatzId).OrderBy(b => b.Id).ToListAsync(ct);
+
+    public Task<Reviewbild?> ReviewbildAsync(Guid einsatzId, Guid bildId, CancellationToken ct) =>
+        db.Reviewbilder.FirstOrDefaultAsync(b => b.EinsatzId == einsatzId && b.Id == bildId, ct);
+
+    public void Hinzufuegen(Reviewbild bild) => db.Reviewbilder.Add(bild);
+
+    public void Entfernen(Reviewbild bild) => db.Reviewbilder.Remove(bild);
+
+    public async Task<IReadOnlySet<Guid>> ReviewGesichertAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct) =>
+        (await db.Reviewsicherungen.Where(r => einsatzIds.Contains(r.EinsatzId)).Select(r => r.EinsatzId).ToListAsync(ct)).ToHashSet();
+
+    public Task<Reviewsicherung?> ReviewsicherungAsync(Guid einsatzId, CancellationToken ct) =>
+        db.Reviewsicherungen.AsNoTracking().FirstOrDefaultAsync(r => r.EinsatzId == einsatzId, ct);
+
+    public void Hinzufuegen(Reviewsicherung sicherung) => db.Reviewsicherungen.Add(sicherung);
+
     public void Hinzufuegen(Einsatz einsatz) => db.Einsaetze.Add(einsatz);
 
     public void Hinzufuegen(Teilnahme teilnahme) => db.Teilnahmen.Add(teilnahme);

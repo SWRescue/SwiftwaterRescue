@@ -136,10 +136,18 @@ export const FAELLIGKEITEN_MS = 60_000;
           @if (einstellungen()) {
             <a routerLink="fotos" routerLinkActive="aktiv">{{ t('fotoeinstellungen.titel') }}</a>
           }
-          @if (aufzeichnungen()) {
+          @if (statistik()) {
             <a routerLink="statistik" routerLinkActive="aktiv" data-test="nav-statistik">{{
               t('statistik.titel')
             }}</a>
+          }
+          @if (reviewEinrichtung()) {
+            <a
+              routerLink="review-einrichtung"
+              routerLinkActive="aktiv"
+              data-test="nav-review-einrichtung"
+              >{{ t('review.einrichtung') }}</a
+            >
           }
           @if (einsicht()) {
             <a routerLink="einsicht" routerLinkActive="aktiv" data-test="nav-einsicht">{{
@@ -220,6 +228,13 @@ export class Organisation {
   protected readonly einstellungen = this.kontext.darf('cfg_func');
   protected readonly applog = this.kontext.darf('applog');
   protected readonly aufzeichnungen = this.kontext.darf('stats');
+  private readonly reviewsErstellen = this.kontext.darf('aar');
+  private readonly reviewsFreigeben = this.kontext.darf('aar_rel');
+  /** Statistik oder After Action Reviews (LO-02, LO-13). */
+  protected readonly statistik = computed(
+    () => this.aufzeichnungen() || this.reviewsErstellen() || this.reviewsFreigeben(),
+  );
+  protected readonly reviewEinrichtung = this.kontext.darf('aar_cfg');
   protected readonly einsicht = this.kontext.darf('cfg_my');
   protected readonly anonymisierung = this.kontext.darf('anon');
   protected readonly rechtliches = this.kontext.darf('legal');

@@ -207,6 +207,15 @@ export const routes: Routes = [
         loadComponent: () => import('./features/auswertung/statistik').then((m) => m.Statistik),
       },
       {
+        path: 'reviews/:id',
+        loadComponent: () => import('./features/auswertung/review').then((m) => m.Review),
+      },
+      {
+        path: 'review-einrichtung',
+        loadComponent: () =>
+          import('./features/auswertung/review-einrichtung').then((m) => m.ReviewEinrichtung),
+      },
+      {
         path: 'einsicht',
         loadComponent: () =>
           import('./features/auswertung/einsicht-verwaltung').then((m) => m.EinsichtVerwaltung),
@@ -222,6 +231,11 @@ export const routes: Routes = [
         path: 'meine-einsaetze',
         loadComponent: () =>
           import('./features/auswertung/meine-einsaetze').then((m) => m.MeineEinsaetze),
+      },
+      {
+        path: 'meine-einsaetze/:id/review',
+        data: { meine: true },
+        loadComponent: () => import('./features/auswertung/review').then((m) => m.Review),
       },
       {
         path: 'meine-einsaetze/:id',
