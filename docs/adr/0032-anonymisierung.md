@@ -19,5 +19,5 @@ Personendaten beendeter Einsätze sollen stufenweise anonymisiert werden, von Ha
 
 ## Folgen
 - Frei eingegebene Hinweise auf Personen (Spitznamen, Telefonnummern) bleiben bis zur Stufe `freitexte` stehen.
-- Die Sicherung des After Action Review (LO-11) und die Sperre des AAR (LO-15) folgen mit dem AAR in 9f.
+- Die Sicherung des After Action Review (LO-11) und die Sperre des AAR (LO-15) sind in ADR 0033 beschrieben.
 - Grosse Einsätze werden in einer Anfrage anonymisiert; bei der Masse von Hand kann das bei 1000 Einsätzen lange dauern. Dann ist ein Lauf im Hintergrund nötig.

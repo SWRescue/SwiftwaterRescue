@@ -27,7 +27,10 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten, personenCsv } from './stati
 const TYP_KEY = 'sw.statistik.typ';
 const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
 
-/** Einsatzstatistik (LO-02) und Statistik pro Person mit CSV (LO-05); Recht «Alle Einsätze auswerten». */
+/**
+ * Einsatzstatistik (LO-02) und Statistik pro Person mit CSV (LO-05); Recht «Alle Einsätze auswerten». Mit den
+ * Rechten des After Action Review nur die Einsatzliste mit dem Zustand des Review (LO-13).
+ */
 @Component({
   selector: 'sw-statistik',
   imports: [
@@ -53,14 +56,16 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
         >
           {{ t('statistik.einsaetze') }}
         </button>
-        <button
-          type="button"
-          [class.aktiv]="reiter() === 'personen'"
-          (click)="reiter.set('personen')"
-          data-test="reiter-personen"
-        >
-          {{ t('statistik.personen') }}
-        </button>
+        @if (alles()) {
+          <button
+            type="button"
+            [class.aktiv]="reiter() === 'personen'"
+            (click)="reiter.set('personen')"
+            data-test="reiter-personen"
+          >
+            {{ t('statistik.personen') }}
+          </button>
+        }
       </nav>
 
       @if (reiter() === 'einsaetze') {
@@ -124,14 +129,26 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
                       <td translate="no">{{ e.meldung }}</td>
                       <td>{{ e.alarmzeit | date: 'dd.MM.yyyy HH:mm' }}</td>
                       <td>{{ t('statistik.teilnehmende_n', { n: e.teilnehmende }) }}</td>
+                      <td>
+                        <span class="chip" data-test="review-zustand">{{
+                          t('review.status_' + (e.review ?? 'keins'))
+                        }}</span>
+                      </td>
                       <td class="knoepfe">
-                        <button
-                          type="button"
-                          (click)="personenVon(e.id)"
-                          data-test="einsatz-personen"
-                        >
-                          {{ t('statistik.personen') }}
-                        </button>
+                        @if (reviews() && e.review !== 'gesperrt') {
+                          <a [routerLink]="['..', 'reviews', e.id]" data-test="einsatz-review">{{
+                            t('review.titel')
+                          }}</a>
+                        }
+                        @if (alles()) {
+                          <button
+                            type="button"
+                            (click)="personenVon(e.id)"
+                            data-test="einsatz-personen"
+                          >
+                            {{ t('statistik.personen') }}
+                          </button>
+                        }
                         @if (e.aufgezeichnet) {
                           <a [routerLink]="['..', 'aufzeichnungen', e.id]">{{
                             t('aufzeichnung.replay')
@@ -255,6 +272,13 @@ export class Statistik {
   protected readonly minuten = minuten;
   protected readonly km = km;
 
+  /** Recht «Alle Einsätze auswerten»; ohne es nur die Liste für After Action Reviews (LO-13). */
+  protected readonly alles = this.kontext.darf('stats');
+  private readonly reviewsErstellen = this.kontext.darf('aar');
+  private readonly reviewsFreigeben = this.kontext.darf('aar_rel');
+  protected readonly reviews = computed(
+    () => this.alles() || this.reviewsErstellen() || this.reviewsFreigeben(),
+  );
   protected readonly reiter = signal<'einsaetze' | 'personen'>('einsaetze');
   protected readonly zeitraum = signal<Zeitraum>({ art: 'gesamt' });
   protected readonly art = signal<Art>('alle');

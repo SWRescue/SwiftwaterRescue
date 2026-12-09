@@ -208,12 +208,12 @@ Regeln:
 | LO-07 | Auswertung | 9 | umgesetzt | Anonymisierung in Stufen, einzeln in der Verwaltung einstellbar (angeboten ja/nein, automatisch nach N … | 9e |
 | LO-08 | Auswertung | 9 | umgesetzt | Massenanonymisierung: beendete Einsätze nach Art und Zeitraum filtern, mehrere oder alle wählen und … | 9e |
 | LO-09 | Auswertung | 9 | umgesetzt | Automatische Anonymisierung: fällige Stufen werden ohne Cron bei Aufrufen der App angewendet und im … | 9e |
-| LO-11 | Auswertung | 9 | offen | Vor der ersten Stufe der Anonymisierung (von Hand, als Masse oder automatisch) wird ein freigegebenes … | Teilweise in 9e: Anonymisierung und Sicherung des Einsatzes; das AAR folgt in 9f |
+| LO-11 | Auswertung | 9 | umgesetzt | Vor der ersten Stufe der Anonymisierung (von Hand, als Masse oder automatisch) wird ein freigegebenes … | 9f: freigegebenes Review als PDF (`Reviewsicherung`) vor der ersten Stufe ausser Aufzeichnung, abrufbar mit `aar_arch` (ADR 0033) |
 | LO-12 | Auswertung | 9 | umgesetzt | Die Verwaltung stellt ein, welche Knöpfe Einsatzkräfte unter «Meine Einsätze» sehen: Log, Replay, After … | Verwaltung «Einsicht» (`GET`/`PUT /verwaltung/einsicht`, Recht `cfg_my`): Log, Replay, AAR, AAR Word, AAR PDF; die AAR-Knöpfe wirken mit dem AAR (9f) |
-| LO-13 | Auswertung | 9 | offen | Ob das Einsatzlog im After Action Review steht, legt allein die Einrichtung fest; Ansicht und … |  |
-| LO-14 | Auswertung | 9 | offen | Wer das Recht auf gesicherte After Action Reviews hat, kann das gesicherte PDF auch unter «Meine Einsätze» … |  |
+| LO-13 | Auswertung | 9 | umgesetzt | Ob das Einsatzlog im After Action Review steht, legt allein die Einrichtung fest; Ansicht und … | 9f: Einrichtung `/verwaltung/review-einrichtung` (Recht `aar_cfg`) legt Abschnitte inkl. Log fest; Erfassen, Freigeben, Bilder, Word und PDF auf dem Server (ADR 0033) |
+| LO-14 | Auswertung | 9 | umgesetzt | Wer das Recht auf gesicherte After Action Reviews hat, kann das gesicherte PDF auch unter «Meine Einsätze» … | 9f: `GET /meine/einsaetze/{id}/review/gesichert` mit `aar_arch`, Knopf wie jedes PDF |
 | LO-16 | Auswertung | 9 | umgesetzt | «Meine Einsätze» zeigt keine Stufen der Anonymisierung: Ein Einsatz ist für Einsatzkräfte entweder … | 9e |
-| LO-15 | Auswertung | 9 | offen | Ist ein Einsatz anonymisiert (jede Stufe ausser «Aufzeichnung löschen»), ist bei nicht freigegebenem … | Teilweise in 9e: Anonymisierung und Sicherung des Einsatzes; das AAR folgt in 9f |
+| LO-15 | Auswertung | 9 | umgesetzt | Ist ein Einsatz anonymisiert (jede Stufe ausser «Aufzeichnung löschen»), ist bei nicht freigegebenem … | 9f: anonymisiert und nicht freigegeben ergibt `review.gesperrt`; Zustand «anonymisiert» in der Statistik |
 | LO-10 | Auswertung | 9 | umgesetzt | Vorgegebene Fristen der automatischen Anonymisierung (Einsatz/Übung, Tage nach Ende): Anzeige 90/30, … | 9e |
 | LO-17 | Auswertung | 9 | offen | Einsatzfeedback für das After Action Review: Wer Reviews erstellt, fordert bei einem beendeten Einsatz … |  |
 | LO-18 | Auswertung | 9 | offen | Einsatzfeedback konfigurierbar (Auswertung → «After Action Review einrichten»): ein/aus, eigene Fragen mit … |  |
@@ -276,7 +276,7 @@ Regeln:
 | RC-05 | Datenschutz | 9 | umgesetzt | Die Angaben der Organisation (Name, Adresse, Kontakt, Verantwortliche, Datenschutzkontakt, Hosting, … | Verwaltung «Rechtliches» (Recht `legal`), `GET/PUT /verwaltung/rechtliches`, Applikationslog |
 | RC-06 | Datenschutz | 9 | offen | Logo und Name der Organisation sind in der App präsent: Anmeldung, Kopfzeile des Menüs der Einsatz-App, … | Teilweise in 9b: Logo und Name auf der Seite und in der Kopfzeile der Verwaltung; native App und öffentliche Ansicht folgen |
 | RC-07 | Datenschutz | 9 | umgesetzt | Datenschutzauszug je Person (Auskunftsbegehren nach DSG): alle zu einer Person gespeicherten Daten lesbar … | Verwaltung «Datenschutz», `POST /verwaltung/datenschutz/personen/{id}/auszug` (PDF, ZIP mit JSON, CSV, GeoJSON, Profilbild, Aufnahmen), Recht `dsar`; allgemeiner Export über `IDatenexport` (ADR 0030) |
-| RC-08 | Datenschutz | 9 | umgesetzt | Datenexport der Organisation: alle Daten der App als ZIP (je Tabelle JSON und CSV, optional … | `POST /verwaltung/datenschutz/export` (ZIP je Tabelle JSON und CSV, optional Dateien; PDF-Übersicht), ohne Geheimnisse, Recht `dsar_org`; AAR folgt mit dem AAR |
+| RC-08 | Datenschutz | 9 | umgesetzt | Datenexport der Organisation: alle Daten der App als ZIP (je Tabelle JSON und CSV, optional … | `POST /verwaltung/datenschutz/export` (ZIP je Tabelle JSON und CSV, optional Dateien; PDF-Übersicht), ohne Geheimnisse, Recht `dsar_org`; mit den Tabellen des AAR (9f), ohne die gesicherten PDF |
 | RC-09 | Datenschutz | 9 | umgesetzt | Jeder Auszug und Export wird mit Zeitpunkt, erstellender Person, betroffener Person und Format im Verlauf … | Tabelle `Datenschutzauszuege` (höchstens 200), `GET /verwaltung/datenschutz/verlauf`, Applikationslog |
 | NT-01 | Native App | 5 | offen | Native Apps für Android und iOS (Flutter), die die Einsatz-App des gewählten Backends nativ zeigen (ohne … | App übernommen (`mobile/`), spricht noch die alte API; Datenschicht `lib/neu` für die neue API |
 | NT-02 | Native App | 5 | offen | In der App lassen sich mehrere Backends (Server der Organisationen) hinzufügen, je mit eigener Anmeldung; … |  |
@@ -446,7 +446,7 @@ Regeln:
 | WZT-05 | Sicherheit | 6 | offen | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … | teilweise: Fenster «Wasserzeit und Totmann»; Chip an der Person mit der Personeninfo |
 | WZT-06 | Sicherheit | 6 | umgesetzt | Bei der Vorwarnung und beim Erreichen des Richtwerts erhalten die Person und die Einsatzleitung eine … |  |
 | WZT-07 | Sicherheit | 6 | umgesetzt | Optional erkennt die App den Aufenthalt im Wasser selbst über den Standort nahe der Gewässerachse (ohne … |  |
-| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | Statistik mit Etappe 9 |
+| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | Statistik mit Etappe 9 Teilweise in 9f: AAR ohne Abschnitt Wasserzeiten (folgt in 9g). |
 | WZT-09 | Sicherheit | 6 | umgesetzt | Austritt, Entfernen aus dem Einsatz und Einsatzende beenden eine laufende Wasserzeit. Im Demo-Modus ist … |  |
 | WZT-10 | Sicherheit | 6 | umgesetzt | Die Einsatzleitung setzt den Kälteschutz der übrigen Einsatzkräfte, auch bevor sie ins Wasser gehen; das … |  |
 | WZT-11 | Sicherheit | 6 | umgesetzt | Die Wassertemperatur sucht die nächste Station um die PLS und um die Standorte der Einsatzkräfte; solange … |  |
@@ -459,7 +459,7 @@ Regeln:
 | CL-07 | Vorbereitung | 8 | offen | Periodische Kontrollen sind ab dem letzten Erledigen alle n Tage fällig, erscheinen den zuständigen … | folgt mit den Fahrzeugen (Etappe 6 offen) |
 | CL-08 | Vorbereitung | 8 | offen | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … | folgt mit den Fahrzeugen |
 | CL-09 | Vorbereitung | 8 | offen | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … | folgt mit den Fahrzeugen |
-| CL-10 | Vorbereitung | 8 | offen | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … | teilweise: Mängel, Abschliessen und Wieder öffnen im Einsatzlog; AAR, Datenschutzauszug und Anonymisierung mit Etappe 9 |
+| CL-10 | Vorbereitung | 8 | offen | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … | teilweise: Mängel, Abschliessen und Wieder öffnen im Einsatzlog; AAR, Datenschutzauszug und Anonymisierung mit Etappe 9 Teilweise in 9f: AAR ohne Abschnitt «Checklisten und Mängel» (folgt in 9g). |
 | CL-11 | Vorbereitung | 8 | offen | Funktion «Checklisten» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App (Listen ohne Einsatz über … | teilweise: Funktion `check` je Einsatztyp, Web und PWA; native App und Demo folgen |
 | UW-01 | Umwelt | 6 | offen | Die App zeigt die amtlichen Unwetterwarnungen von MeteoSchweiz (Quelle MeteoAlarm, Quellenangabe … |  |
 | UW-02 | Umwelt | 6 | offen | Gefahrenstufen 2 bis 5 (mässige bis sehr grosse Gefahr); Stufe 1 entfällt. Die Verwaltung wählt die … |  |

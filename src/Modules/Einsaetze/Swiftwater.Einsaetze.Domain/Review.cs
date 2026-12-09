@@ -434,7 +434,7 @@ public sealed class Reviewbild : Entity<Guid>, IMandantGebunden
 /// Gesichertes PDF eines freigegebenen Review vor der ersten Stufe der Anonymisierung (LO-11); unveränderlich und nur
 /// mit dem Recht «Gesicherte After Action Reviews abrufen» zugänglich.
 /// </summary>
-public sealed class Reviewsicherung : Entity<Guid>, IMandantGebunden
+public sealed class Reviewsicherung : Entity<Guid>, IMandantGebunden, INichtExportiert
 {
     private Reviewsicherung(Guid einsatzId, byte[] pdf, DateTimeOffset erstellt)
         : base(Guid.CreateVersion7())
