@@ -52,4 +52,16 @@ public sealed class MandantTests
         mandant.EigeneDatenbankZuweisen(null);
         Assert.Equal(Verbindungen.System, mandant.Verbindungsname);
     }
+
+    [Fact]
+    public void Version_merken_meldet_nur_einen_Wechsel()
+    {
+        var mandant = Mandant.Anlegen("sg-bern", "Bern", Jetzt).Wert;
+
+        Assert.Null(mandant.VersionMerken("0.1.0"));
+        Assert.Equal("0.1.0", mandant.LetzteVersion);
+        Assert.Null(mandant.VersionMerken("0.1.0"));
+        Assert.Equal("0.1.0", mandant.VersionMerken("0.2.0"));
+        Assert.Equal("0.2.0", mandant.LetzteVersion);
+    }
 }

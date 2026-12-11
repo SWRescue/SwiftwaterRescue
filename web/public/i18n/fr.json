@@ -26,10 +26,10 @@
     "einleitung": "Alerte, coordination et vue d’ensemble de la situation pour les groupes d’intervention de sauvetage aquatique. Veuillez vous connecter.",
     "system": "Système",
     "version": "Version",
-    "umgebung": "Environnement",
     "api_nicht_erreichbar": "Le serveur n’est pas joignable.",
     "organisationen": "Vos organisations",
-    "offene_einladungen": "Invitations en attente : {{anzahl}}"
+    "offene_einladungen": "Invitations en attente : {{anzahl}}",
+    "stand": "Build"
   },
   "kopf": {
     "navigation": "Navigation principale",
@@ -1018,13 +1018,18 @@
     "applog_frist": "Supprimer le journal après (jours, 1–365)"
   },
   "farbschema": {
-    "titel": "Thème de ce navigateur",
+    "titel": "Affichage sur cet appareil",
     "auto": "Automatique (comme l'appareil)",
     "dunkel": "Sombre",
     "hell": "Clair",
-    "erklaerung": "S'applique uniquement à ce navigateur et n'est pas enregistré sur le serveur.",
+    "erklaerung": "Le jeu de couleurs, le mode gants et l’écran ne valent que pour cet appareil et ne sont pas enregistrés sur le serveur.",
     "zu_hell": "Thème clair",
-    "zu_dunkel": "Thème sombre"
+    "zu_dunkel": "Thème sombre",
+    "nacht": "Nuit (rouge)",
+    "nachtauto": "Rouge automatiquement la nuit (après le coucher du soleil)",
+    "handschuh": "Mode gants : boutons et lignes de liste plus grands",
+    "wachhalten": "Garder l’écran allumé pendant une intervention",
+    "wachhalten_nicht": "Ce navigateur ne peut pas garder l’écran allumé."
   },
   "gruppen": {
     "titel": "Groupes d'intervention",
@@ -3079,5 +3084,24 @@
     "extern": "externe",
     "keine_kraefte": "Aucun intervenant avec position.",
     "keine_partnerlage": "Pas encore de situation des organisations partenaires."
+  },
+  "version": {
+    "version": "Version {{version}}",
+    "neu_verfuegbar": "Nouvelle version disponible",
+    "neu_laden": "Recharger",
+    "was_ist_neu": "Nouveautés",
+    "keine_aenderungen": "Aucune modification enregistrée."
+  },
+  "versionen": {
+    "titel": "Versions",
+    "server": "Serveur : version {{version}}",
+    "person": "Personne",
+    "art": "Type",
+    "geraet": "Appareil",
+    "version": "Version",
+    "zuletzt": "Dernière utilisation",
+    "app": "App",
+    "browser": "Navigateur",
+    "leer": "Aucun appareil connecté."
   }
 }

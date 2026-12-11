@@ -39,8 +39,10 @@
       <dl class="profil" data-test="systeminfo">
         <dt>{{ t('start.version') }}</dt>
         <dd>{{ info.value().version }}</dd>
-        <dt>{{ t('start.umgebung') }}</dt>
-        <dd translate="no">{{ info.value().umgebung }}</dd>
+        @if (info.value().stand; as stand) {
+          <dt>{{ t('start.stand') }}</dt>
+          <dd translate="no">{{ stand }}</dd>
+        }
       </dl>
     }
   </sw-karte>

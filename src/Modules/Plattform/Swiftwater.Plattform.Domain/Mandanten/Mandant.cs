@@ -17,6 +17,7 @@ public sealed class Mandant : Entity<MandantId>
 {
     public const int NameMaxLaenge = 100;
     public const int VerbindungsnameMaxLaenge = 100;
+    public const int VersionMaxLaenge = 100;
 
     private Mandant(MandantId id, MandantKennung kennung, string name, DateTimeOffset erstelltAm)
         : base(id)
@@ -49,6 +50,9 @@ public sealed class Mandant : Entity<MandantId>
 
     public DateTimeOffset ErstelltAm { get; private set; }
 
+    /// <summary>Version der Anwendung, die zuletzt für diesen Mandanten lief (VS-09); leer vor dem ersten Lauf.</summary>
+    public string? LetzteVersion { get; private set; }
+
     public bool IstAktiv => Status == MandantStatus.Aktiv;
 
     /// <summary>Verbindung, über die die Daten des Mandanten gelesen werden.</summary>
@@ -78,6 +82,22 @@ public sealed class Mandant : Entity<MandantId>
 
         Name = geprueft.Wert;
         return Result.Erfolg();
+    }
+
+    /// <summary>
+    /// Merkt sich die laufende Version (VS-09). Liefert die bisherige, wenn sie sich geändert hat, sonst null;
+    /// beim allerersten Lauf ebenfalls null, damit kein Wechsel aus dem Nichts im Log steht.
+    /// </summary>
+    public string? VersionMerken(string version)
+    {
+        var bisher = LetzteVersion;
+        if (string.Equals(bisher, version, StringComparison.Ordinal))
+        {
+            return null;
+        }
+
+        LetzteVersion = version.Length > VersionMaxLaenge ? version[..VersionMaxLaenge] : version;
+        return bisher;
     }
 
     public void Sperren() => Status = MandantStatus.Gesperrt;

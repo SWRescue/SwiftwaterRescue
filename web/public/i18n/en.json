@@ -26,10 +26,10 @@
     "einleitung": "Alerting, coordination and situational overview for water rescue teams. Please sign in.",
     "system": "System",
     "version": "Version",
-    "umgebung": "Environment",
     "api_nicht_erreichbar": "The server cannot be reached.",
     "organisationen": "Your organisations",
-    "offene_einladungen": "Open invitations: {{anzahl}}"
+    "offene_einladungen": "Open invitations: {{anzahl}}",
+    "stand": "Build"
   },
   "kopf": {
     "navigation": "Main navigation",
@@ -1018,13 +1018,18 @@
     "applog_frist": "Delete application log after (days, 1–365)"
   },
   "farbschema": {
-    "titel": "Colour scheme of this browser",
+    "titel": "Display on this device",
     "auto": "Automatic (like device)",
     "dunkel": "Dark",
     "hell": "Light",
-    "erklaerung": "Applies only to this browser and is not stored on the server.",
+    "erklaerung": "Colour scheme, glove mode and screen apply to this device only and are not stored on the server.",
     "zu_hell": "Light colour scheme",
-    "zu_dunkel": "Dark colour scheme"
+    "zu_dunkel": "Dark colour scheme",
+    "nacht": "Night (red)",
+    "nachtauto": "Red at night automatically (after sunset)",
+    "handschuh": "Glove mode: larger buttons and list rows",
+    "wachhalten": "Keep the screen on during an incident",
+    "wachhalten_nicht": "This browser cannot keep the screen on."
   },
   "gruppen": {
     "titel": "Response groups",
@@ -3079,5 +3084,24 @@
     "extern": "external",
     "keine_kraefte": "No responders with a location.",
     "keine_partnerlage": "No situation from partner organisations yet."
+  },
+  "version": {
+    "version": "Version {{version}}",
+    "neu_verfuegbar": "New version available",
+    "neu_laden": "Reload",
+    "was_ist_neu": "What's new",
+    "keine_aenderungen": "No changes recorded."
+  },
+  "versionen": {
+    "titel": "Versions",
+    "server": "Server: version {{version}}",
+    "person": "Person",
+    "art": "Type",
+    "geraet": "Device",
+    "version": "Version",
+    "zuletzt": "Last used",
+    "app": "App",
+    "browser": "Browser",
+    "leer": "No signed-in devices."
   }
 }

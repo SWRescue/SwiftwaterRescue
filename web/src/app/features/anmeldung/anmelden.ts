@@ -5,11 +5,12 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Meldung } from '../../shared/meldung/meldung';
+import { Versionszeile } from '../../shared/version/versionszeile';
 
 /** Anmeldung mit Anmeldename oder E-Mail (KO-01), bei Bedarf mit zweitem Faktor (KO-12). */
 @Component({
   selector: 'sw-anmelden',
-  imports: [TranslocoDirective, FormsModule, RouterLink, Meldung],
+  imports: [TranslocoDirective, FormsModule, RouterLink, Meldung, Versionszeile],
   template: `
     <main *transloco="let t" class="seite schmal">
       <h1>{{ t('anmeldung.titel') }}</h1>
@@ -74,6 +75,7 @@ import { Meldung } from '../../shared/meldung/meldung';
       @if (fehler(); as fehler) {
         <sw-meldung data-test="fehler">{{ t(fehler) }}</sw-meldung>
       }
+      <p><sw-versionszeile /></p>
     </main>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

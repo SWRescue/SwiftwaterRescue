@@ -13,10 +13,10 @@ internal static class PlattformEndpunkte
     {
         var gruppe = app.MapGroup("/api/plattform").WithTags("Plattform");
 
-        gruppe.MapGet("/systeminfo", async (IHandler<SysteminfoAbfrage, SysteminfoDto> handler, CancellationToken ct) =>
-                (await handler.Handle(new SysteminfoAbfrage(), ct)).AlsAntwort())
+        gruppe.MapGet("/systeminfo", async (HttpContext http, IHandler<SysteminfoAbfrage, SysteminfoDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new SysteminfoAbfrage(http.User.Identity?.IsAuthenticated == true), ct)).AlsAntwort())
             .WithName("SysteminfoAbfragen")
-            .WithSummary("Angaben zum laufenden System (Version, Umgebung, Sprachen); ohne Anmeldung.")
+            .WithSummary("Angaben zum laufenden System (Version, Kennung der Auslieferung, Sprachen); ohne Anmeldung, angemeldet mit Stand des Builds (VS-03, VS-04, VS-06).")
             .Produces<SysteminfoDto>()
             .AllowAnonymous();
 

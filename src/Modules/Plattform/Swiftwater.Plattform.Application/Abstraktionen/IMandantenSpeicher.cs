@@ -1,4 +1,5 @@
 using Swiftwater.Plattform.Domain.Mandanten;
+using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Plattform.Application.Abstraktionen;
 
@@ -6,6 +7,8 @@ namespace Swiftwater.Plattform.Application.Abstraktionen;
 public interface IMandantenSpeicher
 {
     Task<Mandant?> NachKennungAsync(MandantKennung kennung, CancellationToken ct);
+
+    Task<Mandant?> NachIdAsync(MandantId id, CancellationToken ct);
 
     Task<IReadOnlyList<Mandant>> AlleAsync(CancellationToken ct);
 

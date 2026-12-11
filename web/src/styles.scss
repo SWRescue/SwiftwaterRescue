@@ -54,6 +54,75 @@
   @include hell;
 }
 
+// Nachtmodus (FS-06): rot-schwarzes Schema; darüber zwei Schichten über die ganze Seite (auch Karte, Symbole, Fotos).
+// ::before macht alles grau, ::after färbt es per multiply rot und gedämpft: kein weisses, blaues oder grünes Licht.
+:root[data-theme='night'] {
+  --bg: #000;
+  --panel: #120202;
+  --line: #4a1010;
+  --tx: #ff6a5a;
+  --mut: #c0483c;
+  --alarm: #ff2a1a;
+  --ok: #9be07a;
+  --ex: #3d7fff;
+  --in: #080000;
+  --lk: #ff8a7a;
+  --hov: #ff30200f;
+  --errtx: #ffb0a0;
+  --oktx: #ffb0a0;
+  --fo: #ff6a5a;
+  --card: #1a000066;
+  --schatten: #000c;
+  color-scheme: dark;
+
+  &::before,
+  &::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2147483646;
+  }
+  &::before {
+    backdrop-filter: grayscale(1) contrast(1.1);
+  }
+  &::after {
+    z-index: 2147483647;
+    background: #c81000;
+    mix-blend-mode: multiply;
+  }
+  .leaflet-tile-pane {
+    filter: brightness(0.55);
+  }
+}
+
+// Handschuhmodus (FS-07): grössere Knöpfe, Listenzeilen, Auswahlfelder, Kontrollkästchen und Kartenknöpfe
+:root[data-glove] {
+  button,
+  select,
+  input:not([type='checkbox'], [type='radio']) {
+    min-height: 3.2rem;
+    min-width: 3.2rem;
+    font-size: 1.15rem;
+  }
+  input[type='checkbox'],
+  input[type='radio'] {
+    width: 1.8rem;
+    height: 1.8rem;
+  }
+  li,
+  tr {
+    min-height: 3rem;
+  }
+  .leaflet-bar a,
+  .leaflet-control button {
+    width: 3.2rem !important;
+    height: 3.2rem !important;
+    line-height: 3.2rem !important;
+    font-size: 1.4rem;
+  }
+}
+
 :root {
   font-family: 'Segoe UI', system-ui, sans-serif;
   line-height: 1.45;

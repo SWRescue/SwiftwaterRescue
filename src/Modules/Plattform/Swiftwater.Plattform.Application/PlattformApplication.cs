@@ -18,6 +18,7 @@ public static class PlattformApplication
         services.AddScoped<IHandler<MandantInfoAbfrage, MandantInfoDto>, MandantInfoAbfrageHandler>();
         services.AddScoped<IHandler<MandantenAbfrage, IReadOnlyList<MandantDto>>, MandantenAbfrageHandler>();
         services.AddScoped<IHandler<MandantAendernBefehl, MandantDto>, MandantAendernHandler>();
+        services.AddScoped<IFaelligkeit, Systeminfo.Versionswechsel>();
         return services;
     }
 }

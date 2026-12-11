@@ -16,6 +16,7 @@ import { Datenquelle } from '../../core/api/generiert/models/datenquelle';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
+import { Versionszeile } from '../../shared/version/versionszeile';
 
 /** Bibliotheken der App mit Lizenz (RC-03). */
 export const BIBLIOTHEKEN: readonly { name: string; lizenz: string; link: string }[] = [
@@ -86,7 +87,7 @@ export const sichererLink = (link: string | null | undefined): string | null =>
  */
 @Component({
   selector: 'sw-rechtliches',
-  imports: [TranslocoDirective, DatePipe, RouterLink, Karte, Meldung],
+  imports: [TranslocoDirective, DatePipe, RouterLink, Karte, Meldung, Versionszeile],
   template: `
     <main *transloco="let t" class="seite">
       @let a = seite.value()?.angaben;
@@ -246,6 +247,7 @@ export const sichererLink = (link: string | null | undefined): string | null =>
       <p>
         <a routerLink="/">{{ t('rechtliches.zurueck') }}</a>
       </p>
+      <p><sw-versionszeile /></p>
     </main>
   `,
   styles: `

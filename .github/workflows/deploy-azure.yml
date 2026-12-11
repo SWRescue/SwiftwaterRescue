@@ -31,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # Abstand zum letzten Release für die Anzeige im Testsystem (VS-03)
 
       - name: Anmeldung an Azure
         uses: azure/login@v3
@@ -70,7 +72,11 @@ jobs:
 
       - name: API veröffentlichen
         if: ${{ !inputs.nurInfrastruktur }}
-        run: dotnet publish src/Swiftwater.Api -c Release -o artifacts/api -p:Version=0.1.0-test.${{ github.run_number }}
+        run: |
+          # VS-03: Version aus VERSION, dazu Abstand zum letzten Release und Commit («0.1.0+12.abc1234»)
+          letzter=$(git describe --tags --abbrev=0 --match 'v*' 2>/dev/null || git rev-list --max-parents=0 HEAD | tail -1)
+          abstand=$(git rev-list --count "$letzter"..HEAD)
+          dotnet publish src/Swiftwater.Api -c Release -o artifacts/api "-p:SourceRevisionId=$abstand.${GITHUB_SHA::7}"
 
       - name: API verteilen
         if: ${{ !inputs.nurInfrastruktur }}

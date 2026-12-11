@@ -11,7 +11,7 @@
         "tags": [
           "Plattform"
         ],
-        "summary": "Angaben zum laufenden System (Version, Umgebung, Sprachen); ohne Anmeldung.",
+        "summary": "Angaben zum laufenden System (Version, Kennung der Auslieferung, Sprachen); ohne Anmeldung, angemeldet mit Stand des Builds (VS-03, VS-04, VS-06).",
         "operationId": "SysteminfoAbfragen",
         "responses": {
           "200": {
@@ -1337,6 +1337,70 @@
           },
           "204": {
             "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/versionen": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Angemeldete Geräte der Personen mit der gemeldeten App-Version (VS-07).",
+        "operationId": "VersionenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GeraeteversionDto"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -38692,6 +38756,46 @@
           }
         }
       },
+      "GeraeteversionDto": {
+        "required": [
+          "name",
+          "art",
+          "geraet",
+          "appVersion",
+          "zuletztVerwendetAm"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name der Person."
+          },
+          "art": {
+            "description": "Browser oder App.",
+            "$ref": "#/components/schemas/GeraeteartDto"
+          },
+          "geraet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezeichnung des Geräts."
+          },
+          "appVersion": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gemeldete Version der App; bei Browsern leer."
+          },
+          "zuletztVerwendetAm": {
+            "type": "string",
+            "description": "Letzte Verwendung.",
+            "format": "date-time"
+          }
+        },
+        "description": "Ein angemeldetes Gerät mit der gemeldeten Version (VS-07)."
+      },
       "GeraetezustandAnfrage": {
         "required": [
           "geraet",
@@ -48237,7 +48341,9 @@
         "required": [
           "name",
           "version",
-          "umgebung",
+          "kennung",
+          "apiStufe",
+          "stand",
           "serverzeit",
           "sprachen"
         ],
@@ -48249,11 +48355,27 @@
           },
           "version": {
             "type": "string",
-            "description": "Version der Anwendung (SemVer, ohne Build-Kennung)."
+            "description": "Release-Version MAJOR.MINOR.PATCH (VS-01, VS-04)."
           },
-          "umgebung": {
+          "kennung": {
             "type": "string",
-            "description": "Umgebung, z. B. «Development», «Test», «Production»."
+            "description": "Kennung der Auslieferung; ändert sie sich, ist eine neue Fassung verfügbar (VS-06, VS-11)."
+          },
+          "apiStufe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Stufe der API; ist sie höher als die der App, soll die App aktualisiert werden (VS-08).",
+            "format": "int32"
+          },
+          "stand": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nur angemeldet und ausserhalb der Produktion: Abstand zum Release, Commit und System, z. B. «0.1.0+12.abc1234 · Test» (VS-03)."
           },
           "serverzeit": {
             "type": "string",

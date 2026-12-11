@@ -21,6 +21,7 @@ internal sealed class MandantKonfiguration : IEntityTypeConfiguration<Mandant>
         builder.Property(m => m.Name).HasMaxLength(Mandant.NameMaxLaenge);
         builder.Property(m => m.Status).HasConversion<byte>();
         builder.Property(m => m.EigeneVerbindung).HasMaxLength(Mandant.VerbindungsnameMaxLaenge).IsUnicode(false);
+        builder.Property(m => m.LetzteVersion).HasMaxLength(Mandant.VersionMaxLaenge).IsUnicode(false);
         builder.Ignore(m => m.IstAktiv);
         builder.Ignore(m => m.Verbindungsname);
     }

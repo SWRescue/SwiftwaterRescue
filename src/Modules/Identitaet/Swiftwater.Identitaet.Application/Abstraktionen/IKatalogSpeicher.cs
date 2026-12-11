@@ -35,6 +35,9 @@ public interface IKatalogSpeicher
 
     Task<IReadOnlyList<Sitzung>> OffeneSitzungenAsync(KontoId kontoId, CancellationToken ct);
 
+    /// <summary>Offene Sitzungen mehrerer Konten (Übersicht «Versionen», VS-07).</summary>
+    Task<IReadOnlyList<Sitzung>> OffeneSitzungenAsync(IReadOnlyCollection<KontoId> konten, CancellationToken ct);
+
     void Hinzufuegen(Sitzung sitzung);
 
     Task<IReadOnlyList<Mitgliedschaft>> MitgliedschaftenAsync(KontoId kontoId, CancellationToken ct);

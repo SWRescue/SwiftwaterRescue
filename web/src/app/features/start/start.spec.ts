@@ -32,12 +32,14 @@ async function erstelle(abfragen: () => Promise<unknown>, ich: IchDto | null = n
 }
 
 describe('Start', () => {
-  it('zeigt Version und Umgebung der API', async () => {
+  it('zeigt Version und Stand der API', async () => {
     const element = await erstelle(() =>
       Promise.resolve({
         name: 'Swiftwater Rescue',
         version: '0.1.0',
-        umgebung: 'Test',
+        kennung: 'k1',
+        apiStufe: 1,
+        stand: '0.1.0+3.abc1234 · Test',
         serverzeit: '',
         sprachen: ['de'],
       }),
@@ -45,7 +47,7 @@ describe('Start', () => {
 
     const info = element.querySelector('[data-test="systeminfo"]');
     expect(info?.textContent).toContain('0.1.0');
-    expect(info?.textContent).toContain('Test');
+    expect(info?.textContent).toContain('abc1234 · Test');
   });
 
   it('meldet, wenn die API nicht erreichbar ist', async () => {

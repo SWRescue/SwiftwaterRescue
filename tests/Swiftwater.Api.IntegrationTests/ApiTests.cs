@@ -36,6 +36,8 @@ public sealed class ApiTests(SwiftwaterApi api) : IClassFixture<SwiftwaterApi>
         Assert.Equal("Swiftwater Rescue", info.Name);
         Assert.Contains("de", info.Sprachen);
         Assert.DoesNotContain("+", info.Version, StringComparison.Ordinal);
+        Assert.False(string.IsNullOrEmpty(info.Kennung));
+        Assert.Null(info.Stand);
     }
 
     [Fact]

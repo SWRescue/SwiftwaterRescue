@@ -62,6 +62,13 @@ internal static class OrganisationEndpunkte
             .ProducesProblem(StatusCodes.Status404NotFound)
             .RequireAuthorization(rollenAendern);
 
+        gruppe.MapGet("/versionen", async (IHandler<VersionenAbfrage, IReadOnlyList<GeraeteversionDto>> handler, CancellationToken ct) =>
+                (await handler.Handle(new VersionenAbfrage(), ct)).AlsAntwort())
+            .WithName("VersionenAbfragen")
+            .WithSummary("Angemeldete Geräte der Personen mit der gemeldeten App-Version (VS-07).")
+            .Produces<IReadOnlyList<GeraeteversionDto>>()
+            .RequireAuthorization(Policies.Recht(Rechte.VersionenEinsehen));
+
         gruppe.MapGet("/mitglieder", async (IHandler<MitgliederAbfrage, IReadOnlyList<MitgliedDto>> handler, CancellationToken ct) =>
                 (await handler.Handle(new MitgliederAbfrage(), ct)).AlsAntwort())
             .WithName("MitgliederAbfragen")
