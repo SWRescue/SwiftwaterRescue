@@ -280,6 +280,12 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
                     n.Anonymisieren(k.PseudonymVon, k.Text);
                 }
 
+                // PO-09: Personen der Partner sind hier nicht bekannt und erhalten keinen Namen
+                foreach (var n in await dienst.Speicher.VerbundnachrichtenAsync(e.Id, ct))
+                {
+                    n.Anonymisieren(n.KontoId is { } id ? k.PseudonymVon(id) : null, n.KontoId is null ? "–" : k.Text(n.Name), k.Text(n.Text));
+                }
+
                 foreach (var s in await dienst.Speicher.LesestaendeAsync(e.Id, ct))
                 {
                     s.KontoErsetzen(k.PseudonymVon(s.KontoId));
@@ -303,6 +309,11 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
                 foreach (var n in await dienst.Speicher.NachrichtenAsync(e.Id, ct))
                 {
                     n.TextEntfernen(Anonymisierungsauftrag.Entfernt);
+                }
+
+                foreach (var n in await dienst.Speicher.VerbundnachrichtenAsync(e.Id, ct))
+                {
+                    n.Anonymisieren(n.KontoId, n.Name, Anonymisierungsauftrag.Entfernt);
                 }
 
                 foreach (var l in await dienst.Speicher.LogAsync(e.Id, ct))

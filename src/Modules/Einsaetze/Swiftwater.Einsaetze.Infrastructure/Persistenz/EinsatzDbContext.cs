@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Swiftwater.Einsaetze.Domain;
 using Swiftwater.Infrastructure.Datenbank;
@@ -47,6 +49,10 @@ public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options,
     public DbSet<Feedbackantwort> Feedbackantworten => Set<Feedbackantwort>();
 
     public DbSet<OeffentlicherLink> OeffentlicheLinks => Set<OeffentlicherLink>();
+
+    public DbSet<Verbund> Verbuende => Set<Verbund>();
+
+    public DbSet<Verbundnachricht> Verbundnachrichten => Set<Verbundnachricht>();
 
     /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
     protected override bool KonfigurationGehoertZu(Type konfiguration) =>
@@ -315,4 +321,55 @@ internal sealed class FeedbackantwortKonfiguration : IEntityTypeConfiguration<Fe
         builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(r => new { r.EinsatzId, r.KontoId });
     }
+}
+
+internal sealed class VerbundKonfiguration : IEntityTypeConfiguration<Verbund>
+{
+    public void Configure(EntityTypeBuilder<Verbund> builder)
+    {
+        builder.ToTable("Verbuende");
+        builder.HasKey(v => v.Id);
+        builder.Property(v => v.Id).ValueGeneratedNever();
+        builder.Property(v => v.GastgeberName).HasMaxLength(Verbund.NameMaxLaenge);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(v => v.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(v => v.EinsatzId).IsUnique();
+        builder.HasIndex(v => v.Schluessel);
+        builder.Ignore(v => v.Partner);
+        builder.Ignore(v => v.Beteiligte);
+        builder.Property<List<Verbundpartner>>("_partner")
+            .HasColumnName("Partner")
+            .HasConversion(v => JsonSerializer.Serialize(v, VerbundJson.Optionen), s => JsonSerializer.Deserialize<List<Verbundpartner>>(s, VerbundJson.Optionen) ?? new List<Verbundpartner>(), VerbundJson.Vergleich<List<Verbundpartner>>())
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .IsRequired();
+        builder.Property<List<string>>("_beteiligte")
+            .HasColumnName("Beteiligte")
+            .HasConversion(v => JsonSerializer.Serialize(v, VerbundJson.Optionen), s => JsonSerializer.Deserialize<List<string>>(s, VerbundJson.Optionen) ?? new List<string>(), VerbundJson.Vergleich<List<string>>())
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .IsRequired();
+    }
+}
+
+internal sealed class VerbundnachrichtKonfiguration : IEntityTypeConfiguration<Verbundnachricht>
+{
+    public void Configure(EntityTypeBuilder<Verbundnachricht> builder)
+    {
+        builder.ToTable("Verbundnachrichten");
+        builder.HasKey(n => n.Id);
+        builder.Property(n => n.Id).ValueGeneratedNever();
+        builder.Property(n => n.Organisation).HasMaxLength(Verbund.NameMaxLaenge);
+        builder.Property(n => n.Name).HasMaxLength(Verbund.NameMaxLaenge);
+        builder.Property(n => n.Text).HasMaxLength(Verbundnachricht.TextMaxLaenge);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(n => n.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(n => new { n.EinsatzId, n.Kennung }).IsUnique();
+        builder.HasIndex(n => n.KontoId);
+    }
+}
+
+internal static class VerbundJson
+{
+    public static readonly JsonSerializerOptions Optionen = new(JsonSerializerDefaults.Web);
+
+    public static ValueComparer<T> Vergleich<T>()
+        where T : class =>
+        new((a, b) => JsonSerializer.Serialize(a, Optionen) == JsonSerializer.Serialize(b, Optionen), v => JsonSerializer.Serialize(v, Optionen).GetHashCode(StringComparison.Ordinal), v => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(v, Optionen), Optionen)!);
 }

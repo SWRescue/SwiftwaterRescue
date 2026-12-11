@@ -841,6 +841,105 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Teilnahmen", "einsatz");
                 });
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Verbund", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("Beendet")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Gastgeber")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("GastgeberName")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid?>("GastgeberPartnerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("Schluessel")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("_beteiligte")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Beteiligte");
+
+                    b.Property<string>("_partner")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Partner");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId")
+                        .IsUnique();
+
+                    b.HasIndex("Schluessel");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Verbuende", "einsatz");
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Verbundnachricht", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("Kennung")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("KontoId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Organisation")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.Property<DateTimeOffset>("Zeit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KontoId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("EinsatzId", "Kennung")
+                        .IsUnique();
+
+                    b.ToTable("Verbundnachrichten", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Aufzeichnungsabschnitt", b =>
                 {
                     b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
@@ -958,6 +1057,24 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                 });
 
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Teilnahme", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Verbund", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Verbundnachricht", b =>
                 {
                     b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
                         .WithMany()

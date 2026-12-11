@@ -382,7 +382,10 @@
       "typ_ohne_planungen": "Questo tipo di intervento non consente pianificazioni.",
       "aufzeichnung_zustand": "La registrazione non è in questo stato.",
       "aufzeichnung_aktion": "Azione di registrazione sconosciuta.",
-      "keine_aufzeichnung": "Per questo intervento non esiste alcuna registrazione."
+      "keine_aufzeichnung": "Per questo intervento non esiste alcuna registrazione.",
+      "partner_ungueltig": "Almeno un’organizzazione partner scelta non è valida.",
+      "verbund_mitglied": "Solo l’organizzazione che ha avviato l’intervento congiunto può allertare altri partner.",
+      "verbund_fehlt": "Questo intervento non è un intervento congiunto."
     },
     "externe": {
       "angaben_ungueltig": "I dati del soccorritore esterno non sono validi.",
@@ -813,7 +816,11 @@
       "typ": "Un tipo d’intervento assegnato è sconosciuto.",
       "wiederholt": "Questa richiesta è già stata ricevuta.",
       "zeit": "L’ora dei due server differisce troppo.",
-      "zeitueberschreitung": "Il partner non ha risposto in tempo."
+      "zeitueberschreitung": "Il partner non ha risposto in tempo.",
+      "typ_fehlt": "Il partner non ha associato questo tipo di intervento a uno dei propri.",
+      "gruppe_verboten": "Almeno un gruppo non è autorizzato per questa organizzazione.",
+      "verbund_fremd": "L’intervento congiunto appartiene a un’altra organizzazione.",
+      "anfrage_ungueltig": "La richiesta del partner non è valida."
     }
   },
   "recht": {
@@ -1449,7 +1456,10 @@
     "nachricht": "Messaggio a {{ an }}: «{{ text }}»",
     "oeffentlich_ein": "ha attivato la vista pubblica",
     "oeffentlich_aus": "ha disattivato la vista pubblica",
-    "oeffentlich_geaendert": "ha modificato la vista pubblica"
+    "oeffentlich_geaendert": "ha modificato la vista pubblica",
+    "partner": "ha allertato organizzazioni partner: {{ partner }}",
+    "jmsg": "{{ name }} ({{ organisation }}) nel canale comune: {{ text }}",
+    "partner_ende": "{{ organisation }} ha terminato l’intervento congiunto"
   },
   "lage": {
     "menue": "Menu",
@@ -3039,6 +3049,18 @@
     "typ_eigen": "Tipo proprio",
     "typ_keiner": "– non assegnato –",
     "gespeichert": "Accordo salvato.",
-    "entfernt": "Accordo rimosso."
+    "entfernt": "Accordo rimosso.",
+    "aufgebot_partner": "Allerta anche organizzazioni partner",
+    "keine_gruppen": "Nessun gruppo è autorizzato per questo tipo di intervento.",
+    "mitglieder": "{{ n }} membri",
+    "aufgebot_hinweis": "I gruppi scelti vengono allertati presso il partner. Il partner gestisce il proprio intervento.",
+    "gemeinsam_titel": "Intervento congiunto",
+    "gemeinsam_gastgeber": "Questa organizzazione ha allertato organizzazioni partner.",
+    "gemeinsam_mitglied": "Questa organizzazione è stata allertata da un’organizzazione partner.",
+    "gemeinsam_beendet": "Intervento congiunto terminato",
+    "gastgeber": "ha allertato",
+    "org_beendet": "terminato",
+    "kanal": "Canale comune",
+    "kanal_nachricht": "Messaggio a tutte le organizzazioni"
   }
 }

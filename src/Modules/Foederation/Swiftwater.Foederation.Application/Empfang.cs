@@ -106,7 +106,7 @@ public sealed class FoederationEmpfang(
             return Fehler.NichtGefunden("foederation.route", "Diese Route gibt es nicht.");
         }
 
-        return await ziel.VerarbeitenAsync(new Partneranfrage(p.Id, p.Name, daten), ct);
+        return await ziel.VerarbeitenAsync(new Partneranfrage(p.Id, p.Name, daten, new PartnerFreigabe(p.AlleGruppen, p.Gruppen, p.Typen.ToDictionary(t => t.PartnerTyp, t => t.EigenerTyp))), ct);
     }
 }
 

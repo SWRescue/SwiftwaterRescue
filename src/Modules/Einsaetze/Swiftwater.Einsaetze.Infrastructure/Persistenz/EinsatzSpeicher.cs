@@ -185,5 +185,21 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
 
     public void Hinzufuegen(Spurpunkt punkt) => db.Spurpunkte.Add(punkt);
 
+    public Task<Verbund?> VerbundAsync(Guid einsatzId, CancellationToken ct) =>
+        db.Verbuende.FirstOrDefaultAsync(v => v.EinsatzId == einsatzId, ct);
+
+    public Task<Verbund?> VerbundNachSchluesselAsync(Guid schluessel, CancellationToken ct) =>
+        db.Verbuende.FirstOrDefaultAsync(v => v.Schluessel == schluessel, ct);
+
+    public async Task<IReadOnlyList<Verbund>> VerbuendeAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct) =>
+        await db.Verbuende.Where(v => einsatzIds.Contains(v.EinsatzId)).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Verbundnachricht>> VerbundnachrichtenAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Verbundnachrichten.Where(n => n.EinsatzId == einsatzId).OrderBy(n => n.Zeit).ToListAsync(ct);
+
+    public void Hinzufuegen(Verbund verbund) => db.Verbuende.Add(verbund);
+
+    public void Hinzufuegen(Verbundnachricht nachricht) => db.Verbundnachrichten.Add(nachricht);
+
     public Task SpeichernAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
 }

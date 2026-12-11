@@ -9,7 +9,54 @@ namespace Swiftwater.Einsaetze.Contracts;
 /// <param name="Alle">Alle aufbietbaren Personen.</param>
 /// <param name="BezugId">Beendeter Einsatz, auf den sich ein Folgeeinsatz bezieht (EI-28).</param>
 /// <param name="Aufzeichnen">Aufzeichnung starten (AR-01); leer = Vorauswahl des Einsatztyps.</param>
-public sealed record EinsatzStartenAnfrage(Guid EinsatztypId, string Meldung, DateTimeOffset? Alarmzeit, IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle, Guid? BezugId, bool? Aufzeichnen = null);
+/// <param name="Partner">Einsatzgruppen von Partnerorganisationen (PO-04); nur wer alle aufbieten darf.</param>
+public sealed record EinsatzStartenAnfrage(Guid EinsatztypId, string Meldung, DateTimeOffset? Alarmzeit, IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle, Guid? BezugId, bool? Aufzeichnen = null, IReadOnlyList<PartnerAuswahl>? Partner = null);
+
+/// <summary>Aufgebotene Einsatzgruppen einer Partnerorganisation (PO-04).</summary>
+/// <param name="PartnerId">Vereinbarung mit dem Partner.</param>
+/// <param name="Gruppen">Einsatzgruppen beim Partner.</param>
+public sealed record PartnerAuswahl(Guid PartnerId, IReadOnlyList<Guid> Gruppen);
+
+/// <summary>Was man bei einer Partnerorganisation aufbieten kann (PO-03, PO-04).</summary>
+/// <param name="PartnerId">Vereinbarung.</param>
+/// <param name="Name">Name des Partners.</param>
+/// <param name="Gruppen">Freigegebene Einsatzgruppen; leer, wenn der Typ dort nichts auslöst.</param>
+/// <param name="Fehler">Fehlercode, wenn der Partner nicht antwortet oder den Typ nicht zugeordnet hat.</param>
+public sealed record PartnerAufgebotDto(Guid PartnerId, string Name, IReadOnlyList<PartnerGruppeDto> Gruppen, string? Fehler);
+
+/// <summary>Einsatzgruppe beim Partner.</summary>
+/// <param name="Id">Kennung beim Partner.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Mitglieder">Aktive Mitglieder.</param>
+public sealed record PartnerGruppeDto(Guid Id, string Name, int Mitglieder);
+
+/// <summary>Gemeinsamer Einsatz mit Partnerorganisationen (PO-05, PO-09).</summary>
+/// <param name="Gastgeber">Diese Organisation hat ihn ausgelöst.</param>
+/// <param name="Organisationen">Beteiligte Organisationen ohne die eigene.</param>
+/// <param name="Nachrichten">Gemeinsamer Kanal, neuste zuletzt (nur mit Funktion «Nachrichten»).</param>
+/// <param name="DarfSchreiben">Darf im gemeinsamen Kanal schreiben.</param>
+/// <param name="Beendet">Gemeinsamer Einsatz beendet.</param>
+public sealed record GemeinsamDto(bool Gastgeber, IReadOnlyList<GemeinsamOrganisationDto> Organisationen, IReadOnlyList<GemeinsamNachrichtDto> Nachrichten, bool DarfSchreiben, DateTimeOffset? Beendet);
+
+/// <summary>Beteiligte Organisation.</summary>
+/// <param name="Name">Name.</param>
+/// <param name="Gastgeber">Hat den gemeinsamen Einsatz ausgelöst.</param>
+/// <param name="Fehler">Fehlercode der letzten Anfrage (nur beim Gastgeber bekannt).</param>
+/// <param name="Beendet">Hat ihren Einsatz beendet.</param>
+public sealed record GemeinsamOrganisationDto(string Name, bool Gastgeber, string? Fehler, bool Beendet);
+
+/// <summary>Nachricht im gemeinsamen Kanal.</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Organisation">Organisation der sendenden Person.</param>
+/// <param name="Name">Sendende Person.</param>
+/// <param name="Text">Text.</param>
+/// <param name="Zeit">Zeitpunkt.</param>
+/// <param name="Eigene">Selbst gesendet.</param>
+public sealed record GemeinsamNachrichtDto(Guid Id, string Organisation, string Name, string Text, DateTimeOffset Zeit, bool Eigene);
+
+/// <summary>Nachricht in den gemeinsamen Kanal (PO-09).</summary>
+/// <param name="Text">Text.</param>
+public sealed record GemeinsamNachrichtAnfrage(string Text);
 
 /// <summary>Einsatzgruppe im Startformular.</summary>
 /// <param name="Id">Kennung.</param>
@@ -202,6 +249,7 @@ public sealed record RolleImEinsatzDto(Guid Id, string Name, string Farbe, bool 
 /// <param name="Externe">Externe.</param>
 /// <param name="Rettlinge">Rettlinge.</param>
 /// <param name="Nachrichten">Nachrichten, neuste zuletzt.</param>
+/// <param name="Gemeinsam">Gemeinsamer Einsatz mit Partnerorganisationen oder null.</param>
 public sealed record EinsatzLageDto(
     EinsatzDto Einsatz,
     IReadOnlyList<string> Funktionen,
@@ -211,7 +259,8 @@ public sealed record EinsatzLageDto(
     IReadOnlyList<EinsatzkraftDto> Einsatzkraefte,
     IReadOnlyList<ExterneDto> Externe,
     IReadOnlyList<RettlingDto> Rettlinge,
-    IReadOnlyList<NachrichtDto> Nachrichten);
+    IReadOnlyList<NachrichtDto> Nachrichten,
+    GemeinsamDto? Gemeinsam = null);
 
 /// <summary>Annehmen mit einer Einrückoption (EI-04); bei Teilnahme an einem anderen Einsatz nur mit <paramref name="Wechseln"/> (EI-36).</summary>
 /// <param name="EinrueckoptionId">Einrückoption.</param>
@@ -226,7 +275,8 @@ public sealed record SpezialrolleAnfrage(Guid? SpezialrolleId);
 /// <param name="Gruppen">Gruppen.</param>
 /// <param name="Personen">Personen.</param>
 /// <param name="Alle">Alle aufbietbaren Personen.</param>
-public sealed record NachbietenAnfrage(IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle);
+/// <param name="Partner">Einsatzgruppen von Partnerorganisationen (PO-04).</param>
+public sealed record NachbietenAnfrage(IReadOnlyList<Guid>? Gruppen, IReadOnlyList<Guid>? Personen, bool Alle, IReadOnlyList<PartnerAuswahl>? Partner = null);
 
 /// <summary>Beitritt für alle erlauben (EI-17).</summary>
 /// <param name="Erlaubt">Erlaubt.</param>

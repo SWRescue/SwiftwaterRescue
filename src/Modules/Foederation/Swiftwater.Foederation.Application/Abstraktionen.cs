@@ -2,6 +2,7 @@ using System.Text.Json.Nodes;
 using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Foederation.Contracts;
 using Swiftwater.Foederation.Domain;
+using Swiftwater.Plattform.Contracts;
 using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Foederation.Application;
@@ -70,8 +71,10 @@ public static class FoederationApplication
 }
 
 /// <summary>Partner für andere Module.</summary>
-internal sealed class Partnerverzeichnis(IFoederationSpeicher speicher, IPartnerKanal kanal) : IPartnerverzeichnis
+internal sealed class Partnerverzeichnis(IFoederationSpeicher speicher, IPartnerKanal kanal, IMandantKatalog katalog, IMandantKontext mandant) : IPartnerverzeichnis
 {
+    public async Task<string> EigenerNameAsync(CancellationToken ct) => (await katalog.NachIdAsync(mandant.MandantId, ct))?.Name ?? string.Empty;
+
     public async Task<IReadOnlyList<PartnerKurz>> PartnerAsync(CancellationToken ct) =>
         (await speicher.PartnerAsync(ct)).Select(p => new PartnerKurz(p.Id, p.Name, p.Bereit)).ToList();
 

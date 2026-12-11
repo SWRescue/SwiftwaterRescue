@@ -37,6 +37,12 @@ internal static class EinsaetzeEndpunkte
             .Produces<AufgebotOptionenDto>()
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        g.MapGet("/einsatztypen/{id:guid}/aufgebot/partner", async (Guid id, HttpContext http, IHandler<PartnerAufgebotAbfrage, IReadOnlyList<PartnerAufgebotDto>> h, CancellationToken ct) =>
+                (await h.Handle(new PartnerAufgebotAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("PartnerAufgebotAbfragen")
+            .WithSummary("Freigegebene Einsatzgruppen der Partnerorganisationen für den Typ; leer ohne Recht, alle aufzubieten (PO-03, PO-04).")
+            .Produces<IReadOnlyList<PartnerAufgebotDto>>();
+
         g.MapPost("/einsaetze", async (EinsatzStartenAnfrage daten, HttpContext http, IHandler<EinsatzStartenBefehl, EinsatzKurzDto> h, CancellationToken ct) =>
                 (await h.Handle(new EinsatzStartenBefehl(Akteur(http), daten), ct)).AlsAntwort())
             .WithName("EinsatzStarten")
@@ -127,6 +133,9 @@ internal static class EinsaetzeEndpunkte
         Befehl<NachrichtAnfrage, NachrichtSendenBefehl, NachrichtDto>(g, "/einsaetze/{id:guid}/nachrichten", "NachrichtSenden",
             "Nachricht an Teilnehmende; alle sehen sie, benachrichtigt werden die Empfänger (NA-01).",
             (a, id, d) => new NachrichtSendenBefehl(a, id, d));
+        Befehl<GemeinsamNachrichtAnfrage, GemeinsamSchreibenBefehl, GemeinsamNachrichtDto>(g, "/einsaetze/{id:guid}/gemeinsam/nachrichten", "GemeinsamSchreiben",
+            "Nachricht in den gemeinsamen Kanal mit den Partnerorganisationen, ohne Benachrichtigung (PO-09).",
+            (a, id, d) => new GemeinsamSchreibenBefehl(a, id, d));
         Befehl<GelesenAnfrage, GelesenBefehl, Erledigt>(g, "/einsaetze/{id:guid}/gelesen", "NachrichtenGelesen",
             "Nachrichten bis zu diesem Zeitpunkt als gelesen markieren (NA-03).",
             (a, id, d) => new GelesenBefehl(a, id, d.Bis));

@@ -382,7 +382,10 @@
       "typ_ohne_planungen": "Ce type d’intervention n’autorise pas les planifications.",
       "aufzeichnung_zustand": "L'enregistrement n'est pas dans cet état.",
       "aufzeichnung_aktion": "Action d'enregistrement inconnue.",
-      "keine_aufzeichnung": "Il n'existe aucun enregistrement pour cette intervention."
+      "keine_aufzeichnung": "Il n'existe aucun enregistrement pour cette intervention.",
+      "partner_ungueltig": "Au moins une organisation partenaire choisie n’est pas valable.",
+      "verbund_mitglied": "Seule l’organisation qui a déclenché l’intervention commune peut alerter d’autres partenaires.",
+      "verbund_fehlt": "Cette intervention n’est pas une intervention commune."
     },
     "externe": {
       "angaben_ungueltig": "Les indications sur l'intervenant·e externe sont invalides.",
@@ -813,7 +816,11 @@
       "typ": "Un type d’intervention attribué est inconnu.",
       "wiederholt": "Cette requête a déjà été reçue.",
       "zeit": "L’heure des deux serveurs diffère trop.",
-      "zeitueberschreitung": "Le partenaire n’a pas répondu à temps."
+      "zeitueberschreitung": "Le partenaire n’a pas répondu à temps.",
+      "typ_fehlt": "Le partenaire n’a pas associé ce type d’intervention à l’un des siens.",
+      "gruppe_verboten": "Au moins un groupe n’est pas autorisé pour cette organisation.",
+      "verbund_fremd": "L’intervention commune appartient à une autre organisation.",
+      "anfrage_ungueltig": "La requête du partenaire n’est pas valable."
     }
   },
   "recht": {
@@ -1449,7 +1456,10 @@
     "nachricht": "Message à {{ an }} : « {{ text }} »",
     "oeffentlich_ein": "a activé la vue publique",
     "oeffentlich_aus": "a désactivé la vue publique",
-    "oeffentlich_geaendert": "a modifié la vue publique"
+    "oeffentlich_geaendert": "a modifié la vue publique",
+    "partner": "a alerté des organisations partenaires : {{ partner }}",
+    "jmsg": "{{ name }} ({{ organisation }}) dans le canal commun : {{ text }}",
+    "partner_ende": "{{ organisation }} a terminé l’intervention commune"
   },
   "lage": {
     "menue": "Menu",
@@ -3039,6 +3049,18 @@
     "typ_eigen": "Type propre",
     "typ_keiner": "– non attribué –",
     "gespeichert": "Accord enregistré.",
-    "entfernt": "Accord supprimé."
+    "entfernt": "Accord supprimé.",
+    "aufgebot_partner": "Alerter aussi des organisations partenaires",
+    "keine_gruppen": "Aucun groupe n’est autorisé pour ce type d’intervention.",
+    "mitglieder": "{{ n }} membres",
+    "aufgebot_hinweis": "Les groupes choisis sont alertés chez le partenaire. Le partenaire conduit sa propre intervention.",
+    "gemeinsam_titel": "Intervention commune",
+    "gemeinsam_gastgeber": "Cette organisation a alerté des organisations partenaires.",
+    "gemeinsam_mitglied": "Cette organisation a été alertée par une organisation partenaire.",
+    "gemeinsam_beendet": "Intervention commune terminée",
+    "gastgeber": "a alerté",
+    "org_beendet": "terminée",
+    "kanal": "Canal commun",
+    "kanal_nachricht": "Message à toutes les organisations"
   }
 }

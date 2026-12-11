@@ -8,8 +8,10 @@ namespace Swiftwater.Einsaetze.Application;
 /// <summary>Einsatz starten und alarmieren (EI-01, EI-02, EI-14, EI-27, EI-28).</summary>
 public sealed record EinsatzStartenBefehl(Guid Akteur, EinsatzStartenAnfrage Daten);
 
-public sealed class EinsatzStartenHandler(EinsatzDienst dienst) : IHandler<EinsatzStartenBefehl, EinsatzKurzDto>
+public sealed class EinsatzStartenHandler(EinsatzDienst dienst, Verbunddienst? verbund = null) : IHandler<EinsatzStartenBefehl, EinsatzKurzDto>
 {
+    internal static readonly Result KeinePartner = Fehler.Validierung("einsatz.partner_ungueltig", "Partnerorganisationen sind nicht verfügbar.");
+
     public async Task<Result<EinsatzKurzDto>> Handle(EinsatzStartenBefehl anfrage, CancellationToken ct)
     {
         var d = anfrage.Daten;
@@ -33,7 +35,18 @@ public sealed class EinsatzStartenHandler(EinsatzDienst dienst) : IHandler<Einsa
             return pruefung.Fehler;
         }
 
-        if (!hatGruppen || (d.Gruppen is null or { Count: 0 } && d.Personen is null or { Count: 0 }))
+        var partner = d.Partner is { Count: > 0 } ? d.Partner : null;
+        if (partner is not null)
+        {
+            var p = verbund is null ? KeinePartner : await verbund.PruefenAsync(anfrage.Akteur, partner, ct);
+            if (!p.IstErfolg)
+            {
+                return p.Fehler;
+            }
+        }
+
+        // PO-04: Nur Gruppen von Partnern gewählt, dann wird in der eigenen Organisation niemand alarmiert
+        if (partner is null && (!hatGruppen || (d.Gruppen is null or { Count: 0 } && d.Personen is null or { Count: 0 })))
         {
             // Ohne Einsatzgruppen bzw. ohne Auswahl werden alle alarmiert (EI-14); die Auswahl ohne Recht ist oben abgelehnt.
             if (hatGruppen && !(await dienst.AufgebotsrechtAsync(anfrage.Akteur, ct)).Alle)
@@ -73,6 +86,11 @@ public sealed class EinsatzStartenHandler(EinsatzDienst dienst) : IHandler<Einsa
         await dienst.Speicher.SpeichernAsync(ct);
 
         await AlarmierenAsync(dienst, einsatz, typ, null, anfrage.Akteur, ct);
+        if (partner is not null)
+        {
+            await verbund!.AufbietenAsync(einsatz, anfrage.Akteur, partner, ct);
+        }
+
         await dienst.Meldungen.GeaendertAsync(einsatz.Id, ct);
         return new EinsatzKurzDto(einsatz.Id, einsatz.EinsatztypId, einsatz.Typname, einsatz.Typfarbe, einsatz.Kategorie, einsatz.Meldung, einsatz.Alarmzeit, null, false, true, 0);
     }
@@ -325,7 +343,7 @@ public sealed class EinsatzkraftEntfernenHandler(EinsatzDienst dienst, IEnumerab
 /// <summary>Nachbieten (EI-18); alarmiert nur die neu Aufgebotenen.</summary>
 public sealed record NachbietenBefehl(Guid Akteur, Guid EinsatzId, NachbietenAnfrage Daten);
 
-public sealed class NachbietenHandler(EinsatzDienst dienst) : IHandler<NachbietenBefehl, Erledigt>
+public sealed class NachbietenHandler(EinsatzDienst dienst, Verbunddienst? verbund = null) : IHandler<NachbietenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(NachbietenBefehl anfrage, CancellationToken ct)
     {
@@ -348,14 +366,34 @@ public sealed class NachbietenHandler(EinsatzDienst dienst) : IHandler<Nachbiete
             return pruefung.Fehler;
         }
 
+        var partner = d.Partner is { Count: > 0 } ? d.Partner : null;
+        if (partner is not null)
+        {
+            var p = verbund is null ? EinsatzStartenHandler.KeinePartner : await verbund.PruefenAsync(anfrage.Akteur, partner, ct);
+            if (!p.IstErfolg)
+            {
+                return p.Fehler;
+            }
+        }
+
         var neu = k.Einsatz.Nachbieten(d.Gruppen ?? [], d.Personen ?? [], d.Alle);
         if (!neu.IstErfolg)
         {
             return neu.Fehler;
         }
 
+        if (partner is not null)
+        {
+            var r = await verbund!.AufbietenAsync(k.Einsatz, anfrage.Akteur, partner, ct);
+            if (!r.IstErfolg)
+            {
+                return r.Fehler;
+            }
+        }
+
         if (neu.Wert.Leer)
         {
+            await dienst.Meldungen.GeaendertAsync(k.Einsatz.Id, ct);
             return Erledigt.Wert;
         }
 
@@ -422,7 +460,7 @@ public sealed class BeitrittHandler(EinsatzDienst dienst) : IHandler<BeitrittBef
 /// <summary>Einsatz beenden (EI-11); alle treten aus, die Teilnehmenden erhalten eine Meldung (EI-26).</summary>
 public sealed record BeendenBefehl(Guid Akteur, Guid EinsatzId);
 
-public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet) : IHandler<BeendenBefehl, Erledigt>
+public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet, Verbunddienst? verbund = null) : IHandler<BeendenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(BeendenBefehl anfrage, CancellationToken ct)
     {
@@ -467,6 +505,12 @@ public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeB
 
         // LO-18: Einsatzfeedback automatisch anfordern, wenn für den Typ eingestellt
         await Feedbackhilfe.AutomatischAsync(dienst, k.Einsatz, ct);
+        if (verbund is not null)
+        {
+            // PO-09: Das Ende der auslösenden Organisation beendet die verknüpften Einsätze
+            await verbund.BeendetAsync(k.Einsatz.Id, ct);
+        }
+
         await dienst.Meldungen.GeaendertAsync(k.Einsatz.Id, ct);
         return Erledigt.Wert;
     }
