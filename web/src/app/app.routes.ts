@@ -207,6 +207,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'assistent',
+        loadComponent: () =>
+          import('./features/assistent/assistent-verwaltung').then((m) => m.AssistentVerwaltung),
+      },
+      {
         path: 'datenschutz',
         loadComponent: () =>
           import('./features/datenschutz/datenschutz-verwaltung').then(

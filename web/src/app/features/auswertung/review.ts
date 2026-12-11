@@ -1,3 +1,4 @@
+import { AssistentFenster } from '../assistent/assistent-fenster';
 import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -75,6 +76,7 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
     Meldung,
     FeedbackFelder,
     ReviewFeedback,
+    AssistentFenster,
   ],
   template: `
     <section *transloco="let t">
@@ -132,6 +134,17 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
             t(m.text)
           }}</sw-meldung>
         }
+
+        @if (bearbeitbar()) {
+          <sw-assistent
+            funktion="aar"
+            [einsatzId]="id()"
+            [uebernehmbar]="true"
+            [mitFragen]="false"
+            (uebernommen)="entwuerfe($event)"
+          />
+        }
+        <sw-assistent funktion="log" [einsatzId]="id()" [meine]="meine()" />
 
         <div class="arbeitsplatz" [class.mit-seite]="!meine()">
           <div class="haupt-spalte">
@@ -646,6 +659,19 @@ export class Review {
 
   protected setzen(f: ReviewfeldDto, wert: unknown): void {
     this.werte.update((w) => ({ ...w, [f.id ?? '']: String(wert ?? '') }));
+  }
+
+  /** Entwürfe des AI-Assistenten nur in leere Felder übernehmen (AI-03); gespeichert wird erst mit «Speichern». */
+  protected entwuerfe(felder: Record<string, string>): void {
+    this.werte.update((w) => {
+      const neu = { ...w };
+      for (const [id, text] of Object.entries(felder)) {
+        if (!neu[id]?.trim()) {
+          neu[id] = text;
+        }
+      }
+      return neu;
+    });
   }
 
   protected marke(f: ReviewfeldDto, b: ReviewbildDto): void {
