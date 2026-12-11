@@ -20,7 +20,11 @@ public sealed record PlanungDaten(
     bool AnmeldungFuerAlle,
     IReadOnlyList<Guid> AnmeldungGruppen,
     DateTimeOffset? Anmeldeschluss,
-    bool AngemeldeteAufbieten);
+    bool AngemeldeteAufbieten,
+    IReadOnlyList<PlanungPartner>? Partner = null);
+
+/// <summary>Gemeinsame Übung (PO-10): aufgebotene Gruppen und Übungsleitung einer Partnerorganisation (Kennungen beim Partner).</summary>
+public sealed record PlanungPartner(Guid PartnerId, IReadOnlyList<Guid> Gruppen, IReadOnlyList<Guid> Leitung);
 
 /// <summary>
 /// Vorbereitete Übung bzw. geplanter Einsatz (UE-01, UE-07 bis UE-09, EI-33): Titel, Aufgebotsmeldung, Übungsleitung,
@@ -33,11 +37,13 @@ public sealed class Planung : Entity<Guid>, IMandantGebunden
     public const int OrtMax = 200;
     public const int AngabenMax = 2000;
     public const int LeitungMax = 20;
+    public const int PartnerMax = 20;
 
     private readonly List<Guid> _uebungsleitung = [];
     private readonly List<Guid> _gruppen = [];
     private readonly List<Guid> _personen = [];
     private readonly List<Guid> _anmeldungGruppen = [];
+    private List<PlanungPartner> _partner = [];
 
     private Planung(Guid id)
         : base(id)
@@ -85,6 +91,9 @@ public sealed class Planung : Entity<Guid>, IMandantGebunden
     public bool AnmeldungFuerAlle { get; private set; } = true;
 
     public IReadOnlyList<Guid> AnmeldungGruppen => _anmeldungGruppen;
+
+    /// <summary>Partnerorganisationen der gemeinsamen Übung (PO-10).</summary>
+    public IReadOnlyList<PlanungPartner> Partner => _partner;
 
     /// <summary>Leer = bis zum Start.</summary>
     public DateTimeOffset? Anmeldeschluss { get; private set; }
@@ -140,6 +149,7 @@ public sealed class Planung : Entity<Guid>, IMandantGebunden
         kopie._gruppen.AddRange(_gruppen);
         kopie._personen.AddRange(_personen);
         kopie._anmeldungGruppen.AddRange(_anmeldungGruppen);
+        kopie._partner = [.. _partner];
         return kopie;
     }
 
@@ -222,7 +232,16 @@ public sealed class Planung : Entity<Guid>, IMandantGebunden
             return Fehler.Validierung("planungen.leitung", $"Übungsleitung: 1 bis {LeitungMax} Personen.");
         }
 
-        if (!d.Alle && d.Gruppen.Count == 0 && d.Personen.Count == 0 && !(d.AnmeldungAn && d.AngemeldeteAufbieten))
+        var partner = (d.Partner ?? [])
+            .Select(p => new PlanungPartner(p.PartnerId, [.. p.Gruppen.Distinct()], [.. p.Leitung.Distinct()]))
+            .Where(p => p.Gruppen.Count > 0 || p.Leitung.Count > 0)
+            .ToList();
+        if (partner.Count > PartnerMax || partner.Select(p => p.PartnerId).Distinct().Count() != partner.Count || partner.Any(p => p.Leitung.Count > LeitungMax || p.Gruppen.Count > 200))
+        {
+            return Fehler.Validierung("planungen.partner", "Ungültige Auswahl der Partnerorganisationen.");
+        }
+
+        if (!d.Alle && d.Gruppen.Count == 0 && d.Personen.Count == 0 && !(d.AnmeldungAn && d.AngemeldeteAufbieten) && !partner.Any(p => p.Gruppen.Count > 0))
         {
             return Fehler.Validierung("planungen.aufgebot", "Bitte Einsatzgruppen, Personen oder alle aufbieten.");
         }
@@ -279,6 +298,7 @@ public sealed class Planung : Entity<Guid>, IMandantGebunden
         Ersetzen(_gruppen, d.Alle ? [] : d.Gruppen.Distinct());
         Ersetzen(_personen, d.Personen.Distinct().Where(p => !leitung.Contains(p)));
         Ersetzen(_anmeldungGruppen, d.AnmeldungFuerAlle ? [] : d.AnmeldungGruppen.Distinct());
+        _partner = partner;
         return Result.Erfolg();
     }
 

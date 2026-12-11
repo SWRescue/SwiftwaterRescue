@@ -17,7 +17,9 @@ import { planungLoeschen } from '../../core/api/generiert/fn/planungen/planung-l
 import { planungZuruecksetzen } from '../../core/api/generiert/fn/planungen/planung-zuruecksetzen';
 import { planungenAbfragen } from '../../core/api/generiert/fn/planungen/planungen-abfragen';
 import { planungsauswahlAbfragen } from '../../core/api/generiert/fn/planungen/planungsauswahl-abfragen';
+import { planungPartnerAbfragen } from '../../core/api/generiert/fn/planungen/planung-partner-abfragen';
 import { PlanungAnfrage } from '../../core/api/generiert/models/planung-anfrage';
+import { PlanungPartnerDto } from '../../core/api/generiert/models/planung-partner-dto';
 import { PlanungDto } from '../../core/api/generiert/models/planung-dto';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Aktion, leer } from '../../shared/aktion/aktion';
@@ -49,6 +51,36 @@ export interface PlanungsEntwurf {
   anmeldungGruppen: string[];
   anmeldeschluss: string;
   angemeldeteAufbieten: boolean;
+  /** Gemeinsame Übung: Gruppen und Übungsleitung der Partner (PO-10). */
+  partner: PlanungPartnerDto[];
+}
+
+/** Gruppe bzw. Person der Übungsleitung eines Partners umschalten; leere Einträge fallen weg (PO-10). */
+export function partnerUmschalten(
+  liste: PlanungPartnerDto[],
+  partnerId: string,
+  art: 'gruppen' | 'leitung',
+  id: string,
+): PlanungPartnerDto[] {
+  const alt = liste.find((p) => p.partnerId === partnerId) ?? {
+    partnerId,
+    gruppen: [],
+    leitung: [],
+  };
+  const neu = { ...alt, [art]: umschalten(alt[art], id) };
+  return [...liste.filter((p) => p.partnerId !== partnerId), neu].filter(
+    (p) => p.gruppen.length > 0 || p.leitung.length > 0,
+  );
+}
+
+/** Ist die Gruppe bzw. Person beim Partner gewählt? */
+export function partnerGewaehlt(
+  liste: PlanungPartnerDto[],
+  partnerId: string,
+  art: 'gruppen' | 'leitung',
+  id: string,
+): boolean {
+  return liste.find((p) => p.partnerId === partnerId)?.[art].includes(id) ?? false;
 }
 
 /** Leerer Entwurf mit dem ersten wählbaren Einsatztyp. */
@@ -72,6 +104,7 @@ export function neuerEntwurf(typId: string): PlanungsEntwurf {
     anmeldungGruppen: [],
     anmeldeschluss: '',
     angemeldeteAufbieten: false,
+    partner: [],
   };
 }
 
@@ -97,6 +130,11 @@ export function entwurfAus(p: PlanungDto): PlanungsEntwurf {
     anmeldungGruppen: [...(d.anmeldungGruppen ?? [])],
     anmeldeschluss: lokal(d.anmeldeschluss),
     angemeldeteAufbieten: d.angemeldeteAufbieten,
+    partner: (d.partner ?? []).map((x) => ({
+      ...x,
+      gruppen: [...x.gruppen],
+      leitung: [...x.leitung],
+    })),
   };
 }
 
@@ -121,6 +159,7 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
     anmeldungGruppen: an && !f.anmeldungFuerAlle ? f.anmeldungGruppen : [],
     anmeldeschluss: an ? iso(f.anmeldeschluss) : null,
     angemeldeteAufbieten: an && f.angemeldeteAufbieten,
+    partner: f.partner,
   };
 }
 
@@ -276,7 +315,11 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
             </label>
             <label class="feld">
               {{ t('planungen.typ') }}
-              <select name="typ" [(ngModel)]="f.einsatztypId">
+              <select
+                name="typ"
+                [(ngModel)]="f.einsatztypId"
+                (ngModelChange)="partnerTyp.set($event)"
+              >
                 @for (typ of auswahl.value()?.typen ?? []; track typ.id) {
                   <option [value]="typ.id" translate="no">{{ typ.name }}</option>
                 }
@@ -338,6 +381,65 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
                 </div>
               </details>
             </fieldset>
+
+            @if (partnerOptionen.value(); as po) {
+              @if (po.length) {
+                <fieldset data-test="planung-partner">
+                  <legend>{{ t('planungen.partner') }}</legend>
+                  <p class="hinweis">{{ t('planungen.partner_hinweis') }}</p>
+                  @for (o of po; track o.partnerId) {
+                    <div>
+                      <b translate="no">{{ o.name }}</b>
+                      @if (o.fehler; as fe) {
+                        <small class="hinweis">{{ t('fehler.' + fe) }}</small>
+                      } @else {
+                        <div class="wahl">
+                          @for (g of o.gruppen; track g.id) {
+                            <label>
+                              <input
+                                type="checkbox"
+                                [checked]="gewaehlt(f.partner, o.partnerId, 'gruppen', g.id)"
+                                (change)="
+                                  f.partner = partnerUmschalten(
+                                    f.partner,
+                                    o.partnerId,
+                                    'gruppen',
+                                    g.id
+                                  )
+                                "
+                              />
+                              <span translate="no">{{ g.name }}</span>
+                            </label>
+                          }
+                        </div>
+                        <details>
+                          <summary>{{ t('planungen.partner_leitung') }}</summary>
+                          <div class="wahl">
+                            @for (p of o.personen ?? []; track p.id) {
+                              <label>
+                                <input
+                                  type="checkbox"
+                                  [checked]="gewaehlt(f.partner, o.partnerId, 'leitung', p.id)"
+                                  (change)="
+                                    f.partner = partnerUmschalten(
+                                      f.partner,
+                                      o.partnerId,
+                                      'leitung',
+                                      p.id
+                                    )
+                                  "
+                                />
+                                <span translate="no">{{ p.name }}</span>
+                              </label>
+                            }
+                          </div>
+                        </details>
+                      }
+                    </div>
+                  }
+                </fieldset>
+              }
+            }
 
             <fieldset>
               <legend>{{ t('planungen.uebungsplan') }}</legend>
@@ -460,6 +562,19 @@ export class PlanungenVerwaltung {
     loader: ({ params: mandant }) => this.api.invoke(planungsauswahlAbfragen, { mandant }),
   });
 
+  /** Typ, für den die Auswahl bei den Partnern geladen ist (PO-10). */
+  protected readonly partnerTyp = signal<string | null>(null);
+  protected readonly partnerOptionen = resource({
+    params: () => {
+      const mandant = this.kontext.kennung();
+      const typ = this.partnerTyp();
+      return mandant && typ ? { mandant, typ } : undefined;
+    },
+    loader: ({ params }) => this.api.invoke(planungPartnerAbfragen, params),
+  });
+  protected readonly partnerUmschalten = partnerUmschalten;
+  protected readonly gewaehlt = partnerGewaehlt;
+
   protected readonly personen = computed(() => this.auswahl.value()?.personen ?? []);
   protected readonly gruppen = computed(() => this.auswahl.value()?.gruppen ?? []);
 
@@ -468,11 +583,14 @@ export class PlanungenVerwaltung {
   }
 
   protected neu(): void {
-    this.entwurf.set(neuerEntwurf(this.auswahl.value()?.typen[0]?.id ?? ''));
+    const f = neuerEntwurf(this.auswahl.value()?.typen[0]?.id ?? '');
+    this.entwurf.set(f);
+    this.partnerTyp.set(f.einsatztypId || null);
   }
 
   protected bearbeiten(p: PlanungDto): void {
     this.entwurf.set(entwurfAus(p));
+    this.partnerTyp.set(p.daten.einsatztypId);
   }
 
   protected async speichern(f: PlanungsEntwurf): Promise<void> {

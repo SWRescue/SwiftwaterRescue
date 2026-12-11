@@ -1459,7 +1459,9 @@
     "oeffentlich_geaendert": "changed the public view",
     "partner": "alerted partner organisations: {{ partner }}",
     "jmsg": "{{ name }} ({{ organisation }}) in the joint channel: {{ text }}",
-    "partner_ende": "{{ organisation }} ended the joint incident"
+    "partner_ende": "{{ organisation }} ended the joint incident",
+    "konferenz_gemeinsam_beitritt": "joined the joint conference",
+    "konferenz_gemeinsam_austritt": "left the joint conference"
   },
   "lage": {
     "menue": "Menu",
@@ -2315,7 +2317,12 @@
     "teilnehmen": "Attend",
     "nicht_teilnehmen": "Not attending",
     "zurueckziehen": "Withdraw answer",
-    "anmeldung_geschlossen": "Sign-up is closed."
+    "anmeldung_geschlossen": "Sign-up is closed.",
+    "partner": "Partner organisations",
+    "partner_hinweis": "Joint exercise: alert partner groups and add partner members to the exercise lead (without alarm). They see the exercise in their exercise schedule.",
+    "partner_leitung": "Exercise lead at the partner",
+    "partneruebungen": "Joint exercises of partner organisations",
+    "partner_laeuft": "Running – the linked incident is in your incident list."
   },
   "uebung": {
     "titel": "Exercise",

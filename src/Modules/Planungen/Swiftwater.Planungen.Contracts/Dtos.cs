@@ -18,6 +18,7 @@ namespace Swiftwater.Planungen.Contracts;
 /// <param name="AnmeldungGruppen">Gruppen für die Anmeldung.</param>
 /// <param name="Anmeldeschluss">Schluss oder leer = bis zum Start.</param>
 /// <param name="AngemeldeteAufbieten">Beim Start die Angemeldeten alarmieren.</param>
+/// <param name="Partner">Gemeinsame Übung: Gruppen und Übungsleitung der Partnerorganisationen (PO-10).</param>
 public sealed record PlanungAnfrage(
     string? Titel,
     string? Meldung,
@@ -35,7 +36,26 @@ public sealed record PlanungAnfrage(
     bool AnmeldungFuerAlle,
     IReadOnlyList<Guid>? AnmeldungGruppen,
     DateTimeOffset? Anmeldeschluss,
-    bool AngemeldeteAufbieten);
+    bool AngemeldeteAufbieten,
+    IReadOnlyList<PlanungPartnerDto>? Partner = null);
+
+/// <summary>Partnerorganisation einer gemeinsamen Übung (PO-10).</summary>
+/// <param name="PartnerId">Partnerorganisation.</param>
+/// <param name="Gruppen">Aufgebotene Einsatzgruppen beim Partner.</param>
+/// <param name="Leitung">Personen des Partners in der Übungsleitung (ohne Alarm).</param>
+public sealed record PlanungPartnerDto(Guid PartnerId, IReadOnlyList<Guid> Gruppen, IReadOnlyList<Guid> Leitung);
+
+/// <summary>Gemeinsame Übung einer Partnerorganisation, in der die Person zur Übungsleitung gehört (PO-10, nur lesend).</summary>
+/// <param name="Organisation">Partnerorganisation, die die Übung vorbereitet.</param>
+/// <param name="Titel">Titel.</param>
+/// <param name="Meldung">Aufgebotsmeldung.</param>
+/// <param name="Typname">Einsatztyp beim Partner.</param>
+/// <param name="Beginn">Beginn oder leer.</param>
+/// <param name="Ende">Ende oder leer.</param>
+/// <param name="Ort">Ort oder leer.</param>
+/// <param name="Angaben">Weitere Angaben oder leer.</param>
+/// <param name="Gestartet">Gestartet am oder leer.</param>
+public sealed record PartnerplanungDto(string Organisation, string Titel, string Meldung, string Typname, DateTimeOffset? Beginn, DateTimeOffset? Ende, string? Ort, string? Angaben, DateTimeOffset? Gestartet);
 
 /// <summary>Antwort einer Person.</summary>
 /// <param name="KontoId">Person.</param>

@@ -277,6 +277,9 @@ public sealed class PlanungenTests
 
         public Task PlanungEntfernenAsync(Guid planungId, CancellationToken ct) => Task.CompletedTask;
 
+        public Task<IReadOnlyList<PartnerAufgebotDto>> PartnerAsync(Guid einsatztypId, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<PartnerAufgebotDto>>([]);
+
         public Task<Result<Guid>> StartenAsync(Planungsstart start, CancellationToken ct)
         {
             Starts.Add(start);

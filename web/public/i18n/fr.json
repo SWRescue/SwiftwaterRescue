@@ -1459,7 +1459,9 @@
     "oeffentlich_geaendert": "a modifié la vue publique",
     "partner": "a alerté des organisations partenaires : {{ partner }}",
     "jmsg": "{{ name }} ({{ organisation }}) dans le canal commun : {{ text }}",
-    "partner_ende": "{{ organisation }} a terminé l’intervention commune"
+    "partner_ende": "{{ organisation }} a terminé l’intervention commune",
+    "konferenz_gemeinsam_beitritt": "a rejoint la conférence commune",
+    "konferenz_gemeinsam_austritt": "a quitté la conférence commune"
   },
   "lage": {
     "menue": "Menu",
@@ -2315,7 +2317,12 @@
     "teilnehmen": "Je participe",
     "nicht_teilnehmen": "Je ne participe pas",
     "zurueckziehen": "Retirer la réponse",
-    "anmeldung_geschlossen": "Les inscriptions sont closes."
+    "anmeldung_geschlossen": "Les inscriptions sont closes.",
+    "partner": "Organisations partenaires",
+    "partner_hinweis": "Exercice commun : mobiliser des groupes des partenaires et inscrire des personnes des partenaires à la direction de l’exercice (sans alarme). Elles voient l’exercice dans leur plan d’exercices.",
+    "partner_leitung": "Direction de l’exercice chez le partenaire",
+    "partneruebungen": "Exercices communs d’organisations partenaires",
+    "partner_laeuft": "En cours – l’intervention liée figure dans ta liste des interventions."
   },
   "uebung": {
     "titel": "Exercice",

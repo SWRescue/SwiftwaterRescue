@@ -1459,7 +1459,9 @@
     "oeffentlich_geaendert": "ha modificato la vista pubblica",
     "partner": "ha allertato organizzazioni partner: {{ partner }}",
     "jmsg": "{{ name }} ({{ organisation }}) nel canale comune: {{ text }}",
-    "partner_ende": "{{ organisation }} ha terminato l’intervento congiunto"
+    "partner_ende": "{{ organisation }} ha terminato l’intervento congiunto",
+    "konferenz_gemeinsam_beitritt": "si è unito alla conferenza comune",
+    "konferenz_gemeinsam_austritt": "ha lasciato la conferenza comune"
   },
   "lage": {
     "menue": "Menu",
@@ -2315,7 +2317,12 @@
     "teilnehmen": "Partecipo",
     "nicht_teilnehmen": "Non partecipo",
     "zurueckziehen": "Ritira risposta",
-    "anmeldung_geschlossen": "Le iscrizioni sono chiuse."
+    "anmeldung_geschlossen": "Le iscrizioni sono chiuse.",
+    "partner": "Organizzazioni partner",
+    "partner_hinweis": "Esercitazione comune: allertare gruppi dei partner e inserire persone dei partner nella direzione dell’esercitazione (senza allarme). Vedono l’esercitazione nel loro piano delle esercitazioni.",
+    "partner_leitung": "Direzione dell’esercitazione presso il partner",
+    "partneruebungen": "Esercitazioni comuni di organizzazioni partner",
+    "partner_laeuft": "In corso – l’intervento collegato è nel tuo elenco degli interventi."
   },
   "uebung": {
     "titel": "Esercizio",

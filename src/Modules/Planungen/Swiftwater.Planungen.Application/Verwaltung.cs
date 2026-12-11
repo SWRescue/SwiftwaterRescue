@@ -261,7 +261,8 @@ public sealed class PlanungenVerwaltung(
                 p.AnmeldungFuerAlle,
                 p.AnmeldungGruppen,
                 p.Anmeldeschluss,
-                p.AngemeldeteAufbieten),
+                p.AngemeldeteAufbieten,
+                [.. p.Partner.Select(x => new PlanungPartnerDto(x.PartnerId, x.Gruppen, x.Leitung))]),
             typname,
             p.EinsatzId,
             p.Gestartet,
@@ -323,6 +324,7 @@ public sealed class PlanungenVerwaltung(
             d.AnmeldungFuerAlle,
             d.AnmeldungGruppen ?? [],
             d.Anmeldeschluss,
-            d.AngemeldeteAufbieten);
+            d.AngemeldeteAufbieten,
+            [.. (d.Partner ?? []).Select(x => new PlanungPartner(x.PartnerId, x.Gruppen ?? [], x.Leitung ?? []))]);
     }
 }

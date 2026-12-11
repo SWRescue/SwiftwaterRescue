@@ -130,6 +130,11 @@ namespace Swiftwater.Planungen.Infrastructure.Persistenz.Migrationen
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<string>("Partner")
+                        .IsRequired()
+                        .HasMaxLength(20000)
+                        .HasColumnType("nvarchar(max)");
+
                     b.PrimitiveCollection<string>("Personen")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");

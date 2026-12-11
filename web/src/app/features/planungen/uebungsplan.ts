@@ -5,6 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { meinePlanungenAbfragen } from '../../core/api/generiert/fn/planungen/meine-planungen-abfragen';
+import { partnerplanungenAbfragen } from '../../core/api/generiert/fn/planungen/partnerplanungen-abfragen';
 import { planungStarten } from '../../core/api/generiert/fn/planungen/planung-starten';
 import { planungsanmeldungSetzen } from '../../core/api/generiert/fn/planungen/planungsanmeldung-setzen';
 import { PlaneintragDto } from '../../core/api/generiert/models/planeintrag-dto';
@@ -26,7 +27,8 @@ export const farbe = (wert: string | null | undefined): string =>
   imports: [TranslocoDirective, DatePipe, FormsModule, RouterLink, Karte, Meldung],
   template: `
     @if (daten.value(); as d) {
-      @if (d.startbar.length || d.plan.length) {
+      @let partner = partnerplanungen.value() ?? [];
+      @if (d.startbar.length || d.plan.length || partner.length) {
         <sw-karte *transloco="let t" [titel]="t('planungen.uebungsplan')" data-test="uebungsplan">
           @if (aktion.meldung(); as m) {
             <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'">{{ t(m.text) }}</sw-meldung>
@@ -52,6 +54,34 @@ export const farbe = (wert: string | null | undefined): string =>
                 >
                   {{ t(nachfrage() === s.id ? 'planungen.wirklich_starten' : 'planungen.starten') }}
                 </button>
+              </div>
+            }
+          }
+          @if (partner.length) {
+            <h3>{{ t('planungen.partneruebungen') }}</h3>
+            @for (e of partner; track $index) {
+              <div class="eintrag" data-test="partnerplanung">
+                <b translate="no">{{ e.titel }}</b>
+                <small>
+                  · <span translate="no">{{ e.organisation }}</span> ·
+                  <span translate="no">{{ e.typname }}</span>
+                  @if (e.beginn) {
+                    · {{ e.beginn | date: 'short' }}
+                  }
+                  @if (e.ende) {
+                    – {{ e.ende | date: 'short' }}
+                  }
+                  @if (e.ort) {
+                    · <span translate="no">{{ e.ort }}</span>
+                  }
+                </small>
+                <p class="hinweis" translate="no">{{ e.meldung }}</p>
+                @if (e.angaben) {
+                  <p class="angaben" translate="no">{{ e.angaben }}</p>
+                }
+                @if (e.gestartet) {
+                  <p class="hinweis">{{ t('planungen.partner_laeuft') }}</p>
+                }
               </div>
             }
           }
@@ -156,6 +186,12 @@ export class Uebungsplan {
   protected readonly daten = resource({
     params: () => this.kontext.kennung() || undefined,
     loader: ({ params: mandant }) => this.api.invoke(meinePlanungenAbfragen, { mandant }),
+  });
+
+  /** Gemeinsame Übungen von Partnerorganisationen, in denen ich Übungsleitung bin (PO-10, nur lesend). */
+  protected readonly partnerplanungen = resource({
+    params: () => this.kontext.kennung() || undefined,
+    loader: ({ params: mandant }) => this.api.invoke(partnerplanungenAbfragen, { mandant }),
   });
 
   protected bemerken(id: string, text: string): void {

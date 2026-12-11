@@ -395,8 +395,8 @@ Regeln:
 | PO-06 | Foederation | 10 | offen | Im verknüpften Einsatz sieht jede Organisation die Lage der übrigen auf der Karte (PLS, Markierungen, … | Teilweise in 10d-3: PLS, Markierungen, Einsatzkräfte, Externe und feste Standorte je Organisation als eigene Ebene; Fahrzeuge folgen mit FZ-01 |
 | PO-07 | Foederation | 10 | offen | Die Fenster «Einsatzkräfte» und «Markierungen» zeigen je Partnerorganisation eine eigene, … | Teilweise in 10d-3: Fenster «Partnerorganisationen» mit Einsatzkräften und Externen je Organisation und «Zeigen»; Folgen und Anrufen kommen mit EK-03 und EK-10 |
 | PO-08 | Foederation | 10 | umgesetzt | Rettlinge sind gemeinsam: Erfassen, Bearbeiten, Fundort, «gerettet» und Entfernen gelten sofort in allen … |  |
-| PO-09 | Foederation | 10 | offen | Gemeinsamer Kanal (alle Beteiligten mit Funktion «Nachrichten», ohne Benachrichtigung, im Einsatzlog jeder … |  Teilweise in 10d-2: gemeinsamer Kanal und Ende über alle Organisationen; gemeinsame Konferenz offen |
-| PO-10 | Foederation | 10 | offen | Gemeinsame Übungen: Eine vorbereitete Übung bietet Einsatzgruppen von Partnern auf und trägt Personen der … |  |
+| PO-09 | Foederation | 10 | umgesetzt | Gemeinsamer Kanal (alle Beteiligten mit Funktion «Nachrichten», ohne Benachrichtigung, im Einsatzlog jeder … |  10d-2 Kanal und Ende, 10d-4 gemeinsame Konferenz (ADR 0040) |
+| PO-10 | Foederation | 10 | umgesetzt | Gemeinsame Übungen: Eine vorbereitete Übung bietet Einsatzgruppen von Partnern auf und trägt Personen der … |  10d-4 (ADR 0040) |
 | PO-11 | Foederation | 10 | offen | Die native App zeigt gemeinsame Einsätze wie die Web-App (Karte «Gemeinsamer Einsatz», Lage, Listen, … |  |
 | PO-12 | Foederation | 10 | umgesetzt | Datenschutzerklärung nennt die eingetragenen Partner mit Host als Empfänger; Export der Organisation und … |  10d-1 Rechtliches, 10d-2 Verbund und Kanal in Export und Auszug, Löschen mit dem Einsatz (ADR 0040) |
 | PO-13 | Foederation | 10 | umgesetzt | Signierte Anfragen zwischen Partnern gelten nur einmal (Einmalwert) und nur 2 Minuten; eine abgefangene … |  10d-1 (ADR 0040) |

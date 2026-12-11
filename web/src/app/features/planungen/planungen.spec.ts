@@ -1,9 +1,27 @@
 import { describe, expect, it } from 'vitest';
 import { PlanungDto } from '../../core/api/generiert/models/planung-dto';
-import { entwurfAus, neuerEntwurf, planungAnfrage } from './planungen-verwaltung';
+import {
+  entwurfAus,
+  neuerEntwurf,
+  partnerGewaehlt,
+  partnerUmschalten,
+  planungAnfrage,
+} from './planungen-verwaltung';
 import { farbe } from './uebungsplan';
 
 describe('Planungen', () => {
+  it('schaltet Gruppen und Übungsleitung der Partner um und entfernt leere Einträge', () => {
+    let liste = partnerUmschalten([], 'p1', 'gruppen', 'g1');
+    liste = partnerUmschalten(liste, 'p1', 'leitung', 'k1');
+    expect(liste).toEqual([{ partnerId: 'p1', gruppen: ['g1'], leitung: ['k1'] }]);
+    expect(partnerGewaehlt(liste, 'p1', 'leitung', 'k1')).toBe(true);
+    expect(partnerGewaehlt(liste, 'p2', 'gruppen', 'g1')).toBe(false);
+    liste = partnerUmschalten(liste, 'p1', 'gruppen', 'g1');
+    liste = partnerUmschalten(liste, 'p1', 'leitung', 'k1');
+    expect(liste).toEqual([]);
+    expect(planungAnfrage({ ...neuerEntwurf('typ'), partner: liste }).partner).toEqual([]);
+  });
+
   it('lässt ohne Übungsplan die Anmeldung weg und nimmt die Leitung aus dem Aufgebot', () => {
     const f = {
       ...neuerEntwurf('typ'),
