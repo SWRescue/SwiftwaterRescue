@@ -43,3 +43,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0037](0037-oeffentliche-ansicht.md) | Öffentliche Ansicht | vorgeschlagen |
 | [0038](0038-demo-modus.md) | Demo-Modus | vorgeschlagen |
 | [0039](0039-ai-assistent.md) | AI-Assistent | vorgeschlagen |
+| [0040](0040-foederation.md) | Partnerorganisationen (Föderation) | vorgeschlagen |

@@ -30037,6 +30037,447 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/partner": {
+      "get": {
+        "tags": [
+          "Partnerorganisationen"
+        ],
+        "summary": "Vereinbarungen mit Partnerorganisationen, eigene Adresse und Kennung (PO-01, PO-03).",
+        "operationId": "PartnerAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoederationVerwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Partnerorganisationen"
+        ],
+        "summary": "Vereinbarung anlegen; Schlüssel «neu» erzeugt einen, der nur in dieser Antwort steht.",
+        "operationId": "PartnerAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerSpeichernDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerGespeichertDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/partner/{id}": {
+      "put": {
+        "tags": [
+          "Partnerorganisationen"
+        ],
+        "summary": "Vereinbarung ändern; Schlüssel leer = behalten, «neu» = erzeugen, «-» = entfernen, sonst der erhaltene.",
+        "operationId": "PartnerAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnerSpeichernDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnerGespeichertDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Partnerorganisationen"
+        ],
+        "summary": "Vereinbarung entfernen.",
+        "operationId": "PartnerEntfernen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/partner/{id}/test": {
+      "post": {
+        "tags": [
+          "Partnerorganisationen"
+        ],
+        "summary": "Verbindung in beide Richtungen prüfen und den Stand des Partners holen (PO-01).",
+        "operationId": "PartnerTesten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartnertestDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -36517,6 +36958,48 @@
         },
         "description": "Flusssperren im Einsatz (SG-18)."
       },
+      "FoederationVerwaltungDto": {
+        "required": [
+          "eigeneAdresse",
+          "eigeneKennung",
+          "partner",
+          "typen",
+          "gruppen"
+        ],
+        "type": "object",
+        "properties": {
+          "eigeneAdresse": {
+            "type": "string",
+            "description": "Adresse dieser Instanz für die Partner (aus der Konfiguration; leer, wenn nicht gesetzt)."
+          },
+          "eigeneKennung": {
+            "type": "string",
+            "description": "Kennung dieser Organisation."
+          },
+          "partner": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerDto"
+            },
+            "description": "Vereinbarungen."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnereintragDto"
+            },
+            "description": "Eigene Einsatztypen (aktiv)."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnereintragDto"
+            },
+            "description": "Eigene Einsatzgruppen (aktiv)."
+          }
+        },
+        "description": "Verwaltung der Partnerorganisationen."
+      },
       "FotoAnfrage": {
         "required": [
           "bild",
@@ -42452,6 +42935,308 @@
           }
         }
       },
+      "PartnerartDto": {
+        "enum": [
+          "Extern",
+          "Intern"
+        ],
+        "description": "Art des Partners."
+      },
+      "PartnerDto": {
+        "required": [
+          "id",
+          "name",
+          "art",
+          "adresse",
+          "kennung",
+          "aktiv",
+          "schluesselGesetzt",
+          "alleGruppen",
+          "gruppen",
+          "typen",
+          "info",
+          "geprueft",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "art": {
+            "description": "Extern oder intern.",
+            "$ref": "#/components/schemas/PartnerartDto"
+          },
+          "adresse": {
+            "type": "string",
+            "description": "Basisadresse der Instanz (extern)."
+          },
+          "kennung": {
+            "type": "string",
+            "description": "Kennung der Organisation beim Partner."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "schluesselGesetzt": {
+            "type": "boolean",
+            "description": "Ein Schlüssel ist hinterlegt (extern)."
+          },
+          "alleGruppen": {
+            "type": "boolean",
+            "description": "Darf alle Einsatzgruppen aufbieten."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Freigegebene Einsatzgruppen (wenn nicht alle)."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TypzuordnungDto"
+            },
+            "description": "Zuordnung der Einsatztypen."
+          },
+          "info": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Stand aus dem letzten erfolgreichen Test.",
+                "$ref": "#/components/schemas/PartnerinfoDto"
+              }
+            ]
+          },
+          "geprueft": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter Test.",
+            "format": "date-time"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fehlercode des letzten Tests oder null."
+          }
+        },
+        "description": "Vereinbarung mit einer Partnerorganisation (ohne Schlüssel)."
+      },
+      "PartnereintragDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          }
+        },
+        "description": "Eintrag (Einsatztyp oder Einsatzgruppe), eigener oder des Partners."
+      },
+      "PartnerGespeichertDto": {
+        "required": [
+          "id",
+          "schluessel"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung der Vereinbarung.",
+            "format": "uuid"
+          },
+          "schluessel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neu erzeugter Schlüssel, nur dieses eine Mal; sonst null."
+          }
+        },
+        "description": "Ergebnis des Speicherns."
+      },
+      "PartnerinfoDto": {
+        "required": [
+          "name",
+          "version",
+          "typen",
+          "gruppen",
+          "stand"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name der Organisation beim Partner."
+          },
+          "version": {
+            "type": "string",
+            "description": "Version der Software."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnereintragDto"
+            },
+            "description": "Einsatztypen des Partners."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnereintragDto"
+            },
+            "description": "Einsatzgruppen, die der Partner uns freigegeben hat."
+          },
+          "stand": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          }
+        },
+        "description": "Stand des Partners aus dem letzten Test."
+      },
+      "PartnerSpeichernDto": {
+        "required": [
+          "name",
+          "art",
+          "adresse",
+          "kennung",
+          "aktiv",
+          "schluessel",
+          "alleGruppen",
+          "gruppen",
+          "typen"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name, höchstens 100 Zeichen."
+          },
+          "art": {
+            "description": "Extern oder intern (nur beim Anlegen).",
+            "$ref": "#/components/schemas/PartnerartDto"
+          },
+          "adresse": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Basisadresse (extern; https, http nur lokal)."
+          },
+          "kennung": {
+            "type": "string",
+            "description": "Kennung der Organisation beim Partner."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "schluessel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Leer = behalten, «neu» = erzeugen (wird einmal zurückgegeben), «-» = entfernen, sonst der vom Partner erhaltene Schlüssel."
+          },
+          "alleGruppen": {
+            "type": "boolean",
+            "description": "Darf alle Einsatzgruppen aufbieten."
+          },
+          "gruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Freigegebene Einsatzgruppen."
+          },
+          "typen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/TypzuordnungDto"
+            },
+            "description": "Zuordnung der Einsatztypen."
+          }
+        },
+        "description": "Vereinbarung anlegen oder ändern."
+      },
+      "PartnertestDto": {
+        "required": [
+          "hin",
+          "zurueck",
+          "fehler",
+          "ms",
+          "info"
+        ],
+        "type": "object",
+        "properties": {
+          "hin": {
+            "type": "boolean",
+            "description": "Unsere Anfrage kam an und wurde angenommen."
+          },
+          "zurueck": {
+            "type": "boolean",
+            "description": "Die Gegenanfrage des Partners kam bei uns an und wurde angenommen."
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fehlercode oder null."
+          },
+          "ms": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Dauer der Anfrage.",
+            "format": "int64"
+          },
+          "info": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Stand des Partners.",
+                "$ref": "#/components/schemas/PartnerinfoDto"
+              }
+            ]
+          }
+        },
+        "description": "Ergebnis von «Verbindung testen» (PO-01): beide Richtungen."
+      },
       "PasswortAendernAnfrage": {
         "required": [
           "aktuell",
@@ -46625,6 +47410,25 @@
         },
         "description": "Kennzahlen eines Einsatztyps im gewählten Zeitraum (LO-02)."
       },
+      "TypzuordnungDto": {
+        "required": [
+          "partnerTyp",
+          "eigenerTyp"
+        ],
+        "type": "object",
+        "properties": {
+          "partnerTyp": {
+            "type": "string",
+            "description": "Kennung des Typs beim Partner."
+          },
+          "eigenerTyp": {
+            "type": "string",
+            "description": "Eigener Einsatztyp.",
+            "format": "uuid"
+          }
+        },
+        "description": "Zuordnung eines Einsatztyps des Partners zu einem eigenen."
+      },
       "UebernehmenAnfrage": {
         "required": [
           "objekte",
@@ -47855,6 +48659,9 @@
     },
     {
       "name": "Assistent-Verwaltung"
+    },
+    {
+      "name": "Partnerorganisationen"
     }
   ]
 }

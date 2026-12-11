@@ -180,6 +180,11 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('datenschutz.titel')
             }}</a>
           }
+          @if (konnektivitaet()) {
+            <a routerLink="partner" routerLinkActive="aktiv" data-test="nav-partner">{{
+              t('foederation.titel')
+            }}</a>
+          }
           @if (assistent()) {
             <a routerLink="assistent" routerLinkActive="aktiv" data-test="nav-assistent">{{
               t('assistent.titel')
