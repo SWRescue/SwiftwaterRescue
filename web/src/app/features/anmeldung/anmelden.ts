@@ -42,6 +42,9 @@ import { Meldung } from '../../shared/meldung/meldung';
             <a routerLink="/passwort-vergessen">{{ t('anmeldung.passwort_vergessen') }}</a>
           </div>
           <p class="hinweis">
+            <a routerLink="/demo" data-test="link-demo">{{ t('demo.ausprobieren') }}</a>
+          </p>
+          <p class="hinweis">
             <a routerLink="/rechtliches" data-test="link-rechtliches">{{
               t('rechtliches.titel')
             }}</a>

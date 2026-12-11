@@ -120,6 +120,12 @@
       <sw-zwei-faktor />
     }
   }
+  <sw-karte data-test="demo" [titel]="t('demo.karte')">
+    <p>{{ t('demo.erklaerung') }}</p>
+    <a href="/demo" target="_blank" rel="noopener" data-test="link-demo">{{
+      t('demo.ausprobieren')
+    }}</a>
+  </sw-karte>
   <p class="hinweis">
     <a routerLink="/rechtliches" data-test="link-rechtliches">{{ t('rechtliches.titel') }}</a>
   </p>

@@ -14,7 +14,7 @@ Reihenfolge aus dem Konzept zu Issue #315 (`FACHGEBIETE.md`, Abschnitt «Reihenf
 | 7 | **Kommunikation** komplett: E-Mail-Alarm, Funk und Konferenz, Gäste, Erreichbarkeit ([Details](etappe-7.md)) | Alarmierung per E-Mail, Funk | umgesetzt, Abnahme offen |
 | 8 | **Vorbereitung** und **Dokumente** ([Details](etappe-8.md)) | Konzepte, Checklisten, Übungen, Ablage, Fotos | 8a umgesetzt (Dokumente, Fotos), 8b Checklisten, Übungen, Übungselemente und Einsatzkonzepte umgesetzt |
 | 9 | **Auswertung** und **Datenschutz** ([Details](etappe-9.md)) | Statistik, Replay, AAR, Archiv, Anonymisierung, Auszüge | 9a Aufzeichnung und Replay, 9b Rechtliches, 9c Auszug und Export, 9d Statistik, 9e Anonymisierung, 9f After Action Review, 9g Einsatzfeedback und AAR-Arbeitsplatz, 9h Einsatzarchiv, 9i Lagebild und Einsatzlog umgesetzt |
-| 10 | **Foederation**, **Assistent**, **Oeffentlich** (inkl. Demo-Mandant) ([Details](etappe-10.md)) | Partner, KI, öffentliche Ansicht | 10a Öffentliche Ansicht umgesetzt |
+| 10 | **Foederation**, **Assistent**, **Oeffentlich** (inkl. Demo-Mandant) ([Details](etappe-10.md)) | Partner, KI, öffentliche Ansicht | 10a Öffentliche Ansicht, 10b Demo-Modus umgesetzt |
 | 11 | **Parität und Umschaltung**: Paritätsliste schliessen, Lasttest, Migration aller Organisationen, App-Version mit neuer Server-Adresse | Umschaltung | offen |
 
 Hinweis zu Etappe 5: iOS-Builds der Flutter-App brauchen macOS-Runner; das Repository ist öffentlich, damit stehen sie ohne Bezahlplan zur Verfügung (siehe [BETRIEB.md](../BETRIEB.md#github-ohne-bezahlplan)).

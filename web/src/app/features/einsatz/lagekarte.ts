@@ -26,6 +26,7 @@ import { einsatzMessstationenAbfragen } from '../../core/api/generiert/fn/sicher
 import { LuftfahrzeugDto } from '../../core/api/generiert/models/luftfahrzeug-dto';
 import { MessstationDto } from '../../core/api/generiert/models/messstation-dto';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
+import { DemoModus } from '../../core/demo/demo-modus';
 import { Sicherheitsleiste } from '../sicherheit/sicherheitsleiste';
 import { Sicherheitsstand } from '../sicherheit/sicherheitsstand';
 import { Wasserzeit } from '../sicherheit/wasserzeit';
@@ -938,7 +939,8 @@ export class Lagekarte {
   private readonly netze = inject(Gewaessernetze);
   private readonly sicherheit = inject(Sicherheitsstand);
   private readonly sitzung = inject(SitzungService);
-  protected readonly ich = computed(() => this.sitzung.ich()?.id ?? null);
+  private readonly demo = inject(DemoModus);
+  protected readonly ich = computed(() => this.demo.ichId() ?? this.sitzung.ich()?.id ?? null);
   protected readonly stationText = (s: MessstationDto) => stationText(s, (k, p) => this.text(k, p));
   protected readonly aktion = new Aktion();
   protected readonly fehler = fehlerSchluessel;

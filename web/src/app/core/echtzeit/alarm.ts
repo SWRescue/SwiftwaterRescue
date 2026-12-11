@@ -25,7 +25,10 @@ import { EchtzeitService, MeldungDto } from './echtzeit.service';
         <span translate="no">{{ m.text }}</span>
         <span class="knoepfe">
           @if (m.einsatzId) {
-            <a [routerLink]="['/o', mandant(), 'einsaetze', m.einsatzId]" (click)="offen.set(null)">
+            <a
+              [routerLink]="[pfad() ?? '/o/' + mandant() + '/einsaetze', m.einsatzId]"
+              (click)="offen.set(null)"
+            >
               {{ t('alarm.oeffnen') }}
             </a>
           }
@@ -60,6 +63,8 @@ import { EchtzeitService, MeldungDto } from './echtzeit.service';
 export class Alarm {
   private readonly echtzeit = inject(EchtzeitService);
   readonly mandant = input.required<string>();
+  /** Liste der Einsätze, falls nicht unter /o/<mandant> (Demo). */
+  readonly pfad = input<string | null>(null);
   protected readonly offen = signal<MeldungDto | null>(null);
 
   constructor() {

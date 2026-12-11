@@ -754,6 +754,9 @@
     "oeffentlich": {
       "ungueltig": "Dieser Link ist nicht (mehr) gültig.",
       "kein_pls": "Für diesen Punkt gibt es kein Gewässernetz."
+    },
+    "demo": {
+      "nicht_verfuegbar": "Im Demo-Modus nicht verfügbar."
     }
   },
   "recht": {
@@ -2844,5 +2847,17 @@
     "beendet": "Der Einsatz ist beendet.",
     "uebersicht": "Übersicht: Karte folgt dem Geschehen",
     "zentrieren": "Auf PLS zentrieren"
+  },
+  "demo": {
+    "titel": "Demo-Modus",
+    "simulation": "Simulation",
+    "leitung": "Rechte der Einsatzleitung",
+    "neu_daten": "Neu mit Beispiel",
+    "neu_leer": "Neu ohne Daten",
+    "beenden": "Demo beenden",
+    "ich": "Ich (Demo)",
+    "ausprobieren": "Demo-Modus ausprobieren",
+    "karte": "Demo-Modus",
+    "erklaerung": "Die Einsatz-App mit einem fiktiven Einsatz kennenlernen. Es wird niemand alarmiert, und nichts geht an den Server."
   }
 }

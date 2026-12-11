@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { aufgebotOptionenAbfragen } from '../../core/api/generiert/fn/einsatz/aufgebot-optionen-abfragen';
@@ -19,6 +19,7 @@ import { meineEinsatztypenAbfragen } from '../../core/api/generiert/fn/einsatzko
 import { AufgebotOptionenDto } from '../../core/api/generiert/models/aufgebot-optionen-dto';
 import { AufgebotPersonDto } from '../../core/api/generiert/models/aufgebot-person-dto';
 import { WebPush } from '../../core/echtzeit/web-push';
+import { DemoModus } from '../../core/demo/demo-modus';
 import { neuLaden } from '../../core/echtzeit/neu-laden';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Aktion } from '../../shared/aktion/aktion';
@@ -59,7 +60,9 @@ import { Uebungsplan } from '../planungen/uebungsplan';
           t(m.text)
         }}</sw-meldung>
       }
-      <sw-uebungsplan />
+      @if (!demo.aktiv()) {
+        <sw-uebungsplan />
+      }
       @if (einsaetze.error()) {
         <sw-meldung>{{ t(fehler(einsaetze.error())) }}</sw-meldung>
       }
@@ -194,33 +197,35 @@ import { Uebungsplan } from '../planungen/uebungsplan';
           </tbody>
         </table>
       </div>
-      <sw-karte [titel]="t('push.titel')">
-        <p class="hinweis">{{ t('push.stand.' + push.stand()) }}</p>
-        <div class="knoepfe">
-          @if (push.stand() === 'aus') {
-            <button type="button" (click)="pushSchalten(true)" data-test="push-an">
-              {{ t('push.einschalten') }}
-            </button>
-          } @else if (push.stand() === 'an') {
-            <button type="button" (click)="pushSchalten(false)">
-              {{ t('push.ausschalten') }}
-            </button>
-          }
-          <select [(ngModel)]="teststufe" [attr.aria-label]="t('push.stufe')">
-            @for (s of stufen; track s) {
-              <option [value]="s">{{ t('alarmstufe.' + s) }}</option>
+      @if (!demo.aktiv()) {
+        <sw-karte [titel]="t('push.titel')">
+          <p class="hinweis">{{ t('push.stand.' + push.stand()) }}</p>
+          <div class="knoepfe">
+            @if (push.stand() === 'aus') {
+              <button type="button" (click)="pushSchalten(true)" data-test="push-an">
+                {{ t('push.einschalten') }}
+              </button>
+            } @else if (push.stand() === 'an') {
+              <button type="button" (click)="pushSchalten(false)">
+                {{ t('push.ausschalten') }}
+              </button>
             }
-          </select>
-          <button
-            type="button"
-            [disabled]="aktion.laeuft()"
-            (click)="testalarm()"
-            data-test="testalarm"
-          >
-            {{ t('push.testalarm') }}
-          </button>
-        </div>
-      </sw-karte>
+            <select [(ngModel)]="teststufe" [attr.aria-label]="t('push.stufe')">
+              @for (s of stufen; track s) {
+                <option [value]="s">{{ t('alarmstufe.' + s) }}</option>
+              }
+            </select>
+            <button
+              type="button"
+              [disabled]="aktion.laeuft()"
+              (click)="testalarm()"
+              data-test="testalarm"
+            >
+              {{ t('push.testalarm') }}
+            </button>
+          </div>
+        </sw-karte>
+      }
     </section>
   `,
   styles: `
@@ -237,8 +242,10 @@ import { Uebungsplan } from '../planungen/uebungsplan';
 export class Einsaetze {
   private readonly api = inject(Api);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly kontext = inject(OrganisationKontext);
   protected readonly push = inject(WebPush);
+  protected readonly demo = inject(DemoModus);
   protected readonly aktion = new Aktion();
   protected readonly farbe = farbe;
   protected readonly fehler = fehlerSchluessel;
@@ -273,7 +280,9 @@ export class Einsaetze {
 
   constructor() {
     neuLaden(() => this.einsaetze.reload());
-    void this.push.pruefen();
+    if (!this.demo.aktiv()) {
+      void this.push.pruefen();
+    }
   }
 
   protected neu(): void {
@@ -351,7 +360,7 @@ export class Einsaetze {
     });
     if (ok) {
       this.start.set(null);
-      await this.router.navigate(['/o', mandant, 'einsaetze', id]);
+      await this.router.navigate([id], { relativeTo: this.route });
     }
   }
 

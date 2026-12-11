@@ -754,6 +754,9 @@
     "oeffentlich": {
       "ungueltig": "Questo link non è (più) valido.",
       "kein_pls": "Nessuna rete idrografica per questo punto."
+    },
+    "demo": {
+      "nicht_verfuegbar": "Non disponibile in modalità demo."
     }
   },
   "recht": {
@@ -2844,5 +2847,17 @@
     "beendet": "L’intervento è terminato.",
     "uebersicht": "Panoramica: la mappa segue gli eventi",
     "zentrieren": "Centra sull’UPN"
+  },
+  "demo": {
+    "titel": "Modalità demo",
+    "simulation": "Simulazione",
+    "leitung": "Diritti della direzione d'intervento",
+    "neu_daten": "Ricomincia con esempio",
+    "neu_leer": "Ricomincia senza dati",
+    "beenden": "Termina demo",
+    "ich": "Io (demo)",
+    "ausprobieren": "Prova la modalità demo",
+    "karte": "Modalità demo",
+    "erklaerung": "Conoscere l'app d'intervento con un intervento fittizio. Nessuno viene allarmato e nulla viene inviato al server."
   }
 }
