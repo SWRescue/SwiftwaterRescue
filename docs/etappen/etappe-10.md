@@ -1,6 +1,6 @@
 # Etappe 10: Föderation, Assistent, Öffentlich
 
-Ziel laut Konzept: **Partner, KI, öffentliche Ansicht** (inklusive Demo-Modus). Die Etappe kommt in aufbauenden PRs: 10a öffentliche Ansicht, 10b Demo-Modus, 10c AI-Assistent, 10d Partnerorganisationen. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0037](../adr/0037-oeffentliche-ansicht.md), [ADR 0038](../adr/0038-demo-modus.md) und [ADR 0039](../adr/0039-ai-assistent.md).
+Ziel laut Konzept: **Partner, KI, öffentliche Ansicht** (inklusive Demo-Modus). Die Etappe kommt in aufbauenden PRs: 10a öffentliche Ansicht, 10b Demo-Modus, 10c AI-Assistent, 10d Partnerorganisationen (10d-1 Verbindung, 10d-2 gemeinsame Einsätze). Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0037](../adr/0037-oeffentliche-ansicht.md), [ADR 0038](../adr/0038-demo-modus.md) [ADR 0039](../adr/0039-ai-assistent.md) und [ADR 0040](../adr/0040-foederation.md).
 
 ## Umfang
 
@@ -9,7 +9,7 @@ Ziel laut Konzept: **Partner, KI, öffentliche Ansicht** (inklusive Demo-Modus).
 | 1 | Öffentliche Ansicht | Einsatzleitung schaltet im Menü der Lagekarte (Funktion `pub`) einen Link ohne Anmeldung ein und aus, standardmässig anonym, wahlweise mit Einsatzlog; Link und QR-Code; bei vorbereiteten Übungen in der Verwaltung «Planungen» schon vor dem Start mit Warteseite; Seite `/oeffentlich/{mandant}/{token}` mit Suchgebiet, PLS, Fliessgeschwindigkeit, Kräften, Externen, Rettlingen, Markierungen, Fenster «Ansicht», Zentrieren und automatischer Übersicht; nach dem Ende nur «beendet» | OE-01 bis OE-05 | 10a umgesetzt |
 | 2 | Demo-Modus | Einsatz-App unter `/demo` mit Demo-Server im Browser (Interceptor für die Organisation `_demo`), Stand im sessionStorage, Beispiel an der Reuss oder leer, Simulation (Annahme, Fahrt, Rollen, Markierungen, Nachrichten, Fund und Rettung, Helikopter), Schalter für Simulation und Leitungsrechte, Alarm «DEMO –» | DM-01 bis DM-08 | 10b umgesetzt (ohne DM-08, native App, Messstationen und Fahrzeuge) |
 | 3 | AI-Assistent | Modul `Assistent`: Anbieter OpenAI-kompatibel oder Anthropic über HTTP, Schlüssel verschlüsselt, Freigabe je Rolle, Funktion und Einsatztyp (Aus, Auf Abruf, Begleitend), eigene Wahl, Datenschutzfilter je Einsatztyp, Tageslimiten und Verbrauch; Fenster in AAR, Einsatzlog, Lagekarte, Statistik und «Meine Einsätze» mit freien Fragen | AI-01 bis AI-09 | 10c umgesetzt (ohne konkrete Übungselemente AI-09 und native App) |
-| 4 | Partnerorganisationen | Verbund eigenständiger Server, signierte Anfragen, verknüpfte Einsätze, gemeinsame Rettlinge und Kanal | PO-01 bis PO-13 | offen (10d) |
+| 4 | Partnerorganisationen | Modul `Foederation`: Vereinbarungen (extern mit Adresse und Schlüssel, intern über Mandanten), Freigaben, signiertes Protokoll v1 mit Einmalwert und Zeitfenster, Verbindungstest in beide Richtungen; danach verknüpfte Einsätze, gemeinsame Rettlinge und Kanal | PO-01 bis PO-13 | 10d-1 umgesetzt (PO-01, 02, 13; PO-03 und PO-12 teilweise); 10d-2 offen |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Neuer Token beim Wiedereinschalten**: Ausschalten löscht den Link, damit ein verteilter Link sicher ungültig wird.

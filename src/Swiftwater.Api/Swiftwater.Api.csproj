@@ -36,5 +36,6 @@
     <ProjectReference Include="..\Modules\Mittel\Swiftwater.Mittel.Infrastructure\Swiftwater.Mittel.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Umwelt\Swiftwater.Umwelt.Infrastructure\Swiftwater.Umwelt.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Assistent\Swiftwater.Assistent.Infrastructure\Swiftwater.Assistent.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Foederation\Swiftwater.Foederation.Infrastructure\Swiftwater.Foederation.Infrastructure.csproj" />
   </ItemGroup>
 </Project>

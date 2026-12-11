@@ -207,6 +207,11 @@ export const routes: Routes = [
           ),
       },
       {
+        path: 'partner',
+        loadComponent: () =>
+          import('./features/foederation/partner-verwaltung').then((m) => m.PartnerVerwaltung),
+      },
+      {
         path: 'assistent',
         loadComponent: () =>
           import('./features/assistent/assistent-verwaltung').then((m) => m.AssistentVerwaltung),

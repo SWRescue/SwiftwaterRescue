@@ -387,9 +387,9 @@ Regeln:
 | BA-02 | Plattform | 1 | offen | Die Kapitel sind Markdown-Dateien (hilfe/*.md) mit Bildschirmfotos aus dem Demo-Modus; die Fotos entstehen … |  |
 | BA-03 | Plattform | 1 | offen | Kontextbezogene Links: Knopf «?» in der Kopfzeile des Menüs (je nach Register bzw. ohne Einsatz), in den … |  |
 | BA-04 | Plattform | 1 | offen | Die Anleitung wird bei jeder Änderung der Bedienung nachgeführt (Text und, wo nötig, Bildschirmfotos) |  |
-| PO-01 | Foederation | 10 | offen | Organisationen mit je eigener Installation (eigene Adresse, eigener Server, eigene Datenbank) schliessen … |  |
-| PO-02 | Foederation | 10 | offen | Die Server sprechen direkt miteinander, jede Anfrage ist mit dem gemeinsamen Schlüssel signiert … |  |
-| PO-03 | Foederation | 10 | offen | Jede Seite legt selbst fest, was der Partner bei ihr darf: welche Einsatzgruppen er aufbieten darf (alle … |  |
+| PO-01 | Foederation | 10 | umgesetzt | Organisationen mit je eigener Installation (eigene Adresse, eigener Server, eigene Datenbank) schliessen … |  10d-1 (ADR 0040) |
+| PO-02 | Foederation | 10 | umgesetzt | Die Server sprechen direkt miteinander, jede Anfrage ist mit dem gemeinsamen Schlüssel signiert … |  10d-1 (ADR 0040) |
+| PO-03 | Foederation | 10 | offen | Jede Seite legt selbst fest, was der Partner bei ihr darf: welche Einsatzgruppen er aufbieten darf (alle … |  Teilweise in 10d-1: Freigaben (Gruppen, Typzuordnung) erfasst; Anwendung beim Aufgebot in 10d-2 |
 | PO-04 | Foederation | 10 | offen | Wer alle Einsatzgruppen aufbieten darf, bietet beim Start und beim Nachbieten auch freigegebene Gruppen … |  |
 | PO-05 | Foederation | 10 | offen | Der Partner erhält auf seinem Server einen eigenen, verknüpften Einsatz mit seinen Einstellungen, … |  |
 | PO-06 | Foederation | 10 | offen | Im verknüpften Einsatz sieht jede Organisation die Lage der übrigen auf der Karte (PLS, Markierungen, … |  |
@@ -398,8 +398,8 @@ Regeln:
 | PO-09 | Foederation | 10 | offen | Gemeinsamer Kanal (alle Beteiligten mit Funktion «Nachrichten», ohne Benachrichtigung, im Einsatzlog jeder … |  |
 | PO-10 | Foederation | 10 | offen | Gemeinsame Übungen: Eine vorbereitete Übung bietet Einsatzgruppen von Partnern auf und trägt Personen der … |  |
 | PO-11 | Foederation | 10 | offen | Die native App zeigt gemeinsame Einsätze wie die Web-App (Karte «Gemeinsamer Einsatz», Lage, Listen, … |  |
-| PO-12 | Foederation | 10 | offen | Datenschutzerklärung nennt die eingetragenen Partner mit Host als Empfänger; Export der Organisation und … |  |
-| PO-13 | Foederation | 10 | offen | Signierte Anfragen zwischen Partnern gelten nur einmal (Einmalwert) und nur 2 Minuten; eine abgefangene … |  |
+| PO-12 | Foederation | 10 | offen | Datenschutzerklärung nennt die eingetragenen Partner mit Host als Empfänger; Export der Organisation und … |  Teilweise in 10d-1: Partner mit Host unter Rechtliches; Export offen |
+| PO-13 | Foederation | 10 | umgesetzt | Signierte Anfragen zwischen Partnern gelten nur einmal (Einmalwert) und nur 2 Minuten; eine abgefangene … |  10d-1 (ADR 0040) |
 | DO-01 | Dokumente | 8 | offen | Eine Ablage je Organisation für Unterlagen (Einsatzpläne, Checklisten, Merkblätter, Reglemente) mit … | Seite «Dokumente» im Web für alle Mitglieder; Kartenknopf in der Einsatz-App und native App (DO-13) folgen |
 | DO-02 | Dokumente | 8 | offen | Drei Arten von Einträgen: Datei mit Versionen (frühere wiederherstellbar, Anzahl einstellbar), Seite (Text … | Datei mit Versionen, Seite und Link umgesetzt; Seiten als Text, Markdown mit Bildern folgt |
 | DO-03 | Dokumente | 8 | umgesetzt | Lesen je Ordner für alle Angemeldeten oder nur für bestimmte Einsatzgruppen bzw. Benutzerrollen; … | Lesen, Redaktion und Vorschlagen je Ordner (Gruppen, Benutzerrollen), Prüfung im Server |
