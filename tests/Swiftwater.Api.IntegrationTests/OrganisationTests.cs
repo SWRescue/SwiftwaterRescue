@@ -42,6 +42,18 @@ public sealed class OrganisationTests(SwiftwaterApi api) : IClassFixture<Swiftwa
     }
 
     [Fact]
+    public async Task Versionen_zeigen_Geraete_nur_mit_Recht()
+    {
+        var admin = await AdminAsync();
+        var (client, _) = await MitgliedAsync("versionsmitglied");
+
+        var geraete = await (await admin.HolenAsync($"{Org}/versionen")).LesenAsync<List<GeraeteversionDto>>();
+
+        Assert.Contains(geraete, g => g.Name == "versionsmitglied");
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.HolenAsync($"{Org}/versionen")).StatusCode);
+    }
+
+    [Fact]
     public async Task Einsatzgruppen_anlegen_mit_freier_Farbe_und_nur_mit_Recht()
     {
         var admin = await AdminAsync();

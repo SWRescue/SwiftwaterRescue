@@ -1,0 +1,15 @@
+# Etappe 11: Parität und Umschaltung
+
+Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organisationen, App-Version mit neuer Server-Adresse**. Die Etappe kommt in aufbauenden PRs: 11a Plattform (Versionen, Anzeigemodi), danach die übrigen offenen Punkte der Paritätsliste nach Fachgebiet, zuletzt Lasttest und Umschaltung. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0041](../adr/0041-versionen-und-anzeige.md).
+
+## Umfang
+
+| Nr. | Teil | Inhalt | Anforderungen | Stand |
+|---|---|---|---|---|
+| 1 | Versionen und Release | Datei `VERSION`, Workflow «Release» mit `aenderungen.json`, Stand zwischen Releases, öffentliche Systeminfo mit Kennung, Hinweis «Neue Version verfügbar», «Was ist neu», Versionswechsel im Applikationslog, Verwaltung «Versionen» | VS-01 bis VS-07, VS-09 bis VS-11 | 11a umgesetzt (ohne native App) |
+| 2 | Anzeigemodi | Nachtmodus rot (fest oder nach Sonnenstand), Handschuhmodus, Bildschirm wach halten | FS-04, FS-06 bis FS-08 | 11a umgesetzt (Web) |
+
+## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
+- **Anzeigemodi je Gerät**: Nacht, Handschuh und Wachhalten gelten für das Gerät, nicht für das Konto.
+- **«Was ist neu» erst ab der zweiten Version**: Beim ersten Besuch merkt sich der Browser die Version ohne Anzeige.
+- **Stand nur angemeldet**: Auch auf dem Testsystem sehen nur angemeldete Personen Commit und Umgebung.

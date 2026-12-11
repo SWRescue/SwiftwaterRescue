@@ -42,6 +42,7 @@ public static class IdentitaetApplication
         services.AddScoped<IHandler<RolleSpeichernBefehl, RolleDto>, RolleSpeichernHandler>();
         services.AddScoped<IHandler<RolleEntfernenBefehl, Erledigt>, RolleEntfernenHandler>();
         services.AddScoped<IHandler<MitgliederAbfrage, IReadOnlyList<MitgliedDto>>, MitgliederAbfrageHandler>();
+        services.AddScoped<IHandler<VersionenAbfrage, IReadOnlyList<GeraeteversionDto>>, VersionenAbfrageHandler>();
         services.AddScoped<IHandler<MitgliedAufnehmenBefehl, MitgliedDto>, MitgliedAufnehmenHandler>();
         services.AddScoped<IHandler<RollenZuweisenBefehl, Erledigt>, RollenZuweisenHandler>();
         services.AddScoped<IHandler<PasswortZuruecksetzenBefehl, Erledigt>, PasswortZuruecksetzenHandler>();

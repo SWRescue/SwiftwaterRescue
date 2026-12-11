@@ -26,10 +26,10 @@
     "einleitung": "Alarmierung, Koordination und Lageübersicht für Einsatzgruppen der Wasserrettung. Bitte melde dich an.",
     "system": "System",
     "version": "Version",
-    "umgebung": "Umgebung",
     "api_nicht_erreichbar": "Der Server ist nicht erreichbar.",
     "organisationen": "Deine Organisationen",
-    "offene_einladungen": "Offene Einladungen: {{anzahl}}"
+    "offene_einladungen": "Offene Einladungen: {{anzahl}}",
+    "stand": "Stand"
   },
   "kopf": {
     "navigation": "Hauptnavigation",
@@ -1018,13 +1018,18 @@
     "applog_frist": "Applikationslog löschen nach (Tage, 1–365)"
   },
   "farbschema": {
-    "titel": "Farbschema dieses Browsers",
+    "titel": "Anzeige auf diesem Gerät",
     "auto": "Automatisch (wie Gerät)",
     "dunkel": "Dunkel",
     "hell": "Hell",
-    "erklaerung": "Gilt nur für diesen Browser und wird nicht auf dem Server gespeichert.",
+    "erklaerung": "Farbschema, Handschuhmodus und Bildschirm gelten nur für dieses Gerät und werden nicht auf dem Server gespeichert.",
     "zu_hell": "Helles Farbschema",
-    "zu_dunkel": "Dunkles Farbschema"
+    "zu_dunkel": "Dunkles Farbschema",
+    "nacht": "Nacht (rot)",
+    "nachtauto": "Nachts automatisch rot (ab Sonnenuntergang)",
+    "handschuh": "Handschuhmodus: grössere Knöpfe und Listenzeilen",
+    "wachhalten": "Bildschirm während eines Einsatzes wach halten",
+    "wachhalten_nicht": "Dieser Browser kann den Bildschirm nicht wach halten."
   },
   "gruppen": {
     "titel": "Einsatzgruppen",
@@ -3079,5 +3084,24 @@
     "extern": "extern",
     "keine_kraefte": "Keine Einsatzkräfte mit Standort.",
     "keine_partnerlage": "Noch keine Lage der Partnerorganisationen."
+  },
+  "version": {
+    "version": "Version {{version}}",
+    "neu_verfuegbar": "Neue Version verfügbar",
+    "neu_laden": "Neu laden",
+    "was_ist_neu": "Was ist neu",
+    "keine_aenderungen": "Keine Änderungen erfasst."
+  },
+  "versionen": {
+    "titel": "Versionen",
+    "server": "Server: Version {{version}}",
+    "person": "Person",
+    "art": "Art",
+    "geraet": "Gerät",
+    "version": "Version",
+    "zuletzt": "Zuletzt verwendet",
+    "app": "App",
+    "browser": "Browser",
+    "leer": "Keine angemeldeten Geräte."
   }
 }

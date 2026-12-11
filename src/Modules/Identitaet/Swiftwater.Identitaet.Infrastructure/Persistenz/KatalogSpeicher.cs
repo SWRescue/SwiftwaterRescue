@@ -51,6 +51,9 @@ internal sealed class KatalogSpeicher(IdentitaetDbContext db) : IKatalogSpeicher
     public async Task<IReadOnlyList<Sitzung>> OffeneSitzungenAsync(KontoId kontoId, CancellationToken ct) =>
         await db.Sitzungen.Where(s => s.KontoId == kontoId && s.BeendetAm == null).ToListAsync(ct);
 
+    public async Task<IReadOnlyList<Sitzung>> OffeneSitzungenAsync(IReadOnlyCollection<KontoId> konten, CancellationToken ct) =>
+        await db.Sitzungen.Where(s => konten.Contains(s.KontoId) && s.BeendetAm == null).ToListAsync(ct);
+
     public void Hinzufuegen(Sitzung sitzung) => db.Sitzungen.Add(sitzung);
 
     public async Task<IReadOnlyList<Mitgliedschaft>> MitgliedschaftenAsync(KontoId kontoId, CancellationToken ct) =>

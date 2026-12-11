@@ -22,6 +22,7 @@ import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 
 /** Eigenes Konto: Profil und Geräte, Organisationen und Einladungen, Passwort (KO-05), zweiter Faktor (KO-12). */
+import { Versionszeile } from '../../shared/version/versionszeile';
 @Component({
   selector: 'sw-konto',
   imports: [
@@ -33,6 +34,7 @@ import { Meldung } from '../../shared/meldung/meldung';
     Profil,
     Karte,
     Meldung,
+    Versionszeile,
   ],
   templateUrl: './konto.html',
   changeDetection: ChangeDetectionStrategy.OnPush,

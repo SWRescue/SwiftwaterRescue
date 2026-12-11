@@ -275,6 +275,10 @@ export const routes: Routes = [
           import('./features/auswertung/replay-ansicht').then((m) => m.ReplayAnsicht),
       },
       {
+        path: 'versionen',
+        loadComponent: () => import('./features/organisation/versionen').then((m) => m.Versionen),
+      },
+      {
         path: 'applog',
         loadComponent: () => import('./features/organisation/applog').then((m) => m.Applog),
       },

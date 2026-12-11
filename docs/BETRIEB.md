@@ -170,12 +170,19 @@ Funk, E-Mail-Alarm und Erreichbarkeit (ADR 0022) stellt jede Organisation in der
 ## Native App (CI)
 Der Workflow `mobile.yml` läuft bei Änderungen in `mobile/`: `flutter analyze`, `flutter test`, dann Android-APK (Linux) und iOS-IPA (macOS) **ohne Signatur** als Artefakte des Laufs. Signaturschlüssel, Firebase-Angaben der App und Zugänge zu App Store Connect und Google Play kommen später nur als Secrets dazu, nie ins Repository.
 
+## Versionen und Release
+- Die Versionsnummer steht in der Datei `VERSION` (MAJOR.MINOR.PATCH) und gilt für Server, Web und App.
+- Ein Release entsteht nur über den Workflow «Release» (Actions → Release → Run workflow auf `main`, Stufe patch, minor oder major). Er erhöht `VERSION`, ergänzt `web/public/aenderungen.json` mit den Commits seit dem letzten Release («Was ist neu»), setzt den Tag `vX.Y.Z`, erstellt das GitHub-Release und startet die App-Pipeline auf dem Tag.
+- Zwischen zwei Releases trägt jedes Deployment den Abstand zum letzten Tag und den Commit (`1.2.3+4.abcdef0`); angemeldete Personen sehen ihn auf dem Testsystem in der Versionszeile.
+- Nach jedem Deployment mit neuer Version steht «Version a → b» im Applikationslog jeder Organisation.
+- Offene Browser zeigen nach einem Deployment innert 5 Minuten «Neue Version verfügbar».
+
 ## Prüfadressen
 - `/api/health` – Zustand des Prozesses, ohne Datenbank (für Azure Health Check und Überwachung)
 - `/api/health/bereit` – Zustand mit Datenbank
 - `/api/t/<mandant>/info` – Name der Organisation
 - `/api/push/konfiguration` – öffentliche Push-Konfiguration (`aktiv` zeigt, ob ein Dienstkonto eingerichtet ist)
-- `/api/plattform/systeminfo` – Version, Umgebung, Sprachen
+- `/api/plattform/systeminfo` – Version, Kennung des Deployments, Sprachen; angemeldet ausserhalb der Produktion auch der Stand (Commit, Umgebung)
 - `/api/openapi/v1.json` – API-Vertrag
 
 ## GitHub ohne Bezahlplan

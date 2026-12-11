@@ -14,7 +14,8 @@
     <Deterministic>true</Deterministic>
     <Authors>Swiftwater Rescue contributors</Authors>
     <Copyright>Copyright (c) 2026 Swiftwater Rescue contributors</Copyright>
-    <Version Condition="'$(Version)' == ''">0.1.0</Version>
+    <!-- VS-01: eine Versionsnummer für Server, Web-App und native App, gesetzt vom Workflow «Release» -->
+    <Version Condition="'$(Version)' == ''">$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)VERSION').Trim())</Version>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">

@@ -26,10 +26,10 @@
     "einleitung": "Allarme, coordinamento e quadro della situazione per i gruppi d’intervento del salvataggio in acqua. Accedi per continuare.",
     "system": "Sistema",
     "version": "Versione",
-    "umgebung": "Ambiente",
     "api_nicht_erreichbar": "Il server non è raggiungibile.",
     "organisationen": "Le tue organizzazioni",
-    "offene_einladungen": "Inviti in sospeso: {{anzahl}}"
+    "offene_einladungen": "Inviti in sospeso: {{anzahl}}",
+    "stand": "Build"
   },
   "kopf": {
     "navigation": "Navigazione principale",
@@ -1018,13 +1018,18 @@
     "applog_frist": "Elimina il log dopo (giorni, 1–365)"
   },
   "farbschema": {
-    "titel": "Tema di questo browser",
+    "titel": "Visualizzazione su questo dispositivo",
     "auto": "Automatico (come il dispositivo)",
     "dunkel": "Scuro",
     "hell": "Chiaro",
-    "erklaerung": "Vale solo per questo browser e non viene salvato sul server.",
+    "erklaerung": "Schema colori, modalità guanti e schermo valgono solo per questo dispositivo e non vengono salvati sul server.",
     "zu_hell": "Tema chiaro",
-    "zu_dunkel": "Tema scuro"
+    "zu_dunkel": "Tema scuro",
+    "nacht": "Notte (rosso)",
+    "nachtauto": "Rosso automatico di notte (dopo il tramonto)",
+    "handschuh": "Modalità guanti: pulsanti e righe più grandi",
+    "wachhalten": "Mantieni lo schermo acceso durante un intervento",
+    "wachhalten_nicht": "Questo browser non può mantenere lo schermo acceso."
   },
   "gruppen": {
     "titel": "Gruppi d'intervento",
@@ -3079,5 +3084,24 @@
     "extern": "esterno",
     "keine_kraefte": "Nessun soccorritore con posizione.",
     "keine_partnerlage": "Ancora nessuna situazione dalle organizzazioni partner."
+  },
+  "version": {
+    "version": "Versione {{version}}",
+    "neu_verfuegbar": "Nuova versione disponibile",
+    "neu_laden": "Ricarica",
+    "was_ist_neu": "Novità",
+    "keine_aenderungen": "Nessuna modifica registrata."
+  },
+  "versionen": {
+    "titel": "Versioni",
+    "server": "Server: versione {{version}}",
+    "person": "Persona",
+    "art": "Tipo",
+    "geraet": "Dispositivo",
+    "version": "Versione",
+    "zuletzt": "Ultimo utilizzo",
+    "app": "App",
+    "browser": "Browser",
+    "leer": "Nessun dispositivo connesso."
   }
 }

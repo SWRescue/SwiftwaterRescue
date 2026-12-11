@@ -57,6 +57,9 @@ public sealed class MandantAnlegenHandlerTests
         public Task<Mandant?> NachKennungAsync(MandantKennung kennung, CancellationToken ct) =>
             Task.FromResult(Mandanten.SingleOrDefault(m => m.Kennung == kennung));
 
+        public Task<Mandant?> NachIdAsync(MandantId id, CancellationToken ct) =>
+            Task.FromResult(Mandanten.SingleOrDefault(m => m.Id == id));
+
         public Task<bool> KennungVergebenAsync(MandantKennung kennung, CancellationToken ct) =>
             Task.FromResult(Mandanten.Any(m => m.Kennung == kennung));
 

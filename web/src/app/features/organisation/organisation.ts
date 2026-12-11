@@ -14,6 +14,7 @@ import { fehlerSchluessel } from '../../core/fehler';
 import { OrganisationKontext } from './organisation-kontext';
 import { Meldung } from '../../shared/meldung/meldung';
 import { Alarm } from '../../core/echtzeit/alarm';
+import { Versionszeile } from '../../shared/version/versionszeile';
 import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
 import { Api } from '../../core/api/generiert/api';
 import { faelligkeitenAusfuehren } from '../../core/api/generiert/fn/kommunikation/faelligkeiten-ausfuehren';
@@ -25,7 +26,15 @@ export const FAELLIGKEITEN_MS = 60_000;
 /** Rahmen der Verwaltung einer Organisation mit den Bereichen, die die eigenen Rechte erlauben. */
 @Component({
   selector: 'sw-organisation',
-  imports: [TranslocoDirective, RouterLink, RouterLinkActive, RouterOutlet, Meldung, Alarm],
+  imports: [
+    TranslocoDirective,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
+    Meldung,
+    Alarm,
+    Versionszeile,
+  ],
   providers: [OrganisationKontext],
   template: `
     <main *transloco="let t" class="seite breit">
@@ -190,6 +199,11 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('assistent.titel')
             }}</a>
           }
+          @if (versionen()) {
+            <a routerLink="versionen" routerLinkActive="aktiv" data-test="nav-versionen">{{
+              t('versionen.titel')
+            }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -201,6 +215,7 @@ export const FAELLIGKEITEN_MS = 60_000;
           <a [routerLink]="['/rechtliches', mandant()]" data-test="link-rechtliches">{{
             t('rechtliches.titel')
           }}</a>
+          <sw-versionszeile [neuigkeiten]="true" />
         </footer>
       } @else {
         <p>{{ t('allgemein.laedt') }}</p>
@@ -237,6 +252,7 @@ export class Organisation {
   protected readonly ausbildung = this.kontext.darf('skills');
   protected readonly einstellungen = this.kontext.darf('cfg_func');
   protected readonly applog = this.kontext.darf('applog');
+  protected readonly versionen = this.kontext.darf('versions');
   protected readonly aufzeichnungen = this.kontext.darf('stats');
   private readonly reviewsErstellen = this.kontext.darf('aar');
   private readonly reviewsFreigeben = this.kontext.darf('aar_rel');

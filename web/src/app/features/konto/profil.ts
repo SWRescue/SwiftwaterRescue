@@ -21,6 +21,7 @@ import { Farbschema, FarbschemaService } from '../../shared/farbschema/farbschem
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 
+import { wachhaltenMoeglich } from '../../shared/farbschema/wachhalten';
 /** Kantenlänge des verkleinerten Profilbilds; so bleibt die Data-URL unter der Grenze des Servers. */
 const BILD_PX = 256;
 
@@ -100,8 +101,31 @@ const BILD_PX = 256;
             <option value="auto">{{ t('farbschema.auto') }}</option>
             <option value="dunkel">{{ t('farbschema.dunkel') }}</option>
             <option value="hell">{{ t('farbschema.hell') }}</option>
+            <option value="nacht">{{ t('farbschema.nacht') }}</option>
+            <option value="nachtauto">{{ t('farbschema.nachtauto') }}</option>
           </select>
         </label>
+        <label class="zeile">
+          <input
+            type="checkbox"
+            [checked]="farbschema.handschuh()"
+            (change)="farbschema.handschuhSetzen($any($event.target).checked)"
+            data-test="handschuh"
+          />
+          {{ t('farbschema.handschuh') }}
+        </label>
+        <label class="zeile">
+          <input
+            type="checkbox"
+            [checked]="farbschema.wachHalten()"
+            (change)="farbschema.wachHaltenSetzen($any($event.target).checked)"
+            data-test="wachhalten"
+          />
+          {{ t('farbschema.wachhalten') }}
+        </label>
+        @if (!wachMoeglich) {
+          <p class="hinweis">{{ t('farbschema.wachhalten_nicht') }}</p>
+        }
         <p class="hinweis">{{ t('farbschema.erklaerung') }}</p>
       </sw-karte>
 
@@ -140,6 +164,7 @@ export class Profil implements OnInit {
   private readonly sitzung = inject(SitzungService);
   private readonly transloco = inject(TranslocoService);
   protected readonly farbschema = inject(FarbschemaService);
+  protected readonly wachMoeglich = wachhaltenMoeglich();
   protected readonly aktion = new Aktion();
   protected readonly sprachen = SPRACHEN;
 

@@ -10,7 +10,7 @@ on:
     paths: ['mobile/**', '.github/workflows/mobile.yml']
   pull_request:
     paths: ['mobile/**', '.github/workflows/mobile.yml']
-  workflow_dispatch:
+  workflow_dispatch: # auch vom Workflow «Release» mit dem Tag vX.Y.Z gestartet (VS-02)
 
 permissions:
   contents: read
@@ -58,7 +58,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: APK bauen (Debug-Schlüssel)
-        run: flutter build apk --release --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-name="$(cat ../../VERSION)" --build-number=${{ github.run_number }}
       - uses: actions/upload-artifact@v7
         with:
           name: android-apk
@@ -79,7 +79,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - name: App bauen (ohne Codesignatur)
-        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+        run: flutter build ios --release --no-codesign --build-name="$(cat ../../VERSION)" --build-number=${{ github.run_number }}
       - name: Paket für die Prüfung
         run: |
           mkdir -p out/Payload

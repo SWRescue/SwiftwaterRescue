@@ -96,3 +96,11 @@ public sealed record MeineOrganisationDto(Guid Id, string Kennung, string Name, 
 /// <param name="IstSystemadministrator">Hat alle Rechte.</param>
 /// <param name="Rechte">Wirksame Rechte.</param>
 public sealed record MeineRechteDto(string Kennung, string Name, bool IstSystemadministrator, IReadOnlyList<string> Rechte);
+
+/// <summary>Ein angemeldetes Gerät mit der gemeldeten Version (VS-07).</summary>
+/// <param name="Name">Name der Person.</param>
+/// <param name="Art">Browser oder App.</param>
+/// <param name="Geraet">Bezeichnung des Geräts.</param>
+/// <param name="AppVersion">Gemeldete Version der App; bei Browsern leer.</param>
+/// <param name="ZuletztVerwendetAm">Letzte Verwendung.</param>
+public sealed record GeraeteversionDto(string Name, GeraeteartDto Art, string? Geraet, string? AppVersion, DateTimeOffset ZuletztVerwendetAm);

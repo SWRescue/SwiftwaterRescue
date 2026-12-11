@@ -192,6 +192,8 @@ const merken = (k: string, v: string) => {
  * Einsatzkräfte, abgesuchte Strecken, Flussdistanz und Objekte am Gewässer. Alle Bedienelemente liegen im Menü ☰ und in
  * Seitenfenstern; die Einsatzansicht (Annahme, Nachrichten, Rettlinge, Log) ist ein Seitenfenster.
  */
+import { FarbschemaService } from '../../shared/farbschema/farbschema.service';
+import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
 @Component({
   selector: 'sw-lagekarte',
   imports: [
@@ -422,6 +424,15 @@ const merken = (k: string, v: string) => {
               </nav>
             }
             @case ('ansicht') {
+              <label class="zeile">
+                <input
+                  type="checkbox"
+                  [checked]="farbschemaDienst.handschuh()"
+                  (change)="farbschemaDienst.handschuhSetzen($any($event.target).checked)"
+                  data-test="ansicht-handschuh"
+                />
+                🧤 {{ t('farbschema.handschuh') }}
+              </label>
               <label>
                 {{ t('lage.grundkarte') }}
                 <select [ngModel]="karteGewaehlt()" (ngModelChange)="karteWaehlen($event)">
@@ -1071,6 +1082,7 @@ export class Lagekarte {
     const mandant = this.kontext.kennung();
     return mandant ? { mandant, id: this.id() } : undefined;
   };
+  protected readonly farbschemaDienst = inject(FarbschemaService);
   protected readonly lage = resource({
     params: this.params,
     loader: ({ params }) => this.api.invoke(lageAbfragen, params),
@@ -1295,6 +1307,14 @@ export class Lagekarte {
   private readonly kachelVersion = signal(0);
 
   constructor() {
+    // FS-08: Bildschirm wach halten, solange die Karte offen ist; FS-06: Sonnenuntergang am Einsatzort.
+    bildschirmWachHalten();
+    effect(() => {
+      const pls = this.bild.value()?.pls;
+      if (pls) {
+        this.farbschemaDienst.ortSetzen(Number(pls.breite), Number(pls.laenge));
+      }
+    });
     neuLaden(
       () => {
         this.lage.reload();

@@ -8,7 +8,7 @@
 #>
 [CmdletBinding()]
 param(
-  [string] $Version = '0.1.0',
+  [string] $Version = (Get-Content (Join-Path $PSScriptRoot '../../VERSION') -Raw).Trim(),
   [string] $Ausgabe = (Join-Path $PSScriptRoot '../../artifacts/iis'),
   [switch] $OhneWeb
 )

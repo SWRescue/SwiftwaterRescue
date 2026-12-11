@@ -1,0 +1,54 @@
+# Release (VS-01, VS-02): von Hand auf main starten. Erhöht VERSION, schreibt «Was ist neu»
+# (web/public/aenderungen.json), setzt den Tag vX.Y.Z, veröffentlicht das GitHub-Release mit Release Notes
+# und startet die App-Builds für genau diese Version.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      stufe:
+        description: 'Welche Stelle der Version steigt'
+        type: choice
+        options: [patch, minor, major]
+        default: minor
+
+permissions:
+  contents: write
+  actions: write # App-Builds starten
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Version erhöhen und veröffentlichen
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Version und Notes
+        id: v
+        run: echo "version=$(python3 tools/release/release.py '${{ inputs.stufe }}' --notes "$RUNNER_TEMP/notes.md")" >> "$GITHUB_OUTPUT"
+      - name: Commit und Tag
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add VERSION web/public/aenderungen.json
+          git commit -m "Release v$VERSION"
+          git tag "v$VERSION"
+          git push origin HEAD:main "v$VERSION"
+      - name: GitHub-Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: gh release create "v$VERSION" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+      - name: App-Builds starten
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: gh workflow run mobile.yml --ref "v$VERSION"

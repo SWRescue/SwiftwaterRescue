@@ -92,7 +92,7 @@ jobs:
           cache-dependency-path: web/package-lock.json
       - name: Paket erstellen
         shell: pwsh
-        run: ./deploy/iis/paket.ps1 -Version "0.1.0-ci.${{ github.run_number }}"
+        run: ./deploy/iis/paket.ps1 -Version "$((Get-Content VERSION).Trim())-ci.${{ github.run_number }}"
       - uses: actions/upload-artifact@v7
         with:
           name: iis-paket

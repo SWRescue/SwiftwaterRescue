@@ -326,17 +326,17 @@ Regeln:
 | EM-06 | Kommunikation | 7 | umgesetzt | Läuft bereits ein Einsatz desselben Einsatztyps, startet keiner; die E-Mail wird in seinem Log vermerkt … | Vermerk im Einsatzlog (`mail`) |
 | EM-07 | Kommunikation | 7 | umgesetzt | Eingang über ein IMAP-Postfach (SSL/TLS, STARTTLS), abgerufen bei Anfragen offener Apps in einstellbarem … | IMAP (MailKit), Webhook und Cron mit Schlüssel (ADR 0022) |
 | EM-08 | Kommunikation | 7 | umgesetzt | Alle Einstellungen in der Verwaltung unter der neuen Kategorie «Konnektivität» (eigenes Recht … | Recht `cfg_conn`, Verlauf und Prüfen ohne Alarm |
-| VS-01 | Plattform | 1 | offen | Web-App, Server und native App haben eine gemeinsame Versionsnummer MAJOR.MINOR.PATCH, vor dem … |  |
-| VS-02 | Plattform | 1 | offen | Releases sind im Quellcode als Tag vX.Y.Z auf main markiert und als GitHub-Release mit Release Notes … |  |
-| VS-03 | Plattform | 1 | offen | Test- und Entwicklungssysteme zeigen zwischen zwei Releases den Abstand zum letzten Release und den Commit … |  |
-| VS-04 | Plattform | 1 | offen | Die Release-Version ist auch ohne Anmeldung sichtbar (Anmeldung, Seite «Impressum, Lizenzen & … |  |
-| VS-05 | Plattform | 1 | offen | «Was ist neu»: Nach einem Update zeigen Web-App, Verwaltung und native App einmal die Änderungen seit der … |  |
-| VS-06 | Plattform | 1 | offen | Läuft auf dem Server inzwischen eine neuere Fassung als die geladene Seite, erscheint der Hinweis «Neue … |  |
-| VS-07 | Plattform | 1 | offen | Die native App meldet ihre Version dem Server; die Verwaltung (System → «Versionen», eigenes Recht) zeigt … |  |
+| VS-01 | Plattform | 1 | umgesetzt | Web-App, Server und native App haben eine gemeinsame Versionsnummer MAJOR.MINOR.PATCH, vor dem … | Datei `VERSION` als Quelle für Server, Web und App (`--build-name`); Etappe 11a |
+| VS-02 | Plattform | 1 | umgesetzt | Releases sind im Quellcode als Tag vX.Y.Z auf main markiert und als GitHub-Release mit Release Notes … | Workflow «Release» (`release.yml`, `tools/release/release.py`): Tag `vX.Y.Z`, GitHub-Release, `aenderungen.json` |
+| VS-03 | Plattform | 1 | umgesetzt | Test- und Entwicklungssysteme zeigen zwischen zwei Releases den Abstand zum letzten Release und den Commit … | Deployment setzt `Abstand.Commit` als Build-Zusatz; Anzeige «Stand» nur angemeldet ausserhalb Produktion |
+| VS-04 | Plattform | 1 | umgesetzt | Die Release-Version ist auch ohne Anmeldung sichtbar (Anmeldung, Seite «Impressum, Lizenzen & … | Versionszeile auf Anmeldung, Rechtliches, Konto und in der Verwaltung |
+| VS-05 | Plattform | 1 | umgesetzt | «Was ist neu»: Nach einem Update zeigen Web-App, Verwaltung und native App einmal die Änderungen seit der … | «Was ist neu» im Web einmal je neue Version (`aenderungen.json`); native App mit Etappe 11 App |
+| VS-06 | Plattform | 1 | umgesetzt | Läuft auf dem Server inzwischen eine neuere Fassung als die geladene Seite, erscheint der Hinweis «Neue … | Hinweis «Neue Version verfügbar» über die Kennung der Systeminfo (alle 5 min und beim Zurückkehren) |
+| VS-07 | Plattform | 1 | umgesetzt | Die native App meldet ihre Version dem Server; die Verwaltung (System → «Versionen», eigenes Recht) zeigt … | Verwaltung «Versionen» (Recht `versions`) mit Geräten und gemeldeten App-Versionen; Meldung der Version bei der Anmeldung |
 | VS-08 | Plattform | 1 | offen | In der Verwaltung lässt sich eine Mindestversion der App festlegen. Ältere Apps zeigen nur den Hinweis … |  |
-| VS-09 | Plattform | 1 | offen | Jedes Deployment einer neuen Version steht im Applikationslog («Version a → b») |  |
-| VS-10 | Plattform | 1 | offen | Android- und iOS-App desselben Pipeline-Laufs haben dieselbe Build-Nummer; sie steigt mit jedem Lauf um 1 … |  |
-| VS-11 | Plattform | 1 | offen | Ohne Anmeldung lässt sich der ausgelieferte Code-Stand nicht nachschlagen: Die Kennung, an der die Seiten … |  |
+| VS-09 | Plattform | 1 | umgesetzt | Jedes Deployment einer neuen Version steht im Applikationslog («Version a → b») | Fälligkeit `Versionswechsel` je Mandant schreibt «Version a → b» ins Applikationslog |
+| VS-10 | Plattform | 1 | umgesetzt | Android- und iOS-App desselben Pipeline-Laufs haben dieselbe Build-Nummer; sie steigt mit jedem Lauf um 1 … | `mobile.yml`: Build-Nummer `github.run_number` für Android und iOS |
+| VS-11 | Plattform | 1 | umgesetzt | Ohne Anmeldung lässt sich der ausgelieferte Code-Stand nicht nachschlagen: Die Kennung, an der die Seiten … | Systeminfo ohne Anmeldung nur mit Kennung (Hash), Stand und Commit nur angemeldet |
 | DM-01 | Oeffentlich | 10 | umgesetzt | Einsatzkräfte können die Einsatz-App in einem Demo-Modus kennenlernen, isoliert von echten Einsätzen und … | 10b: Demo-Server im Browser (ADR 0038) |
 | DM-02 | Oeffentlich | 10 | offen | Der Demo-Modus ist ohne Anmeldung (Link bei der Anmeldung) und angemeldet (Profil, Karte «Demo-Modus», in … | Teilweise in 10b: Web ohne Anmeldung (Link bei der Anmeldung) und angemeldet (Konto, Karte «Demo-Modus», neuer Tab); native App offen |
 | DM-03 | Oeffentlich | 10 | umgesetzt | Der Demo-Modus läuft vollständig im Browser bzw. in der App und sendet nichts an den Server (gelesen … | 10b |
@@ -504,11 +504,11 @@ Regeln:
 | FS-01 | Plattform | 2 | umgesetzt | Alle Seiten der Web-Oberfläche (Einsatz-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, … | Alle bisherigen Seiten; neue Seiten verwenden die gemeinsamen Farbvariablen |
 | FS-02 | Plattform | 2 | umgesetzt | Jede Person wählt das Farbschema je Gerät und Browser: «Automatisch (wie Gerät)» (Standard), «Dunkel» oder … | Wahl im Profil, Knopf ☀️/🌙 in der Kopfzeile |
 | FS-03 | Plattform | 2 | umgesetzt | Bei «Automatisch» folgt die Oberfläche der Geräteeinstellung auch während der Anzeige; die Farbe der … | |
-| FS-04 | Plattform | 1 | offen | Kartensymbole, Kartenbeschriftungen und das Profil der Fliessgeschwindigkeit bleiben in beiden Schemata … |  |
+| FS-04 | Plattform | 1 | umgesetzt | Kartensymbole, Kartenbeschriftungen und das Profil der Fliessgeschwindigkeit bleiben in beiden Schemata … | Karten-Kacheln im Nachtmodus gedimmt, Symbole und Beschriftungen unverändert |
 | FS-05 | Plattform | 1 | offen | Grenze: Die native App (Flutter) hat keine eigene Wahl hell/dunkel (folgt dem Gerät; Nachtmodus siehe … |  |
-| FS-06 | Plattform | 1 | offen | Nachtmodus (rot): Zusätzlich zu hell und dunkel gibt es ein rotes Schema, in dem die ganze Oberfläche samt … |  |
-| FS-07 | Plattform | 1 | offen | Handschuhmodus: Je Gerät lassen sich Knöpfe, Listenzeilen, Auswahlfelder, Kontrollkästchen, Kartenknöpfe … |  |
-| FS-08 | Plattform | 1 | offen | Bildschirm wach halten: Je Gerät lässt sich einschalten, dass der Bildschirm nicht abdunkelt, solange ein … |  |
+| FS-06 | Plattform | 1 | umgesetzt | Nachtmodus (rot): Zusätzlich zu hell und dunkel gibt es ein rotes Schema, in dem die ganze Oberfläche samt … | Farbschema «Nacht (rot)» und «Nacht automatisch» (Sonnenstand am Einsatzort) im Profil; Web |
+| FS-07 | Plattform | 1 | umgesetzt | Handschuhmodus: Je Gerät lassen sich Knöpfe, Listenzeilen, Auswahlfelder, Kontrollkästchen, Kartenknöpfe … | Handschuhmodus im Profil und im Fenster «Ansicht» der Lagekarte; Web |
+| FS-08 | Plattform | 1 | umgesetzt | Bildschirm wach halten: Je Gerät lässt sich einschalten, dass der Bildschirm nicht abdunkelt, solange ein … | Bildschirm wach halten (Wake Lock) auf der Lagekarte; Web |
 | FS-09 | Plattform | 1 | offen | Nachtmodus, Handschuhmodus und Wachhalten gibt es auch in der nativen App (Einstellungen, Abschnitt … |  |
 | FS-10 | Plattform | 1 | offen | Grenze: Grosse Kacheln für SOS, Wasserzeit und Nachricht im Handschuhmodus sind nicht umgesetzt |  |
 | ST-01 | Einsatz | 4 | offen | Funktion «Statusmeldungen und Eintreffzeit der Einsatzkräfte», je Einsatztyp ein-/ausschaltbar. Jede … | Mit Etappe 5 (Karte und Ziele) |
