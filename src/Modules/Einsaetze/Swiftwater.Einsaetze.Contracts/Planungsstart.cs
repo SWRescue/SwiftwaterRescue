@@ -10,6 +10,12 @@ public interface IPlanungsstart
     /// Übungsleitung. Die Übungsleitung hat ohne Teilnahme die Rechte der Einsatzleitung.
     /// </summary>
     Task<Result<Guid>> StartenAsync(Planungsstart start, CancellationToken ct);
+
+    /// <summary>
+    /// Was eine gemeinsame Übung des Typs bei den Partnerorganisationen aufbieten kann, mit deren aktiven Personen für
+    /// die Übungsleitung (PO-10). Die Rechte prüft das Modul Planungen.
+    /// </summary>
+    Task<IReadOnlyList<PartnerAufgebotDto>> PartnerAsync(Guid einsatztypId, CancellationToken ct);
 }
 
 /// <summary>Daten eines Starts aus einer Planung.</summary>
@@ -22,6 +28,7 @@ public interface IPlanungsstart
 /// <param name="Personen">Aufgebotene Einzelpersonen.</param>
 /// <param name="Alle">Alle beim Typ aufbietbaren Gruppen.</param>
 /// <param name="Uebungsleitung">Personen der Übungsleitung.</param>
+/// <param name="Partner">Gemeinsame Übung: Gruppen und Übungsleitung bei Partnern (PO-10).</param>
 public sealed record Planungsstart(
     Guid Akteur,
     Guid PlanungId,
@@ -31,7 +38,8 @@ public sealed record Planungsstart(
     IReadOnlyList<Guid> Gruppen,
     IReadOnlyList<Guid> Personen,
     bool Alle,
-    IReadOnlyList<Guid> Uebungsleitung);
+    IReadOnlyList<Guid> Uebungsleitung,
+    IReadOnlyList<PartnerAuswahl>? Partner = null);
 
 /// <summary>
 /// Vorbereitete Abläufe im laufenden Einsatz ausführen: freigegebene Übungselemente (UE-02, UE-03) und geladene

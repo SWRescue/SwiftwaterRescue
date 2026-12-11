@@ -62,6 +62,8 @@ public static class PlanungenApplication
         Handler<PlanungenMitglieder>(services);
         Handler<UebungselementeVerwaltung>(services);
         Handler<UebungImEinsatz>(services);
+        Handler<Partneruebungen>(services);
+        services.AddScoped<Foederation.Contracts.IPartnerroute, PlanungenLeitungRoute>();
         services.AddScoped<IPersonEntfernt, PlanungenPersonEntfernt>();
         return services;
     }

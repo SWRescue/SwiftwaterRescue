@@ -15,14 +15,21 @@ public sealed record EinsatzStartenAnfrage(Guid EinsatztypId, string Meldung, Da
 /// <summary>Aufgebotene Einsatzgruppen einer Partnerorganisation (PO-04).</summary>
 /// <param name="PartnerId">Vereinbarung mit dem Partner.</param>
 /// <param name="Gruppen">Einsatzgruppen beim Partner.</param>
-public sealed record PartnerAuswahl(Guid PartnerId, IReadOnlyList<Guid> Gruppen);
+/// <param name="Leitung">Gemeinsame Übung: Personen des Partners in der Übungsleitung, ohne Alarm (PO-10).</param>
+public sealed record PartnerAuswahl(Guid PartnerId, IReadOnlyList<Guid> Gruppen, IReadOnlyList<Guid>? Leitung = null);
 
 /// <summary>Was man bei einer Partnerorganisation aufbieten kann (PO-03, PO-04).</summary>
 /// <param name="PartnerId">Vereinbarung.</param>
 /// <param name="Name">Name des Partners.</param>
 /// <param name="Gruppen">Freigegebene Einsatzgruppen; leer, wenn der Typ dort nichts auslöst.</param>
 /// <param name="Fehler">Fehlercode, wenn der Partner nicht antwortet oder den Typ nicht zugeordnet hat.</param>
-public sealed record PartnerAufgebotDto(Guid PartnerId, string Name, IReadOnlyList<PartnerGruppeDto> Gruppen, string? Fehler);
+/// <param name="Personen">Aktive Personen beim Partner, nur für gemeinsame Übungen (PO-10).</param>
+public sealed record PartnerAufgebotDto(Guid PartnerId, string Name, IReadOnlyList<PartnerGruppeDto> Gruppen, string? Fehler, IReadOnlyList<PartnerPersonDto>? Personen = null);
+
+/// <summary>Aktive Person einer Partnerorganisation (Auswahl der Übungsleitung einer gemeinsamen Übung, PO-10).</summary>
+/// <param name="Id">Kennung beim Partner.</param>
+/// <param name="Name">Anzeigename.</param>
+public sealed record PartnerPersonDto(Guid Id, string Name);
 
 /// <summary>Einsatzgruppe beim Partner.</summary>
 /// <param name="Id">Kennung beim Partner.</param>

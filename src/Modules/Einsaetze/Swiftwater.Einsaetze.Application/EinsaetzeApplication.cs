@@ -25,6 +25,7 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<GemeinsamSchreibenBefehl, GemeinsamNachrichtDto>, GemeinsamSchreibenHandler>();
         services.AddScoped<IEinsatzVerzeichnis, EinsatzVerzeichnis>();
         services.AddScoped<IEinsatzZugriff, EinsatzZugriff>();
+        services.AddScoped<IVerbundZugriff, VerbundZugriff>();
         services.AddScoped<ITeilnahmeVerlauf, TeilnahmeVerlauf>();
         services.AddScoped<ISystemstart, Systemstarter>();
         services.AddScoped<IPlanungsstart, Planungsstarter>();

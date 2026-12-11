@@ -18939,6 +18939,96 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/funk/konferenz/gemeinsam": {
+      "post": {
+        "tags": [
+          "Kommunikation"
+        ],
+        "summary": "Zugang zur gemeinsamen Konferenz aller Organisationen eines gemeinsamen Einsatzes (PO-09).",
+        "operationId": "GemeinsameKonferenzToken",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KonferenzDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsaetze/{id}/funk/konferenz/beitritt": {
       "post": {
         "tags": [
@@ -26768,6 +26858,99 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/planungen/partner": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Gemeinsame Übung: freigegebene Gruppen und aktive Personen der Partnerorganisationen für den Typ (PO-10).",
+        "operationId": "PlanungPartnerAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "typ",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartnerAufgebotDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/verwaltung/planungen/{id}": {
       "put": {
         "tags": [
@@ -28076,6 +28259,90 @@
           },
           "204": {
             "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/planungen/partner": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Gemeinsame Übungen von Partnerorganisationen, in denen die Person zur Übungsleitung gehört (PO-10, nur lesend).",
+        "operationId": "PartnerplanungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartnerplanungDto"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -43376,6 +43643,16 @@
               "string"
             ],
             "description": "Fehlercode, wenn der Partner nicht antwortet oder den Typ nicht zugeordnet hat."
+          },
+          "personen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PartnerPersonDto"
+            },
+            "description": "Aktive Personen beim Partner, nur für gemeinsame Übungen (PO-10)."
           }
         },
         "description": "Was man bei einer Partnerorganisation aufbieten kann (PO-03, PO-04)."
@@ -43399,6 +43676,17 @@
               "format": "uuid"
             },
             "description": "Einsatzgruppen beim Partner."
+          },
+          "leitung": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Gemeinsame Übung: Personen des Partners in der Übungsleitung, ohne Alarm (PO-10)."
           }
         },
         "description": "Aufgebotene Einsatzgruppen einer Partnerorganisation (PO-04)."
@@ -43853,6 +44141,96 @@
           }
         },
         "description": "Markierung einer Partnerorganisation."
+      },
+      "PartnerPersonDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung beim Partner.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Anzeigename."
+          }
+        },
+        "description": "Aktive Person einer Partnerorganisation (Auswahl der Übungsleitung einer gemeinsamen Übung, PO-10)."
+      },
+      "PartnerplanungDto": {
+        "required": [
+          "organisation",
+          "titel",
+          "meldung",
+          "typname",
+          "beginn",
+          "ende",
+          "ort",
+          "angaben",
+          "gestartet"
+        ],
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "Partnerorganisation, die die Übung vorbereitet."
+          },
+          "titel": {
+            "type": "string",
+            "description": "Titel."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Aufgebotsmeldung."
+          },
+          "typname": {
+            "type": "string",
+            "description": "Einsatztyp beim Partner."
+          },
+          "beginn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beginn oder leer.",
+            "format": "date-time"
+          },
+          "ende": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende oder leer.",
+            "format": "date-time"
+          },
+          "ort": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ort oder leer."
+          },
+          "angaben": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Weitere Angaben oder leer."
+          },
+          "gestartet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gestartet am oder leer.",
+            "format": "date-time"
+          }
+        },
+        "description": "Gemeinsame Übung einer Partnerorganisation, in der die Person zur Übungsleitung gehört (PO-10, nur lesend)."
       },
       "PartnerPlsDto": {
         "required": [
@@ -44620,6 +44998,16 @@
           "angemeldeteAufbieten": {
             "type": "boolean",
             "description": "Beim Start die Angemeldeten alarmieren."
+          },
+          "partner": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PlanungPartnerDto"
+            },
+            "description": "Gemeinsame Übung: Gruppen und Übungsleitung der Partnerorganisationen (PO-10)."
           }
         },
         "description": "Planung (vorbereitete Übung) anlegen oder ändern (UE-01, UE-07, UE-08, UE-09)."
@@ -44692,6 +45080,38 @@
           }
         },
         "description": "Gestartete Planung."
+      },
+      "PlanungPartnerDto": {
+        "required": [
+          "partnerId",
+          "gruppen",
+          "leitung"
+        ],
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "string",
+            "description": "Partnerorganisation.",
+            "format": "uuid"
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Aufgebotene Einsatzgruppen beim Partner."
+          },
+          "leitung": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Personen des Partners in der Übungsleitung (ohne Alarm)."
+          }
+        },
+        "description": "Partnerorganisation einer gemeinsamen Übung (PO-10)."
       },
       "PlanungsanmeldungAnfrage": {
         "required": [

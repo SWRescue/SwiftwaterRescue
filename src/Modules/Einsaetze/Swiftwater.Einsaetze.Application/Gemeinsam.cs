@@ -36,11 +36,11 @@ internal static partial class Verbundformat
         return Fehler.Validierung("foederation.anfrage_ungueltig", "Die Anfrage des Partners ist ungültig.");
     }
 
-    public sealed record OptionenDaten(string Typ);
+    public sealed record OptionenDaten(string Typ, bool Personen = false);
 
-    public sealed record OptionenAntwort(bool Typ, IReadOnlyList<PartnerGruppeDto> Gruppen);
+    public sealed record OptionenAntwort(bool Typ, IReadOnlyList<PartnerGruppeDto> Gruppen, IReadOnlyList<PartnerPersonDto>? Personen = null);
 
-    public sealed record StartDaten(Guid Schluessel, string Typ, string Meldung, DateTimeOffset? Alarmzeit, IReadOnlyList<Guid> Gruppen, IReadOnlyList<string> Beteiligte);
+    public sealed record StartDaten(Guid Schluessel, string Typ, string Meldung, DateTimeOffset? Alarmzeit, IReadOnlyList<Guid> Gruppen, IReadOnlyList<string> Beteiligte, IReadOnlyList<Guid>? Leitung = null);
 
     public sealed record StartAntwort(Guid Einsatz);
 
@@ -58,9 +58,13 @@ public sealed class Verbunddienst(EinsatzDienst dienst, IPartnerverzeichnis? par
     private static readonly Fehler Ungueltig = Fehler.Validierung("einsatz.partner_ungueltig", "Mindestens eine Partnerorganisation ist nicht bereit.");
 
     /// <summary>Freigegebene Gruppen der Partner für den Typ; nur wer alle Einsatzgruppen aufbieten darf (PO-04).</summary>
-    public async Task<IReadOnlyList<PartnerAufgebotDto>> OptionenAsync(Guid akteur, Guid typId, CancellationToken ct)
+    public async Task<IReadOnlyList<PartnerAufgebotDto>> OptionenAsync(Guid akteur, Guid typId, CancellationToken ct) =>
+        partner is null || !(await dienst.AufgebotsrechtAsync(akteur, ct)).Alle ? [] : await OptionenAsync(typId, false, ct);
+
+    /// <summary>Freigegebene Gruppen der Partner, für gemeinsame Übungen mit deren Personen (PO-10); ohne Rechteprüfung.</summary>
+    public async Task<IReadOnlyList<PartnerAufgebotDto>> OptionenAsync(Guid typId, bool personen, CancellationToken ct)
     {
-        if (partner is null || !(await dienst.AufgebotsrechtAsync(akteur, ct)).Alle)
+        if (partner is null)
         {
             return [];
         }
@@ -69,7 +73,7 @@ public sealed class Verbunddienst(EinsatzDienst dienst, IPartnerverzeichnis? par
         // Nacheinander: der Aufruf teilt sich den Datenbankkontext dieser Anfrage
         foreach (var p in (await partner.PartnerAsync(ct)).Where(p => p.Bereit).OrderBy(p => p.Name, StringComparer.CurrentCulture))
         {
-            var antwort = await partner.SendenAsync(p.Id, Verbundformat.Optionen, Verbundformat.Node(new Verbundformat.OptionenDaten(typId.ToString())), ct);
+            var antwort = await partner.SendenAsync(p.Id, Verbundformat.Optionen, Verbundformat.Node(new Verbundformat.OptionenDaten(typId.ToString(), personen)), ct);
             if (!antwort.Ok)
             {
                 liste.Add(new PartnerAufgebotDto(p.Id, p.Name, [], antwort.Fehlercode));
@@ -80,7 +84,7 @@ public sealed class Verbunddienst(EinsatzDienst dienst, IPartnerverzeichnis? par
             liste.Add(!o.IstErfolg
                 ? new PartnerAufgebotDto(p.Id, p.Name, [], o.Fehler.Code)
                 : o.Wert.Typ
-                    ? new PartnerAufgebotDto(p.Id, p.Name, o.Wert.Gruppen, null)
+                    ? new PartnerAufgebotDto(p.Id, p.Name, o.Wert.Gruppen, null, personen ? o.Wert.Personen ?? [] : null)
                     : new PartnerAufgebotDto(p.Id, p.Name, [], "foederation.typ_fehlt"));
         }
 
@@ -141,15 +145,17 @@ public sealed class Verbunddienst(EinsatzDienst dienst, IPartnerverzeichnis? par
         var beteiligte = verbund.Partner.Select(p => p.Name).Prepend(eigener).ToList();
         foreach (var p in verbund.Partner.ToList())
         {
-            var gruppen = auswahl.FirstOrDefault(a => a.PartnerId == p.PartnerId)?.Gruppen ?? [];
-            if (gruppen.Count == 0 && p.EinsatzId is null)
+            var gewaehlt = auswahl.FirstOrDefault(a => a.PartnerId == p.PartnerId);
+            var gruppen = gewaehlt?.Gruppen ?? [];
+            var leitung = p.EinsatzId is null ? gewaehlt?.Leitung ?? [] : [];
+            if (gruppen.Count == 0 && leitung.Count == 0 && p.EinsatzId is null)
             {
                 continue;
             }
 
             // Bisherige Partner erhalten nur die neue Liste der Beteiligten
             var daten = new Verbundformat.StartDaten(verbund.Schluessel, einsatz.EinsatztypId.ToString(), einsatz.Meldung, einsatz.Alarmzeit, gruppen,
-                [.. beteiligte.Where(n => n != p.Name)]);
+                [.. beteiligte.Where(n => n != p.Name)], leitung.Count > 0 ? leitung : null);
             var antwort = await partner.SendenAsync(p.PartnerId, Verbundformat.Start, Verbundformat.Node(daten), ct);
             var start = antwort.Ok ? Verbundformat.Lesen<Verbundformat.StartAntwort>(antwort.Daten) : null;
             verbund.PartnerSetzen(p.PartnerId, p.Name, start is { IstErfolg: true } ? start.Wert.Einsatz.ToString() : null,
@@ -350,7 +356,12 @@ public sealed class VerbundOptionenRoute(EinsatzDienst dienst) : IPartnerroute
         var aktive = (await dienst.MitgliederAsync(ct)).Select(m => m.KontoId).ToHashSet();
         var gruppen = (await dienst.AufbietbareGruppenAsync(typ, ct)).Where(g => anfrage.Freigabe.DarfAufbieten(g.Id))
             .Select(g => new PartnerGruppeDto(g.Id, g.Name, g.Mitglieder.Count(aktive.Contains))).ToList();
-        return Verbundformat.Node(new Verbundformat.OptionenAntwort(true, gruppen));
+
+        // PO-10: Personen für die Übungsleitung einer gemeinsamen Übung, nur wenn der Typ Planungen erlaubt
+        var personen = daten.Wert.Personen && typ.Planungen
+            ? (await dienst.MitgliederAsync(ct)).OrderBy(m => m.Name, StringComparer.CurrentCulture).Select(m => new PartnerPersonDto(m.KontoId, m.Name)).ToList()
+            : null;
+        return Verbundformat.Node(new Verbundformat.OptionenAntwort(true, gruppen, personen));
     }
 }
 
@@ -392,14 +403,17 @@ public sealed class VerbundStartRoute(EinsatzDienst dienst) : IPartnerroute
             return await NachbietenAsync(verbund, typ, gruppen, d.Beteiligte ?? [], ct);
         }
 
-        if (gruppen.Count == 0)
+        // PO-10: Übungsleitung einer gemeinsamen Übung (aktive Personen hier, ohne Alarm), nur bei Typen mit Planungen
+        var aktive = (await dienst.MitgliederAsync(ct)).Select(m => m.KontoId).ToHashSet();
+        var leitung = typ.Planungen ? (d.Leitung ?? []).Where(aktive.Contains).Distinct().Take(20).ToList() : [];
+        if (gruppen.Count == 0 && leitung.Count == 0)
         {
             return Fehler.Validierung("einsatz.aufgebot_leer", "Wähle mindestens eine Einsatzgruppe.");
         }
 
         var neu = Einsatz.Starten(new EinsatzStart(
             typ.Id, typ.Name, typ.Farbe, typ.Kategorie, d.Meldung, d.Alarmzeit is { } a && a > dienst.Jetzt.AddHours(-24) && a <= dienst.Jetzt ? a : null,
-            dienst.Jetzt, Guid.Empty, gruppen, [], false, null, Aufzeichnen: typ.Aufzeichnung));
+            dienst.Jetzt, Guid.Empty, gruppen, [], false, null, leitung, Aufzeichnen: typ.Aufzeichnung));
         if (!neu.IstErfolg)
         {
             return neu.Fehler;

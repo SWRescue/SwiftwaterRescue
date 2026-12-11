@@ -1459,7 +1459,9 @@
     "oeffentlich_geaendert": "hat die öffentliche Ansicht geändert",
     "partner": "hat Partnerorganisationen aufgeboten: {{ partner }}",
     "jmsg": "{{ name }} ({{ organisation }}) im gemeinsamen Kanal: {{ text }}",
-    "partner_ende": "{{ organisation }} hat den gemeinsamen Einsatz beendet"
+    "partner_ende": "{{ organisation }} hat den gemeinsamen Einsatz beendet",
+    "konferenz_gemeinsam_beitritt": "ist der gemeinsamen Konferenz beigetreten",
+    "konferenz_gemeinsam_austritt": "hat die gemeinsame Konferenz verlassen"
   },
   "lage": {
     "menue": "Menü",
@@ -1872,7 +1874,9 @@
     "gast_titel": "Funk für Gäste",
     "gast_als": "Sie sind verbunden als {{ name }}",
     "gast_beendet": "Der Einsatz ist beendet.",
-    "gast_kraefte": "In der Konferenz"
+    "gast_kraefte": "In der Konferenz",
+    "gemeinsam": "Gemeinsamer Kanal",
+    "gemeinsam_hinweis": "Alle Organisationen des gemeinsamen Einsatzes"
   },
   "konnektivitaet": {
     "titel": "Konnektivität"
@@ -2313,7 +2317,12 @@
     "teilnehmen": "Nehme teil",
     "nicht_teilnehmen": "Nehme nicht teil",
     "zurueckziehen": "Antwort zurückziehen",
-    "anmeldung_geschlossen": "Die Anmeldung ist geschlossen."
+    "anmeldung_geschlossen": "Die Anmeldung ist geschlossen.",
+    "partner": "Partnerorganisationen",
+    "partner_hinweis": "Gemeinsame Übung: Einsatzgruppen der Partner aufbieten und Personen der Partner als Übungsleitung eintragen (ohne Alarm). Sie sehen die Übung in ihrem Übungsplan.",
+    "partner_leitung": "Übungsleitung beim Partner",
+    "partneruebungen": "Gemeinsame Übungen von Partnerorganisationen",
+    "partner_laeuft": "Läuft – der verknüpfte Einsatz steht in deiner Einsatzliste."
   },
   "uebung": {
     "titel": "Übung",

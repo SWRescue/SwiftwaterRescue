@@ -133,3 +133,22 @@ public interface ITeilnahmeVerlauf
 /// <param name="SpezialrolleId">Letzte Spezialrolle der Person oder leer.</param>
 /// <param name="Funktionen">Beim Einsatztyp eingeschaltete Funktionen.</param>
 public sealed record BeendeteTeilnahmeDto(Guid EinsatzId, Guid EinsatztypId, string Typname, string Meldung, DateTimeOffset Beendet, Guid? SpezialrolleId, IReadOnlyList<string> Funktionen);
+
+/// <summary>Zugriff anderer Module auf die Verknüpfung eines gemeinsamen Einsatzes (ADR 0040), z. B. für die gemeinsame Konferenz.</summary>
+public interface IVerbundZugriff
+{
+    /// <summary>Verbund des Einsatzes oder null.</summary>
+    Task<VerbundZugriffDto?> VerbundAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Verbund zum Schlüssel, wenn der anfragende Partner daran beteiligt ist; sonst null.</summary>
+    Task<VerbundZugriffDto?> FuerPartnerAsync(Guid schluessel, Guid partnerId, CancellationToken ct);
+}
+
+/// <summary>Verknüpfung eines gemeinsamen Einsatzes.</summary>
+/// <param name="EinsatzId">Eigener Einsatz.</param>
+/// <param name="Schluessel">Gemeinsamer Schlüssel aller Organisationen (nur zwischen Servern).</param>
+/// <param name="Gastgeber">Die eigene Organisation hat ausgelöst.</param>
+/// <param name="GastgeberPartnerId">Beim Mitglied die Vereinbarung mit dem Gastgeber.</param>
+/// <param name="Partner">Beim Gastgeber die verknüpften, nicht beendeten Partner.</param>
+/// <param name="Beendet">Der gemeinsame Einsatz ist beendet.</param>
+public sealed record VerbundZugriffDto(Guid EinsatzId, Guid Schluessel, bool Gastgeber, Guid? GastgeberPartnerId, IReadOnlyList<Guid> Partner, bool Beendet);

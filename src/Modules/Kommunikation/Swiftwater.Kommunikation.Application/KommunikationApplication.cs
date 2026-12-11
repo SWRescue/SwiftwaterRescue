@@ -90,6 +90,7 @@ public static class KommunikationApplication
     public static IServiceCollection AddKommunikationApplication(this IServiceCollection services)
     {
         Handler<FunkImEinsatz>(services);
+        services.AddScoped<Foederation.Contracts.IPartnerroute, FunkKonferenzRoute>();
         Handler<FunkGast>(services);
         Handler<FunkVerwaltung>(services);
         Handler<MailalarmVerwaltung>(services);

@@ -108,3 +108,20 @@ internal sealed class TeilnahmeVerlauf(EinsatzDienst dienst) : ITeilnahmeVerlauf
         return liste;
     }
 }
+
+/// <summary>Verknüpfung gemeinsamer Einsätze für andere Module (gemeinsame Konferenz, PO-09).</summary>
+internal sealed class VerbundZugriff(EinsatzDienst dienst) : IVerbundZugriff
+{
+    public async Task<VerbundZugriffDto?> VerbundAsync(Guid einsatzId, CancellationToken ct) =>
+        await dienst.Speicher.VerbundAsync(einsatzId, ct) is { } v ? Dto(v) : null;
+
+    public async Task<VerbundZugriffDto?> FuerPartnerAsync(Guid schluessel, Guid partnerId, CancellationToken ct) =>
+        await dienst.Speicher.VerbundNachSchluesselAsync(schluessel, ct) is { } v
+        && (v.Gastgeber ? v.HatPartner(partnerId) : v.GastgeberPartnerId == partnerId)
+            ? Dto(v)
+            : null;
+
+    private static VerbundZugriffDto Dto(Domain.Verbund v) =>
+        new(v.EinsatzId, v.Schluessel, v.Gastgeber, v.GastgeberPartnerId,
+            [.. v.Partner.Where(p => p.EinsatzId is not null && !p.Beendet).Select(p => p.PartnerId)], v.Beendet is not null);
+}

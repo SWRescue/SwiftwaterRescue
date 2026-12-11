@@ -180,12 +180,13 @@ public sealed class PlanungenMitglieder(
             alle = false;
         }
 
-        if (!alle && p.Gruppen.Count == 0 && personen.Count == 0)
+        if (!alle && p.Gruppen.Count == 0 && personen.Count == 0 && !p.Partner.Any(x => x.Gruppen.Count > 0))
         {
             return Fehler.Konflikt("planungen.niemand", "Es ist niemand aufgeboten oder angemeldet.");
         }
 
-        var r = await start.StartenAsync(new Planungsstart(anfrage.KontoId, p.Id, p.Titel, p.EinsatztypId, p.Meldung, p.Gruppen, personen, alle, p.Uebungsleitung), ct);
+        var r = await start.StartenAsync(new Planungsstart(anfrage.KontoId, p.Id, p.Titel, p.EinsatztypId, p.Meldung, p.Gruppen, personen, alle, p.Uebungsleitung,
+            [.. p.Partner.Select(x => new PartnerAuswahl(x.PartnerId, x.Gruppen, x.Leitung))]), ct);
         if (!r.IstErfolg)
         {
             return r.Fehler;

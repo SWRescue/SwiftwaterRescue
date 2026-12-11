@@ -123,8 +123,11 @@ public sealed class Geraeteversand(EinsatzDienst dienst) : IGeraeteversand
 /// Start aus einer Planung (UE-01, UE-04, UE-05): Typ mit «Planungen erlaubt», Aufgebot der Planung (nur beim Typ
 /// aufbietbare Gruppen, aktive Personen), Alarm ohne Übungsleitung. Die Rechte prüft das Modul Planungen.
 /// </summary>
-public sealed class Planungsstarter(EinsatzDienst dienst) : IPlanungsstart
+public sealed class Planungsstarter(EinsatzDienst dienst, Verbunddienst? verbund = null) : IPlanungsstart
 {
+    public async Task<IReadOnlyList<PartnerAufgebotDto>> PartnerAsync(Guid einsatztypId, CancellationToken ct) =>
+        verbund is null ? [] : await verbund.OptionenAsync(einsatztypId, true, ct);
+
     public async Task<Result<Guid>> StartenAsync(Planungsstart start, CancellationToken ct)
     {
         var typ = await dienst.Einsatzkonfiguration.EinsatztypAsync(start.EinsatztypId, ct);
@@ -168,6 +171,13 @@ public sealed class Planungsstarter(EinsatzDienst dienst) : IPlanungsstart
 
         await dienst.Speicher.SpeichernAsync(ct);
         await EinsatzStartenHandler.AlarmierenAsync(dienst, einsatz, typ, null, start.Akteur, ct);
+
+        // PO-10: gemeinsame Übung – Partner aufbieten; ein nicht erreichbarer Partner hält den Start nicht auf
+        if (verbund is not null && start.Partner is { Count: > 0 } partner)
+        {
+            await verbund.AufbietenAsync(einsatz, start.Akteur, partner, ct);
+        }
+
         await dienst.Meldungen.GeaendertAsync(einsatz.Id, ct);
         return einsatz.Id;
     }

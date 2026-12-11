@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Swiftwater.Infrastructure.Datenbank;
 using Swiftwater.Planungen.Domain;
@@ -34,6 +36,15 @@ internal sealed class PlanungKonfiguration : IEntityTypeConfiguration<Planung>
         b.PrimitiveCollection(x => x.Gruppen).HasField("_gruppen");
         b.PrimitiveCollection(x => x.Personen).HasField("_personen");
         b.PrimitiveCollection(x => x.AnmeldungGruppen).HasField("_anmeldungGruppen");
+        b.Property(x => x.Partner).HasField("_partner").UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, JsonSerializerOptions.Web),
+                v => JsonSerializer.Deserialize<List<PlanungPartner>>(v, JsonSerializerOptions.Web) ?? new List<PlanungPartner>(),
+                new ValueComparer<IReadOnlyList<PlanungPartner>>(
+                    (a, b) => JsonSerializer.Serialize(a, JsonSerializerOptions.Web) == JsonSerializer.Serialize(b, JsonSerializerOptions.Web),
+                    v => JsonSerializer.Serialize(v, JsonSerializerOptions.Web).GetHashCode(StringComparison.Ordinal),
+                    v => v.ToList()))
+            .HasMaxLength(20000);
         b.HasIndex(x => new { x.TenantId, x.EinsatzId });
     }
 }

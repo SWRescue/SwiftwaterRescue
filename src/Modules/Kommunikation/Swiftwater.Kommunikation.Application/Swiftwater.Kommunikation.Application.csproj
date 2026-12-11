@@ -8,6 +8,7 @@
     <ProjectReference Include="..\Swiftwater.Kommunikation.Contracts\Swiftwater.Kommunikation.Contracts.csproj" />
     <ProjectReference Include="..\..\Lage\Swiftwater.Lage.Contracts\Swiftwater.Lage.Contracts.csproj" />
     <ProjectReference Include="..\..\Einsaetze\Swiftwater.Einsaetze.Contracts\Swiftwater.Einsaetze.Contracts.csproj" />
+    <ProjectReference Include="..\..\Foederation\Swiftwater.Foederation.Contracts\Swiftwater.Foederation.Contracts.csproj" />
     <ProjectReference Include="..\..\Einsatzkonfiguration\Swiftwater.Einsatzkonfiguration.Contracts\Swiftwater.Einsatzkonfiguration.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>

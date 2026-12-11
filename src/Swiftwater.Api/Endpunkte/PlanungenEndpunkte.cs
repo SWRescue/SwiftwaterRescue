@@ -30,6 +30,10 @@ internal static class PlanungenEndpunkte
                 (await h.Handle(new PlanungsauswahlAbfrage(), ct)).AlsAntwort()),
             "PlanungsauswahlAbfragen", "Einsatztypen mit «Planungen erlaubt», Einsatzgruppen und Personen für das Formular.");
 
+        Doku<IReadOnlyList<PartnerAufgebotDto>>(v.MapGet("/partner", async (Guid typ, IHandler<PlanungPartnerOptionenAbfrage, IReadOnlyList<PartnerAufgebotDto>> h, CancellationToken ct) =>
+                (await h.Handle(new PlanungPartnerOptionenAbfrage(typ), ct)).AlsAntwort()),
+            "PlanungPartnerAbfragen", "Gemeinsame Übung: freigegebene Gruppen und aktive Personen der Partnerorganisationen für den Typ (PO-10).");
+
         Doku<PlanungDto>(v.MapPost(string.Empty, async (PlanungAnfrage daten, HttpContext http, IHandler<PlanungNeuBefehl, PlanungDto> h, CancellationToken ct) =>
                 (await h.Handle(new PlanungNeuBefehl(Akteur(http), daten), ct)).AlsAntwort()),
             "PlanungAnlegen", "Planung anlegen (UE-01, UE-07 bis UE-09).");
@@ -101,6 +105,10 @@ internal static class PlanungenEndpunkte
         Doku<Erledigt>(m.MapPut("/{id:guid}/anmeldung", async (Guid id, PlanungsanmeldungAnfrage daten, HttpContext http, IHandler<PlanungsanmeldungBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new PlanungsanmeldungBefehl(id, Akteur(http), daten), ct)).AlsAntwort()),
             "PlanungsanmeldungSetzen", "Anmelden, abmelden (mit Bemerkung) oder die Antwort zurückziehen (UE-08).");
+
+        Doku<IReadOnlyList<PartnerplanungDto>>(m.MapGet("/partner", async (HttpContext http, IHandler<PartnerplanungenAbfrage, IReadOnlyList<PartnerplanungDto>> h, CancellationToken ct) =>
+                (await h.Handle(new PartnerplanungenAbfrage(Akteur(http)), ct)).AlsAntwort()),
+            "PartnerplanungenAbfragen", "Gemeinsame Übungen von Partnerorganisationen, in denen die Person zur Übungsleitung gehört (PO-10, nur lesend).");
 
         Doku<PlanungGestartetDto>(m.MapPost("/{id:guid}/start", async (Guid id, HttpContext http, IHandler<PlanungStartenBefehl, PlanungGestartetDto> h, CancellationToken ct) =>
                 (await h.Handle(new PlanungStartenBefehl(id, Akteur(http)), ct)).AlsAntwort()),

@@ -58,6 +58,10 @@ internal static class KommunikationEndpunkte
                 (await h.Handle(new KonferenzBefehl(Akteur(http), id, kanalId), ct)).AlsAntwort()),
             "KonferenzToken", "Zugang zur Live-Konferenz eines Kanals (FK-12, FK-13).");
 
+        Doku<KonferenzDto>(g.MapPost("/einsaetze/{id:guid}/funk/konferenz/gemeinsam", async (Guid id, HttpContext http, IHandler<GemeinsameKonferenzBefehl, KonferenzDto> h, CancellationToken ct) =>
+                (await h.Handle(new GemeinsameKonferenzBefehl(Akteur(http), id), ct)).AlsAntwort()),
+            "GemeinsameKonferenzToken", "Zugang zur gemeinsamen Konferenz aller Organisationen eines gemeinsamen Einsatzes (PO-09).");
+
         Doku<Erledigt>(g.MapPost("/einsaetze/{id:guid}/funk/konferenz/beitritt", async (Guid id, KonferenzBeitrittAnfrage daten, HttpContext http, IHandler<KonferenzBeitrittBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new KonferenzBeitrittBefehl(Akteur(http), id, daten), ct)).AlsAntwort()),
             "KonferenzBeitritt", "Beitritt oder Austritt der Konferenz im Einsatzlog vermerken (FK-15).");
