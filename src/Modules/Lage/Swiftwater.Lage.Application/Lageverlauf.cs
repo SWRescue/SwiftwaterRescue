@@ -24,3 +24,16 @@ internal sealed class Lageverlauf(ILageSpeicher speicher) : ILageverlauf
         return new LageverlaufDto(markierungen, pls);
     }
 }
+
+/// <summary>Aktueller Stand für das Lagebild (LO-21).</summary>
+internal sealed class Lagestand(ILageSpeicher speicher) : ILagestand
+{
+    public async Task<LagestandDto> StandAsync(Guid einsatzId, CancellationToken ct)
+    {
+        var lage = await speicher.LageAsync(einsatzId, ct);
+        var markierungen = (await speicher.MarkierungenAsync(einsatzId, ct)).Select(m => m.AlsDto()).ToList();
+        var pls = lage is { PlsBreite: { } b, PlsLaenge: { } l } ? new PlsDto(b, l, lage.PlsZeit ?? DateTimeOffset.MinValue, lage.PlsZeit is null) : null;
+        IReadOnlyList<RettlingPlsDto> rettlinge = lage is null ? [] : [.. lage.Rettlinge.Select(r => new RettlingPlsDto(r.RettlingId, r.Breite, r.Laenge, r.Zeit))];
+        return new LagestandDto(pls, rettlinge, lage?.Fliessgeschwindigkeit, markierungen);
+    }
+}

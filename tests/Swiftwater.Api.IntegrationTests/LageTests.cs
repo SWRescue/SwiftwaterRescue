@@ -66,6 +66,29 @@ public sealed class LageTests(SwiftwaterApi api) : IClassFixture<SwiftwaterApi>
     }
 
     [Fact]
+    public async Task Lagebild_als_Pdf_mit_Logeintrag()
+    {
+        var admin = await AdminAsync();
+        var id = await EinsatzMitLeitungAsync(admin);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.ErsetzenAsync($"{Org}/einsaetze/{id}/pls", new PlsAnfrage(46.95, 7.44, null))).StatusCode);
+        (await admin.SendenAsync($"{Org}/einsaetze/{id}/markierungen",
+            new MarkierungAnfrage(Lageform.Punkt, "Zufahrt", "#3366ff", null, [[46.951, 7.441]]))).EnsureSuccessStatusCode();
+
+        var antwort = await admin.SendenAsync($"{Org}/einsaetze/{id}/lagebild/pdf",
+            new LagebildPdfAnfrage(true, "de", null, [[[46.95, 7.44], [46.94, 7.43]]]));
+        antwort.EnsureSuccessStatusCode();
+        Assert.Equal("application/pdf", antwort.Content.Headers.ContentType?.MediaType);
+        var pdf = await antwort.Content.ReadAsByteArrayAsync(Ct);
+        Assert.Equal("%PDF"u8.ToArray(), pdf[..4]);
+
+        var falsch = await admin.SendenAsync($"{Org}/einsaetze/{id}/lagebild/pdf", new LagebildPdfAnfrage(false, "de", [47, 8, 46, 7], null));
+        Assert.Equal(HttpStatusCode.BadRequest, falsch.StatusCode);
+
+        var log = await (await admin.HolenAsync($"{Org}/einsaetze/{id}/log")).LesenAsync<List<EinsatzlogDto>>();
+        Assert.Contains(log, l => l.Art == "lagebild_anonym");
+    }
+
+    [Fact]
     public async Task Einstellungen_speichern_und_lesen()
     {
         var admin = await AdminAsync();

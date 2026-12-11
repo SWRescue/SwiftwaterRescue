@@ -15,6 +15,9 @@ public interface IChecklistenSpeicher
     /// <summary>Listen einer Person in den genannten Einsätzen.</summary>
     Task<IReadOnlyList<Checklistenlauf>> LaeufeAsync(Guid kontoId, IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct);
 
+    /// <summary>Alle Listen eines Einsatzes (After Action Review).</summary>
+    Task<IReadOnlyList<Checklistenlauf>> EinsatzlaeufeAsync(Guid einsatzId, CancellationToken ct);
+
     Task<IReadOnlyList<Mangel>> MaengelAsync(IReadOnlyCollection<Guid> laufIds, CancellationToken ct);
 
     Task<Mangel?> MangelAsync(Guid id, CancellationToken ct);

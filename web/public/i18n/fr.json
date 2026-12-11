@@ -747,6 +747,9 @@
       "nicht_beendet": "L’archive n’est possible qu’après l’intervention.",
       "quelle_ungueltig": "Source inconnue.",
       "keine_sicherung": "Il n’existe aucune sauvegarde avant l’anonymisation pour cette intervention."
+    },
+    "lagebild": {
+      "ungueltig": "L’étendue ou la zone de recherche n’est pas valide."
     }
   },
   "recht": {
@@ -1263,7 +1266,8 @@
     "nachgeboten": "Mobilisation envoyée.",
     "beenden": "Terminer l'intervention",
     "wirklich_beenden": "Vraiment terminer ?",
-    "beendet_meldung": "Intervention terminée."
+    "beendet_meldung": "Intervention terminée.",
+    "log_gross": "Afficher en grand"
   },
   "alarm": {
     "alarm": "Alarme",
@@ -1375,7 +1379,10 @@
     "konzept_vorschlag": "Concept d’intervention «{{ name }}» proposé",
     "aufzeichnung": "Enregistrement {{ aktion }}",
     "anonymisiert": "Anonymisé : {{ stufe }} ({{ wie }})",
-    "anonymisierung_aufgehoben": "Affichage anonyme annulé"
+    "anonymisierung_aufgehoben": "Affichage anonyme annulé",
+    "lagebild": "a créé un rapport de situation (PDF)",
+    "lagebild_anonym": "a créé un rapport de situation (PDF, noms anonymes)",
+    "nachricht": "Message à {{ an }} : « {{ text }} »"
   },
   "lage": {
     "menue": "Menu",
@@ -1480,7 +1487,8 @@
       "funk": "Radio",
       "fotos": "Photos",
       "dokumente": "Documents pour externes",
-      "checklisten": "Check-lists"
+      "checklisten": "Check-lists",
+      "lagebild": "Rapport de situation"
     },
     "objekt_uebernehmen": "Reprendre comme emplacement fixe",
     "objekt_uebernommen": "Repris comme emplacement fixe."
@@ -2729,7 +2737,27 @@
     "feedback_anonym": "Afficher les réponses sans noms",
     "feedback_einleitung": "Introduction au-dessus des questions",
     "feedback_typen": "Demander automatiquement à la fin de",
-    "feedback_fragen": "Questions"
+    "feedback_fragen": "Questions",
+    "abschnitt_wt": "Temps dans l’eau",
+    "abschnitt_chk": "Check-lists et défauts",
+    "wt_person": "Personne",
+    "wt_start": "Début",
+    "wt_ende": "Fin",
+    "wt_dauer": "Durée",
+    "wt_schutz": "Protection thermique",
+    "wt_grad": "Température de l’eau",
+    "wt_art": "Saisi",
+    "wt_automatisch": "Automatique",
+    "wt_manuell": "Manuel",
+    "chk_liste": "Liste",
+    "chk_person": "Personne",
+    "chk_zeitpunkt": "Moment",
+    "chk_erledigt": "Terminée",
+    "chk_maengel": "Défauts signalés",
+    "chk_punkt": "Point",
+    "chk_bemerkung": "Remarque",
+    "chk_gemeldet": "Signalé",
+    "chk_relevant": "Pertinent pour l’intervention"
   },
   "archiv": {
     "titel": "Archive d’intervention",
@@ -2748,5 +2776,52 @@
     "von": "De",
     "empfaenger": "Destinataires",
     "text": "Texte"
+  },
+  "lagebild": {
+    "titel": "Rapport de situation",
+    "hinweis": "PDF figé pour la transmission aux partenaires (police, pompiers, centrale d’engagement) : croquis de la situation, DPC, dérive, victimes, intervenants, missions, marquages et les 20 dernières entrées du journal.",
+    "ausschnitt": "Étendue",
+    "gebiet": "Toute la zone d’intervention",
+    "ansicht": "Vue actuelle de la carte",
+    "anonym": "Anonyme (rôle spécial ou option d’engagement au lieu des noms, « Victime n »)",
+    "erstellen": "Créer le rapport de situation",
+    "erstellt": "Le rapport de situation a été créé.",
+    "karte": "Croquis de la situation",
+    "lage": "Situation",
+    "pls": "DPC",
+    "pls_lv95": "DPC (MN95)",
+    "pls_wgs84": "DPC (WGS84)",
+    "pls_zeit": "Heure du DPC",
+    "fliess": "Vitesse du courant",
+    "drift": "Distance de dérive depuis le DPC",
+    "kein_pls": "Aucun DPC défini",
+    "rettlinge": "Victimes",
+    "rettling": "Victime",
+    "rettling_n": "Victime {{ nummer }}",
+    "status": "Statut",
+    "stand_gerettet": "Sauvée",
+    "stand_standortbekannt": "Position connue",
+    "stand_vermisst": "Disparue",
+    "kraefte": "Intervenants",
+    "ohne_rolle": "Sans rôle spécial",
+    "rolle": "Rôle spécial",
+    "anzahl": "Nombre",
+    "personen": "Personnes",
+    "externe": "Externes",
+    "externe_markierungen": "Externes et marquages",
+    "name": "Nom",
+    "auftraege": "Missions",
+    "auftrag": "Mission",
+    "markierungen": "Marquages",
+    "form": "Forme",
+    "form_punkt": "Point",
+    "form_linie": "Ligne",
+    "form_bereich": "Zone",
+    "suchgebiet": "Zone de recherche",
+    "log": "Dernières entrées du journal d’intervention",
+    "keine": "Aucun",
+    "hinweis_anonym": "Version anonyme : les personnes apparaissent avec leur rôle spécial, leur option d’engagement ou une désignation.",
+    "zeiten": "Alarme {{ alarm }} · État au {{ stand }}",
+    "nur_pdf": "Le croquis de la situation n’existe que dans le PDF."
   }
 }

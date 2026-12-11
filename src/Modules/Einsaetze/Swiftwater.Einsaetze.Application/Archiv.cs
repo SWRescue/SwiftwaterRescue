@@ -35,8 +35,8 @@ public sealed class Einsatzarchivquelle(EinsatzDienst dienst, IDokumentSchreiber
         var kopf = new List<string> { $"{typname} · {Zeit(e.Alarmzeit)}", meldung };
         var dokumente = new List<Exportdatei>();
 
-        // Einsatzlog
-        var log = await Reviewhilfe.LogAsync(dienst, e.Id, p, ct);
+        // Einsatzlog; die Nachrichten stehen in eigenen Dateien
+        var log = (await Reviewhilfe.LogAsync(dienst, e.Id, p, ct)).Where(l => l.Id > 0).ToList();
         var logzeilen = log.Select(l => (IReadOnlyList<string>)[Zeit(l.Zeit), l.Person ?? string.Empty, T("einsatzlog." + l.Art, l.Daten)]).ToList();
         string[] logkopf = [T("review.zeit"), T("review.person"), T("review.eintrag")];
         dokumente.Add(new("dokumente/einsatzlog.pdf", schreiber.Pdf(Dokument(T("archiv.log"), kopf, logkopf, logzeilen, T))));

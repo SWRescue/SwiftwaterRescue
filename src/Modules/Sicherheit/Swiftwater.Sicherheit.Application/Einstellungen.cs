@@ -130,6 +130,7 @@ public static class SicherheitApplication
         services.AddScoped<IStandortEmpfaenger>(sp => sp.GetRequiredService<SicherheitImEinsatz>());
         services.AddScoped<ITeilnahmeBeendet, SicherheitTeilnahmeEnde>();
         services.AddScoped<IPersonEntfernt, SicherheitPersonEntfernt>();
+        services.AddScoped<IReviewquelle, WasserzeitReviewquelle>();
         return services;
     }
 

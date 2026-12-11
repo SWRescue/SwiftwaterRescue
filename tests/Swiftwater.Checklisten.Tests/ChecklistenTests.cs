@@ -236,6 +236,9 @@ public sealed class ChecklistenTests
         public Task<IReadOnlyList<Checklistenlauf>> LaeufeAsync(Guid kontoId, IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct) =>
             Task.FromResult<IReadOnlyList<Checklistenlauf>>([.. Laeufe.Where(l => l.KontoId == kontoId && einsatzIds.Contains(l.EinsatzId))]);
 
+        public Task<IReadOnlyList<Checklistenlauf>> EinsatzlaeufeAsync(Guid einsatzId, CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<Checklistenlauf>>([.. Laeufe.Where(l => l.EinsatzId == einsatzId)]);
+
         public Task<IReadOnlyList<Mangel>> MaengelAsync(IReadOnlyCollection<Guid> laufIds, CancellationToken ct) =>
             Task.FromResult<IReadOnlyList<Mangel>>([.. Maengel.Where(m => laufIds.Contains(m.LaufId))]);
 

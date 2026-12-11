@@ -54,6 +54,9 @@ internal static class DocxSchreiber
                 case Tabelle t:
                     body.Append(TabelleXml(t));
                     break;
+                case Skizze sk:
+                    body.Append(Absatz(sk.Ersatz, "Klein"));
+                    break;
                 case Bild bild:
                     var (b, h) = Groesse(bild, MaxBreite, 4000000);
                     body.Append("<w:p><w:pPr><w:jc w:val=\"center\"/></w:pPr><w:r>").Append(Zeichnung(BildId(bild), bilder.Count, b, h)).Append("</w:r></w:p>");

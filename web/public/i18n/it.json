@@ -747,6 +747,9 @@
       "nicht_beendet": "L’archivio è possibile solo dopo l’intervento.",
       "quelle_ungueltig": "Fonte sconosciuta.",
       "keine_sicherung": "Per questo intervento non esiste un backup prima dell’anonimizzazione."
+    },
+    "lagebild": {
+      "ungueltig": "L’estensione o l’area di ricerca non è valida."
     }
   },
   "recht": {
@@ -1263,7 +1266,8 @@
     "nachgeboten": "Allerta inviata.",
     "beenden": "Termina intervento",
     "wirklich_beenden": "Terminare davvero?",
-    "beendet_meldung": "Intervento terminato."
+    "beendet_meldung": "Intervento terminato.",
+    "log_gross": "Mostra in grande"
   },
   "alarm": {
     "alarm": "Allarme",
@@ -1375,7 +1379,10 @@
     "konzept_vorschlag": "Concetto d’intervento «{{ name }}» proposto",
     "aufzeichnung": "Registrazione {{ aktion }}",
     "anonymisiert": "Anonimizzato: {{ stufe }} ({{ wie }})",
-    "anonymisierung_aufgehoben": "Visualizzazione anonima annullata"
+    "anonymisierung_aufgehoben": "Visualizzazione anonima annullata",
+    "lagebild": "ha creato un rapporto sulla situazione (PDF)",
+    "lagebild_anonym": "ha creato un rapporto sulla situazione (PDF, nomi anonimi)",
+    "nachricht": "Messaggio a {{ an }}: «{{ text }}»"
   },
   "lage": {
     "menue": "Menu",
@@ -1480,7 +1487,8 @@
       "funk": "Radio",
       "fotos": "Foto",
       "dokumente": "Documenti per esterni",
-      "checklisten": "Checklist"
+      "checklisten": "Checklist",
+      "lagebild": "Rapporto sulla situazione"
     },
     "objekt_uebernehmen": "Riprendi come luogo fisso",
     "objekt_uebernommen": "Ripreso come luogo fisso."
@@ -2729,7 +2737,27 @@
     "feedback_anonym": "Mostra le risposte senza nomi",
     "feedback_einleitung": "Introduzione sopra le domande",
     "feedback_typen": "Richiedi automaticamente alla fine di",
-    "feedback_fragen": "Domande"
+    "feedback_fragen": "Domande",
+    "abschnitt_wt": "Tempi in acqua",
+    "abschnitt_chk": "Checklist e difetti",
+    "wt_person": "Persona",
+    "wt_start": "Inizio",
+    "wt_ende": "Fine",
+    "wt_dauer": "Durata",
+    "wt_schutz": "Protezione termica",
+    "wt_grad": "Temperatura dell’acqua",
+    "wt_art": "Registrato",
+    "wt_automatisch": "Automatico",
+    "wt_manuell": "Manuale",
+    "chk_liste": "Lista",
+    "chk_person": "Persona",
+    "chk_zeitpunkt": "Momento",
+    "chk_erledigt": "Completata",
+    "chk_maengel": "Difetti segnalati",
+    "chk_punkt": "Punto",
+    "chk_bemerkung": "Osservazione",
+    "chk_gemeldet": "Segnalato",
+    "chk_relevant": "Rilevante per l’intervento"
   },
   "archiv": {
     "titel": "Archivio dell’intervento",
@@ -2748,5 +2776,52 @@
     "von": "Da",
     "empfaenger": "Destinatari",
     "text": "Testo"
+  },
+  "lagebild": {
+    "titel": "Rapporto sulla situazione",
+    "hinweis": "PDF con stato fisso per la consegna ai partner (polizia, pompieri, centrale operativa): schizzo della situazione, UPN, deriva, vittime, soccorritori, incarichi, marcature e le ultime 20 voci del registro.",
+    "ausschnitt": "Estensione",
+    "gebiet": "Intera area d’intervento",
+    "ansicht": "Vista attuale della mappa",
+    "anonym": "Anonimo (ruolo speciale o opzione di intervento invece dei nomi, «Vittima n»)",
+    "erstellen": "Crea rapporto sulla situazione",
+    "erstellt": "Il rapporto sulla situazione è stato creato.",
+    "karte": "Schizzo della situazione",
+    "lage": "Situazione",
+    "pls": "UPN",
+    "pls_lv95": "UPN (MN95)",
+    "pls_wgs84": "UPN (WGS84)",
+    "pls_zeit": "Ora UPN",
+    "fliess": "Velocità della corrente",
+    "drift": "Distanza di deriva dall’UPN",
+    "kein_pls": "Nessun UPN impostato",
+    "rettlinge": "Vittime",
+    "rettling": "Vittima",
+    "rettling_n": "Vittima {{ nummer }}",
+    "status": "Stato",
+    "stand_gerettet": "Salvata",
+    "stand_standortbekannt": "Posizione nota",
+    "stand_vermisst": "Dispersa",
+    "kraefte": "Soccorritori",
+    "ohne_rolle": "Senza ruolo speciale",
+    "rolle": "Ruolo speciale",
+    "anzahl": "Numero",
+    "personen": "Persone",
+    "externe": "Esterni",
+    "externe_markierungen": "Esterni e marcature",
+    "name": "Nome",
+    "auftraege": "Incarichi",
+    "auftrag": "Incarico",
+    "markierungen": "Marcature",
+    "form": "Forma",
+    "form_punkt": "Punto",
+    "form_linie": "Linea",
+    "form_bereich": "Area",
+    "suchgebiet": "Area di ricerca",
+    "log": "Ultime voci del registro dell’intervento",
+    "keine": "Nessuno",
+    "hinweis_anonym": "Versione anonima: le persone compaiono con ruolo speciale, opzione di intervento o denominazione.",
+    "zeiten": "Allarme {{ alarm }} · Stato al {{ stand }}",
+    "nur_pdf": "Lo schizzo della situazione è disponibile solo nel PDF."
   }
 }

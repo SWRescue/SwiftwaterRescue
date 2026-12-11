@@ -9,6 +9,7 @@ public static class ChecklistenApplication
     public static IServiceCollection AddChecklistenApplication(this IServiceCollection services)
     {
         services.AddScoped<IMitgliedernamen, Mitgliedernamen>();
+        services.AddScoped<Einsaetze.Contracts.IReviewquelle, ChecklistenReviewquelle>();
         Handler<ChecklistenVerwaltung>(services);
         Handler<ChecklistenAusfuellen>(services);
         return services;

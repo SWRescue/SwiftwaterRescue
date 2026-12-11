@@ -288,3 +288,10 @@ public sealed record PushKonfigurationDto(bool Aktiv, IReadOnlyDictionary<string
 /// <param name="Farbe">Farbe des Typs.</param>
 /// <param name="Ton">Ton der nativen App.</param>
 public sealed record MeldungDto(string Art, string Mandant, Guid? EinsatzId, string Stufe, string Titel, string Text, string? Farbe, string? Ton);
+
+/// <summary>Lagebild als PDF erstellen (LO-21).</summary>
+/// <param name="Anonym">Nur Spezialrolle bzw. Einrückoption und «Rettling n» statt Namen.</param>
+/// <param name="Sprache">Sprache des Dokuments (de, en, fr, it).</param>
+/// <param name="Ausschnitt">Aktuelle Kartenansicht [Süd, West, Nord, Ost]; leer = ganzes Einsatzgebiet.</param>
+/// <param name="Suchgebiet">Linienzüge des Suchgebiets, wie es das Gerät berechnet hat; Punkte als [Breite, Länge].</param>
+public sealed record LagebildPdfAnfrage(bool Anonym, string? Sprache, double[]? Ausschnitt, IReadOnlyList<IReadOnlyList<double[]>>? Suchgebiet);

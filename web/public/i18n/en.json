@@ -747,6 +747,9 @@
       "nicht_beendet": "The archive is only possible after the incident.",
       "quelle_ungueltig": "Unknown source.",
       "keine_sicherung": "There is no backup before anonymisation for this incident."
+    },
+    "lagebild": {
+      "ungueltig": "Extent or search area is invalid."
     }
   },
   "recht": {
@@ -1263,7 +1266,8 @@
     "nachgeboten": "Called out.",
     "beenden": "End incident",
     "wirklich_beenden": "Really end?",
-    "beendet_meldung": "Incident ended."
+    "beendet_meldung": "Incident ended.",
+    "log_gross": "Show large"
   },
   "alarm": {
     "alarm": "Alert",
@@ -1375,7 +1379,10 @@
     "konzept_vorschlag": "Incident concept «{{ name }}» suggested",
     "aufzeichnung": "Recording {{ aktion }}",
     "anonymisiert": "Anonymised: {{ stufe }} ({{ wie }})",
-    "anonymisierung_aufgehoben": "Anonymous display undone"
+    "anonymisierung_aufgehoben": "Anonymous display undone",
+    "lagebild": "created a situation report (PDF)",
+    "lagebild_anonym": "created a situation report (PDF, names anonymous)",
+    "nachricht": "Message to {{ an }}: “{{ text }}”"
   },
   "lage": {
     "menue": "Menu",
@@ -1480,7 +1487,8 @@
       "funk": "Radio",
       "fotos": "Photos",
       "dokumente": "Documents for externals",
-      "checklisten": "Checklists"
+      "checklisten": "Checklists",
+      "lagebild": "Situation report"
     },
     "objekt_uebernehmen": "Adopt as fixed location",
     "objekt_uebernommen": "Adopted as fixed location."
@@ -2729,7 +2737,27 @@
     "feedback_anonym": "Show answers without names",
     "feedback_einleitung": "Introduction above the questions",
     "feedback_typen": "Request automatically at the end of",
-    "feedback_fragen": "Questions"
+    "feedback_fragen": "Questions",
+    "abschnitt_wt": "Water times",
+    "abschnitt_chk": "Checklists and defects",
+    "wt_person": "Person",
+    "wt_start": "Start",
+    "wt_ende": "End",
+    "wt_dauer": "Duration",
+    "wt_schutz": "Thermal protection",
+    "wt_grad": "Water temperature",
+    "wt_art": "Recorded",
+    "wt_automatisch": "Automatic",
+    "wt_manuell": "Manual",
+    "chk_liste": "List",
+    "chk_person": "Person",
+    "chk_zeitpunkt": "When",
+    "chk_erledigt": "Completed",
+    "chk_maengel": "Reported defects",
+    "chk_punkt": "Item",
+    "chk_bemerkung": "Remark",
+    "chk_gemeldet": "Reported",
+    "chk_relevant": "Relevant to the incident"
   },
   "archiv": {
     "titel": "Incident archive",
@@ -2748,5 +2776,52 @@
     "von": "From",
     "empfaenger": "Recipients",
     "text": "Text"
+  },
+  "lagebild": {
+    "titel": "Situation report",
+    "hinweis": "PDF with a fixed snapshot for handover to partners (police, fire service, dispatch): sketch of the situation, LKP, drift, casualties, responders, assignments, markers and the last 20 log entries.",
+    "ausschnitt": "Extent",
+    "gebiet": "Whole incident area",
+    "ansicht": "Current map view",
+    "anonym": "Anonymous (special role or response option instead of names, “Casualty n”)",
+    "erstellen": "Create situation report",
+    "erstellt": "The situation report was created.",
+    "karte": "Sketch of the situation",
+    "lage": "Situation",
+    "pls": "LKP",
+    "pls_lv95": "LKP (LV95)",
+    "pls_wgs84": "LKP (WGS84)",
+    "pls_zeit": "LKP time",
+    "fliess": "Flow speed",
+    "drift": "Drift distance since LKP",
+    "kein_pls": "No LKP set",
+    "rettlinge": "Casualties",
+    "rettling": "Casualty",
+    "rettling_n": "Casualty {{ nummer }}",
+    "status": "Status",
+    "stand_gerettet": "Rescued",
+    "stand_standortbekannt": "Location known",
+    "stand_vermisst": "Missing",
+    "kraefte": "Responders",
+    "ohne_rolle": "Without special role",
+    "rolle": "Special role",
+    "anzahl": "Number",
+    "personen": "People",
+    "externe": "External responders",
+    "externe_markierungen": "External responders and markers",
+    "name": "Name",
+    "auftraege": "Assignments",
+    "auftrag": "Assignment",
+    "markierungen": "Markers",
+    "form": "Shape",
+    "form_punkt": "Point",
+    "form_linie": "Line",
+    "form_bereich": "Area",
+    "suchgebiet": "Search area",
+    "log": "Latest incident log entries",
+    "keine": "None",
+    "hinweis_anonym": "Anonymous version: people appear with their special role, response option or label.",
+    "zeiten": "Alarm {{ alarm }} · As of {{ stand }}",
+    "nur_pdf": "The sketch of the situation is only available in the PDF."
   }
 }

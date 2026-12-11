@@ -142,6 +142,22 @@ internal static partial class Reviewhilfe
         var bilder = (await dienst.Speicher.ReviewbilderAsync(e.Id, ct))
             .Select(b => new ReviewbildDto(b.Id, b.FeldId, b.Beschriftung, b.Breite, b.Hoehe)).ToList();
         var feedback = Feedbackhilfe.Antworten(await dienst.Speicher.FeedbackantwortenAsync(e.Id, ct), einrichtung.FeedbackAnonym, Name, anonym);
+        var tabellen = new List<ReviewtabelleDto>();
+        foreach (var quelle in dienst.Reviewquellen.OrderBy(q => Reviewabschnitte.Alle.ToList().IndexOf(q.Abschnitt)))
+        {
+            foreach (var t in await quelle.TabellenAsync(e.Id, ct))
+            {
+                tabellen.Add(t with
+                {
+                    Zeilen = [.. t.Zeilen.Select(z => (IReadOnlyList<ReviewzelleDto>)[.. z.Select(c => c switch
+                    {
+                        { Person: { } p } => new ReviewzelleDto(Text: Name(p)),
+                        { Freitext: true, Text: { } x } when anonym is not null => c with { Text = anonym.Text(x) },
+                        _ => c,
+                    })])],
+                });
+            }
+        }
 
         return new ReviewDto(
             e.Id,
@@ -163,6 +179,7 @@ internal static partial class Reviewhilfe
             rettlinge,
             externe,
             feedback,
+            tabellen,
             darfBearbeiten && r?.Status != Reviewstatus.Freigegeben,
             darfFreigeben);
     }
@@ -171,9 +188,8 @@ internal static partial class Reviewhilfe
     public static async Task<IReadOnlyList<EinsatzlogDto>> LogAsync(EinsatzDienst dienst, Guid einsatzId, Pseudonyme? anonym, CancellationToken ct)
     {
         var namen = await dienst.NamenAsync(einsatzId, await dienst.Speicher.TeilnahmenAsync([einsatzId], ct), ct);
-        var log = (await dienst.Speicher.LogAsync(einsatzId, ct)).OrderBy(l => l.Id)
-            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? namen.GetValueOrDefault(id, "?") : null, l.Art, EinsatzDienst.Daten(l.Daten)));
-        return anonym is null ? [.. log] : [.. log.Select(anonym.Log)];
+        var log = await dienst.LogMitNachrichtenAsync(einsatzId, namen, "?", ct);
+        return anonym is null ? log : [.. log.Select(anonym.Log)];
     }
 
     /// <summary>Erzeugt Word oder PDF.</summary>

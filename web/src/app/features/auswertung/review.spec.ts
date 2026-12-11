@@ -33,7 +33,7 @@ function dto(teil: Partial<ReviewDto> = {}): ReviewDto {
         { id: 'f3', art: 'select', bezeichnung: 'Wetter', hinweis: null, optionen: ['Regen'] },
         { id: 'f4', art: 'check', bezeichnung: 'Nachbesprechung', hinweis: null, optionen: null },
       ],
-      abschnitte: ['people', 'res'],
+      abschnitte: ['people', 'res', 'wt'],
       downloads: ['pdf:rel'],
     },
     vorhanden: true,
@@ -55,6 +55,20 @@ function dto(teil: Partial<ReviewDto> = {}): ReviewDto {
     rettlinge: [],
     externe: [],
     feedback: [],
+    tabellen: [
+      {
+        abschnitt: 'wt',
+        titel: 'review.abschnitt_wt',
+        spalten: ['review.wt_person', 'review.wt_dauer', 'review.wt_schutz'],
+        zeilen: [
+          [
+            { text: 'Anna', schluessel: false, freitext: false },
+            { sekunden: 900, schluessel: false, freitext: false },
+            { text: 'sicherheit.schutz.wet', schluessel: true, freitext: false },
+          ],
+        ],
+      },
+    ],
     darfBearbeiten: true,
     darfFreigeben: true,
     ...teil,
@@ -121,6 +135,9 @@ describe('Review', () => {
     expect((el.querySelector('#r-f4') as HTMLInputElement).checked).toBe(true);
     expect(el.querySelector('[data-test="review-personen"]')?.textContent).toContain('Anna');
     expect(el.querySelector('[data-test="review-ext"]')).toBeNull();
+    const wt = el.querySelector('[data-test="review-wt"]')?.textContent ?? '';
+    expect(wt).toContain('Anna');
+    expect(wt).toContain('0:15');
     // PDF erst nach der Freigabe erlaubt
     expect((el.querySelector('[data-test="dokument-pdf"]') as HTMLButtonElement).disabled).toBe(
       true,

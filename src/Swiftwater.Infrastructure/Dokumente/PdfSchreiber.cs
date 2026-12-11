@@ -136,6 +136,9 @@ internal sealed class PdfSchreiber : IDokumentSchreiber
                     case Bild b:
                         BildSchreiben(b);
                         break;
+                    case Skizze sk:
+                        SkizzeSchreiben(sk);
+                        break;
                 }
             }
 
@@ -308,6 +311,107 @@ internal sealed class PdfSchreiber : IDokumentSchreiber
             }
 
             _y -= 8;
+        }
+
+        /// <summary>Skizze in voller Breite, höchstens 420 pt hoch, mit Rahmen, Nordpfeil, Massstab und Legende.</summary>
+        private void SkizzeSchreiben(Skizze sk)
+        {
+            var breite = Breite;
+            var hoehe = breite * Math.Clamp(sk.Seitenverhaeltnis, 0.2, 2);
+            if (hoehe > 420)
+            {
+                breite = breite * 420 / hoehe;
+                hoehe = 420;
+            }
+
+            var legendeZeilen = (sk.Legende.Count + 2) / 3;
+            Platz(hoehe + 10 + (legendeZeilen * 12));
+            var x0 = Rand + ((Breite - breite) / 2);
+            var y0 = _y;
+            PdfPoint P(double[] p) => new(x0 + (Math.Clamp(p[0], -0.05, 1.05) * breite), y0 - (Math.Clamp(p[1], -0.05, 1.05) * hoehe));
+
+            _seite.DrawRectangle(new PdfPoint(x0, y0 - hoehe), breite, hoehe, 0.6);
+            foreach (var e in sk.Elemente)
+            {
+                Farbe(e.Farbe);
+                if (e.Art == Skizzenart.Punkt && e.Punkte.Count > 0)
+                {
+                    var p = P(e.Punkte[0]);
+                    var g = Math.Clamp(e.Staerke, 2, 10);
+                    _seite.DrawRectangle(new PdfPoint(p.X - (g / 2), p.Y - (g / 2)), g, g, 0.5, fill: true);
+                    if (!string.IsNullOrWhiteSpace(e.Text))
+                    {
+                        _seite.AddText(Schrift.Bereinigen(e.Text), 6.5, new PdfPoint(p.X + (g / 2) + 2, p.Y - 2), _schrift);
+                    }
+
+                    continue;
+                }
+
+                for (var i = 1; i < e.Punkte.Count; i++)
+                {
+                    _seite.DrawLine(P(e.Punkte[i - 1]), P(e.Punkte[i]), Math.Clamp(e.Staerke, 0.3, 6));
+                }
+
+                if (e.Art == Skizzenart.Bereich && e.Punkte.Count > 2)
+                {
+                    _seite.DrawLine(P(e.Punkte[^1]), P(e.Punkte[0]), Math.Clamp(e.Staerke, 0.3, 6));
+                }
+            }
+
+            _seite.ResetColor();
+
+            // Nordpfeil oben rechts
+            var nx = x0 + breite - 14;
+            var ny = y0 - 8;
+            _seite.DrawLine(new PdfPoint(nx, ny - 22), new PdfPoint(nx, ny - 6), 1.2);
+            _seite.DrawLine(new PdfPoint(nx - 4, ny - 11), new PdfPoint(nx, ny - 6), 1.2);
+            _seite.DrawLine(new PdfPoint(nx + 4, ny - 11), new PdfPoint(nx, ny - 6), 1.2);
+            _seite.AddText("N", 8, new PdfPoint(nx - 2.5, ny - 32), _schrift);
+
+            // Massstab unten links
+            if (sk.Massstab is { } m && sk.MassstabAnteil > 0)
+            {
+                var l = breite * Math.Min(sk.MassstabAnteil, 0.5);
+                var my = y0 - hoehe + 10;
+                _seite.DrawLine(new PdfPoint(x0 + 10, my), new PdfPoint(x0 + 10 + l, my), 1.5);
+                _seite.DrawLine(new PdfPoint(x0 + 10, my - 3), new PdfPoint(x0 + 10, my + 3), 1);
+                _seite.DrawLine(new PdfPoint(x0 + 10 + l, my - 3), new PdfPoint(x0 + 10 + l, my + 3), 1);
+                _seite.AddText(Schrift.Bereinigen(m), 7, new PdfPoint(x0 + 14 + l, my - 2.5), _schrift);
+            }
+
+            _y = y0 - hoehe - 6;
+            for (var i = 0; i < sk.Legende.Count; i++)
+            {
+                var spalte = i % 3;
+                if (spalte == 0 && i > 0)
+                {
+                    _y -= 12;
+                }
+
+                var lx = Rand + (spalte * Breite / 3);
+                Farbe(sk.Legende[i].Farbe);
+                _seite.DrawRectangle(new PdfPoint(lx, _y - 8), 7, 7, 0.5, fill: true);
+                _seite.ResetColor();
+                _seite.AddText(Schrift.Bereinigen(sk.Legende[i].Text), Klein, new PdfPoint(lx + 11, _y - 7.5), _schrift);
+            }
+
+            _y -= sk.Legende.Count > 0 ? 20 : 8;
+        }
+
+        private void Farbe(string farbe)
+        {
+            if (farbe.Length == 7 && farbe[0] == '#'
+                && byte.TryParse(farbe.AsSpan(1, 2), System.Globalization.NumberStyles.HexNumber, null, out var r)
+                && byte.TryParse(farbe.AsSpan(3, 2), System.Globalization.NumberStyles.HexNumber, null, out var g)
+                && byte.TryParse(farbe.AsSpan(5, 2), System.Globalization.NumberStyles.HexNumber, null, out var b))
+            {
+                _seite.SetStrokeColor(r, g, b);
+                _seite.SetTextAndFillColor(r, g, b);
+            }
+            else
+            {
+                _seite.ResetColor();
+            }
         }
 
         private void BildSetzen(Bild b, double x, double y, double breite, double hoehe)
