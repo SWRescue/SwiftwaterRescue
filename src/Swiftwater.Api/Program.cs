@@ -8,6 +8,7 @@ using Swiftwater.Api.Endpunkte;
 using Swiftwater.Api.Fehlerbehandlung;
 using Swiftwater.Api.Mandanten;
 using Swiftwater.Api.Sicherheit;
+using Swiftwater.Assistent.Infrastructure;
 using Swiftwater.Checklisten.Infrastructure;
 using Swiftwater.Dokumente.Infrastructure;
 using Swiftwater.Einsaetze.Infrastructure;
@@ -46,6 +47,7 @@ builder.Services.AddDokumenteModul(builder.Configuration);
 builder.Services.AddChecklistenModul();
 builder.Services.AddPlanungenModul();
 builder.Services.AddKonzepteModul();
+builder.Services.AddAssistentModul(builder.Configuration);
 builder.Services.AddSwiftwaterAnmeldung();
 
 // Aufzählungen als Text («Browser», «App»), nicht als Zahl: lesbarer und stabil gegen Umsortieren.
@@ -140,6 +142,7 @@ app.MapDokumenteEndpunkte();
 app.MapChecklistenEndpunkte();
 app.MapPlanungenEndpunkte();
 app.MapKonzepteEndpunkte();
+app.MapAssistentEndpunkte();
 app.MapPlattformVerwaltungEndpunkte();
 
 // Alles unter /api, das keine Route trifft, ist ein 404 als ProblemDetails, nie die Angular-Seite.

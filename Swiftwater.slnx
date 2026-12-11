@@ -5,6 +5,12 @@
     <Project Path="src/Swiftwater.SharedKernel/Swiftwater.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Assistent/">
+    <Project Path="src/Modules/Assistent/Swiftwater.Assistent.Application/Swiftwater.Assistent.Application.csproj" />
+    <Project Path="src/Modules/Assistent/Swiftwater.Assistent.Contracts/Swiftwater.Assistent.Contracts.csproj" />
+    <Project Path="src/Modules/Assistent/Swiftwater.Assistent.Domain/Swiftwater.Assistent.Domain.csproj" />
+    <Project Path="src/Modules/Assistent/Swiftwater.Assistent.Infrastructure/Swiftwater.Assistent.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Einsaetze/">
     <Project Path="src/Modules/Einsaetze/Swiftwater.Einsaetze.Application/Swiftwater.Einsaetze.Application.csproj" />
     <Project Path="src/Modules/Einsaetze/Swiftwater.Einsaetze.Contracts/Swiftwater.Einsaetze.Contracts.csproj" />
@@ -101,6 +107,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Swiftwater.Api.IntegrationTests/Swiftwater.Api.IntegrationTests.csproj" />
     <Project Path="tests/Swiftwater.Architecture.Tests/Swiftwater.Architecture.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Assistent.Tests/Swiftwater.Assistent.Tests.csproj" />
     <Project Path="tests/Swiftwater.Einsaetze.Tests/Swiftwater.Einsaetze.Tests.csproj" />
     <Project Path="tests/Swiftwater.Einsatzkonfiguration.Tests/Swiftwater.Einsatzkonfiguration.Tests.csproj" />
     <Project Path="tests/Swiftwater.Geodaten.Tests/Swiftwater.Geodaten.Tests.csproj" />
