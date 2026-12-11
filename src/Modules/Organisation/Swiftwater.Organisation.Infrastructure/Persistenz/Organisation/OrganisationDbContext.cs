@@ -1,0 +1,77 @@
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Swiftwater.Infrastructure.Datenbank;
+using Swiftwater.Organisation.Domain.Ausbildung;
+using Swiftwater.Organisation.Domain.Einstellungen;
+using Swiftwater.Organisation.Domain.Gruppen;
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Organisation.Infrastructure.Persistenz.Organisation;
+
+/// <summary>Einsatzgruppen, Ausbildung und Einstellungen; Daten des Mandanten, Schema «organisation».</summary>
+public sealed class OrganisationDbContext(DbContextOptions<OrganisationDbContext> options, IMandantKontext mandantKontext)
+    : MandantDbContext(options, mandantKontext)
+{
+    public override string Schema => "organisation";
+
+    public DbSet<Einsatzgruppe> Gruppen => Set<Einsatzgruppe>();
+
+    public DbSet<Faehigkeit> Faehigkeiten => Set<Faehigkeit>();
+
+    public DbSet<Ausbildungseintrag> Ausbildungen => Set<Ausbildungseintrag>();
+
+    public DbSet<Organisationseinstellungen> Einstellungen => Set<Organisationseinstellungen>();
+}
+
+internal sealed class EinsatzgruppeKonfiguration : IEntityTypeConfiguration<Einsatzgruppe>
+{
+    public void Configure(EntityTypeBuilder<Einsatzgruppe> builder)
+    {
+        builder.ToTable("Gruppen");
+        builder.HasKey(g => g.Id);
+        builder.Property(g => g.Id).ValueGeneratedNever();
+        builder.Property(g => g.Name).HasMaxLength(Einsatzgruppe.NameMaxLaenge);
+        builder.Property(g => g.Farbe).HasMaxLength(7);
+        builder.PrimitiveCollection(g => g.Mitglieder).HasField("_mitglieder");
+    }
+}
+
+internal sealed class FaehigkeitKonfiguration : IEntityTypeConfiguration<Faehigkeit>
+{
+    public void Configure(EntityTypeBuilder<Faehigkeit> builder)
+    {
+        builder.ToTable("Faehigkeiten");
+        builder.HasKey(f => f.Id);
+        builder.Property(f => f.Id).ValueGeneratedNever();
+        builder.Property(f => f.Name).HasMaxLength(Faehigkeit.NameMaxLaenge);
+        builder.Property(f => f.Kategorie).HasMaxLength(Faehigkeit.KategorieMaxLaenge);
+        builder.Property(f => f.Beschreibung).HasMaxLength(Faehigkeit.BeschreibungMaxLaenge);
+        builder.PrimitiveCollection(f => f.GiltFuerGruppen).HasField("_giltFuerGruppen");
+        builder.PrimitiveCollection(f => f.PflichtGruppen).HasField("_pflichtGruppen");
+    }
+}
+
+internal sealed class AusbildungseintragKonfiguration : IEntityTypeConfiguration<Ausbildungseintrag>
+{
+    public void Configure(EntityTypeBuilder<Ausbildungseintrag> builder)
+    {
+        builder.ToTable("Ausbildungen");
+        builder.HasKey(e => e.Id);
+        builder.Property(e => e.Id).ValueGeneratedNever();
+        builder.Property(e => e.Bemerkung).HasMaxLength(Ausbildungseintrag.BemerkungMaxLaenge);
+        builder.HasIndex(e => new { e.TenantId, e.KontoId });
+        builder.HasOne<Faehigkeit>().WithMany().HasForeignKey(e => e.FaehigkeitId).OnDelete(DeleteBehavior.Restrict);
+    }
+}
+
+internal sealed class EinstellungenKonfiguration : IEntityTypeConfiguration<Organisationseinstellungen>
+{
+    public void Configure(EntityTypeBuilder<Organisationseinstellungen> builder)
+    {
+        builder.ToTable("Einstellungen");
+        builder.HasKey(e => e.Id);
+        builder.Property(e => e.Id).ValueGeneratedNever();
+        builder.Property(e => e.Vorgabesprache).HasMaxLength(2);
+        builder.HasIndex(e => e.TenantId).IsUnique();
+    }
+}

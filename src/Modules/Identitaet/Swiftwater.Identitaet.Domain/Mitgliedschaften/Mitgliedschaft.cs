@@ -9,6 +9,9 @@ public enum MitgliedschaftStatus
     Eingeladen = 1,
 
     Aktiv = 2,
+
+    /// <summary>BE-06: deaktiviert, kein Zugriff auf die Organisation; Daten bleiben, reaktivierbar.</summary>
+    Deaktiviert = 3,
 }
 
 /// <summary>
@@ -56,4 +59,25 @@ public sealed class Mitgliedschaft : Entity<Guid>
         new(kontoId, mandantId, MitgliedschaftStatus.Eingeladen, jetzt);
 
     public void Annehmen() => Status = MitgliedschaftStatus.Aktiv;
+
+    public DateTimeOffset? DeaktiviertAm { get; private set; }
+
+    /// <summary>BE-06: Zugriff auf die Organisation entziehen; eine offene Einladung bleibt eine Einladung.</summary>
+    public void Deaktivieren(DateTimeOffset jetzt)
+    {
+        if (Status == MitgliedschaftStatus.Aktiv)
+        {
+            Status = MitgliedschaftStatus.Deaktiviert;
+            DeaktiviertAm = jetzt;
+        }
+    }
+
+    public void Reaktivieren()
+    {
+        if (Status == MitgliedschaftStatus.Deaktiviert)
+        {
+            Status = MitgliedschaftStatus.Aktiv;
+            DeaktiviertAm = null;
+        }
+    }
 }

@@ -33,6 +33,8 @@ internal sealed class BenutzerrolleKonfiguration : IEntityTypeConfiguration<Benu
         builder.Property(r => r.Id).ValueGeneratedNever();
         builder.Property(r => r.Name).HasMaxLength(Benutzerrolle.NameMaxLaenge);
         builder.PrimitiveCollection(r => r.Rechte).HasField("_rechte");
+        builder.PrimitiveCollection(r => r.AufbietbareGruppen).HasField("_aufbietbareGruppen");
+        builder.Ignore(r => r.AlleGruppenAufbieten);
 
         // BE-03: genau eine feste Rolle Systemadministrator je Mandant
         builder.HasIndex(r => new { r.TenantId, r.IstSystemadministrator }).IsUnique().HasFilter("[IstSystemadministrator] = 1");

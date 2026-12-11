@@ -28,6 +28,13 @@ namespace Swiftwater.Identitaet.Infrastructure.Persistenz.Organisation.Migration
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<bool>("AlleGruppen")
+                        .HasColumnType("bit");
+
+                    b.PrimitiveCollection<string>("AufbietbareGruppen")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<bool>("IstSystemadministrator")
                         .HasColumnType("bit");
 

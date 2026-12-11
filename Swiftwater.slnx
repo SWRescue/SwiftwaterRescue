@@ -11,6 +11,12 @@
     <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Domain/Swiftwater.Identitaet.Domain.csproj" />
     <Project Path="src/Modules/Identitaet/Swiftwater.Identitaet.Infrastructure/Swiftwater.Identitaet.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Organisation/">
+    <Project Path="src/Modules/Organisation/Swiftwater.Organisation.Application/Swiftwater.Organisation.Application.csproj" />
+    <Project Path="src/Modules/Organisation/Swiftwater.Organisation.Contracts/Swiftwater.Organisation.Contracts.csproj" />
+    <Project Path="src/Modules/Organisation/Swiftwater.Organisation.Domain/Swiftwater.Organisation.Domain.csproj" />
+    <Project Path="src/Modules/Organisation/Swiftwater.Organisation.Infrastructure/Swiftwater.Organisation.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Plattform/">
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Application/Swiftwater.Plattform.Application.csproj" />
     <Project Path="src/Modules/Plattform/Swiftwater.Plattform.Contracts/Swiftwater.Plattform.Contracts.csproj" />
@@ -21,6 +27,7 @@
     <Project Path="tests/Swiftwater.Api.IntegrationTests/Swiftwater.Api.IntegrationTests.csproj" />
     <Project Path="tests/Swiftwater.Architecture.Tests/Swiftwater.Architecture.Tests.csproj" />
     <Project Path="tests/Swiftwater.Identitaet.Tests/Swiftwater.Identitaet.Tests.csproj" />
+    <Project Path="tests/Swiftwater.Organisation.Tests/Swiftwater.Organisation.Tests.csproj" />
     <Project Path="tests/Swiftwater.Plattform.Tests/Swiftwater.Plattform.Tests.csproj" />
     <Project Path="tests/Swiftwater.SharedKernel.Tests/Swiftwater.SharedKernel.Tests.csproj" />
   </Folder>

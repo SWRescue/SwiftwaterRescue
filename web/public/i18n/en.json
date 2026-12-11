@@ -6,7 +6,10 @@
     "abbrechen": "Cancel",
     "speichern": "Save",
     "weiter": "Next",
-    "zurueck": "Back"
+    "zurueck": "Back",
+    "loeschen": "Delete",
+    "wirklich_loeschen": "Really delete?",
+    "suchen": "Search"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -128,7 +131,18 @@
     "rolle_vorausgewaehlt": "Preselected for new people",
     "rolle_entfernen": "Remove role",
     "rolle_wirklich_entfernen": "Really remove?",
-    "alle_rechte": "All"
+    "alle_rechte": "All",
+    "aufgebot": "Call-out",
+    "aufgebot_erklaerung": "Which response groups people with this role may call out.",
+    "alle_gruppen_aufbieten": "All response groups (including «Everyone available»)",
+    "deaktivieren": "Deactivate",
+    "reaktivieren": "Reactivate",
+    "deaktivieren_erklaerung": "Deactivated people are signed out and lose access; their data remains. Deleting is only possible for invitations and accounts that never signed in, otherwise with the «Delete permanently» permission.",
+    "deaktiviert_meldung": "Person deactivated.",
+    "reaktiviert": "Person reactivated.",
+    "geloescht": "Person deleted.",
+    "deaktivierte": "Deactivated people",
+    "status_deaktiviert": "deactivated"
   },
   "richtlinie": {
     "min_laenge": "Minimum password length",
@@ -203,7 +217,9 @@
       "bereits_mitglied": "This person already belongs to the organisation.",
       "geschuetzt": "This person cannot be edited here.",
       "nicht_gefunden": "The person does not belong to the organisation.",
-      "rechte_zu_hoch": "This person has more permissions than you."
+      "rechte_zu_hoch": "This person has more permissions than you.",
+      "nicht_selbst": "You cannot deactivate or delete yourself.",
+      "nur_deaktivieren": "The person has already signed in; they can only be deactivated, deleted only with the «Delete permanently» permission."
     },
     "passwort": {
       "aktuell_falsch": "The current password is incorrect.",
@@ -231,7 +247,8 @@
     },
     "sitzung": {
       "bereits_erneuert": "The session has expired. Please sign in again.",
-      "ungueltig": "The session has expired. Please sign in again."
+      "ungueltig": "The session has expired. Please sign in again.",
+      "nicht_gefunden": "The device is no longer signed in."
     },
     "sprache": {
       "unbekannt": "This language is not available."
@@ -242,6 +259,58 @@
       "nicht_aktiv": "Two-factor sign-in is not on.",
       "nicht_vorbereitet": "Please start the setup again.",
       "vorgang_abgelaufen": "Sign-in took too long. Please sign in again."
+    },
+    "abwesenheit": {
+      "art_ungueltig": "Unknown type of absence.",
+      "bemerkung_zu_lang": "The remark is too long.",
+      "nicht_gefunden": "The absence no longer exists.",
+      "zeitraum_ungueltig": "The end must be after the start."
+    },
+    "ausbildung": {
+      "bemerkung_zu_lang": "The remark is too long.",
+      "datum_zukunft": "The date must not be in the future.",
+      "faehigkeit_inaktiv": "The skill is deactivated.",
+      "nicht_gefunden": "The training entry no longer exists.",
+      "nicht_selbst": "Only the administration can record or remove this training."
+    },
+    "einstellungen": {
+      "einheit_ungueltig": "Unknown unit.",
+      "frist_ungueltig": "The period must be between 1 and 365 days."
+    },
+    "faehigkeit": {
+      "art_ungueltig": "Unknown value for the skill.",
+      "gruppe_unbekannt": "A selected response group does not exist.",
+      "gueltigkeit_ungueltig": "The validity is invalid.",
+      "name_ungueltig": "The skill needs a name (at most 100 characters).",
+      "nicht_gefunden": "The skill no longer exists.",
+      "pflichtgruppen_fehlen": "Select the response groups for which the skill is mandatory.",
+      "text_zu_lang": "A text is too long."
+    },
+    "gruppe": {
+      "farbe_ungueltig": "The colour must be given as #rrggbb.",
+      "mitglied_unbekannt": "A selected person is not part of the organisation.",
+      "name_ungueltig": "The response group needs a name (at most 100 characters).",
+      "name_vergeben": "A response group with this name already exists.",
+      "nicht_gefunden": "The response group no longer exists."
+    },
+    "kalender": {
+      "zeitraum_ungueltig": "The period is invalid."
+    },
+    "profilbild": {
+      "ungueltig": "Only PNG, JPEG, WebP or GIF pictures.",
+      "zu_gross": "The picture is too large."
+    },
+    "regel": {
+      "art_ungueltig": "Unknown type of rule.",
+      "bemerkung_zu_lang": "The remark is too long.",
+      "nicht_gefunden": "The rule no longer exists.",
+      "tage_ungueltig": "Select at least one weekday.",
+      "zeit_ungueltig": "Enter both times or choose «whole day»; they must not be equal.",
+      "zu_viele": "At most 20 rules."
+    },
+    "verfuegbarkeit": {
+      "andere_organisation": "This entry also applies in other organisations; only the person can change it.",
+      "organisation_ungueltig": "Only choose organisations you are a member of."
     }
   },
   "recht": {
@@ -373,5 +442,172 @@
       "name": "Create organisation data export",
       "erklaerung": "All data of the organisation as ZIP (JSON and CSV per table, optionally with voice recordings and saved After Action Reviews) and an overview as PDF; without passwords, keys and access tokens"
     }
+  },
+  "applog": {
+    "titel": "Application log",
+    "stufe": "Level",
+    "alle_stufen": "All levels",
+    "info": "Info",
+    "warnung": "Warning",
+    "fehler": "Error",
+    "anzeigen": "Show",
+    "leer": "No entries.",
+    "weitere": "Load older entries"
+  },
+  "ausbildung": {
+    "titel": "Training",
+    "meine": "My training",
+    "katalog": "Skills",
+    "csv": "Export CSV",
+    "faehigkeit": "Skill",
+    "faehigkeit_neu": "New skill",
+    "faehigkeit_geloescht": "Skill deleted.",
+    "faehigkeit_deaktiviert": "The skill has recorded training and was therefore deactivated.",
+    "name": "Name",
+    "kategorie": "Category",
+    "beschreibung": "Description",
+    "reihenfolge": "Order",
+    "gueltigkeit": "Validity",
+    "gueltigkeit_unbegrenzt": "Unlimited",
+    "gueltigkeit_monate": "Number of months from training",
+    "gueltigkeit_jahresende": "Until end of calendar year",
+    "anzahl_monate": "Months",
+    "folgejahre": "Following years (0 = current year)",
+    "vorwarnung": "Advance warning (days before expiry)",
+    "gilt_fuer": "Applies to",
+    "gilt_fuer_erklaerung": "Without a selection, the skill applies to everyone.",
+    "pflicht": "Mandatory",
+    "pflicht_nein": "Not mandatory",
+    "pflicht_alle": "For everyone",
+    "pflicht_gruppen": "For response groups",
+    "selbst_erfassbar": "People record their own training",
+    "aktiv": "Active",
+    "inaktiv": "Deactivated",
+    "alle_gruppen": "All response groups",
+    "nur_handlungsbedarf": "Only where action is needed",
+    "datum": "Date",
+    "erfassen": "Record",
+    "entfernt": "Training removed.",
+    "stand": {
+      "gueltig": "valid until",
+      "laeuft_bald_ab": "expires on",
+      "abgelaufen": "expired on",
+      "fehlt": "missing",
+      "nicht_erfasst": "not recorded"
+    }
+  },
+  "einheit": {
+    "ms": "m/s",
+    "kmh": "km/h",
+    "beide": "m/s and km/h"
+  },
+  "einstellungen": {
+    "titel": "Settings",
+    "vorgabesprache": "Default language",
+    "geschwindigkeit": "Show speeds in",
+    "applog_frist": "Delete application log after (days, 1–365)"
+  },
+  "farbschema": {
+    "titel": "Colour scheme of this browser",
+    "auto": "Automatic (like device)",
+    "dunkel": "Dark",
+    "hell": "Light",
+    "erklaerung": "Applies only to this browser and is not stored on the server.",
+    "zu_hell": "Light colour scheme",
+    "zu_dunkel": "Dark colour scheme"
+  },
+  "gruppen": {
+    "titel": "Response groups",
+    "neu": "New response group",
+    "name": "Name",
+    "farbe": "Colour",
+    "farbe_beim_namen": "Show colour next to names",
+    "aktiv": "Active",
+    "mitglieder": "Members",
+    "anzahl": "{{anzahl}} members",
+    "deaktiviert": "Deactivated response groups",
+    "keine": "No response groups yet.",
+    "geloescht": "Response group deleted.",
+    "meine": "My response groups",
+    "keine_eigenen": "You are not in any response group."
+  },
+  "kalender": {
+    "titel": "Calendar",
+    "zurueck": "Previous month",
+    "weiter": "Next month",
+    "heute": "Today",
+    "alle_abwesenheiten": "Absences of everyone",
+    "liste": "List",
+    "leer": "No entries this month.",
+    "ausbildung_ablauf": "Training expires:"
+  },
+  "profil": {
+    "titel": "Profile",
+    "bild": "Profile picture",
+    "bild_waehlen": "Choose picture",
+    "bild_entfernen": "Remove picture",
+    "bild_ungueltig": "The picture cannot be read.",
+    "automatisch": "Automatic (device, otherwise organisation)",
+    "geschwindigkeit": "Speeds",
+    "wie_organisation": "As the organisation",
+    "geraete": "Signed-in devices",
+    "zuletzt": "last used",
+    "dieses_geraet": "This device",
+    "abmelden": "Sign out",
+    "abgemeldet": "Device signed out."
+  },
+  "geraeteart": {
+    "Browser": "Browser",
+    "App": "App"
+  },
+  "verfuegbarkeit": {
+    "titel": "My availability",
+    "verwaltung_titel": "Absences",
+    "verwaltung_erklaerung": "🔒 = recorded by the person for several organisations; only they can change it.",
+    "nicht_aenderbar": "Also applies in other organisations; only the person can change it.",
+    "einsatzfaehig": "available",
+    "grund": {
+      "abwesend": "absent",
+      "ausgesetzt": "suspended",
+      "regel_ausgesetzt": "regularly suspended",
+      "ausserhalb_einsatzzeit": "outside duty hours"
+    },
+    "bis_kurz": "until",
+    "abwesenheiten": "Absences",
+    "abwesend": "Absent",
+    "ausgesetzt": "Availability suspended",
+    "art": "Type",
+    "von": "From",
+    "bis": "Until",
+    "bis_leer": "Empty = until further notice",
+    "auf_weiteres": "until further notice",
+    "bemerkung": "Remark",
+    "gilt_in": "Applies in",
+    "alle_organisationen": "All my organisations",
+    "nur_gewaehlte": "only in selected organisations",
+    "beenden": "End",
+    "beendet": "Absence ended.",
+    "keine_abwesenheit": "No absences.",
+    "abwesend_melden": "Report absence",
+    "abwesenheit_neu": "Add absence",
+    "regeln": "Regular duty hours",
+    "regeln_erklaerung": "«Duty hours»: with such rules you are only alerted during these times. «Regularly suspended»: no alerts during these times. Zurich local time applies.",
+    "einsatzzeit": "Duty hours",
+    "regel_ausgesetzt": "Regularly suspended",
+    "regel_neu": "Add rule",
+    "regel_entfernt": "Rule removed.",
+    "wochentage": "Weekdays",
+    "ganzer_tag": "whole day",
+    "ueber_mitternacht": "If «until» is earlier than «from», the rule lasts until the next day.",
+    "nur_nicht_einsatzfaehig": "Only unavailable"
+  },
+  "wochentag": {
+    "0": "Mon",
+    "1": "Tue",
+    "2": "Wed",
+    "3": "Thu",
+    "4": "Fri",
+    "5": "Sat",
+    "6": "Sun"
   }
 }

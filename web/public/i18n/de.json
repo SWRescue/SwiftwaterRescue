@@ -6,7 +6,10 @@
     "abbrechen": "Abbrechen",
     "speichern": "Speichern",
     "weiter": "Weiter",
-    "zurueck": "Zurück"
+    "zurueck": "Zurück",
+    "loeschen": "Löschen",
+    "wirklich_loeschen": "Wirklich löschen?",
+    "suchen": "Suchen"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -128,7 +131,18 @@
     "rolle_vorausgewaehlt": "Bei neuen Personen vorausgewählt",
     "rolle_entfernen": "Rolle entfernen",
     "rolle_wirklich_entfernen": "Wirklich entfernen?",
-    "alle_rechte": "Alle"
+    "alle_rechte": "Alle",
+    "aufgebot": "Aufgebot",
+    "aufgebot_erklaerung": "Welche Einsatzgruppen Personen mit dieser Rolle aufbieten dürfen.",
+    "alle_gruppen_aufbieten": "Alle Einsatzgruppen (auch «Alle aufbietbaren Personen»)",
+    "deaktivieren": "Deaktivieren",
+    "reaktivieren": "Reaktivieren",
+    "deaktivieren_erklaerung": "Deaktivierte Personen sind abgemeldet und haben keinen Zugriff mehr; ihre Daten bleiben. Löschen geht nur für Einladungen und Konten, die sich nie angemeldet haben, sonst mit dem Recht «Endgültig löschen».",
+    "deaktiviert_meldung": "Person deaktiviert.",
+    "reaktiviert": "Person reaktiviert.",
+    "geloescht": "Person gelöscht.",
+    "deaktivierte": "Deaktivierte Personen",
+    "status_deaktiviert": "deaktiviert"
   },
   "richtlinie": {
     "min_laenge": "Mindestlänge des Passworts",
@@ -203,7 +217,9 @@
       "bereits_mitglied": "Diese Person gehört bereits zur Organisation.",
       "geschuetzt": "Diese Person kann hier nicht bearbeitet werden.",
       "nicht_gefunden": "Die Person gehört nicht zur Organisation.",
-      "rechte_zu_hoch": "Diese Person hat mehr Rechte als du."
+      "rechte_zu_hoch": "Diese Person hat mehr Rechte als du.",
+      "nicht_selbst": "Du kannst dich nicht selbst deaktivieren oder löschen.",
+      "nur_deaktivieren": "Die Person hat sich schon angemeldet; sie lässt sich nur deaktivieren, löschen nur mit dem Recht «Endgültig löschen»."
     },
     "passwort": {
       "aktuell_falsch": "Das aktuelle Passwort ist falsch.",
@@ -231,7 +247,8 @@
     },
     "sitzung": {
       "bereits_erneuert": "Die Sitzung ist abgelaufen. Bitte melde dich neu an.",
-      "ungueltig": "Die Sitzung ist abgelaufen. Bitte melde dich neu an."
+      "ungueltig": "Die Sitzung ist abgelaufen. Bitte melde dich neu an.",
+      "nicht_gefunden": "Das Gerät ist nicht mehr angemeldet."
     },
     "sprache": {
       "unbekannt": "Diese Sprache gibt es nicht."
@@ -242,6 +259,58 @@
       "nicht_aktiv": "Die Zwei-Faktor-Anmeldung ist nicht eingeschaltet.",
       "nicht_vorbereitet": "Bitte beginne die Einrichtung nochmals.",
       "vorgang_abgelaufen": "Die Anmeldung hat zu lange gedauert. Bitte melde dich nochmals an."
+    },
+    "abwesenheit": {
+      "art_ungueltig": "Unbekannte Art der Abwesenheit.",
+      "bemerkung_zu_lang": "Die Bemerkung ist zu lang.",
+      "nicht_gefunden": "Die Abwesenheit gibt es nicht (mehr).",
+      "zeitraum_ungueltig": "Das Ende muss nach dem Beginn liegen."
+    },
+    "ausbildung": {
+      "bemerkung_zu_lang": "Die Bemerkung ist zu lang.",
+      "datum_zukunft": "Das Datum darf nicht in der Zukunft liegen.",
+      "faehigkeit_inaktiv": "Die Fähigkeit ist deaktiviert.",
+      "nicht_gefunden": "Die Ausbildung gibt es nicht (mehr).",
+      "nicht_selbst": "Diese Ausbildung kann nur die Verwaltung erfassen oder entfernen."
+    },
+    "einstellungen": {
+      "einheit_ungueltig": "Unbekannte Einheit.",
+      "frist_ungueltig": "Die Frist muss zwischen 1 und 365 Tagen liegen."
+    },
+    "faehigkeit": {
+      "art_ungueltig": "Unbekannte Angabe bei der Fähigkeit.",
+      "gruppe_unbekannt": "Eine gewählte Einsatzgruppe gibt es nicht.",
+      "gueltigkeit_ungueltig": "Die Gültigkeit ist ungültig.",
+      "name_ungueltig": "Die Fähigkeit braucht einen Namen (höchstens 100 Zeichen).",
+      "nicht_gefunden": "Die Fähigkeit gibt es nicht (mehr).",
+      "pflichtgruppen_fehlen": "Wähle die Einsatzgruppen, für die die Fähigkeit Pflicht ist.",
+      "text_zu_lang": "Ein Text ist zu lang."
+    },
+    "gruppe": {
+      "farbe_ungueltig": "Die Farbe muss als #rrggbb angegeben werden.",
+      "mitglied_unbekannt": "Eine gewählte Person gehört nicht zur Organisation.",
+      "name_ungueltig": "Die Einsatzgruppe braucht einen Namen (höchstens 100 Zeichen).",
+      "name_vergeben": "Eine Einsatzgruppe mit diesem Namen gibt es schon.",
+      "nicht_gefunden": "Die Einsatzgruppe gibt es nicht (mehr)."
+    },
+    "kalender": {
+      "zeitraum_ungueltig": "Der Zeitraum ist ungültig."
+    },
+    "profilbild": {
+      "ungueltig": "Nur Bilder im Format PNG, JPEG, WebP oder GIF.",
+      "zu_gross": "Das Bild ist zu gross."
+    },
+    "regel": {
+      "art_ungueltig": "Unbekannte Art der Regel.",
+      "bemerkung_zu_lang": "Die Bemerkung ist zu lang.",
+      "nicht_gefunden": "Die Regel gibt es nicht (mehr).",
+      "tage_ungueltig": "Wähle mindestens einen Wochentag.",
+      "zeit_ungueltig": "Gib beide Uhrzeiten an oder wähle «ganzer Tag»; sie dürfen nicht gleich sein.",
+      "zu_viele": "Höchstens 20 Regeln."
+    },
+    "verfuegbarkeit": {
+      "andere_organisation": "Dieser Eintrag gilt auch in anderen Organisationen; nur die Person selbst kann ihn ändern.",
+      "organisation_ungueltig": "Wähle nur Organisationen, in denen du Mitglied bist."
     }
   },
   "recht": {
@@ -373,5 +442,172 @@
       "name": "Datenexport der Organisation erstellen",
       "erklaerung": "Alle Daten der Organisation als ZIP (je Tabelle JSON und CSV, auf Wunsch mit Sprachaufnahmen und gesicherten After Action Reviews) und eine Übersicht als PDF; ohne Passwörter, Schlüssel und Zugangstoken"
     }
+  },
+  "applog": {
+    "titel": "Applikationslog",
+    "stufe": "Stufe",
+    "alle_stufen": "Alle Stufen",
+    "info": "Info",
+    "warnung": "Warnung",
+    "fehler": "Fehler",
+    "anzeigen": "Anzeigen",
+    "leer": "Keine Einträge.",
+    "weitere": "Ältere Einträge laden"
+  },
+  "ausbildung": {
+    "titel": "Ausbildung",
+    "meine": "Meine Ausbildungen",
+    "katalog": "Fähigkeiten",
+    "csv": "CSV exportieren",
+    "faehigkeit": "Fähigkeit",
+    "faehigkeit_neu": "Neue Fähigkeit",
+    "faehigkeit_geloescht": "Fähigkeit gelöscht.",
+    "faehigkeit_deaktiviert": "Die Fähigkeit hat erfasste Ausbildungen und wurde deshalb deaktiviert.",
+    "name": "Name",
+    "kategorie": "Kategorie",
+    "beschreibung": "Beschreibung",
+    "reihenfolge": "Reihenfolge",
+    "gueltigkeit": "Gültigkeit",
+    "gueltigkeit_unbegrenzt": "Unbegrenzt",
+    "gueltigkeit_monate": "Anzahl Monate ab Ausbildung",
+    "gueltigkeit_jahresende": "Bis Ende Kalenderjahr",
+    "anzahl_monate": "Monate",
+    "folgejahre": "Folgejahre (0 = laufendes Jahr)",
+    "vorwarnung": "Vorwarnung (Tage vor Ablauf)",
+    "gilt_fuer": "Gilt für",
+    "gilt_fuer_erklaerung": "Ohne Auswahl gilt die Fähigkeit für alle Personen.",
+    "pflicht": "Pflicht",
+    "pflicht_nein": "Keine Pflicht",
+    "pflicht_alle": "Für alle",
+    "pflicht_gruppen": "Für Einsatzgruppen",
+    "selbst_erfassbar": "Personen erfassen ihre Ausbildung selbst",
+    "aktiv": "Aktiv",
+    "inaktiv": "Deaktiviert",
+    "alle_gruppen": "Alle Einsatzgruppen",
+    "nur_handlungsbedarf": "Nur mit Handlungsbedarf",
+    "datum": "Datum",
+    "erfassen": "Erfassen",
+    "entfernt": "Ausbildung entfernt.",
+    "stand": {
+      "gueltig": "gültig bis",
+      "laeuft_bald_ab": "läuft ab am",
+      "abgelaufen": "abgelaufen am",
+      "fehlt": "fehlt",
+      "nicht_erfasst": "nicht erfasst"
+    }
+  },
+  "einheit": {
+    "ms": "m/s",
+    "kmh": "km/h",
+    "beide": "m/s und km/h"
+  },
+  "einstellungen": {
+    "titel": "Einstellungen",
+    "vorgabesprache": "Vorgabesprache",
+    "geschwindigkeit": "Geschwindigkeiten anzeigen in",
+    "applog_frist": "Applikationslog löschen nach (Tage, 1–365)"
+  },
+  "farbschema": {
+    "titel": "Farbschema dieses Browsers",
+    "auto": "Automatisch (wie Gerät)",
+    "dunkel": "Dunkel",
+    "hell": "Hell",
+    "erklaerung": "Gilt nur für diesen Browser und wird nicht auf dem Server gespeichert.",
+    "zu_hell": "Helles Farbschema",
+    "zu_dunkel": "Dunkles Farbschema"
+  },
+  "gruppen": {
+    "titel": "Einsatzgruppen",
+    "neu": "Neue Einsatzgruppe",
+    "name": "Name",
+    "farbe": "Farbe",
+    "farbe_beim_namen": "Farbe beim Namen anzeigen",
+    "aktiv": "Aktiv",
+    "mitglieder": "Mitglieder",
+    "anzahl": "{{anzahl}} Mitglieder",
+    "deaktiviert": "Deaktivierte Einsatzgruppen",
+    "keine": "Noch keine Einsatzgruppen.",
+    "geloescht": "Einsatzgruppe gelöscht.",
+    "meine": "Meine Einsatzgruppen",
+    "keine_eigenen": "Du bist in keiner Einsatzgruppe."
+  },
+  "kalender": {
+    "titel": "Kalender",
+    "zurueck": "Vorheriger Monat",
+    "weiter": "Nächster Monat",
+    "heute": "Heute",
+    "alle_abwesenheiten": "Abwesenheiten aller Personen",
+    "liste": "Liste",
+    "leer": "Keine Einträge in diesem Monat.",
+    "ausbildung_ablauf": "Ausbildung läuft ab:"
+  },
+  "profil": {
+    "titel": "Profil",
+    "bild": "Profilbild",
+    "bild_waehlen": "Bild wählen",
+    "bild_entfernen": "Bild entfernen",
+    "bild_ungueltig": "Das Bild kann nicht gelesen werden.",
+    "automatisch": "Automatisch (Gerät, sonst Organisation)",
+    "geschwindigkeit": "Geschwindigkeiten",
+    "wie_organisation": "Wie die Organisation",
+    "geraete": "Angemeldete Geräte",
+    "zuletzt": "zuletzt",
+    "dieses_geraet": "Dieses Gerät",
+    "abmelden": "Abmelden",
+    "abgemeldet": "Gerät abgemeldet."
+  },
+  "geraeteart": {
+    "Browser": "Browser",
+    "App": "App"
+  },
+  "verfuegbarkeit": {
+    "titel": "Meine Verfügbarkeit",
+    "verwaltung_titel": "Abwesenheiten",
+    "verwaltung_erklaerung": "🔒 = von der Person für mehrere Organisationen erfasst; nur sie selbst kann das ändern.",
+    "nicht_aenderbar": "Gilt auch in anderen Organisationen; nur die Person selbst kann das ändern.",
+    "einsatzfaehig": "einsatzfähig",
+    "grund": {
+      "abwesend": "abwesend",
+      "ausgesetzt": "ausgesetzt",
+      "regel_ausgesetzt": "regelmässig ausgesetzt",
+      "ausserhalb_einsatzzeit": "ausserhalb der Einsatzzeit"
+    },
+    "bis_kurz": "bis",
+    "abwesenheiten": "Abwesenheiten",
+    "abwesend": "Abwesend",
+    "ausgesetzt": "Einsatzfähigkeit ausgesetzt",
+    "art": "Art",
+    "von": "Von",
+    "bis": "Bis",
+    "bis_leer": "Leer = bis auf Weiteres",
+    "auf_weiteres": "bis auf Weiteres",
+    "bemerkung": "Bemerkung",
+    "gilt_in": "Gilt in",
+    "alle_organisationen": "Allen meinen Organisationen",
+    "nur_gewaehlte": "nur in gewählten Organisationen",
+    "beenden": "Beenden",
+    "beendet": "Abwesenheit beendet.",
+    "keine_abwesenheit": "Keine Abwesenheiten.",
+    "abwesend_melden": "Abwesend melden",
+    "abwesenheit_neu": "Abwesenheit erfassen",
+    "regeln": "Regelmässige Einsatzzeiten",
+    "regeln_erklaerung": "«Einsatzzeit»: Mit solchen Regeln wirst du nur in diesen Zeiten alarmiert. «Regelmässig ausgesetzt»: In diesen Zeiten kein Alarm. Es gilt die Zürcher Ortszeit.",
+    "einsatzzeit": "Einsatzzeit",
+    "regel_ausgesetzt": "Regelmässig ausgesetzt",
+    "regel_neu": "Regel hinzufügen",
+    "regel_entfernt": "Regel entfernt.",
+    "wochentage": "Wochentage",
+    "ganzer_tag": "ganzer Tag",
+    "ueber_mitternacht": "Ist «bis» früher als «von», dauert die Regel bis am Folgetag.",
+    "nur_nicht_einsatzfaehig": "Nur nicht einsatzfähige"
+  },
+  "wochentag": {
+    "0": "Mo",
+    "1": "Di",
+    "2": "Mi",
+    "3": "Do",
+    "4": "Fr",
+    "5": "Sa",
+    "6": "So"
   }
 }

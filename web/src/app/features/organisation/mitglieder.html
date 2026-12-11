@@ -53,118 +53,189 @@
     </sw-karte>
   }
 
+  <label class="feld">
+    <span class="unsichtbar">{{ t('allgemein.suchen') }}</span>
+    <input
+      type="search"
+      [placeholder]="t('allgemein.suchen')"
+      [ngModel]="suche()"
+      (ngModelChange)="suche.set($event)"
+      data-test="suche"
+    />
+  </label>
+
   @if (mitglieder.error()) {
     <sw-meldung>{{ t('fehler.allgemein.unerwartet') }}</sw-meldung>
   }
-  <div class="tabelle">
-    <table class="liste" data-test="mitglieder">
-      <thead>
-        <tr>
-          <th>{{ t('konto.name') }}</th>
-          <th>{{ t('organisation.rollen') }}</th>
-          <th>{{ t('organisation.status') }}</th>
-          <th>
-            <span class="unsichtbar">{{ t('organisation.aktionen') }}</span>
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (mitglied of mitglieder.value() ?? []; track mitglied.kontoId) {
+  @for (liste of [aktive(), deaktivierte()]; track $index) {
+    @if ($index === 1 && liste.length) {
+      <h3>{{ t('organisation.deaktivierte') }}</h3>
+    }
+    <div class="tabelle">
+      <table
+        class="liste"
+        [attr.data-test]="$index === 0 ? 'mitglieder' : 'mitglieder-deaktiviert'"
+      >
+        <thead>
           <tr>
-            <td>
-              <span translate="no">{{ mitglied.name }}</span><br />
-              <span class="hinweis" translate="no"
-                >{{ mitglied.anmeldename }}{{ mitglied.email ? ' · ' + mitglied.email : '' }}</span
-              >
-            </td>
-            <td translate="no">
-              @for (rolle of mitglied.rollen; track rolle; let letzte = $last) {
-                {{ rollenNamen().get(rolle) }}{{ letzte ? '' : ', ' }}
-              }
-            </td>
-            <td class="hinweis">
-              @if (mitglied.eingeladen) {
-                {{ t('organisation.status_eingeladen') }}<br />
-              }
-              @if (mitglied.passwortWechselNoetig) {
-                {{ t('organisation.status_passwort') }}<br />
-              }
-              @if (mitglied.zweiFaktorAktiv) {
-                {{ t('organisation.status_zwei_faktor') }}<br />
-              }
-              @if (mitglied.letzteAnmeldungAm) {
-                {{ t('organisation.letzte_anmeldung') }}
-                {{ mitglied.letzteAnmeldungAm | date: 'dd.MM.yyyy HH:mm' }}
-              }
-            </td>
-            <td>
-              <button
-                type="button"
-                (click)="oeffnen(mitglied)"
-                [attr.aria-expanded]="offen() === mitglied.kontoId"
-              >
-                {{ t('organisation.bearbeiten') }}
-              </button>
-            </td>
+            <th>{{ t('konto.name') }}</th>
+            <th>{{ t('organisation.rollen') }}</th>
+            <th>{{ t('organisation.status') }}</th>
+            <th>
+              <span class="unsichtbar">{{ t('organisation.aktionen') }}</span>
+            </th>
           </tr>
-          @if (offen() === mitglied.kontoId) {
+        </thead>
+        <tbody>
+          @for (mitglied of liste; track mitglied.kontoId) {
             <tr>
-              <td colspan="4" data-test="mitglied-bearbeiten">
-                <fieldset>
-                  <legend>{{ t('organisation.rollen') }}</legend>
-                  @for (rolle of rollen.value() ?? []; track rolle.id) {
-                    <label class="feld zeile">
-                      <input
-                        type="checkbox"
-                        [checked]="auswahl().includes(rolle.id)"
-                        (change)="umschalten(rolle.id, $any($event.target).checked)"
-                      />
-                      <span translate="no">{{ rolle.name }}</span>
-                    </label>
+              <td>
+                @if (mitglied.profilbild?.startsWith('data:image/')) {
+                  <img class="profilbild klein" [src]="mitglied.profilbild" alt="" />
+                }
+                <sw-name [kontoId]="mitglied.kontoId" [name]="mitglied.name" /><br />
+                <span class="hinweis" translate="no"
+                  >{{ mitglied.anmeldename
+                  }}{{ mitglied.email ? ' · ' + mitglied.email : '' }}</span
+                >
+              </td>
+              <td translate="no">
+                @for (rolle of mitglied.rollen; track rolle) {
+                  <span class="chip">{{ rollenNamen().get(rolle) }}</span>
+                }
+                @if (gruppenJePerson().get(mitglied.kontoId); as gruppen) {
+                  <br />
+                  @for (g of gruppen; track g.name) {
+                    <span class="chip"
+                      ><span class="punkt" [style.background]="farbe(g.farbe)"></span
+                      >{{ g.name }}</span
+                    >
                   }
-                  <button
-                    class="haupt"
-                    type="button"
-                    [disabled]="laeuft()"
-                    (click)="rollenSpeichern(mitglied.kontoId)"
-                  >
-                    {{ t('allgemein.speichern') }}
-                  </button>
-                </fieldset>
-                <form class="knoepfe" (ngSubmit)="passwortSetzen(mitglied.kontoId)">
-                  <label class="feld">
-                    {{ t('organisation.passwort_zuruecksetzen') }}
-                    <input
-                      name="passwort"
-                      type="password"
-                      [(ngModel)]="neuesPasswort"
-                      autocomplete="new-password"
-                      required
-                    />
-                  </label>
-                  <button type="submit" [disabled]="laeuft()">{{ t('passwort.setzen') }}</button>
-                </form>
-                <p class="hinweis">{{ t('organisation.passwort_zuruecksetzen_erklaerung') }}</p>
-                @if (mitglied.zweiFaktorAktiv) {
-                  <button
-                    type="button"
-                    [disabled]="laeuft()"
-                    (click)="zweiFaktorZuruecksetzen(mitglied.kontoId)"
-                  >
-                    {{
-                      t(
-                        nachfrage() === mitglied.kontoId
-                          ? 'organisation.zwei_faktor_wirklich'
-                          : 'organisation.zwei_faktor_zuruecksetzen'
-                      )
-                    }}
-                  </button>
                 }
               </td>
+              <td class="hinweis">
+                @if (mitglied.deaktiviert) {
+                  <span class="chip schlecht">{{
+                    t('organisation.status_deaktiviert')
+                  }}</span><br />
+                }
+                @if (mitglied.eingeladen) {
+                  {{ t('organisation.status_eingeladen') }}<br />
+                }
+                @if (mitglied.passwortWechselNoetig) {
+                  {{ t('organisation.status_passwort') }}<br />
+                }
+                @if (mitglied.zweiFaktorAktiv) {
+                  {{ t('organisation.status_zwei_faktor') }}<br />
+                }
+                @if (mitglied.letzteAnmeldungAm) {
+                  {{ t('organisation.letzte_anmeldung') }}
+                  {{ mitglied.letzteAnmeldungAm | date: 'dd.MM.yyyy HH:mm' }}
+                }
+              </td>
+              <td>
+                <button
+                  type="button"
+                  (click)="oeffnen(mitglied)"
+                  [attr.aria-expanded]="offen() === mitglied.kontoId"
+                >
+                  {{ t('organisation.bearbeiten') }}
+                </button>
+              </td>
             </tr>
+            @if (offen() === mitglied.kontoId) {
+              <tr>
+                <td colspan="4" data-test="mitglied-bearbeiten">
+                  <fieldset>
+                    <legend>{{ t('organisation.rollen') }}</legend>
+                    @for (rolle of rollen.value() ?? []; track rolle.id) {
+                      <label class="feld zeile">
+                        <input
+                          type="checkbox"
+                          [checked]="auswahl().includes(rolle.id)"
+                          (change)="umschalten(rolle.id, $any($event.target).checked)"
+                        />
+                        <span translate="no">{{ rolle.name }}</span>
+                      </label>
+                    }
+                    <button
+                      class="haupt"
+                      type="button"
+                      [disabled]="laeuft()"
+                      (click)="rollenSpeichern(mitglied.kontoId)"
+                    >
+                      {{ t('allgemein.speichern') }}
+                    </button>
+                  </fieldset>
+                  <form class="knoepfe" (ngSubmit)="passwortSetzen(mitglied.kontoId)">
+                    <label class="feld">
+                      {{ t('organisation.passwort_zuruecksetzen') }}
+                      <input
+                        name="passwort"
+                        type="password"
+                        [(ngModel)]="neuesPasswort"
+                        autocomplete="new-password"
+                        required
+                      />
+                    </label>
+                    <button type="submit" [disabled]="laeuft()">{{ t('passwort.setzen') }}</button>
+                  </form>
+                  <p class="hinweis">{{ t('organisation.passwort_zuruecksetzen_erklaerung') }}</p>
+                  @if (mitglied.zweiFaktorAktiv) {
+                    <button
+                      type="button"
+                      [disabled]="laeuft()"
+                      (click)="zweiFaktorZuruecksetzen(mitglied.kontoId)"
+                    >
+                      {{
+                        t(
+                          nachfrage() === mitglied.kontoId
+                            ? 'organisation.zwei_faktor_wirklich'
+                            : 'organisation.zwei_faktor_zuruecksetzen'
+                        )
+                      }}
+                    </button>
+                  }
+                  <div class="knoepfe">
+                    <button
+                      type="button"
+                      [disabled]="laeuft()"
+                      (click)="aktivSetzen(mitglied.kontoId, mitglied.deaktiviert)"
+                      data-test="aktiv-setzen"
+                    >
+                      {{
+                        t(
+                          mitglied.deaktiviert
+                            ? 'organisation.reaktivieren'
+                            : 'organisation.deaktivieren'
+                        )
+                      }}
+                    </button>
+                    @if (loeschbar(mitglied)) {
+                      <button
+                        class="gefahr"
+                        type="button"
+                        [disabled]="laeuft()"
+                        (click)="loeschen(mitglied.kontoId)"
+                        data-test="loeschen"
+                      >
+                        {{
+                          t(
+                            nachfrage() === 'l:' + mitglied.kontoId
+                              ? 'allgemein.wirklich_loeschen'
+                              : 'allgemein.loeschen'
+                          )
+                        }}
+                      </button>
+                    }
+                  </div>
+                  <p class="hinweis">{{ t('organisation.deaktivieren_erklaerung') }}</p>
+                </td>
+              </tr>
+            }
           }
-        }
-      </tbody>
-    </table>
-  </div>
+        </tbody>
+      </table>
+    </div>
+  }
 </section>

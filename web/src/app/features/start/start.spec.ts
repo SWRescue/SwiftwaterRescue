@@ -63,11 +63,14 @@ describe('Start', () => {
       name: 'Anna',
       email: null,
       istPlattformAdministrator: false,
+      geschwindigkeit: null,
+      profilbild: null,
+      sprache: null,
       passwortWechselNoetig: false,
       zweiFaktorAktiv: false,
       organisationen: [
-        { kennung: 'sg', name: 'SG Aare', eingeladen: false, zweiFaktorNoetig: false },
-        { kennung: 'zh', name: 'SG Limmat', eingeladen: true, zweiFaktorNoetig: false },
+        { id: 'o1', kennung: 'sg', name: 'SG Aare', eingeladen: false, zweiFaktorNoetig: false },
+        { id: 'o2', kennung: 'zh', name: 'SG Limmat', eingeladen: true, zweiFaktorNoetig: false },
       ],
     });
 

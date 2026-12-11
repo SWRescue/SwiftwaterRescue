@@ -17,10 +17,11 @@ import { passwortregelnAbfragen } from '../../core/api/generiert/fn/konto/passwo
 import { fehlerSchluessel } from '../../core/fehler';
 import { Passwortregeln } from '../../shared/passwortregeln';
 import { ZweiFaktor } from './zwei-faktor';
+import { Profil } from './profil';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 
-/** Eigenes Konto: Organisationen und Einladungen, Passwort (KO-05), zweiter Faktor (KO-12). */
+/** Eigenes Konto: Profil und Geräte, Organisationen und Einladungen, Passwort (KO-05), zweiter Faktor (KO-12). */
 @Component({
   selector: 'sw-konto',
   imports: [
@@ -29,6 +30,7 @@ import { Meldung } from '../../shared/meldung/meldung';
     RouterLink,
     Passwortregeln,
     ZweiFaktor,
+    Profil,
     Karte,
     Meldung,
   ],

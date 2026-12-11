@@ -1,5 +1,6 @@
 import { HttpContext, HttpContextToken } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
+import { TranslocoService } from '@jsverse/transloco';
 import { Api } from '../api/generiert/api';
 import { abmelden } from '../api/generiert/fn/konto/abmelden';
 import { anmelden } from '../api/generiert/fn/konto/anmelden';
@@ -8,6 +9,7 @@ import { ichAbfragen } from '../api/generiert/fn/konto/ich-abfragen';
 import { zweiFaktorAnmelden } from '../api/generiert/fn/konto/zwei-faktor-anmelden';
 import { IchDto } from '../api/generiert/models/ich-dto';
 import { TokenDto } from '../api/generiert/models/token-dto';
+import { istSprache, speichereSprache } from '../i18n/sprachen';
 
 /** Anfragen mit diesem Merkmal laufen ohne Zugriffstoken und ohne Erneuerung (Anmeldung, Erneuerung selbst). */
 export const OHNE_TOKEN = new HttpContextToken<boolean>(() => false);
@@ -32,6 +34,7 @@ interface Zugriff {
 @Injectable({ providedIn: 'root' })
 export class SitzungService {
   private readonly api = inject(Api);
+  private readonly transloco = inject(TranslocoService);
   private readonly zugriff = signal<Zugriff | null>(null);
   private laufendeErneuerung: Promise<boolean> | null = null;
 
@@ -98,6 +101,11 @@ export class SitzungService {
   async ichLaden(): Promise<IchDto> {
     const ich = await this.api.invoke(ichAbfragen);
     this.ich.set(ich);
+    // Die Sprache des Kontos gilt auf allen Geräten (ML-02); ohne Wahl bleibt die des Browsers.
+    if (istSprache(ich.sprache) && ich.sprache !== this.transloco.getActiveLang()) {
+      this.transloco.setActiveLang(ich.sprache);
+      speichereSprache(ich.sprache);
+    }
     return ich;
   }
 

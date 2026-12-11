@@ -1,0 +1,309 @@
+using Microsoft.AspNetCore.Mvc;
+using Swiftwater.Api.Anmeldung;
+using Swiftwater.Api.Fehlerbehandlung;
+using Swiftwater.Api.Mandanten;
+using Swiftwater.Identitaet.Contracts;
+using Swiftwater.Organisation.Application.Ausbildung;
+using Swiftwater.Organisation.Application.Einstellungen;
+using Swiftwater.Organisation.Application.Gruppen;
+using Swiftwater.Organisation.Application.Verfuegbarkeit;
+using Swiftwater.Organisation.Contracts;
+using Swiftwater.SharedKernel;
+
+namespace Swiftwater.Api.Endpunkte;
+
+/// <summary>Einsatzgruppen, Verfügbarkeit, Ausbildung, Einstellungen und Applikationslog einer Organisation (Etappe 2).</summary>
+internal static class VerwaltungEndpunkte
+{
+    public static IEndpointRouteBuilder MapVerwaltungEndpunkte(this IEndpointRouteBuilder app)
+    {
+        var gruppe = app.MapMandantGruppe().WithTags("Verwaltung")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
+        var mitglied = Policies.Mitglied;
+
+        MapGruppen(gruppe, mitglied);
+        MapVerfuegbarkeit(gruppe, mitglied);
+        MapAusbildung(gruppe, mitglied);
+        MapEinstellungen(gruppe, mitglied);
+        return app;
+    }
+
+    private static void MapGruppen(RouteGroupBuilder gruppe, string mitglied)
+    {
+        var verwalten = Policies.Recht(Rechte.EinsatzgruppenVerwalten);
+
+        gruppe.MapGet("/gruppen", async (IHandler<GruppenAbfrage, IReadOnlyList<GruppeDto>> handler, CancellationToken ct) =>
+                (await handler.Handle(new GruppenAbfrage(), ct)).AlsAntwort())
+            .WithName("GruppenAbfragen")
+            .WithSummary("Einsatzgruppen mit Farbe und Mitgliedern (EI-13).")
+            .Produces<IReadOnlyList<GruppeDto>>()
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPost("/gruppen", async (GruppeSpeichernAnfrage daten, HttpContext http, IHandler<GruppeSpeichernBefehl, GruppeDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new GruppeSpeichernBefehl(http.User.KontoId().Wert, null, daten), ct)).AlsAntwort())
+            .WithName("GruppeAnlegen")
+            .WithSummary("Neue Einsatzgruppe; ohne Farbe erhält sie eine noch nicht verwendete.")
+            .Produces<GruppeDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPut("/gruppen/{id:guid}", async (Guid id, GruppeSpeichernAnfrage daten, HttpContext http, IHandler<GruppeSpeichernBefehl, GruppeDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new GruppeSpeichernBefehl(http.User.KontoId().Wert, id, daten), ct)).AlsAntwort())
+            .WithName("GruppeAendern")
+            .WithSummary("Einsatzgruppe ändern, deaktivieren oder reaktivieren.")
+            .Produces<GruppeDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapDelete("/gruppen/{id:guid}", async (Guid id, HttpContext http, IHandler<GruppeEntfernenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new GruppeEntfernenBefehl(http.User.KontoId().Wert, id), ct)).AlsAntwort())
+            .WithName("GruppeEntfernen")
+            .WithSummary("Einsatzgruppe löschen.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+    }
+
+    private static void MapVerfuegbarkeit(RouteGroupBuilder gruppe, string mitglied)
+    {
+        var verwalten = Policies.Recht(Rechte.AbwesenheitenVerwalten);
+
+        gruppe.MapGet("/ich/verfuegbarkeit", async (HttpContext http, IHandler<MeineVerfuegbarkeitAbfrage, MeineVerfuegbarkeitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new MeineVerfuegbarkeitAbfrage(http.User.KontoId().Wert), ct)).AlsAntwort())
+            .WithName("MeineVerfuegbarkeitAbfragen")
+            .WithSummary("Eigener Stand der Einsatzfähigkeit, Abwesenheiten und Regeln (EI-19, EI-38).")
+            .Produces<MeineVerfuegbarkeitDto>()
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPost("/ich/abwesenheiten", async (AbwesenheitSpeichernAnfrage daten, HttpContext http, IHandler<AbwesenheitSpeichernBefehl, AbwesenheitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AbwesenheitSpeichernBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, null, daten), ct)).AlsAntwort())
+            .WithName("MeineAbwesenheitErfassen")
+            .WithSummary("Sich abwesend melden oder die Einsatzfähigkeit aussetzen, in allen oder gewählten Organisationen.")
+            .Produces<AbwesenheitDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPut("/ich/abwesenheiten/{id:guid}", async (Guid id, AbwesenheitSpeichernAnfrage daten, HttpContext http, IHandler<AbwesenheitSpeichernBefehl, AbwesenheitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AbwesenheitSpeichernBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, id, daten), ct)).AlsAntwort())
+            .WithName("MeineAbwesenheitAendern")
+            .WithSummary("Eigene Abwesenheit ändern.")
+            .Produces<AbwesenheitDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPost("/ich/abwesenheiten/{id:guid}/beenden", async (Guid id, HttpContext http, IHandler<AbwesenheitBeendenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new AbwesenheitBeendenBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, id), ct)).AlsAntwort())
+            .WithName("MeineAbwesenheitBeenden")
+            .WithSummary("Eigene Abwesenheit jetzt beenden; eine künftige wird gelöscht.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPost("/ich/regeln", async (RegelSpeichernAnfrage daten, HttpContext http, IHandler<RegelSpeichernBefehl, RegelDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RegelSpeichernBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, null, daten), ct)).AlsAntwort())
+            .WithName("MeineRegelErfassen")
+            .WithSummary("Regelmässige Einsatzzeit erfassen (EI-38), höchstens 20.")
+            .Produces<RegelDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPut("/ich/regeln/{id:guid}", async (Guid id, RegelSpeichernAnfrage daten, HttpContext http, IHandler<RegelSpeichernBefehl, RegelDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RegelSpeichernBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, id, daten), ct)).AlsAntwort())
+            .WithName("MeineRegelAendern")
+            .WithSummary("Eigene Regel ändern.")
+            .Produces<RegelDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapDelete("/ich/regeln/{id:guid}", async (Guid id, HttpContext http, IHandler<RegelEntfernenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new RegelEntfernenBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, id), ct)).AlsAntwort())
+            .WithName("MeineRegelEntfernen")
+            .WithSummary("Eigene Regel entfernen.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapGet("/kalender", async ([FromQuery] DateOnly von, [FromQuery] DateOnly bis, [FromQuery] bool? alle, HttpContext http, IHandler<KalenderAbfrage, IReadOnlyList<KalenderEintragDto>> handler, CancellationToken ct) =>
+                (await handler.Handle(new KalenderAbfrage(http.User.KontoId().Wert, von, bis, alle ?? false), ct)).AlsAntwort())
+            .WithName("KalenderAbfragen")
+            .WithSummary("Terminliche Angaben (EI-40): eigene Abwesenheiten, Einsatzzeiten und ablaufende Ausbildungen; mit alle=true und Recht alle Abwesenheiten.")
+            .Produces<IReadOnlyList<KalenderEintragDto>>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapGet("/verfuegbarkeit", async (HttpContext http, IHandler<VerfuegbarkeitAbfrage, VerfuegbarkeitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new VerfuegbarkeitAbfrage(http.User.KontoId().Wert), ct)).AlsAntwort())
+            .WithName("VerfuegbarkeitAbfragen")
+            .WithSummary("Stand, Abwesenheiten und Regeln aller Personen (EI-20, EI-39).")
+            .Produces<VerfuegbarkeitDto>()
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPost("/personen/{kontoId:guid}/abwesenheiten", async (Guid kontoId, AbwesenheitSpeichernAnfrage daten, HttpContext http, IHandler<AbwesenheitSpeichernBefehl, AbwesenheitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AbwesenheitSpeichernBefehl(http.User.KontoId().Wert, kontoId, true, null, daten), ct)).AlsAntwort())
+            .WithName("AbwesenheitErfassen")
+            .WithSummary("Abwesenheit einer Person erfassen; gilt nur in dieser Organisation (EI-20).")
+            .Produces<AbwesenheitDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPut("/personen/{kontoId:guid}/abwesenheiten/{id:guid}", async (Guid kontoId, Guid id, AbwesenheitSpeichernAnfrage daten, HttpContext http, IHandler<AbwesenheitSpeichernBefehl, AbwesenheitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AbwesenheitSpeichernBefehl(http.User.KontoId().Wert, kontoId, true, id, daten), ct)).AlsAntwort())
+            .WithName("AbwesenheitAendern")
+            .WithSummary("Abwesenheit ändern; nur solche, die ausschliesslich in dieser Organisation gelten.")
+            .Produces<AbwesenheitDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPost("/personen/{kontoId:guid}/abwesenheiten/{id:guid}/beenden", async (Guid kontoId, Guid id, HttpContext http, IHandler<AbwesenheitBeendenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new AbwesenheitBeendenBefehl(http.User.KontoId().Wert, kontoId, true, id), ct)).AlsAntwort())
+            .WithName("AbwesenheitBeenden")
+            .WithSummary("Abwesenheit beenden bzw. eine künftige löschen.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPost("/personen/{kontoId:guid}/regeln", async (Guid kontoId, RegelSpeichernAnfrage daten, HttpContext http, IHandler<RegelSpeichernBefehl, RegelDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RegelSpeichernBefehl(http.User.KontoId().Wert, kontoId, true, null, daten), ct)).AlsAntwort())
+            .WithName("RegelErfassen")
+            .WithSummary("Regel einer Person erfassen; gilt nur in dieser Organisation (EI-39).")
+            .Produces<RegelDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPut("/personen/{kontoId:guid}/regeln/{id:guid}", async (Guid kontoId, Guid id, RegelSpeichernAnfrage daten, HttpContext http, IHandler<RegelSpeichernBefehl, RegelDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RegelSpeichernBefehl(http.User.KontoId().Wert, kontoId, true, id, daten), ct)).AlsAntwort())
+            .WithName("RegelAendern")
+            .WithSummary("Regel ändern; nur solche, die ausschliesslich in dieser Organisation gelten.")
+            .Produces<RegelDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapDelete("/personen/{kontoId:guid}/regeln/{id:guid}", async (Guid kontoId, Guid id, HttpContext http, IHandler<RegelEntfernenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new RegelEntfernenBefehl(http.User.KontoId().Wert, kontoId, true, id), ct)).AlsAntwort())
+            .WithName("RegelEntfernen")
+            .WithSummary("Regel einer Person entfernen.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+    }
+
+    private static void MapAusbildung(RouteGroupBuilder gruppe, string mitglied)
+    {
+        var verwalten = Policies.Recht(Rechte.AusbildungVerwalten);
+
+        gruppe.MapGet("/ich/ausbildung", async (HttpContext http, IHandler<MeineAusbildungAbfrage, MeineAusbildungDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new MeineAusbildungAbfrage(http.User.KontoId().Wert), ct)).AlsAntwort())
+            .WithName("MeineAusbildungAbfragen")
+            .WithSummary("Eigene Ausbildungen mit Stand je Fähigkeit (AU-04).")
+            .Produces<MeineAusbildungDto>()
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPost("/ich/ausbildung", async (AusbildungErfassenAnfrage daten, HttpContext http, IHandler<AusbildungErfassenBefehl, AusbildungDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AusbildungErfassenBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, daten), ct)).AlsAntwort())
+            .WithName("MeineAusbildungErfassen")
+            .WithSummary("Eigene Ausbildung erfassen, sofern die Fähigkeit das erlaubt (AU-02).")
+            .Produces<AusbildungDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapDelete("/ich/ausbildung/{id:guid}", async (Guid id, HttpContext http, IHandler<AusbildungEntfernenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new AusbildungEntfernenBefehl(http.User.KontoId().Wert, http.User.KontoId().Wert, false, id), ct)).AlsAntwort())
+            .WithName("MeineAusbildungEntfernen")
+            .WithSummary("Selbst erfasste Ausbildung entfernen (AU-02).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapGet("/faehigkeiten", async (IHandler<FaehigkeitenAbfrage, IReadOnlyList<FaehigkeitDto>> handler, CancellationToken ct) =>
+                (await handler.Handle(new FaehigkeitenAbfrage(), ct)).AlsAntwort())
+            .WithName("FaehigkeitenAbfragen")
+            .WithSummary("Katalog der Fähigkeiten (AU-01).")
+            .Produces<IReadOnlyList<FaehigkeitDto>>()
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPost("/faehigkeiten", async (FaehigkeitSpeichernAnfrage daten, HttpContext http, IHandler<FaehigkeitSpeichernBefehl, FaehigkeitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new FaehigkeitSpeichernBefehl(http.User.KontoId().Wert, null, daten), ct)).AlsAntwort())
+            .WithName("FaehigkeitAnlegen")
+            .WithSummary("Neue Fähigkeit.")
+            .Produces<FaehigkeitDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPut("/faehigkeiten/{id:guid}", async (Guid id, FaehigkeitSpeichernAnfrage daten, HttpContext http, IHandler<FaehigkeitSpeichernBefehl, FaehigkeitDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new FaehigkeitSpeichernBefehl(http.User.KontoId().Wert, id, daten), ct)).AlsAntwort())
+            .WithName("FaehigkeitAendern")
+            .WithSummary("Fähigkeit ändern, deaktivieren oder reaktivieren.")
+            .Produces<FaehigkeitDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapDelete("/faehigkeiten/{id:guid}", async (Guid id, HttpContext http, IHandler<FaehigkeitEntfernenBefehl, EntferntDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new FaehigkeitEntfernenBefehl(http.User.KontoId().Wert, id), ct)).AlsAntwort())
+            .WithName("FaehigkeitEntfernen")
+            .WithSummary("Fähigkeit löschen; mit erfassten Ausbildungen deaktiviert, ausser mit «Endgültig löschen» (BE-13).")
+            .Produces<EntferntDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapGet("/ausbildung", async (IHandler<AusbildungUebersichtAbfrage, AusbildungUebersichtDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AusbildungUebersichtAbfrage(), ct)).AlsAntwort())
+            .WithName("AusbildungUebersichtAbfragen")
+            .WithSummary("Übersicht Personen × Fähigkeiten mit Stand (AU-05).")
+            .Produces<AusbildungUebersichtDto>()
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapPost("/personen/{kontoId:guid}/ausbildung", async (Guid kontoId, AusbildungErfassenAnfrage daten, HttpContext http, IHandler<AusbildungErfassenBefehl, AusbildungDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new AusbildungErfassenBefehl(http.User.KontoId().Wert, kontoId, true, daten), ct)).AlsAntwort())
+            .WithName("AusbildungErfassen")
+            .WithSummary("Ausbildung einer Person erfassen (AU-02).")
+            .Produces<AusbildungDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+
+        gruppe.MapDelete("/personen/{kontoId:guid}/ausbildung/{id:guid}", async (Guid kontoId, Guid id, HttpContext http, IHandler<AusbildungEntfernenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new AusbildungEntfernenBefehl(http.User.KontoId().Wert, kontoId, true, id), ct)).AlsAntwort())
+            .WithName("AusbildungEntfernen")
+            .WithSummary("Ausbildung einer Person entfernen (AU-02).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(verwalten);
+    }
+
+    private static void MapEinstellungen(RouteGroupBuilder gruppe, string mitglied)
+    {
+        gruppe.MapGet("/einstellungen", async (IHandler<EinstellungenAbfrage, EinstellungenDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new EinstellungenAbfrage(), ct)).AlsAntwort())
+            .WithName("EinstellungenAbfragen")
+            .WithSummary("Vorgabesprache, Einheit der Geschwindigkeiten und Frist des Applikationslogs.")
+            .Produces<EinstellungenDto>()
+            .RequireAuthorization(mitglied);
+
+        gruppe.MapPut("/einstellungen", async (EinstellungenDto daten, HttpContext http, IHandler<EinstellungenSpeichernBefehl, EinstellungenDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new EinstellungenSpeichernBefehl(http.User.KontoId().Wert, daten), ct)).AlsAntwort())
+            .WithName("EinstellungenSpeichern")
+            .WithSummary("Einstellungen speichern (ML-03, KO-09, VW-07).")
+            .Produces<EinstellungenDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(Policies.Recht(Rechte.FunktionenEinstellen));
+
+        gruppe.MapGet("/applog", async ([FromQuery] long? vor, [FromQuery] string? stufe, [FromQuery] string? suche, IHandler<ApplogAbfrage, ApplogDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new ApplogAbfrage(vor, stufe, suche), ct)).AlsAntwort())
+            .WithName("ApplogAbfragen")
+            .WithSummary("Applikationslog, neuste zuerst, je 200 Einträge (VW-06).")
+            .Produces<ApplogDto>()
+            .RequireAuthorization(Policies.Recht(Rechte.ApplikationslogEinsehen));
+    }
+}

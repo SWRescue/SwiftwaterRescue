@@ -33,6 +33,7 @@ public sealed class IchAbfrageHandler(IKatalogSpeicher speicher, IMandantKatalog
 
             var verlangt = richtlinien.Any(r => r.Id == mitgliedschaft.MandantId && r.ZweiFaktorVerlangt);
             organisationen.Add(new MeineOrganisationDto(
+                mandant.Id.Wert,
                 mandant.Kennung,
                 mandant.Name,
                 mitgliedschaft.Status == MitgliedschaftStatus.Eingeladen,
@@ -47,7 +48,10 @@ public sealed class IchAbfrageHandler(IKatalogSpeicher speicher, IMandantKatalog
             konto.PasswortWechselNoetig,
             konto.ZweiFaktorAktiv,
             konto.IstPlattformAdministrator,
-            [.. organisationen.OrderBy(o => o.Name, StringComparer.CurrentCulture)]);
+            [.. organisationen.OrderBy(o => o.Name, StringComparer.CurrentCulture)],
+            konto.Sprache,
+            konto.Geschwindigkeit,
+            konto.Profilbild);
     }
 }
 

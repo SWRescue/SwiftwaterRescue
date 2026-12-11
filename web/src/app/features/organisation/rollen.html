@@ -35,6 +35,31 @@
           />
           {{ t('organisation.rolle_vorausgewaehlt') }}
         </label>
+        <fieldset data-test="aufgebot">
+          <legend>{{ t('organisation.aufgebot') }}</legend>
+          <p class="hinweis">{{ t('organisation.aufgebot_erklaerung') }}</p>
+          <label class="feld zeile">
+            <input
+              type="checkbox"
+              name="alleGruppen"
+              [ngModel]="entwurf.alleGruppenAufbieten"
+              (ngModelChange)="setzen('alleGruppenAufbieten', $event)"
+            />
+            {{ t('organisation.alle_gruppen_aufbieten') }}
+          </label>
+          @if (!entwurf.alleGruppenAufbieten) {
+            @for (g of kontext.gruppen.value() ?? []; track g.id) {
+              <label class="feld zeile">
+                <input
+                  type="checkbox"
+                  [checked]="entwurf.aufbietbareGruppen.includes(g.id)"
+                  (change)="gruppeUmschalten(g.id, $any($event.target).checked)"
+                />
+                <span translate="no">{{ g.name }}</span>
+              </label>
+            }
+          }
+        </fieldset>
         @for (gruppe of kontext.katalog.value() ?? []; track gruppe.bereich) {
           <fieldset>
             <legend>{{ t('rechtebereich.' + gruppe.bereich) }}</legend>

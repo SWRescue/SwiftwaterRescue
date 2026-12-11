@@ -6,7 +6,10 @@
     "abbrechen": "Annuler",
     "speichern": "Enregistrer",
     "weiter": "Suivant",
-    "zurueck": "Retour"
+    "zurueck": "Retour",
+    "loeschen": "Supprimer",
+    "wirklich_loeschen": "Vraiment supprimer ?",
+    "suchen": "Rechercher"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -128,7 +131,18 @@
     "rolle_vorausgewaehlt": "Présélectionné pour les nouvelles personnes",
     "rolle_entfernen": "Supprimer le rôle",
     "rolle_wirklich_entfernen": "Vraiment supprimer ?",
-    "alle_rechte": "Tous"
+    "alle_rechte": "Tous",
+    "aufgebot": "Mobilisation",
+    "aufgebot_erklaerung": "Quels groupes d'intervention les personnes avec ce rôle peuvent mobiliser.",
+    "alle_gruppen_aufbieten": "Tous les groupes d'intervention (y compris «Toutes les personnes mobilisables»)",
+    "deaktivieren": "Désactiver",
+    "reaktivieren": "Réactiver",
+    "deaktivieren_erklaerung": "Les personnes désactivées sont déconnectées et n'ont plus d'accès ; leurs données sont conservées. La suppression n'est possible que pour les invitations et les comptes jamais connectés, sinon avec le droit «Supprimer définitivement».",
+    "deaktiviert_meldung": "Personne désactivée.",
+    "reaktiviert": "Personne réactivée.",
+    "geloescht": "Personne supprimée.",
+    "deaktivierte": "Personnes désactivées",
+    "status_deaktiviert": "désactivée"
   },
   "richtlinie": {
     "min_laenge": "Longueur minimale du mot de passe",
@@ -203,7 +217,9 @@
       "bereits_mitglied": "Cette personne appartient déjà à l’organisation.",
       "geschuetzt": "Cette personne ne peut pas être modifiée ici.",
       "nicht_gefunden": "La personne n’appartient pas à l’organisation.",
-      "rechte_zu_hoch": "Cette personne a plus de droits que vous."
+      "rechte_zu_hoch": "Cette personne a plus de droits que vous.",
+      "nicht_selbst": "Tu ne peux pas te désactiver ou te supprimer toi-même.",
+      "nur_deaktivieren": "La personne s'est déjà connectée ; elle peut seulement être désactivée, supprimée uniquement avec le droit «Supprimer définitivement»."
     },
     "passwort": {
       "aktuell_falsch": "Le mot de passe actuel est incorrect.",
@@ -231,7 +247,8 @@
     },
     "sitzung": {
       "bereits_erneuert": "La session a expiré. Veuillez vous reconnecter.",
-      "ungueltig": "La session a expiré. Veuillez vous reconnecter."
+      "ungueltig": "La session a expiré. Veuillez vous reconnecter.",
+      "nicht_gefunden": "L'appareil n'est plus connecté."
     },
     "sprache": {
       "unbekannt": "Cette langue n’est pas disponible."
@@ -242,6 +259,58 @@
       "nicht_aktiv": "La connexion à deux facteurs n’est pas activée.",
       "nicht_vorbereitet": "Veuillez recommencer la configuration.",
       "vorgang_abgelaufen": "La connexion a pris trop de temps. Veuillez vous reconnecter."
+    },
+    "abwesenheit": {
+      "art_ungueltig": "Type d'absence inconnu.",
+      "bemerkung_zu_lang": "La remarque est trop longue.",
+      "nicht_gefunden": "L'absence n'existe pas (plus).",
+      "zeitraum_ungueltig": "La fin doit être postérieure au début."
+    },
+    "ausbildung": {
+      "bemerkung_zu_lang": "La remarque est trop longue.",
+      "datum_zukunft": "La date ne peut pas être dans le futur.",
+      "faehigkeit_inaktiv": "La compétence est désactivée.",
+      "nicht_gefunden": "La formation n'existe pas (plus).",
+      "nicht_selbst": "Seule l'administration peut saisir ou supprimer cette formation."
+    },
+    "einstellungen": {
+      "einheit_ungueltig": "Unité inconnue.",
+      "frist_ungueltig": "Le délai doit être compris entre 1 et 365 jours."
+    },
+    "faehigkeit": {
+      "art_ungueltig": "Valeur inconnue pour la compétence.",
+      "gruppe_unbekannt": "Un groupe d'intervention choisi n'existe pas.",
+      "gueltigkeit_ungueltig": "La validité n'est pas valable.",
+      "name_ungueltig": "La compétence doit avoir un nom (100 caractères au plus).",
+      "nicht_gefunden": "La compétence n'existe pas (plus).",
+      "pflichtgruppen_fehlen": "Choisis les groupes d'intervention pour lesquels la compétence est obligatoire.",
+      "text_zu_lang": "Un texte est trop long."
+    },
+    "gruppe": {
+      "farbe_ungueltig": "La couleur doit être indiquée sous la forme #rrggbb.",
+      "mitglied_unbekannt": "Une personne choisie ne fait pas partie de l'organisation.",
+      "name_ungueltig": "Le groupe d'intervention doit avoir un nom (100 caractères au plus).",
+      "name_vergeben": "Un groupe d'intervention portant ce nom existe déjà.",
+      "nicht_gefunden": "Le groupe d'intervention n'existe pas (plus)."
+    },
+    "kalender": {
+      "zeitraum_ungueltig": "La période n'est pas valable."
+    },
+    "profilbild": {
+      "ungueltig": "Seulement des images PNG, JPEG, WebP ou GIF.",
+      "zu_gross": "L'image est trop grande."
+    },
+    "regel": {
+      "art_ungueltig": "Type de règle inconnu.",
+      "bemerkung_zu_lang": "La remarque est trop longue.",
+      "nicht_gefunden": "La règle n'existe pas (plus).",
+      "tage_ungueltig": "Choisis au moins un jour de la semaine.",
+      "zeit_ungueltig": "Indique les deux heures ou choisis «toute la journée» ; elles ne doivent pas être identiques.",
+      "zu_viele": "20 règles au maximum."
+    },
+    "verfuegbarkeit": {
+      "andere_organisation": "Cette entrée s'applique aussi dans d'autres organisations ; seule la personne peut la modifier.",
+      "organisation_ungueltig": "Choisis uniquement des organisations dont tu es membre."
     }
   },
   "recht": {
@@ -373,5 +442,172 @@
       "name": "Créer l'export des données de l'organisation",
       "erklaerung": "Toutes les données de l'organisation en ZIP (JSON et CSV par table, sur demande avec enregistrements vocaux et After Action Reviews sauvegardées) et une vue d'ensemble en PDF ; sans mots de passe, clés ni jetons d'accès"
     }
+  },
+  "applog": {
+    "titel": "Journal de l'application",
+    "stufe": "Niveau",
+    "alle_stufen": "Tous les niveaux",
+    "info": "Info",
+    "warnung": "Avertissement",
+    "fehler": "Erreur",
+    "anzeigen": "Afficher",
+    "leer": "Aucune entrée.",
+    "weitere": "Charger les entrées plus anciennes"
+  },
+  "ausbildung": {
+    "titel": "Formation",
+    "meine": "Mes formations",
+    "katalog": "Compétences",
+    "csv": "Exporter en CSV",
+    "faehigkeit": "Compétence",
+    "faehigkeit_neu": "Nouvelle compétence",
+    "faehigkeit_geloescht": "Compétence supprimée.",
+    "faehigkeit_deaktiviert": "La compétence a des formations saisies et a donc été désactivée.",
+    "name": "Nom",
+    "kategorie": "Catégorie",
+    "beschreibung": "Description",
+    "reihenfolge": "Ordre",
+    "gueltigkeit": "Validité",
+    "gueltigkeit_unbegrenzt": "Illimitée",
+    "gueltigkeit_monate": "Nombre de mois dès la formation",
+    "gueltigkeit_jahresende": "Jusqu'à la fin de l'année civile",
+    "anzahl_monate": "Mois",
+    "folgejahre": "Années suivantes (0 = année en cours)",
+    "vorwarnung": "Préavis (jours avant l'échéance)",
+    "gilt_fuer": "S'applique à",
+    "gilt_fuer_erklaerung": "Sans sélection, la compétence s'applique à toutes les personnes.",
+    "pflicht": "Obligatoire",
+    "pflicht_nein": "Pas obligatoire",
+    "pflicht_alle": "Pour tous",
+    "pflicht_gruppen": "Pour des groupes d'intervention",
+    "selbst_erfassbar": "Les personnes saisissent elles-mêmes leur formation",
+    "aktiv": "Active",
+    "inaktiv": "Désactivée",
+    "alle_gruppen": "Tous les groupes d'intervention",
+    "nur_handlungsbedarf": "Seulement si une action est requise",
+    "datum": "Date",
+    "erfassen": "Saisir",
+    "entfernt": "Formation supprimée.",
+    "stand": {
+      "gueltig": "valable jusqu'au",
+      "laeuft_bald_ab": "échoit le",
+      "abgelaufen": "échue le",
+      "fehlt": "manquante",
+      "nicht_erfasst": "non saisie"
+    }
+  },
+  "einheit": {
+    "ms": "m/s",
+    "kmh": "km/h",
+    "beide": "m/s et km/h"
+  },
+  "einstellungen": {
+    "titel": "Paramètres",
+    "vorgabesprache": "Langue par défaut",
+    "geschwindigkeit": "Afficher les vitesses en",
+    "applog_frist": "Supprimer le journal après (jours, 1–365)"
+  },
+  "farbschema": {
+    "titel": "Thème de ce navigateur",
+    "auto": "Automatique (comme l'appareil)",
+    "dunkel": "Sombre",
+    "hell": "Clair",
+    "erklaerung": "S'applique uniquement à ce navigateur et n'est pas enregistré sur le serveur.",
+    "zu_hell": "Thème clair",
+    "zu_dunkel": "Thème sombre"
+  },
+  "gruppen": {
+    "titel": "Groupes d'intervention",
+    "neu": "Nouveau groupe d'intervention",
+    "name": "Nom",
+    "farbe": "Couleur",
+    "farbe_beim_namen": "Afficher la couleur à côté du nom",
+    "aktiv": "Actif",
+    "mitglieder": "Membres",
+    "anzahl": "{{anzahl}} membres",
+    "deaktiviert": "Groupes d'intervention désactivés",
+    "keine": "Aucun groupe d'intervention pour l'instant.",
+    "geloescht": "Groupe d'intervention supprimé.",
+    "meine": "Mes groupes d'intervention",
+    "keine_eigenen": "Tu ne fais partie d'aucun groupe d'intervention."
+  },
+  "kalender": {
+    "titel": "Calendrier",
+    "zurueck": "Mois précédent",
+    "weiter": "Mois suivant",
+    "heute": "Aujourd'hui",
+    "alle_abwesenheiten": "Absences de toutes les personnes",
+    "liste": "Liste",
+    "leer": "Aucune entrée ce mois-ci.",
+    "ausbildung_ablauf": "Formation échue :"
+  },
+  "profil": {
+    "titel": "Profil",
+    "bild": "Photo de profil",
+    "bild_waehlen": "Choisir une image",
+    "bild_entfernen": "Supprimer l'image",
+    "bild_ungueltig": "L'image ne peut pas être lue.",
+    "automatisch": "Automatique (appareil, sinon organisation)",
+    "geschwindigkeit": "Vitesses",
+    "wie_organisation": "Comme l'organisation",
+    "geraete": "Appareils connectés",
+    "zuletzt": "dernière utilisation",
+    "dieses_geraet": "Cet appareil",
+    "abmelden": "Déconnecter",
+    "abgemeldet": "Appareil déconnecté."
+  },
+  "geraeteart": {
+    "Browser": "Navigateur",
+    "App": "App"
+  },
+  "verfuegbarkeit": {
+    "titel": "Ma disponibilité",
+    "verwaltung_titel": "Absences",
+    "verwaltung_erklaerung": "🔒 = saisi par la personne pour plusieurs organisations ; elle seule peut le modifier.",
+    "nicht_aenderbar": "S'applique aussi dans d'autres organisations ; seule la personne peut le modifier.",
+    "einsatzfaehig": "disponible",
+    "grund": {
+      "abwesend": "absent·e",
+      "ausgesetzt": "suspendu·e",
+      "regel_ausgesetzt": "suspendu·e régulièrement",
+      "ausserhalb_einsatzzeit": "hors des heures d'intervention"
+    },
+    "bis_kurz": "jusqu'au",
+    "abwesenheiten": "Absences",
+    "abwesend": "Absent·e",
+    "ausgesetzt": "Disponibilité suspendue",
+    "art": "Type",
+    "von": "De",
+    "bis": "À",
+    "bis_leer": "Vide = jusqu'à nouvel avis",
+    "auf_weiteres": "jusqu'à nouvel avis",
+    "bemerkung": "Remarque",
+    "gilt_in": "S'applique dans",
+    "alle_organisationen": "Toutes mes organisations",
+    "nur_gewaehlte": "seulement dans les organisations choisies",
+    "beenden": "Terminer",
+    "beendet": "Absence terminée.",
+    "keine_abwesenheit": "Aucune absence.",
+    "abwesend_melden": "Annoncer une absence",
+    "abwesenheit_neu": "Saisir une absence",
+    "regeln": "Heures d'intervention régulières",
+    "regeln_erklaerung": "«Heures d'intervention» : avec de telles règles, tu n'es alerté·e que pendant ces heures. «Suspendu·e régulièrement» : pas d'alarme pendant ces heures. L'heure locale de Zurich fait foi.",
+    "einsatzzeit": "Heures d'intervention",
+    "regel_ausgesetzt": "Suspendu·e régulièrement",
+    "regel_neu": "Ajouter une règle",
+    "regel_entfernt": "Règle supprimée.",
+    "wochentage": "Jours de la semaine",
+    "ganzer_tag": "toute la journée",
+    "ueber_mitternacht": "Si «à» est antérieur à «de», la règle dure jusqu'au lendemain.",
+    "nur_nicht_einsatzfaehig": "Seulement les personnes indisponibles"
+  },
+  "wochentag": {
+    "0": "lu",
+    "1": "ma",
+    "2": "me",
+    "3": "je",
+    "4": "ve",
+    "5": "sa",
+    "6": "di"
   }
 }

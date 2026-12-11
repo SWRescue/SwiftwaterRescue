@@ -104,6 +104,39 @@ internal static class OrganisationEndpunkte
             .ProducesProblem(StatusCodes.Status404NotFound)
             .RequireAuthorization(benutzer);
 
+        gruppe.MapPost("/mitglieder/{kontoId:guid}/deaktivieren", async (Guid kontoId, HttpContext http, IHandler<MitgliedAktivSetzenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new MitgliedAktivSetzenBefehl(http.User.KontoId(), new KontoId(kontoId), Aktiv: false), ct)).AlsAntwort())
+            .WithName("MitgliedDeaktivieren")
+            .WithSummary("Person deaktivieren (BE-06): kein Zugriff mehr auf die Organisation, Daten bleiben.")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(benutzer);
+
+        gruppe.MapPost("/mitglieder/{kontoId:guid}/reaktivieren", async (Guid kontoId, HttpContext http, IHandler<MitgliedAktivSetzenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new MitgliedAktivSetzenBefehl(http.User.KontoId(), new KontoId(kontoId), Aktiv: true), ct)).AlsAntwort())
+            .WithName("MitgliedReaktivieren")
+            .WithSummary("Deaktivierte Person wieder aktivieren (BE-06).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(benutzer);
+
+        gruppe.MapDelete("/mitglieder/{kontoId:guid}", async (Guid kontoId, HttpContext http, IHandler<MitgliedEntfernenBefehl, MitgliedEntferntDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new MitgliedEntfernenBefehl(http.User.KontoId(), new KontoId(kontoId)), ct)).AlsAntwort())
+            .WithName("MitgliedEntfernen")
+            .WithSummary("Person löschen (BE-07): Einladungen und Konten ohne Anmeldung, alle übrigen nur mit «Endgültig löschen» (BE-13).")
+            .Produces<MitgliedEntferntDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(benutzer);
+
+        gruppe.MapGet("/personen", async (IMitgliederVerzeichnis verzeichnis, CancellationToken ct) =>
+                TypedResults.Ok(await verzeichnis.ImMandantAsync(ct)))
+            .WithName("PersonenAbfragen")
+            .WithSummary("Namen und Status aller Personen der Organisation, für Auswahllisten und Farbpunkte.")
+            .Produces<IReadOnlyList<MitgliedKurz>>()
+            .RequireAuthorization(Policies.Mitglied);
+
         gruppe.MapGet("/richtlinie", async (IHandler<RichtlinieAbfrage, RichtlinieDto> handler, CancellationToken ct) =>
                 (await handler.Handle(new RichtlinieAbfrage(), ct)).AlsAntwort())
             .WithName("RichtlinieAbfragen")

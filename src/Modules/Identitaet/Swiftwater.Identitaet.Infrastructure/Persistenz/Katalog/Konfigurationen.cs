@@ -27,6 +27,9 @@ internal sealed class KontoKonfiguration : IEntityTypeConfiguration<Konto>
         builder.Property(k => k.TotpSchluesselNeu).HasMaxLength(64).IsUnicode(false);
         builder.PrimitiveCollection(k => k.Wiederherstellungscodes).HasField("_wiederherstellungscodes");
         builder.Ignore(k => k.ZweiFaktorAktiv);
+        builder.Property(k => k.Sprache).HasMaxLength(2).IsUnicode(false);
+        builder.Property(k => k.Geschwindigkeit).HasMaxLength(5).IsUnicode(false);
+        builder.Property(k => k.Profilbild).HasMaxLength(Profilbild.MaxLaenge).IsUnicode(false);
     }
 }
 

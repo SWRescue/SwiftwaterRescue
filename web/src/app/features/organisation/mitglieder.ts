@@ -11,6 +11,9 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { mitgliedAufnehmen } from '../../core/api/generiert/fn/organisation/mitglied-aufnehmen';
+import { mitgliedDeaktivieren } from '../../core/api/generiert/fn/organisation/mitglied-deaktivieren';
+import { mitgliedEntfernen } from '../../core/api/generiert/fn/organisation/mitglied-entfernen';
+import { mitgliedReaktivieren } from '../../core/api/generiert/fn/organisation/mitglied-reaktivieren';
 import { mitgliederAbfragen } from '../../core/api/generiert/fn/organisation/mitglieder-abfragen';
 import { passwortZuruecksetzen } from '../../core/api/generiert/fn/organisation/passwort-zuruecksetzen';
 import { rollenAbfragen } from '../../core/api/generiert/fn/organisation/rollen-abfragen';
@@ -18,14 +21,18 @@ import { rollenZuweisen } from '../../core/api/generiert/fn/organisation/rollen-
 import { zweiFaktorZuruecksetzen } from '../../core/api/generiert/fn/organisation/zwei-faktor-zuruecksetzen';
 import { MitgliedDto } from '../../core/api/generiert/models/mitglied-dto';
 import { fehlerSchluessel } from '../../core/fehler';
-import { OrganisationKontext } from './organisation-kontext';
+import { OrganisationKontext, farbe } from './organisation-kontext';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
+import { Name } from './name';
 
-/** Personen der Organisation: aufnehmen, Rollen zuweisen, Passwort und zweiten Faktor zurücksetzen (BE-01, KO-07). */
+/**
+ * Personen der Organisation: aufnehmen, Rollen zuweisen, Passwort und zweiten Faktor zurücksetzen (BE-01, KO-07),
+ * deaktivieren und löschen (BE-06, BE-07); aktive und deaktivierte getrennt, mit Suche.
+ */
 @Component({
   selector: 'sw-mitglieder',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung, Name],
   templateUrl: './mitglieder.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -42,6 +49,38 @@ export class Mitglieder {
     params: () => this.mandant() || undefined,
     loader: ({ params: mandant }) => this.api.invoke(rollenAbfragen, { mandant }),
   });
+  protected readonly suche = signal('');
+  protected readonly darfLoeschen = this.kontext.darf('purge');
+  private readonly gefiltert = computed(() => {
+    const suche = this.suche().trim().toLowerCase();
+    return (this.mitglieder.value() ?? []).filter(
+      (m) =>
+        !suche ||
+        [
+          m.name,
+          m.anmeldename,
+          m.email ?? '',
+          ...m.rollen.map((r) => this.rollenNamen().get(r) ?? ''),
+          ...(this.gruppenJePerson().get(m.kontoId) ?? []).map((g) => g.name),
+        ].some((w) => w.toLowerCase().includes(suche)),
+    );
+  });
+  protected readonly aktive = computed(() => this.gefiltert().filter((m) => !m.deaktiviert));
+  protected readonly deaktivierte = computed(() => this.gefiltert().filter((m) => m.deaktiviert));
+
+  /** Einsatzgruppen je Person für die Karte und die Suche (BE-09, BE-10). */
+  protected readonly gruppenJePerson = computed(() => {
+    const karte = new Map<string, { name: string; farbe: string }[]>();
+    for (const g of this.kontext.gruppen.value() ?? []) {
+      if (!g.aktiv) continue;
+      for (const id of g.mitglieder) {
+        karte.set(id, [...(karte.get(id) ?? []), { name: g.name, farbe: g.farbe }]);
+      }
+    }
+    return karte;
+  });
+  protected readonly farbe = farbe;
+
   protected readonly rollenNamen = computed(
     () => new Map((this.rollen.value() ?? []).map((r) => [r.id, r.name])),
   );
@@ -107,6 +146,35 @@ export class Mitglieder {
     return this.ausfuehren('organisation.zwei_faktor_zurueckgesetzt', () =>
       this.api.invoke(zweiFaktorZuruecksetzen, { mandant: this.mandant(), kontoId }),
     );
+  }
+
+  protected aktivSetzen(kontoId: string, aktiv: boolean): Promise<void> {
+    const mandant = this.mandant();
+    return this.ausfuehren(
+      aktiv ? 'organisation.reaktiviert' : 'organisation.deaktiviert_meldung',
+      () =>
+        aktiv
+          ? this.api.invoke(mitgliedReaktivieren, { mandant, kontoId })
+          : this.api.invoke(mitgliedDeaktivieren, { mandant, kontoId }),
+    );
+  }
+
+  /** Löschen mit Rückfrage (zweiter Klick). */
+  protected loeschen(kontoId: string): Promise<void> {
+    if (this.nachfrage() !== 'l:' + kontoId) {
+      this.nachfrage.set('l:' + kontoId);
+      return Promise.resolve();
+    }
+    return this.ausfuehren('organisation.geloescht', async () => {
+      await this.api.invoke(mitgliedEntfernen, { mandant: this.mandant(), kontoId });
+      this.offen.set(null);
+      this.kontext.personen.reload();
+    });
+  }
+
+  /** Löschen anbieten: Einladungen, Konten ohne Anmeldung oder mit «Endgültig löschen» (BE-07, BE-13). */
+  protected loeschbar(m: MitgliedDto): boolean {
+    return m.eingeladen || !m.letzteAnmeldungAm || this.darfLoeschen();
   }
 
   protected aufnehmen(): Promise<void> {

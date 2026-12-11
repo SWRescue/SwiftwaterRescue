@@ -2,12 +2,14 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { OrganisationKontext } from './organisation-kontext';
 import { Karte } from '../../shared/karte/karte';
+import { MeineAngaben } from './meine-angaben';
 
-/** Eigene Rechte in der Organisation. */
+/** Eigene Angaben (Verfügbarkeit, Gruppen, Ausbildung) und Rechte in der Organisation. */
 @Component({
   selector: 'sw-organisation-uebersicht',
-  imports: [TranslocoDirective, Karte],
+  imports: [TranslocoDirective, Karte, MeineAngaben],
   template: `
+    <sw-meine-angaben />
     <sw-karte *transloco="let t" [titel]="t('organisation.meine_rechte')">
       @if (kontext.meineRechte.value(); as meine) {
         @if (meine.istSystemadministrator) {

@@ -6,7 +6,10 @@
     "abbrechen": "Annulla",
     "speichern": "Salva",
     "weiter": "Avanti",
-    "zurueck": "Indietro"
+    "zurueck": "Indietro",
+    "loeschen": "Elimina",
+    "wirklich_loeschen": "Eliminare davvero?",
+    "suchen": "Cerca"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -128,7 +131,18 @@
     "rolle_vorausgewaehlt": "Preselezionato per le nuove persone",
     "rolle_entfernen": "Rimuovi ruolo",
     "rolle_wirklich_entfernen": "Rimuovere davvero?",
-    "alle_rechte": "Tutti"
+    "alle_rechte": "Tutti",
+    "aufgebot": "Mobilitazione",
+    "aufgebot_erklaerung": "Quali gruppi d'intervento possono mobilitare le persone con questo ruolo.",
+    "alle_gruppen_aufbieten": "Tutti i gruppi d'intervento (incl. «Tutte le persone mobilitabili»)",
+    "deaktivieren": "Disattiva",
+    "reaktivieren": "Riattiva",
+    "deaktivieren_erklaerung": "Le persone disattivate vengono disconnesse e perdono l'accesso; i loro dati restano. L'eliminazione è possibile solo per inviti e account mai collegati, altrimenti con il diritto «Elimina definitivamente».",
+    "deaktiviert_meldung": "Persona disattivata.",
+    "reaktiviert": "Persona riattivata.",
+    "geloescht": "Persona eliminata.",
+    "deaktivierte": "Persone disattivate",
+    "status_deaktiviert": "disattivata"
   },
   "richtlinie": {
     "min_laenge": "Lunghezza minima della password",
@@ -203,7 +217,9 @@
       "bereits_mitglied": "Questa persona fa già parte dell’organizzazione.",
       "geschuetzt": "Questa persona non può essere modificata qui.",
       "nicht_gefunden": "La persona non fa parte dell’organizzazione.",
-      "rechte_zu_hoch": "Questa persona ha più diritti di te."
+      "rechte_zu_hoch": "Questa persona ha più diritti di te.",
+      "nicht_selbst": "Non puoi disattivare o eliminare te stesso.",
+      "nur_deaktivieren": "La persona si è già collegata; può solo essere disattivata, eliminata solo con il diritto «Elimina definitivamente»."
     },
     "passwort": {
       "aktuell_falsch": "La password attuale è errata.",
@@ -231,7 +247,8 @@
     },
     "sitzung": {
       "bereits_erneuert": "La sessione è scaduta. Accedi di nuovo.",
-      "ungueltig": "La sessione è scaduta. Accedi di nuovo."
+      "ungueltig": "La sessione è scaduta. Accedi di nuovo.",
+      "nicht_gefunden": "Il dispositivo non è più collegato."
     },
     "sprache": {
       "unbekannt": "Questa lingua non è disponibile."
@@ -242,6 +259,58 @@
       "nicht_aktiv": "L’accesso a due fattori non è attivo.",
       "nicht_vorbereitet": "Ricomincia la configurazione.",
       "vorgang_abgelaufen": "L’accesso ha richiesto troppo tempo. Accedi di nuovo."
+    },
+    "abwesenheit": {
+      "art_ungueltig": "Tipo di assenza sconosciuto.",
+      "bemerkung_zu_lang": "L'osservazione è troppo lunga.",
+      "nicht_gefunden": "L'assenza non esiste (più).",
+      "zeitraum_ungueltig": "La fine deve essere dopo l'inizio."
+    },
+    "ausbildung": {
+      "bemerkung_zu_lang": "L'osservazione è troppo lunga.",
+      "datum_zukunft": "La data non può essere nel futuro.",
+      "faehigkeit_inaktiv": "La competenza è disattivata.",
+      "nicht_gefunden": "La formazione non esiste (più).",
+      "nicht_selbst": "Solo l'amministrazione può registrare o rimuovere questa formazione."
+    },
+    "einstellungen": {
+      "einheit_ungueltig": "Unità sconosciuta.",
+      "frist_ungueltig": "Il termine deve essere tra 1 e 365 giorni."
+    },
+    "faehigkeit": {
+      "art_ungueltig": "Valore sconosciuto per la competenza.",
+      "gruppe_unbekannt": "Un gruppo d'intervento scelto non esiste.",
+      "gueltigkeit_ungueltig": "La validità non è valida.",
+      "name_ungueltig": "La competenza deve avere un nome (al massimo 100 caratteri).",
+      "nicht_gefunden": "La competenza non esiste (più).",
+      "pflichtgruppen_fehlen": "Scegli i gruppi d'intervento per cui la competenza è obbligatoria.",
+      "text_zu_lang": "Un testo è troppo lungo."
+    },
+    "gruppe": {
+      "farbe_ungueltig": "Il colore deve essere indicato come #rrggbb.",
+      "mitglied_unbekannt": "Una persona scelta non fa parte dell'organizzazione.",
+      "name_ungueltig": "Il gruppo d'intervento deve avere un nome (al massimo 100 caratteri).",
+      "name_vergeben": "Esiste già un gruppo d'intervento con questo nome.",
+      "nicht_gefunden": "Il gruppo d'intervento non esiste (più)."
+    },
+    "kalender": {
+      "zeitraum_ungueltig": "Il periodo non è valido."
+    },
+    "profilbild": {
+      "ungueltig": "Solo immagini PNG, JPEG, WebP o GIF.",
+      "zu_gross": "L'immagine è troppo grande."
+    },
+    "regel": {
+      "art_ungueltig": "Tipo di regola sconosciuto.",
+      "bemerkung_zu_lang": "L'osservazione è troppo lunga.",
+      "nicht_gefunden": "La regola non esiste (più).",
+      "tage_ungueltig": "Scegli almeno un giorno della settimana.",
+      "zeit_ungueltig": "Indica entrambi gli orari o scegli «tutto il giorno»; non devono essere uguali.",
+      "zu_viele": "Al massimo 20 regole."
+    },
+    "verfuegbarkeit": {
+      "andere_organisation": "Questa voce vale anche in altre organizzazioni; solo la persona può modificarla.",
+      "organisation_ungueltig": "Scegli solo organizzazioni di cui sei membro."
     }
   },
   "recht": {
@@ -373,5 +442,172 @@
       "name": "Creare l'esportazione dei dati dell'organizzazione",
       "erklaerung": "Tutti i dati dell'organizzazione come ZIP (JSON e CSV per tabella, a richiesta con registrazioni vocali e After Action Review salvati) e una panoramica come PDF; senza password, chiavi né token d'accesso"
     }
+  },
+  "applog": {
+    "titel": "Log dell'applicazione",
+    "stufe": "Livello",
+    "alle_stufen": "Tutti i livelli",
+    "info": "Info",
+    "warnung": "Avviso",
+    "fehler": "Errore",
+    "anzeigen": "Mostra",
+    "leer": "Nessuna voce.",
+    "weitere": "Carica voci meno recenti"
+  },
+  "ausbildung": {
+    "titel": "Formazione",
+    "meine": "Le mie formazioni",
+    "katalog": "Competenze",
+    "csv": "Esporta CSV",
+    "faehigkeit": "Competenza",
+    "faehigkeit_neu": "Nuova competenza",
+    "faehigkeit_geloescht": "Competenza eliminata.",
+    "faehigkeit_deaktiviert": "La competenza ha formazioni registrate ed è quindi stata disattivata.",
+    "name": "Nome",
+    "kategorie": "Categoria",
+    "beschreibung": "Descrizione",
+    "reihenfolge": "Ordine",
+    "gueltigkeit": "Validità",
+    "gueltigkeit_unbegrenzt": "Illimitata",
+    "gueltigkeit_monate": "Numero di mesi dalla formazione",
+    "gueltigkeit_jahresende": "Fino alla fine dell'anno civile",
+    "anzahl_monate": "Mesi",
+    "folgejahre": "Anni successivi (0 = anno in corso)",
+    "vorwarnung": "Preavviso (giorni prima della scadenza)",
+    "gilt_fuer": "Vale per",
+    "gilt_fuer_erklaerung": "Senza selezione, la competenza vale per tutte le persone.",
+    "pflicht": "Obbligatoria",
+    "pflicht_nein": "Non obbligatoria",
+    "pflicht_alle": "Per tutti",
+    "pflicht_gruppen": "Per gruppi d'intervento",
+    "selbst_erfassbar": "Le persone registrano da sé la loro formazione",
+    "aktiv": "Attiva",
+    "inaktiv": "Disattivata",
+    "alle_gruppen": "Tutti i gruppi d'intervento",
+    "nur_handlungsbedarf": "Solo se è necessario intervenire",
+    "datum": "Data",
+    "erfassen": "Registra",
+    "entfernt": "Formazione rimossa.",
+    "stand": {
+      "gueltig": "valida fino al",
+      "laeuft_bald_ab": "scade il",
+      "abgelaufen": "scaduta il",
+      "fehlt": "mancante",
+      "nicht_erfasst": "non registrata"
+    }
+  },
+  "einheit": {
+    "ms": "m/s",
+    "kmh": "km/h",
+    "beide": "m/s e km/h"
+  },
+  "einstellungen": {
+    "titel": "Impostazioni",
+    "vorgabesprache": "Lingua predefinita",
+    "geschwindigkeit": "Mostra le velocità in",
+    "applog_frist": "Elimina il log dopo (giorni, 1–365)"
+  },
+  "farbschema": {
+    "titel": "Tema di questo browser",
+    "auto": "Automatico (come il dispositivo)",
+    "dunkel": "Scuro",
+    "hell": "Chiaro",
+    "erklaerung": "Vale solo per questo browser e non viene salvato sul server.",
+    "zu_hell": "Tema chiaro",
+    "zu_dunkel": "Tema scuro"
+  },
+  "gruppen": {
+    "titel": "Gruppi d'intervento",
+    "neu": "Nuovo gruppo d'intervento",
+    "name": "Nome",
+    "farbe": "Colore",
+    "farbe_beim_namen": "Mostra il colore accanto al nome",
+    "aktiv": "Attivo",
+    "mitglieder": "Membri",
+    "anzahl": "{{anzahl}} membri",
+    "deaktiviert": "Gruppi d'intervento disattivati",
+    "keine": "Ancora nessun gruppo d'intervento.",
+    "geloescht": "Gruppo d'intervento eliminato.",
+    "meine": "I miei gruppi d'intervento",
+    "keine_eigenen": "Non fai parte di alcun gruppo d'intervento."
+  },
+  "kalender": {
+    "titel": "Calendario",
+    "zurueck": "Mese precedente",
+    "weiter": "Mese successivo",
+    "heute": "Oggi",
+    "alle_abwesenheiten": "Assenze di tutte le persone",
+    "liste": "Elenco",
+    "leer": "Nessuna voce in questo mese.",
+    "ausbildung_ablauf": "La formazione scade:"
+  },
+  "profil": {
+    "titel": "Profilo",
+    "bild": "Immagine del profilo",
+    "bild_waehlen": "Scegli immagine",
+    "bild_entfernen": "Rimuovi immagine",
+    "bild_ungueltig": "L'immagine non può essere letta.",
+    "automatisch": "Automatico (dispositivo, altrimenti organizzazione)",
+    "geschwindigkeit": "Velocità",
+    "wie_organisation": "Come l'organizzazione",
+    "geraete": "Dispositivi collegati",
+    "zuletzt": "ultimo uso",
+    "dieses_geraet": "Questo dispositivo",
+    "abmelden": "Disconnetti",
+    "abgemeldet": "Dispositivo disconnesso."
+  },
+  "geraeteart": {
+    "Browser": "Browser",
+    "App": "App"
+  },
+  "verfuegbarkeit": {
+    "titel": "La mia disponibilità",
+    "verwaltung_titel": "Assenze",
+    "verwaltung_erklaerung": "🔒 = registrato dalla persona per più organizzazioni; solo lei può modificarlo.",
+    "nicht_aenderbar": "Vale anche in altre organizzazioni; solo la persona può modificarlo.",
+    "einsatzfaehig": "disponibile",
+    "grund": {
+      "abwesend": "assente",
+      "ausgesetzt": "sospeso",
+      "regel_ausgesetzt": "sospeso regolarmente",
+      "ausserhalb_einsatzzeit": "fuori dagli orari d'intervento"
+    },
+    "bis_kurz": "fino al",
+    "abwesenheiten": "Assenze",
+    "abwesend": "Assente",
+    "ausgesetzt": "Disponibilità sospesa",
+    "art": "Tipo",
+    "von": "Da",
+    "bis": "A",
+    "bis_leer": "Vuoto = fino a nuovo avviso",
+    "auf_weiteres": "fino a nuovo avviso",
+    "bemerkung": "Osservazione",
+    "gilt_in": "Vale in",
+    "alle_organisationen": "Tutte le mie organizzazioni",
+    "nur_gewaehlte": "solo nelle organizzazioni scelte",
+    "beenden": "Termina",
+    "beendet": "Assenza terminata.",
+    "keine_abwesenheit": "Nessuna assenza.",
+    "abwesend_melden": "Segnala assenza",
+    "abwesenheit_neu": "Registra assenza",
+    "regeln": "Orari d'intervento regolari",
+    "regeln_erklaerung": "«Orari d'intervento»: con tali regole vieni allertato solo in questi orari. «Sospeso regolarmente»: nessun allarme in questi orari. Vale l'ora locale di Zurigo.",
+    "einsatzzeit": "Orari d'intervento",
+    "regel_ausgesetzt": "Sospeso regolarmente",
+    "regel_neu": "Aggiungi regola",
+    "regel_entfernt": "Regola rimossa.",
+    "wochentage": "Giorni della settimana",
+    "ganzer_tag": "tutto il giorno",
+    "ueber_mitternacht": "Se «a» è prima di «da», la regola dura fino al giorno successivo.",
+    "nur_nicht_einsatzfaehig": "Solo non disponibili"
+  },
+  "wochentag": {
+    "0": "lu",
+    "1": "ma",
+    "2": "me",
+    "3": "gi",
+    "4": "ve",
+    "5": "sa",
+    "6": "do"
   }
 }

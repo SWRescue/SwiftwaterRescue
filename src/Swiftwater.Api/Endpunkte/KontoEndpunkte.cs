@@ -90,6 +90,34 @@ internal static class KontoEndpunkte
             .Produces(StatusCodes.Status204NoContent)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        angemeldet.MapPut("/profil", async (ProfilAnfrage daten, HttpContext http, IHandler<ProfilAendernBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new ProfilAendernBefehl(http.User.KontoId(), daten), ct)).AlsAntwort())
+            .WithName("ProfilAendern")
+            .WithSummary("Name, E-Mail, Sprache und Einheit der Geschwindigkeiten ändern (KO-04, KO-09, ML-02).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        angemeldet.MapPut("/profilbild", async (ProfilbildAnfrage daten, HttpContext http, IHandler<ProfilbildBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new ProfilbildBefehl(http.User.KontoId(), daten.Bild), ct)).AlsAntwort())
+            .WithName("ProfilbildSetzen")
+            .WithSummary("Profilbild setzen (PNG, JPEG, WebP oder GIF als Data-URL) oder mit leerem Bild entfernen (KO-11).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        angemeldet.MapGet("/sitzungen", async (HttpContext http, IHandler<SitzungenAbfrage, IReadOnlyList<SitzungDto>> handler, CancellationToken ct) =>
+                (await handler.Handle(new SitzungenAbfrage(http.User.KontoId(), http.User.SitzungId()), ct)).AlsAntwort())
+            .WithName("SitzungenAbfragen")
+            .WithSummary("Angemeldete Browser und Apps des eigenen Kontos (KO-08).")
+            .Produces<IReadOnlyList<SitzungDto>>();
+
+        angemeldet.MapDelete("/sitzungen/{id:guid}", async (Guid id, HttpContext http, IHandler<SitzungBeendenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new SitzungBeendenBefehl(http.User.KontoId(), id), ct)).AlsAntwort())
+            .WithName("SitzungBeenden")
+            .WithSummary("Ein angemeldetes Gerät abmelden (KO-08).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         angemeldet.MapGet("/rechte", () => TypedResults.Ok(Rechtekatalog.Alle))
             .WithName("RechteAbfragen")
             .WithSummary("Alle Rechte mit Bereich, für die Rollenverwaltung.")

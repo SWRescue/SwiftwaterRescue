@@ -17,6 +17,9 @@ interface Entwurf {
   id: string | null;
   name: string;
   vorausgewaehlt: boolean;
+  /** Aufgebot (EI-15): alle Gruppen oder nur die gewählten. */
+  alleGruppenAufbieten: boolean;
+  aufbietbareGruppen: string[];
   rechte: string[];
 }
 
@@ -51,9 +54,18 @@ export class Rollen {
             id: rolle.id,
             name: rolle.name,
             vorausgewaehlt: rolle.vorausgewaehlt,
+            alleGruppenAufbieten: rolle.alleGruppenAufbieten,
+            aufbietbareGruppen: [...rolle.aufbietbareGruppen],
             rechte: [...rolle.rechte],
           }
-        : { id: null, name: '', vorausgewaehlt: false, rechte: [] },
+        : {
+            id: null,
+            name: '',
+            vorausgewaehlt: false,
+            rechte: [],
+            alleGruppenAufbieten: false,
+            aufbietbareGruppen: [],
+          },
     );
   }
 
@@ -62,7 +74,23 @@ export class Rollen {
     this.nachfrage.set(false);
   }
 
-  protected setzen<K extends 'name' | 'vorausgewaehlt'>(feld: K, wert: Entwurf[K]): void {
+  protected gruppeUmschalten(id: string, an: boolean): void {
+    this.entwurf.update((e) =>
+      e
+        ? {
+            ...e,
+            aufbietbareGruppen: an
+              ? [...e.aufbietbareGruppen, id]
+              : e.aufbietbareGruppen.filter((g) => g !== id),
+          }
+        : e,
+    );
+  }
+
+  protected setzen<K extends 'name' | 'vorausgewaehlt' | 'alleGruppenAufbieten'>(
+    feld: K,
+    wert: Entwurf[K],
+  ): void {
     this.entwurf.update((e) => (e ? { ...e, [feld]: wert } : e));
   }
 
@@ -82,6 +110,8 @@ export class Rollen {
       name: entwurf.name.trim(),
       vorausgewaehlt: entwurf.vorausgewaehlt,
       rechte: entwurf.rechte,
+      alleGruppenAufbieten: entwurf.alleGruppenAufbieten,
+      aufbietbareGruppen: entwurf.alleGruppenAufbieten ? [] : entwurf.aufbietbareGruppen,
     };
     return this.ausfuehren(() =>
       entwurf.id

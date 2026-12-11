@@ -85,6 +85,11 @@ namespace Swiftwater.Identitaet.Infrastructure.Persistenz.Katalog.Migrationen
                     b.Property<DateTimeOffset?>("FehlversucheSeit")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<string>("Geschwindigkeit")
+                        .HasMaxLength(5)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(5)");
+
                     b.Property<bool>("IstPlattformAdministrator")
                         .HasColumnType("bit");
 
@@ -119,6 +124,16 @@ namespace Swiftwater.Identitaet.Infrastructure.Persistenz.Katalog.Migrationen
                     b.Property<bool>("PasswortWechselNoetig")
                         .HasColumnType("bit");
 
+                    b.Property<string>("Profilbild")
+                        .HasMaxLength(100000)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(max)");
+
+                    b.Property<string>("Sprache")
+                        .HasMaxLength(2)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(2)");
+
                     b.Property<string>("TotpSchluessel")
                         .HasMaxLength(64)
                         .IsUnicode(false)
@@ -149,6 +164,9 @@ namespace Swiftwater.Identitaet.Infrastructure.Persistenz.Katalog.Migrationen
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("DeaktiviertAm")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<DateTimeOffset>("ErstelltAm")
                         .HasColumnType("datetimeoffset");
