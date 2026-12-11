@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { abgemeldet, angemeldet, plattformAdministration } from './core/anmeldung/waechter';
 
-// Bereiche werden nachgeladen (ADR 0010): einsatz, verwaltung, kalender, meine-einsaetze, oeffentlich, gast, hilfe
+// Bereiche werden nachgeladen (ADR 0010): einsatz, verwaltung, kalender, meine-einsaetze, oeffentlich, demo, gast, hilfe
 export const routes: Routes = [
   {
     path: '',
@@ -47,6 +47,22 @@ export const routes: Routes = [
     // Öffentliche Ansicht eines Einsatzes (OE-01): ohne Anmeldung, der Token im Link ist der Zugang.
     path: 'oeffentlich/:mandant/:token',
     loadComponent: () => import('./features/oeffentlich/oeffentlich').then((m) => m.Oeffentlich),
+  },
+  {
+    // Demo-Modus (DM-01–DM-07): ohne Anmeldung, alles im Browser.
+    path: 'demo',
+    loadComponent: () => import('./features/demo/demo').then((m) => m.Demo),
+    children: [
+      { path: '', pathMatch: 'full', redirectTo: 'einsaetze' },
+      {
+        path: 'einsaetze',
+        loadComponent: () => import('./features/einsatz/einsaetze').then((m) => m.Einsaetze),
+      },
+      {
+        path: 'einsaetze/:id',
+        loadComponent: () => import('./features/einsatz/lagekarte').then((m) => m.Lagekarte),
+      },
+    ],
   },
   {
     // Impressum, Lizenzen und Datenschutz (RC-01): ohne Anmeldung, allgemein oder je Organisation.

@@ -8,6 +8,7 @@ import {
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { routes } from './app.routes';
 import { SitzungService } from './core/anmeldung/sitzung.service';
+import { demoInterceptor } from './core/demo/demo-modus';
 import { tokenInterceptor } from './core/anmeldung/token.interceptor';
 import { provideApiConfiguration } from './core/api/generiert/api-configuration';
 import { provideI18n } from './core/i18n/i18n.providers';
@@ -18,7 +19,7 @@ export function createAppConfig(konfiguration: LaufzeitKonfiguration): Applicati
     providers: [
       provideBrowserGlobalErrorListeners(),
       provideRouter(routes, withComponentInputBinding()),
-      provideHttpClient(withFetch(), withInterceptors([tokenInterceptor])),
+      provideHttpClient(withFetch(), withInterceptors([demoInterceptor, tokenInterceptor])),
       provideApiConfiguration(konfiguration.apiBasis),
       provideI18n(),
       // Gespeicherte Sitzung im Hintergrund aufnehmen; die Wächter warten darauf.

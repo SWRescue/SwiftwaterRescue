@@ -754,6 +754,9 @@
     "oeffentlich": {
       "ungueltig": "Ce lien n’est pas (ou plus) valide.",
       "kein_pls": "Aucun réseau hydrographique pour ce point."
+    },
+    "demo": {
+      "nicht_verfuegbar": "Non disponible en mode démo."
     }
   },
   "recht": {
@@ -2844,5 +2847,17 @@
     "beendet": "L’intervention est terminée.",
     "uebersicht": "Vue d’ensemble : la carte suit l’action",
     "zentrieren": "Centrer sur le DPC"
+  },
+  "demo": {
+    "titel": "Mode démo",
+    "simulation": "Simulation",
+    "leitung": "Droits de la direction d'intervention",
+    "neu_daten": "Recommencer avec exemple",
+    "neu_leer": "Recommencer sans données",
+    "beenden": "Quitter la démo",
+    "ich": "Moi (démo)",
+    "ausprobieren": "Essayer le mode démo",
+    "karte": "Mode démo",
+    "erklaerung": "Découvrir l'app d'intervention avec une intervention fictive. Personne n'est alarmé et rien n'est envoyé au serveur."
   }
 }

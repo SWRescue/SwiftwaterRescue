@@ -337,14 +337,14 @@ Regeln:
 | VS-09 | Plattform | 1 | offen | Jedes Deployment einer neuen Version steht im Applikationslog («Version a → b») |  |
 | VS-10 | Plattform | 1 | offen | Android- und iOS-App desselben Pipeline-Laufs haben dieselbe Build-Nummer; sie steigt mit jedem Lauf um 1 … |  |
 | VS-11 | Plattform | 1 | offen | Ohne Anmeldung lässt sich der ausgelieferte Code-Stand nicht nachschlagen: Die Kennung, an der die Seiten … |  |
-| DM-01 | Oeffentlich | 10 | offen | Einsatzkräfte können die Einsatz-App in einem Demo-Modus kennenlernen, isoliert von echten Einsätzen und … |  |
-| DM-02 | Oeffentlich | 10 | offen | Der Demo-Modus ist ohne Anmeldung (Link bei der Anmeldung) und angemeldet (Profil, Karte «Demo-Modus», in … |  |
-| DM-03 | Oeffentlich | 10 | offen | Der Demo-Modus läuft vollständig im Browser bzw. in der App und sendet nichts an den Server (gelesen … |  |
-| DM-04 | Oeffentlich | 10 | offen | Zwei Varianten: mit Beispieldaten (ein laufender, fiktiver Einsatz an der Reuss in Luzern mit PLS, … |  |
-| DM-05 | Oeffentlich | 10 | offen | Eingaben anderer Personen werden simuliert und lassen sich ausschalten: Im Beispiel nehmen Einsatzkräfte … |  |
-| DM-06 | Oeffentlich | 10 | offen | Die Demo ist dauernd gekennzeichnet («DEMO»); darüber lassen sich die Simulation und die Rechte der … |  |
-| DM-07 | Oeffentlich | 10 | offen | Der Alarm des Beispieleinsatzes erscheint mit Alarmstufe «Hoch» (Vollbild bzw. rote Meldung, einmaliger … |  |
-| DM-08 | Oeffentlich | 10 | offen | Startet man angemeldet ein Demo «ohne Daten», übernimmt es als Vorgaben alle aktiven festen Standorte der … |  |
+| DM-01 | Oeffentlich | 10 | umgesetzt | Einsatzkräfte können die Einsatz-App in einem Demo-Modus kennenlernen, isoliert von echten Einsätzen und … | 10b: Demo-Server im Browser (ADR 0038) |
+| DM-02 | Oeffentlich | 10 | offen | Der Demo-Modus ist ohne Anmeldung (Link bei der Anmeldung) und angemeldet (Profil, Karte «Demo-Modus», in … | Teilweise in 10b: Web ohne Anmeldung (Link bei der Anmeldung) und angemeldet (Konto, Karte «Demo-Modus», neuer Tab); native App offen |
+| DM-03 | Oeffentlich | 10 | umgesetzt | Der Demo-Modus läuft vollständig im Browser bzw. in der App und sendet nichts an den Server (gelesen … | 10b |
+| DM-04 | Oeffentlich | 10 | offen | Zwei Varianten: mit Beispieldaten (ein laufender, fiktiver Einsatz an der Reuss in Luzern mit PLS, … | Teilweise in 10b: Beispiel mit PLS, Rettling, Markierungen, Externer und festen Standorten; Messstationen und Fahrzeuge fehlen |
+| DM-05 | Oeffentlich | 10 | umgesetzt | Eingaben anderer Personen werden simuliert und lassen sich ausschalten: Im Beispiel nehmen Einsatzkräfte … | 10b |
+| DM-06 | Oeffentlich | 10 | umgesetzt | Die Demo ist dauernd gekennzeichnet («DEMO»); darüber lassen sich die Simulation und die Rechte der … | 10b |
+| DM-07 | Oeffentlich | 10 | umgesetzt | Der Alarm des Beispieleinsatzes erscheint mit Alarmstufe «Hoch» (Vollbild bzw. rote Meldung, einmaliger … | 10b |
+| DM-08 | Oeffentlich | 10 | offen | Startet man angemeldet ein Demo «ohne Daten», übernimmt es als Vorgaben alle aktiven festen Standorte der … | 10b: Start ohne Daten noch ohne Vorgaben der Organisation |
 | FK-01 | Kommunikation | 7 | umgesetzt | Im laufenden Einsatz sprechen Teilnehmende per Sprechtaste auf einem Kanal (gedrückt halten = sprechen, … | Sprechtaste im Fenster «Funk» |
 | FK-02 | Kommunikation | 7 | umgesetzt | Kanäle sind in der Verwaltung frei definierbar: Name, Reihenfolge, wer hört und wer spricht (alle … | Zielgruppen: alle, Einsatzleitung, Spezialrollen, Einrückoptionen |
 | FK-03 | Kommunikation | 7 | umgesetzt | Sprechen dürfen je Spezialrolle (Verwaltung) bzw. Personen ohne Spezialrolle gemäss Einstellung; … | `sprechenOhneRolle` |

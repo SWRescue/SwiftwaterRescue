@@ -754,6 +754,9 @@
     "oeffentlich": {
       "ungueltig": "This link is not (or no longer) valid.",
       "kein_pls": "No water network is available for this point."
+    },
+    "demo": {
+      "nicht_verfuegbar": "Not available in demo mode."
     }
   },
   "recht": {
@@ -2844,5 +2847,17 @@
     "beendet": "The incident has ended.",
     "uebersicht": "Overview: map follows the action",
     "zentrieren": "Centre on LKP"
+  },
+  "demo": {
+    "titel": "Demo mode",
+    "simulation": "Simulation",
+    "leitung": "Incident command rights",
+    "neu_daten": "Restart with example",
+    "neu_leer": "Restart without data",
+    "beenden": "End demo",
+    "ich": "Me (demo)",
+    "ausprobieren": "Try demo mode",
+    "karte": "Demo mode",
+    "erklaerung": "Get to know the incident app with a fictitious incident. Nobody is alerted and nothing is sent to the server."
   }
 }
