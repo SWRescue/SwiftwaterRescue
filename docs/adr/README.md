@@ -37,3 +37,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0031](0031-statistik-meine-einsaetze.md) | Statistik und «Meine Einsätze» | vorgeschlagen |
 | [0032](0032-anonymisierung.md) | Anonymisierung beendeter Einsätze | vorgeschlagen |
 | [0033](0033-after-action-review.md) | After Action Review | vorgeschlagen |
+| [0034](0034-einsatzfeedback.md) | Einsatzfeedback und AAR-Arbeitsplatz | vorgeschlagen |

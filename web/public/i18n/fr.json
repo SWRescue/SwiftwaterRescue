@@ -731,6 +731,17 @@
       "nicht_freigegeben": "Le retour n'est pas validé.",
       "format_ungueltig": "Format inconnu.",
       "keine_sicherung": "Il n'y a pas de PDF archivé."
+    },
+    "feedback": {
+      "aus": "Le retour d’intervention est désactivé.",
+      "niemand": "Personne ne peut être sollicité.",
+      "nicht_offen": "La demande est clôturée ou expirée.",
+      "keine_anfrage": "Aucun retour n’a été demandé pour cette intervention.",
+      "frist_ungueltig": "Le délai est de 1 à 90 jours.",
+      "mitteilung_ungueltig": "Le message comporte au maximum 500 caractères.",
+      "wert_ungueltig": "Une réponse ne correspond pas à la question.",
+      "leer": "Réponds au moins à une question.",
+      "einleitung_ungueltig": "L’introduction comporte au maximum 1000 caractères."
     }
   },
   "recht": {
@@ -2523,7 +2534,13 @@
     "aus": "La consultation des interventions terminées est désactivée dans l'organisation.",
     "anonym": "Les autres personnes et victimes apparaissent de manière anonyme.",
     "log": "Journal",
-    "keine": "Aucune intervention terminée pour le moment."
+    "keine": "Aucune intervention terminée pour le moment.",
+    "feedback": "Retour d’intervention",
+    "feedback_anonym": "Tes réponses apparaissent sans nom.",
+    "feedback_bis": "jusqu’au {{ datum }}",
+    "feedback_beantwortet": "répondu",
+    "feedback_senden": "Envoyer la réponse",
+    "feedback_gesendet": "Merci pour ton retour."
   },
   "einsicht": {
     "titel": "Configurer mes interventions",
@@ -2675,6 +2692,38 @@
     "status_text_rel": "Validé le {{ datum }} par {{ person }}",
     "status_text_nr": "Marqué comme non pertinent",
     "ja": "Oui",
-    "nein": "Non"
+    "nein": "Non",
+    "abschnitt_fb": "Retour d’intervention",
+    "feedback": "Retour d’intervention",
+    "rueckmeldung": "Réponse {{ n }}",
+    "frage": "Question",
+    "antwort": "Réponse",
+    "reiter_feedback": "Retour",
+    "reiter_log": "Journal d’intervention",
+    "log_suche": "Rechercher dans le journal",
+    "feedback_aus": "Le retour d’intervention est désactivé.",
+    "feedback_offen": "ouvert",
+    "feedback_geschlossen": "clôturé",
+    "feedback_stand": "{{ beantwortet }} sur {{ gefragt }} ont répondu, délai {{ bis }}",
+    "feedback_von": "Demandé le {{ datum }} par {{ person }}",
+    "feedback_automatisch": "Demandé automatiquement le {{ datum }}",
+    "feedback_erinnert": "rappel le {{ datum }}",
+    "feedback_ausstehend": "En attente",
+    "feedback_keine_anfrage": "Pas encore demandé. {{ personen }} participant·e·s peuvent être sollicité·e·s.",
+    "feedback_tage": "Délai en jours",
+    "feedback_mitteilung": "Message aux personnes sollicitées",
+    "feedback_anfordern": "Demander un retour",
+    "feedback_erinnern": "Envoyer un rappel",
+    "feedback_schliessen": "Clôturer",
+    "feedback_angefordert": "Retour demandé, {{ anzahl }} personnes notifiées.",
+    "feedback_abgeschlossen": "Retour clôturé.",
+    "feedback_uebersicht": "Vue d’ensemble",
+    "feedback_keine": "Pas encore de réponses.",
+    "feedback_einrichtung_hinweis": "Après l’intervention, les participant·e·s répondent aux questions sous « Mes interventions ». Les réponses figurent dans le review et dans le document.",
+    "feedback_an": "Retour d’intervention activé",
+    "feedback_anonym": "Afficher les réponses sans noms",
+    "feedback_einleitung": "Introduction au-dessus des questions",
+    "feedback_typen": "Demander automatiquement à la fin de",
+    "feedback_fragen": "Questions"
   }
 }

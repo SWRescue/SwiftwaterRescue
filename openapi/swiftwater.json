@@ -10108,6 +10108,167 @@
         }
       }
     },
+    "/api/t/{mandant}/meine/einsaetze/feedback": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Offene Feedback-Anfragen an mich, auch ohne Einsicht in eigene Einsätze (LO-17).",
+        "operationId": "MeineFeedbacksAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeineFeedbacksDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/meine/einsaetze/{id}/feedback": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Eigene Antwort speichern, änderbar bis zur Frist (LO-17).",
+        "operationId": "MeinFeedbackSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MeinFeedbackSpeichernDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeinFeedbackDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/verwaltung/review-einrichtung": {
       "get": {
         "tags": [
@@ -11102,6 +11263,354 @@
                 "schema": {
                   "type": "string",
                   "format": "byte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/feedback": {
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Anfrage und Antworten des Einsatzfeedbacks; Namen auf Wunsch anonym (LO-17, LO-19).",
+        "operationId": "FeedbackAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "anonym",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Feedback anfordern oder an alle ohne Antwort erinnern, mit neuer Frist (LO-17).",
+        "operationId": "FeedbackAnfordern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FeedbackAnfordernDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackAngefordertDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/feedback/schliessen": {
+      "post": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Feedback abschliessen; erneut anfordern öffnet wieder (LO-17).",
+        "operationId": "FeedbackSchliessen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FeedbackDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/reviews/{id}/log": {
+      "get": {
+        "tags": [
+          "Review"
+        ],
+        "summary": "Einsatzlog für den AAR-Arbeitsplatz; anonym ab der Stufe «Anzeige» (LO-19).",
+        "operationId": "ReviewlogAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EinsatzlogDto"
+                  }
                 }
               }
             }
@@ -33239,6 +33748,310 @@
         },
         "description": "Fähigkeit anlegen oder ändern."
       },
+      "FeedbackAnfordernDto": {
+        "required": [
+          "tage",
+          "mitteilung"
+        ],
+        "type": "object",
+        "properties": {
+          "tage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Frist in Tagen; leer: Vorgabe der Einrichtung.",
+            "format": "int32"
+          },
+          "mitteilung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Mitteilung an die Gefragten."
+          }
+        },
+        "description": "Feedback anfordern oder erinnern."
+      },
+      "FeedbackanfrageDto": {
+        "required": [
+          "erstellt",
+          "von",
+          "bis",
+          "mitteilung",
+          "geschlossen",
+          "erinnert",
+          "offen",
+          "gefragt",
+          "beantwortet",
+          "ausstehend"
+        ],
+        "type": "object",
+        "properties": {
+          "erstellt": {
+            "type": "string",
+            "description": "Angefordert.",
+            "format": "date-time"
+          },
+          "von": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name der anfordernden Person; leer bei automatischer Anforderung."
+          },
+          "bis": {
+            "type": "string",
+            "description": "Frist.",
+            "format": "date-time"
+          },
+          "mitteilung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Mitteilung an die Gefragten."
+          },
+          "geschlossen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Abgeschlossen.",
+            "format": "date-time"
+          },
+          "erinnert": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zuletzt erinnert.",
+            "format": "date-time"
+          },
+          "offen": {
+            "type": "boolean",
+            "description": "Antworten noch möglich."
+          },
+          "gefragt": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl Gefragte.",
+            "format": "int32"
+          },
+          "beantwortet": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl Gefragte mit Antwort.",
+            "format": "int32"
+          },
+          "ausstehend": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Namen der Gefragten ohne Antwort (leer bei anonymen Antworten)."
+          }
+        },
+        "description": "Stand einer Anfrage (LO-17)."
+      },
+      "FeedbackAngefordertDto": {
+        "required": [
+          "benachrichtigt",
+          "feedback"
+        ],
+        "type": "object",
+        "properties": {
+          "benachrichtigt": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl benachrichtigter Personen.",
+            "format": "int32"
+          },
+          "feedback": {
+            "description": "Neuer Stand.",
+            "$ref": "#/components/schemas/FeedbackDto"
+          }
+        },
+        "description": "Ergebnis des Anforderns."
+      },
+      "FeedbackantwortDto": {
+        "required": [
+          "id",
+          "name",
+          "nummer",
+          "geaendert",
+          "werte"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name, Pseudonym oder «Rückmeldung n» (leer: das Web setzt die Nummer ein)."
+          },
+          "nummer": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Laufnummer nach Eingang.",
+            "format": "int32"
+          },
+          "geaendert": {
+            "type": "string",
+            "description": "Letzte Änderung.",
+            "format": "date-time"
+          },
+          "werte": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Werte je Fragekennung."
+          }
+        },
+        "description": "Antwort im Einsatzfeedback."
+      },
+      "FeedbackDto": {
+        "required": [
+          "an",
+          "tage",
+          "anonym",
+          "felder",
+          "anfrage",
+          "antworten",
+          "personen",
+          "darfAnfordern"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean",
+            "description": "Feedback eingeschaltet."
+          },
+          "tage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Vorgabe der Frist.",
+            "format": "int32"
+          },
+          "anonym": {
+            "type": "boolean",
+            "description": "Antworten ohne Namen."
+          },
+          "felder": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewfeldDto"
+            },
+            "description": "Fragen."
+          },
+          "anfrage": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Anfrage, falls schon angefordert.",
+                "$ref": "#/components/schemas/FeedbackanfrageDto"
+              }
+            ]
+          },
+          "antworten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeedbackantwortDto"
+            },
+            "description": "Antworten."
+          },
+          "personen": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Teilnehmende, die gefragt werden können.",
+            "format": "int32"
+          },
+          "darfAnfordern": {
+            "type": "boolean",
+            "description": "Recht «After Action Reviews erstellen», Review nicht freigegeben."
+          }
+        },
+        "description": "Einsatzfeedback eines Einsatzes im AAR-Arbeitsplatz (LO-17, LO-19)."
+      },
+      "FeedbackeinrichtungDto": {
+        "required": [
+          "an",
+          "einleitung",
+          "tage",
+          "anonym",
+          "typen",
+          "felder"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean",
+            "description": "Feedback möglich."
+          },
+          "einleitung": {
+            "type": "string",
+            "description": "Text über den Fragen."
+          },
+          "tage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Frist in Tagen (1 bis 90).",
+            "format": "int32"
+          },
+          "anonym": {
+            "type": "boolean",
+            "description": "Antworten in Review und Dokument ohne Namen."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatztypen, bei denen das Einsatzende das Feedback automatisch anfordert."
+          },
+          "felder": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewfeldDto"
+            },
+            "description": "Fragen (Kennung `q&lt;n&gt;`, leer für neue); Arten wie im Review ohne Bilder."
+          }
+        },
+        "description": "Einrichtung des Einsatzfeedbacks (LO-18)."
+      },
       "FesterStandortAnfrage": {
         "required": [
           "name",
@@ -37636,6 +38449,40 @@
         },
         "description": "Eigene Erreichbarkeit für «Meine Einsätze» (ER-07)."
       },
+      "MeineFeedbacksDto": {
+        "required": [
+          "einleitung",
+          "anonym",
+          "felder",
+          "anfragen"
+        ],
+        "type": "object",
+        "properties": {
+          "einleitung": {
+            "type": "string",
+            "description": "Text über den Fragen."
+          },
+          "anonym": {
+            "type": "boolean",
+            "description": "Antworten erscheinen ohne Namen."
+          },
+          "felder": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewfeldDto"
+            },
+            "description": "Fragen."
+          },
+          "anfragen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeinFeedbackDto"
+            },
+            "description": "Offene Anfragen, neuste zuerst."
+          }
+        },
+        "description": "Offene Anfragen an die angemeldete Person samt Fragen (LO-17)."
+      },
       "MeinEinsatzDto": {
         "required": [
           "id",
@@ -37844,6 +38691,91 @@
           }
         },
         "description": "Eigene Verfügbarkeit: Stand, Abwesenheiten und Regeln."
+      },
+      "MeinFeedbackDto": {
+        "required": [
+          "einsatzId",
+          "typname",
+          "typfarbe",
+          "meldung",
+          "alarmzeit",
+          "bis",
+          "mitteilung",
+          "beantwortet",
+          "werte"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatzId": {
+            "type": "string",
+            "description": "Einsatz.",
+            "format": "uuid"
+          },
+          "typname": {
+            "type": "string",
+            "description": "Typ."
+          },
+          "typfarbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe des Typs."
+          },
+          "meldung": {
+            "type": "string",
+            "description": "Meldung, gemäss Einsicht anonym."
+          },
+          "alarmzeit": {
+            "type": "string",
+            "description": "Alarm.",
+            "format": "date-time"
+          },
+          "bis": {
+            "type": "string",
+            "description": "Frist.",
+            "format": "date-time"
+          },
+          "mitteilung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Mitteilung."
+          },
+          "beantwortet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit der eigenen Antwort.",
+            "format": "date-time"
+          },
+          "werte": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Eigene Antwort."
+          }
+        },
+        "description": "Offene Anfrage an die angemeldete Person (Meine Einsätze)."
+      },
+      "MeinFeedbackSpeichernDto": {
+        "required": [
+          "werte"
+        ],
+        "type": "object",
+        "properties": {
+          "werte": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Werte je Fragekennung."
+          }
+        },
+        "description": "Eigene Antwort speichern."
       },
       "MeinKaelteschutzAnfrage": {
         "required": [
@@ -41185,6 +42117,7 @@
           "einsatzkraefte",
           "rettlinge",
           "externe",
+          "feedback",
           "darfBearbeiten",
           "darfFreigeben"
         ],
@@ -41299,6 +42232,13 @@
             },
             "description": "Externe."
           },
+          "feedback": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FeedbackantwortDto"
+            },
+            "description": "Antworten des Einsatzfeedbacks; Fragen in `Einrichtung.Feedback`."
+          },
           "darfBearbeiten": {
             "type": "boolean",
             "description": "Recht «After Action Reviews erstellen» und nicht freigegeben."
@@ -41356,6 +42296,17 @@
               "type": "string"
             },
             "description": "Erlaubte Dokumente als `format:zustand` (docx/pdf × wip/rel/nr)."
+          },
+          "feedback": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Einsatzfeedback (LO-18); fehlt es beim Speichern, bleibt es unverändert.",
+                "$ref": "#/components/schemas/FeedbackeinrichtungDto"
+              }
+            ]
           }
         },
         "description": "Einrichtung des After Action Review (LO-13)."

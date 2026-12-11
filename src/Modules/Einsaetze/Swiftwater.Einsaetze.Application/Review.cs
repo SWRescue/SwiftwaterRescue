@@ -98,7 +98,14 @@ internal static partial class Reviewhilfe
         e.Logo,
         [.. e.Felder.Select(f => new ReviewfeldDto(f.Id, f.Art, f.Bezeichnung, f.Hinweis, f.Optionen))],
         e.Abschnitte,
-        e.Downloads);
+        e.Downloads,
+        new FeedbackeinrichtungDto(
+            e.FeedbackAn,
+            e.FeedbackEinleitung,
+            e.FeedbackTage,
+            e.FeedbackAnonym,
+            e.FeedbackTypen,
+            [.. e.FeedbackFelder.Select(f => new ReviewfeldDto(f.Id, f.Art, f.Bezeichnung, f.Hinweis, f.Optionen))]));
 
     /// <summary>Review mit Einsatzdaten; Namen anonym, wenn <paramref name="anonym"/> gesetzt ist.</summary>
     public static async Task<ReviewDto> DtoAsync(
@@ -134,6 +141,7 @@ internal static partial class Reviewhilfe
             .ToList();
         var bilder = (await dienst.Speicher.ReviewbilderAsync(e.Id, ct))
             .Select(b => new ReviewbildDto(b.Id, b.FeldId, b.Beschriftung, b.Breite, b.Hoehe)).ToList();
+        var feedback = Feedbackhilfe.Antworten(await dienst.Speicher.FeedbackantwortenAsync(e.Id, ct), einrichtung.FeedbackAnonym, Name, anonym);
 
         return new ReviewDto(
             e.Id,
@@ -154,6 +162,7 @@ internal static partial class Reviewhilfe
             personen,
             rettlinge,
             externe,
+            feedback,
             darfBearbeiten && r?.Status != Reviewstatus.Freigegeben,
             darfFreigeben);
     }
@@ -234,9 +243,14 @@ public sealed class RevieweinrichtungSpeichernHandler(EinsatzDienst dienst) : IH
             d.Titel,
             d.Organisation,
             d.Logo,
-            [.. (d.Felder ?? []).Select(f => new Reviewfeld(f.Id ?? string.Empty, f.Art, f.Bezeichnung, f.Hinweis, f.Optionen))],
+            Felder(d.Felder),
             d.Abschnitte ?? [],
             d.Downloads ?? []);
+        if (ergebnis.IstErfolg && d.Feedback is { } fb)
+        {
+            ergebnis = einrichtung.FeedbackSetzen(fb.An, fb.Einleitung, fb.Tage, fb.Anonym, fb.Typen ?? [], Felder(fb.Felder));
+        }
+
         if (!ergebnis.IstErfolg)
         {
             return ergebnis.Fehler;
@@ -250,6 +264,9 @@ public sealed class RevieweinrichtungSpeichernHandler(EinsatzDienst dienst) : IH
         await dienst.Speicher.SpeichernAsync(ct);
         return Reviewhilfe.AlsDto(einrichtung);
     }
+
+    private static List<Reviewfeld> Felder(IReadOnlyList<ReviewfeldDto>? felder) =>
+        [.. (felder ?? []).Select(f => new Reviewfeld(f.Id ?? string.Empty, f.Art, f.Bezeichnung, f.Hinweis, f.Optionen))];
 }
 
 // ---------- Review in der Verwaltung (LO-13) ----------

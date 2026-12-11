@@ -436,6 +436,50 @@ internal static class EinsaetzeEndpunkte
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        // ---------- Einsatzfeedback und AAR-Arbeitsplatz (LO-17 bis LO-19) ----------
+        review.MapGet("/feedback", async (Guid id, [FromQuery] bool? anonym, HttpContext http, IHandler<FeedbackAbfrage, FeedbackDto> h, CancellationToken ct) =>
+                (await h.Handle(new FeedbackAbfrage(Akteur(http), id, anonym == true), ct)).AlsAntwort())
+            .RequireAuthorization(lesen)
+            .WithName("FeedbackAbfragen")
+            .WithSummary("Anfrage und Antworten des Einsatzfeedbacks; Namen auf Wunsch anonym (LO-17, LO-19).")
+            .Produces<FeedbackDto>();
+
+        review.MapPost("/feedback", async (Guid id, FeedbackAnfordernDto daten, HttpContext http, IHandler<FeedbackAnfordernBefehl, FeedbackAngefordertDto> h, CancellationToken ct) =>
+                (await h.Handle(new FeedbackAnfordernBefehl(Akteur(http), id, daten), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsErstellen))
+            .WithName("FeedbackAnfordern")
+            .WithSummary("Feedback anfordern oder an alle ohne Antwort erinnern, mit neuer Frist (LO-17).")
+            .Produces<FeedbackAngefordertDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        review.MapPost("/feedback/schliessen", async (Guid id, HttpContext http, IHandler<FeedbackSchliessenBefehl, FeedbackDto> h, CancellationToken ct) =>
+                (await h.Handle(new FeedbackSchliessenBefehl(Akteur(http), id), ct)).AlsAntwort())
+            .RequireAuthorization(Policies.Recht(Rechte.ReviewsErstellen))
+            .WithName("FeedbackSchliessen")
+            .WithSummary("Feedback abschliessen; erneut anfordern öffnet wieder (LO-17).")
+            .Produces<FeedbackDto>();
+
+        review.MapGet("/log", async (Guid id, IHandler<ReviewlogAbfrage, IReadOnlyList<EinsatzlogDto>> h, CancellationToken ct) =>
+                (await h.Handle(new ReviewlogAbfrage(id), ct)).AlsAntwort())
+            .RequireAuthorization(lesen)
+            .WithName("ReviewlogAbfragen")
+            .WithSummary("Einsatzlog für den AAR-Arbeitsplatz; anonym ab der Stufe «Anzeige» (LO-19).")
+            .Produces<IReadOnlyList<EinsatzlogDto>>();
+
+        meine.MapGet("/feedback", async (HttpContext http, IHandler<MeineFeedbacksAbfrage, MeineFeedbacksDto> h, CancellationToken ct) =>
+                (await h.Handle(new MeineFeedbacksAbfrage(Akteur(http)), ct)).AlsAntwort())
+            .WithName("MeineFeedbacksAbfragen")
+            .WithSummary("Offene Feedback-Anfragen an mich, auch ohne Einsicht in eigene Einsätze (LO-17).")
+            .Produces<MeineFeedbacksDto>();
+
+        meine.MapPut("/{id:guid}/feedback", async (Guid id, MeinFeedbackSpeichernDto daten, HttpContext http, IHandler<MeinFeedbackSpeichernBefehl, MeinFeedbackDto> h, CancellationToken ct) =>
+                (await h.Handle(new MeinFeedbackSpeichernBefehl(Akteur(http), id, daten), ct)).AlsAntwort())
+            .WithName("MeinFeedbackSpeichern")
+            .WithSummary("Eigene Antwort speichern, änderbar bis zur Frist (LO-17).")
+            .Produces<MeinFeedbackDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
         return app;
     }
 

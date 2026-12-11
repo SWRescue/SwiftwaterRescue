@@ -100,6 +100,24 @@ public interface IEinsatzSpeicher
 
     void Hinzufuegen(Reviewsicherung sicherung);
 
+    /// <summary>Anfrage nach Einsatzfeedback, verfolgt (LO-17).</summary>
+    Task<Feedbackanfrage?> FeedbackanfrageAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Nicht geschlossene Anfragen mit Frist nach <paramref name="jetzt"/>, ohne Nachverfolgung.</summary>
+    Task<IReadOnlyList<Feedbackanfrage>> OffeneFeedbackanfragenAsync(DateTimeOffset jetzt, CancellationToken ct);
+
+    /// <summary>Antworten eines Einsatzes in der Reihenfolge des Eingangs, verfolgt.</summary>
+    Task<IReadOnlyList<Feedbackantwort>> FeedbackantwortenAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Antworten einer Person zu den Einsätzen, verfolgt.</summary>
+    Task<IReadOnlyList<Feedbackantwort>> FeedbackantwortenVonAsync(Guid kontoId, IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct);
+
+    void Hinzufuegen(Feedbackanfrage anfrage);
+
+    void Hinzufuegen(Feedbackantwort antwort);
+
+    void Entfernen(Feedbackantwort antwort);
+
     void Hinzufuegen(Einsatz einsatz);
 
     void Hinzufuegen(Teilnahme teilnahme);

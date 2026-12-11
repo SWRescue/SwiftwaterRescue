@@ -15,13 +15,30 @@ public sealed record ReviewfeldDto(string? Id, string Art, string Bezeichnung, s
 /// <param name="Felder">Felder in ihrer Reihenfolge.</param>
 /// <param name="Abschnitte">Abschnitte aus dem Einsatz: inc, people, res, ext, log.</param>
 /// <param name="Downloads">Erlaubte Dokumente als <c>format:zustand</c> (docx/pdf × wip/rel/nr).</param>
+/// <param name="Feedback">Einsatzfeedback (LO-18); fehlt es beim Speichern, bleibt es unverändert.</param>
 public sealed record RevieweinrichtungDto(
     string Titel,
     string Organisation,
     string? Logo,
     IReadOnlyList<ReviewfeldDto> Felder,
     IReadOnlyList<string> Abschnitte,
-    IReadOnlyList<string> Downloads);
+    IReadOnlyList<string> Downloads,
+    FeedbackeinrichtungDto? Feedback = null);
+
+/// <summary>Einrichtung des Einsatzfeedbacks (LO-18).</summary>
+/// <param name="An">Feedback möglich.</param>
+/// <param name="Einleitung">Text über den Fragen.</param>
+/// <param name="Tage">Frist in Tagen (1 bis 90).</param>
+/// <param name="Anonym">Antworten in Review und Dokument ohne Namen.</param>
+/// <param name="Typen">Einsatztypen, bei denen das Einsatzende das Feedback automatisch anfordert.</param>
+/// <param name="Felder">Fragen (Kennung <c>q&lt;n&gt;</c>, leer für neue); Arten wie im Review ohne Bilder.</param>
+public sealed record FeedbackeinrichtungDto(
+    bool An,
+    string Einleitung,
+    int Tage,
+    bool Anonym,
+    IReadOnlyList<Guid> Typen,
+    IReadOnlyList<ReviewfeldDto> Felder);
 
 /// <summary>Bild eines Review ohne Inhalt.</summary>
 /// <param name="Id">Kennung; Marke im Text <c>[Bild &lt;Id&gt;]</c>.</param>
@@ -63,6 +80,7 @@ public sealed record RevieweintragDto(string Name, string? Beschreibung, DateTim
 /// <param name="Einsatzkraefte">Einsatzkräfte.</param>
 /// <param name="Rettlinge">Rettlinge.</param>
 /// <param name="Externe">Externe.</param>
+/// <param name="Feedback">Antworten des Einsatzfeedbacks; Fragen in <c>Einrichtung.Feedback</c>.</param>
 /// <param name="DarfBearbeiten">Recht «After Action Reviews erstellen» und nicht freigegeben.</param>
 /// <param name="DarfFreigeben">Recht «After Action Reviews freigeben».</param>
 public sealed record ReviewDto(
@@ -84,6 +102,7 @@ public sealed record ReviewDto(
     IReadOnlyList<ReviewpersonDto> Einsatzkraefte,
     IReadOnlyList<RevieweintragDto> Rettlinge,
     IReadOnlyList<RevieweintragDto> Externe,
+    IReadOnlyList<FeedbackantwortDto> Feedback,
     bool DarfBearbeiten,
     bool DarfFreigeben);
 

@@ -144,6 +144,27 @@ internal static partial class Reviewdokument
                     [.. r.Externe.Select(x => (IReadOnlyList<string>)[x.Name, x.Beschreibung ?? string.Empty])]));
         }
 
+        // LO-18: Antworten des Einsatzfeedbacks, je Antwort die beantworteten Fragen
+        if (Zeigt(Reviewabschnitte.Feedback) && e.Feedback is { } fb)
+        {
+            bloecke.Add(new Ueberschrift(T("review.feedback")));
+            if (r.Feedback.Count == 0)
+            {
+                bloecke.Add(new Absatz(T("review.keine")));
+            }
+
+            foreach (var a in r.Feedback)
+            {
+                bloecke.Add(new Ueberschrift(
+                    a.Name ?? T("review.rueckmeldung", new Dictionary<string, string> { ["n"] = a.Nummer.ToString(CultureInfo.InvariantCulture) }), 2));
+                var antworten = fb.Felder
+                    .Where(f => Reviewfeldarten.HatWert(f.Art) && a.Werte.ContainsKey(f.Id ?? string.Empty))
+                    .Select(f => (IReadOnlyList<string>)[f.Bezeichnung, Wert(f.Art, a.Werte[f.Id!], T)])
+                    .ToList();
+                bloecke.Add(antworten.Count == 0 ? new Absatz("–") : new Tabelle([T("review.frage"), T("review.antwort")], antworten));
+            }
+        }
+
         if (log is not null)
         {
             bloecke.Add(new Ueberschrift(T("review.log")));

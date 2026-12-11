@@ -731,6 +731,17 @@
       "nicht_freigegeben": "Das Review ist nicht freigegeben.",
       "format_ungueltig": "Unbekanntes Format.",
       "keine_sicherung": "Es gibt kein gesichertes PDF."
+    },
+    "feedback": {
+      "aus": "Das Einsatzfeedback ist ausgeschaltet.",
+      "niemand": "Es gibt niemanden, der gefragt werden kann.",
+      "nicht_offen": "Die Anfrage ist abgeschlossen oder abgelaufen.",
+      "keine_anfrage": "Für diesen Einsatz wurde kein Feedback angefordert.",
+      "frist_ungueltig": "Die Frist beträgt 1 bis 90 Tage.",
+      "mitteilung_ungueltig": "Die Mitteilung hat höchstens 500 Zeichen.",
+      "wert_ungueltig": "Eine Antwort passt nicht zur Frage.",
+      "leer": "Bitte beantworte mindestens eine Frage.",
+      "einleitung_ungueltig": "Die Einleitung hat höchstens 1000 Zeichen."
     }
   },
   "recht": {
@@ -2523,7 +2534,13 @@
     "aus": "Die Einsicht in beendete Einsätze ist in der Organisation ausgeschaltet.",
     "anonym": "Andere Personen und Rettlinge erscheinen anonym.",
     "log": "Log",
-    "keine": "Noch keine beendeten Einsätze."
+    "keine": "Noch keine beendeten Einsätze.",
+    "feedback": "Einsatzfeedback",
+    "feedback_anonym": "Deine Antworten erscheinen ohne Namen.",
+    "feedback_bis": "bis {{ datum }}",
+    "feedback_beantwortet": "beantwortet",
+    "feedback_senden": "Antwort senden",
+    "feedback_gesendet": "Danke für deine Rückmeldung."
   },
   "einsicht": {
     "titel": "Meine Einsätze einstellen",
@@ -2675,6 +2692,38 @@
     "status_text_rel": "Freigegeben am {{ datum }} von {{ person }}",
     "status_text_nr": "Als nicht relevant markiert",
     "ja": "Ja",
-    "nein": "Nein"
+    "nein": "Nein",
+    "abschnitt_fb": "Einsatzfeedback",
+    "feedback": "Einsatzfeedback",
+    "rueckmeldung": "Rückmeldung {{ n }}",
+    "frage": "Frage",
+    "antwort": "Antwort",
+    "reiter_feedback": "Feedback",
+    "reiter_log": "Einsatzlog",
+    "log_suche": "Log durchsuchen",
+    "feedback_aus": "Das Einsatzfeedback ist ausgeschaltet.",
+    "feedback_offen": "offen",
+    "feedback_geschlossen": "abgeschlossen",
+    "feedback_stand": "{{ beantwortet }} von {{ gefragt }} beantwortet, Frist {{ bis }}",
+    "feedback_von": "Angefordert am {{ datum }} von {{ person }}",
+    "feedback_automatisch": "Automatisch angefordert am {{ datum }}",
+    "feedback_erinnert": "erinnert am {{ datum }}",
+    "feedback_ausstehend": "Ausstehend",
+    "feedback_keine_anfrage": "Noch nicht angefordert. {{ personen }} Teilnehmende können gefragt werden.",
+    "feedback_tage": "Frist in Tagen",
+    "feedback_mitteilung": "Mitteilung an die Gefragten",
+    "feedback_anfordern": "Feedback anfordern",
+    "feedback_erinnern": "Erinnern",
+    "feedback_schliessen": "Abschliessen",
+    "feedback_angefordert": "Feedback angefordert, {{ anzahl }} Personen benachrichtigt.",
+    "feedback_abgeschlossen": "Feedback abgeschlossen.",
+    "feedback_uebersicht": "Übersicht",
+    "feedback_keine": "Noch keine Antworten.",
+    "feedback_einrichtung_hinweis": "Nach dem Einsatz beantworten die Teilnehmenden die Fragen unter «Meine Einsätze». Die Antworten erscheinen im Review und im Dokument.",
+    "feedback_an": "Einsatzfeedback möglich",
+    "feedback_anonym": "Antworten ohne Namen zeigen",
+    "feedback_einleitung": "Einleitung über den Fragen",
+    "feedback_typen": "Bei Einsatzende automatisch anfordern für",
+    "feedback_fragen": "Fragen"
   }
 }

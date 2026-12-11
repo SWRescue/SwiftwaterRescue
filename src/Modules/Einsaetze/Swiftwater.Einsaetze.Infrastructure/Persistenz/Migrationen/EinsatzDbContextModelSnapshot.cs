@@ -249,6 +249,85 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Externe", "einsatz");
                 });
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Feedbackanfrage", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Bis")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("Erinnert")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("Erstellt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ErstelltVon")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("GefragteJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("Geschlossen")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Mitteilung")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Feedbackanfragen", "einsatz");
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Feedbackantwort", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Erstellt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset>("Geaendert")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("KontoId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("WerteJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("EinsatzId", "KontoId");
+
+                    b.ToTable("Feedbackantworten", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Lesestand", b =>
                 {
                     b.Property<Guid>("Id")
@@ -505,6 +584,41 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("FeedbackAn")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(true);
+
+                    b.Property<bool>("FeedbackAnonym")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("FeedbackEinleitung")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)")
+                        .HasDefaultValue("");
+
+                    b.Property<string>("FeedbackFelderJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("[]");
+
+                    b.Property<int>("FeedbackSeq")
+                        .HasColumnType("int");
+
+                    b.Property<int>("FeedbackTage")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(7);
+
+                    b.Property<string>("FeedbackTypenJson")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("nvarchar(max)")
+                        .HasDefaultValue("[]");
+
                     b.Property<string>("FelderJson")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -685,6 +799,24 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                 });
 
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Externe", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Feedbackanfrage", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Feedbackantwort", b =>
                 {
                     b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
                         .WithMany()

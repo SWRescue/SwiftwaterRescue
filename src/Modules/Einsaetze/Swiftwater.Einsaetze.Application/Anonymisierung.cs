@@ -310,6 +310,13 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
                     l.Anonymisieren(l.KontoId, LogdatenAnonymisieren(l.Daten, k, freitexte: true));
                 }
 
+                // LO-20: Antworten des Einsatzfeedbacks entfallen, die Anfrage ist geschlossen
+                foreach (var a in await dienst.Speicher.FeedbackantwortenAsync(e.Id, ct))
+                {
+                    dienst.Speicher.Entfernen(a);
+                }
+
+                (await dienst.Speicher.FeedbackanfrageAsync(e.Id, ct))?.FreitexteEntfernen(dienst.Jetzt);
                 break;
 
             case Anonymisierungsstufen.Teilnahmen:
@@ -320,6 +327,14 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
                 }
 
                 e.KontenErsetzen(k.PseudonymVon);
+
+                // LO-20: Feedback ohne Bezug zu Konten
+                foreach (var a in await dienst.Speicher.FeedbackantwortenAsync(e.Id, ct))
+                {
+                    a.VomKontoLoesen();
+                }
+
+                (await dienst.Speicher.FeedbackanfrageAsync(e.Id, ct))?.VomKontoLoesen();
                 break;
 
             case Anonymisierungsstufen.Aufzeichnung:

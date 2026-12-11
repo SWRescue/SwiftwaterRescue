@@ -465,6 +465,8 @@ public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeB
             await dienst.Meldungen.SendenAsync(ruecknahme, new MeldungDto("ruecknahme", string.Empty, k.Einsatz.Id, "Leise", k.Einsatz.Typname, k.Einsatz.Meldung, k.Einsatz.Typfarbe, null), push: true, ct);
         }
 
+        // LO-18: Einsatzfeedback automatisch anfordern, wenn für den Typ eingestellt
+        await Feedbackhilfe.AutomatischAsync(dienst, k.Einsatz, ct);
         await dienst.Meldungen.GeaendertAsync(k.Einsatz.Id, ct);
         return Erledigt.Wert;
     }
