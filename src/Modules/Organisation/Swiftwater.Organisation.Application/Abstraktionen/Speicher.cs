@@ -49,6 +49,8 @@ public interface IOrganisationSpeicher
     /// <summary>Ob eine Sicherung des Einsatzes besteht (LO-23).</summary>
     Task<bool> EinsatzsicherungVorhandenAsync(Guid einsatzId, CancellationToken ct);
 
+    Task<Einsatzsicherung?> EinsatzsicherungAsync(Guid einsatzId, CancellationToken ct);
+
     void Hinzufuegen(Einsatzsicherung sicherung);
 
     Task SpeichernAsync(CancellationToken ct);

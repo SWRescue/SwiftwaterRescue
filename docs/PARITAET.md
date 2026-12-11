@@ -220,7 +220,7 @@ Regeln:
 | LO-19 | Auswertung | 9 | umgesetzt | AAR-Arbeitsplatz: Erfassen und Bearbeiten des Reviews auf einer Vollbildseite mit dem Formular und daneben … | 9g: Formular mit Seitenfenster Feedback und Einsatzlog mit Suche, Einsatzdaten und Replay-Link |
 | LO-20 | Auswertung | 9 | umgesetzt | Anonymisierung des Einsatzfeedbacks: «Freitexte entfernen» löscht die Antworten, «Teilnahmen lösen» löst … | 9g |
 | LO-21 | Auswertung | 9 | offen | Lagebild (PDF): Die Einsatzleitung erstellt im Register «Leitung» jederzeit einen festen Stand für die … |  |
-| LO-22 | Auswertung | 9 | offen | Einsatzarchiv (#250): Wer das Recht «Einsatzarchiv exportieren» hat, exportiert einen beendeten Einsatz in … |  |
+| LO-22 | Auswertung | 9 | umgesetzt | Einsatzarchiv (#250): Wer das Recht «Einsatzarchiv exportieren» hat, exportiert einen beendeten Einsatz in … | 9h: Statistik → «Einsatzarchiv»; ADR 0035. Log, Nachrichten und Review auch bei Quelle «Sicherung» aus dem aktuellen Stand. |
 | LO-23 | Auswertung | 9 | umgesetzt | Sicherung vor dem Anonymisieren (#250): Vor der ersten endgültigen Stufe der Anonymisierung (alle ausser … | 9e |
 | AR-01 | Auswertung | 9 | umgesetzt | Aufzeichnung beim Start wählbar, Vorauswahl je Einsatztyp im Dialog des Einsatztyps (Standard: nur Übungen) | Feld `Aufzeichnen` beim Start (Vorauswahl `Einsatztyp.Aufzeichnung`), auch bei Systemstart und Planungsstart |
 | AR-02 | Auswertung | 9 | umgesetzt | Die Einsatzleitung startet, pausiert, setzt fort und beendet die Aufzeichnung jederzeit; der Zustand ist … | `POST /einsaetze/{id}/aufzeichnung` (start, pause, fortsetzen, stopp) nur für die Einsatzleitung; Zustand im Einsatz, Hinweis in Lagekarte und Einsatzkarte, Zeiträume als `Aufzeichnungsabschnitte`, Einsatzlog |
@@ -446,7 +446,7 @@ Regeln:
 | WZT-05 | Sicherheit | 6 | offen | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … | teilweise: Fenster «Wasserzeit und Totmann»; Chip an der Person mit der Personeninfo |
 | WZT-06 | Sicherheit | 6 | umgesetzt | Bei der Vorwarnung und beim Erreichen des Richtwerts erhalten die Person und die Einsatzleitung eine … |  |
 | WZT-07 | Sicherheit | 6 | umgesetzt | Optional erkennt die App den Aufenthalt im Wasser selbst über den Standort nahe der Gewässerachse (ohne … |  |
-| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | Statistik mit Etappe 9 Teilweise in 9f: AAR ohne Abschnitt Wasserzeiten (folgt mit dem Einsatzarchiv, 9h). |
+| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | Statistik mit Etappe 9 Teilweise in 9f: AAR ohne Abschnitt Wasserzeiten (folgt in 9i); im Einsatzarchiv (9h) als Tabelle. |
 | WZT-09 | Sicherheit | 6 | umgesetzt | Austritt, Entfernen aus dem Einsatz und Einsatzende beenden eine laufende Wasserzeit. Im Demo-Modus ist … |  |
 | WZT-10 | Sicherheit | 6 | umgesetzt | Die Einsatzleitung setzt den Kälteschutz der übrigen Einsatzkräfte, auch bevor sie ins Wasser gehen; das … |  |
 | WZT-11 | Sicherheit | 6 | umgesetzt | Die Wassertemperatur sucht die nächste Station um die PLS und um die Standorte der Einsatzkräfte; solange … |  |
@@ -459,7 +459,7 @@ Regeln:
 | CL-07 | Vorbereitung | 8 | offen | Periodische Kontrollen sind ab dem letzten Erledigen alle n Tage fällig, erscheinen den zuständigen … | folgt mit den Fahrzeugen (Etappe 6 offen) |
 | CL-08 | Vorbereitung | 8 | offen | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … | folgt mit den Fahrzeugen |
 | CL-09 | Vorbereitung | 8 | offen | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … | folgt mit den Fahrzeugen |
-| CL-10 | Vorbereitung | 8 | offen | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … | teilweise: Mängel, Abschliessen und Wieder öffnen im Einsatzlog; AAR, Datenschutzauszug und Anonymisierung mit Etappe 9 Teilweise in 9f: AAR ohne Abschnitt «Checklisten und Mängel» (folgt mit dem Einsatzarchiv, 9h). |
+| CL-10 | Vorbereitung | 8 | offen | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … | teilweise: Mängel, Abschliessen und Wieder öffnen im Einsatzlog; AAR, Datenschutzauszug und Anonymisierung mit Etappe 9 Teilweise in 9f: AAR ohne Abschnitt «Checklisten und Mängel» (folgt in 9i); im Einsatzarchiv (9h) als Tabellen. |
 | CL-11 | Vorbereitung | 8 | offen | Funktion «Checklisten» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App (Listen ohne Einsatz über … | teilweise: Funktion `check` je Einsatztyp, Web und PWA; native App und Demo folgen |
 | UW-01 | Umwelt | 6 | offen | Die App zeigt die amtlichen Unwetterwarnungen von MeteoSchweiz (Quelle MeteoAlarm, Quellenangabe … |  |
 | UW-02 | Umwelt | 6 | offen | Gefahrenstufen 2 bis 5 (mässige bis sehr grosse Gefahr); Stufe 1 entfällt. Die Verwaltung wählt die … |  |

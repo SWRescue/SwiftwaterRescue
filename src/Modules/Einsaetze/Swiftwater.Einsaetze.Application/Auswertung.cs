@@ -295,6 +295,12 @@ public sealed class Pseudonyme
         return p;
     }
 
+    /// <summary>Bisher vergebene Bezeichnungen je Konto (Einsatzarchiv, LO-22).</summary>
+    public IReadOnlyDictionary<Guid, string> Personen => _personen;
+
+    /// <summary>Ersetzungen in Texten, längere Namen zuerst (Einsatzarchiv, LO-22).</summary>
+    public IReadOnlyList<KeyValuePair<string, string>> Ersetzungen => [.. _ersetzen.Select(x => KeyValuePair.Create(x.Name, x.Ersatz))];
+
     /// <summary>Kennung für die Anzeige: die eigene bleibt, andere werden leer.</summary>
     public Guid Konto(Guid id) => id == _ich ? id : Guid.Empty;
 

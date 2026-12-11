@@ -58,6 +58,9 @@ internal sealed class OrganisationSpeicher(OrganisationDbContext db) : IOrganisa
     public Task<bool> EinsatzsicherungVorhandenAsync(Guid einsatzId, CancellationToken ct) =>
         db.Einsatzsicherungen.AnyAsync(s => s.EinsatzId == einsatzId, ct);
 
+    public Task<Einsatzsicherung?> EinsatzsicherungAsync(Guid einsatzId, CancellationToken ct) =>
+        db.Einsatzsicherungen.AsNoTracking().FirstOrDefaultAsync(s => s.EinsatzId == einsatzId, ct);
+
     public void Hinzufuegen(Einsatzsicherung sicherung) => db.Einsatzsicherungen.Add(sicherung);
 
     public async Task DatenschutzauszugHinzufuegenAsync(Datenschutzauszug eintrag, CancellationToken ct)

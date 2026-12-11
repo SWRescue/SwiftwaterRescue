@@ -742,6 +742,11 @@
       "wert_ungueltig": "Eine Antwort passt nicht zur Frage.",
       "leer": "Bitte beantworte mindestens eine Frage.",
       "einleitung_ungueltig": "Die Einleitung hat höchstens 1000 Zeichen."
+    },
+    "archiv": {
+      "nicht_beendet": "Das Archiv ist erst nach dem Einsatz möglich.",
+      "quelle_ungueltig": "Unbekannte Quelle.",
+      "keine_sicherung": "Zu diesem Einsatz gibt es keine Sicherung vor dem Anonymisieren."
     }
   },
   "recht": {
@@ -2725,5 +2730,23 @@
     "feedback_einleitung": "Einleitung über den Fragen",
     "feedback_typen": "Bei Einsatzende automatisch anfordern für",
     "feedback_fragen": "Fragen"
+  },
+  "archiv": {
+    "titel": "Einsatzarchiv",
+    "hinweis": "ZIP zum Aufbewahren, lesbar ohne die App: Daten je Tabelle (JSON, CSV), Einsatzlog und Nachrichten (PDF, CSV), After Action Review (PDF), Standortverläufe (GeoJSON, GPX), Dateien und Prüfsummen.",
+    "quelle": "Quelle",
+    "aktuell": "Aktueller Stand",
+    "sicherung": "Sicherung vor dem Anonymisieren vom {{ datum }}",
+    "keine_sicherung": "Keine Sicherung vor dem Anonymisieren",
+    "anonym": "Anonym (Bezeichnungen statt Namen, ohne Beschreibungen, Feedback-Antworten und Dateien)",
+    "immer_anonym": "Der Einsatz ist anonymisiert; der aktuelle Stand ist nur anonym erhältlich.",
+    "herunterladen": "Archiv herunterladen",
+    "schliessen": "Schliessen",
+    "erstellt": "Das Einsatzarchiv wurde erstellt.",
+    "log": "Einsatzlog",
+    "nachrichten": "Nachrichten",
+    "von": "Von",
+    "empfaenger": "Empfänger",
+    "text": "Text"
   }
 }

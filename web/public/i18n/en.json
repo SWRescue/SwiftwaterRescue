@@ -742,6 +742,11 @@
       "wert_ungueltig": "An answer does not match the question.",
       "leer": "Please answer at least one question.",
       "einleitung_ungueltig": "The introduction has at most 1000 characters."
+    },
+    "archiv": {
+      "nicht_beendet": "The archive is only possible after the incident.",
+      "quelle_ungueltig": "Unknown source.",
+      "keine_sicherung": "There is no backup before anonymisation for this incident."
     }
   },
   "recht": {
@@ -2725,5 +2730,23 @@
     "feedback_einleitung": "Introduction above the questions",
     "feedback_typen": "Request automatically at the end of",
     "feedback_fragen": "Questions"
+  },
+  "archiv": {
+    "titel": "Incident archive",
+    "hinweis": "ZIP for safekeeping, readable without the app: data per table (JSON, CSV), incident log and messages (PDF, CSV), after action review (PDF), location tracks (GeoJSON, GPX), files and checksums.",
+    "quelle": "Source",
+    "aktuell": "Current state",
+    "sicherung": "Backup before anonymisation from {{ datum }}",
+    "keine_sicherung": "No backup before anonymisation",
+    "anonym": "Anonymous (labels instead of names, without descriptions, feedback answers and files)",
+    "immer_anonym": "The incident is anonymised; the current state is only available anonymously.",
+    "herunterladen": "Download archive",
+    "schliessen": "Close",
+    "erstellt": "The incident archive was created.",
+    "log": "Incident log",
+    "nachrichten": "Messages",
+    "von": "From",
+    "empfaenger": "Recipients",
+    "text": "Text"
   }
 }

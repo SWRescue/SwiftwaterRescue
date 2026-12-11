@@ -24,6 +24,9 @@ public static class OrganisationApplication
         services.AddScoped<IHandler<RechtlicheSeiteAbfrage, RechtlicheSeiteDto>>(sp => sp.GetRequiredService<RechtlichesHandler>());
         services.AddScoped<DatenschutzHandler>();
         services.AddScoped<IEinsatzsicherung, Einsatzsicherer>();
+        services.AddScoped<EinsatzarchivHandler>();
+        services.AddScoped<IHandler<EinsatzarchivBefehl, Exportdownload>>(sp => sp.GetRequiredService<EinsatzarchivHandler>());
+        services.AddScoped<IHandler<EinsatzarchivInfoAbfrage, EinsatzarchivInfoDto>>(sp => sp.GetRequiredService<EinsatzarchivHandler>());
         services.AddScoped<IHandler<DatenschutzauszugBefehl, Exportdownload>>(sp => sp.GetRequiredService<DatenschutzHandler>());
         services.AddScoped<IHandler<DatenexportBefehl, Exportdownload>>(sp => sp.GetRequiredService<DatenschutzHandler>());
         services.AddScoped<IHandler<DatenschutzverlaufAbfrage, IReadOnlyList<DatenschutzauszugDto>>>(sp => sp.GetRequiredService<DatenschutzHandler>());

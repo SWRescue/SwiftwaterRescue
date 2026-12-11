@@ -200,9 +200,9 @@ internal static class EinsaetzeEndpunkte
 
         statistik.MapGet("/einsaetze", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, IHandler<EinsatzstatistikAbfrage, EinsatzstatistikDto> h, CancellationToken ct) =>
                 (await h.Handle(new EinsatzstatistikAbfrage(new StatistikFilter(von, bis, typ, art, null)), ct)).AlsAntwort())
-            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten, Rechte.ReviewsErstellen, Rechte.ReviewsFreigeben))
+            .RequireAuthorization(Policies.Recht(Rechte.AlleEinsaetzeAuswerten, Rechte.ReviewsErstellen, Rechte.ReviewsFreigeben, Rechte.ArchivExportieren))
             .WithName("EinsatzstatistikAbfragen")
-            .WithSummary("Beendete Einsätze und Kennzahlen je Einsatztyp mit dem Zustand des After Action Review, gefiltert nach Alarmzeit, Typ und Art (LO-02); auch mit den Rechten des Review.")
+            .WithSummary("Beendete Einsätze und Kennzahlen je Einsatztyp mit dem Zustand des After Action Review, gefiltert nach Alarmzeit, Typ und Art (LO-02); auch mit den Rechten des Review und des Einsatzarchivs (LO-22).")
             .Produces<EinsatzstatistikDto>();
 
         statistik.MapGet("/personen", async ([FromQuery] DateTimeOffset? von, [FromQuery] DateTimeOffset? bis, [FromQuery] Guid[]? typ, [FromQuery] string? art, [FromQuery] Guid? einsatz, IHandler<PersonenstatistikAbfrage, PersonenstatistikDto> h, CancellationToken ct) =>
