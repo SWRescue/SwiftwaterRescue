@@ -742,6 +742,11 @@
       "wert_ungueltig": "Una risposta non corrisponde alla domanda.",
       "leer": "Rispondi ad almeno una domanda.",
       "einleitung_ungueltig": "L’introduzione ha al massimo 1000 caratteri."
+    },
+    "archiv": {
+      "nicht_beendet": "L’archivio è possibile solo dopo l’intervento.",
+      "quelle_ungueltig": "Fonte sconosciuta.",
+      "keine_sicherung": "Per questo intervento non esiste un backup prima dell’anonimizzazione."
     }
   },
   "recht": {
@@ -2725,5 +2730,23 @@
     "feedback_einleitung": "Introduzione sopra le domande",
     "feedback_typen": "Richiedi automaticamente alla fine di",
     "feedback_fragen": "Domande"
+  },
+  "archiv": {
+    "titel": "Archivio dell’intervento",
+    "hinweis": "ZIP da conservare, leggibile senza l’app: dati per tabella (JSON, CSV), registro dell’intervento e messaggi (PDF, CSV), after action review (PDF), tracce di posizione (GeoJSON, GPX), file e checksum.",
+    "quelle": "Fonte",
+    "aktuell": "Stato attuale",
+    "sicherung": "Backup prima dell’anonimizzazione del {{ datum }}",
+    "keine_sicherung": "Nessun backup prima dell’anonimizzazione",
+    "anonym": "Anonimo (denominazioni invece dei nomi, senza descrizioni, risposte di feedback e file)",
+    "immer_anonym": "L’intervento è anonimizzato; lo stato attuale è disponibile solo in forma anonima.",
+    "herunterladen": "Scarica archivio",
+    "schliessen": "Chiudi",
+    "erstellt": "L’archivio dell’intervento è stato creato.",
+    "log": "Registro dell’intervento",
+    "nachrichten": "Messaggi",
+    "von": "Da",
+    "empfaenger": "Destinatari",
+    "text": "Testo"
   }
 }

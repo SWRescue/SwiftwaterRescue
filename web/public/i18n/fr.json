@@ -742,6 +742,11 @@
       "wert_ungueltig": "Une réponse ne correspond pas à la question.",
       "leer": "Réponds au moins à une question.",
       "einleitung_ungueltig": "L’introduction comporte au maximum 1000 caractères."
+    },
+    "archiv": {
+      "nicht_beendet": "L’archive n’est possible qu’après l’intervention.",
+      "quelle_ungueltig": "Source inconnue.",
+      "keine_sicherung": "Il n’existe aucune sauvegarde avant l’anonymisation pour cette intervention."
     }
   },
   "recht": {
@@ -2725,5 +2730,23 @@
     "feedback_einleitung": "Introduction au-dessus des questions",
     "feedback_typen": "Demander automatiquement à la fin de",
     "feedback_fragen": "Questions"
+  },
+  "archiv": {
+    "titel": "Archive d’intervention",
+    "hinweis": "ZIP à conserver, lisible sans l’application : données par table (JSON, CSV), journal d’intervention et messages (PDF, CSV), after action review (PDF), traces de position (GeoJSON, GPX), fichiers et sommes de contrôle.",
+    "quelle": "Source",
+    "aktuell": "État actuel",
+    "sicherung": "Sauvegarde avant l’anonymisation du {{ datum }}",
+    "keine_sicherung": "Aucune sauvegarde avant l’anonymisation",
+    "anonym": "Anonyme (désignations au lieu des noms, sans descriptions, réponses de retour ni fichiers)",
+    "immer_anonym": "L’intervention est anonymisée ; l’état actuel n’est disponible que de manière anonyme.",
+    "herunterladen": "Télécharger l’archive",
+    "schliessen": "Fermer",
+    "erstellt": "L’archive d’intervention a été créée.",
+    "log": "Journal d’intervention",
+    "nachrichten": "Messages",
+    "von": "De",
+    "empfaenger": "Destinataires",
+    "text": "Texte"
   }
 }

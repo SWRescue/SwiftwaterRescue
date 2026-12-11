@@ -230,9 +230,11 @@ export class Organisation {
   protected readonly aufzeichnungen = this.kontext.darf('stats');
   private readonly reviewsErstellen = this.kontext.darf('aar');
   private readonly reviewsFreigeben = this.kontext.darf('aar_rel');
-  /** Statistik oder After Action Reviews (LO-02, LO-13). */
+  private readonly archiv = this.kontext.darf('archive');
+  /** Statistik, After Action Reviews oder Einsatzarchiv (LO-02, LO-13, LO-22). */
   protected readonly statistik = computed(
-    () => this.aufzeichnungen() || this.reviewsErstellen() || this.reviewsFreigeben(),
+    () =>
+      this.aufzeichnungen() || this.reviewsErstellen() || this.reviewsFreigeben() || this.archiv(),
   );
   protected readonly reviewEinrichtung = this.kontext.darf('aar_cfg');
   protected readonly einsicht = this.kontext.darf('cfg_my');

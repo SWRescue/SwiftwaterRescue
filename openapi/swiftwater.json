@@ -5071,6 +5071,187 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/einsaetze/{einsatzId}/archiv": {
+      "get": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Ob der Einsatz anonymisiert ist und ob eine Sicherung vor dem Anonymisieren besteht (LO-22).",
+        "operationId": "EinsatzarchivInfoAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzarchivInfoDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Verwaltung"
+        ],
+        "summary": "Einsatzarchiv eines beendeten Einsatzes als ZIP: Daten aller Module (JSON, CSV), Einsatzlog, Nachrichten und After Action Review (PDF, CSV), Standorte (GeoJSON, GPX), Dateien, Prüfsummen; quelle = aktuell | sicherung, optional anonym (LO-22).",
+        "operationId": "EinsatzarchivErstellen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatzId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "quelle",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "anonym",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "sprache",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsatzkonfiguration": {
       "get": {
         "tags": [
@@ -8677,7 +8858,7 @@
         "tags": [
           "Einsatz"
         ],
-        "summary": "Beendete Einsätze und Kennzahlen je Einsatztyp mit dem Zustand des After Action Review, gefiltert nach Alarmzeit, Typ und Art (LO-02); auch mit den Rechten des Review.",
+        "summary": "Beendete Einsätze und Kennzahlen je Einsatztyp mit dem Zustand des After Action Review, gefiltert nach Alarmzeit, Typ und Art (LO-02); auch mit den Rechten des Review und des Einsatzarchivs (LO-22).",
         "operationId": "EinsatzstatistikAbfragen",
         "parameters": [
           {
@@ -31388,6 +31569,28 @@
           }
         },
         "description": "Einrückoption anlegen oder ändern."
+      },
+      "EinsatzarchivInfoDto": {
+        "required": [
+          "anonymisiert",
+          "sicherung"
+        ],
+        "type": "object",
+        "properties": {
+          "anonymisiert": {
+            "type": "boolean",
+            "description": "Der aktuelle Stand ist anonymisiert und wird nur anonym exportiert."
+          },
+          "sicherung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt der Sicherung vor dem Anonymisieren, sonst leer.",
+            "format": "date-time"
+          }
+        },
+        "description": "Angaben für die Auswahl vor dem Export des Einsatzarchivs (LO-22)."
       },
       "EinsatzChecklistenDto": {
         "required": [

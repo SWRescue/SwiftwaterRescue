@@ -21,6 +21,7 @@ import { Meldung } from '../../shared/meldung/meldung';
 import { speichern } from '../dokumente/dateien';
 import { farbeOk } from '../lage/grundkarte';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
+import { Einsatzarchiv } from './einsatzarchiv';
 import { Monatsbalken, StatistikFilterFelder } from './statistik-filter';
 import { Art, Zeitraum, dauer, grenzen, km, minuten, personenCsv } from './statistik-werte';
 
@@ -29,7 +30,8 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
 
 /**
  * Einsatzstatistik (LO-02) und Statistik pro Person mit CSV (LO-05); Recht «Alle Einsätze auswerten». Mit den
- * Rechten des After Action Review nur die Einsatzliste mit dem Zustand des Review (LO-13).
+ * Rechten des After Action Review nur die Einsatzliste mit dem Zustand des Review (LO-13); mit dem Recht
+ * «Einsatzarchiv exportieren» je Einsatz das Archiv (LO-22).
  */
 @Component({
   selector: 'sw-statistik',
@@ -42,6 +44,7 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
     Meldung,
     StatistikFilterFelder,
     Monatsbalken,
+    Einsatzarchiv,
   ],
   template: `
     <section *transloco="let t">
@@ -154,6 +157,15 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
                             t('aufzeichnung.replay')
                           }}</a>
                         }
+                        @if (archiv()) {
+                          <button
+                            type="button"
+                            (click)="archivFuer.set(e.id)"
+                            data-test="einsatz-archiv"
+                          >
+                            {{ t('archiv.titel') }}
+                          </button>
+                        }
                       </td>
                     </tr>
                   }
@@ -161,6 +173,11 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
               </table>
             </div>
           </sw-karte>
+          @if (archivFuer(); as id) {
+            <sw-karte>
+              <sw-einsatzarchiv [einsatzId]="id" (geschlossen)="archivFuer.set('')" />
+            </sw-karte>
+          }
         }
       } @else {
         @if (einsatz(); as id) {
@@ -279,6 +296,9 @@ export class Statistik {
   protected readonly reviews = computed(
     () => this.alles() || this.reviewsErstellen() || this.reviewsFreigeben(),
   );
+  /** Recht «Einsatzarchiv exportieren» (LO-22). */
+  protected readonly archiv = this.kontext.darf('archive');
+  protected readonly archivFuer = signal('');
   protected readonly reiter = signal<'einsaetze' | 'personen'>('einsaetze');
   protected readonly zeitraum = signal<Zeitraum>({ art: 'gesamt' });
   protected readonly art = signal<Art>('alle');

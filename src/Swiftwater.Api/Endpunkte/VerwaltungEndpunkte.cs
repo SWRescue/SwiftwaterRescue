@@ -352,6 +352,23 @@ internal static class VerwaltungEndpunkte
             .WithSummary("Verlauf der Datenschutzauszüge und Datenexporte, höchstens 200 Einträge (RC-09).")
             .Produces<IReadOnlyList<DatenschutzauszugDto>>()
             .RequireAuthorization(Policies.Recht(Rechte.DatenschutzauszugErstellen, Rechte.DatenexportErstellen));
+
+        gruppe.MapGet("/verwaltung/einsaetze/{einsatzId:guid}/archiv", async (Guid einsatzId, IHandler<EinsatzarchivInfoAbfrage, EinsatzarchivInfoDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new EinsatzarchivInfoAbfrage(einsatzId), ct)).AlsAntwort())
+            .WithName("EinsatzarchivInfoAbfragen")
+            .WithSummary("Ob der Einsatz anonymisiert ist und ob eine Sicherung vor dem Anonymisieren besteht (LO-22).")
+            .Produces<EinsatzarchivInfoDto>()
+            .RequireAuthorization(Policies.Recht(Rechte.ArchivExportieren));
+
+        gruppe.MapPost("/verwaltung/einsaetze/{einsatzId:guid}/archiv", async (Guid einsatzId, string quelle, bool? anonym, string? sprache, HttpContext http, IHandler<EinsatzarchivBefehl, Exportdownload> handler, CancellationToken ct) =>
+                Download(await handler.Handle(new EinsatzarchivBefehl(http.User.KontoId().Wert, einsatzId, quelle, anonym ?? false, sprache), ct)))
+            .WithName("EinsatzarchivErstellen")
+            .WithSummary("Einsatzarchiv eines beendeten Einsatzes als ZIP: Daten aller Module (JSON, CSV), Einsatzlog, Nachrichten und After Action Review (PDF, CSV), Standorte (GeoJSON, GPX), Dateien, Prüfsummen; quelle = aktuell | sicherung, optional anonym (LO-22).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/zip")
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict)
+            .RequireAuthorization(Policies.Recht(Rechte.ArchivExportieren));
     }
 
     private static IResult Download(Result<Exportdownload> r) =>

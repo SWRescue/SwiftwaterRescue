@@ -32,6 +32,7 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<EinsichtSpeichernBefehl, EinsichtDto>, EinsichtSpeichernHandler>();
         services.AddScoped<Anonymisierer>();
         services.AddScoped<Reviewsiegel>();
+        services.AddScoped<Swiftwater.Organisation.Contracts.IEinsatzarchivquelle, Einsatzarchivquelle>();
         services.AddScoped<IHandler<RevieweinrichtungAbfrage, RevieweinrichtungDto>, RevieweinrichtungAbfrageHandler>();
         services.AddScoped<IHandler<RevieweinrichtungSpeichernBefehl, RevieweinrichtungDto>, RevieweinrichtungSpeichernHandler>();
         services.AddScoped<IHandler<ReviewAbfrage, ReviewDto>, ReviewAbfrageHandler>();
