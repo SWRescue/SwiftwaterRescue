@@ -63,6 +63,8 @@ Paket aus dem CI (Artefakt «iis-paket») oder lokal mit `deploy/iis/paket.ps1`;
 Für Tests auf dem eigenen Rechner liefert `deploy/iis/dev/deploy-dev.ps1` gepushte Stände in den lokalen IIS aus, je Stand eine Site mit eigenem App-Pool unter `C:\inetpub\swiftwaterdotnet\<stand>` und mit der Umgebung «Dev». Einmalig vorher als Administrator `deploy/iis/dev/einrichten.ps1` ausführen: Es aktiviert die Windows-Features und prüft das .NET 10 Hosting Bundle.
 - `deploy-dev.ps1 -Testbase`: origin/main auf `http://localhost:8090`
 - `deploy-dev.ps1 -Pr <n>`: PR n auf `http://localhost:<9000+n>`; mehrere PRs als `-Pr 11,13`. Belegt ein anderes Programm den Port, bricht das Skript mit dessen Namen ab (dann `-PrBasisPort` anders wählen)
+- `-PaketwarnungenErlauben`: bekannte Sicherheitslücken in Paketen (NU1901 bis NU1904) nur als Warnung, damit PRs, die eine Korrektur auf main noch nicht übernommen haben, lokal trotzdem bauen. Nur für DEV, nie für Auslieferungen
+- Scheitert ein Stand, liefert das Skript die übrigen trotzdem aus und nennt am Ende die gescheiterten
 - `deploy-dev.ps1 -All`: testbase und alle offenen PRs; `-Entfernen` hält den App-Pool an und löscht Site, App-Pool, Ordner, Datenbank und SQL-Anmeldung eines Stands
 - Datenbank: je Stand `SwiftwaterDev_<stand>` auf dem lokalen SQL Server (`-SqlServer`, Standard `localhost`, für Express `localhost\SQLEXPRESS`), Anmeldung mit dem Konto des App-Pools. Das Skript gibt diesem mit `sqlcmd` die Serverrolle `dbcreator`; die Anwendung legt die Datenbank beim ersten Start an. Start-Mandant `dev`.
 - Ein PR ohne eigene Datenbank startet mit einer Kopie der testbase-Datenbank (Sicherung und Wiederherstellung auf demselben Server); bestehende PR-Datenbanken bleiben unberührt.
