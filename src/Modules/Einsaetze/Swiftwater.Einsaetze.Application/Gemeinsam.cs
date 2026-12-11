@@ -9,7 +9,7 @@ using Swiftwater.SharedKernel;
 namespace Swiftwater.Einsaetze.Application;
 
 /// <summary>Inhalte der Anfragen zwischen den Servern eines gemeinsamen Einsatzes (ADR 0040).</summary>
-internal static class Verbundformat
+internal static partial class Verbundformat
 {
     public const string Optionen = "einsatz/optionen";
     public const string Start = "einsatz/start";
@@ -162,6 +162,19 @@ public sealed class Verbunddienst(EinsatzDienst dienst, IPartnerverzeichnis? par
             ["partner"] = string.Join(", ", auswahl.Select(a => namen.GetValueOrDefault(a.PartnerId, "?"))),
         });
         await dienst.Speicher.SpeichernAsync(ct);
+
+        // Bisherige Rettlinge auch bei neu verknüpften Partnern (PO-08); der Empfänger gleicht nur Unterschiede ab
+        var rettlinge = (await dienst.Speicher.RettlingeAsync(einsatz.Id, ct)).Where(r => !r.Entfernt).ToList();
+        if (rettlinge.Count > 0)
+        {
+            foreach (var r in rettlinge)
+            {
+                await WeitergebenAsync(verbund, Verbundformat.Rettling, RettlingDaten(verbund, r, eigener, null), null, ct);
+            }
+
+            await dienst.Speicher.SpeichernAsync(ct);
+        }
+
         return Result.Erfolg();
     }
 
@@ -244,6 +257,29 @@ public sealed class Verbunddienst(EinsatzDienst dienst, IPartnerverzeichnis? par
         return new GemeinsamDto(verbund.Gastgeber, organisationen, nachrichten,
             kanal && k.DarfNachrichtenSenden && k.Einsatz.Laeuft && verbund.Beendet is null, verbund.Beendet);
     }
+
+    /// <summary>Rettling mit den Partnern teilen (PO-08): ganzer Stand an die übrigen Organisationen.</summary>
+    public async Task RettlingTeilenAsync(Guid akteur, Guid einsatzId, Guid rettlingId, CancellationToken ct)
+    {
+        if (partner is null || await dienst.Speicher.VerbundAsync(einsatzId, ct) is not { Beendet: null } verbund)
+        {
+            return;
+        }
+
+        if ((await dienst.Speicher.RettlingeAsync(einsatzId, ct)).FirstOrDefault(r => r.Id == rettlingId) is not { } r)
+        {
+            return;
+        }
+
+        r.Teilen();
+        await dienst.Speicher.SpeichernAsync(ct);
+        var person = akteur == Guid.Empty ? null : (await dienst.MitgliederAsync(ct)).FirstOrDefault(m => m.KontoId == akteur)?.Name;
+        await WeitergebenAsync(verbund, Verbundformat.Rettling, RettlingDaten(verbund, r, await partner.EigenerNameAsync(ct), person), null, ct);
+    }
+
+    private static JsonNode? RettlingDaten(Verbund verbund, Rettling r, string organisation, string? person) =>
+        Verbundformat.Node(new Verbundformat.RettlingDaten(verbund.Schluessel, r.Teilen(), r.Name, r.Beschreibung, r.Breite, r.Laenge,
+            r.Gerettet is not null, r.Entfernt, organisation, person));
 
     internal void Speichern(Verbundnachricht n)
     {

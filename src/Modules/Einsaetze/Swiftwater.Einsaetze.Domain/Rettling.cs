@@ -41,6 +41,9 @@ public sealed class Rettling : Entity<Guid>, IMandantGebunden
 
     public bool Entfernt { get; private set; }
 
+    /// <summary>Gemeinsame Kennung in einem Einsatz mit Partnerorganisationen (PO-08); leer, solange nicht geteilt.</summary>
+    public Guid? VerbundKennung { get; private set; }
+
     /// <summary>Vermisst, StandortBekannt oder Gerettet (RE-03).</summary>
     public string Stand => Gerettet is not null ? "Gerettet" : Breite is not null ? "StandortBekannt" : "Vermisst";
 
@@ -79,6 +82,9 @@ public sealed class Rettling : Entity<Guid>, IMandantGebunden
     public void GerettetSetzen(bool gerettet, DateTimeOffset jetzt) => Gerettet = gerettet ? Gerettet ?? jetzt : null;
 
     public void Entfernen() => Entfernt = true;
+
+    /// <summary>Für den gemeinsamen Einsatz kennzeichnen; die erste Kennung bleibt.</summary>
+    public Guid Teilen(Guid? kennung = null) => VerbundKennung ??= kennung ?? Id;
 
     /// <summary>Name durch «Rettling n» ersetzen, Beschreibung entfernen (Stufe «Personenangaben und Freitexte entfernen»).</summary>
     public void Anonymisieren()

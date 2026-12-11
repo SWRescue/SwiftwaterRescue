@@ -145,7 +145,7 @@ public sealed class EinsatzDienst(
         return k.FunktionAn(FunktionOeffentlich) ? (link, k) : null;
     }
 
-    private async Task<EinsatzKontext> KontextAsync(Guid akteur, Einsatz einsatz, CancellationToken ct)
+    internal async Task<EinsatzKontext> KontextAsync(Guid akteur, Einsatz einsatz, CancellationToken ct)
     {
         var typ = await konfiguration.EinsatztypAsync(einsatz.EinsatztypId, ct);
         var konfig = await KonfigurationAsync(ct);
@@ -191,7 +191,7 @@ public sealed class EinsatzDienst(
     public async Task<List<EinsatzlogDto>> LogMitNachrichtenAsync(Guid einsatzId, IReadOnlyDictionary<Guid, string> namen, string? unbekannt, CancellationToken ct)
     {
         var log = (await speicher.LogAsync(einsatzId, ct)).OrderBy(l => l.Id)
-            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? namen.GetValueOrDefault(id, unbekannt!) : null, l.Art, Daten(l.Daten)))
+            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? namen.GetValueOrDefault(id, unbekannt!) : Von(l.Daten), l.Art, Daten(l.Daten)))
             .ToList();
         var nachrichten = (await speicher.NachrichtenAsync(einsatzId, ct)).OrderBy(n => n.Zeit).ThenBy(n => n.Id).ToList();
         if (nachrichten.Count == 0)
@@ -215,6 +215,9 @@ public sealed class EinsatzDienst(
 
     public void Loggen(Guid einsatzId, Guid? kontoId, string art, IReadOnlyDictionary<string, string>? daten = null) =>
         speicher.Hinzufuegen(Logeintrag.Schreiben(einsatzId, Jetzt, kontoId, art, daten is null or { Count: 0 } ? null : JsonSerializer.Serialize(daten, JsonOptionen)));
+
+    /// <summary>Person einer Partnerorganisation («Name (Organisation)») bei Einträgen ohne eigenes Konto (PO-08).</summary>
+    public static string? Von(string? json) => json is not null && json.Contains("\"von\"", StringComparison.Ordinal) ? Daten(json).GetValueOrDefault("von") : null;
 
     public static IReadOnlyDictionary<string, string> Daten(string? json)
     {

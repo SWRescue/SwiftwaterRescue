@@ -272,7 +272,7 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
             case Anonymisierungsstufen.Protokoll:
                 foreach (var l in await dienst.Speicher.LogAsync(e.Id, ct))
                 {
-                    l.Anonymisieren(l.KontoId is { } id ? k.PseudonymVon(id) : null, LogdatenAnonymisieren(l.Daten, k, freitexte: false));
+                    l.Anonymisieren(l.KontoId is { } id ? k.PseudonymVon(id) : null, LogdatenAnonymisieren(l.Daten, k, freitexte: false, partner: l.KontoId is null ? l.Art : null));
                 }
 
                 foreach (var n in await dienst.Speicher.NachrichtenAsync(e.Id, ct))
@@ -383,7 +383,11 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
         }
     }
 
-    private static string? LogdatenAnonymisieren(string? json, Anonymisierungskontext k, bool freitexte)
+    /// <summary>Personen der Partnerorganisationen in Einträgen ohne eigenes Konto (PO-08, PO-09): «von» und beim Kanal «name».</summary>
+    private static bool Partnerperson(string schluessel, string? art) =>
+        art is not null && (schluessel == "von" || (art == "jmsg" && schluessel == "name"));
+
+    private static string? LogdatenAnonymisieren(string? json, Anonymisierungskontext k, bool freitexte, string? partner = null)
     {
         if (string.IsNullOrEmpty(json))
         {
@@ -401,6 +405,7 @@ public sealed class Anonymisierer(EinsatzDienst dienst, IEinsatzsicherung sicher
             d => d.Key,
             d => freitexte
                 ? Freitextschluessel.Contains(d.Key) && !string.IsNullOrEmpty(d.Value) ? Anonymisierungsauftrag.Entfernt : d.Value
+                : Partnerperson(d.Key, partner) ? "–"
                 : Guid.TryParse(d.Value, out var id) && k.IstKonto(id) ? k.PseudonymVon(id).ToString() : k.Text(d.Value));
         var text = JsonSerializer.Serialize(neu, JsonOptionen);
         return text.Length > Logeintrag.DatenMaxLaenge ? null : text;

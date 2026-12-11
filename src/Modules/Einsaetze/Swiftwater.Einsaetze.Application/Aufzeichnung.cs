@@ -214,7 +214,7 @@ internal static class Replaybau
             .Select(n => n.AlsDto(Name(n.KontoId), Guid.Empty)).ToList();
         var verlauf = await lage.VerlaufAsync(e.Id, ct);
         var log = (await dienst.Speicher.LogAsync(e.Id, ct)).OrderBy(l => l.Id)
-            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? Name(id) : null, l.Art, EinsatzDienst.Daten(l.Daten)))
+            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? Name(id) : EinsatzDienst.Von(l.Daten), l.Art, EinsatzDienst.Daten(l.Daten)))
             .ToList();
 
         return new ReplayDto(

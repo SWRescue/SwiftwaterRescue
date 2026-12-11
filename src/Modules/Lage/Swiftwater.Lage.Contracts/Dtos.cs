@@ -511,7 +511,21 @@ public sealed record LagestandDto(PlsDto? Pls, IReadOnlyList<RettlingPlsDto> Ret
 public interface ILagestand
 {
     Task<LagestandDto> StandAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Aktive feste Standorte in eingeblendeten Kategorien, kurz für Partnerorganisationen (PO-06).</summary>
+    Task<IReadOnlyList<FesterStandortKurzDto>> FesteStandorteAsync(CancellationToken ct);
 }
+
+/// <summary>Fester Standort ohne Verwaltungsangaben (PO-06).</summary>
+/// <param name="Id">Kennung.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Kuerzel">Kürzel.</param>
+/// <param name="Farbe">#rrggbb.</param>
+/// <param name="Form">Form.</param>
+/// <param name="Punkte">[Breite, Länge] je Punkt.</param>
+/// <param name="Breite">Bezugspunkt.</param>
+/// <param name="Laenge">Bezugspunkt.</param>
+public sealed record FesterStandortKurzDto(Guid Id, string Name, string? Kuerzel, string? Farbe, Lageform Form, IReadOnlyList<double[]> Punkte, double Breite, double Laenge);
 
 // ---------- Öffentliche Ansicht ----------
 

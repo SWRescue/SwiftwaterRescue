@@ -58,6 +58,14 @@ internal static class EinsaetzeEndpunkte
             .Produces<EinsatzLageDto>()
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        g.MapGet("/einsaetze/{id:guid}/gemeinsam/lage", async (Guid id, HttpContext http, IHandler<PartnerlageAbfrage, IReadOnlyList<PartnerlageDto>> h, CancellationToken ct) =>
+                (await h.Handle(new PartnerlageAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("PartnerlageAbfragen")
+            .WithSummary("Lage der Partnerorganisationen im gemeinsamen Einsatz, nur lesend; leer ohne gemeinsamen Einsatz (PO-06, PO-07).")
+            .Produces<IReadOnlyList<PartnerlageDto>>()
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         g.MapGet("/einsaetze/{id:guid}/log", async (Guid id, HttpContext http, IHandler<EinsatzlogAbfrage, IReadOnlyList<EinsatzlogDto>> h, CancellationToken ct) =>
                 (await h.Handle(new EinsatzlogAbfrage(Akteur(http), id), ct)).AlsAntwort())
             .WithName("EinsatzlogAbfragen")

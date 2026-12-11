@@ -20,6 +20,8 @@ import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import * as L from 'leaflet';
 import { Api } from '../../core/api/generiert/api';
 import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
+import { partnerlageAbfragen } from '../../core/api/generiert/fn/einsatz/partnerlage-abfragen';
+import { PartnerlageDto } from '../../core/api/generiert/models/partnerlage-dto';
 import { helikopterAbfragen } from '../../core/api/generiert/fn/mittel/helikopter-abfragen';
 import { helikopterSchalten } from '../../core/api/generiert/fn/mittel/helikopter-schalten';
 import { einsatzMessstationenAbfragen } from '../../core/api/generiert/fn/sicherheit/einsatz-messstationen-abfragen';
@@ -113,7 +115,8 @@ type Fenster =
   | 'konzepte'
   | 'lagebild'
   | 'assistent'
-  | 'oeffentlich';
+  | 'oeffentlich'
+  | 'partner';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -142,7 +145,8 @@ type Ebene =
   | 'objekte'
   | 'pegel'
   | 'helikopter'
-  | 'fotos';
+  | 'fotos'
+  | 'partner';
 
 const EBENEN: Ebene[] = [
   'gebiet',
@@ -154,6 +158,7 @@ const EBENEN: Ebene[] = [
   'pegel',
   'helikopter',
   'fotos',
+  'partner',
 ];
 const GEBIET = '#ff4d2e';
 const sek = (iso: string) => Math.floor(Date.parse(iso) / 1000);
@@ -394,6 +399,11 @@ const merken = (k: string, v: string) => {
                     {{ t('oeffentlich.titel') }}
                   </button>
                 }
+                @if (lage.value()?.gemeinsam) {
+                  <button data-test="partner-fenster" (click)="fenster.set('partner')">
+                    {{ t('foederation.partnerlage') }}
+                  </button>
+                }
                 @if (an('hydro')) {
                   <button data-test="pegel-fenster" (click)="fenster.set('pegel')">
                     {{ t('umwelt.pegel') }}
@@ -421,14 +431,32 @@ const merken = (k: string, v: string) => {
                 </select>
               </label>
               @for (e of ebenen; track e) {
-                <label class="zeile">
-                  <input
-                    type="checkbox"
-                    [checked]="sichtbar().has(e)"
-                    (change)="ebeneUmschalten(e)"
-                  />
-                  {{ t('lage.ebene.' + e) }}
-                </label>
+                @if (e !== 'partner' || lage.value()?.gemeinsam) {
+                  <label class="zeile">
+                    <input
+                      type="checkbox"
+                      [checked]="sichtbar().has(e)"
+                      (change)="ebeneUmschalten(e)"
+                    />
+                    {{ t('lage.ebene.' + e) }}
+                  </label>
+                }
+              }
+              @if (sichtbar().has('partner') && lage.value()?.gemeinsam) {
+                @for (o of partner.value() ?? []; track o.organisation) {
+                  <label class="zeile" data-test="partner-org">
+                    <input
+                      type="checkbox"
+                      [checked]="!partnerAus().has(o.organisation)"
+                      [disabled]="!!o.fehler"
+                      (change)="partnerUmschalten(o.organisation)"
+                    />
+                    <span translate="no">{{ o.organisation }}</span>
+                    @if (o.fehler) {
+                      <small class="hinweis">{{ t('foederation.nicht_erreichbar') }}</small>
+                    }
+                  </label>
+                }
               }
               @if (sichtbar().has('objekte') && zoom() < 13) {
                 <p class="hinweis">{{ t('lage.objekte_zoom') }}</p>
@@ -628,6 +656,52 @@ const merken = (k: string, v: string) => {
             }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
+            }
+            @case ('partner') {
+              @for (o of partner.value() ?? []; track o.organisation) {
+                <section data-test="partner-liste">
+                  <h3 translate="no">{{ o.organisation }}</h3>
+                  @if (o.fehler) {
+                    <p class="hinweis">{{ t('fehler.' + o.fehler) }}</p>
+                  } @else {
+                    @for (k of o.einsatzkraefte; track k.id) {
+                      <p class="zeile">
+                        <span translate="no">{{ k.name }}</span>
+                        @if (k.rolle) {
+                          <small translate="no">{{ k.rolle }}</small>
+                        }
+                        @if (
+                          k.breite !== null &&
+                          k.breite !== undefined &&
+                          k.laenge !== null &&
+                          k.laenge !== undefined
+                        ) {
+                          <button (click)="partnerZeigen(k)">{{ t('foederation.zeigen') }}</button>
+                        }
+                      </p>
+                    }
+                    @for (x of o.externe; track x.id) {
+                      <p class="zeile">
+                        <span translate="no">{{ x.name }}</span>
+                        <small>{{ t('foederation.extern') }}</small>
+                        @if (
+                          x.breite !== null &&
+                          x.breite !== undefined &&
+                          x.laenge !== null &&
+                          x.laenge !== undefined
+                        ) {
+                          <button (click)="partnerZeigen(x)">{{ t('foederation.zeigen') }}</button>
+                        }
+                      </p>
+                    }
+                    @if (!o.einsatzkraefte.length && !o.externe.length) {
+                      <p class="hinweis">{{ t('foederation.keine_kraefte') }}</p>
+                    }
+                  }
+                </section>
+              } @empty {
+                <p class="hinweis">{{ t('foederation.keine_partnerlage') }}</p>
+              }
             }
             @case ('auswahl') {
               @if (auswahl(); as a) {
@@ -972,7 +1046,7 @@ export class Lagekarte {
     new Set<Ebene>(
       gemerkt(
         'sw_ebenen',
-        'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter,fotos',
+        'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter,fotos,partner',
       ).split(',') as Ebene[],
     ),
   );
@@ -1080,6 +1154,12 @@ export class Lagekarte {
       : [],
   );
   private readonly anschlussGemeldet = new Set<string>();
+  /** Lage der Partnerorganisationen im gemeinsamen Einsatz, nur lesend (PO-06, PO-07). */
+  protected readonly partner = resource({
+    params: () => (this.lage.value()?.gemeinsam ? this.params() : undefined),
+    loader: ({ params }) => this.api.invoke(partnerlageAbfragen, params),
+  });
+  protected readonly partnerAus = signal(new Set<string>());
   /** Helikopter in der Relevanzzone (HE-01 bis HE-04). */
   protected readonly heli = resource({
     params: () =>
@@ -1238,6 +1318,9 @@ export class Lagekarte {
         if (this.an('cc')) {
           this.konzepte.reload();
         }
+        if (this.lage.value()?.gemeinsam && !this.lage.value()?.gemeinsam?.beendet) {
+          this.partner.reload();
+        }
       }
     }, 15_000);
     // Helikopter im eingestellten Intervall, Messwerte alle 5 Minuten (der Server hält sie zwischen)
@@ -1273,6 +1356,7 @@ export class Lagekarte {
     effect(() => this.objekteZeichnen());
     effect(() => this.pegelZeichnen());
     effect(() => this.heliZeichnen());
+    effect(() => this.partnerZeichnen());
     effect(() => this.fotosZeichnen());
     effect(() => this.uebungZeichnen());
     effect(() => this.konzeptZeichnen());
@@ -1766,6 +1850,129 @@ export class Lagekarte {
         this.waehlen({ art: 'station', s });
       });
       z.addLayer(mk);
+    }
+  }
+
+  protected partnerUmschalten(organisation: string): void {
+    const n = new Set(this.partnerAus());
+    if (!n.delete(organisation)) {
+      n.add(organisation);
+    }
+    this.partnerAus.set(n);
+  }
+
+  protected partnerZeigen(p: {
+    breite?: number | string | null;
+    laenge?: number | string | null;
+  }): void {
+    if (p.breite == null || p.laenge == null) {
+      return;
+    }
+    this.karte()?.setView([Number(p.breite), Number(p.laenge)], Math.max(this.zoom(), 16));
+    if (window.matchMedia('(max-width: 700px)').matches) {
+      this.fenster.set(null);
+    }
+  }
+
+  /** Lage der Partner gestrichelt und mit Organisation im Titel; nur lesend (PO-06). */
+  private partnerZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('partner');
+    z.clearLayers();
+    for (const o of (this.partner.value() ?? []) as PartnerlageDto[]) {
+      if (o.fehler || this.partnerAus().has(o.organisation)) {
+        continue;
+      }
+      const titel = (name: string) => `${name} (${o.organisation})`;
+      const punkt = (p: (number | string)[]) => [Number(p[0]), Number(p[1])] as [number, number];
+      for (const s of o.standorte) {
+        const farbe = farbeOk(s.farbe, '#1f6fd1');
+        const pts = s.punkte.map(punkt);
+        z.addLayer(
+          s.form === 'Linie' && pts.length > 1
+            ? L.polyline(pts, { color: farbe, weight: 3, dashArray: '6 4' })
+            : s.form === 'Bereich' && pts.length > 2
+              ? L.polygon(pts, { color: farbe, weight: 2, dashArray: '6 4', fillOpacity: 0.1 })
+              : this.textMarker(
+                  [Number(s.breite), Number(s.laenge)],
+                  (s.kuerzel || '●').slice(0, 4),
+                  farbe,
+                  titel(s.name),
+                ),
+        );
+      }
+      for (const mk of o.markierungen) {
+        const farbe = farbeOk(mk.farbe);
+        const pts = mk.punkte.map(punkt);
+        if (mk.form === 'Punkt' && pts.length) {
+          z.addLayer(this.textMarker(pts[0], '◆', farbe, titel(mk.name)));
+        } else if (mk.form === 'Linie' && pts.length > 1) {
+          z.addLayer(
+            L.polyline(pts, { color: farbe, weight: 3, dashArray: '6 4' }).bindTooltip(
+              esc(titel(mk.name)),
+            ),
+          );
+        } else if (pts.length > 2) {
+          z.addLayer(
+            L.polygon(pts, {
+              color: farbe,
+              weight: 2,
+              dashArray: '6 4',
+              fillOpacity: 0.1,
+            }).bindTooltip(esc(titel(mk.name))),
+          );
+        }
+      }
+      if (o.pls) {
+        z.addLayer(
+          this.textMarker(
+            [Number(o.pls.breite), Number(o.pls.laenge)],
+            'PLS',
+            '#ff4d2e',
+            titel('PLS'),
+          ),
+        );
+      }
+      const personen: {
+        name: string;
+        kurz: string;
+        farbe: string;
+        b?: number | string | null;
+        l?: number | string | null;
+        zeit: string | null;
+      }[] = [
+        ...o.einsatzkraefte.map((k) => ({
+          name: k.name,
+          kurz: k.name.slice(0, 2).toUpperCase(),
+          farbe: farbeOk(k.farbe, '#7a7a7a'),
+          b: k.breite,
+          l: k.laenge,
+          zeit: k.standortZeit ?? null,
+        })),
+        ...o.externe.map((x) => ({
+          name: x.name,
+          kurz: (x.kuerzel || x.name).slice(0, 3),
+          farbe: farbeOk(x.farbe, '#555'),
+          b: x.breite,
+          l: x.laenge,
+          zeit: null,
+        })),
+      ];
+      for (const k of personen) {
+        if (k.b == null || k.l == null) {
+          continue;
+        }
+        const p = { lat: Number(k.b), lon: Number(k.l) };
+        const mk = this.textMarker([p.lat, p.lon], k.kurz, k.farbe, titel(k.name));
+        mk.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          this.waehlen({ art: 'person', name: titel(k.name), p, zeit: k.zeit });
+        });
+        z.addLayer(mk);
+      }
     }
   }
 

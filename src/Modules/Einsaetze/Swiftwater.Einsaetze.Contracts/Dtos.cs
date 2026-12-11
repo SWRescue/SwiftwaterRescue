@@ -262,6 +262,70 @@ public sealed record EinsatzLageDto(
     IReadOnlyList<NachrichtDto> Nachrichten,
     GemeinsamDto? Gemeinsam = null);
 
+/// <summary>Lage einer Partnerorganisation im gemeinsamen Einsatz (PO-06, PO-07); nur lesend.</summary>
+/// <param name="Organisation">Name der Organisation.</param>
+/// <param name="Fehler">Fehlercode, wenn sie nicht erreichbar ist; dann sind die Listen leer.</param>
+/// <param name="Stand">Zeitpunkt der Abfrage.</param>
+/// <param name="Pls">PLS oder leer.</param>
+/// <param name="Markierungen">Markierungen, Bereiche und Linien.</param>
+/// <param name="Einsatzkraefte">Teilnehmende.</param>
+/// <param name="Externe">Externe.</param>
+/// <param name="Standorte">Feste Standorte.</param>
+public sealed record PartnerlageDto(
+    string Organisation,
+    string? Fehler,
+    DateTimeOffset? Stand,
+    PartnerPlsDto? Pls,
+    IReadOnlyList<PartnermarkierungDto> Markierungen,
+    IReadOnlyList<PartnerkraftDto> Einsatzkraefte,
+    IReadOnlyList<PartnerexterneDto> Externe,
+    IReadOnlyList<PartnerstandortDto> Standorte);
+
+/// <summary>PLS einer Partnerorganisation.</summary>
+/// <param name="Breite">Breite.</param>
+/// <param name="Laenge">Länge.</param>
+/// <param name="Zeit">Zeit des PLS.</param>
+public sealed record PartnerPlsDto(double Breite, double Laenge, DateTimeOffset? Zeit);
+
+/// <summary>Markierung einer Partnerorganisation.</summary>
+/// <param name="Id">Kennung beim Partner.</param>
+/// <param name="Form">Punkt, Bereich oder Linie.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Farbe">#rrggbb.</param>
+/// <param name="Symbol">Einsatzsymbol.</param>
+/// <param name="Punkte">[Breite, Länge] je Punkt.</param>
+public sealed record PartnermarkierungDto(Guid Id, string Form, string Name, string Farbe, string? Symbol, IReadOnlyList<double[]> Punkte);
+
+/// <summary>Einsatzkraft einer Partnerorganisation.</summary>
+/// <param name="Id">Kennung beim Partner.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Rolle">Spezialrolle oder leer.</param>
+/// <param name="Farbe">Farbe der Spezialrolle.</param>
+/// <param name="Breite">Standort, sofern geteilt.</param>
+/// <param name="Laenge">Standort.</param>
+/// <param name="StandortZeit">Zeit des Standorts.</param>
+public sealed record PartnerkraftDto(Guid Id, string Name, string? Rolle, string? Farbe, double? Breite, double? Laenge, DateTimeOffset? StandortZeit);
+
+/// <summary>Externe einer Partnerorganisation.</summary>
+/// <param name="Id">Kennung beim Partner.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Kuerzel">Kürzel.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Breite">Standort.</param>
+/// <param name="Laenge">Standort.</param>
+public sealed record PartnerexterneDto(Guid Id, string Name, string? Kuerzel, string Farbe, double? Breite, double? Laenge);
+
+/// <summary>Fester Standort einer Partnerorganisation.</summary>
+/// <param name="Id">Kennung beim Partner.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Kuerzel">Kürzel.</param>
+/// <param name="Farbe">Farbe.</param>
+/// <param name="Form">Punkt, Bereich oder Linie.</param>
+/// <param name="Punkte">[Breite, Länge] je Punkt.</param>
+/// <param name="Breite">Bezugspunkt.</param>
+/// <param name="Laenge">Bezugspunkt.</param>
+public sealed record PartnerstandortDto(Guid Id, string Name, string? Kuerzel, string? Farbe, string Form, IReadOnlyList<double[]> Punkte, double Breite, double Laenge);
+
 /// <summary>Annehmen mit einer Einrückoption (EI-04); bei Teilnahme an einem anderen Einsatz nur mit <paramref name="Wechseln"/> (EI-36).</summary>
 /// <param name="EinrueckoptionId">Einrückoption.</param>
 /// <param name="Wechseln">Den anderen Einsatz verlassen.</param>

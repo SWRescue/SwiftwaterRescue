@@ -1547,7 +1547,8 @@
       "objekte": "Objets le long du cours d’eau",
       "pegel": "Stations de mesure",
       "helikopter": "Hélicoptères",
-      "fotos": "Photos"
+      "fotos": "Photos",
+      "partner": "Organisations partenaires"
     },
     "fenster": {
       "menue": "Menu",
@@ -1566,7 +1567,8 @@
       "dokumente": "Documents pour externes",
       "checklisten": "Check-lists",
       "lagebild": "Rapport de situation",
-      "oeffentlich": "Vue publique"
+      "oeffentlich": "Vue publique",
+      "partner": "Organisations partenaires"
     },
     "objekt_uebernehmen": "Reprendre comme emplacement fixe",
     "objekt_uebernommen": "Repris comme emplacement fixe."
@@ -3061,6 +3063,12 @@
     "gastgeber": "a alerté",
     "org_beendet": "terminée",
     "kanal": "Canal commun",
-    "kanal_nachricht": "Message à toutes les organisations"
+    "kanal_nachricht": "Message à toutes les organisations",
+    "partnerlage": "Organisations partenaires",
+    "nicht_erreichbar": "injoignable",
+    "zeigen": "Afficher",
+    "extern": "externe",
+    "keine_kraefte": "Aucun intervenant avec position.",
+    "keine_partnerlage": "Pas encore de situation des organisations partenaires."
   }
 }

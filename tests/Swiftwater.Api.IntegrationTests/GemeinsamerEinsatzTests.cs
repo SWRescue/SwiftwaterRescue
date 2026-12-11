@@ -3,6 +3,7 @@ using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsatzkonfiguration.Contracts;
 using Swiftwater.Foederation.Contracts;
 using Swiftwater.Identitaet.Contracts;
+using Swiftwater.Lage.Contracts;
 using Swiftwater.Organisation.Contracts;
 
 namespace Swiftwater.Api.IntegrationTests;
@@ -83,6 +84,29 @@ public sealed class GemeinsamerEinsatzTests(FoederationApi api) : IClassFixture<
         Assert.True(lageB.Gemeinsam.DarfSchreiben);
         var log = await (await admin.HolenAsync($"{B}/einsaetze/{einsatzB.Id}/log")).Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         Assert.Contains("jmsg", log, StringComparison.Ordinal);
+
+        // PO-06, PO-07: Lage der Partner nur lesend auf der Karte.
+        (await admin.SendenAsync($"{A}/einsaetze/{einsatzA.Id}/markierungen", new MarkierungAnfrage(Lageform.Punkt, "Treffpunkt", "#ff0000", null, [[47.0, 8.0]]))).EnsureSuccessStatusCode();
+        var partnerlageB = await (await admin.HolenAsync($"{B}/einsaetze/{einsatzB.Id}/gemeinsam/lage")).LesenAsync<IReadOnlyList<PartnerlageDto>>();
+        var vonA = Assert.Single(partnerlageB);
+        Assert.Null(vonA.Fehler);
+        Assert.Contains(vonA.Markierungen, m => m.Name == "Treffpunkt" && m.Form == "Punkt");
+        Assert.NotEmpty(vonA.Einsatzkraefte);
+        var partnerlageA = await (await admin.HolenAsync($"{A}/einsaetze/{einsatzA.Id}/gemeinsam/lage")).LesenAsync<IReadOnlyList<PartnerlageDto>>();
+        Assert.Equal("Partnerorganisation Zwei", Assert.Single(partnerlageA).Organisation);
+        Assert.Single(partnerlageA[0].Einsatzkraefte);
+
+        // PO-08: Rettlinge sind geteilt; Änderungen des Partners erscheinen mit Herkunft im Einsatzlog.
+        var rettling = await (await admin.SendenAsync($"{A}/einsaetze/{einsatzA.Id}/rettlinge", new RettlingAnfrage("Anna", null))).LesenAsync<RettlingDto>();
+        lageB = await (await admin.HolenAsync($"{B}/einsaetze/{einsatzB.Id}")).LesenAsync<EinsatzLageDto>();
+        var rettlingB = Assert.Single(lageB.Rettlinge);
+        Assert.Equal("Anna", rettlingB.Name);
+        (await admin.ErsetzenAsync($"{B}/einsaetze/{einsatzB.Id}/rettlinge/{rettlingB.Id}/fundort", new OrtAnfrage(47.1, 8.1))).EnsureSuccessStatusCode();
+        lageA = await (await admin.HolenAsync($"{A}/einsaetze/{einsatzA.Id}")).LesenAsync<EinsatzLageDto>();
+        var rettlingA = Assert.Single(lageA.Rettlinge, r => r.Id == rettling.Id);
+        Assert.Equal(47.1, rettlingA.Breite);
+        var logA = await (await admin.HolenAsync($"{A}/einsaetze/{einsatzA.Id}/log")).Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
+        Assert.Contains("(Partnerorganisation Zwei)", logA, StringComparison.Ordinal);
 
         // PO-09: Das Ende der auslösenden Organisation beendet den verknüpften Einsatz.
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{A}/einsaetze/{einsatzA.Id}/beenden", new { })).StatusCode);

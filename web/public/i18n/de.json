@@ -1547,7 +1547,8 @@
       "objekte": "Objekte am Gewässer",
       "pegel": "Messstationen",
       "helikopter": "Helikopter",
-      "fotos": "Fotos"
+      "fotos": "Fotos",
+      "partner": "Partnerorganisationen"
     },
     "fenster": {
       "menue": "Menü",
@@ -1566,7 +1567,8 @@
       "dokumente": "Dokumente für Externe",
       "checklisten": "Checklisten",
       "lagebild": "Lagebild",
-      "oeffentlich": "Öffentliche Ansicht"
+      "oeffentlich": "Öffentliche Ansicht",
+      "partner": "Partnerorganisationen"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
     "objekt_uebernommen": "Als fester Standort übernommen."
@@ -3061,6 +3063,12 @@
     "gastgeber": "hat aufgeboten",
     "org_beendet": "beendet",
     "kanal": "Gemeinsamer Kanal",
-    "kanal_nachricht": "Nachricht an alle Organisationen"
+    "kanal_nachricht": "Nachricht an alle Organisationen",
+    "partnerlage": "Partnerorganisationen",
+    "nicht_erreichbar": "nicht erreichbar",
+    "zeigen": "Zeigen",
+    "extern": "extern",
+    "keine_kraefte": "Keine Einsatzkräfte mit Standort.",
+    "keine_partnerlage": "Noch keine Lage der Partnerorganisationen."
   }
 }
