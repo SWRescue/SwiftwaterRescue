@@ -49,11 +49,13 @@ public static class Reviewabschnitte
     public const string Externe = "ext";
     public const string Feedback = "fb";
     public const string Log = "log";
+    public const string Wasserzeiten = "wt";
+    public const string Checklisten = "chk";
 
-    public static IReadOnlyList<string> Alle { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Feedback, Log];
+    public static IReadOnlyList<string> Alle { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Wasserzeiten, Checklisten, Feedback, Log];
 
     /// <summary>Standard: alle ausser dem Einsatzlog.</summary>
-    public static IReadOnlyList<string> Standard { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Feedback];
+    public static IReadOnlyList<string> Standard { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Wasserzeiten, Checklisten, Feedback];
 }
 
 /// <summary>Zustand eines Review.</summary>

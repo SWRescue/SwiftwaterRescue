@@ -499,3 +499,16 @@ public interface ILageverlauf
 {
     Task<LageverlaufDto> VerlaufAsync(Guid einsatzId, CancellationToken ct);
 }
+
+/// <summary>Aktueller Stand der Lage für das Lagebild (LO-21).</summary>
+/// <param name="Pls">PLS des Einsatzes oder leer.</param>
+/// <param name="RettlingPls">PLS der Rettlinge.</param>
+/// <param name="Fliessgeschwindigkeit">m/s oder leer.</param>
+/// <param name="Markierungen">Aktive Markierungen, Bereiche, Linien und Posten.</param>
+public sealed record LagestandDto(PlsDto? Pls, IReadOnlyList<RettlingPlsDto> RettlingPls, double? Fliessgeschwindigkeit, IReadOnlyList<MarkierungDto> Markierungen);
+
+/// <summary>Stand der Lage für Dokumente anderer Module; Rechte und Funktionen prüft der Aufrufer.</summary>
+public interface ILagestand
+{
+    Task<LagestandDto> StandAsync(Guid einsatzId, CancellationToken ct);
+}

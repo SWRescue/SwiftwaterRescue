@@ -347,6 +347,49 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
               }
             }
 
+            @for (a of tabellenAbschnitte; track a) {
+              @if (r.einrichtung.abschnitte.includes(a)) {
+                <sw-karte [attr.data-test]="'review-' + a">
+                  <h3>{{ t('review.abschnitt_' + a) }}</h3>
+                  @for (tab of tabellen(r, a); track $index) {
+                    @if (tab.titel !== 'review.abschnitt_' + a) {
+                      <h4>{{ t(tab.titel) }}</h4>
+                    }
+                    <div class="tabelle">
+                      <table class="liste">
+                        <thead>
+                          <tr>
+                            @for (s of tab.spalten; track $index) {
+                              <th>{{ t(s) }}</th>
+                            }
+                          </tr>
+                        </thead>
+                        <tbody>
+                          @for (z of tab.zeilen; track $index) {
+                            <tr>
+                              @for (c of z; track $index) {
+                                @if (c.zeit) {
+                                  <td>{{ c.zeit | date: 'dd.MM. HH:mm' }}</td>
+                                } @else if (c.sekunden !== null && c.sekunden !== undefined) {
+                                  <td>{{ dauer(c.sekunden) }}</td>
+                                } @else if (c.schluessel) {
+                                  <td>{{ c.text ? t(c.text) : '' }}</td>
+                                } @else {
+                                  <td translate="no">{{ c.text ?? '' }}</td>
+                                }
+                              }
+                            </tr>
+                          }
+                        </tbody>
+                      </table>
+                    </div>
+                  } @empty {
+                    <p class="hinweis">{{ t('review.keine') }}</p>
+                  }
+                </sw-karte>
+              }
+            }
+
             @if (meine() && r.einrichtung.abschnitte.includes('fb') && r.feedback.length) {
               <sw-karte>
                 <h3>{{ t('review.feedback') }}</h3>
@@ -420,6 +463,9 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
     </section>
   `,
   styles: `
+    .tabelle {
+      overflow-x: auto;
+    }
     .arbeitsplatz.mit-seite {
       display: grid;
       gap: 1rem;
@@ -513,6 +559,12 @@ export class Review {
     { code: 'res', titel: 'review.rettlinge', liste: (r: ReviewDto) => r.rettlinge },
     { code: 'ext', titel: 'review.externe', liste: (r: ReviewDto) => r.externe },
   ];
+
+  protected readonly tabellenAbschnitte = ['wt', 'chk'];
+
+  protected tabellen(r: ReviewDto, abschnitt: string) {
+    return r.tabellen.filter((x) => x.abschnitt === abschnitt);
+  }
 
   protected readonly daten = resource({
     params: () => {

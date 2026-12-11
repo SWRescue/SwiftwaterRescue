@@ -6,6 +6,7 @@ using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsatzkonfiguration.Contracts;
 using Swiftwater.Identitaet.Contracts;
 using Swiftwater.Organisation.Contracts;
+using Swiftwater.Sicherheit.Contracts;
 
 namespace Swiftwater.Api.IntegrationTests;
 
@@ -81,9 +82,19 @@ public sealed class ReviewTests(SwiftwaterApi api) : IClassFixture<SwiftwaterApi
         Assert.Equal("review.einsatz_laeuft", await antwort.CodeAsync());
         (await admin.SendenAsync($"{Org}/einsaetze/{laufend}/beenden", new { })).EnsureSuccessStatusCode();
 
-        var einsatz = await EinsatzAsync(admin, gruppe.Id, [admin, person], "Person im Fluss, gemeldet von Rita Review");
+        var einsatz = await EinsatzAsync(admin, gruppe.Id, [admin, person], "Person im Fluss, gemeldet von Rita Review", beenden: false);
+        Assert.Equal(HttpStatusCode.NoContent, (await person.SendenAsync($"{Org}/einsaetze/{einsatz}/wasserzeit/start", new WasserzeitAnfrage(null, "dry"))).StatusCode);
+        (await admin.SendenAsync($"{Org}/einsaetze/{einsatz}/beenden", new { })).EnsureSuccessStatusCode();
         var review = await (await admin.HolenAsync($"{Org}/verwaltung/reviews/{einsatz}")).LesenAsync<ReviewDto>();
         Assert.False(review.Vorhanden);
+
+        // LO-13: Wasserzeiten aus dem Modul Sicherheit, Ende mit dem Einsatzende
+        var wt = Assert.Single(review.Tabellen, t => t.Abschnitt == "wt");
+        var zeile = Assert.Single(wt.Zeilen);
+        Assert.Equal("Rita Review", zeile[0].Text);
+        Assert.Null(zeile[0].Person);
+        Assert.Equal("sicherheit.schutz.dry", zeile[4].Text);
+        Assert.Contains("wt", einrichtung.Abschnitte);
         Assert.True(review.DarfBearbeiten);
         Assert.Equal(2, review.Einsatzkraefte.Count);
 

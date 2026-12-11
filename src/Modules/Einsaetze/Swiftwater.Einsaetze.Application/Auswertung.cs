@@ -548,9 +548,8 @@ public sealed class MeinLogAbfrageHandler(EinsatzDienst dienst) : IHandler<MeinL
         }
 
         var namen = await dienst.NamenAsync(anfrage.EinsatzId, await dienst.Speicher.TeilnahmenAsync([anfrage.EinsatzId], ct), ct);
-        var log = (await dienst.Speicher.LogAsync(anfrage.EinsatzId, ct)).OrderBy(l => l.Id)
-            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? namen.GetValueOrDefault(id, "?") : null, l.Art, EinsatzDienst.Daten(l.Daten)));
-        return zugriff.Wert.Anonym is { } p ? log.Select(p.Log).ToList() : log.ToList();
+        var log = await dienst.LogMitNachrichtenAsync(anfrage.EinsatzId, namen, "?", ct);
+        return zugriff.Wert.Anonym is { } p ? log.Select(p.Log).ToList() : log;
     }
 }
 

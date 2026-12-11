@@ -18,6 +18,45 @@ public sealed record Tabelle(IReadOnlyList<string>? Kopf, IReadOnlyList<IReadOnl
 /// <summary>Bild (PNG oder JPEG) mit Grösse in Pixeln und Beschriftung.</summary>
 public sealed record Bild(byte[] Daten, string Typ, int Breite, int Hoehe, string? Beschriftung) : Dokumentblock;
 
+/// <summary>Art eines Elements der Skizze.</summary>
+public enum Skizzenart
+{
+    /// <summary>Linienzug.</summary>
+    Linie,
+
+    /// <summary>Geschlossener Linienzug (Bereich).</summary>
+    Bereich,
+
+    /// <summary>Punkt mit optionaler Beschriftung.</summary>
+    Punkt,
+}
+
+/// <summary>Element einer Skizze; Punkte als [x, y] von 0 bis 1 (links oben = 0, 0).</summary>
+/// <param name="Art">Linie, Bereich oder Punkt.</param>
+/// <param name="Punkte">Normierte Punkte.</param>
+/// <param name="Farbe">#rrggbb.</param>
+/// <param name="Text">Beschriftung (nur Punkte).</param>
+/// <param name="Staerke">Linienstärke in pt bzw. Grösse des Punkts.</param>
+public sealed record Skizzenelement(Skizzenart Art, IReadOnlyList<double[]> Punkte, string Farbe, string? Text = null, double Staerke = 1);
+
+/// <summary>
+/// Vektorskizze ohne Kartenkacheln, z. B. die Lage im Lagebild (LO-21): Elemente, Massstab, Nordpfeil und Legende.
+/// Im Word-Dokument steht stattdessen <paramref name="Ersatz"/>.
+/// </summary>
+/// <param name="Seitenverhaeltnis">Höhe durch Breite.</param>
+/// <param name="Elemente">Zeichnung in Reihenfolge.</param>
+/// <param name="Massstab">Beschriftung des Massstabsbalkens, z. B. «500 m».</param>
+/// <param name="MassstabAnteil">Länge des Balkens als Anteil der Breite.</param>
+/// <param name="Legende">Farbe und Text je Eintrag.</param>
+/// <param name="Ersatz">Text für Word.</param>
+public sealed record Skizze(
+    double Seitenverhaeltnis,
+    IReadOnlyList<Skizzenelement> Elemente,
+    string? Massstab,
+    double MassstabAnteil,
+    IReadOnlyList<(string Farbe, string Text)> Legende,
+    string Ersatz) : Dokumentblock;
+
 /// <summary>Einfaches Dokument für PDF und Word: Titel, Untertitel, Logo oben rechts, Blöcke, Fusszeile mit Seitenzahl.</summary>
 public sealed record Dokument(string Titel, IReadOnlyList<string> Untertitel, Bild? Logo, IReadOnlyList<Dokumentblock> Bloecke, string Fusszeile);
 

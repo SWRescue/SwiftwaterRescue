@@ -8584,6 +8584,97 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/lagebild/pdf": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Lagebild als PDF für die Übergabe an Partner; nur Einsatzleitung, Funktion «sitrep» (LO-21).",
+        "operationId": "LagebildErstellen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LagebildPdfAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "byte"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/testalarm": {
       "post": {
         "tags": [
@@ -37382,6 +37473,65 @@
         },
         "description": "Lage eines Einsatzes für die Karte; Teile ausgeschalteter Funktionen fehlen (FU-02)."
       },
+      "LagebildPdfAnfrage": {
+        "required": [
+          "anonym",
+          "sprache",
+          "ausschnitt",
+          "suchgebiet"
+        ],
+        "type": "object",
+        "properties": {
+          "anonym": {
+            "type": "boolean",
+            "description": "Nur Spezialrolle bzw. Einrückoption und «Rettling n» statt Namen."
+          },
+          "sprache": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Sprache des Dokuments (de, en, fr, it)."
+          },
+          "ausschnitt": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Aktuelle Kartenansicht [Süd, West, Nord, Ost]; leer = ganzes Einsatzgebiet."
+          },
+          "suchgebiet": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "format": "double"
+                }
+              }
+            },
+            "description": "Linienzüge des Suchgebiets, wie es das Gerät berechnet hat; Punkte als [Breite, Länge]."
+          }
+        },
+        "description": "Lagebild als PDF erstellen (LO-21)."
+      },
       "LageeinstellungenDto": {
         "required": [
           "karten",
@@ -42321,6 +42471,7 @@
           "rettlinge",
           "externe",
           "feedback",
+          "tabellen",
           "darfBearbeiten",
           "darfFreigeben"
         ],
@@ -42441,6 +42592,13 @@
               "$ref": "#/components/schemas/FeedbackantwortDto"
             },
             "description": "Antworten des Einsatzfeedbacks; Fragen in `Einrichtung.Feedback`."
+          },
+          "tabellen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewtabelleDto"
+            },
+            "description": "Zusätzliche Tabellen (Wasserzeiten, Checklisten und Mängel)."
           },
           "darfBearbeiten": {
             "type": "boolean",
@@ -42661,6 +42819,92 @@
           }
         },
         "description": "Zustand setzen."
+      },
+      "ReviewtabelleDto": {
+        "required": [
+          "abschnitt",
+          "titel",
+          "spalten",
+          "zeilen"
+        ],
+        "type": "object",
+        "properties": {
+          "abschnitt": {
+            "type": "string",
+            "description": "Abschnitt (`wt`, `chk`)."
+          },
+          "titel": {
+            "type": "string",
+            "description": "Übersetzungsschlüssel des Titels."
+          },
+          "spalten": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Übersetzungsschlüssel der Spalten."
+          },
+          "zeilen": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/ReviewzelleDto"
+              }
+            },
+            "description": "Zeilen."
+          }
+        },
+        "description": "Zusätzliche Tabelle des Review aus einem anderen Modul (Wasserzeiten, Checklisten)."
+      },
+      "ReviewzelleDto": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Text; mit Schluessel ein Übersetzungsschlüssel."
+          },
+          "person": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Konto; der Server ersetzt es durch den (anonymisierten) Namen.",
+            "format": "uuid"
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          },
+          "sekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Dauer.",
+            "format": "double"
+          },
+          "schluessel": {
+            "type": "boolean",
+            "description": "Text ist ein Übersetzungsschlüssel.",
+            "default": false
+          },
+          "freitext": {
+            "type": "boolean",
+            "description": "Freitext, der bei der Anonymisierung bereinigt wird.",
+            "default": false
+          }
+        },
+        "description": "Zelle einer zusätzlichen Review-Tabelle (LO-13)."
       },
       "RichtlinieDto": {
         "required": [

@@ -81,6 +81,7 @@ public sealed record RevieweintragDto(string Name, string? Beschreibung, DateTim
 /// <param name="Rettlinge">Rettlinge.</param>
 /// <param name="Externe">Externe.</param>
 /// <param name="Feedback">Antworten des Einsatzfeedbacks; Fragen in <c>Einrichtung.Feedback</c>.</param>
+/// <param name="Tabellen">Zusätzliche Tabellen (Wasserzeiten, Checklisten und Mängel).</param>
 /// <param name="DarfBearbeiten">Recht «After Action Reviews erstellen» und nicht freigegeben.</param>
 /// <param name="DarfFreigeben">Recht «After Action Reviews freigeben».</param>
 public sealed record ReviewDto(
@@ -103,6 +104,7 @@ public sealed record ReviewDto(
     IReadOnlyList<RevieweintragDto> Rettlinge,
     IReadOnlyList<RevieweintragDto> Externe,
     IReadOnlyList<FeedbackantwortDto> Feedback,
+    IReadOnlyList<ReviewtabelleDto> Tabellen,
     bool DarfBearbeiten,
     bool DarfFreigeben);
 
@@ -124,3 +126,38 @@ public sealed record ReviewbildNeuDto(string FeldId, string Daten, string? Besch
 /// <summary>Beschriftung ändern.</summary>
 /// <param name="Beschriftung">Beschriftung.</param>
 public sealed record ReviewbildBeschriftungDto(string? Beschriftung);
+
+/// <summary>Zelle einer zusätzlichen Review-Tabelle (LO-13).</summary>
+/// <param name="Text">Text; mit <paramref name="Schluessel"/> ein Übersetzungsschlüssel.</param>
+/// <param name="Person">Konto; der Server ersetzt es durch den (anonymisierten) Namen.</param>
+/// <param name="Zeit">Zeitpunkt.</param>
+/// <param name="Sekunden">Dauer.</param>
+/// <param name="Schluessel">Text ist ein Übersetzungsschlüssel.</param>
+/// <param name="Freitext">Freitext, der bei der Anonymisierung bereinigt wird.</param>
+public sealed record ReviewzelleDto(
+    string? Text = null,
+    Guid? Person = null,
+    DateTimeOffset? Zeit = null,
+    double? Sekunden = null,
+    bool Schluessel = false,
+    bool Freitext = false);
+
+/// <summary>Zusätzliche Tabelle des Review aus einem anderen Modul (Wasserzeiten, Checklisten).</summary>
+/// <param name="Abschnitt">Abschnitt (<c>wt</c>, <c>chk</c>).</param>
+/// <param name="Titel">Übersetzungsschlüssel des Titels.</param>
+/// <param name="Spalten">Übersetzungsschlüssel der Spalten.</param>
+/// <param name="Zeilen">Zeilen.</param>
+public sealed record ReviewtabelleDto(
+    string Abschnitt,
+    string Titel,
+    IReadOnlyList<string> Spalten,
+    IReadOnlyList<IReadOnlyList<ReviewzelleDto>> Zeilen);
+
+/// <summary>Liefert Tabellen für ein Review; umgesetzt in anderen Modulen.</summary>
+public interface IReviewquelle
+{
+    /// <summary>Abschnitt, zu dem die Tabellen gehören.</summary>
+    string Abschnitt { get; }
+
+    Task<IReadOnlyList<ReviewtabelleDto>> TabellenAsync(Guid einsatzId, CancellationToken ct);
+}

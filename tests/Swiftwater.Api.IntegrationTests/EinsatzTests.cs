@@ -154,6 +154,12 @@ public sealed class EinsatzTests(SwiftwaterApi api) : IClassFixture<SwiftwaterAp
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/einsaetze/{einsatz.Id}/gelesen", new GelesenAnfrage(nachricht.Zeit))).StatusCode);
         Assert.Equal(nachricht.Zeit, (await LageAsync(admin, einsatz.Id)).Ich.GelesenBis);
 
+        // LO-01: Nachrichten im Volltext im Einsatzlog
+        var logMitNachricht = await (await admin.HolenAsync($"{Org}/einsaetze/{einsatz.Id}/log")).LesenAsync<List<EinsatzlogDto>>();
+        var imLog = Assert.Single(logMitNachricht, l => l.Art == "nachricht");
+        Assert.Equal("Bin unterwegs", imLog.Daten["text"]);
+        Assert.True(imLog.Id < 0);
+
         // Rettlinge: erfassen und markieren dürfen Teilnehmende, entfernen nur die Leitung.
         var rettling = await (await person.SendenAsync($"{Org}/einsaetze/{einsatz.Id}/rettlinge", new RettlingAnfrage("Person 1", "rote Jacke"))).LesenAsync<RettlingDto>();
         Assert.Equal(1, rettling.Nummer);

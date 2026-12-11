@@ -137,6 +137,14 @@ internal static class EinsaetzeEndpunkte
             .WithName("ExterneEntfernen").WithSummary("Externe Einsatzkraft entfernen; nur Einsatzleitung.")
             .Produces(StatusCodes.Status204NoContent).ProducesProblem(StatusCodes.Status404NotFound);
 
+        g.MapPost("/einsaetze/{id:guid}/lagebild/pdf", async (Guid id, LagebildPdfAnfrage daten, HttpContext http, IHandler<LagebildPdfBefehl, Dokumentdatei> h, CancellationToken ct) =>
+                Datei(await h.Handle(new LagebildPdfBefehl(Akteur(http), id, daten), ct)))
+            .WithName("LagebildErstellen")
+            .WithSummary("Lagebild als PDF für die Übergabe an Partner; nur Einsatzleitung, Funktion «sitrep» (LO-21).")
+            .Produces<byte[]>(StatusCodes.Status200OK, "application/pdf")
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         g.MapPost("/testalarm", async (TestalarmAnfrage daten, HttpContext http, IHandler<TestalarmBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new TestalarmBefehl(Akteur(http), daten.Stufe), ct)).AlsAntwort())
             .WithName("TestalarmSenden")

@@ -39,3 +39,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0033](0033-after-action-review.md) | After Action Review | vorgeschlagen |
 | [0034](0034-einsatzfeedback.md) | Einsatzfeedback und AAR-Arbeitsplatz | vorgeschlagen |
 | [0035](0035-einsatzarchiv.md) | Einsatzarchiv | vorgeschlagen |
+| [0036](0036-lagebild-einsatzlog.md) | Lagebild, Einsatzlog mit Nachrichten und weitere AAR-Abschnitte | vorgeschlagen |

@@ -88,6 +88,7 @@ import { EinsatzkonzepteDto } from '../../core/api/generiert/models/einsatzkonze
 import { KonzepteFenster } from '../konzepte/konzepte-fenster';
 import { besetzung, erreicht } from '../konzepte/konzepte';
 import { Einsatz } from './einsatz';
+import { LagebildFenster, Linienzug } from './lagebild-fenster';
 
 type Fenster =
   | 'menue'
@@ -106,7 +107,8 @@ type Fenster =
   | 'dokumente'
   | 'checklisten'
   | 'uebung'
-  | 'konzepte';
+  | 'konzepte'
+  | 'lagebild';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -158,6 +160,15 @@ const gemerkt = (k: string, std: string) => {
     return std;
   }
 };
+/** Kreis (Rückfall des Suchgebiets) als Linienzug mit 36 Punkten; r in Metern. */
+export const kreisLinie = (k: { lat: number; lon: number; r: number }): Linienzug =>
+  Array.from({ length: 37 }, (_, i) => {
+    const w = (i * 10 * Math.PI) / 180;
+    return [
+      k.lat + (k.r * Math.cos(w)) / 111320,
+      k.lon + (k.r * Math.sin(w)) / (111320 * Math.cos((k.lat * Math.PI) / 180)),
+    ];
+  });
 const merken = (k: string, v: string) => {
   try {
     localStorage.setItem(k, v);
@@ -190,6 +201,7 @@ const merken = (k: string, v: string) => {
     UebungFenster,
     KonzepteFenster,
     ExterneDokumente,
+    LagebildFenster,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
   template: `
@@ -357,6 +369,11 @@ const merken = (k: string, v: string) => {
                 @if (an('docs') && leitung()) {
                   <button data-test="dokumente-fenster" (click)="fenster.set('dokumente')">
                     {{ t('externedokumente.titel') }}
+                  </button>
+                }
+                @if (an('sitrep') && leitung()) {
+                  <button data-test="lagebild-fenster" (click)="fenster.set('lagebild')">
+                    {{ t('lagebild.titel') }}
                   </button>
                 }
                 @if (an('hydro')) {
@@ -577,6 +594,13 @@ const merken = (k: string, v: string) => {
                   (vorschau)="konzeptVorschau.set($event)"
                 />
               }
+            }
+            @case ('lagebild') {
+              <sw-lagebild-fenster
+                [einsatzId]="id()"
+                [suchgebiet]="suchgebietLinien()"
+                [ansicht]="ansicht"
+              />
             }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
@@ -1051,6 +1075,21 @@ export class Lagekarte {
     const f = this.bild.value()?.fliessgeschwindigkeit;
     return f == null ? null : Number(f);
   });
+
+  /** Suchgebiet als Linienzüge für das Lagebild (LO-21): Linien, Ränder der Flächen und Kreise. */
+  protected readonly suchgebietLinien = computed<Linienzug[]>(() =>
+    (this.gebiet()?.teile ?? []).flatMap((t) => [
+      ...t.linien.map((l) => l.map((p) => [p.lat, p.lon])),
+      ...t.flaechen.map((f) => [...f, f[0]].filter(Boolean).map((p) => [p.lat, p.lon])),
+      ...(t.kreis ? [kreisLinie(t.kreis)] : []),
+    ]),
+  );
+
+  /** Aktuelle Kartenansicht [Süd, West, Nord, Ost] für das Lagebild. */
+  protected readonly ansicht = (): number[] | null => {
+    const b = this.karte()?.getBounds();
+    return b ? [b.getSouth(), b.getWest(), b.getNorth(), b.getEast()] : null;
+  };
 
   /** Suchgebiet aller PLS (SG); null, wenn die Funktion aus ist oder Fliessgeschwindigkeit bzw. PLS fehlen. */
   protected readonly gebiet = computed<Suchgebiet | null>(() => {

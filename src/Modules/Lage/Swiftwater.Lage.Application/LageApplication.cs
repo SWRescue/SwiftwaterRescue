@@ -18,6 +18,7 @@ public static class LageApplication
         services.AddScoped<IEinsatzorte, Einsatzorte>();
         services.AddScoped<IKonzeptlage, Konzeptlage>();
         services.AddScoped<ILageverlauf, Lageverlauf>();
+        services.AddScoped<ILagestand, Lagestand>();
         services.AddScoped<IDatenquellen, LageDatenquellen>();
         return services;
     }

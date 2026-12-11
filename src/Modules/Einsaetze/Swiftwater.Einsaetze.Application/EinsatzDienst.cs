@@ -21,7 +21,8 @@ public sealed class EinsatzDienst(
     IRollenVerzeichnis rollen,
     IVerfuegbarkeitVerzeichnis verfuegbarkeit,
     IMeldungen meldungen,
-    TimeProvider zeit)
+    TimeProvider zeit,
+    IEnumerable<IReviewquelle> reviewquellen)
 {
     public const string FunktionNachrichten = "msg";
     public const string FunktionRettlinge = "res";
@@ -34,6 +35,9 @@ public sealed class EinsatzDienst(
     private IReadOnlyList<MitgliedKurz>? _mitglieder;
 
     public IEinsatzSpeicher Speicher => speicher;
+
+    /// <summary>Tabellen anderer Module für das After Action Review.</summary>
+    public IEnumerable<IReviewquelle> Reviewquellen => reviewquellen;
 
     public IMeldungen Meldungen => meldungen;
 
@@ -147,6 +151,36 @@ public sealed class EinsatzDienst(
     /// <summary>Wirft einen Fehler, wenn die Funktion beim Typ ausgeschaltet ist (FU-02).</summary>
     public static Result FunktionPruefen(EinsatzKontext k, string funktion) =>
         k.FunktionAn(funktion) ? Result.Erfolg() : Fehler.Verboten("funktion.aus", "Diese Funktion ist beim Einsatztyp ausgeschaltet.");
+
+    /// <summary>
+    /// Einsatzlog mit den Nachrichten im Volltext (LO-01): Nachrichten erscheinen als Art «nachricht» mit negativer
+    /// Kennung, nach Zeit eingereiht. Gelesen wird jedes Mal aus den Nachrichten, damit Anonymisieren und Entfernen
+    /// der Inhalte auch im Log gelten.
+    /// </summary>
+    public async Task<List<EinsatzlogDto>> LogMitNachrichtenAsync(Guid einsatzId, IReadOnlyDictionary<Guid, string> namen, string? unbekannt, CancellationToken ct)
+    {
+        var log = (await speicher.LogAsync(einsatzId, ct)).OrderBy(l => l.Id)
+            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? namen.GetValueOrDefault(id, unbekannt!) : null, l.Art, Daten(l.Daten)))
+            .ToList();
+        var nachrichten = (await speicher.NachrichtenAsync(einsatzId, ct)).OrderBy(n => n.Zeit).ThenBy(n => n.Id).ToList();
+        if (nachrichten.Count == 0)
+        {
+            return log;
+        }
+
+        var eintraege = nachrichten.Select((n, i) => new EinsatzlogDto(
+            -(i + 1),
+            n.Zeit,
+            n.KontoId,
+            namen.GetValueOrDefault(n.KontoId, unbekannt!),
+            "nachricht",
+            new Dictionary<string, string>
+            {
+                ["text"] = n.Text,
+                ["an"] = string.Join(", ", n.Empfaenger.Select(e => namen.GetValueOrDefault(e, "?")).Order(StringComparer.CurrentCulture)),
+            }));
+        return [.. log.Concat(eintraege).OrderBy(l => l.Zeit).ThenBy(l => l.Id < 0 ? 1 : 0).ThenBy(l => Math.Abs(l.Id))];
+    }
 
     public void Loggen(Guid einsatzId, Guid? kontoId, string art, IReadOnlyDictionary<string, string>? daten = null) =>
         speicher.Hinzufuegen(Logeintrag.Schreiben(einsatzId, Jetzt, kontoId, art, daten is null or { Count: 0 } ? null : JsonSerializer.Serialize(daten, JsonOptionen)));

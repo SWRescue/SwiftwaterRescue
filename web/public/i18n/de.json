@@ -747,6 +747,9 @@
       "nicht_beendet": "Das Archiv ist erst nach dem Einsatz möglich.",
       "quelle_ungueltig": "Unbekannte Quelle.",
       "keine_sicherung": "Zu diesem Einsatz gibt es keine Sicherung vor dem Anonymisieren."
+    },
+    "lagebild": {
+      "ungueltig": "Ausschnitt oder Suchgebiet ist ungültig."
     }
   },
   "recht": {
@@ -1263,7 +1266,8 @@
     "nachgeboten": "Nachgeboten.",
     "beenden": "Einsatz beenden",
     "wirklich_beenden": "Wirklich beenden?",
-    "beendet_meldung": "Einsatz beendet."
+    "beendet_meldung": "Einsatz beendet.",
+    "log_gross": "Gross anzeigen"
   },
   "alarm": {
     "alarm": "Alarm",
@@ -1375,7 +1379,10 @@
     "konzept_vorschlag": "Einsatzkonzept «{{ name }}» vorgeschlagen",
     "aufzeichnung": "Aufzeichnung {{ aktion }}",
     "anonymisiert": "Anonymisiert: {{ stufe }} ({{ wie }})",
-    "anonymisierung_aufgehoben": "Anonyme Anzeige aufgehoben"
+    "anonymisierung_aufgehoben": "Anonyme Anzeige aufgehoben",
+    "lagebild": "hat ein Lagebild erstellt (PDF)",
+    "lagebild_anonym": "hat ein Lagebild erstellt (PDF, Namen anonym)",
+    "nachricht": "Nachricht an {{ an }}: «{{ text }}»"
   },
   "lage": {
     "menue": "Menü",
@@ -1480,7 +1487,8 @@
       "funk": "Funk",
       "fotos": "Fotos",
       "dokumente": "Dokumente für Externe",
-      "checklisten": "Checklisten"
+      "checklisten": "Checklisten",
+      "lagebild": "Lagebild"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
     "objekt_uebernommen": "Als fester Standort übernommen."
@@ -2729,7 +2737,27 @@
     "feedback_anonym": "Antworten ohne Namen zeigen",
     "feedback_einleitung": "Einleitung über den Fragen",
     "feedback_typen": "Bei Einsatzende automatisch anfordern für",
-    "feedback_fragen": "Fragen"
+    "feedback_fragen": "Fragen",
+    "abschnitt_wt": "Wasserzeiten",
+    "abschnitt_chk": "Checklisten und Mängel",
+    "wt_person": "Person",
+    "wt_start": "Beginn",
+    "wt_ende": "Ende",
+    "wt_dauer": "Dauer",
+    "wt_schutz": "Kälteschutz",
+    "wt_grad": "Wassertemperatur",
+    "wt_art": "Erfasst",
+    "wt_automatisch": "Automatisch",
+    "wt_manuell": "Von Hand",
+    "chk_liste": "Liste",
+    "chk_person": "Person",
+    "chk_zeitpunkt": "Zeitpunkt",
+    "chk_erledigt": "Erledigt",
+    "chk_maengel": "Gemeldete Mängel",
+    "chk_punkt": "Punkt",
+    "chk_bemerkung": "Bemerkung",
+    "chk_gemeldet": "Gemeldet",
+    "chk_relevant": "Einsatzrelevant"
   },
   "archiv": {
     "titel": "Einsatzarchiv",
@@ -2748,5 +2776,52 @@
     "von": "Von",
     "empfaenger": "Empfänger",
     "text": "Text"
+  },
+  "lagebild": {
+    "titel": "Lagebild",
+    "hinweis": "PDF mit festem Stand für die Übergabe an Partner (Polizei, Feuerwehr, Einsatzzentrale): Skizze der Lage, PLS, Drift, Rettlinge, Einsatzkräfte, Aufträge, Markierungen und die letzten 20 Log-Einträge.",
+    "ausschnitt": "Ausschnitt",
+    "gebiet": "Ganzes Einsatzgebiet",
+    "ansicht": "Aktuelle Kartenansicht",
+    "anonym": "Anonym (Spezialrolle bzw. Einrückoption statt Namen, «Rettling n»)",
+    "erstellen": "Lagebild erstellen",
+    "erstellt": "Das Lagebild wurde erstellt.",
+    "karte": "Skizze der Lage",
+    "lage": "Lage",
+    "pls": "PLS",
+    "pls_lv95": "PLS (LV95)",
+    "pls_wgs84": "PLS (WGS84)",
+    "pls_zeit": "Zeitpunkt PLS",
+    "fliess": "Fliessgeschwindigkeit",
+    "drift": "Driftdistanz seit PLS",
+    "kein_pls": "Kein PLS gesetzt",
+    "rettlinge": "Rettlinge",
+    "rettling": "Rettling",
+    "rettling_n": "Rettling {{ nummer }}",
+    "status": "Status",
+    "stand_gerettet": "Gerettet",
+    "stand_standortbekannt": "Standort bekannt",
+    "stand_vermisst": "Vermisst",
+    "kraefte": "Einsatzkräfte",
+    "ohne_rolle": "Ohne Spezialrolle",
+    "rolle": "Spezialrolle",
+    "anzahl": "Anzahl",
+    "personen": "Personen",
+    "externe": "Externe",
+    "externe_markierungen": "Externe und Markierungen",
+    "name": "Name",
+    "auftraege": "Aufträge",
+    "auftrag": "Auftrag",
+    "markierungen": "Markierungen",
+    "form": "Form",
+    "form_punkt": "Punkt",
+    "form_linie": "Linie",
+    "form_bereich": "Bereich",
+    "suchgebiet": "Suchgebiet",
+    "log": "Letzte Einträge im Einsatzlog",
+    "keine": "Keine",
+    "hinweis_anonym": "Anonyme Fassung: Personen erscheinen mit Spezialrolle, Einrückoption oder Bezeichnung.",
+    "zeiten": "Alarm {{ alarm }} · Stand {{ stand }}",
+    "nur_pdf": "Die Skizze der Lage gibt es nur im PDF."
   }
 }

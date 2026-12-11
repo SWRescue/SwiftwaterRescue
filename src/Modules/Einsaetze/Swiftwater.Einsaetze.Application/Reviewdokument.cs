@@ -144,6 +144,29 @@ internal static partial class Reviewdokument
                     [.. r.Externe.Select(x => (IReadOnlyList<string>)[x.Name, x.Beschreibung ?? string.Empty])]));
         }
 
+        // LO-13: Wasserzeiten, Checklisten und Mängel aus den anderen Modulen
+        foreach (var abschnitt in new[] { Reviewabschnitte.Wasserzeiten, Reviewabschnitte.Checklisten }.Where(Zeigt))
+        {
+            bloecke.Add(new Ueberschrift(T("review.abschnitt_" + abschnitt)));
+            var tabellen = r.Tabellen.Where(t => t.Abschnitt == abschnitt).ToList();
+            if (tabellen.Count == 0)
+            {
+                bloecke.Add(new Absatz(T("review.keine")));
+            }
+
+            foreach (var t in tabellen)
+            {
+                if (t.Titel != "review.abschnitt_" + abschnitt)
+                {
+                    bloecke.Add(new Ueberschrift(T(t.Titel), 2));
+                }
+
+                bloecke.Add(new Tabelle(
+                    [.. t.Spalten.Select(x => T(x))],
+                    [.. t.Zeilen.Select(z => (IReadOnlyList<string>)[.. z.Select(c => Zelle(c, x => T(x)))])]));
+            }
+        }
+
         // LO-18: Antworten des Einsatzfeedbacks, je Antwort die beantworteten Fragen
         if (Zeigt(Reviewabschnitte.Feedback) && e.Feedback is { } fb)
         {
@@ -226,6 +249,15 @@ internal static partial class Reviewdokument
             _ => wert,
         };
     }
+
+    /// <summary>Text einer Zelle; Zeiten in Schweizer Zeit, Dauern als Stunden:Minuten.</summary>
+    public static string Zelle(ReviewzelleDto c, Func<string, string> t) => c switch
+    {
+        { Zeit: { } z } => Zeit(z),
+        { Sekunden: { } s } => Dauer(s),
+        { Schluessel: true, Text: { } x } => t(x),
+        _ => c.Text ?? string.Empty,
+    };
 
     private static string Zeit(DateTimeOffset zeit) =>
         TimeZoneInfo.ConvertTime(zeit, Zeitzone.Schweiz).ToString("dd.MM.yyyy HH:mm", CultureInfo.InvariantCulture);

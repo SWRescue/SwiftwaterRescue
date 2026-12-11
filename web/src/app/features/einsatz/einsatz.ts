@@ -441,6 +441,36 @@ export function logWerte(
 
         @if (log.value()) {
           <sw-karte [titel]="t('einsatz.log')">
+            <p class="knoepfe">
+              <button type="button" (click)="logGross.set(true)" data-test="log-gross">
+                {{ t('einsatz.log_gross') }}
+              </button>
+            </p>
+            @if (logGross()) {
+              <div
+                class="log-gross"
+                role="dialog"
+                [attr.aria-label]="t('einsatz.log')"
+                data-test="log-gross-ansicht"
+                (keydown.escape)="logGross.set(false)"
+              >
+                <header>
+                  <b translate="no">{{ e.meldung }}</b>
+                  <button type="button" (click)="logGross.set(false)" data-test="log-gross-zu">
+                    {{ t('allgemein.schliessen') }}
+                  </button>
+                </header>
+                <ul>
+                  @for (z of logNeusteZuerst(); track z.id) {
+                    <li [class.nachricht]="z.art === 'nachricht'">
+                      <span class="zeit">{{ z.zeit | date: 'HH:mm' }}</span>
+                      <span translate="no">{{ z.person }}</span>
+                      {{ t('einsatzlog.' + z.art, werte(z)) }}
+                    </li>
+                  }
+                </ul>
+              </div>
+            }
             <ul class="liste-einfach" data-test="einsatzlog">
               @for (z of log.value() ?? []; track z.id) {
                 <li>
@@ -458,6 +488,41 @@ export function logWerte(
     </section>
   `,
   styles: `
+    .log-gross {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      overflow: auto;
+      padding: 1rem 1.5rem;
+      background: var(--hintergrund, #fff);
+      font-size: 1.5rem;
+      line-height: 1.4;
+    }
+    .log-gross header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .log-gross ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .log-gross li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid var(--rand, #ddd);
+    }
+    .log-gross li.nachricht {
+      font-weight: 600;
+    }
+    .log-gross .zeit {
+      display: inline-block;
+      min-width: 4.5ch;
+      margin-right: 0.5rem;
+      opacity: 0.7;
+    }
     .chip.aufzeichnung {
       background: var(--alarm);
       color: #fff;
@@ -521,6 +586,11 @@ export class Einsatz {
     params: () => (this.lage.hasValue() ? this.params() : undefined),
     loader: ({ params }) => this.api.invoke(einsatzlogAbfragen, params),
   });
+  /** Gross-Modus des Einsatzlogs für einen Bildschirm im Raum (LO-01): neuste Einträge zuerst. */
+  protected readonly logGross = signal(false);
+  protected readonly logNeusteZuerst = computed(() =>
+    this.log.hasValue() ? [...(this.log.value() ?? [])].reverse() : [],
+  );
   private readonly leitung = computed(
     () => !!this.lage.value()?.ich.leitung && !this.lage.value()?.einsatz.beendet,
   );

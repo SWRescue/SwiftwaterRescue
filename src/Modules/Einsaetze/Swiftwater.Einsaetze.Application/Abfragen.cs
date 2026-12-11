@@ -163,10 +163,7 @@ public sealed class EinsatzlogAbfrageHandler(EinsatzDienst dienst) : IHandler<Ei
         }
 
         var namen = await dienst.NamenAsync(k.Einsatz.Id, await dienst.Speicher.TeilnahmenAsync([k.Einsatz.Id], ct), ct);
-        var log = (await dienst.Speicher.LogAsync(k.Einsatz.Id, ct))
-            .OrderBy(l => l.Id)
-            .Select(l => new EinsatzlogDto(l.Id, l.Zeit, l.KontoId, l.KontoId is { } id ? namen.GetValueOrDefault(id) : null, l.Art, EinsatzDienst.Daten(l.Daten)))
-            .ToList();
+        var log = await dienst.LogMitNachrichtenAsync(k.Einsatz.Id, namen, null, ct);
 
         // LO-07: Mit der Stufe «Anzeige» zeigt auch die Verwaltung nur Bezeichnungen
         return k.Einsatz.IstAnonymisiert(Anonymisierungsstufen.Anzeige)
