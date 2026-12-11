@@ -1,7 +1,12 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/i18n/*", "/config.json", "/*.{js,css,ico,png,svg,json,webmanifest}"]
+    "exclude": [
+      "/i18n/*",
+      "/config.json",
+      "/*.{js,css,ico,png,svg,json,webmanifest}",
+      "/hilfe/*.md"
+    ]
   },
   "globalHeaders": {
     "X-Content-Type-Options": "nosniff",
@@ -24,6 +29,15 @@
       "headers": {
         "Cache-Control": "no-cache"
       }
+    },
+    {
+      "route": "/hilfe/*",
+      "headers": {
+        "Cache-Control": "no-cache"
+      }
     }
-  ]
+  ],
+  "mimeTypes": {
+    ".md": "text/markdown; charset=utf-8"
+  }
 }

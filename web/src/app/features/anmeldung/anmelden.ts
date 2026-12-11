@@ -44,6 +44,7 @@ import { Versionszeile } from '../../shared/version/versionszeile';
           </div>
           <p class="hinweis">
             <a routerLink="/demo" data-test="link-demo">{{ t('demo.ausprobieren') }}</a>
+            · <a routerLink="/hilfe" data-test="link-hilfe">{{ t('hilfe.titel') }}</a>
           </p>
           <p class="hinweis">
             <a routerLink="/rechtliches" data-test="link-rechtliches">{{

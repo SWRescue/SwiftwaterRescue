@@ -53,9 +53,14 @@ import { EchtzeitService, MeldungDto } from './echtzeit.service';
     .alarm.hinweis-art {
       background: var(--ex);
     }
-    .alarm a,
+    .alarm a {
+      color: #fff;
+    }
+    /* Die globalen Knöpfe sind hell; im roten Alarm durchsichtig mit weisser Schrift und Rand. */
     .alarm button {
       color: #fff;
+      background: transparent;
+      border: 1px solid #fff;
     }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

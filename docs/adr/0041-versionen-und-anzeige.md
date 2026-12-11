@@ -19,6 +19,7 @@ Die PHP-Version hatte eine gemeinsame Versionsnummer, einen Release-Workflow, «
   - **Nacht automatisch**: Nacht, solange die Sonne am Ort des Einsatzes (PLS, sonst Standort des Geräts) unter dem Horizont steht. Gerechnet wird mit der NOAA-Formel, minütlich geprüft.
   - **Handschuhmodus**: `data-glove` vergrössert Knöpfe, Felder, Kontrollkästchen und Kartenknöpfe (Mindesthöhe 3,2 rem, grössere Schrift).
   - **Wachhalten**: Screen Wake Lock auf der Lagekarte, solange die Seite sichtbar und die Einstellung an ist; ohne Unterstützung zeigt das Profil einen Hinweis.
+- **Bedienungsanleitung** (BA-01 bis BA-04, ML-07, ab 11b): Die Kapitel liegen als Markdown unter `hilfe/<sprache>/` im Webroot. Ein eigener, kleiner Renderer (`shared/markdown`) ersetzt eine Bibliothek: Er maskiert zuerst alles und erlaubt danach nur einen festen Umfang. Links gehen nur auf `https:` oder Anker, Bilder nur auf relative Dateien ohne `..`. Eingeschleustes HTML ist so ausgeschlossen, ohne Sanitizer. Die Seite ist ohne Anmeldung erreichbar. IIS und Static Web Apps liefern `.md` als `text/markdown` aus. Bildschirmfotos entstehen mit Playwright aus dem Demo-Modus (`tools/hilfe/aufnahmen.mjs`) und brauchen keinen Server.
 
 ## Folgen
 - Die native App übernimmt Nachtmodus, Handschuhmodus, Wachhalten, «Was ist neu» und die Mindestversion mit dem Teil «Native App» von Etappe 11 (FS-09, VS-05, VS-08).

@@ -383,10 +383,10 @@ Regeln:
 | AU-03 | Organisation | 2 | umgesetzt | Stand je Fähigkeit: gültig (mit Ablaufdatum), läuft bald ab (innerhalb der Vorwarnung), abgelaufen, fehlt … | |
 | AU-04 | Organisation | 5 | offen | Jede Person sieht ihre Ausbildungen im Profil der Einsatz-App (Web und nativ) und erhält im Menü ohne … | Etappe 2: Ausbildungen in der Übersicht der Organisation (Web); Hinweis im Menü der Einsatz-App und nativ mit Etappe 5 |
 | AU-05 | Organisation | 2 | umgesetzt | Verwaltung → Personen → «Ausbildung» (Recht «Ausbildung verwalten»): Übersicht Personen × Fähigkeiten mit … | |
-| BA-01 | Plattform | 1 | offen | Eine Bedienungsanleitung für Einsatzkräfte, Einsatzleitung, Übungsleitung und Verwaltung steht ohne … |  |
-| BA-02 | Plattform | 1 | offen | Die Kapitel sind Markdown-Dateien (hilfe/*.md) mit Bildschirmfotos aus dem Demo-Modus; die Fotos entstehen … |  |
-| BA-03 | Plattform | 1 | offen | Kontextbezogene Links: Knopf «?» in der Kopfzeile des Menüs (je nach Register bzw. ohne Einsatz), in den … |  |
-| BA-04 | Plattform | 1 | offen | Die Anleitung wird bei jeder Änderung der Bedienung nachgeführt (Text und, wo nötig, Bildschirmfotos) |  |
+| BA-01 | Plattform | 1 | umgesetzt | Eine Bedienungsanleitung für Einsatzkräfte, Einsatzleitung, Übungsleitung und Verwaltung steht ohne … | Bereich «Hilfe» (`/hilfe/:kapitel`) mit zehn Kapiteln, ohne Anmeldung erreichbar |
+| BA-02 | Plattform | 1 | umgesetzt | Die Kapitel sind Markdown-Dateien (hilfe/*.md) mit Bildschirmfotos aus dem Demo-Modus; die Fotos entstehen … | Kapitel in `web/public/hilfe/de/*.md`, Bildschirmfotos aus dem Demo-Modus mit `tools/hilfe/aufnahmen.mjs` |
+| BA-03 | Plattform | 1 | umgesetzt | Kontextbezogene Links: Knopf «?» in der Kopfzeile des Menüs (je nach Register bzw. ohne Einsatz), in den … | «?» in der Kopfzeile je Bereich (`hilfeZiel`), Link im Menü der Lagekarte und bei der Anmeldung; nativ mit der App |
+| BA-04 | Plattform | 1 | umgesetzt | Die Anleitung wird bei jeder Änderung der Bedienung nachgeführt (Text und, wo nötig, Bildschirmfotos) | Regel in ENTWICKLUNG.md; Aufnahmen neu erzeugen nach sichtbaren Änderungen |
 | PO-01 | Foederation | 10 | umgesetzt | Organisationen mit je eigener Installation (eigene Adresse, eigener Server, eigene Datenbank) schliessen … |  10d-1 (ADR 0040) |
 | PO-02 | Foederation | 10 | umgesetzt | Die Server sprechen direkt miteinander, jede Anfrage ist mit dem gemeinsamen Schlüssel signiert … |  10d-1 (ADR 0040) |
 | PO-03 | Foederation | 10 | umgesetzt | Jede Seite legt selbst fest, was der Partner bei ihr darf: welche Einsatzgruppen er aufbieten darf (alle … |  10d-1 Freigaben, 10d-2 Anwendung beim Aufgebot (ADR 0040) |
@@ -419,8 +419,8 @@ Regeln:
 | ML-03 | Plattform | 2 | umgesetzt | Die Organisation legt eine Vorgabesprache fest (Verwaltung → Funktionen → «Sprache») | Verwaltung → Einstellungen |
 | ML-04 | Plattform | 1 | offen | Push-Meldungen (Alarm, Nachrichten, Einsatzende, Durchsagen, Dokumente, Feedback, Testalarm) kommen in der … |  |
 | ML-05 | Plattform | 1 | offen | Datum und Zahlen erscheinen im Format der gewählten Sprache; der AI-Assistent antwortet in der Sprache der … |  |
-| ML-06 | Plattform | 1 | offen | Übersetzt werden die Texte der App; Eingaben der Organisation (Einsatztypen, Rollen, Meldungen, Dokumente … |  |
-| ML-07 | Plattform | 1 | offen | Kapitel der Bedienungsanleitung können je Sprache übersetzt vorliegen; fehlt ein Kapitel, erscheint das … |  |
+| ML-06 | Plattform | 1 | umgesetzt | Übersetzt werden die Texte der App; Eingaben der Organisation (Einsatztypen, Rollen, Meldungen, Dokumente … | Rückfall auf Deutsch (Transloco `fallbackLang`); Eingaben der Organisation werden nicht übersetzt |
+| ML-07 | Plattform | 1 | umgesetzt | Kapitel der Bedienungsanleitung können je Sprache übersetzt vorliegen; fehlt ein Kapitel, erscheint das … | Kapitel je Sprache unter `hilfe/<sprache>/`, sonst das deutsche mit Hinweis |
 | SO-01 | Sicherheit | 6 | umgesetzt | Wer an einem Einsatz teilnimmt, kann über den Kartenknopf «SOS» einen Notruf auslösen: langes Drücken … | Web; native App offen |
 | SO-02 | Sicherheit | 6 | umgesetzt | Der Notruf alarmiert kritisch (Push x:<id>, Vollbild in der App) je nach Einstellung die Einsatzleitung … | Web; native App offen |
 | SO-03 | Sicherheit | 6 | umgesetzt | Laufende Notrufe stehen bei allen Teilnehmenden als rote Leiste oben und als blinkender Marker auf der … | Web; native App offen |

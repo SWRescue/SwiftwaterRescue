@@ -328,6 +328,9 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
             @case ('menue') {
               <nav class="menue" data-test="menueliste">
                 <a routerLink="..">← {{ t('einsatz.titel') }}</a>
+                <a routerLink="/hilfe/einsatz" target="_blank" data-test="menue-hilfe"
+                  >? {{ t('hilfe.titel') }}</a
+                >
                 <button (click)="fenster.set('einsatz')">{{ t('lage.einsatz') }}</button>
                 @if (gebiet()) {
                   <button (click)="gebietZeigen()">{{ t('lage.gebiet_zeigen') }}</button>
@@ -1006,6 +1009,10 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
     .menue > * {
       text-align: left;
       padding: 0.55rem 0.6rem;
+    }
+    /* Leere Einträge (z. B. Assistent ohne Freigabe) sollen keine Lücke lassen. */
+    .menue > :empty {
+      display: none;
     }
     .zeile {
       display: flex;

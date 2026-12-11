@@ -1,0 +1,55 @@
+# Im Einsatz
+
+Die Lagekarte ist der Arbeitsplatz im Einsatz. Die Karte füllt den ganzen Bildschirm; alle Bedienelemente liegen im Menü (☰), in den Kartenknöpfen und in Seitenfenstern.
+
+![Lagekarte](img/lagekarte.png)
+
+## Menü {#menue}
+
+![Menü](img/menue.png)
+
+Das Menü (☰ oben links) öffnet:
+
+- **Einsatz**: Teilnahme, Einsatzkräfte, Nachrichten, Rettlinge, Externe und Einsatzlog,
+- **Suchgebiet zeigen**, **PLS**, **Fliessgeschwindigkeit**, **Flussdistanz**,
+- **Wasserzeit und Totmann**, **Pegel und Abfluss**, **Funk**, **Fotos**, **Checklisten**,
+- **Ansicht**: Grundkarte, Ebenen, Handschuhmodus,
+- **Bedienungsanleitung** (dieses Kapitel).
+
+Welche Punkte erscheinen, hängt vom Einsatztyp und deinen Rechten ab.
+
+## Teilnahme und Standort {#teilnahme}
+
+Mit der Teilnahme teilst du deinen Standort mit allen Teilnehmenden. Die Karte zeigt die Einsatzkräfte mit Namen und Rolle. Ohne Teilnahme siehst du die Lage nur, wenn dein Recht das erlaubt.
+
+## Nachrichten {#nachrichten}
+
+Nachrichten gehen an alle Teilnehmenden. Wen du als Empfänger markierst, der wird benachrichtigt; alle anderen sehen die Nachricht im Verlauf.
+
+## Rettlinge und Externe {#rettlinge}
+
+Die Einsatzleitung führt die gesuchten Personen (Rettlinge) mit Name, Beschreibung und Fundort und markiert sie als gerettet. Externe Einsatzkräfte (Polizei, Feuerwehr, Helikopter) erscheinen mit Vorlage, Standort und Bemerkung.
+
+## Notruf (SOS) {#sos}
+
+Den roten Knopf SOS einige Sekunden gedrückt halten. Danach läuft ein kurzer Countdown; «Sofort senden» überspringt ihn, «Beenden» bricht ab. Der Notruf geht mit deinem Standort an alle Teilnehmenden. Wer hilft, meldet «Ich komme».
+
+## Wasserzeit und Totmann {#wasserzeit}
+
+Wer ins Wasser geht, startet die Wasserzeit. Vor dem Richtwert (abhängig von der Wassertemperatur) warnt die App, beim Richtwert meldet sie es der Einsatzleitung. Der Totmann fragt nach einer Zeit ohne Bewegung «Alles in Ordnung?»; ohne «Alles ok» löst er einen Notruf aus.
+
+## Funk {#funk}
+
+Im Fenster «Funk» sprichst du in Kanälen mit den Teilnehmenden (Drücken und Sprechen). Durchsagen der Einsatzleitung kommen in allen Kanälen an. Externe treten mit einem Gastlink bei.
+
+## Fotos {#fotos}
+
+Im Fenster «Fotos» nimmst du ein Foto auf, auf Wunsch mit Standort und Richtung, und ergänzt eine Bemerkung. Fotos mit Standort erscheinen auf der Karte.
+
+## Checklisten {#checklisten}
+
+Checklisten des Einsatztyps (z. B. Material, Sicherheit) hakst du im Fenster «Checklisten» ab. Mängel meldest du direkt dort.
+
+## Einsatzende {#ende}
+
+Die Einsatzleitung beendet den Einsatz. Danach ist die Lagekarte nur noch lesend; die Auswertung folgt unter «Meine Einsätze».
