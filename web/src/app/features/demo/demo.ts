@@ -97,14 +97,16 @@ export function demoLaden(): DemoStand | null {
       flex-direction: column;
       min-height: 100dvh;
     }
+    /* Oben in der Mitte: rechts liegen die Seitenfenster mit ihrem Knopf «Schliessen». */
     .demo-leiste {
       position: fixed;
       top: 0.5rem;
-      right: 0.5rem;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 950;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
+      align-items: center;
       gap: 0.3rem;
     }
     .demo-marke {

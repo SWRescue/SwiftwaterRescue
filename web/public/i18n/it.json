@@ -3103,5 +3103,23 @@
     "app": "App",
     "browser": "Browser",
     "leer": "Nessun dispositivo connesso."
+  },
+  "hilfe": {
+    "titel": "Istruzioni per l’uso",
+    "inhalt": "Indice",
+    "fehlt": "Questo capitolo non esiste.",
+    "nur_deutsch": "Questo capitolo non è ancora disponibile nella tua lingua; viene mostrato in tedesco.",
+    "kapitel": {
+      "start": "Primi passi",
+      "alarm": "Allarme e partecipazione",
+      "einsatz": "In intervento",
+      "karte": "Mappa e situazione",
+      "leitung": "Direzione dell'intervento",
+      "planung": "Esercitazioni e preparazione",
+      "auswertung": "Valutazione",
+      "profil": "Profilo e dispositivo",
+      "verwaltung": "Amministrazione",
+      "app": "App nativa"
+    }
   }
 }

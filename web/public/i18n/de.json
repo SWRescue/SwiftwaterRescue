@@ -3103,5 +3103,23 @@
     "app": "App",
     "browser": "Browser",
     "leer": "Keine angemeldeten Geräte."
+  },
+  "hilfe": {
+    "titel": "Bedienungsanleitung",
+    "inhalt": "Inhalt",
+    "fehlt": "Dieses Kapitel gibt es nicht.",
+    "nur_deutsch": "Dieses Kapitel gibt es noch nicht in deiner Sprache; es erscheint auf Deutsch.",
+    "kapitel": {
+      "start": "Erste Schritte",
+      "alarm": "Alarm und Teilnahme",
+      "einsatz": "Im Einsatz",
+      "karte": "Karte und Lage",
+      "leitung": "Einsatzleitung",
+      "planung": "Übungen und Vorbereitung",
+      "auswertung": "Auswertung",
+      "profil": "Profil und Gerät",
+      "verwaltung": "Verwaltung",
+      "app": "Native App"
+    }
   }
 }

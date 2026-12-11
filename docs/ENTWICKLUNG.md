@@ -63,6 +63,12 @@ Persistenz (ADR 0015):
 - Jeder neue Schlüssel kommt im selben PR in alle vier Dateien. Benutzerinhalte mit `translate="no"`.
 - Fehlercodes der API (`Fehler.Code`) werden in der Oberfläche unter `fehler.<code>` übersetzt.
 
+## Bedienungsanleitung
+- Kapitel in `web/public/hilfe/<sprache>/<kapitel>.md` (Deutsch vollständig, andere Sprachen optional; fehlt eines, erscheint das deutsche mit Hinweis). Bilder in `web/public/hilfe/img/`.
+- Markdown-Umfang: Überschriften mit Anker `{#anker}`, Listen, Tabellen, Hinweise (`>`), fett, kursiv, Code, Links (`https:`, `#anker`, `kapitel#anker`) und relative Bilder. Alles andere erscheint als Text.
+- Jede Änderung der Bedienung führt das Kapitel im selben PR nach; neue Bereiche der Verwaltung bekommen einen Abschnitt `{#route}` in `verwaltung.md`, neue Seiten einen Eintrag in `hilfeZiel` (`features/hilfe/hilfe-ziel.ts`).
+- Bildschirmfotos nach sichtbaren Änderungen neu erzeugen: in `web/` `npm run build`, dann im Hauptordner `node tools/hilfe/aufnahmen.mjs` (Demo-Modus, ohne Server).
+
 ## Regeln
 - Fachbegriffe deutsch, technische Begriffe englisch (Entscheid 17), Glossar im Konzept (`FACHGEBIETE.md`).
 - Kommentare erklären das Warum, nicht das Was.

@@ -3103,5 +3103,23 @@
     "app": "App",
     "browser": "Navigateur",
     "leer": "Aucun appareil connecté."
+  },
+  "hilfe": {
+    "titel": "Mode d'emploi",
+    "inhalt": "Sommaire",
+    "fehlt": "Ce chapitre n'existe pas.",
+    "nur_deutsch": "Ce chapitre n'est pas encore disponible dans ta langue ; il s'affiche en allemand.",
+    "kapitel": {
+      "start": "Premiers pas",
+      "alarm": "Alarme et participation",
+      "einsatz": "En intervention",
+      "karte": "Carte et situation",
+      "leitung": "Conduite de l'intervention",
+      "planung": "Exercices et préparation",
+      "auswertung": "Évaluation",
+      "profil": "Profil et appareil",
+      "verwaltung": "Administration",
+      "app": "App native"
+    }
   }
 }

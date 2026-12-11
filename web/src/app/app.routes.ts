@@ -65,6 +65,15 @@ export const routes: Routes = [
     ],
   },
   {
+    // Bedienungsanleitung ohne Anmeldung (BA-01).
+    path: 'hilfe',
+    loadComponent: () => import('./features/hilfe/hilfe').then((m) => m.Hilfe),
+  },
+  {
+    path: 'hilfe/:kapitel',
+    loadComponent: () => import('./features/hilfe/hilfe').then((m) => m.Hilfe),
+  },
+  {
     // Impressum, Lizenzen und Datenschutz (RC-01): ohne Anmeldung, allgemein oder je Organisation.
     path: 'rechtliches',
     loadComponent: () => import('./features/rechtliches/rechtliches').then((m) => m.Rechtliches),

@@ -1,5 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { filter, map } from 'rxjs';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { hilfeZiel } from '../../features/hilfe/hilfe-ziel';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
 import { Sprachwahl } from '../sprachwahl/sprachwahl';
@@ -24,6 +27,15 @@ import { FarbschemaService } from '../farbschema/farbschema.service';
         } @else if (sitzung.bereit()) {
           <a routerLink="/anmelden">{{ t('kopf.anmelden') }}</a>
         }
+        <a
+          class="hilfe"
+          [routerLink]="['/hilfe', hilfe().kapitel]"
+          [fragment]="hilfe().anker"
+          [attr.aria-label]="t('hilfe.titel')"
+          [title]="t('hilfe.titel')"
+          data-test="hilfe"
+          >?</a
+        >
         <button
           type="button"
           class="schema"
@@ -88,6 +100,12 @@ import { FarbschemaService } from '../farbschema/farbschema.service';
       color: var(--lk);
       font-weight: 600;
     }
+    nav > a.hilfe {
+      font-weight: 700;
+      min-width: 2.2rem;
+      text-align: center;
+      border: 1px solid var(--line);
+    }
     nav > button {
       padding-block: 0.45rem;
     }
@@ -98,6 +116,14 @@ export class Kopf {
   protected readonly sitzung = inject(SitzungService);
   protected readonly farbschema = inject(FarbschemaService);
   private readonly router = inject(Router);
+  /** Kapitel der Anleitung zur aktuellen Seite (BA-03). */
+  protected readonly hilfe = toSignal(
+    this.router.events.pipe(
+      filter((e) => e instanceof NavigationEnd),
+      map(() => hilfeZiel(this.router.url)),
+    ),
+    { initialValue: hilfeZiel(this.router.url) },
+  );
 
   protected async abmelden(): Promise<void> {
     await this.sitzung.abmelden();

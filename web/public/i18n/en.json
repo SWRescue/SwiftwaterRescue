@@ -3103,5 +3103,23 @@
     "app": "App",
     "browser": "Browser",
     "leer": "No signed-in devices."
+  },
+  "hilfe": {
+    "titel": "User guide",
+    "inhalt": "Contents",
+    "fehlt": "This chapter does not exist.",
+    "nur_deutsch": "This chapter is not yet available in your language; it is shown in German.",
+    "kapitel": {
+      "start": "Getting started",
+      "alarm": "Alarm and participation",
+      "einsatz": "During an operation",
+      "karte": "Map and situation",
+      "leitung": "Incident command",
+      "planung": "Exercises and preparation",
+      "auswertung": "Evaluation",
+      "profil": "Profile and device",
+      "verwaltung": "Administration",
+      "app": "Native app"
+    }
   }
 }

@@ -116,7 +116,9 @@ app.UseStatusCodePages();
 // Vor Routing und Berechtigung: Die Oberfläche ist öffentlich; sonst verlangt die Fallback-Policy
 // auch für index.html, Skripte, Stylesheets und config.json eine Anmeldung (401).
 app.UseDefaultFiles();
-app.UseStaticFiles();
+var dateitypen = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
+dateitypen.Mappings[".md"] = "text/markdown; charset=utf-8"; // Kapitel der Bedienungsanleitung (BA-02)
+app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = dateitypen });
 
 app.UseRouting();
 app.UseCors();
