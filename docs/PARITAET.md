@@ -227,11 +227,11 @@ Regeln:
 | AR-03 | Auswertung | 9 | umgesetzt | Aufgezeichnet werden Standortmeldungen, Rettling-Standorte und Helikopter (AG, #73). | Tabelle `Spurpunkte`: Standortmeldungen, Fundorte der Rettlinge und Helikopter über `IAufzeichnungsspur` (je Flugzeug höchstens alle 10 s) |
 | AR-04 | Auswertung | 9 | umgesetzt | Replay in der Verwaltung: Karte mit Zeitregler, Abspielen 1–120×, Balken der aufgezeichneten Zeiträume, … | Verwaltung «Aufzeichnungen» (Recht `stats`) mit Replay: Zeitregler, Abspielen 1–120×, Zeiträume, Spurlänge, Ansicht, Grösse, automatischer Ausschnitt, Folgen, Personen nach Spezialrolle, Markierungen, Nachrichten, PLS und Einsatzlog; ohne Suchgebiet |
 | AR-05 | Auswertung | 9 | umgesetzt | Aufzeichnung je Einsatz löschbar; Log und übrige Daten bleiben (AG). | `DELETE /verwaltung/aufzeichnungen/{id}` (Recht `purge`) löscht Spuren und Zeiträume, Log und übrige Daten bleiben |
-| OE-01 | Oeffentlich | 10 | offen | Die Einsatzleitung schaltet eine öffentliche Ansicht ohne Login ein und aus; Ausschalten macht den Link … |  |
-| OE-02 | Oeffentlich | 10 | offen | Gezeigt werden PLS, Fliessgeschwindigkeit, Suchgebiet, Einsatzkräfte mit Standort, Markierungen & … |  |
-| OE-03 | Oeffentlich | 10 | offen | Standardmässig anonym (Spezialrolle bzw. Einrückoption statt Namen) |  |
-| OE-04 | Oeffentlich | 10 | offen | Fenster «Ansicht», Zentrieren/Folgen und Auto-Übersicht wie in der Einsatz-App |  |
-| OE-05 | Oeffentlich | 10 | offen | Nach dem Einsatzende zeigt der Link nur «beendet»; bei vorbereiteten Übungen vor dem Start eine Warteseite |  |
+| OE-01 | Oeffentlich | 10 | umgesetzt | Die Einsatzleitung schaltet eine öffentliche Ansicht ohne Login ein und aus; Ausschalten macht den Link … | 10a |
+| OE-02 | Oeffentlich | 10 | umgesetzt | Gezeigt werden PLS, Fliessgeschwindigkeit, Suchgebiet, Einsatzkräfte mit Standort, Markierungen & … | 10a |
+| OE-03 | Oeffentlich | 10 | umgesetzt | Standardmässig anonym (Spezialrolle bzw. Einrückoption statt Namen) | 10a |
+| OE-04 | Oeffentlich | 10 | umgesetzt | Fenster «Ansicht», Zentrieren/Folgen und Auto-Übersicht wie in der Einsatz-App | 10a |
+| OE-05 | Oeffentlich | 10 | umgesetzt | Nach dem Einsatzende zeigt der Link nur «beendet»; bei vorbereiteten Übungen vor dem Start eine Warteseite | 10a |
 | UE-01 | Vorbereitung | 8 | umgesetzt | Übungen in der Verwaltung vorbereiten: Titel, Aufgebotsmeldung, Übungsleitung, aufgebotene Personen, … | Verwaltung «Übungen» (Recht `ex_plan`), Modul `Planungen` |
 | UE-02 | Vorbereitung | 8 | umgesetzt | Elemente: PLS, neuer Rettling, Sichtung, neue externe Einsatzkraft, Entfernen einer externen Einsatzkraft; … | Elemente je Planung (Verwaltung «Übungen»), Vorschau auf der Karte der Übungsleitung; Standort als Koordinaten |
 | UE-03 | Vorbereitung | 8 | umgesetzt | Freigabe von Hand oder automatisch nach Minuten ab Start; erst dann sichtbar; Meldung geht als Nachricht … | Seitenfenster «Übung»; automatische Freigabe beim Abfragen (ADR 0026) |

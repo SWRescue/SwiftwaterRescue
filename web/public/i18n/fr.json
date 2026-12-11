@@ -750,6 +750,10 @@
     },
     "lagebild": {
       "ungueltig": "L’étendue ou la zone de recherche n’est pas valide."
+    },
+    "oeffentlich": {
+      "ungueltig": "Ce lien n’est pas (ou plus) valide.",
+      "kein_pls": "Aucun réseau hydrographique pour ce point."
     }
   },
   "recht": {
@@ -1382,7 +1386,10 @@
     "anonymisierung_aufgehoben": "Affichage anonyme annulé",
     "lagebild": "a créé un rapport de situation (PDF)",
     "lagebild_anonym": "a créé un rapport de situation (PDF, noms anonymes)",
-    "nachricht": "Message à {{ an }} : « {{ text }} »"
+    "nachricht": "Message à {{ an }} : « {{ text }} »",
+    "oeffentlich_ein": "a activé la vue publique",
+    "oeffentlich_aus": "a désactivé la vue publique",
+    "oeffentlich_geaendert": "a modifié la vue publique"
   },
   "lage": {
     "menue": "Menu",
@@ -1488,7 +1495,8 @@
       "fotos": "Photos",
       "dokumente": "Documents pour externes",
       "checklisten": "Check-lists",
-      "lagebild": "Rapport de situation"
+      "lagebild": "Rapport de situation",
+      "oeffentlich": "Vue publique"
     },
     "objekt_uebernehmen": "Reprendre comme emplacement fixe",
     "objekt_uebernommen": "Repris comme emplacement fixe."
@@ -2823,5 +2831,18 @@
     "hinweis_anonym": "Version anonyme : les personnes apparaissent avec leur rôle spécial, leur option d’engagement ou une désignation.",
     "zeiten": "Alarme {{ alarm }} · État au {{ stand }}",
     "nur_pdf": "Le croquis de la situation n’existe que dans le PDF."
+  },
+  "oeffentlich": {
+    "titel": "Vue publique",
+    "hinweis": "Grâce à un lien, des personnes externes voient sans connexion la carte avec la zone de recherche, les intervenants, les personnes à secourir et les marquages.",
+    "anonym": "Masquer les noms",
+    "log": "Afficher le journal d’intervention",
+    "einschalten": "Activer la vue publique",
+    "ausschalten": "Désactiver la vue publique",
+    "link_hinweis": "Toute personne disposant de ce lien voit la vue. La désactiver rend le lien invalide.",
+    "wartet": "L’exercice n’a pas encore commencé. La page s’actualise d’elle-même.",
+    "beendet": "L’intervention est terminée.",
+    "uebersicht": "Vue d’ensemble : la carte suit l’action",
+    "zentrieren": "Centrer sur le DPC"
   }
 }

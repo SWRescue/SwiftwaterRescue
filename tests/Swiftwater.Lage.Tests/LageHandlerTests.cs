@@ -21,6 +21,34 @@ public sealed class LageHandlerTests
 
     private Standorte Standorte => new(_speicher, _geodaten, _zeit);
 
+    private OeffentlicheLage Oeffentlich => new(_speicher, _einsatz, Lage, _geodaten);
+
+    [Fact]
+    public async Task Oeffentliches_Lagebild_ohne_Personenbezug()
+    {
+        var z = _einsatz.Einsatz = EinsatzFake.Neu();
+        _einsatz.Token = new string('a', 32);
+        Assert.True((await Lage.Handle(new MarkierungSetzenBefehl(Akteur, z.Id, new MarkierungAnfrage(Lageform.Punkt, "Boot", "#ff0000", null, [[46.9, 7.4]])), Ct)).IstErfolg);
+
+        Assert.Equal("oeffentlich.ungueltig", (await Oeffentlich.Handle(new OeffentlichesLagebildAbfrage(new string('b', 32)), Ct)).Fehler!.Code);
+        var bild = (await Oeffentlich.Handle(new OeffentlichesLagebildAbfrage(_einsatz.Token), Ct)).Wert;
+        Assert.Null(bild.Lagebild.Markierungen.Single().ErstelltVon);
+        Assert.Null(bild.Lagebild.Absuche);
+        Assert.Empty(bild.Sperren);
+    }
+
+    [Fact]
+    public async Task Oeffentliches_Gewaessernetz_nur_am_Pls()
+    {
+        var z = _einsatz.Einsatz = EinsatzFake.Neu();
+        _einsatz.Token = new string('a', 32);
+        Assert.True((await Lage.Handle(new PlsSetzenBefehl(Akteur, z.Id, new PlsAnfrage(46.9, 7.4, null)), Ct)).IstErfolg);
+
+        Assert.Equal("oeffentlich.kein_pls", (await Oeffentlich.Handle(new OeffentlichesGewaessernetzAbfrage(_einsatz.Token, 8000, 47.1, 8.2), Ct)).Fehler!.Code);
+        Assert.True((await Oeffentlich.Handle(new OeffentlichesGewaessernetzAbfrage(_einsatz.Token, 99999, 46.9, 7.4), Ct)).IstErfolg);
+        Assert.Equal(30000, _geodaten.Netzabfragen.Single().Radius);
+    }
+
     [Fact]
     public async Task Pls_setzen_loggt_und_meldet()
     {

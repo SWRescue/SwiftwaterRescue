@@ -750,6 +750,10 @@
     },
     "lagebild": {
       "ungueltig": "L’estensione o l’area di ricerca non è valida."
+    },
+    "oeffentlich": {
+      "ungueltig": "Questo link non è (più) valido.",
+      "kein_pls": "Nessuna rete idrografica per questo punto."
     }
   },
   "recht": {
@@ -1382,7 +1386,10 @@
     "anonymisierung_aufgehoben": "Visualizzazione anonima annullata",
     "lagebild": "ha creato un rapporto sulla situazione (PDF)",
     "lagebild_anonym": "ha creato un rapporto sulla situazione (PDF, nomi anonimi)",
-    "nachricht": "Messaggio a {{ an }}: «{{ text }}»"
+    "nachricht": "Messaggio a {{ an }}: «{{ text }}»",
+    "oeffentlich_ein": "ha attivato la vista pubblica",
+    "oeffentlich_aus": "ha disattivato la vista pubblica",
+    "oeffentlich_geaendert": "ha modificato la vista pubblica"
   },
   "lage": {
     "menue": "Menu",
@@ -1488,7 +1495,8 @@
       "fotos": "Foto",
       "dokumente": "Documenti per esterni",
       "checklisten": "Checklist",
-      "lagebild": "Rapporto sulla situazione"
+      "lagebild": "Rapporto sulla situazione",
+      "oeffentlich": "Vista pubblica"
     },
     "objekt_uebernehmen": "Riprendi come luogo fisso",
     "objekt_uebernommen": "Ripreso come luogo fisso."
@@ -2823,5 +2831,18 @@
     "hinweis_anonym": "Versione anonima: le persone compaiono con ruolo speciale, opzione di intervento o denominazione.",
     "zeiten": "Allarme {{ alarm }} · Stato al {{ stand }}",
     "nur_pdf": "Lo schizzo della situazione è disponibile solo nel PDF."
+  },
+  "oeffentlich": {
+    "titel": "Vista pubblica",
+    "hinweis": "Tramite un link, persone esterne vedono senza accesso la mappa con area di ricerca, soccorritori, persone da soccorrere e marcature.",
+    "anonym": "Nascondi i nomi",
+    "log": "Mostra il registro dell’intervento",
+    "einschalten": "Attiva la vista pubblica",
+    "ausschalten": "Disattiva la vista pubblica",
+    "link_hinweis": "Chi ha questo link vede la vista. Disattivandola il link non è più valido.",
+    "wartet": "L’esercitazione non è ancora iniziata. La pagina si aggiorna da sola.",
+    "beendet": "L’intervento è terminato.",
+    "uebersicht": "Panoramica: la mappa segue gli eventi",
+    "zentrieren": "Centra sull’UPN"
   }
 }

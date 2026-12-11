@@ -225,6 +225,9 @@ internal sealed class EinsatzFake : IEinsatzZugriff
     public Task<Result<EinsatzZugriffDto>> LadenAsync(Guid akteur, Guid einsatzId, CancellationToken ct) =>
         Task.FromResult(Einsatz?.Id == einsatzId ? Result.Erfolg(Einsatz) : (Result<EinsatzZugriffDto>)Fehler.NichtGefunden("einsatz.nicht_gefunden", "x"));
 
+    public Task<Result<EinsatzZugriffDto>> OeffentlichAsync(string token, CancellationToken ct) =>
+        Task.FromResult<Result<EinsatzZugriffDto>>(Fehler.NichtGefunden("oeffentlich.ungueltig", "Ungültig."));
+
     public Task LoggenAsync(Guid einsatzId, Guid? kontoId, string art, IReadOnlyDictionary<string, string>? daten, CancellationToken ct)
     {
         Log.Add((art, daten));

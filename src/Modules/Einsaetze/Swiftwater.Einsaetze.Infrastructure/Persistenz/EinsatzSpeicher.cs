@@ -150,6 +150,19 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
 
     public void Hinzufuegen(Feedbackanfrage anfrage) => db.Feedbackanfragen.Add(anfrage);
 
+    public Task<OeffentlicherLink?> OeffentlicherLinkAsync(string tokenHash, CancellationToken ct) =>
+        db.OeffentlicheLinks.FirstOrDefaultAsync(l => l.TokenHash == tokenHash, ct);
+
+    public Task<OeffentlicherLink?> OeffentlicherLinkVonEinsatzAsync(Guid einsatzId, CancellationToken ct) =>
+        db.OeffentlicheLinks.FirstOrDefaultAsync(l => l.EinsatzId == einsatzId, ct);
+
+    public Task<OeffentlicherLink?> OeffentlicherLinkVonPlanungAsync(Guid planungId, CancellationToken ct) =>
+        db.OeffentlicheLinks.FirstOrDefaultAsync(l => l.PlanungId == planungId && l.EinsatzId == null, ct);
+
+    public void Hinzufuegen(OeffentlicherLink link) => db.OeffentlicheLinks.Add(link);
+
+    public void Entfernen(OeffentlicherLink link) => db.OeffentlicheLinks.Remove(link);
+
     public void Hinzufuegen(Feedbackantwort antwort) => db.Feedbackantworten.Add(antwort);
 
     public void Entfernen(Feedbackantwort antwort) => db.Feedbackantworten.Remove(antwort);

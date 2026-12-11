@@ -110,6 +110,12 @@ internal sealed class EinsatzFake : IEinsatzZugriff
     public Task<Result<EinsatzZugriffDto>> LadenAsync(Guid akteur, Guid einsatzId, CancellationToken ct) =>
         Task.FromResult(Einsatz?.Id == einsatzId ? Result.Erfolg(Einsatz) : (Result<EinsatzZugriffDto>)Fehler.NichtGefunden("einsatz.nicht_gefunden", "x"));
 
+    /// <summary>Gültiges Token der öffentlichen Ansicht.</summary>
+    public string? Token { get; set; }
+
+    public Task<Result<EinsatzZugriffDto>> OeffentlichAsync(string token, CancellationToken ct) =>
+        Task.FromResult(Einsatz is not null && token == Token ? Result.Erfolg(Einsatz) : (Result<EinsatzZugriffDto>)Fehler.NichtGefunden("oeffentlich.ungueltig", "x"));
+
     public Task LoggenAsync(Guid einsatzId, Guid? kontoId, string art, IReadOnlyDictionary<string, string>? daten, CancellationToken ct)
     {
         Log.Add((art, daten));
@@ -144,4 +150,12 @@ internal sealed class GeodatenFake : IGeodaten
         Task.FromResult(Kacheln.TryGetValue((x, y), out var k) ? k : Fehler.Konflikt("geodaten.keine_quelle", "x"));
 
     public (int X, int Y) KachelVon(double breite, double laenge) => ((int)Math.Floor(laenge * 10), (int)Math.Floor(breite * 10));
+
+    public List<AusschnittAnfrage> Netzabfragen { get; } = [];
+
+    public Task<Result<GewaessernetzDto>> GewaessernetzAsync(AusschnittAnfrage ausschnitt, CancellationToken ct)
+    {
+        Netzabfragen.Add(ausschnitt);
+        return Task.FromResult(Result.Erfolg(new GewaessernetzDto([], NetzStand.Zwischenspeicher, "test", null, [])));
+    }
 }

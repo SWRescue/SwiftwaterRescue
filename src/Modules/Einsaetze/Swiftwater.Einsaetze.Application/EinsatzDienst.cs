@@ -27,6 +27,7 @@ public sealed class EinsatzDienst(
     public const string FunktionNachrichten = "msg";
     public const string FunktionRettlinge = "res";
     public const string FunktionExterne = "ext";
+    public const string FunktionOeffentlich = "pub";
 
     private static readonly JsonSerializerOptions JsonOptionen = new(JsonSerializerDefaults.Web);
 
@@ -110,18 +111,48 @@ public sealed class EinsatzDienst(
             return NichtGefunden;
         }
 
-        var typ = await konfiguration.EinsatztypAsync(einsatz.EinsatztypId, ct);
-        var konfig = await KonfigurationAsync(ct);
-        var teilnahmen = await speicher.TeilnahmenAsync([einsatz.Id], ct);
-        var rechte = await RechteAsync(akteur, ct);
-        var meineGruppen = await GruppenVonAsync(akteur, ct);
-        var kontext = new EinsatzKontext(akteur, einsatz, typ, konfig, teilnahmen, rechte, meineGruppen);
+        var kontext = await KontextAsync(akteur, einsatz, ct);
         if (!await SichtbarAsync(kontext, ct))
         {
             return NichtGefunden;
         }
 
         return kontext;
+    }
+
+    /// <summary>
+    /// Öffentliche Ansicht (OE-01): Link zum Token mit dem Einsatz ohne Person (Leitung und Teilnahme aus); leer bei
+    /// ungültigem Token. Der Einsatz fehlt bei vorbereiteten Planungen vor dem Start (OE-05).
+    /// </summary>
+    public async Task<(OeffentlicherLink Link, EinsatzKontext? Kontext)?> OeffentlichLadenAsync(string token, CancellationToken ct)
+    {
+        if (!OeffentlicherLink.FormGueltig(token) || await speicher.OeffentlicherLinkAsync(OeffentlicherLink.Hash(token), ct) is not { } link)
+        {
+            return null;
+        }
+
+        if (link.EinsatzId is not { } id)
+        {
+            return (link, null);
+        }
+
+        if (await speicher.EinsatzAsync(id, ct) is not { } einsatz)
+        {
+            return null;
+        }
+
+        var k = await KontextAsync(Guid.Empty, einsatz, ct);
+        return k.FunktionAn(FunktionOeffentlich) ? (link, k) : null;
+    }
+
+    private async Task<EinsatzKontext> KontextAsync(Guid akteur, Einsatz einsatz, CancellationToken ct)
+    {
+        var typ = await konfiguration.EinsatztypAsync(einsatz.EinsatztypId, ct);
+        var konfig = await KonfigurationAsync(ct);
+        var teilnahmen = await speicher.TeilnahmenAsync([einsatz.Id], ct);
+        var rechte = akteur == Guid.Empty ? new Berechtigung(false, false, false, new HashSet<string>()) : await RechteAsync(akteur, ct);
+        var meineGruppen = akteur == Guid.Empty ? [] : await GruppenVonAsync(akteur, ct);
+        return new EinsatzKontext(akteur, einsatz, typ, konfig, teilnahmen, rechte, meineGruppen);
     }
 
     /// <summary>EI-17: aufgeboten, beteiligt, Beitritt für alle, Typ für alle zugelassenen Gruppen sichtbar oder «Jeden Einsatz leiten».</summary>

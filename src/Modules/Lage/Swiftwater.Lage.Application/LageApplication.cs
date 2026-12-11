@@ -11,6 +11,7 @@ public static class LageApplication
     public static IServiceCollection AddLageApplication(this IServiceCollection services)
     {
         Handler<LageImEinsatz>(services);
+        Handler<OeffentlicheLage>(services);
         Handler<Standorte>(services);
         Handler<Einstellungen>(services);
         services.AddScoped<IStandortEmpfaenger>(sp => sp.GetRequiredService<LageImEinsatz>());

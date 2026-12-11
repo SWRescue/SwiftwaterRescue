@@ -158,6 +158,14 @@ public sealed class Planungsstarter(EinsatzDienst dienst) : IPlanungsstart
             ["planung"] = start.Titel,
         });
         Aufzeichnen.BeimStart(dienst, einsatz, start.Akteur);
+
+        // OE-05: Der Link der Planung gilt ab jetzt für den Einsatz.
+        if (await dienst.Speicher.OeffentlicherLinkVonPlanungAsync(start.PlanungId, ct) is { } link)
+        {
+            link.AnEinsatz(einsatz.Id);
+            dienst.Loggen(einsatz.Id, start.Akteur, "oeffentlich_ein", new Dictionary<string, string> { ["anonym"] = link.Anonym ? "1" : "0", ["log"] = link.Log ? "1" : "0" });
+        }
+
         await dienst.Speicher.SpeichernAsync(ct);
         await EinsatzStartenHandler.AlarmierenAsync(dienst, einsatz, typ, null, start.Akteur, ct);
         await dienst.Meldungen.GeaendertAsync(einsatz.Id, ct);

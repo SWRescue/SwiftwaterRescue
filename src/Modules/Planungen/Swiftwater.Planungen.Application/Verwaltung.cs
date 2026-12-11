@@ -22,6 +22,12 @@ public sealed record PlanungZuruecksetzenBefehl(Guid Id);
 
 public sealed record PlanungLoeschenBefehl(Guid Id);
 
+/// <summary>Link der öffentlichen Ansicht einer Planung (OE-05).</summary>
+public sealed record PlanungOeffentlichAbfrage(Guid Id);
+
+/// <summary>Link der öffentlichen Ansicht einer Planung ein- oder ausschalten; nur vor dem Start (OE-05).</summary>
+public sealed record PlanungOeffentlichBefehl(Guid Id, OeffentlichAnfrage Daten);
+
 /// <summary>Planungen in der Verwaltung (UE-01, UE-06 bis UE-09, Recht «Übungen vorbereiten»).</summary>
 public sealed class PlanungenVerwaltung(
     IPlanungenSpeicher speicher,
@@ -29,6 +35,7 @@ public sealed class PlanungenVerwaltung(
     IGruppenVerzeichnis gruppen,
     IMitgliederVerzeichnis mitglieder,
     ISystemstart einsaetze,
+    IOeffentlicheAnsicht oeffentlich,
     TimeProvider zeit) :
     IHandler<PlanungenAbfrage, IReadOnlyList<PlanungDto>>,
     IHandler<PlanungNeuBefehl, PlanungDto>,
@@ -36,6 +43,8 @@ public sealed class PlanungenVerwaltung(
     IHandler<PlanungKopierenBefehl, PlanungDto>,
     IHandler<PlanungZuruecksetzenBefehl, PlanungDto>,
     IHandler<PlanungLoeschenBefehl, Erledigt>,
+    IHandler<PlanungOeffentlichAbfrage, OeffentlichDto>,
+    IHandler<PlanungOeffentlichBefehl, OeffentlichDto>,
     IHandler<PlanungsauswahlAbfrage, PlanungsauswahlDto>
 {
     public const int PlanungenMax = 500;
@@ -198,7 +207,26 @@ public sealed class PlanungenVerwaltung(
 
         speicher.Entfernen(p);
         await speicher.SpeichernAsync(ct);
+        await oeffentlich.PlanungEntfernenAsync(p.Id, ct);
         return Erledigt.Wert;
+    }
+
+    public async Task<Result<OeffentlichDto>> Handle(PlanungOeffentlichAbfrage anfrage, CancellationToken ct) =>
+        await speicher.PlanungAsync(anfrage.Id, ct) is { } p ? await oeffentlich.PlanungAsync(p.Id, ct) : Fehlt;
+
+    public async Task<Result<OeffentlichDto>> Handle(PlanungOeffentlichBefehl anfrage, CancellationToken ct)
+    {
+        if (await speicher.PlanungAsync(anfrage.Id, ct) is not { } p)
+        {
+            return Fehlt;
+        }
+
+        if (p.IstGestartet)
+        {
+            return Fehler.Konflikt("planungen.gestartet", "Die Planung ist gestartet; die öffentliche Ansicht steuert jetzt die Einsatzleitung.");
+        }
+
+        return await oeffentlich.PlanungSetzenAsync(p.Id, p.Titel, anfrage.Daten, ct);
     }
 
     public async Task<Result<PlanungsauswahlDto>> Handle(PlanungsauswahlAbfrage anfrage, CancellationToken ct)

@@ -61,7 +61,12 @@ public sealed class LageImEinsatz(ILageSpeicher speicher, IEinsatzZugriff einsae
             return geladen.Fehler!;
         }
 
-        var z = geladen.Wert;
+        return await LagebildAsync(geladen.Wert, ct);
+    }
+
+    /// <summary>Lagebild eines geladenen Einsatzes, auch für die öffentliche Ansicht (OE-02).</summary>
+    internal async Task<LagebildDto> LagebildAsync(EinsatzZugriffDto z, CancellationToken ct)
+    {
         var lage = await speicher.LageAsync(z.Id, ct);
         var einstellungen = await speicher.EinstellungenAsync(ct);
         var pls = lage is { PlsBreite: { } b, PlsLaenge: { } l } ? new PlsDto(b, l, lage.PlsZeit ?? z.Alarmzeit, lage.PlsZeit is null) : null;

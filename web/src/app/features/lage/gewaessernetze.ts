@@ -36,6 +36,8 @@ export class Gewaessernetze {
   private readonly netze = new Map<string, Eintrag>();
   /** Zählt geladene Netze hoch; die Karte rechnet dann neu. */
   readonly version = signal(0);
+  /** Andere Abfrage um einen PLS, z. B. die öffentliche Ansicht (OE-02); ohne Meldungen an den Server. */
+  abfrage?: (p: { radius: number; breite: number; laenge: number }) => Promise<GewaessernetzDto>;
 
   /** Stand des Netzes für einen PLS; lädt nach, wenn es fehlt oder zu klein ist (weiter = Radius für die ETA). */
   stand(q: LL, drift: number, weiter = 0): Netzstand {
@@ -81,7 +83,9 @@ export class Gewaessernetze {
 
   private async laden(q: LL, radius: number): Promise<Netz> {
     const params = { radius, breite: +q.lat.toFixed(6), laenge: +q.lon.toFixed(6) };
-    const r = await this.api.invoke(gewaessernetzAbfragen, params);
+    const r = this.abfrage
+      ? await this.abfrage(params)
+      : await this.api.invoke(gewaessernetzAbfragen, params);
     const wege = r.stand === 'Ausstehend' ? await this.direkt(r, params) : r.wege;
     return netzAus(zahlen(wege), radius);
   }
@@ -106,7 +110,7 @@ export class Gewaessernetze {
     }
     const ergebnisse: { adresse: string; ok: boolean; ms: number; fehler: string | null }[] = [];
     const melden = () => {
-      if (ergebnisse.length) {
+      if (ergebnisse.length && !this.abfrage) {
         void this.api
           .invoke(geraeteergebnisseMelden, { body: { ergebnisse } })
           .catch(() => undefined);
@@ -145,9 +149,11 @@ export class Gewaessernetze {
             art: e.tags?.['waterway'] ?? 'river',
             name: e.tags?.['name'] ?? null,
           }));
-        void this.api
-          .invoke(gewaessernetzMelden, { body: { ausschnitt, wege } })
-          .catch(() => undefined);
+        if (!this.abfrage) {
+          void this.api
+            .invoke(gewaessernetzMelden, { body: { ausschnitt, wege } })
+            .catch(() => undefined);
+        }
         return wege;
       } catch (f) {
         const abbruch = f instanceof DOMException && f.name === 'AbortError';

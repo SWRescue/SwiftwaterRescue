@@ -441,6 +441,58 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Nachrichten", "einsatz");
                 });
 
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.OeffentlicherLink", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Anonym")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Erstellt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("Log")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid?>("PlanungId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("Titel")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("TokenGeschuetzt")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("TokenHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId");
+
+                    b.HasIndex("PlanungId");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TokenHash")
+                        .IsUnique();
+
+                    b.ToTable("OeffentlicheLinks", "einsatz");
+                });
+
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Rettling", b =>
                 {
                     b.Property<Guid>("Id")
@@ -850,6 +902,14 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                         .HasForeignKey("EinsatzId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Swiftwater.Einsaetze.Domain.OeffentlicherLink", b =>
+                {
+                    b.HasOne("Swiftwater.Einsaetze.Domain.Einsatz", null)
+                        .WithMany()
+                        .HasForeignKey("EinsatzId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 
             modelBuilder.Entity("Swiftwater.Einsaetze.Domain.Rettling", b =>

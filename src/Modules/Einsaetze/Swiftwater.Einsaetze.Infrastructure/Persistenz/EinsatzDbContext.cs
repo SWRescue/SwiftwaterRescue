@@ -46,6 +46,8 @@ public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options,
 
     public DbSet<Feedbackantwort> Feedbackantworten => Set<Feedbackantwort>();
 
+    public DbSet<OeffentlicherLink> OeffentlicheLinks => Set<OeffentlicherLink>();
+
     /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
     protected override bool KonfigurationGehoertZu(Type konfiguration) =>
         base.KonfigurationGehoertZu(konfiguration) && konfiguration.Namespace?.EndsWith(".Push", StringComparison.Ordinal) != true;
@@ -282,6 +284,23 @@ internal sealed class FeedbackanfrageKonfiguration : IEntityTypeConfiguration<Fe
         builder.Ignore(r => r.Gefragte);
         builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(r => r.EinsatzId).IsUnique();
+    }
+}
+
+internal sealed class OeffentlicherLinkKonfiguration : IEntityTypeConfiguration<OeffentlicherLink>
+{
+    public void Configure(EntityTypeBuilder<OeffentlicherLink> builder)
+    {
+        builder.ToTable("OeffentlicheLinks");
+        builder.HasKey(l => l.Id);
+        builder.Property(l => l.Id).ValueGeneratedNever();
+        builder.Property(l => l.TokenHash).HasMaxLength(64);
+        builder.Property(l => l.TokenGeschuetzt).HasMaxLength(500);
+        builder.Property(l => l.Titel).HasMaxLength(OeffentlicherLink.TitelMaxLaenge);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(l => l.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(l => l.TokenHash).IsUnique();
+        builder.HasIndex(l => l.EinsatzId);
+        builder.HasIndex(l => l.PlanungId);
     }
 }
 
