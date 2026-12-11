@@ -28,6 +28,7 @@
   powershell -File deploy\iis\dev\deploy-dev.ps1 -All             # testbase und alle offenen PRs
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12 -Entfernen   # Site, App-Pool, Ordner und Datenbank von PR 12 löschen
   powershell -File deploy\iis\dev\deploy-dev.ps1 -Pr 12 -SqlServer 'localhost\SQLEXPRESS'
+  powershell -File deploy\iis\dev\deploy-dev.ps1 -All -PaketwarnungenErlauben   # NU1903 u. ä. nur als Warnung
 #>
 [CmdletBinding()]
 param(
@@ -43,7 +44,10 @@ param(
   [string] $SqlServer = 'localhost',
   [string] $DatenbankPraefix = 'SwiftwaterDev',
   [string] $Einstellungen,
-  [switch] $OhneWeb
+  [switch] $OhneWeb,
+  # Bekannte Sicherheitslücken in Paketen (NU1901 bis NU1904) nur als Warnung: Stände ausliefern, die erst
+  # nach einer neuen Meldung nicht mehr bauen, bis der PR die Korrektur von main übernommen hat. Nur für DEV.
+  [switch] $PaketwarnungenErlauben
 )
 
 $ErrorActionPreference = 'Stop'
@@ -336,6 +340,12 @@ function Deploy-Stand($name, $ref, $port) {
 
 git -C $repo fetch origin --prune --quiet; Check 'git fetch'
 
+if ($PaketwarnungenErlauben) {
+  # MSBuild übernimmt Umgebungsvariablen als Eigenschaften; paket.ps1 erbt sie.
+  Write-Warning 'Bekannte Sicherheitslücken in Paketen (NU1901 bis NU1904) gelten nur als Warnung.'
+  $env:WarningsNotAsErrors = 'NU1901;NU1902;NU1903;NU1904'
+}
+
 if ($All) {
   $Testbase = $true
   $Pr = @(gh pr list --repo SWRescue/SwiftwaterRescue --state open --json number --jq '.[].number' | ForEach-Object { [int]$_ })
@@ -349,8 +359,22 @@ if ($Entfernen) {
   return
 }
 
-if ($Testbase) { Deploy-Stand 'testbase' 'origin/main' $BasisPort }
-foreach ($n in $Pr) {
-  git -C $repo fetch origin "+refs/pull/$n/head:refs/remotes/origin/pr/$n" --quiet; Check "fetch PR $n"
-  Deploy-Stand "pr$n" "origin/pr/$n" ($PrBasisPort + $n)
+# Scheitert ein Stand (z. B. der Build), folgen die übrigen trotzdem; am Ende eine Übersicht.
+$gescheitert = @()
+$staende = @()
+if ($Testbase) { $staende += , @('testbase', 'origin/main', $BasisPort, $null) }
+foreach ($n in $Pr) { $staende += , @("pr$n", "origin/pr/$n", ($PrBasisPort + $n), $n) }
+foreach ($s in $staende) {
+  try {
+    if ($null -ne $s[3]) { git -C $repo fetch origin "+refs/pull/$($s[3])/head:refs/remotes/origin/pr/$($s[3])" --quiet; Check "fetch PR $($s[3])" }
+    Deploy-Stand $s[0] $s[1] $s[2]
+  } catch {
+    Write-Warning "$($s[0]) nicht ausgeliefert: $($_.Exception.Message)"
+    $gescheitert += $s[0]
+    $global:LASTEXITCODE = 0
+  }
+}
+if ($gescheitert) {
+  Write-Warning "Nicht ausgeliefert: $($gescheitert -join ', ') (von $($staende.Count))"
+  exit 1
 }
