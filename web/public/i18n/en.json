@@ -1547,7 +1547,8 @@
       "objekte": "Objects along the water",
       "pegel": "Gauging stations",
       "helikopter": "Helicopters",
-      "fotos": "Photos"
+      "fotos": "Photos",
+      "partner": "Partner organisations"
     },
     "fenster": {
       "menue": "Menu",
@@ -1566,7 +1567,8 @@
       "dokumente": "Documents for externals",
       "checklisten": "Checklists",
       "lagebild": "Situation report",
-      "oeffentlich": "Public view"
+      "oeffentlich": "Public view",
+      "partner": "Partner organisations"
     },
     "objekt_uebernehmen": "Adopt as fixed location",
     "objekt_uebernommen": "Adopted as fixed location."
@@ -3061,6 +3063,12 @@
     "gastgeber": "alerted",
     "org_beendet": "ended",
     "kanal": "Joint channel",
-    "kanal_nachricht": "Message to all organisations"
+    "kanal_nachricht": "Message to all organisations",
+    "partnerlage": "Partner organisations",
+    "nicht_erreichbar": "not reachable",
+    "zeigen": "Show",
+    "extern": "external",
+    "keine_kraefte": "No responders with a location.",
+    "keine_partnerlage": "No situation from partner organisations yet."
   }
 }

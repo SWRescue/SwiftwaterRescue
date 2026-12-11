@@ -36,4 +36,12 @@ internal sealed class Lagestand(ILageSpeicher speicher) : ILagestand
         IReadOnlyList<RettlingPlsDto> rettlinge = lage is null ? [] : [.. lage.Rettlinge.Select(r => new RettlingPlsDto(r.RettlingId, r.Breite, r.Laenge, r.Zeit))];
         return new LagestandDto(pls, rettlinge, lage?.Fliessgeschwindigkeit, markierungen);
     }
+
+    public async Task<IReadOnlyList<FesterStandortKurzDto>> FesteStandorteAsync(CancellationToken ct)
+    {
+        var aus = (await speicher.KategorienAsync(ct)).Where(k => !k.Eingeblendet).Select(k => k.Id).ToHashSet();
+        return [.. (await speicher.StandorteAsync(ct))
+            .Where(s => s.Aktiv && (s.KategorieId is not { } k || !aus.Contains(k)))
+            .Select(s => new FesterStandortKurzDto(s.Id, s.Name, s.Kuerzel, s.Farbe, s.Form.AlsDto(), s.Punkte.AlsDto(), s.Breite, s.Laenge))];
+    }
 }

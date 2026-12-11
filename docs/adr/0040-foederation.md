@@ -3,7 +3,7 @@
 Status: vorgeschlagen (11.12.2026, Claude); Prüfung durch den Auftraggeber
 
 ## Kontext
-Organisationen arbeiten bei grossen Einsätzen zusammen (PO-01 bis PO-13). Jede Organisation bleibt eigenständig: eigener Server oder eigener Mandant, eigene Daten, eigene Rechte. [ADR 0006](0006-foederation.md) legt das Modul `Foederation` mit einem Partnerkanal fest, der intern (anderer Mandant derselben Plattform) und extern (andere Instanz über HTTP) dieselben Prüfungen durchläuft. Dieses ADR hält das Protokoll v1 und die Verwaltung (Etappe 10d-1) sowie die gemeinsamen Einsätze (10d-2) fest.
+Organisationen arbeiten bei grossen Einsätzen zusammen (PO-01 bis PO-13). Jede Organisation bleibt eigenständig: eigener Server oder eigener Mandant, eigene Daten, eigene Rechte. [ADR 0006](0006-foederation.md) legt das Modul `Foederation` mit einem Partnerkanal fest, der intern (anderer Mandant derselben Plattform) und extern (andere Instanz über HTTP) dieselben Prüfungen durchläuft. Dieses ADR hält das Protokoll v1 und die Verwaltung (Etappe 10d-1) sowie die gemeinsamen Einsätze (10d-2) und die gemeinsame Lage mit den Rettlingen (10d-3) fest.
 
 ## Entscheid
 - **Vereinbarung je Partner** (Tabelle `foederation.Partner`): Name, Art (extern oder intern), Basisadresse und Kennung der Organisation beim Partner, gemeinsamer Schlüssel (extern, verschlüsselt über `IGeheimnisschutz`), Freigaben (alle oder ausgewählte Einsatzgruppen, Zuordnung der Einsatztypen des Partners zu eigenen) und der Stand aus dem letzten Test. Beide Seiten erfassen die Vereinbarung; jede legt selbst fest, was der Partner bei ihr darf (PO-03).
@@ -25,6 +25,12 @@ Organisationen arbeiten bei grossen Einsätzen zusammen (PO-01 bis PO-13). Jede 
 - **Ende** (PO-09): Das Ende beim Gastgeber beendet die verknüpften Einsätze der Partner (Teilnahmen, Aufzeichnung, Meldung «ende», Log `partner_ende`). Beendet ein Mitglied, erfährt es der Gastgeber und zeigt die Organisation als beendet.
 - **Datenschutz** (PO-12): Verbund und Kanal kommen über das EF-Modell in Export und Datenschutzauszug; der Schlüssel des Verbunds nicht. Beim Anonymisieren werden Personen der Partner im Kanal zu «–», die Texte wie die übrigen Freitexte behandelt.
 
+### Gemeinsame Lage und Rettlinge (10d-3)
+- **Lage der Partner** (PO-06, PO-07): `GET /einsaetze/{id}/gemeinsam/lage` liefert je übrige Organisation PLS, Markierungen, Einsatzkräfte (Name, Rolle, Standort), Externe und feste Standorte, nur lesend. Abfragen darf, wer teilnimmt oder teilgenommen hat, die Übungsleitung und wer jeden Einsatz leiten darf. Route `einsatz/lage`: Ein Mitglied fragt den Gastgeber, der Gastgeber antwortet mit der eigenen Lage und den Lagen der übrigen Partner ausser dem Anfragenden. Ein Zwischenspeicher hält die gesammelten Lagen 5 Sekunden lang, damit das Polling der Karten die Partner nicht überlastet. Nicht erreichbare Partner kommen mit Fehlercode und leeren Listen.
+- **Karte**: Die Ebene «Partnerorganisationen» ist je Organisation schaltbar. Die Elemente sind gestrichelt und tragen die Organisation im Titel. Im Fenster «Partnerorganisationen» stehen die Einsatzkräfte und Externen mit «Zeigen».
+- **Rettlinge** (PO-08): Rettlinge tragen im gemeinsamen Einsatz eine `VerbundKennung`. Route `einsatz/rettling` überträgt den ganzen Stand (Name, Beschreibung, Fundort, gerettet, entfernt). Der Empfänger gleicht ab, legt fehlende mit der nächsten eigenen Nummer an und protokolliert nur Unterschiede, mit der Herkunft «Person (Organisation)» im Feld `von`. Beim Aufbieten erhalten neue Partner die bestehenden Rettlinge. Der Gastgeber gibt weiter wie beim Kanal.
+- **Datenschutz**: Die Lage der Partner wird nicht gespeichert (nur im Arbeitsspeicher, kurz). Beim Anonymisieren wird die Herkunft `von` der Partner-Einträge zu «–».
+
 ## Folgen
-- Offen nach 10d-2: Lage und Listen der Partner auf der Karte (PO-06, PO-07), gemeinsame Rettlinge (PO-08), gemeinsame Konferenz (Rest von PO-09), gemeinsame Übungen (PO-10) und die native App (PO-11).
+- Offen nach 10d-3: Fahrzeuge der Partner (mit FZ-01), Folgen und Anrufen von Partnern (mit EK-03, EK-10), gemeinsame Konferenz (Rest von PO-09), gemeinsame Übungen (PO-10) und die native App (PO-11).
 - Die Uhren der Server müssen synchron laufen (NTP); sonst meldet der Test `foederation.zeit`.

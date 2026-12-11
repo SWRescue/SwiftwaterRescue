@@ -16,6 +16,11 @@ public static class EinsaetzeApplication
         services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundStartRoute>();
         services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundNachrichtRoute>();
         services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundEndeRoute>();
+        services.AddSingleton<Partnerlagecache>();
+        services.AddScoped<Partnerlagedienst>();
+        services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundLageRoute>();
+        services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundRettlingRoute>();
+        services.AddScoped<IHandler<PartnerlageAbfrage, IReadOnlyList<PartnerlageDto>>, PartnerlageAbfrageHandler>();
         services.AddScoped<IHandler<PartnerAufgebotAbfrage, IReadOnlyList<PartnerAufgebotDto>>, PartnerAufgebotAbfrageHandler>();
         services.AddScoped<IHandler<GemeinsamSchreibenBefehl, GemeinsamNachrichtDto>, GemeinsamSchreibenHandler>();
         services.AddScoped<IEinsatzVerzeichnis, EinsatzVerzeichnis>();

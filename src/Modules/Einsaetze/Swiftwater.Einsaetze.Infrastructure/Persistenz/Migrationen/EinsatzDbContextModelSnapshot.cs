@@ -528,6 +528,9 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("TenantId");
 
+                    b.Property<Guid?>("VerbundKennung")
+                        .HasColumnType("uniqueidentifier");
+
                     b.HasKey("Id");
 
                     b.HasIndex("EinsatzId");

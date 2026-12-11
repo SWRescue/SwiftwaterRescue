@@ -90,7 +90,7 @@ public sealed record GerettetBefehl(Guid Akteur, Guid EinsatzId, Guid Id, bool G
 /// <summary>Rettling entfernen: nur die Einsatzleitung.</summary>
 public sealed record RettlingEntfernenBefehl(Guid Akteur, Guid EinsatzId, Guid Id);
 
-public sealed class RettlingHandler(EinsatzDienst dienst) :
+public sealed class RettlingHandler(EinsatzDienst dienst, Verbunddienst? verbund = null) :
     IHandler<RettlingSpeichernBefehl, RettlingDto>,
     IHandler<FundortBefehl, RettlingDto>,
     IHandler<GerettetBefehl, RettlingDto>,
@@ -200,6 +200,12 @@ public sealed class RettlingHandler(EinsatzDienst dienst) :
 
         await dienst.Speicher.SpeichernAsync(ct);
         await dienst.Meldungen.GeaendertAsync(einsatzId, ct);
+        if (verbund is not null)
+        {
+            // PO-08: im gemeinsamen Einsatz sind Rettlinge geteilt
+            await verbund.RettlingTeilenAsync(akteur, einsatzId, ergebnis.Wert.Id, ct);
+        }
+
         return Abbildung.AlsDto(ergebnis.Wert);
     }
 }

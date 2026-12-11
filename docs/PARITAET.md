@@ -392,9 +392,9 @@ Regeln:
 | PO-03 | Foederation | 10 | umgesetzt | Jede Seite legt selbst fest, was der Partner bei ihr darf: welche Einsatzgruppen er aufbieten darf (alle … |  10d-1 Freigaben, 10d-2 Anwendung beim Aufgebot (ADR 0040) |
 | PO-04 | Foederation | 10 | umgesetzt | Wer alle Einsatzgruppen aufbieten darf, bietet beim Start und beim Nachbieten auch freigegebene Gruppen … |  10d-2 (ADR 0040) |
 | PO-05 | Foederation | 10 | umgesetzt | Der Partner erhält auf seinem Server einen eigenen, verknüpften Einsatz mit seinen Einstellungen, … |  10d-2 (ADR 0040) |
-| PO-06 | Foederation | 10 | offen | Im verknüpften Einsatz sieht jede Organisation die Lage der übrigen auf der Karte (PLS, Markierungen, … |  |
-| PO-07 | Foederation | 10 | offen | Die Fenster «Einsatzkräfte» und «Markierungen» zeigen je Partnerorganisation eine eigene, … |  |
-| PO-08 | Foederation | 10 | offen | Rettlinge sind gemeinsam: Erfassen, Bearbeiten, Fundort, «gerettet» und Entfernen gelten sofort in allen … |  |
+| PO-06 | Foederation | 10 | offen | Im verknüpften Einsatz sieht jede Organisation die Lage der übrigen auf der Karte (PLS, Markierungen, … | Teilweise in 10d-3: PLS, Markierungen, Einsatzkräfte, Externe und feste Standorte je Organisation als eigene Ebene; Fahrzeuge folgen mit FZ-01 |
+| PO-07 | Foederation | 10 | offen | Die Fenster «Einsatzkräfte» und «Markierungen» zeigen je Partnerorganisation eine eigene, … | Teilweise in 10d-3: Fenster «Partnerorganisationen» mit Einsatzkräften und Externen je Organisation und «Zeigen»; Folgen und Anrufen kommen mit EK-03 und EK-10 |
+| PO-08 | Foederation | 10 | umgesetzt | Rettlinge sind gemeinsam: Erfassen, Bearbeiten, Fundort, «gerettet» und Entfernen gelten sofort in allen … |  |
 | PO-09 | Foederation | 10 | offen | Gemeinsamer Kanal (alle Beteiligten mit Funktion «Nachrichten», ohne Benachrichtigung, im Einsatzlog jeder … |  Teilweise in 10d-2: gemeinsamer Kanal und Ende über alle Organisationen; gemeinsame Konferenz offen |
 | PO-10 | Foederation | 10 | offen | Gemeinsame Übungen: Eine vorbereitete Übung bietet Einsatzgruppen von Partnern auf und trägt Personen der … |  |
 | PO-11 | Foederation | 10 | offen | Die native App zeigt gemeinsame Einsätze wie die Web-App (Karte «Gemeinsamer Einsatz», Lage, Listen, … |  |

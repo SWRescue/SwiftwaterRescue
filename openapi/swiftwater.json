@@ -6907,6 +6907,79 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/gemeinsam/lage": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Lage der Partnerorganisationen im gemeinsamen Einsatz, nur lesend; leer ohne gemeinsamen Einsatz (PO-06, PO-07).",
+        "operationId": "PartnerlageAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartnerlageDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsaetze/{id}/log": {
       "get": {
         "tags": [
@@ -43443,6 +43516,60 @@
         },
         "description": "Eintrag (Einsatztyp oder Einsatzgruppe), eigener oder des Partners."
       },
+      "PartnerexterneDto": {
+        "required": [
+          "id",
+          "name",
+          "kuerzel",
+          "farbe",
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung beim Partner.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          }
+        },
+        "description": "Externe einer Partnerorganisation."
+      },
       "PartnerGespeichertDto": {
         "required": [
           "id",
@@ -43534,6 +43661,236 @@
         },
         "description": "Stand des Partners aus dem letzten Test."
       },
+      "PartnerkraftDto": {
+        "required": [
+          "id",
+          "name",
+          "rolle",
+          "farbe",
+          "breite",
+          "laenge",
+          "standortZeit"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung beim Partner.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "rolle": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Spezialrolle oder leer."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe der Spezialrolle."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort, sofern geteilt.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "standortZeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit des Standorts.",
+            "format": "date-time"
+          }
+        },
+        "description": "Einsatzkraft einer Partnerorganisation."
+      },
+      "PartnerlageDto": {
+        "required": [
+          "organisation",
+          "fehler",
+          "stand",
+          "pls",
+          "markierungen",
+          "einsatzkraefte",
+          "externe",
+          "standorte"
+        ],
+        "type": "object",
+        "properties": {
+          "organisation": {
+            "type": "string",
+            "description": "Name der Organisation."
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fehlercode, wenn sie nicht erreichbar ist; dann sind die Listen leer."
+          },
+          "stand": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt der Abfrage.",
+            "format": "date-time"
+          },
+          "pls": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "PLS oder leer.",
+                "$ref": "#/components/schemas/PartnerPlsDto"
+              }
+            ]
+          },
+          "markierungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnermarkierungDto"
+            },
+            "description": "Markierungen, Bereiche und Linien."
+          },
+          "einsatzkraefte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerkraftDto"
+            },
+            "description": "Teilnehmende."
+          },
+          "externe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerexterneDto"
+            },
+            "description": "Externe."
+          },
+          "standorte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerstandortDto"
+            },
+            "description": "Feste Standorte."
+          }
+        },
+        "description": "Lage einer Partnerorganisation im gemeinsamen Einsatz (PO-06, PO-07); nur lesend."
+      },
+      "PartnermarkierungDto": {
+        "required": [
+          "id",
+          "form",
+          "name",
+          "farbe",
+          "symbol",
+          "punkte"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung beim Partner.",
+            "format": "uuid"
+          },
+          "form": {
+            "type": "string",
+            "description": "Punkt, Bereich oder Linie."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "#rrggbb."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatzsymbol."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge] je Punkt."
+          }
+        },
+        "description": "Markierung einer Partnerorganisation."
+      },
+      "PartnerPlsDto": {
+        "required": [
+          "breite",
+          "laenge",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Breite.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Länge.",
+            "format": "double"
+          },
+          "zeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit des PLS.",
+            "format": "date-time"
+          }
+        },
+        "description": "PLS einer Partnerorganisation."
+      },
       "PartnerSpeichernDto": {
         "required": [
           "name",
@@ -43605,6 +43962,82 @@
           }
         },
         "description": "Vereinbarung anlegen oder ändern."
+      },
+      "PartnerstandortDto": {
+        "required": [
+          "id",
+          "name",
+          "kuerzel",
+          "farbe",
+          "form",
+          "punkte",
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung beim Partner.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe."
+          },
+          "form": {
+            "type": "string",
+            "description": "Punkt, Bereich oder Linie."
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Breite, Länge] je Punkt."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Bezugspunkt.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Bezugspunkt.",
+            "format": "double"
+          }
+        },
+        "description": "Fester Standort einer Partnerorganisation."
       },
       "PartnertestDto": {
         "required": [
