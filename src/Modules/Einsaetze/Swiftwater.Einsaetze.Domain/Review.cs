@@ -20,6 +20,22 @@ public static class Reviewfeldarten
 
     public static IReadOnlyList<string> Alle { get; } = [Zwischentitel, Text, Mehrzeilig, Datum, Uhrzeit, Zahl, Auswahl, JaNein, Bilder];
 
+    /// <summary>Arten der Fragen des Einsatzfeedbacks: wie im Review, ohne Bilder (LO-18).</summary>
+    public static IReadOnlyList<string> Feedback { get; } = [Zwischentitel, Text, Mehrzeilig, Datum, Uhrzeit, Zahl, Auswahl, JaNein];
+
+    /// <summary>Prüft einen Wert nach der Art des Feldes.</summary>
+    public static bool WertGueltig(Reviewfeld f, string wert) => f.Art switch
+    {
+        Text => wert.Length <= Review.TextMaxLaenge && !wert.Contains('\n', StringComparison.Ordinal),
+        Mehrzeilig => wert.Length <= Review.MehrzeiligMaxLaenge,
+        Datum => DateOnly.TryParseExact(wert, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _),
+        Uhrzeit => TimeOnly.TryParseExact(wert, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out _),
+        Zahl => wert.Length <= 30 && double.TryParse(wert, NumberStyles.Float, CultureInfo.InvariantCulture, out var z) && double.IsFinite(z),
+        Auswahl => f.Optionen?.Contains(wert) == true,
+        JaNein => wert is "1",
+        _ => false,
+    };
+
     /// <summary>Arten ohne eigenen Wert (Zwischentitel, Bilder).</summary>
     public static bool HatWert(string art) => art is not (Zwischentitel or Bilder);
 }
@@ -31,12 +47,13 @@ public static class Reviewabschnitte
     public const string Einsatzkraefte = "people";
     public const string Rettlinge = "res";
     public const string Externe = "ext";
+    public const string Feedback = "fb";
     public const string Log = "log";
 
-    public static IReadOnlyList<string> Alle { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Log];
+    public static IReadOnlyList<string> Alle { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Feedback, Log];
 
     /// <summary>Standard: alle ausser dem Einsatzlog.</summary>
-    public static IReadOnlyList<string> Standard { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe];
+    public static IReadOnlyList<string> Standard { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Feedback];
 }
 
 /// <summary>Zustand eines Review.</summary>
@@ -86,6 +103,8 @@ public sealed class Revieweinrichtung : Entity<Guid>, IMandantGebunden
     public const int BezeichnungMaxLaenge = 200;
     public const int HinweisMaxLaenge = 500;
     public const int OptionMaxLaenge = 100;
+    public const int FeedbackFelderMax = 40;
+    public const int EinleitungMaxLaenge = 1000;
 
     /// <summary>Logo als Data-URL, höchstens 1.5 MB Bild (Base64 rund 2 Mio. Zeichen).</summary>
     public const int LogoMaxLaenge = 2_100_000;
@@ -101,6 +120,11 @@ public sealed class Revieweinrichtung : Entity<Guid>, IMandantGebunden
         Titel = "After Action Review";
         Organisation = string.Empty;
         FelderJson = "[]";
+        FeedbackAn = true;
+        FeedbackEinleitung = string.Empty;
+        FeedbackTage = 7;
+        FeedbackTypenJson = "[]";
+        FeedbackFelderJson = "[]";
     }
 
     public MandantId TenantId { get; private set; }
@@ -121,6 +145,33 @@ public sealed class Revieweinrichtung : Entity<Guid>, IMandantGebunden
     public IReadOnlyList<string> Downloads => _downloads;
 
     public IReadOnlyList<Reviewfeld> Felder => JsonSerializer.Deserialize<List<Reviewfeld>>(FelderJson, Json) ?? [];
+
+    /// <summary>Einsatzfeedback möglich (LO-18).</summary>
+    public bool FeedbackAn { get; private set; }
+
+    /// <summary>Text über den Fragen.</summary>
+    public string FeedbackEinleitung { get; private set; }
+
+    /// <summary>Frist in Tagen.</summary>
+    public int FeedbackTage { get; private set; }
+
+    /// <summary>Antworten in Review und Dokument ohne Namen («Rückmeldung n»).</summary>
+    public bool FeedbackAnonym { get; private set; }
+
+    public string FeedbackTypenJson { get; private set; }
+
+    public string FeedbackFelderJson { get; private set; }
+
+    /// <summary>Zuletzt vergebene Nummer einer Fragekennung (<c>q&lt;n&gt;</c>).</summary>
+    public int FeedbackSeq { get; private set; }
+
+    /// <summary>Einsatztypen, bei denen das Einsatzende das Feedback automatisch anfordert.</summary>
+    public IReadOnlyList<Guid> FeedbackTypen => JsonSerializer.Deserialize<List<Guid>>(FeedbackTypenJson, Json) ?? [];
+
+    public IReadOnlyList<Reviewfeld> FeedbackFelder => JsonSerializer.Deserialize<List<Reviewfeld>>(FeedbackFelderJson, Json) ?? [];
+
+    /// <summary>Feedback lässt sich anfordern: eingeschaltet und mindestens eine Frage.</summary>
+    public bool FeedbackMoeglich => FeedbackAn && FeedbackFelder.Any(f => Reviewfeldarten.HatWert(f.Art));
 
     /// <summary>Die klassischen Fragen des After Action Review.</summary>
     public static Revieweinrichtung Standard()
@@ -144,6 +195,16 @@ public sealed class Revieweinrichtung : Entity<Guid>, IMandantGebunden
         ];
         e.FelderJson = JsonSerializer.Serialize(felder, Json);
         e.Seq = felder.Count;
+        List<Reviewfeld> fragen =
+        [
+            new("q1", Reviewfeldarten.Mehrzeilig, "Was lief aus deiner Sicht gut?"),
+            new("q2", Reviewfeldarten.Mehrzeilig, "Was lief weniger gut?", "Probleme, Unklarheiten, Material"),
+            new("q3", Reviewfeldarten.Mehrzeilig, "Was sollten wir beim nächsten Mal anders machen?"),
+            new("q4", Reviewfeldarten.Auswahl, "Wie beurteilst du den Einsatz insgesamt?", null, ["sehr gut", "gut", "genügend", "ungenügend"]),
+        ];
+        e.FeedbackFelderJson = JsonSerializer.Serialize(fragen, Json);
+        e.FeedbackSeq = fragen.Count;
+        e.FeedbackEinleitung = "Deine Rückmeldung hilft, den Einsatz im After Action Review auszuwerten. Kurze Stichworte genügen.";
         e._abschnitte.AddRange(Reviewabschnitte.Standard);
         e._downloads.AddRange([$"{Reviewformate.Word}:rel", $"{Reviewformate.Pdf}:rel"]);
         return e;
@@ -187,14 +248,76 @@ public sealed class Revieweinrichtung : Entity<Guid>, IMandantGebunden
             return Fehler.Validierung("review.einstellung_ungueltig", "Unbekannter Abschnitt oder unbekanntes Dokument.");
         }
 
-        var bisher = Felder.Select(f => f.Id).ToHashSet();
-        var seq = Seq;
+        var geprueft = FelderPruefen(felder, Felder, Seq, "f", Reviewfeldarten.Alle);
+        if (!geprueft.IstErfolg)
+        {
+            return geprueft.Fehler;
+        }
+
+        var (neu, seq) = geprueft.Wert;
+        Titel = titel;
+        Organisation = organisation;
+        Logo = string.IsNullOrEmpty(logo) ? null : logo;
+        FelderJson = JsonSerializer.Serialize(neu, Json);
+        Seq = seq;
+        _abschnitte.Clear();
+        _abschnitte.AddRange(Reviewabschnitte.Alle.Where(abschnitte.Contains));
+        _downloads.Clear();
+        _downloads.AddRange(Reviewformate.Downloads.Where(downloads.Contains));
+        return Result.Erfolg();
+    }
+
+    /// <summary>
+    /// Feedback einrichten (LO-18): ein/aus, Einleitung, Frist in Tagen, Antworten ohne Namen, Einsatztypen mit
+    /// automatischer Anforderung beim Einsatzende und Fragen (Kennungen <c>q&lt;n&gt;</c>, nie wieder vergeben).
+    /// </summary>
+    public Result FeedbackSetzen(bool an, string? einleitung, int tage, bool anonym, IReadOnlyCollection<Guid> typen, IReadOnlyList<Reviewfeld> felder)
+    {
+        ArgumentNullException.ThrowIfNull(typen);
+        ArgumentNullException.ThrowIfNull(felder);
+        einleitung = einleitung?.Trim() ?? string.Empty;
+        if (einleitung.Length > EinleitungMaxLaenge)
+        {
+            return Fehler.Validierung("feedback.einleitung_ungueltig", $"Die Einleitung hat höchstens {EinleitungMaxLaenge} Zeichen.");
+        }
+
+        if (tage is < Feedbackanfrage.TageMin or > Feedbackanfrage.TageMax)
+        {
+            return Feedbackanfrage.FristUngueltig;
+        }
+
+        if (felder.Count > FeedbackFelderMax || typen.Count > 500)
+        {
+            return Fehler.Validierung("review.zu_viele_felder", $"Höchstens {FeedbackFelderMax} Fragen.");
+        }
+
+        var geprueft = FelderPruefen(felder, FeedbackFelder, FeedbackSeq, "q", Reviewfeldarten.Feedback);
+        if (!geprueft.IstErfolg)
+        {
+            return geprueft.Fehler;
+        }
+
+        FeedbackAn = an;
+        FeedbackEinleitung = einleitung;
+        FeedbackTage = tage;
+        FeedbackAnonym = anonym;
+        FeedbackTypenJson = JsonSerializer.Serialize(typen.Distinct().ToList(), Json);
+        FeedbackFelderJson = JsonSerializer.Serialize(geprueft.Wert.Felder, Json);
+        FeedbackSeq = geprueft.Wert.Seq;
+        return Result.Erfolg();
+    }
+
+    /// <summary>Prüft Felder; Felder ohne Kennung sind neu und erhalten <paramref name="praefix"/> mit der nächsten Nummer.</summary>
+    private static Result<(List<Reviewfeld> Felder, int Seq)> FelderPruefen(
+        IReadOnlyList<Reviewfeld> felder, IReadOnlyList<Reviewfeld> bisherige, int seq, string praefix, IReadOnlyList<string> arten)
+    {
+        var bisher = bisherige.Select(f => f.Id).ToHashSet();
         var neu = new List<Reviewfeld>();
         foreach (var f in felder)
         {
             var bezeichnung = f.Bezeichnung?.Trim() ?? string.Empty;
             var hinweis = string.IsNullOrWhiteSpace(f.Hinweis) ? null : f.Hinweis.Trim();
-            if (!Reviewfeldarten.Alle.Contains(f.Art) || bezeichnung.Length is 0 or > BezeichnungMaxLaenge || hinweis?.Length > HinweisMaxLaenge)
+            if (!arten.Contains(f.Art) || bezeichnung.Length is 0 or > BezeichnungMaxLaenge || hinweis?.Length > HinweisMaxLaenge)
             {
                 return Fehler.Validierung("review.feld_ungueltig", $"Jedes Feld braucht eine Art und eine Bezeichnung bis {BezeichnungMaxLaenge} Zeichen.");
             }
@@ -214,7 +337,7 @@ public sealed class Revieweinrichtung : Entity<Guid>, IMandantGebunden
             string id;
             if (string.IsNullOrEmpty(f.Id))
             {
-                id = $"f{++seq}";
+                id = $"{praefix}{++seq}";
             }
             else if (bisher.Contains(f.Id) && neu.All(n => n.Id != f.Id))
             {
@@ -228,16 +351,7 @@ public sealed class Revieweinrichtung : Entity<Guid>, IMandantGebunden
             neu.Add(new Reviewfeld(id, f.Art, bezeichnung, hinweis, optionen));
         }
 
-        Titel = titel;
-        Organisation = organisation;
-        Logo = string.IsNullOrEmpty(logo) ? null : logo;
-        FelderJson = JsonSerializer.Serialize(neu, Json);
-        Seq = seq;
-        _abschnitte.Clear();
-        _abschnitte.AddRange(Reviewabschnitte.Alle.Where(abschnitte.Contains));
-        _downloads.Clear();
-        _downloads.AddRange(Reviewformate.Downloads.Where(downloads.Contains));
-        return Result.Erfolg();
+        return (neu, seq);
     }
 }
 
@@ -302,7 +416,7 @@ public sealed class Review : Entity<Guid>, IMandantGebunden
                 continue;
             }
 
-            if (!Gueltig(f, wert))
+            if (!Reviewfeldarten.WertGueltig(f, wert))
             {
                 return Fehler.Validierung("review.wert_ungueltig", $"Ungültiger Wert im Feld «{f.Bezeichnung}».");
             }
@@ -351,18 +465,6 @@ public sealed class Review : Entity<Guid>, IMandantGebunden
 
         return Result.Erfolg();
     }
-
-    private static bool Gueltig(Reviewfeld f, string wert) => f.Art switch
-    {
-        Reviewfeldarten.Text => wert.Length <= TextMaxLaenge && !wert.Contains('\n', StringComparison.Ordinal),
-        Reviewfeldarten.Mehrzeilig => wert.Length <= MehrzeiligMaxLaenge,
-        Reviewfeldarten.Datum => DateOnly.TryParseExact(wert, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _),
-        Reviewfeldarten.Uhrzeit => TimeOnly.TryParseExact(wert, "HH:mm", CultureInfo.InvariantCulture, DateTimeStyles.None, out _),
-        Reviewfeldarten.Zahl => wert.Length <= 30 && double.TryParse(wert, NumberStyles.Float, CultureInfo.InvariantCulture, out var z) && double.IsFinite(z),
-        Reviewfeldarten.Auswahl => f.Optionen?.Contains(wert) == true,
-        Reviewfeldarten.JaNein => wert is "1",
-        _ => false,
-    };
 }
 
 /// <summary>Bild eines Review (Feldart Bilder oder als Marke <c>[Bild &lt;id&gt;]</c> in einem mehrzeiligen Feld).</summary>

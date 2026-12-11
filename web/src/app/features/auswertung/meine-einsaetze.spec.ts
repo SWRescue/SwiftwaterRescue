@@ -6,6 +6,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { Api } from '../../core/api/generiert/api';
 import { meinLogAbfragen } from '../../core/api/generiert/fn/einsatz/mein-log-abfragen';
 import { meineEinsaetzeAbfragen } from '../../core/api/generiert/fn/einsatz/meine-einsaetze-abfragen';
+import { meinFeedbackSpeichern } from '../../core/api/generiert/fn/einsatz/mein-feedback-speichern';
+import { meineFeedbacksAbfragen } from '../../core/api/generiert/fn/einsatz/meine-feedbacks-abfragen';
 import { meineStatistikAbfragen } from '../../core/api/generiert/fn/einsatz/meine-statistik-abfragen';
 import { Dateien } from '../dokumente/dateien';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
@@ -51,6 +53,29 @@ describe('MeineEinsaetze', () => {
               replay: true,
               reviewFreigegeben: true,
               reviewGesichert: false,
+            },
+          ],
+        };
+      }
+      if (fn === meineFeedbacksAbfragen) {
+        return {
+          einleitung: 'Bitte kurz antworten',
+          anonym: true,
+          felder: [
+            { id: 'q1', art: 'area', bezeichnung: 'Was lief gut?', hinweis: null, optionen: null },
+            { id: 'q2', art: 'check', bezeichnung: 'Zufrieden', hinweis: null, optionen: null },
+          ],
+          anfragen: [
+            {
+              einsatzId: 'e1',
+              typname: 'Wasser',
+              typfarbe: '#0055aa',
+              meldung: 'Person im Fluss',
+              alarmzeit: '2026-12-01T10:00:00Z',
+              bis: '2026-12-08T10:00:00Z',
+              mitteilung: null,
+              beantwortet: null,
+              werte: {},
             },
           ],
         };
@@ -122,5 +147,25 @@ describe('MeineEinsaetze', () => {
       'meine/einsaetze/e1/review/dokument?format=pdf&sprache=de',
     );
     expect(el.querySelector('[data-test="mein-review-gesichert"]')).toBeNull();
+  });
+
+  it('beantwortet eine offene Feedback-Anfrage', async () => {
+    const { fixture, invoke } = await erzeugen('anonym', []);
+    const el: HTMLElement = fixture.nativeElement;
+    expect(el.querySelector('[data-test="mein-feedback"]')?.textContent).toContain(
+      'Bitte kurz antworten',
+    );
+    const feld = el.querySelector('#me1-q1') as HTMLTextAreaElement;
+    feld.value = 'Gute Absprache';
+    feld.dispatchEvent(new Event('input'));
+    (el.querySelector('#me1-q2') as HTMLInputElement).click();
+    fixture.detectChanges();
+    (el.querySelector('[data-test="fb-senden"]') as HTMLButtonElement).click();
+    await ruhe();
+    expect(invoke).toHaveBeenCalledWith(meinFeedbackSpeichern, {
+      mandant: 'demo',
+      id: 'e1',
+      body: { werte: { q1: 'Gute Absprache', q2: '1' } },
+    });
   });
 });

@@ -731,6 +731,17 @@
       "nicht_freigegeben": "La review non è approvata.",
       "format_ungueltig": "Formato sconosciuto.",
       "keine_sicherung": "Non esiste un PDF archiviato."
+    },
+    "feedback": {
+      "aus": "Il feedback sull’intervento è disattivato.",
+      "niemand": "Non c’è nessuno a cui chiedere.",
+      "nicht_offen": "La richiesta è chiusa o scaduta.",
+      "keine_anfrage": "Per questo intervento non è stato richiesto alcun feedback.",
+      "frist_ungueltig": "La scadenza è da 1 a 90 giorni.",
+      "mitteilung_ungueltig": "Il messaggio ha al massimo 500 caratteri.",
+      "wert_ungueltig": "Una risposta non corrisponde alla domanda.",
+      "leer": "Rispondi ad almeno una domanda.",
+      "einleitung_ungueltig": "L’introduzione ha al massimo 1000 caratteri."
     }
   },
   "recht": {
@@ -2523,7 +2534,13 @@
     "aus": "La consultazione degli interventi conclusi è disattivata nell'organizzazione.",
     "anonym": "Le altre persone e le vittime appaiono in forma anonima.",
     "log": "Registro",
-    "keine": "Ancora nessun intervento concluso."
+    "keine": "Ancora nessun intervento concluso.",
+    "feedback": "Feedback sull’intervento",
+    "feedback_anonym": "Le tue risposte compaiono senza nome.",
+    "feedback_bis": "entro il {{ datum }}",
+    "feedback_beantwortet": "risposto",
+    "feedback_senden": "Invia risposta",
+    "feedback_gesendet": "Grazie per il tuo feedback."
   },
   "einsicht": {
     "titel": "Configurare i miei interventi",
@@ -2675,6 +2692,38 @@
     "status_text_rel": "Approvata il {{ datum }} da {{ person }}",
     "status_text_nr": "Segnata come non rilevante",
     "ja": "Sì",
-    "nein": "No"
+    "nein": "No",
+    "abschnitt_fb": "Feedback sull’intervento",
+    "feedback": "Feedback sull’intervento",
+    "rueckmeldung": "Risposta {{ n }}",
+    "frage": "Domanda",
+    "antwort": "Risposta",
+    "reiter_feedback": "Feedback",
+    "reiter_log": "Registro dell’intervento",
+    "log_suche": "Cerca nel registro",
+    "feedback_aus": "Il feedback sull’intervento è disattivato.",
+    "feedback_offen": "aperto",
+    "feedback_geschlossen": "chiuso",
+    "feedback_stand": "{{ beantwortet }} su {{ gefragt }} hanno risposto, scadenza {{ bis }}",
+    "feedback_von": "Richiesto il {{ datum }} da {{ person }}",
+    "feedback_automatisch": "Richiesto automaticamente il {{ datum }}",
+    "feedback_erinnert": "promemoria il {{ datum }}",
+    "feedback_ausstehend": "In sospeso",
+    "feedback_keine_anfrage": "Non ancora richiesto. È possibile chiedere a {{ personen }} partecipanti.",
+    "feedback_tage": "Scadenza in giorni",
+    "feedback_mitteilung": "Messaggio alle persone interpellate",
+    "feedback_anfordern": "Richiedi feedback",
+    "feedback_erinnern": "Invia promemoria",
+    "feedback_schliessen": "Chiudi",
+    "feedback_angefordert": "Feedback richiesto, {{ anzahl }} persone avvisate.",
+    "feedback_abgeschlossen": "Feedback chiuso.",
+    "feedback_uebersicht": "Panoramica",
+    "feedback_keine": "Ancora nessuna risposta.",
+    "feedback_einrichtung_hinweis": "Dopo l’intervento i partecipanti rispondono alle domande in «I miei interventi». Le risposte compaiono nel review e nel documento.",
+    "feedback_an": "Feedback sull’intervento attivo",
+    "feedback_anonym": "Mostra le risposte senza nomi",
+    "feedback_einleitung": "Introduzione sopra le domande",
+    "feedback_typen": "Richiedi automaticamente alla fine di",
+    "feedback_fragen": "Domande"
   }
 }

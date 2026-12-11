@@ -30,6 +30,8 @@ import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 import { Dateien, speichern } from '../dokumente/dateien';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
+import { FeedbackFelder } from './feedback-felder';
+import { ReviewFeedback } from './review-feedback';
 import { dauer } from './statistik-werte';
 
 /** Höchstgrösse eines Bildes (wie der Server, LO-13). */
@@ -71,6 +73,8 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
     RouterLink,
     Karte,
     Meldung,
+    FeedbackFelder,
+    ReviewFeedback,
   ],
   template: `
     <section *transloco="let t">
@@ -78,6 +82,12 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
         <a [routerLink]="meine() ? '../..' : '../../statistik'" data-test="review-zurueck"
           >← {{ t(meine() ? 'meine_einsaetze.titel' : 'statistik.titel') }}</a
         >
+        @if (!meine() && darfReplay()) {
+          ·
+          <a [routerLink]="['../../aufzeichnungen', id()]" data-test="review-replay">{{
+            t('aufzeichnung.replay')
+          }}</a>
+        }
       </p>
       @if (daten.error(); as e) {
         <sw-meldung data-test="review-fehler">{{ t(fehler(e)) }}</sw-meldung>
@@ -123,207 +133,245 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
           }}</sw-meldung>
         }
 
-        <sw-karte>
-          <h3>{{ t('review.dokumente') }}</h3>
-          <div class="knoepfe">
-            <select [(ngModel)]="sprache" name="sprache" [attr.aria-label]="t('review.sprache')">
-              @for (s of sprachen; track s) {
-                <option [value]="s">{{ s.toUpperCase() }}</option>
-              }
-            </select>
-            @if (!meine()) {
-              <label>
-                <input type="checkbox" [(ngModel)]="anonym" name="anonym" data-test="anonym" />
-                {{ t('review.anonym') }}
-              </label>
-            }
-            @for (f of formate; track f) {
-              <button
-                type="button"
-                [disabled]="!erlaubt(r, f) || aktion.laeuft()"
-                (click)="herunterladen(r, f)"
-                [attr.data-test]="'dokument-' + f"
-              >
-                {{ t('review.format_' + f) }}
-              </button>
-            }
-          </div>
-          @if (!formate.some(erlaubtFuer(r))) {
-            <p class="hinweis">{{ t('review.dokumente_nicht_erlaubt') }}</p>
-          }
-        </sw-karte>
-
-        <form (ngSubmit)="speichernUnd(false)" data-test="review-form">
-          <sw-karte>
-            @for (f of r.einrichtung.felder; track f.id) {
-              @switch (f.art) {
-                @case ('head') {
-                  <h3>{{ f.bezeichnung }}</h3>
-                }
-                @case ('img') {
-                  <fieldset>
-                    <legend>{{ f.bezeichnung }}</legend>
-                    @if (f.hinweis) {
-                      <p class="hinweis">{{ f.hinweis }}</p>
-                    }
-                    <ng-container
-                      *ngTemplateOutlet="bilderListe; context: { $implicit: f, r: r }"
-                    ></ng-container>
-                  </fieldset>
-                }
-                @default {
-                  <div class="feld" [attr.data-test]="'feld-' + f.id">
-                    <label [for]="'r-' + f.id">{{ f.bezeichnung }}</label>
-                    @if (f.hinweis) {
-                      <small class="hinweis">{{ f.hinweis }}</small>
-                    }
-                    @if (!bearbeitbar()) {
-                      <span class="wert">{{ anzeige(f) }}</span>
-                    } @else {
-                      @switch (f.art) {
-                        @case ('area') {
-                          <textarea
-                            [id]="'r-' + f.id"
-                            rows="5"
-                            [ngModel]="wert(f)"
-                            (ngModelChange)="setzen(f, $event)"
-                            [name]="f.id!"
-                            (blur)="pos[f.id!] = $any($event.target).selectionStart"
-                          ></textarea>
-                        }
-                        @case ('select') {
-                          <select
-                            [id]="'r-' + f.id"
-                            [ngModel]="wert(f)"
-                            (ngModelChange)="setzen(f, $event)"
-                            [name]="f.id!"
-                          >
-                            <option value=""></option>
-                            @for (o of f.optionen ?? []; track o) {
-                              <option [value]="o">{{ o }}</option>
-                            }
-                          </select>
-                        }
-                        @case ('check') {
-                          <input
-                            [id]="'r-' + f.id"
-                            type="checkbox"
-                            [checked]="wert(f) === '1'"
-                            (change)="setzen(f, $any($event.target).checked ? '1' : '')"
-                          />
-                        }
-                        @default {
-                          <input
-                            [id]="'r-' + f.id"
-                            [type]="eingabeTyp(f.art)"
-                            [step]="f.art === 'number' ? 'any' : null"
-                            [ngModel]="wert(f)"
-                            (ngModelChange)="setzen(f, $event)"
-                            [name]="f.id!"
-                          />
-                        }
-                      }
-                    }
-                  </div>
-                  @if (f.art === 'area') {
-                    <ng-container
-                      *ngTemplateOutlet="bilderListe; context: { $implicit: f, r: r }"
-                    ></ng-container>
-                  }
-                }
-              }
-            }
-            @if (bearbeitbar()) {
+        <div class="arbeitsplatz" [class.mit-seite]="!meine()">
+          <div class="haupt-spalte">
+            <sw-karte>
+              <h3>{{ t('review.dokumente') }}</h3>
               <div class="knoepfe">
-                <button
-                  class="haupt"
-                  type="submit"
-                  [disabled]="aktion.laeuft()"
-                  data-test="speichern"
+                <select
+                  [(ngModel)]="sprache"
+                  name="sprache"
+                  [attr.aria-label]="t('review.sprache')"
                 >
-                  {{ t('allgemein.speichern') }}
-                </button>
-                @if (r.darfFreigeben) {
+                  @for (s of sprachen; track s) {
+                    <option [value]="s">{{ s.toUpperCase() }}</option>
+                  }
+                </select>
+                @if (!meine()) {
+                  <label>
+                    <input
+                      type="checkbox"
+                      [ngModel]="anonym()"
+                      (ngModelChange)="anonym.set($event)"
+                      name="anonym"
+                      data-test="anonym"
+                    />
+                    {{ t('review.anonym') }}
+                  </label>
+                }
+                @for (f of formate; track f) {
                   <button
                     type="button"
-                    (click)="speichernUnd(true)"
-                    [disabled]="aktion.laeuft()"
-                    data-test="freigeben"
+                    [disabled]="!erlaubt(r, f) || aktion.laeuft()"
+                    (click)="herunterladen(r, f)"
+                    [attr.data-test]="'dokument-' + f"
                   >
-                    {{ t('review.speichern_freigeben') }}
+                    {{ t('review.format_' + f) }}
                   </button>
                 }
               </div>
-            }
-          </sw-karte>
-        </form>
-
-        @if (!meine() && (r.darfBearbeiten || r.darfFreigeben)) {
-          <sw-karte>
-            <h3>{{ t('review.status') }}</h3>
-            <div class="knoepfe">
-              @if (zustand(r) !== 'nr' && (zustand(r) !== 'rel' || r.darfFreigeben)) {
-                <button type="button" (click)="status(2)" data-test="nicht-relevant">
-                  {{ t('review.nicht_relevant') }}
-                </button>
+              @if (!formate.some(erlaubtFuer(r))) {
+                <p class="hinweis">{{ t('review.dokumente_nicht_erlaubt') }}</p>
               }
-              @if (zustand(r) !== 'wip' && (zustand(r) !== 'rel' || r.darfFreigeben)) {
-                <button type="button" (click)="status(0)" data-test="in-arbeit">
-                  {{ t('review.wieder_in_arbeit') }}
-                </button>
-              }
-              @if (zustand(r) !== 'rel' && r.darfFreigeben) {
-                <button type="button" (click)="status(1)" data-test="status-freigeben">
-                  {{ t('review.freigeben') }}
-                </button>
-              }
-            </div>
-          </sw-karte>
-        }
-
-        @if (r.einrichtung.abschnitte.includes('people')) {
-          <sw-karte>
-            <h3>{{ t('review.einsatzkraefte') }}</h3>
-            <table class="liste" data-test="review-personen">
-              <tbody>
-                @for (p of r.einsatzkraefte; track $index) {
-                  <tr>
-                    <td translate="no">{{ p.name }}</td>
-                    <td translate="no">{{ p.einrueckoption ?? '' }}</td>
-                    <td>{{ p.angenommen | date: 'HH:mm' }}</td>
-                    <td>{{ dauer(p.sekunden) }}</td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td class="hinweis">{{ t('review.keine') }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </sw-karte>
-        }
-        @for (a of eintragAbschnitte; track a.code) {
-          @if (r.einrichtung.abschnitte.includes(a.code)) {
-            <sw-karte>
-              <h3>{{ t(a.titel) }}</h3>
-              <ul [attr.data-test]="'review-' + a.code">
-                @for (x of a.liste(r); track $index) {
-                  <li>
-                    <strong translate="no">{{ x.name }}</strong>
-                    @if (x.zeit) {
-                      · {{ x.zeit | date: 'HH:mm' }}
-                    }
-                    @if (x.beschreibung) {
-                      <br /><span translate="no">{{ x.beschreibung }}</span>
-                    }
-                  </li>
-                } @empty {
-                  <li class="hinweis">{{ t('review.keine') }}</li>
-                }
-              </ul>
             </sw-karte>
+
+            <form (ngSubmit)="speichernUnd(false)" data-test="review-form">
+              <sw-karte>
+                @for (f of r.einrichtung.felder; track f.id) {
+                  @switch (f.art) {
+                    @case ('head') {
+                      <h3>{{ f.bezeichnung }}</h3>
+                    }
+                    @case ('img') {
+                      <fieldset>
+                        <legend>{{ f.bezeichnung }}</legend>
+                        @if (f.hinweis) {
+                          <p class="hinweis">{{ f.hinweis }}</p>
+                        }
+                        <ng-container
+                          *ngTemplateOutlet="bilderListe; context: { $implicit: f, r: r }"
+                        ></ng-container>
+                      </fieldset>
+                    }
+                    @default {
+                      <div class="feld" [attr.data-test]="'feld-' + f.id">
+                        <label [for]="'r-' + f.id">{{ f.bezeichnung }}</label>
+                        @if (f.hinweis) {
+                          <small class="hinweis">{{ f.hinweis }}</small>
+                        }
+                        @if (!bearbeitbar()) {
+                          <span class="wert">{{ anzeige(f) }}</span>
+                        } @else {
+                          @switch (f.art) {
+                            @case ('area') {
+                              <textarea
+                                [id]="'r-' + f.id"
+                                rows="5"
+                                [ngModel]="wert(f)"
+                                (ngModelChange)="setzen(f, $event)"
+                                [name]="f.id!"
+                                (blur)="pos[f.id!] = $any($event.target).selectionStart"
+                              ></textarea>
+                            }
+                            @case ('select') {
+                              <select
+                                [id]="'r-' + f.id"
+                                [ngModel]="wert(f)"
+                                (ngModelChange)="setzen(f, $event)"
+                                [name]="f.id!"
+                              >
+                                <option value=""></option>
+                                @for (o of f.optionen ?? []; track o) {
+                                  <option [value]="o">{{ o }}</option>
+                                }
+                              </select>
+                            }
+                            @case ('check') {
+                              <input
+                                [id]="'r-' + f.id"
+                                type="checkbox"
+                                [checked]="wert(f) === '1'"
+                                (change)="setzen(f, $any($event.target).checked ? '1' : '')"
+                              />
+                            }
+                            @default {
+                              <input
+                                [id]="'r-' + f.id"
+                                [type]="eingabeTyp(f.art)"
+                                [step]="f.art === 'number' ? 'any' : null"
+                                [ngModel]="wert(f)"
+                                (ngModelChange)="setzen(f, $event)"
+                                [name]="f.id!"
+                              />
+                            }
+                          }
+                        }
+                      </div>
+                      @if (f.art === 'area') {
+                        <ng-container
+                          *ngTemplateOutlet="bilderListe; context: { $implicit: f, r: r }"
+                        ></ng-container>
+                      }
+                    }
+                  }
+                }
+                @if (bearbeitbar()) {
+                  <div class="knoepfe">
+                    <button
+                      class="haupt"
+                      type="submit"
+                      [disabled]="aktion.laeuft()"
+                      data-test="speichern"
+                    >
+                      {{ t('allgemein.speichern') }}
+                    </button>
+                    @if (r.darfFreigeben) {
+                      <button
+                        type="button"
+                        (click)="speichernUnd(true)"
+                        [disabled]="aktion.laeuft()"
+                        data-test="freigeben"
+                      >
+                        {{ t('review.speichern_freigeben') }}
+                      </button>
+                    }
+                  </div>
+                }
+              </sw-karte>
+            </form>
+
+            @if (!meine() && (r.darfBearbeiten || r.darfFreigeben)) {
+              <sw-karte>
+                <h3>{{ t('review.status') }}</h3>
+                <div class="knoepfe">
+                  @if (zustand(r) !== 'nr' && (zustand(r) !== 'rel' || r.darfFreigeben)) {
+                    <button type="button" (click)="status(2)" data-test="nicht-relevant">
+                      {{ t('review.nicht_relevant') }}
+                    </button>
+                  }
+                  @if (zustand(r) !== 'wip' && (zustand(r) !== 'rel' || r.darfFreigeben)) {
+                    <button type="button" (click)="status(0)" data-test="in-arbeit">
+                      {{ t('review.wieder_in_arbeit') }}
+                    </button>
+                  }
+                  @if (zustand(r) !== 'rel' && r.darfFreigeben) {
+                    <button type="button" (click)="status(1)" data-test="status-freigeben">
+                      {{ t('review.freigeben') }}
+                    </button>
+                  }
+                </div>
+              </sw-karte>
+            }
+
+            @if (r.einrichtung.abschnitte.includes('people')) {
+              <sw-karte>
+                <h3>{{ t('review.einsatzkraefte') }}</h3>
+                <table class="liste" data-test="review-personen">
+                  <tbody>
+                    @for (p of r.einsatzkraefte; track $index) {
+                      <tr>
+                        <td translate="no">{{ p.name }}</td>
+                        <td translate="no">{{ p.einrueckoption ?? '' }}</td>
+                        <td>{{ p.angenommen | date: 'HH:mm' }}</td>
+                        <td>{{ dauer(p.sekunden) }}</td>
+                      </tr>
+                    } @empty {
+                      <tr>
+                        <td class="hinweis">{{ t('review.keine') }}</td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </sw-karte>
+            }
+            @for (a of eintragAbschnitte; track a.code) {
+              @if (r.einrichtung.abschnitte.includes(a.code)) {
+                <sw-karte>
+                  <h3>{{ t(a.titel) }}</h3>
+                  <ul [attr.data-test]="'review-' + a.code">
+                    @for (x of a.liste(r); track $index) {
+                      <li>
+                        <strong translate="no">{{ x.name }}</strong>
+                        @if (x.zeit) {
+                          · {{ x.zeit | date: 'HH:mm' }}
+                        }
+                        @if (x.beschreibung) {
+                          <br /><span translate="no">{{ x.beschreibung }}</span>
+                        }
+                      </li>
+                    } @empty {
+                      <li class="hinweis">{{ t('review.keine') }}</li>
+                    }
+                  </ul>
+                </sw-karte>
+              }
+            }
+
+            @if (meine() && r.einrichtung.abschnitte.includes('fb') && r.feedback.length) {
+              <sw-karte>
+                <h3>{{ t('review.feedback') }}</h3>
+                @for (a of r.feedback; track a.id) {
+                  <details data-test="review-fb-antwort">
+                    <summary translate="no">
+                      {{ a.name ?? t('review.rueckmeldung', { n: a.nummer }) }}
+                    </summary>
+                    <sw-feedback-felder
+                      [felder]="r.einrichtung.feedback?.felder ?? []"
+                      [werte]="a.werte"
+                      [lesend]="true"
+                      [praefix]="'a' + a.nummer + '-'"
+                    />
+                  </details>
+                }
+              </sw-karte>
+            }
+          </div>
+          @if (!meine()) {
+            <aside class="seite">
+              <sw-review-feedback [id]="id()" [anonym]="anonym()" />
+            </aside>
           }
-        }
+        </div>
 
         <ng-template #bilderListe let-f let-r="r">
           <div class="bilder">
@@ -372,6 +420,22 @@ export function markeEinfuegen(text: string, marke: string, pos: number | null):
     </section>
   `,
   styles: `
+    .arbeitsplatz.mit-seite {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 70rem) {
+      .arbeitsplatz.mit-seite {
+        grid-template-columns: minmax(0, 3fr) minmax(18rem, 2fr);
+        align-items: start;
+      }
+      .seite {
+        position: sticky;
+        top: 0.5rem;
+        max-height: calc(100vh - 1rem);
+        overflow: auto;
+      }
+    }
     .feld {
       display: flex;
       flex-direction: column;
@@ -431,6 +495,7 @@ export class Review {
   protected readonly formate = ['docx', 'pdf'] as const;
   protected readonly sprachen = ['de', 'en', 'fr', 'it'];
   protected readonly darfArchiv = this.kontext.darf('aar_arch');
+  protected readonly darfReplay = this.kontext.darf('stats');
 
   /** Einsatz. */
   readonly id = input.required<string>();
@@ -438,7 +503,7 @@ export class Review {
   readonly meine = input(false);
 
   protected sprache = this.transloco.getActiveLang();
-  protected anonym = false;
+  protected readonly anonym = signal(false);
   /** Letzte Schreibmarke je mehrzeiligem Feld, für Bildmarken. */
   protected readonly pos: Record<string, number | null> = {};
   protected readonly werte = signal<Record<string, string>>({});
@@ -625,7 +690,7 @@ export class Review {
   }
 
   protected async herunterladen(r: ReviewDto, format: string): Promise<void> {
-    const anonym = !this.meine() && this.anonym ? '&anonym=true' : '';
+    const anonym = !this.meine() && this.anonym() ? '&anonym=true' : '';
     await this.aktion.ausfuehren(null, async () => {
       const blob = await this.dateien.laden(
         this.kontext.kennung(),

@@ -1,5 +1,7 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
+  computed,
   Component,
   effect,
   inject,
@@ -11,6 +13,8 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { revieweinrichtungAbfragen } from '../../core/api/generiert/fn/review/revieweinrichtung-abfragen';
 import { revieweinrichtungSpeichern } from '../../core/api/generiert/fn/review/revieweinrichtung-speichern';
+import { einsatzkonfigurationAbfragen } from '../../core/api/generiert/fn/einsatzkonfiguration/einsatzkonfiguration-abfragen';
+import { FeedbackeinrichtungDto } from '../../core/api/generiert/models/feedbackeinrichtung-dto';
 import { RevieweinrichtungDto } from '../../core/api/generiert/models/revieweinrichtung-dto';
 import { ReviewfeldDto } from '../../core/api/generiert/models/reviewfeld-dto';
 import { fehlerSchluessel } from '../../core/fehler';
@@ -31,7 +35,14 @@ export const FELDARTEN = [
   'check',
   'img',
 ];
-export const ABSCHNITTE = ['inc', 'people', 'res', 'ext', 'log'];
+export const ABSCHNITTE = ['inc', 'people', 'res', 'ext', 'fb', 'log'];
+/** Fragearten des Einsatzfeedbacks: wie im Review, ohne Bilder (LO-18). */
+export const FEEDBACKARTEN = FELDARTEN.filter((a) => a !== 'img');
+
+/** Leere Feedback-Einrichtung, falls der Server keine liefert. */
+export function feedbackLeer(): FeedbackeinrichtungDto {
+  return { an: false, einleitung: '', tage: 7, anonym: false, typen: [], felder: [] };
+}
 export const ZUSTAENDE = ['wip', 'rel', 'nr'];
 
 /** Verschiebt ein Element um eine Stelle; ausserhalb der Liste bleibt sie gleich. */
@@ -57,10 +68,12 @@ export function optionenLesen(text: string): string[] {
   ];
 }
 
+type Liste = 'felder' | 'feedback';
+
 /** After Action Review einrichten (LO-13): Felder, Abschnitte, Kopf und erlaubte Dokumente; Recht aar_cfg. */
 @Component({
   selector: 'sw-review-einrichtung',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, NgTemplateOutlet, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('review.einrichtung') }}</h2>
@@ -156,77 +169,162 @@ export function optionenLesen(text: string): string[] {
 
           <sw-karte>
             <h3>{{ t('review.felder') }}</h3>
-            @for (f of e.felder; track $index; let i = $index) {
-              <fieldset class="zeile" data-test="feld">
-                <select
-                  [(ngModel)]="f.art"
-                  [name]="'art' + i"
-                  [attr.aria-label]="t('review.feldart')"
-                >
-                  @for (a of feldarten; track a) {
-                    <option [value]="a">{{ t('review.art_' + a) }}</option>
-                  }
-                </select>
-                <input
-                  [(ngModel)]="f.bezeichnung"
-                  [name]="'bez' + i"
-                  required
-                  maxlength="200"
-                  [placeholder]="t('review.bezeichnung')"
-                  data-test="bezeichnung"
-                />
-                <input
-                  [(ngModel)]="f.hinweis"
-                  [name]="'hin' + i"
-                  maxlength="500"
-                  [placeholder]="t('review.hinweis_feld')"
-                />
-                @if (f.art === 'select') {
-                  <textarea
-                    rows="3"
-                    [ngModel]="
-                      (f.optionen ?? []).join(
-                        '
-'
-                      )
-                    "
-                    (ngModelChange)="f.optionen = optionen($event)"
-                    [name]="'opt' + i"
-                    [placeholder]="t('review.optionen')"
-                    data-test="optionen"
-                  ></textarea>
-                }
-                <span class="knoepfe">
-                  <button
-                    type="button"
-                    (click)="bewegen(i, -1)"
-                    [attr.aria-label]="t('review.hoch')"
-                  >
-                    ↑
-                  </button>
-                  <button
-                    type="button"
-                    (click)="bewegen(i, 1)"
-                    [attr.aria-label]="t('review.runter')"
-                  >
-                    ↓
-                  </button>
-                  <button type="button" (click)="entfernen(i)" data-test="feld-entfernen">
-                    {{ t('allgemein.entfernen') }}
-                  </button>
-                </span>
-              </fieldset>
-            }
-            <button type="button" (click)="hinzufuegen()" data-test="feld-neu">
-              {{ t('review.feld_neu') }}
-            </button>
+            <ng-container
+              *ngTemplateOutlet="
+                editor;
+                context: { $implicit: e.felder, liste: 'felder', arten: feldarten }
+              "
+            ></ng-container>
             <p class="hinweis">{{ t('review.felder_hinweis') }}</p>
+          </sw-karte>
+
+          <sw-karte data-test="feedback-einrichtung">
+            @if (fb(); as fb) {
+              <h3>{{ t('review.feedback') }}</h3>
+              <p class="hinweis">{{ t('review.feedback_einrichtung_hinweis') }}</p>
+              <label>
+                <input
+                  type="checkbox"
+                  [ngModel]="fb.an"
+                  (ngModelChange)="fbSetzen({ an: $event })"
+                  name="fbAn"
+                  data-test="fb-an"
+                />
+                {{ t('review.feedback_an') }}
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                  [ngModel]="fb.anonym"
+                  (ngModelChange)="fbSetzen({ anonym: $event })"
+                  name="fbAnonym"
+                  data-test="fb-anonym"
+                />
+                {{ t('review.feedback_anonym') }}
+              </label>
+              <label class="feld">
+                {{ t('review.feedback_tage') }}
+                <input
+                  type="number"
+                  min="1"
+                  max="90"
+                  [ngModel]="fb.tage"
+                  (ngModelChange)="fbSetzen({ tage: $event })"
+                  name="fbTage"
+                  data-test="fb-tage"
+                />
+              </label>
+              <label class="feld">
+                {{ t('review.feedback_einleitung') }}
+                <textarea
+                  rows="3"
+                  maxlength="1000"
+                  [ngModel]="fb.einleitung"
+                  (ngModelChange)="fbSetzen({ einleitung: $event })"
+                  name="fbEinleitung"
+                  data-test="fb-einleitung"
+                ></textarea>
+              </label>
+              @if (typen().length) {
+                <fieldset>
+                  <legend>{{ t('review.feedback_typen') }}</legend>
+                  @for (ty of typen(); track ty.id) {
+                    <label>
+                      <input
+                        type="checkbox"
+                        [checked]="fb.typen.includes(ty.id)"
+                        (change)="typUmschalten(ty.id, $any($event.target).checked)"
+                        [attr.data-test]="'fb-typ-' + ty.id"
+                      />
+                      <span translate="no">{{ ty.name }}</span>
+                    </label>
+                  }
+                </fieldset>
+              }
+              <h4>{{ t('review.feedback_fragen') }}</h4>
+              <ng-container
+                *ngTemplateOutlet="
+                  editor;
+                  context: { $implicit: fb.felder, liste: 'feedback', arten: feedbackarten }
+                "
+              ></ng-container>
+            }
           </sw-karte>
           <button class="haupt" type="submit" [disabled]="aktion.laeuft()" data-test="speichern">
             {{ t('allgemein.speichern') }}
           </button>
         </form>
       }
+      <ng-template #editor let-felder let-liste="liste" let-arten="arten">
+        @for (f of felder; track $index; let i = $index) {
+          <fieldset class="zeile" [attr.data-test]="liste === 'felder' ? 'feld' : 'fb-feld'">
+            <select
+              [(ngModel)]="f.art"
+              [name]="liste + 'art' + i"
+              [attr.aria-label]="t('review.feldart')"
+            >
+              @for (a of arten; track a) {
+                <option [value]="a">{{ t('review.art_' + a) }}</option>
+              }
+            </select>
+            <input
+              [(ngModel)]="f.bezeichnung"
+              [name]="liste + 'bez' + i"
+              required
+              maxlength="200"
+              [placeholder]="t('review.bezeichnung')"
+              data-test="bezeichnung"
+            />
+            <input
+              [(ngModel)]="f.hinweis"
+              [name]="liste + 'hin' + i"
+              maxlength="500"
+              [placeholder]="t('review.hinweis_feld')"
+            />
+            @if (f.art === 'select') {
+              <textarea
+                rows="3"
+                [ngModel]="
+                  (f.optionen ?? []).join(
+                    '
+'
+                  )
+                "
+                (ngModelChange)="f.optionen = optionen($event)"
+                [name]="liste + 'opt' + i"
+                [placeholder]="t('review.optionen')"
+                data-test="optionen"
+              ></textarea>
+            }
+            <span class="knoepfe">
+              <button
+                type="button"
+                (click)="bewegen(liste, i, -1)"
+                [attr.aria-label]="t('review.hoch')"
+              >
+                ↑
+              </button>
+              <button
+                type="button"
+                (click)="bewegen(liste, i, 1)"
+                [attr.aria-label]="t('review.runter')"
+              >
+                ↓
+              </button>
+              <button type="button" (click)="entfernen(liste, i)" data-test="feld-entfernen">
+                {{ t('allgemein.entfernen') }}
+              </button>
+            </span>
+          </fieldset>
+        }
+        <button
+          type="button"
+          (click)="hinzufuegen(liste)"
+          [attr.data-test]="liste === 'felder' ? 'feld-neu' : 'fb-feld-neu'"
+        >
+          {{ t('review.feld_neu') }}
+        </button>
+      </ng-template>
     </section>
   `,
   styles: `
@@ -260,6 +358,7 @@ export class ReviewEinrichtung {
   protected readonly aktion = new Aktion();
   protected readonly fehler = fehlerSchluessel;
   protected readonly feldarten = FELDARTEN;
+  protected readonly feedbackarten = FEEDBACKARTEN;
   protected readonly abschnitte = ABSCHNITTE;
   protected readonly zustaende = ZUSTAENDE;
   protected readonly optionen = optionenLesen;
@@ -271,6 +370,18 @@ export class ReviewEinrichtung {
     loader: ({ params: mandant }) => this.api.invoke(revieweinrichtungAbfragen, { mandant }),
   });
 
+  /** Einsatztypen für das automatische Feedback; ohne Leserecht bleibt die Liste leer. */
+  private readonly konfiguration = resource({
+    params: () => this.kontext.kennung() || undefined,
+    loader: ({ params: mandant }) => this.api.invoke(einsatzkonfigurationAbfragen, { mandant }),
+  });
+  protected readonly typen = computed(() =>
+    ((this.konfiguration.hasValue() ? this.konfiguration.value()?.einsatztypen : null) ?? []).map(
+      (t) => ({ id: t.id, name: t.name }),
+    ),
+  );
+  protected readonly fb = computed(() => this.e()?.feedback ?? null);
+
   constructor() {
     effect(() => {
       const d = this.daten.value();
@@ -280,6 +391,14 @@ export class ReviewEinrichtung {
           felder: d.felder.map((f) => ({ ...f, optionen: f.optionen ? [...f.optionen] : null })),
           abschnitte: [...d.abschnitte],
           downloads: [...d.downloads],
+          feedback: {
+            ...(d.feedback ?? feedbackLeer()),
+            typen: [...(d.feedback?.typen ?? [])],
+            felder: (d.feedback?.felder ?? []).map((f) => ({
+              ...f,
+              optionen: f.optionen ? [...f.optionen] : null,
+            })),
+          },
         });
       }
     });
@@ -303,7 +422,19 @@ export class ReviewEinrichtung {
     }));
   }
 
-  protected hinzufuegen(): void {
+  /** Ändert die Felder des Reviews oder die Fragen des Feedbacks. */
+  private felderAendern(liste: Liste, f: (felder: ReviewfeldDto[]) => ReviewfeldDto[]): void {
+    this.aendern((e) =>
+      liste === 'felder'
+        ? { ...e, felder: f(e.felder) }
+        : {
+            ...e,
+            feedback: { ...(e.feedback ?? feedbackLeer()), felder: f(e.feedback?.felder ?? []) },
+          },
+    );
+  }
+
+  protected hinzufuegen(liste: Liste): void {
     const neu: ReviewfeldDto = {
       id: null,
       art: 'text',
@@ -311,15 +442,32 @@ export class ReviewEinrichtung {
       hinweis: null,
       optionen: null,
     };
-    this.aendern((e) => ({ ...e, felder: [...e.felder, neu] }));
+    this.felderAendern(liste, (felder) => [...felder, neu]);
   }
 
-  protected bewegen(i: number, richtung: -1 | 1): void {
-    this.aendern((e) => ({ ...e, felder: verschieben(e.felder, i, richtung) }));
+  protected bewegen(liste: Liste, i: number, richtung: -1 | 1): void {
+    this.felderAendern(liste, (felder) => verschieben(felder, i, richtung));
   }
 
-  protected entfernen(i: number): void {
-    this.aendern((e) => ({ ...e, felder: e.felder.filter((_, j) => j !== i) }));
+  protected entfernen(liste: Liste, i: number): void {
+    this.felderAendern(liste, (felder) => felder.filter((_, j) => j !== i));
+  }
+
+  protected fbSetzen(teil: Partial<FeedbackeinrichtungDto>): void {
+    this.aendern((e) => ({ ...e, feedback: { ...(e.feedback ?? feedbackLeer()), ...teil } }));
+  }
+
+  protected typUmschalten(id: string, an: boolean): void {
+    this.aendern((e) => {
+      const fb = e.feedback ?? feedbackLeer();
+      return {
+        ...e,
+        feedback: {
+          ...fb,
+          typen: an ? [...new Set([...fb.typen, id])] : fb.typen.filter((x) => x !== id),
+        },
+      };
+    });
   }
 
   protected async logo(ev: Event): Promise<void> {
@@ -342,12 +490,18 @@ export class ReviewEinrichtung {
     if (!e) {
       return;
     }
-    const body = {
+    const bereinigen = (felder: ReviewfeldDto[]) =>
+      felder.map((f) => ({ ...f, optionen: f.art === 'select' ? (f.optionen ?? []) : null }));
+    const body: RevieweinrichtungDto = {
       ...e,
-      felder: e.felder.map((f) => ({
-        ...f,
-        optionen: f.art === 'select' ? (f.optionen ?? []) : null,
-      })),
+      felder: bereinigen(e.felder),
+      feedback: e.feedback
+        ? {
+            ...e.feedback,
+            tage: Number(e.feedback.tage) || 7,
+            felder: bereinigen(e.feedback.felder),
+          }
+        : null,
     };
     const ok = await this.aktion.ausfuehren('organisation.gespeichert', () =>
       this.api.invoke(revieweinrichtungSpeichern, { mandant: this.kontext.kennung(), body }),

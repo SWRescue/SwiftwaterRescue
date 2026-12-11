@@ -54,6 +54,7 @@ function dto(teil: Partial<ReviewDto> = {}): ReviewDto {
     ],
     rettlinge: [],
     externe: [],
+    feedback: [],
     darfBearbeiten: true,
     darfFreigeben: true,
     ...teil,

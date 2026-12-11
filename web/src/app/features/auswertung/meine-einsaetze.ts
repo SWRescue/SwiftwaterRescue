@@ -7,21 +7,26 @@ import {
   resource,
   signal,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { meinLogAbfragen } from '../../core/api/generiert/fn/einsatz/mein-log-abfragen';
 import { meineEinsaetzeAbfragen } from '../../core/api/generiert/fn/einsatz/meine-einsaetze-abfragen';
+import { meinFeedbackSpeichern } from '../../core/api/generiert/fn/einsatz/mein-feedback-speichern';
+import { meineFeedbacksAbfragen } from '../../core/api/generiert/fn/einsatz/meine-feedbacks-abfragen';
 import { meineStatistikAbfragen } from '../../core/api/generiert/fn/einsatz/meine-statistik-abfragen';
 import { EinsatzlogDto } from '../../core/api/generiert/models/einsatzlog-dto';
 import { MeinEinsatzDto } from '../../core/api/generiert/models/mein-einsatz-dto';
 import { fehlerSchluessel } from '../../core/fehler';
+import { Aktion } from '../../shared/aktion/aktion';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 import { Dateien, speichern } from '../dokumente/dateien';
 import { logWerte } from '../einsatz/einsatz';
 import { farbeOk } from '../lage/grundkarte';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
+import { FeedbackFelder } from './feedback-felder';
 import { Monatsbalken, StatistikFilterFelder } from './statistik-filter';
 import { dateiname } from './review';
 import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
@@ -41,6 +46,8 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
     Meldung,
     StatistikFilterFelder,
     Monatsbalken,
+    FormsModule,
+    FeedbackFelder,
   ],
   template: `
     <section *transloco="let t">
@@ -92,6 +99,59 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
           }
         }
       </sw-karte>
+
+      @if (feedbacks.value(); as fb) {
+        @if (fb.anfragen.length) {
+          <sw-karte data-test="mein-feedback">
+            <h3>{{ t('meine_einsaetze.feedback') }}</h3>
+            @if (fb.einleitung) {
+              <p class="einleitung">{{ fb.einleitung }}</p>
+            }
+            @if (fb.anonym) {
+              <p class="hinweis">{{ t('meine_einsaetze.feedback_anonym') }}</p>
+            }
+            @if (fbAktion.meldung(); as m) {
+              <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'" data-test="fb-meldung">{{
+                t(m.text)
+              }}</sw-meldung>
+            }
+            @for (a of fb.anfragen; track a.einsatzId) {
+              <details [open]="!a.beantwortet" [attr.data-test]="'fb-anfrage-' + a.einsatzId">
+                <summary>
+                  <span class="punkt" [style.background]="farbe(a.typfarbe ?? '')"></span>
+                  <span translate="no">{{ a.typname }} · {{ a.meldung }}</span>
+                  · {{ a.alarmzeit | date: 'dd.MM.yyyy' }} ·
+                  {{
+                    t('meine_einsaetze.feedback_bis', { datum: (a.bis | date: 'dd.MM.yyyy') ?? '' })
+                  }}
+                  @if (a.beantwortet) {
+                    <span class="chip ok">{{ t('meine_einsaetze.feedback_beantwortet') }}</span>
+                  }
+                </summary>
+                @if (a.mitteilung) {
+                  <p translate="no" class="einleitung">{{ a.mitteilung }}</p>
+                }
+                <form (ngSubmit)="feedbackSpeichern(a.einsatzId)">
+                  <sw-feedback-felder
+                    [felder]="fb.felder"
+                    [werte]="fbWerte()[a.einsatzId] ?? a.werte"
+                    (werteChange)="fbSetzen(a.einsatzId, $event)"
+                    [praefix]="'m' + a.einsatzId + '-'"
+                  />
+                  <button
+                    class="haupt"
+                    type="submit"
+                    [disabled]="fbAktion.laeuft()"
+                    data-test="fb-senden"
+                  >
+                    {{ t('meine_einsaetze.feedback_senden') }}
+                  </button>
+                </form>
+              </details>
+            }
+          </sw-karte>
+        }
+      }
 
       @if (meldung(); as m) {
         <sw-meldung data-test="mein-meldung">{{ t(m) }}</sw-meldung>
@@ -222,6 +282,15 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
     .chip {
       margin-left: 0.3rem;
     }
+    .chip.ok {
+      border-color: var(--ok);
+    }
+    .einleitung {
+      white-space: pre-wrap;
+    }
+    details {
+      margin-bottom: 0.6rem;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -264,6 +333,39 @@ export class MeineEinsaetze {
     },
     loader: ({ params }) => this.api.invoke(meinLogAbfragen, params),
   });
+
+  /** Offene Feedback-Anfragen an mich (LO-17). */
+  protected readonly feedbacks = resource({
+    params: () => this.kontext.kennung() || undefined,
+    loader: ({ params: mandant }) => this.api.invoke(meineFeedbacksAbfragen, { mandant }),
+  });
+  protected readonly fbAktion = new Aktion();
+  /** Ungespeicherte Eingaben je Einsatz. */
+  protected readonly fbWerte = signal<Record<string, Record<string, string>>>({});
+
+  protected fbSetzen(einsatzId: string, werte: Record<string, string>): void {
+    this.fbWerte.update((w) => ({ ...w, [einsatzId]: werte }));
+  }
+
+  protected async feedbackSpeichern(einsatzId: string): Promise<void> {
+    const bisher = this.feedbacks.value()?.anfragen.find((a) => a.einsatzId === einsatzId);
+    const werte = this.fbWerte()[einsatzId] ?? bisher?.werte ?? {};
+    const ok = await this.fbAktion.ausfuehren('meine_einsaetze.feedback_gesendet', () =>
+      this.api.invoke(meinFeedbackSpeichern, {
+        mandant: this.kontext.kennung(),
+        id: einsatzId,
+        body: { werte },
+      }),
+    );
+    if (ok) {
+      this.fbWerte.update((w) => {
+        const neu = { ...w };
+        delete neu[einsatzId];
+        return neu;
+      });
+      this.feedbacks.reload();
+    }
+  }
 
   private readonly knoepfe = computed(() => new Set(this.liste.value()?.einsicht.knoepfe ?? []));
 

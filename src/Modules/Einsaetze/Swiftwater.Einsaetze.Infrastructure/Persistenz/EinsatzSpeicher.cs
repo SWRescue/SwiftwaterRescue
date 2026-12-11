@@ -136,6 +136,24 @@ internal sealed class EinsatzSpeicher(EinsatzDbContext db) : IEinsatzSpeicher
 
     public void Hinzufuegen(Reviewsicherung sicherung) => db.Reviewsicherungen.Add(sicherung);
 
+    public Task<Feedbackanfrage?> FeedbackanfrageAsync(Guid einsatzId, CancellationToken ct) =>
+        db.Feedbackanfragen.FirstOrDefaultAsync(a => a.EinsatzId == einsatzId, ct);
+
+    public async Task<IReadOnlyList<Feedbackanfrage>> OffeneFeedbackanfragenAsync(DateTimeOffset jetzt, CancellationToken ct) =>
+        await db.Feedbackanfragen.AsNoTracking().Where(a => a.Geschlossen == null && a.Bis > jetzt).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Feedbackantwort>> FeedbackantwortenAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Feedbackantworten.Where(a => a.EinsatzId == einsatzId).OrderBy(a => a.Erstellt).ThenBy(a => a.Id).ToListAsync(ct);
+
+    public async Task<IReadOnlyList<Feedbackantwort>> FeedbackantwortenVonAsync(Guid kontoId, IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct) =>
+        await db.Feedbackantworten.Where(a => a.KontoId == kontoId && einsatzIds.Contains(a.EinsatzId)).ToListAsync(ct);
+
+    public void Hinzufuegen(Feedbackanfrage anfrage) => db.Feedbackanfragen.Add(anfrage);
+
+    public void Hinzufuegen(Feedbackantwort antwort) => db.Feedbackantworten.Add(antwort);
+
+    public void Entfernen(Feedbackantwort antwort) => db.Feedbackantworten.Remove(antwort);
+
     public void Hinzufuegen(Einsatz einsatz) => db.Einsaetze.Add(einsatz);
 
     public void Hinzufuegen(Teilnahme teilnahme) => db.Teilnahmen.Add(teilnahme);

@@ -731,6 +731,17 @@
       "nicht_freigegeben": "The review is not approved.",
       "format_ungueltig": "Unknown format.",
       "keine_sicherung": "There is no archived PDF."
+    },
+    "feedback": {
+      "aus": "Incident feedback is turned off.",
+      "niemand": "There is nobody who can be asked.",
+      "nicht_offen": "The request is closed or has expired.",
+      "keine_anfrage": "No feedback was requested for this incident.",
+      "frist_ungueltig": "The deadline must be 1 to 90 days.",
+      "mitteilung_ungueltig": "The message has at most 500 characters.",
+      "wert_ungueltig": "An answer does not match the question.",
+      "leer": "Please answer at least one question.",
+      "einleitung_ungueltig": "The introduction has at most 1000 characters."
     }
   },
   "recht": {
@@ -2523,7 +2534,13 @@
     "aus": "Viewing completed incidents is switched off in this organisation.",
     "anonym": "Other persons and casualties are shown anonymously.",
     "log": "Log",
-    "keine": "No completed incidents yet."
+    "keine": "No completed incidents yet.",
+    "feedback": "Incident feedback",
+    "feedback_anonym": "Your answers appear without your name.",
+    "feedback_bis": "by {{ datum }}",
+    "feedback_beantwortet": "answered",
+    "feedback_senden": "Send answer",
+    "feedback_gesendet": "Thank you for your feedback."
   },
   "einsicht": {
     "titel": "Configure my incidents",
@@ -2675,6 +2692,38 @@
     "status_text_rel": "Approved on {{ datum }} by {{ person }}",
     "status_text_nr": "Marked as not relevant",
     "ja": "Yes",
-    "nein": "No"
+    "nein": "No",
+    "abschnitt_fb": "Incident feedback",
+    "feedback": "Incident feedback",
+    "rueckmeldung": "Response {{ n }}",
+    "frage": "Question",
+    "antwort": "Answer",
+    "reiter_feedback": "Feedback",
+    "reiter_log": "Incident log",
+    "log_suche": "Search log",
+    "feedback_aus": "Incident feedback is turned off.",
+    "feedback_offen": "open",
+    "feedback_geschlossen": "closed",
+    "feedback_stand": "{{ beantwortet }} of {{ gefragt }} answered, deadline {{ bis }}",
+    "feedback_von": "Requested on {{ datum }} by {{ person }}",
+    "feedback_automatisch": "Requested automatically on {{ datum }}",
+    "feedback_erinnert": "reminded on {{ datum }}",
+    "feedback_ausstehend": "Pending",
+    "feedback_keine_anfrage": "Not requested yet. {{ personen }} participants can be asked.",
+    "feedback_tage": "Deadline in days",
+    "feedback_mitteilung": "Message to the people asked",
+    "feedback_anfordern": "Request feedback",
+    "feedback_erinnern": "Send reminder",
+    "feedback_schliessen": "Close",
+    "feedback_angefordert": "Feedback requested, {{ anzahl }} people notified.",
+    "feedback_abgeschlossen": "Feedback closed.",
+    "feedback_uebersicht": "Overview",
+    "feedback_keine": "No answers yet.",
+    "feedback_einrichtung_hinweis": "After the incident, participants answer the questions under “My incidents”. The answers appear in the review and in the document.",
+    "feedback_an": "Incident feedback enabled",
+    "feedback_anonym": "Show answers without names",
+    "feedback_einleitung": "Introduction above the questions",
+    "feedback_typen": "Request automatically at the end of",
+    "feedback_fragen": "Questions"
   }
 }

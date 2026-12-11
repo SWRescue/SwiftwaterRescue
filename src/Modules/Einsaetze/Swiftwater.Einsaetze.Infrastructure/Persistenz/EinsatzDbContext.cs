@@ -42,6 +42,10 @@ public sealed class EinsatzDbContext(DbContextOptions<EinsatzDbContext> options,
 
     public DbSet<Reviewsicherung> Reviewsicherungen => Set<Reviewsicherung>();
 
+    public DbSet<Feedbackanfrage> Feedbackanfragen => Set<Feedbackanfrage>();
+
+    public DbSet<Feedbackantwort> Feedbackantworten => Set<Feedbackantwort>();
+
     /// <summary>Die Push-Geräte liegen im Unterordner Push mit eigenem DbContext.</summary>
     protected override bool KonfigurationGehoertZu(Type konfiguration) =>
         base.KonfigurationGehoertZu(konfiguration) && konfiguration.Namespace?.EndsWith(".Push", StringComparison.Ordinal) != true;
@@ -212,6 +216,14 @@ internal sealed class RevieweinrichtungKonfiguration : IEntityTypeConfiguration<
         builder.Property(r => r.Titel).HasMaxLength(Revieweinrichtung.TitelMaxLaenge);
         builder.Property(r => r.Organisation).HasMaxLength(Revieweinrichtung.TitelMaxLaenge);
         builder.Ignore(r => r.Felder);
+        builder.Ignore(r => r.FeedbackFelder);
+        builder.Ignore(r => r.FeedbackTypen);
+        builder.Ignore(r => r.FeedbackMoeglich);
+        builder.Property(r => r.FeedbackAn).HasDefaultValue(true);
+        builder.Property(r => r.FeedbackTage).HasDefaultValue(7);
+        builder.Property(r => r.FeedbackEinleitung).HasMaxLength(Revieweinrichtung.EinleitungMaxLaenge).HasDefaultValue(string.Empty);
+        builder.Property(r => r.FeedbackTypenJson).HasDefaultValue("[]");
+        builder.Property(r => r.FeedbackFelderJson).HasDefaultValue("[]");
         builder.PrimitiveCollection(r => r.Abschnitte).HasField("_abschnitte");
         builder.PrimitiveCollection(r => r.Downloads).HasField("_downloads");
     }
@@ -256,5 +268,32 @@ internal sealed class ReviewsicherungKonfiguration : IEntityTypeConfiguration<Re
         builder.Property(r => r.Id).ValueGeneratedNever();
         builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(r => r.EinsatzId).IsUnique();
+    }
+}
+
+internal sealed class FeedbackanfrageKonfiguration : IEntityTypeConfiguration<Feedbackanfrage>
+{
+    public void Configure(EntityTypeBuilder<Feedbackanfrage> builder)
+    {
+        builder.ToTable("Feedbackanfragen");
+        builder.HasKey(r => r.Id);
+        builder.Property(r => r.Id).ValueGeneratedNever();
+        builder.Property(r => r.Mitteilung).HasMaxLength(Feedbackanfrage.MitteilungMaxLaenge);
+        builder.Ignore(r => r.Gefragte);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(r => r.EinsatzId).IsUnique();
+    }
+}
+
+internal sealed class FeedbackantwortKonfiguration : IEntityTypeConfiguration<Feedbackantwort>
+{
+    public void Configure(EntityTypeBuilder<Feedbackantwort> builder)
+    {
+        builder.ToTable("Feedbackantworten");
+        builder.HasKey(r => r.Id);
+        builder.Property(r => r.Id).ValueGeneratedNever();
+        builder.Ignore(r => r.Werte);
+        builder.HasOne<Einsatz>().WithMany().HasForeignKey(r => r.EinsatzId).OnDelete(DeleteBehavior.Cascade);
+        builder.HasIndex(r => new { r.EinsatzId, r.KontoId });
     }
 }

@@ -29,6 +29,14 @@ describe('ReviewEinrichtung', () => {
             ],
             abschnitte: ['inc'],
             downloads: ['pdf:rel'],
+            feedback: {
+              an: true,
+              einleitung: 'Danke',
+              tage: 7,
+              anonym: false,
+              typen: [],
+              felder: [],
+            },
           }
         : null,
     );
@@ -52,12 +60,16 @@ describe('ReviewEinrichtung', () => {
     fixture.detectChanges();
     await ruhe();
     fixture.detectChanges();
+    // Formularfelder melden sich erst nach einem Mikrotask an
+    await fixture.whenStable();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelectorAll('[data-test="feld"]').length).toBe(1);
 
     (el.querySelector('[data-test="feld-neu"]') as HTMLButtonElement).click();
     (el.querySelector('[data-test="abschnitt-log"]') as HTMLInputElement).click();
     (el.querySelector('[data-test="download-docx-wip"]') as HTMLInputElement).click();
+    (el.querySelector('[data-test="fb-feld-neu"]') as HTMLButtonElement).click();
+    (el.querySelector('[data-test="fb-anonym"]') as HTMLInputElement).click();
     fixture.detectChanges();
     expect(el.querySelectorAll('[data-test="feld"]').length).toBe(2);
 
@@ -70,5 +82,8 @@ describe('ReviewEinrichtung', () => {
     expect(body['abschnitte']).toEqual(['inc', 'log']);
     expect(body['downloads']).toEqual(['pdf:rel', 'docx:wip']);
     expect((body['felder'] as unknown[]).length).toBe(2);
+    const fb = body['feedback'] as { felder: unknown[]; anonym: boolean };
+    expect(fb.felder.length).toBe(1);
+    expect(fb.anonym).toBe(true);
   });
 });

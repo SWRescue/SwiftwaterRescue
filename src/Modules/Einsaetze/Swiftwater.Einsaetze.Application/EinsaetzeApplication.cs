@@ -38,6 +38,14 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<ReviewSpeichernBefehl, ReviewDto>, ReviewSpeichernHandler>();
         services.AddScoped<IHandler<ReviewStatusBefehl, ReviewDto>, ReviewStatusHandler>();
         services.AddScoped<ReviewbildHandler>();
+        services.AddScoped<IHandler<FeedbackAbfrage, FeedbackDto>, FeedbackAbfrageHandler>();
+        services.AddScoped<FeedbackAnfordernHandler>();
+        services.AddScoped<IHandler<FeedbackAnfordernBefehl, FeedbackAngefordertDto>>(sp => sp.GetRequiredService<FeedbackAnfordernHandler>());
+        services.AddScoped<IHandler<FeedbackSchliessenBefehl, FeedbackDto>>(sp => sp.GetRequiredService<FeedbackAnfordernHandler>());
+        services.AddScoped<MeinFeedbackHandler>();
+        services.AddScoped<IHandler<MeineFeedbacksAbfrage, MeineFeedbacksDto>>(sp => sp.GetRequiredService<MeinFeedbackHandler>());
+        services.AddScoped<IHandler<MeinFeedbackSpeichernBefehl, MeinFeedbackDto>>(sp => sp.GetRequiredService<MeinFeedbackHandler>());
+        services.AddScoped<IHandler<ReviewlogAbfrage, IReadOnlyList<EinsatzlogDto>>, ReviewlogAbfrageHandler>();
         services.AddScoped<IHandler<ReviewbildHinzufuegenBefehl, ReviewbildDto>>(sp => sp.GetRequiredService<ReviewbildHandler>());
         services.AddScoped<IHandler<ReviewbildAendernBefehl, ReviewbildDto>>(sp => sp.GetRequiredService<ReviewbildHandler>());
         services.AddScoped<IHandler<ReviewbildEntfernenBefehl, Erledigt>>(sp => sp.GetRequiredService<ReviewbildHandler>());
