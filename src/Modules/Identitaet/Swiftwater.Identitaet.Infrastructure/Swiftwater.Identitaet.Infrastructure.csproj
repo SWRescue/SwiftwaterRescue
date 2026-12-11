@@ -6,6 +6,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <!-- Hebt die transitive Version aus Microsoft.IdentityModel.Tokens an (Sicherheitslücke, siehe Directory.Packages.props) -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" />
     <!-- Nur für «dotnet ef migrations add», nicht in der Auslieferung -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
       <PrivateAssets>all</PrivateAssets>
