@@ -1872,7 +1872,9 @@
     "gast_titel": "Radio for guests",
     "gast_als": "You are connected as {{ name }}",
     "gast_beendet": "The incident has ended.",
-    "gast_kraefte": "In the conference"
+    "gast_kraefte": "In the conference",
+    "gemeinsam": "Joint channel",
+    "gemeinsam_hinweis": "All organisations of the joint incident"
   },
   "konnektivitaet": {
     "titel": "Connectivity"

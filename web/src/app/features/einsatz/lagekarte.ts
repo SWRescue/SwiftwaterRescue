@@ -608,7 +608,7 @@ const merken = (k: string, v: string) => {
               />
             }
             @case ('funk') {
-              <sw-funk [einsatzId]="id()" />
+              <sw-funk [einsatzId]="id()" [gemeinsam]="!!lage.value()?.gemeinsam" />
             }
             @case ('fotos') {
               <sw-fotos

@@ -108,6 +108,12 @@ public sealed class GemeinsamerEinsatzTests(FoederationApi api) : IClassFixture<
         var logA = await (await admin.HolenAsync($"{A}/einsaetze/{einsatzA.Id}/log")).Content.ReadAsStringAsync(TestContext.Current.CancellationToken);
         Assert.Contains("(Partnerorganisation Zwei)", logA, StringComparison.Ordinal);
 
+        // PO-09: gemeinsame Konferenz – ohne eingerichtetes LiveKit bei keiner Organisation gibt es keinen Zugang.
+        var konferenzA = await admin.SendenAsync($"{A}/einsaetze/{einsatzA.Id}/funk/konferenz/gemeinsam", new { });
+        Assert.Equal(HttpStatusCode.Forbidden, konferenzA.StatusCode);
+        Assert.Contains("funk.konferenz_aus", await konferenzA.Content.ReadAsStringAsync(TestContext.Current.CancellationToken), StringComparison.Ordinal);
+        Assert.Equal(HttpStatusCode.Forbidden, (await admin.SendenAsync($"{B}/einsaetze/{einsatzB.Id}/funk/konferenz/gemeinsam", new { })).StatusCode);
+
         // PO-09: Das Ende der auslösenden Organisation beendet den verknüpften Einsatz.
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{A}/einsaetze/{einsatzA.Id}/beenden", new { })).StatusCode);
         lageB = await (await admin.HolenAsync($"{B}/einsaetze/{einsatzB.Id}")).LesenAsync<EinsatzLageDto>();

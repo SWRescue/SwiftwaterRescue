@@ -154,13 +154,16 @@ public sealed class FunkImEinsatz(
     IMandantKontext mandant,
     ILivekitServer livekit,
     ITranskriptionsauftraege auftraege,
-    TimeProvider zeit) :
+    TimeProvider zeit,
+    IVerbundZugriff? verbunde = null,
+    Foederation.Contracts.IPartnerverzeichnis? partner = null) :
     IHandler<FunkAbfrage, FunkDto>,
     IHandler<DurchsagenAbfrage, IReadOnlyList<DurchsageDto>>,
     IHandler<DurchsageSendenBefehl, DurchsageDto>,
     IHandler<AufnahmeAbfrage, Audiodatei>,
     IHandler<EinsatzKanaeleBefehl, Erledigt>,
     IHandler<KonferenzBefehl, KonferenzDto>,
+    IHandler<GemeinsameKonferenzBefehl, KonferenzDto>,
     IHandler<KonferenzBeitrittBefehl, Erledigt>,
     IHandler<StummBefehl, Erledigt>,
     IHandler<GastlinkAnlegenBefehl, GastlinkNeuDto>,
@@ -345,6 +348,44 @@ public sealed class FunkImEinsatz(
         return new KonferenzDto(Funkregeln.ClientUrl(m.Url), token, raum, identitaet, sprechen);
     }
 
+    public async Task<Result<KonferenzDto>> Handle(GemeinsameKonferenzBefehl anfrage, CancellationToken ct)
+    {
+        var r = await KontextAsync(anfrage.Akteur, anfrage.EinsatzId, ct);
+        if (!r.IstErfolg)
+        {
+            return r.Fehler!;
+        }
+
+        var k = r.Wert;
+        if (!k.Einsatz.Laeuft)
+        {
+            return Funkregeln.EinsatzBeendet;
+        }
+
+        if (!k.Typ.Konferenz)
+        {
+            return Funkregeln.KonferenzAus;
+        }
+
+        if (verbunde is null || partner is null || await verbunde.VerbundAsync(k.Einsatz.Id, ct) is not { Beendet: false } verbund)
+        {
+            return GemeinsameKonferenz.VerbundFehlt;
+        }
+
+        var organisation = await partner.EigenerNameAsync(ct);
+        var d = new GemeinsameKonferenz.Daten(verbund.Schluessel, anfrage.Akteur.ToString("N"), $"{k.Ich?.Name ?? "?"} ({organisation})",
+            k.Leitung || k.Kanaele.Any(x => k.Hoert(x) && k.Spricht(x)));
+        var eigenes = GemeinsameKonferenz.Ausstellen(k.Einstellungen, schutz, d, Jetzt);
+        if (verbund.Gastgeber)
+        {
+            return eigenes ?? await GemeinsameKonferenz.ErfragenAsync(partner, verbund.Partner, d, ct) ?? (Result<KonferenzDto>)Funkregeln.KonferenzAus;
+        }
+
+        // Mitglied: zuerst über den Gastgeber (dessen Raum oder ein anderes Mitglied), sonst der eigene Server
+        var vermittelt = verbund.GastgeberPartnerId is { } g ? await GemeinsameKonferenz.ErfragenAsync(partner, [g], d, ct) : null;
+        return vermittelt ?? eigenes ?? (Result<KonferenzDto>)Funkregeln.KonferenzAus;
+    }
+
     public async Task<Result<Erledigt>> Handle(KonferenzBeitrittBefehl anfrage, CancellationToken ct)
     {
         var r = await KontextAsync(anfrage.Akteur, anfrage.EinsatzId, ct);
@@ -354,6 +395,13 @@ public sealed class FunkImEinsatz(
         }
 
         var k = r.Wert;
+        if (anfrage.Daten.KanalId == Guid.Empty)
+        {
+            // PO-09: gemeinsame Konferenz
+            await einsaetze.LoggenAsync(k.Einsatz.Id, anfrage.Akteur, anfrage.Daten.Beigetreten ? "konferenz_gemeinsam_beitritt" : "konferenz_gemeinsam_austritt", null, ct);
+            return Erledigt.Wert;
+        }
+
         if (k.Kanaele.FirstOrDefault(x => x.Id == anfrage.Daten.KanalId) is not { } kanal || !k.Hoert(kanal))
         {
             return Funkregeln.KanalFehlt;

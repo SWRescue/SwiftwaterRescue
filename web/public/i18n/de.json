@@ -1872,7 +1872,9 @@
     "gast_titel": "Funk für Gäste",
     "gast_als": "Sie sind verbunden als {{ name }}",
     "gast_beendet": "Der Einsatz ist beendet.",
-    "gast_kraefte": "In der Konferenz"
+    "gast_kraefte": "In der Konferenz",
+    "gemeinsam": "Gemeinsamer Kanal",
+    "gemeinsam_hinweis": "Alle Organisationen des gemeinsamen Einsatzes"
   },
   "konnektivitaet": {
     "titel": "Konnektivität"

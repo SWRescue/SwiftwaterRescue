@@ -19,6 +19,7 @@ import { funkStumm } from '../../core/api/generiert/fn/kommunikation/funk-stumm'
 import { gastlinkAnlegen } from '../../core/api/generiert/fn/kommunikation/gastlink-anlegen';
 import { gastlinkEntfernen } from '../../core/api/generiert/fn/kommunikation/gastlink-entfernen';
 import { konferenzBeitritt } from '../../core/api/generiert/fn/kommunikation/konferenz-beitritt';
+import { gemeinsameKonferenzToken } from '../../core/api/generiert/fn/kommunikation/gemeinsame-konferenz-token';
 import { konferenzToken } from '../../core/api/generiert/fn/kommunikation/konferenz-token';
 import { FunkKanalDto } from '../../core/api/generiert/models/funk-kanal-dto';
 import { neuLaden } from '../../core/echtzeit/neu-laden';
@@ -69,12 +70,20 @@ export function gastAdresse(mandant: string, token: string): string {
           </p>
         }
         <ul class="kanaele">
-          @for (k of f.kanaele; track k.id) {
+          @for (k of kanaeleMit(f.kanaele, f.konferenz); track k.id) {
             <li data-test="funk-kanal">
-              <b translate="no">{{ k.name }}</b>
-              <small>{{ t(k.sprechen ? 'funk.hoeren_sprechen' : 'funk.nur_hoeren') }}</small>
+              @if (k.id === GEMEINSAM) {
+                <b>{{ t('funk.gemeinsam') }}</b>
+              } @else {
+                <b translate="no">{{ k.name }}</b>
+              }
+              @if (k.id === GEMEINSAM) {
+                <small>{{ t('funk.gemeinsam_hinweis') }}</small>
+              } @else {
+                <small>{{ t(k.sprechen ? 'funk.hoeren_sprechen' : 'funk.nur_hoeren') }}</small>
+              }
               <div class="zeile">
-                @if (f.durchsagen && k.sprechen && aufnahmeMoeglich) {
+                @if (f.durchsagen && k.sprechen && k.id !== GEMEINSAM && aufnahmeMoeglich) {
                   <button
                     class="sprechtaste"
                     [class.aktiv]="aufnehmend() === k.id"
@@ -124,7 +133,7 @@ export function gastAdresse(mandant: string, token: string): string {
                           @if (p.spricht) {
                             🔊
                           }
-                          @if (f.leitung) {
+                          @if (f.leitung && k.id !== GEMEINSAM) {
                             @let stumm = f.stumm.includes(k.id + ':' + p.identitaet);
                             <button
                               class="klein"
@@ -291,6 +300,18 @@ export class Funk {
 
   /** Einsatz. */
   readonly einsatzId = input.required<string>();
+  /** Gemeinsamer Einsatz mit Partnerorganisationen (PO-09). */
+  readonly gemeinsam = input(false);
+
+  /** Pseudokanal der gemeinsamen Konferenz. */
+  protected readonly GEMEINSAM = 'gemeinsam';
+  private static readonly OHNE_KANAL = '00000000-0000-0000-0000-000000000000';
+
+  protected kanaeleMit(kanaele: FunkKanalDto[], konferenz: boolean): FunkKanalDto[] {
+    return konferenz && this.gemeinsam()
+      ? [...kanaele, { id: this.GEMEINSAM, name: '', hoeren: true, sprechen: false }]
+      : kanaele;
+  }
 
   private readonly params = () => {
     const mandant = this.kontext.kennung();
@@ -389,11 +410,17 @@ export class Funk {
   protected async beitreten(k: FunkKanalDto): Promise<void> {
     await this.verlassen();
     await this.aktion.ausfuehren(null, async () => {
-      const zugang = await this.api.invoke(konferenzToken, {
-        mandant: this.kontext.kennung(),
-        id: this.einsatzId(),
-        kanalId: k.id,
-      });
+      const zugang =
+        k.id === this.GEMEINSAM
+          ? await this.api.invoke(gemeinsameKonferenzToken, {
+              mandant: this.kontext.kennung(),
+              id: this.einsatzId(),
+            })
+          : await this.api.invoke(konferenzToken, {
+              mandant: this.kontext.kennung(),
+              id: this.einsatzId(),
+              kanalId: k.id,
+            });
       const kf = new Konferenz(zugang);
       this.konferenz.set(kf);
       this.konferenzKanal.set(k.id);
@@ -419,7 +446,7 @@ export class Funk {
     return this.api.invoke(konferenzBeitritt, {
       mandant: this.kontext.kennung(),
       id: this.einsatzId(),
-      body: { kanalId, beigetreten },
+      body: { kanalId: kanalId === this.GEMEINSAM ? Funk.OHNE_KANAL : kanalId, beigetreten },
     });
   }
 

@@ -1872,7 +1872,9 @@
     "gast_titel": "Radio pour invités",
     "gast_als": "Vous êtes connecté·e en tant que {{ name }}",
     "gast_beendet": "L’intervention est terminée.",
-    "gast_kraefte": "Dans la conférence"
+    "gast_kraefte": "Dans la conférence",
+    "gemeinsam": "Canal commun",
+    "gemeinsam_hinweis": "Toutes les organisations de l’intervention commune"
   },
   "konnektivitaet": {
     "titel": "Connectivité"
