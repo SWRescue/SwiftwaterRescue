@@ -1,3 +1,4 @@
+import { AssistentFenster } from '../assistent/assistent-fenster';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -45,11 +46,13 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
     StatistikFilterFelder,
     Monatsbalken,
     Einsatzarchiv,
+    AssistentFenster,
   ],
   template: `
     <section *transloco="let t">
       <h2>{{ t('statistik.titel') }}</h2>
       <sw-statistik-filter [(zeitraum)]="zeitraum" [(art)]="art" [(typ)]="typ" [typen]="typen()" />
+      <sw-assistent funktion="stats" />
       <nav class="reiter" [attr.aria-label]="t('statistik.titel')">
         <button
           type="button"

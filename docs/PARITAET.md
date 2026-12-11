@@ -260,15 +260,15 @@ Regeln:
 | VW-10 | Organisation | 2 | offen | Deaktivierte Einträge stehen getrennt in einer zugeklappten Gruppe «Deaktiviert (N)», auch bei Externen, … |  |
 | VW-11 | Organisation | 2 | offen | Einstellungsformulare haben je Karte genau einen Knopf «Speichern»; nach einer Änderung zeigt die Leiste … |  |
 | VW-12 | Organisation | 2 | offen | Zahlenwerte mit Einheit, erlaubtem Bereich und Standard; Fehler beim Laden eines Bereichs erscheinen … |  |
-| AI-01 | Assistent | 10 | offen | Optionaler AI-Assistent über einen externen Anbieter (OpenAI-kompatibel inkl. Mistral, oder Anthropic) … |  |
-| AI-02 | Assistent | 10 | offen | Funktionen: Entwürfe für leere Textfelder des After Action Review, Zusammenfassung des Einsatzlogs … |  |
-| AI-03 | Assistent | 10 | offen | Feste Aufgaben, optional mit einem zusätzlichen Wunsch, dazu freie Fragen (siehe AI-08); Vorschläge … |  |
-| AI-04 | Assistent | 10 | offen | Modi je Funktion: Aus, «Auf Abruf» (Knopf), «Begleitend» (Vorschlag beim Öffnen vorbereitet). Freigabe je … |  |
-| AI-05 | Assistent | 10 | offen | Datenschutz je Einsatztyp einstellbar: Namen vor dem Senden durch Bezeichnungen ersetzen (Standard ein), … |  |
-| AI-06 | Assistent | 10 | offen | Grenzen und Kontrolle: Wartezeit, Antwortlänge, Anfragen pro Tag gesamt und je Person, Verbindungstest und … |  |
-| AI-07 | Assistent | 10 | offen | Die Datenschutzerklärung führt den Anbieter des AI-Assistenten als Empfänger auf, solange der Assistent … |  |
-| AI-08 | Assistent | 10 | offen | Freie Fragen: Im Fenster jeder Funktion lassen sich eigene Fragen zu den Daten der Ansicht stellen (mit … |  |
-| AI-09 | Assistent | 10 | offen | Übungsvorbereitung: Der AI-Assistent schlägt neben Hinweisen konkrete Elemente vor (Art, Bezeichnung, … |  |
+| AI-01 | Assistent | 10 | umgesetzt | Optionaler AI-Assistent über einen externen Anbieter (OpenAI-kompatibel inkl. Mistral, oder Anthropic) … |  10c (ADR 0039); native App offen |
+| AI-02 | Assistent | 10 | umgesetzt | Funktionen: Entwürfe für leere Textfelder des After Action Review, Zusammenfassung des Einsatzlogs … |  10c (ADR 0039); native App offen |
+| AI-03 | Assistent | 10 | umgesetzt | Feste Aufgaben, optional mit einem zusätzlichen Wunsch, dazu freie Fragen (siehe AI-08); Vorschläge … |  10c (ADR 0039); native App offen |
+| AI-04 | Assistent | 10 | umgesetzt | Modi je Funktion: Aus, «Auf Abruf» (Knopf), «Begleitend» (Vorschlag beim Öffnen vorbereitet). Freigabe je … |  10c (ADR 0039); native App offen |
+| AI-05 | Assistent | 10 | umgesetzt | Datenschutz je Einsatztyp einstellbar: Namen vor dem Senden durch Bezeichnungen ersetzen (Standard ein), … |  10c (ADR 0039); native App offen |
+| AI-06 | Assistent | 10 | umgesetzt | Grenzen und Kontrolle: Wartezeit, Antwortlänge, Anfragen pro Tag gesamt und je Person, Verbindungstest und … |  10c (ADR 0039); native App offen |
+| AI-07 | Assistent | 10 | umgesetzt | Die Datenschutzerklärung führt den Anbieter des AI-Assistenten als Empfänger auf, solange der Assistent … |  10c (ADR 0039); native App offen |
+| AI-08 | Assistent | 10 | umgesetzt | Freie Fragen: Im Fenster jeder Funktion lassen sich eigene Fragen zu den Daten der Ansicht stellen (mit … |  10c (ADR 0039); native App offen |
+| AI-09 | Assistent | 10 | offen | Übungsvorbereitung: Der AI-Assistent schlägt neben Hinweisen konkrete Elemente vor (Art, Bezeichnung, … |  Teilweise in 10c: Hinweise zur Übungsvorbereitung über freie Fragen; konkrete Elemente als Vorschlag (Quelle `plan`) offen |
 | RC-01 | Datenschutz | 9 | umgesetzt | Eine Seite «Impressum, Lizenzen & Datenschutz» ist ohne Anmeldung erreichbar, verlinkt bei der Anmeldung, … | `/rechtliches` ohne Anmeldung, Links bei Anmeldung, Konto und Fusszeile der Verwaltung (ADR 0029) |
 | RC-02 | Datenschutz | 9 | umgesetzt | Impressum mit den Angaben der betreibenden Organisation und den Verwendungseinschränkungen: kein Ersatz … | Angaben der Organisation und sechs Verwendungseinschränkungen |
 | RC-03 | Datenschutz | 9 | umgesetzt | Lizenzen und Nutzungsbedingungen aller verwendeten Bibliotheken, Daten und Dienste mit Quellenangabe; … | Bibliotheken fest im Web, Daten und Dienste über `IDatenquellen` der Module (Karten, Geodaten, Helikopter, Messwerte); LiveKit und Push folgen |

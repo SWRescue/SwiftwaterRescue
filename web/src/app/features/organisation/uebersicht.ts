@@ -7,6 +7,7 @@ import { MeineSicherheit } from '../sicherheit/meine-sicherheit';
 import { MeineErreichbarkeit } from '../kommunikation-verwaltung/meine-erreichbarkeit';
 import { MeineChecklisten } from '../checklisten/meine-checklisten';
 import { Uebungsplan } from '../planungen/uebungsplan';
+import { MeinAssistent } from '../assistent/mein-assistent';
 
 /** Eigene Angaben (Verfügbarkeit, Gruppen, Ausbildung) und Rechte in der Organisation. */
 @Component({
@@ -19,6 +20,7 @@ import { Uebungsplan } from '../planungen/uebungsplan';
     MeineErreichbarkeit,
     MeineChecklisten,
     Uebungsplan,
+    MeinAssistent,
   ],
   template: `
     <sw-uebungsplan />
@@ -26,6 +28,7 @@ import { Uebungsplan } from '../planungen/uebungsplan';
     <sw-meine-erreichbarkeit />
     <sw-meine-angaben />
     <sw-meine-sicherheit />
+    <sw-mein-assistent />
     <sw-karte *transloco="let t" [titel]="t('organisation.meine_rechte')">
       @if (kontext.meineRechte.value(); as meine) {
         @if (meine.istSystemadministrator) {

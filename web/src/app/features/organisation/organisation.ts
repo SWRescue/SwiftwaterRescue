@@ -180,6 +180,11 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('datenschutz.titel')
             }}</a>
           }
+          @if (assistent()) {
+            <a routerLink="assistent" routerLinkActive="aktiv" data-test="nav-assistent">{{
+              t('assistent.titel')
+            }}</a>
+          }
           @if (applog()) {
             <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
           }
@@ -254,6 +259,7 @@ export class Organisation {
   protected readonly checklisten = this.kontext.darf('checks');
   protected readonly planungen = this.kontext.darf('ex_plan');
   protected readonly konzepte = this.kontext.darf('concepts');
+  protected readonly assistent = this.kontext.darf('cfg_ai');
 
   /** Kennung der Organisation aus der Adresse. */
   readonly mandant = input.required<string>();

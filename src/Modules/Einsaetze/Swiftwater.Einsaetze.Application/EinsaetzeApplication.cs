@@ -22,6 +22,7 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<OeffentlichBefehl, OeffentlichDto>>(sp => sp.GetRequiredService<OeffentlichHandler>());
         services.AddScoped<IHandler<OeffentlicheAnsichtAbfrage, OeffentlicheAnsichtDto>>(sp => sp.GetRequiredService<OeffentlichHandler>());
         services.AddScoped<IUebungsablauf, Uebungsablauf>();
+        services.AddScoped<Swiftwater.Assistent.Contracts.IAssistentquelle, Assistentquelle>();
         services.AddScoped<IGeraeteversand, Geraeteversand>();
         services.AddScoped<IAufzeichnungsspur, Aufzeichnungsspur>();
         services.AddScoped<IHandler<AufzeichnungSteuernBefehl, Erledigt>, AufzeichnungSteuernHandler>();

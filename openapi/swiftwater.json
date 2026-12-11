@@ -29438,6 +29438,605 @@
         }
       }
     },
+    "/api/t/{mandant}/assistent/modi": {
+      "get": {
+        "tags": [
+          "Assistent"
+        ],
+        "summary": "Modus je Funktion in der Ansicht (Einsatz oder Verwaltung), höchster freigegebener Modus und eigene Wahl (AI-04).",
+        "operationId": "AssistentModiAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatz",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistentModiDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/assistent/wahl": {
+      "put": {
+        "tags": [
+          "Assistent"
+        ],
+        "summary": "Eigene Wahl je Funktion im Profil; senkt den freigegebenen Modus (AI-04).",
+        "operationId": "AssistentWahlSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistentWahlDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/assistent/fragen": {
+      "post": {
+        "tags": [
+          "Assistent"
+        ],
+        "summary": "Auftrag an den Assistenten; die Antwort ist ein Vorschlag (AI-02, AI-03, AI-05, AI-08).",
+        "operationId": "AssistentFragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistentAnfrageDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistentAntwortDto"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/assistent": {
+      "get": {
+        "tags": [
+          "Assistent-Verwaltung"
+        ],
+        "summary": "Anbieter, Freigaben und Datenschutz des AI-Assistenten (AI-01, AI-04, AI-05).",
+        "operationId": "AssistentVerwaltungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistentVerwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Assistent-Verwaltung"
+        ],
+        "summary": "Einstellungen des AI-Assistenten speichern; Schlüssel leer = behalten, «-» = entfernen.",
+        "operationId": "AssistentVerwaltungSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssistentSpeichernDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/assistent/test": {
+      "post": {
+        "tags": [
+          "Assistent-Verwaltung"
+        ],
+        "summary": "Verbindung zum Anbieter mit den gespeicherten Einstellungen prüfen.",
+        "operationId": "AssistentTesten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistenttestDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/assistent/verbrauch": {
+      "get": {
+        "tags": [
+          "Assistent-Verwaltung"
+        ],
+        "summary": "Anfragen heute und in 30 Tagen je Funktion und Person (AI-06).",
+        "operationId": "AssistentVerbrauchAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssistentverbrauchDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -30896,6 +31495,674 @@
           }
         },
         "description": "Seite des Applikationslogs."
+      },
+      "AssistentAnfrageDto": {
+        "required": [
+          "funktion",
+          "einsatzId",
+          "meine",
+          "wunsch",
+          "frage",
+          "ueber",
+          "verlauf",
+          "begleitend"
+        ],
+        "type": "object",
+        "properties": {
+          "funktion": {
+            "type": "string",
+            "description": "Funktion; «chat» für eine freie Frage."
+          },
+          "einsatzId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatz der Ansicht.",
+            "format": "uuid"
+          },
+          "meine": {
+            "type": "boolean",
+            "description": "Ansicht «Meine Einsätze»."
+          },
+          "wunsch": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zusätzlicher Wunsch zur festen Aufgabe."
+          },
+          "frage": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Freie Frage (nur «chat»)."
+          },
+          "ueber": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Funktion, deren Daten mit einer freien Frage mitgehen; leer = ohne Daten."
+          },
+          "verlauf": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AssistentverlaufDto"
+            },
+            "description": "Frühere Fragen im Fenster (höchstens 10)."
+          },
+          "begleitend": {
+            "type": "boolean",
+            "description": "Automatisch beim Öffnen; verlangt den Modus «Begleitend»."
+          },
+          "sprache": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Sprache der Antwort (de, en, fr, it)."
+          }
+        },
+        "description": "Auftrag an den Assistenten (AI-03, AI-08)."
+      },
+      "AssistentAntwortDto": {
+        "required": [
+          "text",
+          "felder",
+          "anonymisiert",
+          "modell"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Antwort."
+          },
+          "felder": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Entwürfe je Feldkennung (nur After Action Review, wenn auswertbar)."
+          },
+          "anonymisiert": {
+            "type": "boolean",
+            "description": "Namen wurden vor dem Senden ersetzt."
+          },
+          "modell": {
+            "type": "string",
+            "description": "Modell."
+          }
+        },
+        "description": "Vorschlag des Assistenten; gilt erst mit «Übernehmen» (AI-03)."
+      },
+      "AssistentdatenschutzDto": {
+        "required": [
+          "einsatztypId",
+          "namenErsetzen",
+          "koordinatenRunden"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatztypId": {
+            "type": "string",
+            "description": "Einsatztyp.",
+            "format": "uuid"
+          },
+          "namenErsetzen": {
+            "type": "boolean",
+            "description": "Namen vor dem Senden durch Bezeichnungen ersetzen."
+          },
+          "koordinatenRunden": {
+            "type": "boolean",
+            "description": "Koordinaten auf drei Nachkommastellen runden."
+          }
+        },
+        "description": "Datenschutz eines Einsatztyps (AI-05); fehlt er, gilt beides."
+      },
+      "AssistenteinstellungenDto": {
+        "required": [
+          "aktiv",
+          "anbieter",
+          "basisUrl",
+          "modell",
+          "schluesselGesetzt",
+          "wartezeitS",
+          "antwortlaenge",
+          "proTag",
+          "proPersonTag",
+          "bereit"
+        ],
+        "type": "object",
+        "properties": {
+          "aktiv": {
+            "type": "boolean",
+            "description": "Eingeschaltet."
+          },
+          "anbieter": {
+            "type": "string",
+            "description": "«openai» (Chat Completions, auch Mistral, Ollama) oder «anthropic» (Messages-API)."
+          },
+          "basisUrl": {
+            "type": "string",
+            "description": "Basis-URL der Schnittstelle."
+          },
+          "modell": {
+            "type": "string",
+            "description": "Modell."
+          },
+          "schluesselGesetzt": {
+            "type": "boolean",
+            "description": "Ein Schlüssel ist gespeichert."
+          },
+          "wartezeitS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Wartezeit in Sekunden (5 bis 180).",
+            "format": "int32"
+          },
+          "antwortlaenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Höchstens so viele Tokens je Antwort (100 bis 8000).",
+            "format": "int32"
+          },
+          "proTag": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen pro Tag gesamt, 0 = unbegrenzt.",
+            "format": "int32"
+          },
+          "proPersonTag": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen pro Tag je Person, 0 = unbegrenzt.",
+            "format": "int32"
+          },
+          "bereit": {
+            "type": "boolean",
+            "description": "Eingerichtet und eingeschaltet."
+          }
+        },
+        "description": "Einstellungen des AI-Assistenten (AI-01, AI-06). Der Schlüssel geht nie an Geräte."
+      },
+      "AssistentfreigabeDto": {
+        "required": [
+          "rolle",
+          "funktion",
+          "bereich",
+          "modus"
+        ],
+        "type": "object",
+        "properties": {
+          "rolle": {
+            "type": "string",
+            "description": "`u:&lt;Benutzerrolle&gt;` oder `r:&lt;Spezialrolle&gt;`."
+          },
+          "funktion": {
+            "type": "string",
+            "description": "Funktion."
+          },
+          "bereich": {
+            "type": "string",
+            "description": "Einsatztyp-Kennung oder «adm»."
+          },
+          "modus": {
+            "description": "Modus.",
+            "$ref": "#/components/schemas/Assistentmodus"
+          }
+        },
+        "description": "Freigabe einer Funktion für eine Rolle in einem Bereich (AI-04)."
+      },
+      "AssistentModiDto": {
+        "required": [
+          "bereit",
+          "modi",
+          "hoechst",
+          "wahl"
+        ],
+        "type": "object",
+        "properties": {
+          "bereit": {
+            "type": "boolean",
+            "description": "Assistent eingerichtet."
+          },
+          "modi": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Assistentmodus"
+            },
+            "description": "Geltender Modus je Funktion im angefragten Bereich (mit Spezialrolle und eigener Wahl)."
+          },
+          "hoechst": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Assistentmodus"
+            },
+            "description": "Höchster freigegebener Modus je Funktion über alle Bereiche (für das Profil)."
+          },
+          "wahl": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Assistentmodus"
+            },
+            "description": "Eigene Wahl je Funktion; fehlt = höchster."
+          }
+        },
+        "description": "Modi der Person (AI-04)."
+      },
+      "Assistentmodus": {
+        "enum": [
+          "Aus",
+          "AufAbruf",
+          "Begleitend"
+        ],
+        "description": "Modus einer Funktion (AI-04): aus, auf Abruf (Knopf) oder begleitend (Vorschlag beim Öffnen)."
+      },
+      "AssistentpersonDto": {
+        "required": [
+          "name",
+          "heute",
+          "tage30"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "heute": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen heute.",
+            "format": "int32"
+          },
+          "tage30": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen in 30 Tagen.",
+            "format": "int32"
+          }
+        },
+        "description": "Anfragen einer Person."
+      },
+      "AssistentrolleDto": {
+        "required": [
+          "id",
+          "name",
+          "spezialrolle"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "`u:&lt;id&gt;` oder `r:&lt;id&gt;`."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "spezialrolle": {
+            "type": "boolean",
+            "description": "Spezialrolle im Einsatz (gilt nur mit Teilnahme)."
+          }
+        },
+        "description": "Rolle in der Freigabe."
+      },
+      "AssistentSpeichernDto": {
+        "required": [
+          "aktiv",
+          "anbieter",
+          "basisUrl",
+          "modell",
+          "schluessel",
+          "wartezeitS",
+          "antwortlaenge",
+          "proTag",
+          "proPersonTag",
+          "freigaben",
+          "datenschutz"
+        ],
+        "type": "object",
+        "properties": {
+          "aktiv": {
+            "type": "boolean",
+            "description": "Eingeschaltet."
+          },
+          "anbieter": {
+            "type": "string",
+            "description": "«openai» oder «anthropic»."
+          },
+          "basisUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Basis-URL."
+          },
+          "modell": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Modell."
+          },
+          "schluessel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neuer Schlüssel; leer = behalten, «-» = entfernen."
+          },
+          "wartezeitS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Wartezeit in Sekunden.",
+            "format": "int32"
+          },
+          "antwortlaenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Antwortlänge in Tokens.",
+            "format": "int32"
+          },
+          "proTag": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen pro Tag gesamt.",
+            "format": "int32"
+          },
+          "proPersonTag": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen pro Tag je Person.",
+            "format": "int32"
+          },
+          "freigaben": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistentfreigabeDto"
+            },
+            "description": "Freigaben; leer = Standard."
+          },
+          "datenschutz": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistentdatenschutzDto"
+            },
+            "description": "Datenschutz je Einsatztyp."
+          }
+        },
+        "description": "Einstellungen speichern."
+      },
+      "AssistenttestDto": {
+        "required": [
+          "ok",
+          "fehler",
+          "millisekunden"
+        ],
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "Der Anbieter hat geantwortet."
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fehlercode, z. B. «assistent.anmeldung»."
+          },
+          "millisekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Dauer.",
+            "format": "int64"
+          }
+        },
+        "description": "Ergebnis des Verbindungstests."
+      },
+      "AssistenttypDto": {
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          }
+        },
+        "description": "Einsatztyp in der Freigabe."
+      },
+      "AssistentverbrauchDto": {
+        "required": [
+          "heute",
+          "proTag",
+          "funktionen",
+          "personen"
+        ],
+        "type": "object",
+        "properties": {
+          "heute": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen heute gesamt.",
+            "format": "int32"
+          },
+          "proTag": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Grenze pro Tag.",
+            "format": "int32"
+          },
+          "funktionen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistentverbrauchZeileDto"
+            },
+            "description": "Je Funktion."
+          },
+          "personen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistentpersonDto"
+            },
+            "description": "Je Person, meiste zuerst."
+          }
+        },
+        "description": "Verbrauchsübersicht (AI-06)."
+      },
+      "AssistentverbrauchZeileDto": {
+        "required": [
+          "funktion",
+          "heute",
+          "tage30",
+          "fehlgeschlagen30",
+          "tokens30"
+        ],
+        "type": "object",
+        "properties": {
+          "funktion": {
+            "type": "string",
+            "description": "Funktion."
+          },
+          "heute": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen heute.",
+            "format": "int32"
+          },
+          "tage30": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anfragen in 30 Tagen.",
+            "format": "int32"
+          },
+          "fehlgeschlagen30": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Davon fehlgeschlagen.",
+            "format": "int32"
+          },
+          "tokens30": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Tokens (Eingabe und Antwort) in 30 Tagen.",
+            "format": "int64"
+          }
+        },
+        "description": "Verbrauch einer Funktion."
+      },
+      "AssistentverlaufDto": {
+        "required": [
+          "frage",
+          "antwort"
+        ],
+        "type": "object",
+        "properties": {
+          "frage": {
+            "type": "string",
+            "description": "Frage."
+          },
+          "antwort": {
+            "type": "string",
+            "description": "Antwort."
+          }
+        },
+        "description": "Frühere Frage im Fenster mit Antwort (AI-08)."
+      },
+      "AssistentVerwaltungDto": {
+        "required": [
+          "einstellungen",
+          "freigaben",
+          "standard",
+          "datenschutz",
+          "rollen",
+          "typen"
+        ],
+        "type": "object",
+        "properties": {
+          "einstellungen": {
+            "description": "Einstellungen.",
+            "$ref": "#/components/schemas/AssistenteinstellungenDto"
+          },
+          "freigaben": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistentfreigabeDto"
+            },
+            "description": "Gespeicherte Freigaben; leer = Standard."
+          },
+          "standard": {
+            "type": "boolean",
+            "description": "Es gilt der Standard (Systemadministration überall «Auf Abruf»)."
+          },
+          "datenschutz": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistentdatenschutzDto"
+            },
+            "description": "Datenschutz je Einsatztyp."
+          },
+          "rollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistentrolleDto"
+            },
+            "description": "Benutzerrollen und Spezialrollen."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssistenttypDto"
+            },
+            "description": "Einsatztypen."
+          }
+        },
+        "description": "Alles für die Verwaltung des Assistenten."
+      },
+      "AssistentWahlDto": {
+        "required": [
+          "wahl"
+        ],
+        "type": "object",
+        "properties": {
+          "wahl": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Assistentmodus"
+            },
+            "description": "Modus je Funktion."
+          }
+        },
+        "description": "Eigene Wahl je Funktion (höchstens der freigegebene Modus)."
       },
       "Aufbewahrungsfrist": {
         "required": [
@@ -46582,6 +47849,12 @@
     },
     {
       "name": "Konzepte"
+    },
+    {
+      "name": "Assistent"
+    },
+    {
+      "name": "Assistent-Verwaltung"
     }
   ]
 }

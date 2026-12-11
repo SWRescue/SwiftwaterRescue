@@ -1,3 +1,4 @@
+import { AssistentFenster } from '../assistent/assistent-fenster';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -48,6 +49,7 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
     Monatsbalken,
     FormsModule,
     FeedbackFelder,
+    AssistentFenster,
   ],
   template: `
     <section *transloco="let t">
@@ -230,6 +232,7 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
                           @if (log.error(); as f) {
                             <sw-meldung>{{ t(fehler(f)) }}</sw-meldung>
                           }
+                          <sw-assistent funktion="log" [einsatzId]="e.id" [meine]="true" />
                           <ol class="log" data-test="mein-log-liste">
                             @for (l of log.value() ?? []; track l.id) {
                               <li>

@@ -42,3 +42,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0036](0036-lagebild-einsatzlog.md) | Lagebild, Einsatzlog mit Nachrichten und weitere AAR-Abschnitte | vorgeschlagen |
 | [0037](0037-oeffentliche-ansicht.md) | Öffentliche Ansicht | vorgeschlagen |
 | [0038](0038-demo-modus.md) | Demo-Modus | vorgeschlagen |
+| [0039](0039-ai-assistent.md) | AI-Assistent | vorgeschlagen |

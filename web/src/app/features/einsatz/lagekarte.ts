@@ -90,6 +90,7 @@ import { KonzepteFenster } from '../konzepte/konzepte-fenster';
 import { besetzung, erreicht } from '../konzepte/konzepte';
 import { Einsatz } from './einsatz';
 import { LagebildFenster, Linienzug } from './lagebild-fenster';
+import { AssistentFenster } from '../assistent/assistent-fenster';
 import { OeffentlichSchalter } from '../oeffentlich/oeffentlich-schalter';
 
 type Fenster =
@@ -111,6 +112,7 @@ type Fenster =
   | 'uebung'
   | 'konzepte'
   | 'lagebild'
+  | 'assistent'
   | 'oeffentlich';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
@@ -205,6 +207,7 @@ const merken = (k: string, v: string) => {
     KonzepteFenster,
     ExterneDokumente,
     LagebildFenster,
+    AssistentFenster,
     OeffentlichSchalter,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
@@ -380,6 +383,12 @@ const merken = (k: string, v: string) => {
                     {{ t('lagebild.titel') }}
                   </button>
                 }
+                <sw-assistent
+                  funktion="sit"
+                  [einsatzId]="id()"
+                  [nurKnopf]="true"
+                  (geoeffnet)="fenster.set('assistent')"
+                />
                 @if (an('pub') && leitung() && !lage.value()?.einsatz?.beendet) {
                   <button data-test="oeffentlich-fenster" (click)="fenster.set('oeffentlich')">
                     {{ t('oeffentlich.titel') }}
@@ -610,6 +619,9 @@ const merken = (k: string, v: string) => {
                 [suchgebiet]="suchgebietLinien()"
                 [ansicht]="ansicht"
               />
+            }
+            @case ('assistent') {
+              <sw-assistent funktion="sit" [einsatzId]="id()" [immerOffen]="true" />
             }
             @case ('oeffentlich') {
               <sw-oeffentlich-schalter [mandant]="kontext.kennung()" [einsatzId]="id()" />
