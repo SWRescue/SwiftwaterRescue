@@ -25,6 +25,7 @@ import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 import { umschalten } from '../checklisten/checklisten-verwaltung';
 import { iso, lokal } from '../organisation/verfuegbarkeit-formulare';
+import { OeffentlichSchalter } from '../oeffentlich/oeffentlich-schalter';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
 import { UebungselementeVerwaltung } from './uebungselemente-verwaltung';
 
@@ -129,7 +130,15 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
  */
 @Component({
   selector: 'sw-planungen-verwaltung',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung, UebungselementeVerwaltung],
+  imports: [
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+    UebungselementeVerwaltung,
+    OeffentlichSchalter,
+  ],
   template: `
     <section *transloco="let t">
       <h2>{{ t('planungen.titel') }}</h2>
@@ -192,6 +201,9 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
                   @if (elementeVon() === p.id) {
                     <sw-uebungselemente-verwaltung [planungId]="p.id" [auswahl]="auswahl.value()" />
                   }
+                  @if (oeffentlichVon() === p.id) {
+                    <sw-oeffentlich-schalter [mandant]="kontext.kennung()" [planungId]="p.id" />
+                  }
                 </td>
                 <td class="knoepfe">
                   @if (!p.einsatzId) {
@@ -210,6 +222,15 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
                   >
                     {{ t('uebung.elemente') }}
                   </button>
+                  @if (!p.einsatzId) {
+                    <button
+                      type="button"
+                      data-test="oeffentlich-zeigen"
+                      (click)="oeffentlichVon.set(oeffentlichVon() === p.id ? null : p.id)"
+                    >
+                      {{ t('oeffentlich.titel') }}
+                    </button>
+                  }
                   <button type="button" (click)="kopieren(p)">
                     {{ t('planungen.kopieren') }}
                   </button>
@@ -420,7 +441,8 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
 })
 export class PlanungenVerwaltung {
   private readonly api = inject(Api);
-  private readonly kontext = inject(OrganisationKontext);
+  protected readonly kontext = inject(OrganisationKontext);
+  protected readonly oeffentlichVon = signal<string | null>(null);
   protected readonly aktion = new Aktion();
   protected readonly fehler = fehlerSchluessel;
   protected readonly umschalten = umschalten;

@@ -164,14 +164,14 @@ public sealed class PlanungenTests
         Assert.True((await v.Handle(new UebungselementAendernBefehl(p.Id, rettling.Id, Ort("pls")), Ct)).IstErfolg);
 
         // Die Kopie schreibt Bezüge auf die neuen Elemente um.
-        var verwaltung = new PlanungenVerwaltung(w, w, w, w, w, new FakeTimeProvider(Jetzt));
+        var verwaltung = new PlanungenVerwaltung(w, w, w, w, w, w, new FakeTimeProvider(Jetzt));
         var kopie = (await verwaltung.Handle(new PlanungKopierenBefehl(p.Id, Leiter), Ct)).Wert;
         var neu = await w.ElementeAsync([kopie.Id], Ct);
         Assert.Equal(3, neu.Count);
         Assert.Equal(neu.Single(e => e.Art == Elementart.Extern).Id, neu.Single(e => e.Art == Elementart.ExternWeg).BezugId);
     }
 
-    private sealed class Welt : IPlanungenSpeicher, IEinsatzkonfiguration, IGruppenVerzeichnis, IMitgliederVerzeichnis, IBerechtigungen, ISystemstart, IPlanungsstart
+    private sealed class Welt : IPlanungenSpeicher, IEinsatzkonfiguration, IGruppenVerzeichnis, IMitgliederVerzeichnis, IBerechtigungen, ISystemstart, IPlanungsstart, IOeffentlicheAnsicht
     {
         public Welt() => Handler = new PlanungenMitglieder(this, this, this, this, this, this, this, new FakeTimeProvider(Jetzt));
 
@@ -269,6 +269,13 @@ public sealed class PlanungenTests
             Task.FromResult<SystemEinsatzDto?>(new(einsatzId, Typ, "Übung", true, Jetzt, []));
 
         public Task<IReadOnlyList<EinsatzkraftStandDto>> EinsatzkraefteAsync(Guid einsatzId, CancellationToken ct) => Task.FromResult<IReadOnlyList<EinsatzkraftStandDto>>([]);
+
+        Task<OeffentlichDto> IOeffentlicheAnsicht.PlanungAsync(Guid planungId, CancellationToken ct) => Task.FromResult(new OeffentlichDto(false, true, true, null));
+
+        public Task<Result<OeffentlichDto>> PlanungSetzenAsync(Guid planungId, string titel, OeffentlichAnfrage anfrage, CancellationToken ct) =>
+            Task.FromResult(Result<OeffentlichDto>.Erfolg(new OeffentlichDto(anfrage.Ein, anfrage.Anonym, anfrage.Log, anfrage.Ein ? new string('a', 32) : null)));
+
+        public Task PlanungEntfernenAsync(Guid planungId, CancellationToken ct) => Task.CompletedTask;
 
         public Task<Result<Guid>> StartenAsync(Planungsstart start, CancellationToken ct)
         {

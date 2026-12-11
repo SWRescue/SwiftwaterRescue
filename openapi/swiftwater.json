@@ -6907,6 +6907,233 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/oeffentlich": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Stand der öffentlichen Ansicht mit Link; nur Einsatzleitung (OE-01).",
+        "operationId": "OeffentlichAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OeffentlichDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Öffentliche Ansicht ein- oder ausschalten, anonym und mit Einsatzlog; Ausschalten macht den Link ungültig (OE-01, OE-03).",
+        "operationId": "OeffentlichSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OeffentlichAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OeffentlichDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/oeffentlich/{token}": {
+      "get": {
+        "tags": [
+          "Oeffentlich"
+        ],
+        "summary": "Öffentliche Ansicht: Lage ohne Benutzer-IDs, optional Einsatzlog; vor dem Start einer Übung «wartet», nach dem Ende «beendet» (OE-02 bis OE-05).",
+        "operationId": "OeffentlicheAnsichtAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OeffentlicheAnsichtDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsaetze/{id}/annehmen": {
       "post": {
         "tags": [
@@ -13751,6 +13978,143 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LageeinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/oeffentlich/{token}/lagebild": {
+      "get": {
+        "tags": [
+          "Oeffentlich"
+        ],
+        "summary": "Lagebild der öffentlichen Ansicht mit den wirksamen Flusssperren ohne Namen (OE-02).",
+        "operationId": "OeffentlichesLagebildAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OeffentlichesLagebildDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/oeffentlich/{token}/gewaessernetz": {
+      "get": {
+        "tags": [
+          "Oeffentlich"
+        ],
+        "summary": "Gewässernetz um einen PLS des laufenden Einsatzes für das Suchgebiet der öffentlichen Ansicht (OE-02).",
+        "operationId": "OeffentlichesGewaessernetzAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "radius",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "breite",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          },
+          {
+            "name": "laenge",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GewaessernetzDto"
                 }
               }
             }
@@ -26513,6 +26877,194 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlanungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/planungen/{id}/oeffentlich": {
+      "get": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Link der öffentlichen Ansicht einer Planung (OE-05).",
+        "operationId": "PlanungOeffentlichAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OeffentlichDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Planungen"
+        ],
+        "summary": "Öffentliche Ansicht einer Planung ein- oder ausschalten; bis zum Start zeigt der Link eine Warteseite (OE-05).",
+        "operationId": "PlanungOeffentlichSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OeffentlichAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OeffentlichDto"
                 }
               }
             }
@@ -40122,6 +40674,221 @@
         },
         "description": "Objekte einer Kachel von 0,1 Grad; bool ObjektkachelDto.Veraltet, wenn keine Quelle geantwortet hat und ältere Daten kommen."
       },
+      "OeffentlichAnfrage": {
+        "required": [
+          "ein"
+        ],
+        "type": "object",
+        "properties": {
+          "ein": {
+            "type": "boolean",
+            "description": "Eingeschaltet; Ausschalten macht den Link ungültig."
+          },
+          "anonym": {
+            "type": "boolean",
+            "description": "Namen ausblenden: Spezialrolle bzw. Einrückoption statt Namen (Standard).",
+            "default": true
+          },
+          "log": {
+            "type": "boolean",
+            "description": "Einsatzlog zeigen.",
+            "default": true
+          }
+        },
+        "description": "Öffentliche Ansicht ein- oder ausschalten (OE-01, OE-03)."
+      },
+      "OeffentlichDto": {
+        "required": [
+          "ein",
+          "anonym",
+          "log",
+          "token"
+        ],
+        "type": "object",
+        "properties": {
+          "ein": {
+            "type": "boolean",
+            "description": "Eingeschaltet."
+          },
+          "anonym": {
+            "type": "boolean",
+            "description": "Namen ausgeblendet."
+          },
+          "log": {
+            "type": "boolean",
+            "description": "Einsatzlog sichtbar."
+          },
+          "token": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Geheimer Teil des Links; nur eingeschaltet."
+          }
+        },
+        "description": "Stand der öffentlichen Ansicht für die Einsatzleitung bzw. die Verwaltung der Planungen."
+      },
+      "OeffentlicheAnsichtDto": {
+        "required": [
+          "zustand",
+          "titel",
+          "typname",
+          "typfarbe",
+          "meldung",
+          "alarmzeit",
+          "beendet",
+          "anonym",
+          "lage",
+          "log"
+        ],
+        "type": "object",
+        "properties": {
+          "zustand": {
+            "type": "string",
+            "description": "«wartet» (vorbereitete Übung vor dem Start), «laeuft» oder «beendet»."
+          },
+          "titel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Titel der Planung (wartet)."
+          },
+          "typname": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatztyp."
+          },
+          "typfarbe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Farbe des Einsatztyps."
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Aufgebotsmeldung."
+          },
+          "alarmzeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Alarmeingang.",
+            "format": "date-time"
+          },
+          "beendet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ende des Einsatzes.",
+            "format": "date-time"
+          },
+          "anonym": {
+            "type": "boolean",
+            "description": "Namen ausgeblendet."
+          },
+          "lage": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Lage ohne Benutzer-IDs, Nachrichten und Aufgebot; nur während der Einsatz läuft.",
+                "$ref": "#/components/schemas/EinsatzLageDto"
+              }
+            ]
+          },
+          "log": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/EinsatzlogDto"
+            },
+            "description": "Einsatzlog, neueste zuerst, höchstens 300 Einträge; nur wenn eingeschaltet."
+          }
+        },
+        "description": "Was die öffentliche Ansicht zeigt (OE-02, OE-05)."
+      },
+      "OeffentlichesLagebildDto": {
+        "required": [
+          "lagebild",
+          "sperren"
+        ],
+        "type": "object",
+        "properties": {
+          "lagebild": {
+            "description": "Lagebild des Einsatzes.",
+            "$ref": "#/components/schemas/LagebildDto"
+          },
+          "sperren": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OeffentlicheSperreDto"
+            },
+            "description": "Wirksame Flusssperren für das Suchgebiet."
+          }
+        },
+        "description": "Lagebild der öffentlichen Ansicht: ohne Personenbezug der Markierungen, ohne abgesuchte Strecken."
+      },
+      "OeffentlicheSperreDto": {
+        "required": [
+          "breite",
+          "laenge",
+          "form",
+          "punkte"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Lage (WGS84).",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Lage (WGS84).",
+            "format": "double"
+          },
+          "form": {
+            "description": "Punkt, Linie oder Bereich.",
+            "$ref": "#/components/schemas/Lageform"
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "Punkte der Linie bzw. des Bereichs."
+          }
+        },
+        "description": "Flusssperre ohne Namen für die öffentliche Ansicht (OE-02)."
+      },
       "OffeneChecklisteDto": {
         "required": [
           "einsatzId",
@@ -45767,6 +46534,9 @@
     },
     {
       "name": "Einsatz"
+    },
+    {
+      "name": "Oeffentlich"
     },
     {
       "name": "Review"

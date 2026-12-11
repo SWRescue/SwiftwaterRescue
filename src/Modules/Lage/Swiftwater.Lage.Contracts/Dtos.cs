@@ -512,3 +512,17 @@ public interface ILagestand
 {
     Task<LagestandDto> StandAsync(Guid einsatzId, CancellationToken ct);
 }
+
+// ---------- Öffentliche Ansicht ----------
+
+/// <summary>Flusssperre ohne Namen für die öffentliche Ansicht (OE-02).</summary>
+/// <param name="Breite">Lage (WGS84).</param>
+/// <param name="Laenge">Lage (WGS84).</param>
+/// <param name="Form">Punkt, Linie oder Bereich.</param>
+/// <param name="Punkte">Punkte der Linie bzw. des Bereichs.</param>
+public sealed record OeffentlicheSperreDto(double Breite, double Laenge, Lageform Form, IReadOnlyList<double[]> Punkte);
+
+/// <summary>Lagebild der öffentlichen Ansicht: ohne Personenbezug der Markierungen, ohne abgesuchte Strecken.</summary>
+/// <param name="Lagebild">Lagebild des Einsatzes.</param>
+/// <param name="Sperren">Wirksame Flusssperren für das Suchgebiet.</param>
+public sealed record OeffentlichesLagebildDto(LagebildDto Lagebild, IReadOnlyList<OeffentlicheSperreDto> Sperren);

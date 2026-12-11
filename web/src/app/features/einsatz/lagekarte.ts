@@ -89,6 +89,7 @@ import { KonzepteFenster } from '../konzepte/konzepte-fenster';
 import { besetzung, erreicht } from '../konzepte/konzepte';
 import { Einsatz } from './einsatz';
 import { LagebildFenster, Linienzug } from './lagebild-fenster';
+import { OeffentlichSchalter } from '../oeffentlich/oeffentlich-schalter';
 
 type Fenster =
   | 'menue'
@@ -108,7 +109,8 @@ type Fenster =
   | 'checklisten'
   | 'uebung'
   | 'konzepte'
-  | 'lagebild';
+  | 'lagebild'
+  | 'oeffentlich';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -202,6 +204,7 @@ const merken = (k: string, v: string) => {
     KonzepteFenster,
     ExterneDokumente,
     LagebildFenster,
+    OeffentlichSchalter,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
   template: `
@@ -374,6 +377,11 @@ const merken = (k: string, v: string) => {
                 @if (an('sitrep') && leitung()) {
                   <button data-test="lagebild-fenster" (click)="fenster.set('lagebild')">
                     {{ t('lagebild.titel') }}
+                  </button>
+                }
+                @if (an('pub') && leitung() && !lage.value()?.einsatz?.beendet) {
+                  <button data-test="oeffentlich-fenster" (click)="fenster.set('oeffentlich')">
+                    {{ t('oeffentlich.titel') }}
                   </button>
                 }
                 @if (an('hydro')) {
@@ -601,6 +609,9 @@ const merken = (k: string, v: string) => {
                 [suchgebiet]="suchgebietLinien()"
                 [ansicht]="ansicht"
               />
+            }
+            @case ('oeffentlich') {
+              <sw-oeffentlich-schalter [mandant]="kontext.kennung()" [einsatzId]="id()" />
             }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
@@ -921,7 +932,7 @@ const merken = (k: string, v: string) => {
 })
 export class Lagekarte {
   private readonly api = inject(Api);
-  private readonly kontext = inject(OrganisationKontext);
+  protected readonly kontext = inject(OrganisationKontext);
   protected readonly geoRecht = this.kontext.darf('geo');
   private readonly transloco = inject(TranslocoService);
   private readonly netze = inject(Gewaessernetze);

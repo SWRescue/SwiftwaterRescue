@@ -750,6 +750,10 @@
     },
     "lagebild": {
       "ungueltig": "Ausschnitt oder Suchgebiet ist ungültig."
+    },
+    "oeffentlich": {
+      "ungueltig": "Dieser Link ist nicht (mehr) gültig.",
+      "kein_pls": "Für diesen Punkt gibt es kein Gewässernetz."
     }
   },
   "recht": {
@@ -1382,7 +1386,10 @@
     "anonymisierung_aufgehoben": "Anonyme Anzeige aufgehoben",
     "lagebild": "hat ein Lagebild erstellt (PDF)",
     "lagebild_anonym": "hat ein Lagebild erstellt (PDF, Namen anonym)",
-    "nachricht": "Nachricht an {{ an }}: «{{ text }}»"
+    "nachricht": "Nachricht an {{ an }}: «{{ text }}»",
+    "oeffentlich_ein": "hat die öffentliche Ansicht eingeschaltet",
+    "oeffentlich_aus": "hat die öffentliche Ansicht ausgeschaltet",
+    "oeffentlich_geaendert": "hat die öffentliche Ansicht geändert"
   },
   "lage": {
     "menue": "Menü",
@@ -1488,7 +1495,8 @@
       "fotos": "Fotos",
       "dokumente": "Dokumente für Externe",
       "checklisten": "Checklisten",
-      "lagebild": "Lagebild"
+      "lagebild": "Lagebild",
+      "oeffentlich": "Öffentliche Ansicht"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
     "objekt_uebernommen": "Als fester Standort übernommen."
@@ -2823,5 +2831,18 @@
     "hinweis_anonym": "Anonyme Fassung: Personen erscheinen mit Spezialrolle, Einrückoption oder Bezeichnung.",
     "zeiten": "Alarm {{ alarm }} · Stand {{ stand }}",
     "nur_pdf": "Die Skizze der Lage gibt es nur im PDF."
+  },
+  "oeffentlich": {
+    "titel": "Öffentliche Ansicht",
+    "hinweis": "Über einen Link sehen Aussenstehende ohne Anmeldung die Karte mit Suchgebiet, Einsatzkräften, Rettlingen und Markierungen.",
+    "anonym": "Namen ausblenden",
+    "log": "Einsatzlog zeigen",
+    "einschalten": "Öffentliche Ansicht einschalten",
+    "ausschalten": "Öffentliche Ansicht ausschalten",
+    "link_hinweis": "Wer diesen Link hat, sieht die Ansicht. Ausschalten macht den Link ungültig.",
+    "wartet": "Die Übung hat noch nicht begonnen. Die Seite aktualisiert sich selbst.",
+    "beendet": "Der Einsatz ist beendet.",
+    "uebersicht": "Übersicht: Karte folgt dem Geschehen",
+    "zentrieren": "Auf PLS zentrieren"
   }
 }

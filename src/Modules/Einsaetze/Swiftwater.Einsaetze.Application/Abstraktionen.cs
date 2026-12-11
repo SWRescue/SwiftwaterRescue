@@ -114,6 +114,19 @@ public interface IEinsatzSpeicher
 
     void Hinzufuegen(Feedbackanfrage anfrage);
 
+    /// <summary>Link der öffentlichen Ansicht zum Token-Hash, verfolgt (OE-01).</summary>
+    Task<OeffentlicherLink?> OeffentlicherLinkAsync(string tokenHash, CancellationToken ct);
+
+    /// <summary>Link eines Einsatzes, verfolgt.</summary>
+    Task<OeffentlicherLink?> OeffentlicherLinkVonEinsatzAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Link einer Planung, die noch nicht gestartet ist, verfolgt (OE-05).</summary>
+    Task<OeffentlicherLink?> OeffentlicherLinkVonPlanungAsync(Guid planungId, CancellationToken ct);
+
+    void Hinzufuegen(OeffentlicherLink link);
+
+    void Entfernen(OeffentlicherLink link);
+
     void Hinzufuegen(Feedbackantwort antwort);
 
     void Entfernen(Feedbackantwort antwort);

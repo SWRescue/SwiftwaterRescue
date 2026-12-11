@@ -1,6 +1,7 @@
 using Swiftwater.Api.Anmeldung;
 using Swiftwater.Api.Fehlerbehandlung;
 using Swiftwater.Api.Mandanten;
+using Swiftwater.Geodaten.Contracts;
 using Swiftwater.Identitaet.Contracts;
 using Swiftwater.Lage.Application;
 using Swiftwater.Lage.Contracts;
@@ -76,6 +77,22 @@ internal static class LageEndpunkte
         // ---------- Verwaltung ----------
         var karte = Policies.Recht(Rechte.KarteEinstellen);
         var geo = Policies.Recht(Rechte.GeodatenAbgleichen);
+        // ---------- Öffentliche Ansicht (ohne Anmeldung, mit Token) ----------
+        var oeffentlich = mandant.MapGroup("/oeffentlich/{token}").WithTags("Oeffentlich").AllowAnonymous()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        oeffentlich.MapGet("/lagebild", async (string token, IHandler<OeffentlichesLagebildAbfrage, OeffentlichesLagebildDto> h, CancellationToken ct) =>
+                (await h.Handle(new OeffentlichesLagebildAbfrage(token), ct)).AlsAntwort())
+            .WithName("OeffentlichesLagebildAbfragen")
+            .WithSummary("Lagebild der öffentlichen Ansicht mit den wirksamen Flusssperren ohne Namen (OE-02).")
+            .Produces<OeffentlichesLagebildDto>();
+
+        oeffentlich.MapGet("/gewaessernetz", async (string token, double radius, double breite, double laenge, IHandler<OeffentlichesGewaessernetzAbfrage, GewaessernetzDto> h, CancellationToken ct) =>
+                (await h.Handle(new OeffentlichesGewaessernetzAbfrage(token, radius, breite, laenge), ct)).AlsAntwort())
+            .WithName("OeffentlichesGewaessernetzAbfragen")
+            .WithSummary("Gewässernetz um einen PLS des laufenden Einsatzes für das Suchgebiet der öffentlichen Ansicht (OE-02).")
+            .Produces<GewaessernetzDto>();
+
         var v = mandant.MapGroup("/verwaltung").WithTags("Lage-Verwaltung")
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status403Forbidden);

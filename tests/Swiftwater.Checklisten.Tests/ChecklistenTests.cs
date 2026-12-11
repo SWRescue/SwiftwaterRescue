@@ -198,6 +198,9 @@ public sealed class ChecklistenTests
         public Task<Result<EinsatzZugriffDto>> LadenAsync(Guid akteur, Guid einsatzId, CancellationToken ct) =>
             Task.FromResult<Result<EinsatzZugriffDto>>(new EinsatzZugriffDto(einsatzId, Typ, Jetzt, Laeuft, false, Teilnehmend && Laeuft, Funktionen, []));
 
+        public Task<Result<EinsatzZugriffDto>> OeffentlichAsync(string token, CancellationToken ct) =>
+            Task.FromResult<Result<EinsatzZugriffDto>>(Fehler.NichtGefunden("oeffentlich.ungueltig", "Ungültig."));
+
         public Task LoggenAsync(Guid einsatzId, Guid? kontoId, string art, IReadOnlyDictionary<string, string>? daten, CancellationToken ct)
         {
             Log.Add((art, daten ?? new Dictionary<string, string>()));

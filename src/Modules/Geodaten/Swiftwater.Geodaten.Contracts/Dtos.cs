@@ -85,4 +85,7 @@ public interface IGeodaten
 
     /// <summary>Objektarten der Geodaten (KA-16).</summary>
     IReadOnlyList<ObjektartDto> Arten { get; }
+
+    /// <summary>Gewässernetz eines Ausschnitts ohne angemeldete Person (öffentliche Ansicht, OE-02); ohne Rückfall im Gerät.</summary>
+    Task<Result<GewaessernetzDto>> GewaessernetzAsync(AusschnittAnfrage ausschnitt, CancellationToken ct);
 }

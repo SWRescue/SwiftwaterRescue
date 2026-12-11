@@ -11,6 +11,12 @@ public interface IEinsatzZugriff
     /// <summary>Lädt den Einsatz für die handelnde Person; nicht sichtbare Einsätze gelten als nicht gefunden.</summary>
     Task<Result<EinsatzZugriffDto>> LadenAsync(Guid akteur, Guid einsatzId, CancellationToken ct);
 
+    /// <summary>
+    /// Lädt den laufenden Einsatz zum Token der öffentlichen Ansicht (OE-02), ohne Person: Leitung und Teilnahme sind
+    /// aus. Ungültige Links, ausgeschaltete Funktion «pub» und beendete Einsätze gelten als nicht gefunden.
+    /// </summary>
+    Task<Result<EinsatzZugriffDto>> OeffentlichAsync(string token, CancellationToken ct);
+
     /// <summary>Schreibt einen Eintrag ins Einsatzlog (Art und Daten wie im Einsatz-Kern).</summary>
     Task LoggenAsync(Guid einsatzId, Guid? kontoId, string art, IReadOnlyDictionary<string, string>? daten, CancellationToken ct);
 

@@ -31,6 +31,12 @@ public sealed class ObjektDienst(
 
     public (int X, int Y) KachelVon(double breite, double laenge) => Objektarten.KachelVon(breite, laenge);
 
+    public async Task<Result<GewaessernetzDto>> GewaessernetzAsync(AusschnittAnfrage ausschnitt, CancellationToken ct)
+    {
+        var a = Abbildung.Ausschnitt(ausschnitt);
+        return a.IstErfolg ? await netz.AbfragenAsync(Guid.Empty, a.Wert, ct) : a.Fehler;
+    }
+
     public async Task<Result<ObjektkachelDto>> KachelAsync(int x, int y, CancellationToken ct)
     {
         if (!Objektarten.KachelGueltig(x, y))

@@ -1,6 +1,7 @@
 using Swiftwater.Api.Anmeldung;
 using Swiftwater.Api.Fehlerbehandlung;
 using Swiftwater.Api.Mandanten;
+using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Identitaet.Contracts;
 using Swiftwater.Planungen.Application;
 using Swiftwater.Planungen.Contracts;
@@ -48,6 +49,14 @@ internal static class PlanungenEndpunkte
         Doku<Erledigt>(v.MapDelete("/{id:guid}", async (Guid id, IHandler<PlanungLoeschenBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new PlanungLoeschenBefehl(id), ct)).AlsAntwort()),
             "PlanungLoeschen", "Planung löschen; nicht während der Einsatz läuft.");
+
+        Doku<OeffentlichDto>(v.MapGet("/{id:guid}/oeffentlich", async (Guid id, IHandler<PlanungOeffentlichAbfrage, OeffentlichDto> h, CancellationToken ct) =>
+                (await h.Handle(new PlanungOeffentlichAbfrage(id), ct)).AlsAntwort()),
+            "PlanungOeffentlichAbfragen", "Link der öffentlichen Ansicht einer Planung (OE-05).");
+
+        Doku<OeffentlichDto>(v.MapPut("/{id:guid}/oeffentlich", async (Guid id, OeffentlichAnfrage daten, IHandler<PlanungOeffentlichBefehl, OeffentlichDto> h, CancellationToken ct) =>
+                (await h.Handle(new PlanungOeffentlichBefehl(id, daten), ct)).AlsAntwort()),
+            "PlanungOeffentlichSetzen", "Öffentliche Ansicht einer Planung ein- oder ausschalten; bis zum Start zeigt der Link eine Warteseite (OE-05).");
 
         Doku<IReadOnlyList<UebungselementDto>>(v.MapGet("/{id:guid}/elemente", async (Guid id, IHandler<UebungselementeAbfrage, IReadOnlyList<UebungselementDto>> h, CancellationToken ct) =>
                 (await h.Handle(new UebungselementeAbfrage(id), ct)).AlsAntwort()),

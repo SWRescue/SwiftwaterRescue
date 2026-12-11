@@ -16,6 +16,11 @@ public static class EinsaetzeApplication
         services.AddScoped<ITeilnahmeVerlauf, TeilnahmeVerlauf>();
         services.AddScoped<ISystemstart, Systemstarter>();
         services.AddScoped<IPlanungsstart, Planungsstarter>();
+        services.AddScoped<OeffentlichHandler>();
+        services.AddScoped<IOeffentlicheAnsicht>(sp => sp.GetRequiredService<OeffentlichHandler>());
+        services.AddScoped<IHandler<OeffentlichAbfrage, OeffentlichDto>>(sp => sp.GetRequiredService<OeffentlichHandler>());
+        services.AddScoped<IHandler<OeffentlichBefehl, OeffentlichDto>>(sp => sp.GetRequiredService<OeffentlichHandler>());
+        services.AddScoped<IHandler<OeffentlicheAnsichtAbfrage, OeffentlicheAnsichtDto>>(sp => sp.GetRequiredService<OeffentlichHandler>());
         services.AddScoped<IUebungsablauf, Uebungsablauf>();
         services.AddScoped<IGeraeteversand, Geraeteversand>();
         services.AddScoped<IAufzeichnungsspur, Aufzeichnungsspur>();

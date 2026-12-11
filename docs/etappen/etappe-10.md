@@ -1,0 +1,18 @@
+# Etappe 10: Föderation, Assistent, Öffentlich
+
+Ziel laut Konzept: **Partner, KI, öffentliche Ansicht** (inklusive Demo-Modus). Die Etappe kommt in aufbauenden PRs: 10a öffentliche Ansicht, 10b Demo-Modus, 10c AI-Assistent, 10d Partnerorganisationen. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0037](../adr/0037-oeffentliche-ansicht.md).
+
+## Umfang
+
+| Nr. | Teil | Inhalt | Anforderungen | Stand |
+|---|---|---|---|---|
+| 1 | Öffentliche Ansicht | Einsatzleitung schaltet im Menü der Lagekarte (Funktion `pub`) einen Link ohne Anmeldung ein und aus, standardmässig anonym, wahlweise mit Einsatzlog; Link und QR-Code; bei vorbereiteten Übungen in der Verwaltung «Planungen» schon vor dem Start mit Warteseite; Seite `/oeffentlich/{mandant}/{token}` mit Suchgebiet, PLS, Fliessgeschwindigkeit, Kräften, Externen, Rettlingen, Markierungen, Fenster «Ansicht», Zentrieren und automatischer Übersicht; nach dem Ende nur «beendet» | OE-01 bis OE-05 | 10a umgesetzt |
+| 2 | Demo-Modus | Einsatz-App ohne Server mit Beispieldaten oder leer, simulierte Einsatzkräfte | DM-01 bis DM-08 | offen (10b) |
+| 3 | AI-Assistent | Anbieter, Funktionen, Modi, Datenschutz, Grenzen, freie Fragen, Übungsvorschläge | AI-01 bis AI-09 | offen (10c) |
+| 4 | Partnerorganisationen | Verbund eigenständiger Server, signierte Anfragen, verknüpfte Einsätze, gemeinsame Rettlinge und Kanal | PO-01 bis PO-13 | offen (10d) |
+
+## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
+- **Neuer Token beim Wiedereinschalten**: Ausschalten löscht den Link, damit ein verteilter Link sicher ungültig wird.
+- **Gewässernetz nur um die PLS** des Einsatzes und nur vom Server; ohne Netz zeigt die Seite den Kreis (ADR 0037).
+- **Planungen**: Den Link einer vorbereiteten Übung schaltet die Verwaltung der Planungen; nach dem Start übernimmt die Einsatzleitung.
+- **Native App**: Die öffentliche Ansicht ist eine Web-Seite; die Leitung teilt den Link aus der Web-App.

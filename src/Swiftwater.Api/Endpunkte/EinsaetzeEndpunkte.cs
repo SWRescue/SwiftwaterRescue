@@ -59,6 +59,31 @@ internal static class EinsaetzeEndpunkte
             .Produces<IReadOnlyList<EinsatzlogDto>>()
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        g.MapGet("/einsaetze/{id:guid}/oeffentlich", async (Guid id, HttpContext http, IHandler<OeffentlichAbfrage, OeffentlichDto> h, CancellationToken ct) =>
+                (await h.Handle(new OeffentlichAbfrage(Akteur(http), id), ct)).AlsAntwort())
+            .WithName("OeffentlichAbfragen")
+            .WithSummary("Stand der öffentlichen Ansicht mit Link; nur Einsatzleitung (OE-01).")
+            .Produces<OeffentlichDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapPut("/einsaetze/{id:guid}/oeffentlich", async (Guid id, OeffentlichAnfrage daten, HttpContext http, IHandler<OeffentlichBefehl, OeffentlichDto> h, CancellationToken ct) =>
+                (await h.Handle(new OeffentlichBefehl(Akteur(http), id, daten), ct)).AlsAntwort())
+            .WithName("OeffentlichSetzen")
+            .WithSummary("Öffentliche Ansicht ein- oder ausschalten, anonym und mit Einsatzlog; Ausschalten macht den Link ungültig (OE-01, OE-03).")
+            .Produces<OeffentlichDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status409Conflict);
+
+        // ---------- Öffentliche Ansicht (ohne Anmeldung, mit Token) ----------
+        mandant.MapGet("/oeffentlich/{token}", async (string token, IHandler<OeffentlicheAnsichtAbfrage, OeffentlicheAnsichtDto> h, CancellationToken ct) =>
+                (await h.Handle(new OeffentlicheAnsichtAbfrage(token), ct)).AlsAntwort())
+            .AllowAnonymous()
+            .WithTags("Oeffentlich")
+            .WithName("OeffentlicheAnsichtAbfragen")
+            .WithSummary("Öffentliche Ansicht: Lage ohne Benutzer-IDs, optional Einsatzlog; vor dem Start einer Übung «wartet», nach dem Ende «beendet» (OE-02 bis OE-05).")
+            .Produces<OeffentlicheAnsichtDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         Befehl<AnnehmenAnfrage, AnnehmenBefehl, Erledigt>(g, "/einsaetze/{id:guid}/annehmen", "EinsatzAnnehmen",
             "Einsatz annehmen, Einrückoption wechseln oder aus einem anderen Einsatz wechseln (EI-04, EI-36).",
             (a, id, d) => new AnnehmenBefehl(a, id, d));

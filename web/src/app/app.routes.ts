@@ -44,6 +44,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/dokumente/gast-dokument').then((m) => m.GastDokument),
   },
   {
+    // Öffentliche Ansicht eines Einsatzes (OE-01): ohne Anmeldung, der Token im Link ist der Zugang.
+    path: 'oeffentlich/:mandant/:token',
+    loadComponent: () => import('./features/oeffentlich/oeffentlich').then((m) => m.Oeffentlich),
+  },
+  {
     // Impressum, Lizenzen und Datenschutz (RC-01): ohne Anmeldung, allgemein oder je Organisation.
     path: 'rechtliches',
     loadComponent: () => import('./features/rechtliches/rechtliches').then((m) => m.Rechtliches),
