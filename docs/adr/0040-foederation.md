@@ -3,7 +3,7 @@
 Status: vorgeschlagen (11.12.2026, Claude); Prüfung durch den Auftraggeber
 
 ## Kontext
-Organisationen arbeiten bei grossen Einsätzen zusammen (PO-01 bis PO-13). Jede Organisation bleibt eigenständig: eigener Server oder eigener Mandant, eigene Daten, eigene Rechte. [ADR 0006](0006-foederation.md) legt das Modul `Foederation` mit einem Partnerkanal fest, der intern (anderer Mandant derselben Plattform) und extern (andere Instanz über HTTP) dieselben Prüfungen durchläuft. Dieses ADR hält das Protokoll v1 und die Verwaltung fest (Etappe 10d-1); die gemeinsamen Einsätze folgen in 10d-2.
+Organisationen arbeiten bei grossen Einsätzen zusammen (PO-01 bis PO-13). Jede Organisation bleibt eigenständig: eigener Server oder eigener Mandant, eigene Daten, eigene Rechte. [ADR 0006](0006-foederation.md) legt das Modul `Foederation` mit einem Partnerkanal fest, der intern (anderer Mandant derselben Plattform) und extern (andere Instanz über HTTP) dieselben Prüfungen durchläuft. Dieses ADR hält das Protokoll v1 und die Verwaltung (Etappe 10d-1) sowie die gemeinsamen Einsätze (10d-2) fest.
 
 ## Entscheid
 - **Vereinbarung je Partner** (Tabelle `foederation.Partner`): Name, Art (extern oder intern), Basisadresse und Kennung der Organisation beim Partner, gemeinsamer Schlüssel (extern, verschlüsselt über `IGeheimnisschutz`), Freigaben (alle oder ausgewählte Einsatzgruppen, Zuordnung der Einsatztypen des Partners zu eigenen) und der Stand aus dem letzten Test. Beide Seiten erfassen die Vereinbarung; jede legt selbst fest, was der Partner bei ihr darf (PO-03).
@@ -16,6 +16,15 @@ Organisationen arbeiten bei grossen Einsätzen zusammen (PO-01 bis PO-13). Jede 
 - **Rechtliches** (PO-12, teilweise): Aktive Partner erscheinen mit Host als Empfänger unter Rechtliches.
 - **Verwaltung**: `/api/t/{mandant}/verwaltung/partner` (Recht `cfg_conn`), Web-Seite «Partnerorganisationen».
 
+### Gemeinsame Einsätze (10d-2)
+- **Verbund** (Tabelle `einsatz.Verbuende`, eine Zeile je Einsatz): Schlüssel des gemeinsamen Einsatzes (zufällig, beim Gastgeber erzeugt), Rolle (Gastgeber oder Mitglied), beim Mitglied die Vereinbarung und der Name des Gastgebers, beim Gastgeber die Liste der Partner mit ihrem verknüpften Einsatz, dem letzten Fehlercode, den aufgebotenen Gruppen und «beendet», dazu die beteiligten Organisationen und das Ende. Die Verknüpfung hängt am Einsatz und wird mit ihm gelöscht (PO-12).
+- **Stern** (PO-05): Die auslösende Organisation ist Gastgeber und vermittelt. Mitglieder kennen nur den Gastgeber; er leitet Nachrichten und Enden an alle übrigen weiter. Mitglieder bieten keine weiteren Partner auf (`einsatz.verbund_mitglied`).
+- **Aufgebot** (PO-03, PO-04): `GET /einsatztypen/{id}/aufgebot/partner` fragt jeden aktiven Partner mit `einsatz/optionen` nach den freigegebenen Gruppen für den zugeordneten Typ; nur mit dem Recht, alle Gruppen aufzubieten. Start und Nachbieten nehmen `partner: [{partnerId, gruppen}]` an. Sind nur Gruppen von Partnern gewählt, alarmiert die eigene Organisation niemanden.
+- **Routen** im Modul Einsaetze: `einsatz/optionen`, `einsatz/start` (legt beim Partner einen eigenen Einsatz nach seinem zugeordneten Typ an oder bietet im bestehenden nach; prüft die Freigaben mit `foederation.typ_fehlt` bzw. `foederation.gruppe_verboten`), `einsatz/nachricht` und `einsatz/ende`. Partner, die nicht antworten, behalten den Fehlercode und werden in der Karte «Gemeinsamer Einsatz» angezeigt; der Einsatz läuft ohne sie weiter.
+- **Kanal** (PO-09): `POST /einsaetze/{id}/gemeinsam/nachrichten` für alle mit Funktion «Nachrichten»; Tabelle `einsatz.Verbundnachrichten` mit einer eindeutigen Kennung je Nachricht, damit eine weitergeleitete Nachricht nur einmal ankommt. Keine Benachrichtigung; jede Organisation schreibt den Eintrag `jmsg` ins eigene Einsatzlog. Die Lage liefert `gemeinsam` (Organisationen, Nachrichten, Ende).
+- **Ende** (PO-09): Das Ende beim Gastgeber beendet die verknüpften Einsätze der Partner (Teilnahmen, Aufzeichnung, Meldung «ende», Log `partner_ende`). Beendet ein Mitglied, erfährt es der Gastgeber und zeigt die Organisation als beendet.
+- **Datenschutz** (PO-12): Verbund und Kanal kommen über das EF-Modell in Export und Datenschutzauszug; der Schlüssel des Verbunds nicht. Beim Anonymisieren werden Personen der Partner im Kanal zu «–», die Texte wie die übrigen Freitexte behandelt.
+
 ## Folgen
-- Gemeinsame Einsätze (PO-04 bis PO-09), gemeinsame Übungen (PO-10), die native App (PO-11) und der Export der Partner in der Datenübergabe (Rest von PO-12) bauen auf diesem Kanal auf.
+- Offen nach 10d-2: Lage und Listen der Partner auf der Karte (PO-06, PO-07), gemeinsame Rettlinge (PO-08), gemeinsame Konferenz (Rest von PO-09), gemeinsame Übungen (PO-10) und die native App (PO-11).
 - Die Uhren der Server müssen synchron laufen (NTP); sonst meldet der Test `foederation.zeit`.

@@ -149,6 +149,21 @@ public interface IEinsatzSpeicher
 
     void Hinzufuegen(Spurpunkt punkt);
 
+    /// <summary>Verknüpfung eines Einsatzes mit Partnern (PO-05) oder null.</summary>
+    Task<Verbund?> VerbundAsync(Guid einsatzId, CancellationToken ct);
+
+    /// <summary>Verknüpfung mit dem gemeinsamen Schlüssel (beim Mitglied: vom Gastgeber).</summary>
+    Task<Verbund?> VerbundNachSchluesselAsync(Guid schluessel, CancellationToken ct);
+
+    /// <summary>Einsätze mit Verknüpfung unter den angegebenen.</summary>
+    Task<IReadOnlyList<Verbund>> VerbuendeAsync(IReadOnlyCollection<Guid> einsatzIds, CancellationToken ct);
+
+    Task<IReadOnlyList<Verbundnachricht>> VerbundnachrichtenAsync(Guid einsatzId, CancellationToken ct);
+
+    void Hinzufuegen(Verbund verbund);
+
+    void Hinzufuegen(Verbundnachricht nachricht);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 

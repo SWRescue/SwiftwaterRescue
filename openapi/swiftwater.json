@@ -6764,6 +6764,79 @@
         }
       }
     },
+    "/api/t/{mandant}/einsatztypen/{id}/aufgebot/partner": {
+      "get": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Freigegebene Einsatzgruppen der Partnerorganisationen für den Typ; leer ohne Recht, alle aufzubieten (PO-03, PO-04).",
+        "operationId": "PartnerAufgebotAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PartnerAufgebotDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsaetze/{id}": {
       "get": {
         "tags": [
@@ -7968,6 +8041,105 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NachrichtDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/gemeinsam/nachrichten": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Nachricht in den gemeinsamen Kanal mit den Partnerorganisationen, ohne Benachrichtigung (PO-09).",
+        "operationId": "GemeinsamSchreiben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GemeinsamNachrichtAnfrage"
+              }
+            }
+          }
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GemeinsamNachrichtDto"
                 }
               }
             }
@@ -34589,6 +34761,17 @@
               "$ref": "#/components/schemas/NachrichtDto"
             },
             "description": "Nachrichten, neuste zuletzt."
+          },
+          "gemeinsam": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Gemeinsamer Einsatz mit Partnerorganisationen oder null.",
+                "$ref": "#/components/schemas/GemeinsamDto"
+              }
+            ]
           }
         },
         "description": "Ganze Lage eines Einsatzes für die Einsatz-App; Teile ausgeschalteter Funktionen sind leer (FU-02)."
@@ -34842,6 +35025,16 @@
               "boolean"
             ],
             "description": "Aufzeichnung starten (AR-01); leer = Vorauswahl des Einsatztyps."
+          },
+          "partner": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PartnerAuswahl"
+            },
+            "description": "Einsatzgruppen von Partnerorganisationen (PO-04); nur wer alle aufbieten darf."
           }
         },
         "description": "Einsatz starten (EI-01, EI-02, EI-14)."
@@ -37834,6 +38027,133 @@
           }
         },
         "description": "Nachrichten gelesen bis (NA-04)."
+      },
+      "GemeinsamDto": {
+        "required": [
+          "gastgeber",
+          "organisationen",
+          "nachrichten",
+          "darfSchreiben",
+          "beendet"
+        ],
+        "type": "object",
+        "properties": {
+          "gastgeber": {
+            "type": "boolean",
+            "description": "Diese Organisation hat ihn ausgelöst."
+          },
+          "organisationen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GemeinsamOrganisationDto"
+            },
+            "description": "Beteiligte Organisationen ohne die eigene."
+          },
+          "nachrichten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GemeinsamNachrichtDto"
+            },
+            "description": "Gemeinsamer Kanal, neuste zuletzt (nur mit Funktion «Nachrichten»)."
+          },
+          "darfSchreiben": {
+            "type": "boolean",
+            "description": "Darf im gemeinsamen Kanal schreiben."
+          },
+          "beendet": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gemeinsamer Einsatz beendet.",
+            "format": "date-time"
+          }
+        },
+        "description": "Gemeinsamer Einsatz mit Partnerorganisationen (PO-05, PO-09)."
+      },
+      "GemeinsamNachrichtAnfrage": {
+        "required": [
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text."
+          }
+        },
+        "description": "Nachricht in den gemeinsamen Kanal (PO-09)."
+      },
+      "GemeinsamNachrichtDto": {
+        "required": [
+          "id",
+          "organisation",
+          "name",
+          "text",
+          "zeit",
+          "eigene"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "organisation": {
+            "type": "string",
+            "description": "Organisation der sendenden Person."
+          },
+          "name": {
+            "type": "string",
+            "description": "Sendende Person."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text."
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Zeitpunkt.",
+            "format": "date-time"
+          },
+          "eigene": {
+            "type": "boolean",
+            "description": "Selbst gesendet."
+          }
+        },
+        "description": "Nachricht im gemeinsamen Kanal."
+      },
+      "GemeinsamOrganisationDto": {
+        "required": [
+          "name",
+          "gastgeber",
+          "fehler",
+          "beendet"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "gastgeber": {
+            "type": "boolean",
+            "description": "Hat den gemeinsamen Einsatz ausgelöst."
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fehlercode der letzten Anfrage (nur beim Gastgeber bekannt)."
+          },
+          "beendet": {
+            "type": "boolean",
+            "description": "Hat ihren Einsatz beendet."
+          }
+        },
+        "description": "Beteiligte Organisation."
       },
       "GeodatenQuellenAnfrage": {
         "required": [
@@ -41860,6 +42180,16 @@
           "alle": {
             "type": "boolean",
             "description": "Alle aufbietbaren Personen."
+          },
+          "partner": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/PartnerAuswahl"
+            },
+            "description": "Einsatzgruppen von Partnerorganisationen (PO-04)."
           }
         },
         "description": "Nachbieten (EI-18)."
@@ -42942,6 +43272,64 @@
         ],
         "description": "Art des Partners."
       },
+      "PartnerAufgebotDto": {
+        "required": [
+          "partnerId",
+          "name",
+          "gruppen",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "string",
+            "description": "Vereinbarung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name des Partners."
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PartnerGruppeDto"
+            },
+            "description": "Freigegebene Einsatzgruppen; leer, wenn der Typ dort nichts auslöst."
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fehlercode, wenn der Partner nicht antwortet oder den Typ nicht zugeordnet hat."
+          }
+        },
+        "description": "Was man bei einer Partnerorganisation aufbieten kann (PO-03, PO-04)."
+      },
+      "PartnerAuswahl": {
+        "required": [
+          "partnerId",
+          "gruppen"
+        ],
+        "type": "object",
+        "properties": {
+          "partnerId": {
+            "type": "string",
+            "description": "Vereinbarung mit dem Partner.",
+            "format": "uuid"
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Einsatzgruppen beim Partner."
+          }
+        },
+        "description": "Aufgebotene Einsatzgruppen einer Partnerorganisation (PO-04)."
+      },
       "PartnerDto": {
         "required": [
           "id",
@@ -43076,6 +43464,35 @@
           }
         },
         "description": "Ergebnis des Speicherns."
+      },
+      "PartnerGruppeDto": {
+        "required": [
+          "id",
+          "name",
+          "mitglieder"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung beim Partner.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "mitglieder": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Aktive Mitglieder.",
+            "format": "int32"
+          }
+        },
+        "description": "Einsatzgruppe beim Partner."
       },
       "PartnerinfoDto": {
         "required": [

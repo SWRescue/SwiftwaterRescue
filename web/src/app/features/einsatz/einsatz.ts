@@ -40,6 +40,8 @@ import { fehlerSchluessel } from '../../core/fehler';
 import { Aktion, leer } from '../../shared/aktion/aktion';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
+import { PartnerAufgebot, PartnerWahl, partnerAuswahl } from './partner-aufgebot';
+import { gemeinsamSchreiben } from '../../core/api/generiert/fn/einsatz/gemeinsam-schreiben';
 import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
 
 /** Einsatzansicht ohne Karte (EI-05…EI-40, NA, RE, EX): Lage, Annahme, Nachrichten, Rettlinge, Externe und Log. */
@@ -69,7 +71,7 @@ export function logWerte(
 
 @Component({
   selector: 'sw-einsatz',
-  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung, PartnerAufgebot],
   template: `
     <section *transloco="let t">
       <a routerLink="..">← {{ t('einsatz.titel') }}</a>
@@ -252,6 +254,75 @@ export function logWerte(
           </sw-karte>
         }
 
+        @if (l.gemeinsam; as g) {
+          <sw-karte [titel]="t('foederation.gemeinsam_titel')">
+            <div data-test="gemeinsam">
+              <p class="hinweis">
+                {{
+                  t(
+                    g.gastgeber
+                      ? 'foederation.gemeinsam_gastgeber'
+                      : 'foederation.gemeinsam_mitglied'
+                  )
+                }}
+                @if (g.beendet) {
+                  · {{ t('foederation.gemeinsam_beendet') }}
+                }
+              </p>
+              <ul class="liste-einfach" data-test="gemeinsam-organisationen">
+                @for (o of g.organisationen; track o.name) {
+                  <li>
+                    <b translate="no">{{ o.name }}</b>
+                    @if (o.gastgeber) {
+                      <small class="hinweis">{{ t('foederation.gastgeber') }}</small>
+                    }
+                    @if (o.beendet) {
+                      <small class="hinweis">{{ t('foederation.org_beendet') }}</small>
+                    }
+                    @if (o.fehler) {
+                      <small class="hinweis">{{ t('fehler.' + o.fehler) }}</small>
+                    }
+                  </li>
+                }
+              </ul>
+              @if (hat('msg')) {
+                <h3>{{ t('foederation.kanal') }}</h3>
+                <ul class="nachrichten" data-test="gemeinsam-nachrichten">
+                  @for (n of g.nachrichten; track n.id) {
+                    <li [class.an-mich]="n.eigene">
+                      <small class="hinweis">
+                        <span translate="no">{{ n.name }} ({{ n.organisation }})</span> ·
+                        {{ n.zeit | date: 'HH:mm' }}
+                      </small>
+                      <div translate="no">{{ n.text }}</div>
+                    </li>
+                  } @empty {
+                    <li class="hinweis">{{ t('einsatz.keine_nachrichten') }}</li>
+                  }
+                </ul>
+                @if (g.darfSchreiben && offen && !g.beendet) {
+                  <form (ngSubmit)="gemeinsamSenden()" data-test="gemeinsam-form">
+                    <label class="feld">
+                      {{ t('foederation.kanal_nachricht') }}
+                      <textarea
+                        name="gemeinsamText"
+                        [(ngModel)]="gemeinsamText"
+                        required
+                        maxlength="2000"
+                      ></textarea>
+                    </label>
+                    <div class="knoepfe">
+                      <button class="haupt" type="submit" [disabled]="aktion.laeuft()">
+                        {{ t('einsatz.senden') }}
+                      </button>
+                    </div>
+                  </form>
+                }
+              }
+            </div>
+          </sw-karte>
+        }
+
         @if (hat('res')) {
           <sw-karte [titel]="t('einsatz.rettlinge')">
             <ul class="liste-einfach" data-test="rettlinge">
@@ -400,6 +471,7 @@ export function logWerte(
                     <span translate="no">{{ p.name }}</span>
                   </label>
                 }
+                <sw-partner-aufgebot [typId]="e.einsatztypId" [wahl]="nachPartner" />
                 <button
                   type="button"
                   [disabled]="aktion.laeuft()"
@@ -573,6 +645,8 @@ export class Einsatz {
   protected nachAlle = false;
   protected readonly nachGruppen = new Set<string>();
   protected readonly nachPersonen = new Set<string>();
+  protected readonly nachPartner: PartnerWahl = new Map();
+  protected gemeinsamText = '';
 
   private readonly params = () => {
     const mandant = this.kontext.kennung();
@@ -801,6 +875,7 @@ export class Einsatz {
           alle: this.nachAlle,
           gruppen: [...this.nachGruppen],
           personen: [...this.nachPersonen],
+          partner: partnerAuswahl(this.nachPartner),
         },
       }),
     );
@@ -808,6 +883,20 @@ export class Einsatz {
       this.nachAlle = false;
       this.nachGruppen.clear();
       this.nachPersonen.clear();
+      this.nachPartner.clear();
+    }
+  }
+
+  /** Nachricht in den gemeinsamen Kanal der Partnerorganisationen (PO-09). */
+  protected async gemeinsamSenden(): Promise<void> {
+    const ok = await this.ausfuehren(null, () =>
+      this.api.invoke(gemeinsamSchreiben, {
+        ...this.params()!,
+        body: { text: this.gemeinsamText.trim() },
+      }),
+    );
+    if (ok) {
+      this.gemeinsamText = '';
     }
   }
 

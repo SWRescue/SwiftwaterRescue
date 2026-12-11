@@ -100,7 +100,7 @@ public sealed class AufgebotOptionenAbfrageHandler(EinsatzDienst dienst) : IHand
 /// <summary>Ganze Lage eines Einsatzes (EI-25, EK-02, NA-04, RE-03).</summary>
 public sealed record LageAbfrage(Guid Akteur, Guid EinsatzId);
 
-public sealed class LageAbfrageHandler(EinsatzDienst dienst) : IHandler<LageAbfrage, EinsatzLageDto>
+public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verbund = null) : IHandler<LageAbfrage, EinsatzLageDto>
 {
     public async Task<Result<EinsatzLageDto>> Handle(LageAbfrage anfrage, CancellationToken ct)
     {
@@ -139,7 +139,8 @@ public sealed class LageAbfrageHandler(EinsatzDienst dienst) : IHandler<LageAbfr
             ? [.. (await dienst.Speicher.NachrichtenAsync(e.Id, ct)).OrderBy(n => n.Zeit).Select(n => n.AlsDto(Name(n.KontoId), k.Akteur))]
             : [];
 
-        return new EinsatzLageDto(e.AlsDto(Name(e.GestartetVon)), k.Funktionen, ich, optionen, rollen, kraefte, externe, rettlinge, nachrichten);
+        var gemeinsam = verbund is null ? null : await verbund.LageAsync(k, ct);
+        return new EinsatzLageDto(e.AlsDto(Name(e.GestartetVon)), k.Funktionen, ich, optionen, rollen, kraefte, externe, rettlinge, nachrichten, gemeinsam);
     }
 }
 

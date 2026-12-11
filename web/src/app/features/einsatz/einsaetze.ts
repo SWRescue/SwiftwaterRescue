@@ -26,6 +26,7 @@ import { Aktion } from '../../shared/aktion/aktion';
 import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
+import { PartnerAufgebot, PartnerWahl, partnerAuswahl } from './partner-aufgebot';
 
 interface Start {
   einsatztypId: string;
@@ -36,6 +37,7 @@ interface Start {
   bezugId: string | null;
   alarmzeit: string;
   aufzeichnen: boolean;
+  partner: PartnerWahl;
 }
 
 export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
@@ -44,7 +46,16 @@ export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
 import { Uebungsplan } from '../planungen/uebungsplan';
 @Component({
   selector: 'sw-einsaetze',
-  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung, Uebungsplan],
+  imports: [
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    RouterLink,
+    Karte,
+    Meldung,
+    Uebungsplan,
+    PartnerAufgebot,
+  ],
   template: `
     <section *transloco="let t">
       <div class="knoepfe">
@@ -146,6 +157,7 @@ import { Uebungsplan } from '../planungen/uebungsplan';
                   }
                 }
               </fieldset>
+              <sw-partner-aufgebot [typId]="s.einsatztypId" [wahl]="s.partner" />
             } @else if (optionen.error()) {
               <sw-meldung>{{ t(fehler(optionen.error())) }}</sw-meldung>
             }
@@ -296,6 +308,7 @@ export class Einsaetze {
       bezugId: null,
       alarmzeit: '',
       aufzeichnen: typ.aufzeichnung,
+      partner: new Map(),
     });
     this.typId.set(typ.id);
   }
@@ -310,6 +323,7 @@ export class Einsaetze {
         gruppen: new Set(),
         personen: new Set(),
         bezugId: null,
+        partner: new Map(),
       });
       this.typId.set(id);
     }
@@ -354,6 +368,7 @@ export class Einsaetze {
           bezugId: s.bezugId,
           alarmzeit: s.alarmzeit ? new Date(s.alarmzeit).toISOString() : null,
           aufzeichnen: s.aufzeichnen,
+          partner: partnerAuswahl(s.partner),
         },
       });
       id = (await kurz).id;

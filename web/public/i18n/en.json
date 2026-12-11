@@ -382,7 +382,10 @@
       "typ_ohne_planungen": "This incident type does not allow plans.",
       "aufzeichnung_zustand": "The recording is not in this state.",
       "aufzeichnung_aktion": "Unknown recording action.",
-      "keine_aufzeichnung": "There is no recording for this incident."
+      "keine_aufzeichnung": "There is no recording for this incident.",
+      "partner_ungueltig": "At least one selected partner organisation is invalid.",
+      "verbund_mitglied": "Only the organisation that started the joint incident can alert further partners.",
+      "verbund_fehlt": "This incident is not a joint incident."
     },
     "externe": {
       "angaben_ungueltig": "The external responder details are invalid.",
@@ -813,7 +816,11 @@
       "typ": "An assigned incident type is unknown.",
       "wiederholt": "This request was already received.",
       "zeit": "The clocks of the two servers differ too much.",
-      "zeitueberschreitung": "The partner did not answer in time."
+      "zeitueberschreitung": "The partner did not answer in time.",
+      "typ_fehlt": "The partner has not mapped this incident type to one of its own.",
+      "gruppe_verboten": "At least one group is not released for this organisation.",
+      "verbund_fremd": "The joint incident belongs to another organisation.",
+      "anfrage_ungueltig": "The partner’s request is invalid."
     }
   },
   "recht": {
@@ -1449,7 +1456,10 @@
     "nachricht": "Message to {{ an }}: “{{ text }}”",
     "oeffentlich_ein": "turned on the public view",
     "oeffentlich_aus": "turned off the public view",
-    "oeffentlich_geaendert": "changed the public view"
+    "oeffentlich_geaendert": "changed the public view",
+    "partner": "alerted partner organisations: {{ partner }}",
+    "jmsg": "{{ name }} ({{ organisation }}) in the joint channel: {{ text }}",
+    "partner_ende": "{{ organisation }} ended the joint incident"
   },
   "lage": {
     "menue": "Menu",
@@ -3039,6 +3049,18 @@
     "typ_eigen": "Own type",
     "typ_keiner": "– not assigned –",
     "gespeichert": "Agreement saved.",
-    "entfernt": "Agreement removed."
+    "entfernt": "Agreement removed.",
+    "aufgebot_partner": "Also alert partner organisations",
+    "keine_gruppen": "No groups are released for this incident type.",
+    "mitglieder": "{{ n }} members",
+    "aufgebot_hinweis": "The selected groups are alerted at the partner. The partner runs its own incident.",
+    "gemeinsam_titel": "Joint incident",
+    "gemeinsam_gastgeber": "This organisation has alerted partner organisations.",
+    "gemeinsam_mitglied": "This organisation was alerted by a partner organisation.",
+    "gemeinsam_beendet": "Joint incident ended",
+    "gastgeber": "alerted",
+    "org_beendet": "ended",
+    "kanal": "Joint channel",
+    "kanal_nachricht": "Message to all organisations"
   }
 }

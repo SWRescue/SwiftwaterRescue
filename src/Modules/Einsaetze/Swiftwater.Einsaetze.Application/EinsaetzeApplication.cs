@@ -11,6 +11,13 @@ public static class EinsaetzeApplication
     public static IServiceCollection AddEinsaetzeApplication(this IServiceCollection services)
     {
         services.AddScoped<EinsatzDienst>();
+        services.AddScoped<Verbunddienst>();
+        services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundOptionenRoute>();
+        services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundStartRoute>();
+        services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundNachrichtRoute>();
+        services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundEndeRoute>();
+        services.AddScoped<IHandler<PartnerAufgebotAbfrage, IReadOnlyList<PartnerAufgebotDto>>, PartnerAufgebotAbfrageHandler>();
+        services.AddScoped<IHandler<GemeinsamSchreibenBefehl, GemeinsamNachrichtDto>, GemeinsamSchreibenHandler>();
         services.AddScoped<IEinsatzVerzeichnis, EinsatzVerzeichnis>();
         services.AddScoped<IEinsatzZugriff, EinsatzZugriff>();
         services.AddScoped<ITeilnahmeVerlauf, TeilnahmeVerlauf>();

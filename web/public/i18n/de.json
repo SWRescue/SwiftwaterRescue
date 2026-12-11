@@ -382,7 +382,10 @@
       "typ_ohne_planungen": "Dieser Einsatztyp erlaubt keine Planungen.",
       "aufzeichnung_zustand": "Die Aufzeichnung ist nicht in diesem Zustand.",
       "aufzeichnung_aktion": "Unbekannte Aktion der Aufzeichnung.",
-      "keine_aufzeichnung": "Für diesen Einsatz gibt es keine Aufzeichnung."
+      "keine_aufzeichnung": "Für diesen Einsatz gibt es keine Aufzeichnung.",
+      "partner_ungueltig": "Mindestens eine gewählte Partnerorganisation ist ungültig.",
+      "verbund_mitglied": "Nur die Organisation, die den gemeinsamen Einsatz ausgelöst hat, kann weitere Partner aufbieten.",
+      "verbund_fehlt": "Dieser Einsatz ist kein gemeinsamer Einsatz."
     },
     "externe": {
       "angaben_ungueltig": "Die Angaben zur externen Einsatzkraft sind ungültig.",
@@ -813,7 +816,11 @@
       "typ": "Ein zugeordneter Einsatztyp ist unbekannt.",
       "wiederholt": "Diese Anfrage wurde schon einmal empfangen.",
       "zeit": "Die Uhrzeit der beiden Server weicht zu stark ab.",
-      "zeitueberschreitung": "Der Partner hat nicht rechtzeitig geantwortet."
+      "zeitueberschreitung": "Der Partner hat nicht rechtzeitig geantwortet.",
+      "typ_fehlt": "Der Partner hat diesem Einsatztyp keinen eigenen zugeordnet.",
+      "gruppe_verboten": "Mindestens eine Gruppe ist für diese Organisation nicht freigegeben.",
+      "verbund_fremd": "Der gemeinsame Einsatz gehört einer anderen Organisation.",
+      "anfrage_ungueltig": "Die Anfrage des Partners ist ungültig."
     }
   },
   "recht": {
@@ -1449,7 +1456,10 @@
     "nachricht": "Nachricht an {{ an }}: «{{ text }}»",
     "oeffentlich_ein": "hat die öffentliche Ansicht eingeschaltet",
     "oeffentlich_aus": "hat die öffentliche Ansicht ausgeschaltet",
-    "oeffentlich_geaendert": "hat die öffentliche Ansicht geändert"
+    "oeffentlich_geaendert": "hat die öffentliche Ansicht geändert",
+    "partner": "hat Partnerorganisationen aufgeboten: {{ partner }}",
+    "jmsg": "{{ name }} ({{ organisation }}) im gemeinsamen Kanal: {{ text }}",
+    "partner_ende": "{{ organisation }} hat den gemeinsamen Einsatz beendet"
   },
   "lage": {
     "menue": "Menü",
@@ -3039,6 +3049,18 @@
     "typ_eigen": "Eigener Typ",
     "typ_keiner": "– nicht zugeordnet –",
     "gespeichert": "Vereinbarung gespeichert.",
-    "entfernt": "Vereinbarung entfernt."
+    "entfernt": "Vereinbarung entfernt.",
+    "aufgebot_partner": "Partnerorganisationen mit aufbieten",
+    "keine_gruppen": "Für diesen Einsatztyp sind keine Gruppen freigegeben.",
+    "mitglieder": "{{ n }} Mitglieder",
+    "aufgebot_hinweis": "Die gewählten Gruppen werden beim Partner alarmiert. Der Partner führt seinen Einsatz selbst.",
+    "gemeinsam_titel": "Gemeinsamer Einsatz",
+    "gemeinsam_gastgeber": "Diese Organisation hat Partnerorganisationen aufgeboten.",
+    "gemeinsam_mitglied": "Diese Organisation wurde von einer Partnerorganisation aufgeboten.",
+    "gemeinsam_beendet": "Gemeinsamer Einsatz beendet",
+    "gastgeber": "hat aufgeboten",
+    "org_beendet": "beendet",
+    "kanal": "Gemeinsamer Kanal",
+    "kanal_nachricht": "Nachricht an alle Organisationen"
   }
 }
