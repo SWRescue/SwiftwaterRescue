@@ -27,6 +27,9 @@ public interface IFoederationSpeicher
     /// <summary>Merkt sich den Einmalwert; false, wenn er schon verwendet wurde (PO-13). Löscht abgelaufene Werte.</summary>
     Task<bool> EinmalwertMerkenAsync(string kid, string wert, DateTimeOffset jetzt, CancellationToken ct);
 
+    /// <summary>Einstellungen der Föderation; legt sie beim ersten Aufruf an (noch nicht gespeichert).</summary>
+    Task<Foederationseinstellung> EinstellungAsync(CancellationToken ct);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 

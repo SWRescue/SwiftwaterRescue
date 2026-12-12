@@ -219,6 +219,9 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
                     <th>{{ t('statistik.art_uebung') }}</th>
                     <th>{{ t('statistik.einsatzzeit') }}</th>
                     <th>{{ t('statistik.reaktion') }}</th>
+                    <th>{{ t('statistik.eintreffen') }}</th>
+                    <th>{{ t('statistik.vor_ort') }}</th>
+                    <th>{{ t('statistik.wasserzeit') }}</th>
                     <th>{{ t('statistik.suchgebiet') }}</th>
                     <th>{{ t('statistik.fahrten') }}</th>
                     <th>{{ t('statistik.weg') }}</th>
@@ -239,6 +242,9 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
                       <td>{{ p.uebungen }}</td>
                       <td>{{ dauer(p.sekunden) }}</td>
                       <td>{{ minuten(p.reaktionMittel) }}</td>
+                      <td>{{ minuten(p.eintreffMittel ?? null) }}</td>
+                      <td>{{ dauer(p.vorOrtSekunden ?? 0) }}</td>
+                      <td>{{ dauer(p.wassersekunden ?? 0) }}</td>
                       <td>{{ p.suchgebiet ?? 0 }}</td>
                       <td>{{ p.fahrten ?? 0 }} · {{ km(+(p.fahrtMeter ?? 0)) }}</td>
                       <td>{{ km(p.meter) }}</td>
@@ -375,6 +381,9 @@ export class Statistik {
       'statistik.art_uebung',
       'statistik.einsatzzeit',
       'statistik.reaktion',
+      'statistik.eintreffen',
+      'statistik.vor_ort',
+      'statistik.wasserzeit',
       'statistik.suchgebiet',
       'statistik.fahrten',
       'statistik.fahrt_km',

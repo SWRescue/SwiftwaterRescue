@@ -50,6 +50,9 @@ internal sealed class MandantKatalog(PlattformDbContext db, IMemoryCache cache) 
         return eintrag;
     }
 
+    public async Task<IReadOnlyList<MandantEintrag>> AktiveAsync(CancellationToken ct) =>
+        (await db.Mandanten.AsNoTracking().ToListAsync(ct)).Where(m => m.IstAktiv).Select(m => Eintrag(m)!).ToList();
+
     public void Vergessen(MandantEintrag eintrag)
     {
         ArgumentNullException.ThrowIfNull(eintrag);

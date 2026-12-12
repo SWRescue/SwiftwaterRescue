@@ -49,12 +49,48 @@ public sealed partial class Teilnahme
 
     public double? RoutingLaenge { get; private set; }
 
+    /// <summary>Status, die nicht als «vor Ort» zählen (ST-11); eigene Status zählen als vor Ort.</summary>
+    public static readonly IReadOnlySet<string> NichtVorOrt = new HashSet<string>(StringComparer.Ordinal) { "travel", "base", "nopos", "lost", "relieved" };
+
+    /// <summary>Erstes Eintreffen vor Ort (Status «site»), für die Ø Eintreffzeit (ST-11).</summary>
+    public DateTimeOffset? Eingetroffen { get; private set; }
+
+    /// <summary>Abgeschlossene Zeit vor Ort in Sekunden (ST-11); der laufende Abschnitt zählt ab <see cref="StatusSeit"/>.</summary>
+    public double SekundenVorOrt { get; private set; }
+
+    /// <summary>Gilt der Status als vor Ort?</summary>
+    public static bool IstVorOrt(string? code) => !string.IsNullOrEmpty(code) && !NichtVorOrt.Contains(code);
+
+    /// <summary>Zeit vor Ort bis <paramref name="bis"/> (Ende des Einsatzes bzw. jetzt).</summary>
+    public TimeSpan VorOrt(DateTimeOffset bis)
+    {
+        var offen = IstVorOrt(Status) && StatusSeit is { } seit && bis > seit ? bis - seit : TimeSpan.Zero;
+        return TimeSpan.FromSeconds(SekundenVorOrt) + offen;
+    }
+
+    /// <summary>Zeit vom ersten Einrücken bis zum Eintreffen, falls eingetroffen.</summary>
+    public TimeSpan? Eintreffzeit => Eingetroffen is { } e && ErstAngenommen is { } a && e >= a ? e - a : null;
+
+    private void VorOrtAbschliessen(DateTimeOffset jetzt)
+    {
+        if (IstVorOrt(Status) && StatusSeit is { } seit && jetzt > seit)
+        {
+            SekundenVorOrt += (jetzt - seit).TotalSeconds;
+        }
+    }
+
     /// <summary>Setzt den Status; gibt zurück, ob er sich geändert hat.</summary>
     public bool StatusSetzen(string code, DateTimeOffset jetzt)
     {
         if (Status == code)
         {
             return false;
+        }
+
+        VorOrtAbschliessen(jetzt);
+        if (code == "site" && Eingetroffen is null)
+        {
+            Eingetroffen = jetzt;
         }
 
         Status = code;

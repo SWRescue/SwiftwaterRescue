@@ -15,6 +15,9 @@ public interface ISicherheitsSpeicher
 
     Task<IReadOnlyList<Wasserzeit>> WasserzeitenAsync(Guid einsatzId, bool nurLaufende, CancellationToken ct);
 
+    /// <summary>Abgeschlossene Wasserzeiten mehrerer Einsätze, optional nur einer Person (WZT-08).</summary>
+    Task<IReadOnlyList<Wasserzeit>> WasserzeitenAsync(IReadOnlyCollection<Guid> einsatzIds, Guid? kontoId, CancellationToken ct);
+
     Task<IReadOnlyList<Totmannmeldung>> TotmannAsync(Guid einsatzId, bool nurOffene, CancellationToken ct);
 
     Task<IReadOnlyList<Einsatzkraftzustand>> ZustaendeAsync(Guid einsatzId, CancellationToken ct);

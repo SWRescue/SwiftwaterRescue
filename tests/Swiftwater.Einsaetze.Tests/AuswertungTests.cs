@@ -85,16 +85,26 @@ public sealed class AuswertungTests
         var uebung = Neu(new DateTimeOffset(2026, 9, 10, 8, 0, 0, TimeSpan.Zero), uebung: true);
         var konto = Guid.NewGuid();
         var t1 = Teilnahme.Annehmen(einsatz.Id, konto, Option, alarm.AddMinutes(10));
+        t1.StatusSetzen("travel", alarm.AddMinutes(10));
+        t1.StatusSetzen("site", alarm.AddMinutes(25));
+        t1.StatusSetzen("water", alarm.AddMinutes(40));
+        t1.StatusSetzen("base", alarm.AddMinutes(50));
+        t1.StatusSetzen("site", alarm.AddMinutes(60));
         t1.Austreten(alarm.AddMinutes(70), entfernt: false);
         var t2 = Teilnahme.Annehmen(uebung.Id, konto, Option, uebung.Alarmzeit);
 
-        var dto = Statistik.Personen([einsatz, uebung], [t1, t2], new Dictionary<(Guid, Guid), double> { [(einsatz.Id, konto)] = 500 }, _ => "Anna", _ => "Boot", alarm.AddDays(1));
+        var dto = Statistik.Personen([einsatz, uebung], [t1, t2], new Dictionary<(Guid, Guid), double> { [(einsatz.Id, konto)] = 500 }, new Dictionary<(Guid, Guid), double> { [(einsatz.Id, konto)] = 420 }, _ => "Anna", _ => "Boot", alarm.AddDays(1));
         var p = Assert.Single(dto.Personen);
         Assert.Equal(1, p.Einsaetze);
         Assert.Equal(1, p.Uebungen);
         Assert.Equal(600, p.ReaktionMittel);
         Assert.Equal(500, p.Meter);
         Assert.Equal(3600 + 7200, p.Sekunden);
+
+        // ST-11: Eintreffen nach 15 min; vor Ort 25..50 und 60..70 = 35 min (Austritt schliesst ab); WZT-08
+        Assert.Equal(900, p.EintreffMittel);
+        Assert.Equal(35 * 60, p.VorOrtSekunden);
+        Assert.Equal(420, p.Wassersekunden);
         Assert.Equal(new AnzahlDto("Boot", 2), Assert.Single(p.Einrueckoptionen));
         Assert.Equal(["2026-09", "2026-10", "2026-11", "2026-12"], dto.Monate.Select(m => m.Monat));
         Assert.Equal(1, dto.Monate[^1].Einsaetze);

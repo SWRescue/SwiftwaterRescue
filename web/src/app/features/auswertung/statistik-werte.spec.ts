@@ -38,12 +38,17 @@ describe('Statistik-Werte', () => {
           suchgebiet: 1,
           fahrten: 2,
           fahrtMeter: 12300,
+          eintreffMittel: 600,
+          vorOrtSekunden: 3600,
+          wassersekunden: 900,
         },
       ],
       ['Name', 'Einsätze'],
     );
     expect(csv.startsWith('﻿Name;Einsätze\r\n')).toBe(true);
-    expect(csv).toContain('\'=SUMME(A1);2;1;2:00;2.0;1;2;12.3;1.5;"Direkt; Ort (2)"');
+    expect(csv).toContain(
+      '\'=SUMME(A1);2;1;2:00;2.0;10.0;1:00;0:15;1;2;12.3;1.5;"Direkt; Ort (2)"',
+    );
   });
 
   it('schaltet Knöpfe der Einsicht ohne Doppel um', () => {

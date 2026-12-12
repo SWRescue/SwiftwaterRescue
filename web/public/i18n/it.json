@@ -2601,7 +2601,9 @@
     "zeige_markierungen": "Marcature",
     "zeige_nachrichten": "Messaggi",
     "zeige_pls": "PLS",
-    "pause_hinweis": "Registrazione in pausa"
+    "pause_hinweis": "Registrazione in pausa",
+    "notruf": "Emergenza",
+    "zeige_abdeckung": "Zone perlustrate"
   },
   "rechtliches": {
     "titel": "Note legali, licenze e protezione dei dati",
@@ -2632,7 +2634,7 @@
     "bereich_helikopter": "Aeromobili (ADS-B)",
     "bereich_hydro": "Portata, livello e temperatura dell'acqua",
     "ds_daten_titel": "Dati trattati",
-    "ds_daten": "Account (nome, nome utente, e-mail, telefono, lingua), affiliazione, ruoli, gruppi d'intervento, formazione, assenze, partecipazioni agli interventi con stato, posizione durante la partecipazione, messaggi, registrazioni vocali radio, foto, liste di controllo, giornale d'intervento e, se attivate, registrazioni degli spostamenti.",
+    "ds_daten": "Account (nome, nome utente, e-mail, telefono, lingua), affiliazione, ruoli, gruppi d'intervento, formazione, assenze, partecipazioni agli interventi con stato, posizione durante la partecipazione, messaggi, registrazioni vocali radio, foto, liste di controllo, giornale d'intervento e, se attivate, registrazioni degli spostamenti. Lo stato del dispositivo (batteria, rete, notifiche, versione dell’app) serve alla raggiungibilità; viene cancellato alla disconnessione del dispositivo e con l’account.",
     "ds_zweck_titel": "Scopo",
     "ds_zweck": "I dati servono ad allarmare, coordinare e documentare interventi ed esercitazioni nonché alla formazione e alla valutazione. Non sono usati per pubblicità né venduti.",
     "ds_aufbewahrung_titel": "Conservazione",
@@ -2724,7 +2726,10 @@
     "hinweis_personen": "Tempo di intervento dall'accettazione all'uscita o alla fine dell'intervento; tempo di reazione dall'allarme alla prima accettazione (senza esercitazioni); percorso secondo la registrazione.",
     "suchgebiet": "Area di ricerca raggiunta",
     "fahrten": "Viaggi",
-    "fahrt_km": "Distanza percorsa"
+    "fahrt_km": "Distanza percorsa",
+    "eintreffen": "Tempo di arrivo medio (min)",
+    "vor_ort": "Tempo sul posto",
+    "wasserzeit": "Tempo in acqua"
   },
   "meine_einsaetze": {
     "titel": "I miei interventi",
@@ -2942,7 +2947,12 @@
     "chk_punkt": "Punto",
     "chk_bemerkung": "Osservazione",
     "chk_gemeldet": "Segnalato",
-    "chk_relevant": "Rilevante per l’intervento"
+    "chk_relevant": "Rilevante per l’intervento",
+    "abschnitt_st": "Cronologia degli stati",
+    "st_status": "Stato",
+    "st_art": "Tipo",
+    "st_automatisch": "automatico",
+    "st_manuell": "segnalato"
   },
   "archiv": {
     "titel": "Archivio dell’intervento",
@@ -3174,7 +3184,16 @@
     "zeigen": "Mostra",
     "extern": "esterno",
     "keine_kraefte": "Nessun soccorritore con posizione.",
-    "keine_partnerlage": "Ancora nessuna situazione dalle organizzazioni partner."
+    "keine_partnerlage": "Ancora nessuna situazione dalle organizzazioni partner.",
+    "stiller_test": "Test silenzioso",
+    "stiller_test_hinweis": "Una volta al giorno il server verifica la connessione con ogni organizzazione partner attiva. Rosso: senza chiave o senza connessione; giallo: non ancora verificato o il partner non ha associato nessuno dei nostri tipi di intervento (un allarme non arriverebbe); verde: in ordine.",
+    "taeglich": "Verificare una volta al giorno",
+    "alle_testen": "Verifica tutti ora",
+    "alle_getestet": "Tutti i partner verificati.",
+    "letzter_test": "Ultimo test silenzioso",
+    "ampel_rot": "Nessuna connessione",
+    "ampel_gelb": "Non verificato o nessuno dei nostri tipi di intervento associato",
+    "ampel_gruen": "In ordine"
   },
   "version": {
     "version": "Versione {{version}}",

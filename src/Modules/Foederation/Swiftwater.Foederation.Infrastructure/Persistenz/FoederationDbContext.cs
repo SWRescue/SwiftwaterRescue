@@ -17,6 +17,8 @@ public sealed class FoederationDbContext(DbContextOptions<FoederationDbContext> 
     public DbSet<Partner> Partner => Set<Partner>();
 
     public DbSet<Einmalwert> Einmalwerte => Set<Einmalwert>();
+
+    public DbSet<Foederationseinstellung> Einstellungen => Set<Foederationseinstellung>();
 }
 
 internal static class Json
@@ -68,5 +70,14 @@ internal sealed class EinmalwertKonfiguration : IEntityTypeConfiguration<Einmalw
         b.Property(x => x.Wert).HasMaxLength(32);
         b.HasIndex(x => new { x.TenantId, x.Kid, x.Wert }).IsUnique();
         b.HasIndex(x => new { x.TenantId, x.Zeit });
+    }
+}
+
+internal sealed class FoederationseinstellungKonfiguration : IEntityTypeConfiguration<Foederationseinstellung>
+{
+    public void Configure(EntityTypeBuilder<Foederationseinstellung> b)
+    {
+        b.ToTable("Einstellungen");
+        b.Property(x => x.Id).ValueGeneratedNever();
     }
 }

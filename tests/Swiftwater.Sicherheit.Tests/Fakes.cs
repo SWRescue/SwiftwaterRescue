@@ -45,6 +45,9 @@ internal sealed class SpeicherFake : ISicherheitsSpeicher
     public Task<IReadOnlyList<Wasserzeit>> WasserzeitenAsync(Guid einsatzId, bool nurLaufende, CancellationToken ct) =>
         Task.FromResult<IReadOnlyList<Wasserzeit>>([.. Wasserzeiten.Where(w => w.EinsatzId == einsatzId && (!nurLaufende || w.Laeuft))]);
 
+    public Task<IReadOnlyList<Wasserzeit>> WasserzeitenAsync(IReadOnlyCollection<Guid> einsatzIds, Guid? kontoId, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<Wasserzeit>>([.. Wasserzeiten.Where(w => einsatzIds.Contains(w.EinsatzId) && !w.Laeuft && (kontoId is null || w.KontoId == kontoId))]);
+
     public Task<IReadOnlyList<Totmannmeldung>> TotmannAsync(Guid einsatzId, bool nurOffene, CancellationToken ct) =>
         Task.FromResult<IReadOnlyList<Totmannmeldung>>([.. Totmann.Where(t => t.EinsatzId == einsatzId && (!nurOffene || t.Offen))]);
 

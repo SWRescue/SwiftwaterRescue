@@ -2,7 +2,7 @@
 
 Swiftwater Rescue unterstützt Einsatzgruppen der Wasserrettung bei Alarmierung, Koordination und Lageübersicht, wenn eine Person in einem Fliessgewässer vermisst wird. Die Anleitung richtet sich an Einsatzkräfte, Einsatzleitung, Übungsleitung und Verwaltung.
 
-> Ausprobieren ohne Konto: Auf der Anmeldeseite führt «Demo ausprobieren» in einen Übungseinsatz, der nur in deinem Browser läuft.
+> Ausprobieren ohne Konto: Auf der Anmeldeseite führt «Demo ausprobieren» in einen Übungseinsatz, der nur in deinem Browser läuft. Darin löst eine simulierte Einsatzkraft auch einen Notruf aus. Angemeldet übernimmt ein Demo «ohne Daten» die festen Standorte und Einsatztypen deiner Organisation.
 
 ## Anmelden {#anmelden}
 

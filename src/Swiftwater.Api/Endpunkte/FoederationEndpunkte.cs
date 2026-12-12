@@ -43,6 +43,14 @@ internal static class FoederationEndpunkte
                 (await h.Handle(new PartnerTestBefehl(Akteur(http), id), ct)).AlsAntwort()),
             "PartnerTesten", "Verbindung in beide Richtungen prüfen und den Stand des Partners holen (PO-01).");
 
+        Doku<FoederationVerwaltungDto>(v.MapPost("/test", async (HttpContext http, IHandler<StillerTestBefehl, FoederationVerwaltungDto> h, CancellationToken ct) =>
+                (await h.Handle(new StillerTestBefehl(Akteur(http)), ct)).AlsAntwort()),
+            "PartnerAlleTesten", "Stiller Test sofort: alle aktiven Partner prüfen und die Ampel nachführen (ER-10).");
+
+        Doku<FoederationVerwaltungDto>(v.MapPut("/test", async (PartnertestEinstellungDto daten, HttpContext http, IHandler<PartnertestEinstellenBefehl, FoederationVerwaltungDto> h, CancellationToken ct) =>
+                (await h.Handle(new PartnertestEinstellenBefehl(Akteur(http), daten.TaeglichTesten), ct)).AlsAntwort()),
+            "PartnertestEinstellen", "Stillen Test einmal am Tag ein- oder ausschalten (ER-10).");
+
         // Protokoll zwischen Instanzen (ADR 0006): signiert, ohne Anmeldung; nicht Teil des Vertrags der Web-App
         app.MapGroup($"/fed/v1/{{{MandantAufloesung.RoutenParameter}}}")
             .WithMetadata(new MandantEndpunkt())

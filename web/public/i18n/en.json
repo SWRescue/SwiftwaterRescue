@@ -2601,7 +2601,9 @@
     "zeige_markierungen": "Markers",
     "zeige_nachrichten": "Messages",
     "zeige_pls": "LKP",
-    "pause_hinweis": "Recording paused"
+    "pause_hinweis": "Recording paused",
+    "notruf": "Emergency",
+    "zeige_abdeckung": "Searched"
   },
   "rechtliches": {
     "titel": "Legal notice, licences & privacy",
@@ -2632,7 +2634,7 @@
     "bereich_helikopter": "Aircraft (ADS-B)",
     "bereich_hydro": "Discharge, water level and temperature",
     "ds_daten_titel": "Data processed",
-    "ds_daten": "Account (name, user name, e-mail, phone, language), membership, roles, response groups, training, absences, participation in incidents with status, location during participation, messages, voice recordings on the radio, photos, checklists, incident log and, if enabled, recordings of movements.",
+    "ds_daten": "Account (name, user name, e-mail, phone, language), membership, roles, response groups, training, absences, participation in incidents with status, location during participation, messages, voice recordings on the radio, photos, checklists, incident log and, if enabled, recordings of movements. The device status (battery, network, notifications, app version) serves reachability; it is deleted when the device is signed out and with the account.",
     "ds_zweck_titel": "Purpose",
     "ds_zweck": "The data is used to alert, coordinate and document incidents and exercises as well as for training and evaluation. It is not used for advertising and not sold.",
     "ds_aufbewahrung_titel": "Retention",
@@ -2724,7 +2726,10 @@
     "hinweis_personen": "Time on duty from acceptance until leaving or the end of the incident; response time from alarm to first acceptance (without exercises); distance as recorded.",
     "suchgebiet": "Search area reached",
     "fahrten": "Drives",
-    "fahrt_km": "Distance driven"
+    "fahrt_km": "Distance driven",
+    "eintreffen": "Avg. arrival time (min)",
+    "vor_ort": "Time on site",
+    "wasserzeit": "Time in water"
   },
   "meine_einsaetze": {
     "titel": "My incidents",
@@ -2942,7 +2947,12 @@
     "chk_punkt": "Item",
     "chk_bemerkung": "Remark",
     "chk_gemeldet": "Reported",
-    "chk_relevant": "Relevant to the incident"
+    "chk_relevant": "Relevant to the incident",
+    "abschnitt_st": "Status history",
+    "st_status": "Status",
+    "st_art": "Type",
+    "st_automatisch": "automatic",
+    "st_manuell": "reported"
   },
   "archiv": {
     "titel": "Incident archive",
@@ -3174,7 +3184,16 @@
     "zeigen": "Show",
     "extern": "external",
     "keine_kraefte": "No responders with a location.",
-    "keine_partnerlage": "No situation from partner organisations yet."
+    "keine_partnerlage": "No situation from partner organisations yet.",
+    "stiller_test": "Silent test",
+    "stiller_test_hinweis": "Once a day the server checks the connection to every active partner organisation. Red: no key or no connection; yellow: not checked yet or the partner has not mapped any of our incident types (a callout would not arrive); green: OK.",
+    "taeglich": "Check once a day",
+    "alle_testen": "Check all now",
+    "alle_getestet": "All partners checked.",
+    "letzter_test": "Last silent test",
+    "ampel_rot": "No connection",
+    "ampel_gelb": "Not checked or none of our incident types mapped",
+    "ampel_gruen": "OK"
   },
   "version": {
     "version": "Version {{version}}",

@@ -1,4 +1,13 @@
-import { position, spur, sichtbarBei, zeitraeume, Zeitraum } from './replay';
+import {
+  abdeckung,
+  personenzustand,
+  Replaylogzeile,
+  position,
+  spur,
+  sichtbarBei,
+  zeitraeume,
+  Zeitraum,
+} from './replay';
 
 describe('Replay (AR-04)', () => {
   const z: Zeitraum[] = [
@@ -43,5 +52,49 @@ describe('Replay (AR-04)', () => {
     ).toEqual([{ von: 60, bis: 300 }]);
     expect(sichtbarBei(30, b, '2026-12-08T10:00:20Z', '2026-12-08T10:00:40Z')).toBe(true);
     expect(sichtbarBei(40, b, '2026-12-08T10:00:20Z', '2026-12-08T10:00:40Z')).toBe(false);
+  });
+});
+
+describe('Replay: Status und Notrufe (ST-11, SO-05)', () => {
+  const beginn = '2026-12-01T10:00:00Z';
+  const log: Replaylogzeile[] = [
+    {
+      zeit: '2026-12-01T10:01:00Z',
+      person: 'Leitung',
+      art: 'status',
+      daten: { person: 'Anna', status: 'Unterwegs' },
+    },
+    { zeit: '2026-12-01T10:05:00Z', person: 'Anna', art: 'sos', daten: {} },
+    {
+      zeit: '2026-12-01T10:03:00Z',
+      person: null,
+      art: 'status',
+      daten: { person: 'Anna', status: 'Vor Ort' },
+    },
+    { zeit: '2026-12-01T10:09:00Z', person: 'Leitung', art: 'sos_ende', daten: { person: 'Anna' } },
+  ];
+
+  it('liest den Zustand zum Zeitpunkt', () => {
+    expect(personenzustand(log, beginn, 30).size).toBe(0);
+    expect(personenzustand(log, beginn, 240).get('Anna')).toEqual({
+      status: 'Vor Ort',
+      notruf: false,
+    });
+    expect(personenzustand(log, beginn, 400).get('Anna')?.notruf).toBe(true);
+    expect(personenzustand(log, beginn, 600).get('Anna')?.notruf).toBe(false);
+  });
+});
+
+describe('Replay: Abdeckung (SG-26)', () => {
+  it('sammelt Rasterzellen bis t in aufgezeichneten Zeiträumen', () => {
+    const z: Zeitraum[] = [{ von: 0, bis: 100 }];
+    const a = [
+      [10, 47.00001, 8.00001],
+      [20, 47.00002, 8.00003],
+      [30, 47.0002, 8.0002],
+      [200, 47.1, 8.1],
+    ];
+    expect(abdeckung([a], 15, z)).toEqual([[47, 8]]);
+    expect(abdeckung([a], 500, z).length).toBe(2);
   });
 });

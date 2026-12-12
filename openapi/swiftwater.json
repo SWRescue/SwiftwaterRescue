@@ -31925,6 +31925,176 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/partner/test": {
+      "post": {
+        "tags": [
+          "Partnerorganisationen"
+        ],
+        "summary": "Stiller Test sofort: alle aktiven Partner prüfen und die Ampel nachführen (ER-10).",
+        "operationId": "PartnerAlleTesten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoederationVerwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Partnerorganisationen"
+        ],
+        "summary": "Stillen Test einmal am Tag ein- oder ausschalten (ER-10).",
+        "operationId": "PartnertestEinstellen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PartnertestEinstellungDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FoederationVerwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/plattform/mandanten": {
       "get": {
         "tags": [
@@ -38581,7 +38751,9 @@
           "eigeneKennung",
           "partner",
           "typen",
-          "gruppen"
+          "gruppen",
+          "taeglichTesten",
+          "letzterTest"
         ],
         "type": "object",
         "properties": {
@@ -38613,6 +38785,18 @@
               "$ref": "#/components/schemas/PartnereintragDto"
             },
             "description": "Eigene Einsatzgruppen (aktiv)."
+          },
+          "taeglichTesten": {
+            "type": "boolean",
+            "description": "Stiller Test einmal am Tag (ER-10)."
+          },
+          "letzterTest": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeitpunkt des letzten stillen Tests.",
+            "format": "date-time"
           }
         },
         "description": "Verwaltung der Partnerorganisationen."
@@ -44837,7 +45021,8 @@
           "typen",
           "info",
           "geprueft",
-          "fehler"
+          "fehler",
+          "ampel"
         ],
         "type": "object",
         "properties": {
@@ -44914,6 +45099,13 @@
               "string"
             ],
             "description": "Fehlercode des letzten Tests oder null."
+          },
+          "ampel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ampel des stillen Tests (ER-10): «rot», «gelb» oder «gruen»; null bei gesperrten Partnern."
           }
         },
         "description": "Vereinbarung mit einer Partnerorganisation (ohne Schlüssel)."
@@ -45597,6 +45789,19 @@
         },
         "description": "Ergebnis von «Verbindung testen» (PO-01): beide Richtungen."
       },
+      "PartnertestEinstellungDto": {
+        "required": [
+          "taeglichTesten"
+        ],
+        "type": "object",
+        "properties": {
+          "taeglichTesten": {
+            "type": "boolean",
+            "description": "Einmal am Tag alle aktiven Partner prüfen."
+          }
+        },
+        "description": "Einstellung des stillen Tests (ER-10)."
+      },
       "PasswortAendernAnfrage": {
         "required": [
           "aktuell",
@@ -46032,6 +46237,36 @@
               "string"
             ],
             "description": "Fahrstrecke in Metern (Luftlinie je Abschnitt).",
+            "format": "double",
+            "default": 0
+          },
+          "eintreffMittel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Ø Sekunden vom Einrücken bis «Vor Ort» (ST-11); null ohne Eintreffen.",
+            "format": "double"
+          },
+          "vorOrtSekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Zeit vor Ort in Sekunden (ST-11).",
+            "format": "double",
+            "default": 0
+          },
+          "wassersekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Wasserzeit in Sekunden (WZT-08).",
             "format": "double",
             "default": 0
           }

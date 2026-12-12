@@ -147,6 +147,7 @@ internal sealed class Begruessung(
             ["version"] = instanz.Version,
             ["typen"] = typen,
             ["gruppen"] = freigegeben,
+            ["zuordnungen"] = p.Typen.Count,
         };
 
         if (anfrage.Daten?["rueck"]?.GetValueKind() == JsonValueKind.True)
@@ -171,7 +172,8 @@ internal sealed class Begruessung(
                 ? a.OfType<JsonObject>().Select(e => new Partnereintrag(Text(e["id"], 64), Text(e["name"], 100))).Where(e => e.Id.Length > 0).Take(200).ToList()
                 : [];
 
-        return new Partnerinfo(Text(o["name"], 150), Text(o["version"], 40), Liste(o["typen"]), Liste(o["gruppen"]), stand);
+        int? zuordnungen = o["zuordnungen"] is JsonValue z && z.TryGetValue<int>(out var anzahl) ? anzahl : null;
+        return new Partnerinfo(Text(o["name"], 150), Text(o["version"], 40), Liste(o["typen"]), Liste(o["gruppen"]), stand, zuordnungen);
     }
 
     private static string Text(JsonNode? n, int max)

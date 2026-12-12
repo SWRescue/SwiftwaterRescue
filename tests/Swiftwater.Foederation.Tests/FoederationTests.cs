@@ -85,6 +85,33 @@ public sealed class PartnerTests
     }
 
     [Fact]
+    public void Ampel_des_stillen_Tests()
+    {
+        var jetzt = DateTimeOffset.UnixEpoch;
+        var aussen = Partner.Neu("Partner", Partnerart.Extern, "https://p.example.ch/", "partner", "eigene").Wert;
+        Assert.Equal(Partnerampel.Rot, aussen.Ampel);
+
+        var p = Partner.Neu("Nachbar", Partnerart.Intern, string.Empty, "nachbar", "eigene").Wert;
+        Assert.Equal(Partnerampel.Gelb, p.Ampel);
+        p.Ergebnis(jetzt, "foederation.verbindung", null);
+        Assert.Equal(Partnerampel.Rot, p.Ampel);
+        p.Ergebnis(jetzt, null, new Partnerinfo("N", "1", [], [], jetzt, 0));
+        Assert.Equal(Partnerampel.Gelb, p.Ampel);
+        p.Ergebnis(jetzt, null, new Partnerinfo("N", "1", [], [], jetzt, 2));
+        Assert.Equal(Partnerampel.Gruen, p.Ampel);
+        p.Aendern("Nachbar", string.Empty, "nachbar", "eigene", false);
+        Assert.Null(p.Ampel);
+
+        var e = Foederationseinstellung.Neu();
+        Assert.True(e.Faellig(jetzt));
+        e.Getestet(jetzt);
+        Assert.False(e.Faellig(jetzt.AddHours(23)));
+        Assert.True(e.Faellig(jetzt.AddHours(24)));
+        e.Setzen(false);
+        Assert.False(e.Faellig(jetzt.AddDays(3)));
+    }
+
+    [Fact]
     public void Interner_Partner_braucht_keine_Adresse_und_keinen_Schluessel_und_nie_sich_selbst()
     {
         var p = Partner.Neu("Nachbar", Partnerart.Intern, "egal", "nachbar", "eigene").Wert;

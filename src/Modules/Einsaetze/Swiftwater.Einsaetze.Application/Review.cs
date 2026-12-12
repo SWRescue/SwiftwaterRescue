@@ -159,6 +159,22 @@ internal static partial class Reviewhilfe
             }
         }
 
+        // ST-11: Statusverlauf aus dem Einsatzlog
+        var status = (await dienst.Speicher.LogAsync(e.Id, ct)).Where(l => l.Art == "status").OrderBy(l => l.Zeit).ThenBy(l => l.Id)
+            .Select(l => (l.Zeit, Daten: EinsatzDienst.Daten(l.Daten)))
+            .Select(l => (IReadOnlyList<ReviewzelleDto>)
+            [
+                new(Zeit: l.Zeit),
+                new(Text: l.Daten.GetValueOrDefault("person") is { } p && anonym is not null ? anonym.Text(p) : l.Daten.GetValueOrDefault("person")),
+                new(Text: l.Daten.GetValueOrDefault("status")),
+                new(Text: l.Daten.ContainsKey("auto") ? "review.st_automatisch" : "review.st_manuell", Schluessel: true),
+            ])
+            .ToList();
+        if (status.Count > 0)
+        {
+            tabellen.Add(new ReviewtabelleDto(Reviewabschnitte.Statusverlauf, "review.abschnitt_st", ["review.zeit", "review.person", "review.st_status", "review.st_art"], status));
+        }
+
         return new ReviewDto(
             e.Id,
             e.Typname,

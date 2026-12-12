@@ -57,6 +57,28 @@ namespace Swiftwater.Foederation.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Einmalwerte", "foederation");
                 });
 
+            modelBuilder.Entity("Swiftwater.Foederation.Domain.Foederationseinstellung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("LetzterTest")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<bool>("TaeglichTesten")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Einstellungen", "foederation");
+                });
+
             modelBuilder.Entity("Swiftwater.Foederation.Domain.Partner", b =>
                 {
                     b.Property<Guid>("Id")

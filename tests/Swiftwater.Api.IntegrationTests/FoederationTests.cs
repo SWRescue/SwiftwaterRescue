@@ -66,6 +66,15 @@ public sealed class FoederationTests(FoederationApi api) : IClassFixture<Foedera
         Assert.Null(partner.Fehler);
         Assert.NotNull(partner.Info);
 
+        // ER-10: Der Partner hat keinen unserer Einsatztypen zugeordnet → gelb; stiller Test sofort und ausschalten.
+        Assert.Equal("gelb", partner.Ampel);
+        Assert.True(verwaltung.TaeglichTesten);
+        var still = await (await admin.SendenAsync($"{A}/test", new { })).LesenAsync<FoederationVerwaltungDto>();
+        Assert.NotNull(still.LetzterTest);
+        Assert.Equal("gelb", Assert.Single(still.Partner, p => p.Id == a.Id).Ampel);
+        var aus = await (await admin.ErsetzenAsync($"{A}/test", new PartnertestEinstellungDto(false))).LesenAsync<FoederationVerwaltungDto>();
+        Assert.False(aus.TaeglichTesten);
+
         // Doppelte Vereinbarung und Vereinbarung mit sich selbst sind nicht möglich.
         Assert.Equal("foederation.doppelt", await (await admin.SendenAsync(A, Daten(PartnerartDto.Intern, FoederationApi.Zweiter))).CodeAsync());
         Assert.Equal("foederation.selbst", await (await admin.SendenAsync(A, Daten(PartnerartDto.Intern, SwiftwaterApi.TestMandant))).CodeAsync());

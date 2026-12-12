@@ -42,6 +42,7 @@ public sealed record PartnerinfoDto(string Name, string Version, IReadOnlyList<P
 /// <param name="Info">Stand aus dem letzten erfolgreichen Test.</param>
 /// <param name="Geprueft">Letzter Test.</param>
 /// <param name="Fehler">Fehlercode des letzten Tests oder null.</param>
+/// <param name="Ampel">Ampel des stillen Tests (ER-10): «rot», «gelb» oder «gruen»; null bei gesperrten Partnern.</param>
 public sealed record PartnerDto(
     Guid Id,
     string Name,
@@ -55,7 +56,8 @@ public sealed record PartnerDto(
     IReadOnlyList<TypzuordnungDto> Typen,
     PartnerinfoDto? Info,
     DateTimeOffset? Geprueft,
-    string? Fehler);
+    string? Fehler,
+    string? Ampel);
 
 /// <summary>Verwaltung der Partnerorganisationen.</summary>
 /// <param name="EigeneAdresse">Adresse dieser Instanz für die Partner (aus der Konfiguration; leer, wenn nicht gesetzt).</param>
@@ -63,7 +65,20 @@ public sealed record PartnerDto(
 /// <param name="Partner">Vereinbarungen.</param>
 /// <param name="Typen">Eigene Einsatztypen (aktiv).</param>
 /// <param name="Gruppen">Eigene Einsatzgruppen (aktiv).</param>
-public sealed record FoederationVerwaltungDto(string EigeneAdresse, string EigeneKennung, IReadOnlyList<PartnerDto> Partner, IReadOnlyList<PartnereintragDto> Typen, IReadOnlyList<PartnereintragDto> Gruppen);
+/// <param name="TaeglichTesten">Stiller Test einmal am Tag (ER-10).</param>
+/// <param name="LetzterTest">Zeitpunkt des letzten stillen Tests.</param>
+public sealed record FoederationVerwaltungDto(
+    string EigeneAdresse,
+    string EigeneKennung,
+    IReadOnlyList<PartnerDto> Partner,
+    IReadOnlyList<PartnereintragDto> Typen,
+    IReadOnlyList<PartnereintragDto> Gruppen,
+    bool TaeglichTesten,
+    DateTimeOffset? LetzterTest);
+
+/// <summary>Einstellung des stillen Tests (ER-10).</summary>
+/// <param name="TaeglichTesten">Einmal am Tag alle aktiven Partner prüfen.</param>
+public sealed record PartnertestEinstellungDto(bool TaeglichTesten);
 
 /// <summary>Vereinbarung anlegen oder ändern.</summary>
 /// <param name="Name">Name, höchstens 100 Zeichen.</param>

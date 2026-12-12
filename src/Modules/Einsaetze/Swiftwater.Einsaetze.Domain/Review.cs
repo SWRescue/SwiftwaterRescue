@@ -52,10 +52,13 @@ public static class Reviewabschnitte
     public const string Wasserzeiten = "wt";
     public const string Checklisten = "chk";
 
-    public static IReadOnlyList<string> Alle { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Wasserzeiten, Checklisten, Feedback, Log];
+    /// <summary>Statusverlauf der Einsatzkräfte (ST-11).</summary>
+    public const string Statusverlauf = "st";
+
+    public static IReadOnlyList<string> Alle { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Wasserzeiten, Statusverlauf, Checklisten, Feedback, Log];
 
     /// <summary>Standard: alle ausser dem Einsatzlog.</summary>
-    public static IReadOnlyList<string> Standard { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Wasserzeiten, Checklisten, Feedback];
+    public static IReadOnlyList<string> Standard { get; } = [Einsatz, Einsatzkraefte, Rettlinge, Externe, Wasserzeiten, Statusverlauf, Checklisten, Feedback];
 }
 
 /// <summary>Zustand eines Review.</summary>

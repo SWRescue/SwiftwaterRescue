@@ -795,6 +795,9 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.Property<double?>("Breite")
                         .HasColumnType("float");
 
+                    b.Property<DateTimeOffset?>("Eingetroffen")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<Guid>("EinrueckoptionId")
                         .HasColumnType("uniqueidentifier");
 
@@ -858,6 +861,9 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                         .HasColumnType("datetimeoffset");
 
                     b.Property<double>("Sekunden")
+                        .HasColumnType("float");
+
+                    b.Property<double>("SekundenVorOrt")
                         .HasColumnType("float");
 
                     b.Property<Guid?>("SpezialrolleId")

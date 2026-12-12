@@ -27,7 +27,21 @@ public sealed record Partnereintrag(string Id, string Name);
 /// <param name="Typen">Einsatztypen des Partners (für die Zuordnung).</param>
 /// <param name="Gruppen">Einsatzgruppen, die der Partner uns freigegeben hat.</param>
 /// <param name="Stand">Zeitpunkt der Antwort.</param>
-public sealed record Partnerinfo(string Name, string Version, IReadOnlyList<Partnereintrag> Typen, IReadOnlyList<Partnereintrag> Gruppen, DateTimeOffset Stand);
+/// <param name="Zuordnungen">Anzahl unserer Einsatztypen, die der Partner zugeordnet hat (ältere Versionen: null).</param>
+public sealed record Partnerinfo(string Name, string Version, IReadOnlyList<Partnereintrag> Typen, IReadOnlyList<Partnereintrag> Gruppen, DateTimeOffset Stand, int? Zuordnungen = null);
+
+/// <summary>Ampel des stillen Tests (ER-10).</summary>
+public enum Partnerampel
+{
+    /// <summary>Ohne Schlüssel oder Verbindung (auch Schlüssel abgelehnt oder Uhrzeit weicht ab).</summary>
+    Rot,
+
+    /// <summary>Noch nicht geprüft, oder der Partner hat keinen unserer Einsatztypen zugeordnet.</summary>
+    Gelb,
+
+    /// <summary>In Ordnung.</summary>
+    Gruen,
+}
 
 /// <summary>
 /// Vereinbarung mit einer Partnerorganisation (PO-01, PO-03). Jede Seite legt selbst fest, was der Partner bei ihr darf:
@@ -93,6 +107,15 @@ public sealed partial class Partner : Entity<Guid>, IMandantGebunden
     public string? Fehler { get; private set; }
 
     public bool SchluesselGesetzt => !string.IsNullOrEmpty(Schluessel);
+
+    /// <summary>
+    /// Ampel des stillen Tests (ER-10); null bei gesperrten Partnern. Rot ohne Schlüssel oder mit Fehler beim letzten Test,
+    /// gelb ohne Test oder wenn der Partner keinen unserer Einsatztypen zugeordnet hat (ein Aufgebot käme nicht an), sonst grün.
+    /// </summary>
+    public Partnerampel? Ampel => !Aktiv ? null
+        : !Bereit || Fehler is not null ? Partnerampel.Rot
+        : Geprueft is null || Info?.Zuordnungen == 0 ? Partnerampel.Gelb
+        : Partnerampel.Gruen;
 
     /// <summary>Kann der Partner Anfragen senden und empfangen?</summary>
     public bool Bereit => Aktiv && (Art == Partnerart.Intern || SchluesselGesetzt);
@@ -229,4 +252,36 @@ public sealed class Einmalwert : Entity<Guid>, IMandantGebunden
 
     public static Einmalwert Neu(string kid, string wert, DateTimeOffset zeit) =>
         new(Guid.CreateVersion7()) { Kid = kid, Wert = wert, Zeit = zeit };
+}
+
+/// <summary>Einstellungen der Föderation je Mandant: stiller Test der Partner (ER-10).</summary>
+public sealed class Foederationseinstellung : Entity<Guid>, IMandantGebunden
+{
+    private Foederationseinstellung(Guid id)
+        : base(id)
+    {
+    }
+
+    // Für EF Core
+    private Foederationseinstellung()
+        : this(Guid.Empty)
+    {
+    }
+
+    public MandantId TenantId { get; private set; }
+
+    /// <summary>Einmal am Tag alle aktiven Partner prüfen (Standard ein).</summary>
+    public bool TaeglichTesten { get; private set; } = true;
+
+    /// <summary>Letzter stiller Test.</summary>
+    public DateTimeOffset? LetzterTest { get; private set; }
+
+    public static Foederationseinstellung Neu() => new(Guid.CreateVersion7());
+
+    public void Setzen(bool taeglich) => TaeglichTesten = taeglich;
+
+    /// <summary>Ist der tägliche Test fällig (eingeschaltet und seit 24 Stunden nicht gelaufen)?</summary>
+    public bool Faellig(DateTimeOffset jetzt) => TaeglichTesten && (LetzterTest is null || jetzt - LetzterTest.Value >= TimeSpan.FromHours(24));
+
+    public void Getestet(DateTimeOffset jetzt) => LetzterTest = jetzt;
 }

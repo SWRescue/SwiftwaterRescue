@@ -19,6 +19,7 @@ public static class FoederationModul
         services.Configure<FoederationKonfiguration>(konfiguration.GetSection(FoederationKonfiguration.Abschnitt));
         services.AddSingleton<IEigeneInstanz, EigeneInstanz>();
         services.AddScoped<IPartnerKanal, PartnerKanal>();
+        services.AddHostedService<StillerPartnertest>();
         services.AddHttpClient(PartnerKanal.HttpClientName, c =>
             {
                 c.Timeout = TimeSpan.FromSeconds(65);

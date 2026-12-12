@@ -573,7 +573,7 @@ export class Review {
     { code: 'ext', titel: 'review.externe', liste: (r: ReviewDto) => r.externe },
   ];
 
-  protected readonly tabellenAbschnitte = ['wt', 'chk'];
+  protected readonly tabellenAbschnitte = ['wt', 'st', 'chk'];
 
   protected tabellen(r: ReviewDto, abschnitt: string) {
     return r.tabellen.filter((x) => x.abschnitt === abschnitt);

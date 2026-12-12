@@ -38,6 +38,11 @@ internal sealed class SicherheitSpeicher(SicherheitDbContext db) : ISicherheitsS
         Mit(await db.Wasserzeiten.Where(w => w.EinsatzId == einsatzId && (!nurLaufende || w.Ende == null)).OrderBy(w => w.Start).ToListAsync(ct),
             db.Wasserzeiten.Local.Where(w => w.EinsatzId == einsatzId && (!nurLaufende || w.Laeuft)));
 
+    public async Task<IReadOnlyList<Wasserzeit>> WasserzeitenAsync(IReadOnlyCollection<Guid> einsatzIds, Guid? kontoId, CancellationToken ct) =>
+        await db.Wasserzeiten.AsNoTracking()
+            .Where(w => einsatzIds.Contains(w.EinsatzId) && w.Ende != null && (kontoId == null || w.KontoId == kontoId))
+            .ToListAsync(ct);
+
     public async Task<IReadOnlyList<Totmannmeldung>> TotmannAsync(Guid einsatzId, bool nurOffene, CancellationToken ct) =>
         Mit(await db.Totmann.Where(t => t.EinsatzId == einsatzId && (!nurOffene || t.Ende == null)).OrderBy(t => t.Beginn).ToListAsync(ct),
             db.Totmann.Local.Where(t => t.EinsatzId == einsatzId && (!nurOffene || t.Offen)));

@@ -144,3 +144,83 @@ export function sichtbarBei(
 export function uhrzeit(beginn: string, t: number): string {
   return new Date(Date.parse(beginn) + t * 1000).toLocaleTimeString('de-CH');
 }
+
+/** Zustand einer Person zum Zeitpunkt t aus dem Einsatzlog (ST-11, SO-05). */
+export interface Personenzustand {
+  status?: string;
+  notruf: boolean;
+}
+
+/** Logzeile, wie sie das Replay liefert. */
+export interface Replaylogzeile {
+  zeit: string;
+  person?: string | null;
+  art: string;
+  daten: Record<string, string>;
+}
+
+/**
+ * Status und laufende Notrufe je Person (Name) bis t: «status» setzt den Status, «sos»/«sos_auto» lösen aus (die
+ * Person ist die meldende), «sos_ende» beendet (Person in den Daten).
+ */
+export function personenzustand(
+  log: readonly Replaylogzeile[],
+  beginn: string,
+  t: number,
+): Map<string, Personenzustand> {
+  const grenze = Date.parse(beginn) + t * 1000;
+  const r = new Map<string, Personenzustand>();
+  const von = (name: string): Personenzustand => {
+    let z = r.get(name);
+    if (!z) {
+      z = { notruf: false };
+      r.set(name, z);
+    }
+    return z;
+  };
+  const zeilen = log
+    .filter((z) => Date.parse(z.zeit) <= grenze)
+    .sort((a, b) => Date.parse(a.zeit) - Date.parse(b.zeit));
+  for (const z of zeilen) {
+    if (z.art === 'status' && z.daten['person']) {
+      von(z.daten['person']).status = z.daten['status'] || undefined;
+    } else if ((z.art === 'sos' || z.art === 'sos_auto') && z.person) {
+      von(z.person).notruf = true;
+    } else if (z.art === 'sos_ende' && z.daten['person']) {
+      von(z.daten['person']).notruf = false;
+    }
+  }
+  return r;
+}
+
+/** Raster der Abdeckung wie die abgesuchten Strecken (SG-20): 4 Dezimalstellen. */
+export const RASTER = 4;
+
+/**
+ * Abdeckung bis t (SG-26): besuchte Rasterzellen aller Personenspuren in aufgezeichneten Zeiträumen, als Südwest-Ecken
+ * [Breite, Länge]. Wie live zählt jede Meldung; die Spur enthält nur aufgezeichnete Standorte.
+ */
+export function abdeckung(
+  spuren: readonly (readonly Spurpunkt[])[],
+  t: number,
+  z: readonly Zeitraum[],
+): [number, number][] {
+  const f = 10 ** RASTER;
+  const zellen = new Map<string, [number, number]>();
+  for (const punkte of spuren) {
+    const ende = letzterIndex(punkte, t);
+    for (let i = 0; i <= ende; i++) {
+      const p = punkte[i];
+      if (!zeitraumBei(z, p[0])) {
+        continue;
+      }
+      const b = Math.floor(p[1] * f);
+      const l = Math.floor(p[2] * f);
+      const k = `${b},${l}`;
+      if (!zellen.has(k)) {
+        zellen.set(k, [b / f, l / f]);
+      }
+    }
+  }
+  return [...zellen.values()];
+}
