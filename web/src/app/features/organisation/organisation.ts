@@ -19,6 +19,7 @@ import { Versionszeile } from '../../shared/version/versionszeile';
 import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
 import { Api } from '../../core/api/generiert/api';
 import { faelligkeitenAusfuehren } from '../../core/api/generiert/fn/kommunikation/faelligkeiten-ausfuehren';
+import { Aenderungen } from '../../shared/verwaltung/aenderungen';
 import { rechtlicheSeiteAbfragen } from '../../core/api/generiert/fn/verwaltung/rechtliche-seite-abfragen';
 
 /** Abstand, in dem offene Seiten fällige Arbeiten anstossen (IMAP-Abruf, stiller Test, Probealarm; ADR 0022). */
@@ -52,6 +53,11 @@ export const FAELLIGKEITEN_MS = 60_000;
         <div class="verwaltung">
           <sw-verwaltungsnavigation [bereiche]="bereiche()" />
           <div class="inhalt">
+            @if (aenderungen.offen()) {
+              <div class="ungespeichert" role="status" data-test="ungespeichert">
+                {{ t('verwaltung_aenderungen.leiste') }}
+              </div>
+            }
             <router-outlet />
           </div>
         </div>
@@ -68,6 +74,15 @@ export const FAELLIGKEITEN_MS = 60_000;
     </main>
   `,
   styles: `
+    .ungespeichert {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+      background: var(--warn, #f59e0b);
+      color: #000;
+    }
     .org-kopf {
       display: flex;
       gap: 0.75rem;
@@ -99,6 +114,7 @@ export const FAELLIGKEITEN_MS = 60_000;
 })
 export class Organisation {
   protected readonly kontext = inject(OrganisationKontext);
+  protected readonly aenderungen = inject(Aenderungen);
   private readonly echtzeit = inject(EchtzeitService);
   protected readonly benutzer = this.kontext.darf('users');
   protected readonly rollen = this.kontext.darf('uroles');

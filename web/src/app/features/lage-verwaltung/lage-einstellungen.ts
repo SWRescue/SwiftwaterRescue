@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -44,7 +46,15 @@ export function umschalten(liste: string[], wert: string, an: boolean): string[]
 /** Einstellungen der Lage: Karten und Symbole (KA-13 bis KA-15, MB-13), Funktionen (MB-12, AS-05) und Objektarten (MB-16). */
 @Component({
   selector: 'sw-lage-einstellungen',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung, UnwetterEinstellungen],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    Karte,
+    Meldung,
+    UnwetterEinstellungen,
+  ],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -60,7 +70,7 @@ export function umschalten(liste: string[], wert: string, an: boolean): string[]
       @if (daten.value(); as d) {
         @if (karteRecht() && karte(); as k) {
           <sw-karte [titel]="t('lageeinstellungen.karten')">
-            <form (ngSubmit)="karteSpeichern(k)" data-test="karte-form">
+            <form swAenderungen (ngSubmit)="karteSpeichern(k)" data-test="karte-form">
               <p class="hinweis">{{ t('lageeinstellungen.karten_hinweis') }}</p>
               <div class="tabelle">
                 <table class="liste" data-test="kartenkatalog">
@@ -212,7 +222,7 @@ export function umschalten(liste: string[], wert: string, an: boolean): string[]
 
         @if (funktionenRecht() && funktionen(); as f) {
           <sw-karte [titel]="t('lageeinstellungen.funktionen')">
-            <form (ngSubmit)="funktionenSpeichern(f)" data-test="funktionen-form">
+            <form swAenderungen (ngSubmit)="funktionenSpeichern(f)" data-test="funktionen-form">
               <label class="feld">
                 {{ t('lageeinstellungen.vergleich') }}
                 <input name="vergleich" [(ngModel)]="f.vergleich" inputmode="decimal" />
@@ -271,7 +281,11 @@ export function umschalten(liste: string[], wert: string, an: boolean): string[]
 
         @if (geoRecht() && objektarten(); as arten) {
           <sw-karte [titel]="t('lageeinstellungen.objektarten')">
-            <form (ngSubmit)="objektartenSpeichern(arten)" data-test="objektarten-form">
+            <form
+              swAenderungen
+              (ngSubmit)="objektartenSpeichern(arten)"
+              data-test="objektarten-form"
+            >
               <p class="hinweis">{{ t('lageeinstellungen.objektarten_hinweis') }}</p>
               <div class="tabelle">
                 <table class="liste">

@@ -1,3 +1,4 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -42,7 +43,7 @@ interface Entwurf {
 /** Einsatztypen je Kategorie (EI-03) und Einstellungen für alle Einsätze (EI-04). */
 @Component({
   selector: 'sw-einsatztypen',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [AenderungenMelden, TranslocoDirective, FormsModule, Karte, Meldung],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -63,7 +64,7 @@ interface Entwurf {
 
       @if (entwurf(); as e) {
         <sw-karte>
-          <form (ngSubmit)="speichern()" data-test="einsatztyp-form">
+          <form swAenderungen (ngSubmit)="speichern()" data-test="einsatztyp-form">
             @if (!e.id) {
               <label class="feld">
                 {{ t('einsatztyp.vorlage') }}
@@ -299,7 +300,11 @@ interface Entwurf {
       @if (einstellungen(); as s) {
         <h2>{{ t('einsatzeinstellungen.titel') }}</h2>
         <sw-karte>
-          <form (ngSubmit)="einstellungenSpeichern(s)" data-test="einsatzeinstellungen">
+          <form
+            swAenderungen
+            (ngSubmit)="einstellungenSpeichern(s)"
+            data-test="einsatzeinstellungen"
+          >
             <label class="feld">
               {{ t('einsatzeinstellungen.standard_ton') }}
               <select name="standardTon" [(ngModel)]="s.standardTon">

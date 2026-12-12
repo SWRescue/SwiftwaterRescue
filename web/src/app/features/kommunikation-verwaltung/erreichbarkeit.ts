@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -46,7 +48,15 @@ const RANG: Record<string, number> = { rot: 0, keine: 1, gelb: 2, gruen: 3 };
  */
 @Component({
   selector: 'sw-erreichbarkeit',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+  ],
   template: `
     <section *transloco="let t">
       <h2>{{ t('erreichbarkeit.titel') }}</h2>
@@ -103,7 +113,7 @@ const RANG: Record<string, number> = { rot: 0, keine: 1, gelb: 2, gruen: 3 };
 
         @if (form(); as f) {
           <sw-karte [titel]="t('erreichbarkeit.einstellungen')">
-            <form (ngSubmit)="speichern(f)" data-test="erreichbarkeit-form">
+            <form swAenderungen (ngSubmit)="speichern(f)" data-test="erreichbarkeit-form">
               <label class="feld zeile">
                 <input name="still" type="checkbox" [(ngModel)]="f.stillerTest" />
                 {{ t('erreichbarkeit.stiller_test') }}

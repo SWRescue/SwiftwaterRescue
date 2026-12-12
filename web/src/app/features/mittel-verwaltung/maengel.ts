@@ -1,3 +1,4 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -48,7 +49,7 @@ interface Bereitschaft {
  */
 @Component({
   selector: 'sw-maengel',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [AenderungenMelden, TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <div class="knoepfe">
@@ -70,7 +71,7 @@ interface Bereitschaft {
       }
       @if (entwurf(); as e) {
         <sw-karte>
-          <form (ngSubmit)="speichern(e)" data-test="mangel-form">
+          <form swAenderungen (ngSubmit)="speichern(e)" data-test="mangel-form">
             <label class="feld">
               {{ t('mangel.fahrzeug') }}
               <select name="fz" [(ngModel)]="e.fahrzeugId" required>
@@ -100,7 +101,7 @@ interface Bereitschaft {
       }
       @if (abschluss(); as a) {
         <sw-karte [titel]="t('mangel.beheben')">
-          <form (ngSubmit)="beheben(a)" data-test="beheben-form">
+          <form swAenderungen (ngSubmit)="beheben(a)" data-test="beheben-form">
             <label class="feld">
               {{ t('mangel.bemerkung') }}
               <textarea name="bem" [(ngModel)]="a.bemerkung" maxlength="500"></textarea>
@@ -118,7 +119,7 @@ interface Bereitschaft {
       }
       @if (bereitschaft(); as b) {
         <sw-karte [titel]="t('mangel.nicht_einsatzbereit')">
-          <form (ngSubmit)="bereitschaftSpeichern(b)" data-test="bereitschaft-form">
+          <form swAenderungen (ngSubmit)="bereitschaftSpeichern(b)" data-test="bereitschaft-form">
             <label class="feld">
               {{ t('mangel.grund') }}
               <input name="grund" [(ngModel)]="b.grund" required maxlength="200" />

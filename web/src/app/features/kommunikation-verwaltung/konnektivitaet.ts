@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -71,7 +73,16 @@ export function liste(text: string): string[] {
  */
 @Component({
   selector: 'sw-konnektivitaet',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung, Zielgruppe],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+    Zielgruppe,
+  ],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -87,7 +98,7 @@ export function liste(text: string): string[] {
 
       @if (einstellungen(); as e) {
         <sw-karte [titel]="t('funkverwaltung.titel')">
-          <form (ngSubmit)="einstellungenSpeichern(e)" data-test="funk-form">
+          <form swAenderungen (ngSubmit)="einstellungenSpeichern(e)" data-test="funk-form">
             <label class="feld zeile">
               <input name="dan" type="checkbox" [(ngModel)]="e.durchsagenAn" />
               {{ t('funkverwaltung.durchsagen_an') }}
@@ -181,7 +192,7 @@ export function liste(text: string): string[] {
             }
           </ul>
           @if (kanal(); as k) {
-            <form (ngSubmit)="kanalSpeichern(k)" data-test="kanal-form">
+            <form swAenderungen (ngSubmit)="kanalSpeichern(k)" data-test="kanal-form">
               <label class="feld">
                 {{ t('funkverwaltung.kanal_name') }}
                 <input name="kname" maxlength="40" [(ngModel)]="k.name" />
@@ -286,7 +297,7 @@ export function liste(text: string): string[] {
       @if (postfach(); as p) {
         <sw-karte [titel]="t('mailalarm.titel')">
           <p class="hinweis">{{ t('mailalarm.hinweis') }}</p>
-          <form (ngSubmit)="postfachSpeichern(p)" data-test="postfach-form">
+          <form swAenderungen (ngSubmit)="postfachSpeichern(p)" data-test="postfach-form">
             <label class="feld zeile">
               <input name="imap" type="checkbox" [(ngModel)]="p.imapAn" />
               {{ t('mailalarm.imap_an') }}

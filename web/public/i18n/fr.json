@@ -14,7 +14,10 @@
     "aktiv": "Actif",
     "inaktiv": "inactif",
     "bearbeiten": "Modifier",
-    "entfernen": "Retirer"
+    "entfernen": "Retirer",
+    "deaktiviert": "Désactivés ({{ anzahl }})",
+    "erneut": "Réessayer",
+    "standard": "Par défaut {{ wert }}"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3532,5 +3535,11 @@
     "navigation": "Navigation",
     "laden_fehler": "Impossible de charger les emplacements fixes.",
     "keine_standorte": "Aucun emplacement fixe actif."
+  },
+  "verwaltung_aenderungen": {
+    "leiste": "Modifications non enregistrées",
+    "frage": "Abandonner les modifications non enregistrées ?\n\nLes modifications de cette section seront perdues.",
+    "verwerfen": "Abandonner",
+    "bleiben": "Continuer"
   }
 }

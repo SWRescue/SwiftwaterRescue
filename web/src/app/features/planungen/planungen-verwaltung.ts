@@ -1,3 +1,4 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -170,6 +171,7 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
 @Component({
   selector: 'sw-planungen-verwaltung',
   imports: [
+    AenderungenMelden,
     TranslocoDirective,
     FormsModule,
     DatePipe,
@@ -304,7 +306,7 @@ export function planungAnfrage(f: PlanungsEntwurf): PlanungAnfrage {
 
       @if (entwurf(); as f) {
         <sw-karte [titel]="t(f.id ? 'planungen.bearbeiten' : 'planungen.neu')">
-          <form (ngSubmit)="speichern(f)" data-test="planungen-form">
+          <form swAenderungen (ngSubmit)="speichern(f)" data-test="planungen-form">
             <label class="feld">
               {{ t('planungen.titel_feld') }}
               <input name="titel" required maxlength="100" [(ngModel)]="f.titel" />

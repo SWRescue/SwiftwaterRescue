@@ -1,3 +1,4 @@
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -71,7 +72,7 @@ export function alsFreigaben(matrix: Record<string, Assistentmodus>): Assistentf
  */
 @Component({
   selector: 'sw-assistent-verwaltung',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [Zahlbereich, TranslocoDirective, FormsModule, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('assistent.titel') }}</h2>

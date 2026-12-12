@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -113,7 +115,7 @@ export function anfrage(f: ChecklistenEntwurf): ChecklisteAnfrage {
  */
 @Component({
   selector: 'sw-checklisten-verwaltung',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [AenderungenMelden, Zahlbereich, TranslocoDirective, FormsModule, Karte, Meldung],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -187,7 +189,7 @@ export function anfrage(f: ChecklistenEntwurf): ChecklisteAnfrage {
 
       @if (entwurf(); as f) {
         <sw-karte [titel]="t(f.id ? 'checklisten.bearbeiten' : 'checklisten.neu')">
-          <form (ngSubmit)="speichern(f)" data-test="checklisten-form">
+          <form swAenderungen (ngSubmit)="speichern(f)" data-test="checklisten-form">
             <label class="feld">
               {{ t('checklisten.name') }}
               <input name="name" required maxlength="80" [(ngModel)]="f.name" />

@@ -14,7 +14,10 @@
     "aktiv": "Aktiv",
     "inaktiv": "inaktiv",
     "bearbeiten": "Bearbeiten",
-    "entfernen": "Entfernen"
+    "entfernen": "Entfernen",
+    "deaktiviert": "Deaktiviert ({{ anzahl }})",
+    "erneut": "Erneut versuchen",
+    "standard": "Standard {{ wert }}"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3532,5 +3535,11 @@
     "navigation": "Navigation",
     "laden_fehler": "Die festen Standorte konnten nicht geladen werden.",
     "keine_standorte": "Keine aktiven festen Standorte."
+  },
+  "verwaltung_aenderungen": {
+    "leiste": "Ungespeicherte Änderungen",
+    "frage": "Ungespeicherte Änderungen verwerfen?\n\nDie Änderungen in diesem Bereich gehen verloren.",
+    "verwerfen": "Verwerfen",
+    "bleiben": "Weiter bearbeiten"
   }
 }

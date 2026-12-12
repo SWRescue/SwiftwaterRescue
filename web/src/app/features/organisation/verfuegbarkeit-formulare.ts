@@ -1,3 +1,4 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -42,7 +43,7 @@ export function iso(wert: string): string | null {
  */
 @Component({
   selector: 'sw-geltung',
-  imports: [TranslocoDirective],
+  imports: [AenderungenMelden, TranslocoDirective],
   template: `
     @if (organisationen().length > 1) {
       <fieldset *transloco="let t">
@@ -90,7 +91,12 @@ export class Geltung implements OnInit {
   selector: 'sw-abwesenheit-form',
   imports: [TranslocoDirective, FormsModule, Geltung],
   template: `
-    <form *transloco="let t" (ngSubmit)="senden(geltung)" data-test="abwesenheit-form">
+    <form
+      swAenderungen
+      *transloco="let t"
+      (ngSubmit)="senden(geltung)"
+      data-test="abwesenheit-form"
+    >
       <fieldset>
         <legend>{{ t('verfuegbarkeit.art') }}</legend>
         <label class="feld zeile">
@@ -165,7 +171,7 @@ export class AbwesenheitForm implements OnInit {
   selector: 'sw-regel-form',
   imports: [TranslocoDirective, FormsModule, Geltung],
   template: `
-    <form *transloco="let t" (ngSubmit)="senden(geltung)" data-test="regel-form">
+    <form swAenderungen *transloco="let t" (ngSubmit)="senden(geltung)" data-test="regel-form">
       <fieldset>
         <legend>{{ t('verfuegbarkeit.art') }}</legend>
         <label class="feld zeile">

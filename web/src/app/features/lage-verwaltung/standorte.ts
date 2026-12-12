@@ -1,3 +1,7 @@
+import { Deaktiviert } from '../../shared/verwaltung/deaktiviert';
+import { Ladefehler } from '../../shared/verwaltung/ladefehler';
+import { Listenleiste, passt } from '../../shared/verwaltung/listenleiste';
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -93,11 +97,25 @@ const zahl = (w: number | string) => Number(w);
 /** Feste Standorte mit Kategorien und Eigenschaften (MB-07 bis MB-09, MB-17); Recht «Karte einstellen» bzw. «Geodaten abgleichen». */
 @Component({
   selector: 'sw-feste-standorte',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [
+    Listenleiste,
+    Deaktiviert,
+    Ladefehler,
+    AenderungenMelden,
+    TranslocoDirective,
+    FormsModule,
+    Karte,
+    Meldung,
+  ],
   template: `
     <section *transloco="let t">
+      <sw-listenleiste
+        [titel]="t('standorte.titel')"
+        [anzahl]="(daten.value()?.standorte ?? []).length"
+        [(suche)]="suche"
+      />
+      <sw-ladefehler [fehler]="daten.error()" (erneut)="daten.reload()" />
       <div class="knoepfe">
-        <h2>{{ t('standorte.titel') }}</h2>
         @if (karte()) {
           <button type="button" (click)="neu()" data-test="standort-neu">
             {{ t('standorte.neu') }}
@@ -136,7 +154,7 @@ const zahl = (w: number | string) => Number(w);
 
       @if (entwurf(); as e) {
         <sw-karte>
-          <form (ngSubmit)="speichern(e)" data-test="standort-form">
+          <form swAenderungen (ngSubmit)="speichern(e)" data-test="standort-form">
             <label class="feld">
               {{ t('standorte.name') }}
               <input name="name" [(ngModel)]="e.name" required maxlength="80" />
@@ -252,9 +270,6 @@ const zahl = (w: number | string) => Number(w);
                       <span class="chip" translate="no">{{ s.kuerzel }}</span>
                     }
                     <span class="chip">{{ t('lage.formen.' + s.form) }}</span>
-                    @if (!s.aktiv) {
-                      <span class="chip">{{ t('einsatztyp.inaktiv') }}</span>
-                    }
                     @if (s.quelle; as q) {
                       <span class="chip" [attr.data-test]="'quelle-' + s.id">{{
                         t('standorte.quelle.' + (q.status ?? 'Ungeprueft'))
@@ -263,6 +278,9 @@ const zahl = (w: number | string) => Number(w);
                   </td>
                   <td class="knoepfe">
                     @if (karte()) {
+                      <button type="button" (click)="bearbeiten(s)">
+                        {{ t('organisation.bearbeiten') }}
+                      </button>
                       <button
                         type="button"
                         [disabled]="erst || aktion.laeuft()"
@@ -278,9 +296,6 @@ const zahl = (w: number | string) => Number(w);
                         (click)="verschieben('standort', s.id, 1)"
                       >
                         ↓
-                      </button>
-                      <button type="button" (click)="bearbeiten(s)">
-                        {{ t('organisation.bearbeiten') }}
                       </button>
                     }
                     @if (geo() && s.quelle; as q) {
@@ -322,12 +337,36 @@ const zahl = (w: number | string) => Number(w);
         </div>
       }
 
+      <sw-deaktiviert [anzahl]="deaktivierte().length" schluessel="standorte">
+        <div class="tabelle">
+          <table class="liste" data-test="standorte-deaktiviert">
+            <tbody>
+              @for (s of deaktivierte(); track s.id) {
+                <tr>
+                  <td>
+                    <span class="punkt" [style.background]="farbe(s.farbe)"></span>
+                    <span translate="no">{{ s.name }}</span>
+                  </td>
+                  <td class="knoepfe">
+                    @if (karte()) {
+                      <button type="button" (click)="bearbeiten(s)">
+                        {{ t('organisation.bearbeiten') }}
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </sw-deaktiviert>
+
       @if (karte()) {
         <h3>{{ t('standorte.kategorien') }}</h3>
         <p class="hinweis">{{ t('standorte.kategorien_hinweis') }}</p>
         @if (kategorie(); as k) {
           <sw-karte>
-            <form (ngSubmit)="kategorieSpeichern(k)" data-test="kategorie-form">
+            <form swAenderungen (ngSubmit)="kategorieSpeichern(k)" data-test="kategorie-form">
               <label class="feld">
                 {{ t('standorte.name') }}
                 <input name="kname" [(ngModel)]="k.name" required maxlength="80" />
@@ -404,7 +443,7 @@ const zahl = (w: number | string) => Number(w);
         <p class="hinweis">{{ t('standorte.eigenschaften_hinweis') }}</p>
         @if (eigenschaft(); as ei) {
           <sw-karte>
-            <form (ngSubmit)="eigenschaftSpeichern(ei)" data-test="eigenschaft-form">
+            <form swAenderungen (ngSubmit)="eigenschaftSpeichern(ei)" data-test="eigenschaft-form">
               <label class="feld">
                 {{ t('standorte.name') }}
                 <input name="ename" [(ngModel)]="ei.name" required maxlength="80" />
@@ -535,8 +574,14 @@ export class FesteStandorte {
   protected readonly eigenschaften = computed(() => this.daten.value()?.eigenschaften ?? []);
 
   /** Standorte je Kategorie, ohne Kategorie am Schluss. */
+  protected readonly suche = signal('');
+  private readonly gefiltert = computed(() =>
+    (this.daten.value()?.standorte ?? []).filter((s) => passt(this.suche(), s.name, s.kuerzel)),
+  );
+  /** Deaktivierte Standorte getrennt in einer zugeklappten Gruppe (VW-10). */
+  protected readonly deaktivierte = computed(() => this.gefiltert().filter((s) => !s.aktiv));
   protected readonly gruppen = computed(() => {
-    const standorte = this.daten.value()?.standorte ?? [];
+    const standorte = this.gefiltert().filter((s) => s.aktiv);
     const gruppen = this.kategorien().map((k) => ({
       id: k.id as string | null,
       name: k.name,

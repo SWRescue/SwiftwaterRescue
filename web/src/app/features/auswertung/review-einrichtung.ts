@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -73,7 +75,15 @@ type Liste = 'felder' | 'feedback';
 /** After Action Review einrichten (LO-13): Felder, Abschnitte, Kopf und erlaubte Dokumente; Recht aar_cfg. */
 @Component({
   selector: 'sw-review-einrichtung',
-  imports: [TranslocoDirective, FormsModule, NgTemplateOutlet, Karte, Meldung],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    NgTemplateOutlet,
+    Karte,
+    Meldung,
+  ],
   template: `
     <section *transloco="let t">
       <h2>{{ t('review.einrichtung') }}</h2>
@@ -87,7 +97,7 @@ type Liste = 'felder' | 'feedback';
         }}</sw-meldung>
       }
       @if (e(); as e) {
-        <form (ngSubmit)="speichern()" data-test="einrichtung-form">
+        <form swAenderungen (ngSubmit)="speichern()" data-test="einrichtung-form">
           <sw-karte>
             <h3>{{ t('review.kopf') }}</h3>
             <label class="feld">

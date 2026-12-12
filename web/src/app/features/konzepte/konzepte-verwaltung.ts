@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -59,7 +61,16 @@ type Klickziel = 'bereich' | 'a' | 'b' | string;
  */
 @Component({
   selector: 'sw-konzepte-verwaltung',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung, KonzeptVorschau],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+    KonzeptVorschau,
+  ],
   providers: [Gewaessernetze],
   template: `
     <section *transloco="let t">
@@ -198,6 +209,7 @@ type Klickziel = 'bereich' | 'a' | 'b' | string;
       @if (entwurf(); as f) {
         <sw-karte [titel]="t(f.id ? 'konzepte.bearbeiten' : 'konzepte.neu')">
           <form
+            swAenderungen
             (ngSubmit)="speichern(f)"
             (input)="zeichnen()"
             (change)="zeichnen()"

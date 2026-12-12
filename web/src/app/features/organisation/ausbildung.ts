@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -33,7 +35,17 @@ const HANDLUNGSBEDARF = ['abgelaufen', 'laeuft_bald_ab', 'fehlt'];
 /** Ausbildung (AU-01 bis AU-05): Übersicht Personen × Fähigkeiten, Einträge je Person, Katalog. */
 @Component({
   selector: 'sw-ausbildung',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung, Name, StandChip],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+    Name,
+    StandChip,
+  ],
   template: `
     <section *transloco="let t">
       <div class="knoepfe">
@@ -73,7 +85,7 @@ const HANDLUNGSBEDARF = ['abgelaufen', 'laeuft_bald_ab', 'fehlt'];
 
       @if (entwurf(); as e) {
         <sw-karte>
-          <form (ngSubmit)="speichern()" data-test="faehigkeit-form">
+          <form swAenderungen (ngSubmit)="speichern()" data-test="faehigkeit-form">
             <label class="feld"
               >{{ t('ausbildung.name')
               }}<input name="name" [(ngModel)]="e.name" required maxlength="100"
@@ -264,7 +276,7 @@ const HANDLUNGSBEDARF = ['abgelaufen', 'laeuft_bald_ab', 'fehlt'];
                         </button>
                       </div>
                     }
-                    <form class="knoepfe" (ngSubmit)="erfassen(p.kontoId)">
+                    <form swAenderungen class="knoepfe" (ngSubmit)="erfassen(p.kontoId)">
                       <label class="feld">
                         {{ t('ausbildung.faehigkeit') }}
                         <select name="f" [(ngModel)]="neueFaehigkeit" required>

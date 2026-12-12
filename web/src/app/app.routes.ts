@@ -1,8 +1,9 @@
 import { Routes } from '@angular/router';
 import { abgemeldet, angemeldet, plattformAdministration } from './core/anmeldung/waechter';
+import { aenderungenVerlassen } from './shared/verwaltung/aenderungen';
 
 // Bereiche werden nachgeladen (ADR 0010): einsatz, verwaltung, kalender, meine-einsaetze, oeffentlich, demo, gast, hilfe
-export const routes: Routes = [
+const basis: Routes = [
   {
     path: '',
     pathMatch: 'full',
@@ -331,3 +332,16 @@ export const routes: Routes = [
   },
   { path: '**', redirectTo: '' },
 ];
+
+/** Alle Bereiche einer Organisation fragen bei ungespeicherten Änderungen nach (VW-11). */
+export const routes: Routes = basis.map((r) =>
+  r.path === 'o/:mandant'
+    ? {
+        ...r,
+        children: r.children?.map((k) => ({
+          ...k,
+          canDeactivate: [...(k.canDeactivate ?? []), aenderungenVerlassen],
+        })),
+      }
+    : r,
+);

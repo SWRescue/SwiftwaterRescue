@@ -1,3 +1,6 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Deaktiviert } from '../../shared/verwaltung/deaktiviert';
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -21,7 +24,15 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
 /** Einrückoptionen (EI-05) und Spezialrollen (EI-09, KO-11), je Kategorie. */
 @Component({
   selector: 'sw-einsatzkraefte',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [
+    NgTemplateOutlet,
+    Deaktiviert,
+    AenderungenMelden,
+    TranslocoDirective,
+    FormsModule,
+    Karte,
+    Meldung,
+  ],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -43,7 +54,7 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
       <p class="hinweis">{{ t('einrueckoption.hinweis') }}</p>
       @if (option(); as o) {
         <sw-karte>
-          <form (ngSubmit)="optionSpeichern(o)" data-test="einrueckoption-form">
+          <form swAenderungen (ngSubmit)="optionSpeichern(o)" data-test="einrueckoption-form">
             <label class="feld">
               {{ t('einrueckoption.name') }}
               <input name="name" [(ngModel)]="o.name" required maxlength="60" />
@@ -79,34 +90,22 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
           <table class="liste" [attr.data-test]="'einrueckoptionen-' + k">
             <tbody>
               @for (o of optionen(k); track o.id) {
-                <tr>
-                  <td>
-                    <span translate="no">{{ o.name }}</span>
-                    @if (!o.aktiv) {
-                      <span class="chip">{{ t('einsatztyp.inaktiv') }}</span>
-                    }
-                  </td>
-                  <td>
-                    @if (o.standortTeilen) {
-                      <span class="chip">{{ t('einrueckoption.standortTeilen') }}</span>
-                    }
-                    @if (o.leitungsrechte) {
-                      <span class="chip">{{ t('einrueckoption.leitungsrechte') }}</span>
-                    }
-                    @if (!o.zaehlt) {
-                      <span class="chip">{{ t('einrueckoption.zaehlt_nicht') }}</span>
-                    }
-                  </td>
-                  <td>
-                    <button type="button" (click)="option.set({ ...o })">
-                      {{ t('organisation.bearbeiten') }}
-                    </button>
-                  </td>
-                </tr>
+                <ng-container *ngTemplateOutlet="optionZeile; context: { $implicit: o }" />
               }
             </tbody>
           </table>
         </div>
+        <sw-deaktiviert [anzahl]="optionen(k, false).length" [schluessel]="'einrueckoptionen-' + k">
+          <div class="tabelle">
+            <table class="liste">
+              <tbody>
+                @for (o of optionen(k, false); track o.id) {
+                  <ng-container *ngTemplateOutlet="optionZeile; context: { $implicit: o }" />
+                }
+              </tbody>
+            </table>
+          </div>
+        </sw-deaktiviert>
       }
 
       <div class="knoepfe">
@@ -118,7 +117,7 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
       <p class="hinweis">{{ t('spezialrolle.hinweis') }}</p>
       @if (rolle(); as r) {
         <sw-karte>
-          <form (ngSubmit)="rolleSpeichern(r)" data-test="spezialrolle-form">
+          <form swAenderungen (ngSubmit)="rolleSpeichern(r)" data-test="spezialrolle-form">
             <label class="feld">
               {{ t('spezialrolle.name') }}
               <input name="name" [(ngModel)]="r.name" required maxlength="60" />
@@ -158,39 +157,73 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
           <table class="liste" [attr.data-test]="'spezialrollen-' + k">
             <tbody>
               @for (r of rollen(k); track r.id) {
-                <tr>
-                  <td>
-                    <span class="punkt" [style.background]="farbe(r.farbe)"></span>
-                    <span translate="no">{{ r.name }}</span>
-                    @if (!r.aktiv) {
-                      <span class="chip">{{ t('einsatztyp.inaktiv') }}</span>
-                    }
-                  </td>
-                  <td>
-                    @if (r.leitung) {
-                      <span class="chip">{{ t('spezialrolle.leitung') }}</span>
-                    }
-                    @if (r.posten) {
-                      <span class="chip">{{ t('spezialrolle.posten') }}</span>
-                    }
-                    @if (!r.nachrichtenSenden) {
-                      <span class="chip">{{ t('spezialrolle.keine_nachrichten') }}</span>
-                    }
-                    @if (!r.funkSenden) {
-                      <span class="chip">{{ t('spezialrolle.kein_funk') }}</span>
-                    }
-                  </td>
-                  <td>
-                    <button type="button" (click)="rolle.set({ ...r })">
-                      {{ t('organisation.bearbeiten') }}
-                    </button>
-                  </td>
-                </tr>
+                <ng-container *ngTemplateOutlet="rolleZeile; context: { $implicit: r }" />
               }
             </tbody>
           </table>
         </div>
+        <sw-deaktiviert [anzahl]="rollen(k, false).length" [schluessel]="'spezialrollen-' + k">
+          <div class="tabelle">
+            <table class="liste">
+              <tbody>
+                @for (r of rollen(k, false); track r.id) {
+                  <ng-container *ngTemplateOutlet="rolleZeile; context: { $implicit: r }" />
+                }
+              </tbody>
+            </table>
+          </div>
+        </sw-deaktiviert>
       }
+      <ng-template #optionZeile let-o>
+        <tr>
+          <td>
+            <span translate="no">{{ o.name }}</span>
+          </td>
+          <td>
+            @if (o.standortTeilen) {
+              <span class="chip">{{ t('einrueckoption.standortTeilen') }}</span>
+            }
+            @if (o.leitungsrechte) {
+              <span class="chip">{{ t('einrueckoption.leitungsrechte') }}</span>
+            }
+            @if (!o.zaehlt) {
+              <span class="chip">{{ t('einrueckoption.zaehlt_nicht') }}</span>
+            }
+          </td>
+          <td>
+            <button type="button" (click)="option.set({ ...o })">
+              {{ t('organisation.bearbeiten') }}
+            </button>
+          </td>
+        </tr>
+      </ng-template>
+      <ng-template #rolleZeile let-r>
+        <tr>
+          <td>
+            <span class="punkt" [style.background]="farbe(r.farbe)"></span>
+            <span translate="no">{{ r.name }}</span>
+          </td>
+          <td>
+            @if (r.leitung) {
+              <span class="chip">{{ t('spezialrolle.leitung') }}</span>
+            }
+            @if (r.posten) {
+              <span class="chip">{{ t('spezialrolle.posten') }}</span>
+            }
+            @if (!r.nachrichtenSenden) {
+              <span class="chip">{{ t('spezialrolle.keine_nachrichten') }}</span>
+            }
+            @if (!r.funkSenden) {
+              <span class="chip">{{ t('spezialrolle.kein_funk') }}</span>
+            }
+          </td>
+          <td>
+            <button type="button" (click)="rolle.set({ ...r })">
+              {{ t('organisation.bearbeiten') }}
+            </button>
+          </td>
+        </tr>
+      </ng-template>
     </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -227,12 +260,12 @@ export class Einsatzkraefte {
     () => this.konfiguration.daten.value()?.spezialrollen ?? [],
   );
 
-  protected optionen(kategorie: string): EinrueckoptionDto[] {
-    return this.alleOptionen().filter((o) => o.kategorie === kategorie);
+  protected optionen(kategorie: string, aktiv = true): EinrueckoptionDto[] {
+    return this.alleOptionen().filter((o) => o.kategorie === kategorie && o.aktiv === aktiv);
   }
 
-  protected rollen(kategorie: string): SpezialrolleDto[] {
-    return this.alleRollen().filter((r) => r.kategorie === kategorie);
+  protected rollen(kategorie: string, aktiv = true): SpezialrolleDto[] {
+    return this.alleRollen().filter((r) => r.kategorie === kategorie && r.aktiv === aktiv);
   }
 
   protected neueOption(): void {

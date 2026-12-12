@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import { ChangeDetectionStrategy, Component, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
@@ -12,7 +14,7 @@ import { OrganisationKontext } from './organisation-kontext';
 /** Einstellungen der Organisation: Vorgabesprache (ML-03), Einheit (KO-09), Frist des Applikationslogs (VW-07). */
 @Component({
   selector: 'sw-einstellungen',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [AenderungenMelden, Zahlbereich, TranslocoDirective, FormsModule, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('einstellungen.titel') }}</h2>
@@ -22,7 +24,7 @@ import { OrganisationKontext } from './organisation-kontext';
         }}</sw-meldung>
       }
       <sw-karte>
-        <form (ngSubmit)="speichern()" data-test="einstellungen">
+        <form swAenderungen (ngSubmit)="speichern()" data-test="einstellungen">
           <label class="feld">
             {{ t('einstellungen.vorgabesprache') }}
             <select name="sprache" [(ngModel)]="sprache">

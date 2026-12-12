@@ -1,3 +1,9 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Deaktiviert } from '../../shared/verwaltung/deaktiviert';
+import { Ladefehler } from '../../shared/verwaltung/ladefehler';
+import { Listenleiste, passt } from '../../shared/verwaltung/listenleiste';
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -76,7 +82,18 @@ const zahl = (w: number | string | null | undefined): number | null =>
  */
 @Component({
   selector: 'sw-fahrzeugverwaltung',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [
+    NgTemplateOutlet,
+    Listenleiste,
+    Deaktiviert,
+    Ladefehler,
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    Karte,
+    Meldung,
+  ],
   template: `
     <section *transloco="let t">
       <h2>{{ t('fahrzeug.titel') }}</h2>
@@ -98,19 +115,20 @@ const zahl = (w: number | string | null | undefined): number | null =>
           t(m.text)
         }}</sw-meldung>
       }
-      @if (daten.error()) {
-        <sw-meldung>{{ t(fehler(daten.error())) }}</sw-meldung>
-      }
+      <sw-ladefehler [fehler]="daten.error()" (erneut)="daten.reload()" />
       @switch (reiter()) {
         @case ('fahrzeuge') {
-          <div class="knoepfe">
-            <button type="button" (click)="fahrzeugNeu()" data-test="fahrzeug-neu">
-              {{ t('fahrzeug.neu') }}
-            </button>
-          </div>
+          <sw-listenleiste
+            [titel]="t('fahrzeug.reiter_fahrzeuge')"
+            [neuText]="t('fahrzeug.neu')"
+            [anzahl]="fahrzeuge().length"
+            [(suche)]="suche"
+            test="fahrzeug-neu"
+            (neu)="fahrzeugNeu()"
+          />
           @if (fahrzeugEntwurf(); as e) {
             <sw-karte>
-              <form (ngSubmit)="fahrzeugSpeichern(e)" data-test="fahrzeug-form">
+              <form swAenderungen (ngSubmit)="fahrzeugSpeichern(e)" data-test="fahrzeug-form">
                 <label class="feld">
                   {{ t('fahrzeug.name') }}
                   <input name="name" [(ngModel)]="e.name" required maxlength="60" />
@@ -246,7 +264,7 @@ const zahl = (w: number | string | null | undefined): number | null =>
           <div class="tabelle">
             <table class="liste" data-test="fahrzeuge">
               <tbody>
-                @for (f of fahrzeuge(); track f.id) {
+                @for (f of gefilterteFahrzeuge(); track f.id) {
                   <tr>
                     <td>
                       <span class="punkt" [style.background]="farbe(f.farbe)"></span>
@@ -295,7 +313,7 @@ const zahl = (w: number | string | null | undefined): number | null =>
           </div>
           @if (artEntwurf(); as e) {
             <sw-karte>
-              <form (ngSubmit)="artSpeichern(e)" data-test="art-form">
+              <form swAenderungen (ngSubmit)="artSpeichern(e)" data-test="art-form">
                 <label class="feld">
                   {{ t('fahrzeug.name') }}
                   <input name="name" [(ngModel)]="e.name" required maxlength="60" />
@@ -383,37 +401,52 @@ const zahl = (w: number | string | null | undefined): number | null =>
           <div class="tabelle">
             <table class="liste" data-test="arten">
               <tbody>
-                @for (a of arten(); track a.id) {
-                  <tr>
-                    <td>
-                      <span translate="no">{{ a.name }}</span>
-                      @if (!a.aktiv) {
-                        <span class="chip">{{ t('einsatztyp.inaktiv') }}</span>
-                      }
-                    </td>
-                    <td>
-                      @for (x of a.aufnahmen; track x.artId) {
-                        <span class="chip" translate="no"
-                          >{{ artName(x.artId)
-                          }}{{ x.max !== null && x.max !== undefined ? ' ≤ ' + x.max : '' }}</span
-                        >
-                      }
-                    </td>
-                    <td>
-                      <button type="button" (click)="artBearbeiten(a)">
-                        {{ t('organisation.bearbeiten') }}
-                      </button>
-                    </td>
-                  </tr>
+                @for (a of aktiveArten(); track a.id) {
+                  <ng-container *ngTemplateOutlet="artZeile; context: { $implicit: a }" />
                 }
               </tbody>
             </table>
           </div>
+          <sw-deaktiviert [anzahl]="deaktivierteArten().length" schluessel="fahrzeugarten">
+            <div class="tabelle">
+              <table class="liste" data-test="arten-deaktiviert">
+                <tbody>
+                  @for (a of deaktivierteArten(); track a.id) {
+                    <ng-container *ngTemplateOutlet="artZeile; context: { $implicit: a }" />
+                  }
+                </tbody>
+              </table>
+            </div>
+          </sw-deaktiviert>
+          <ng-template #artZeile let-a>
+            <tr>
+              <td>
+                <span translate="no">{{ a.name }}</span>
+              </td>
+              <td>
+                @for (x of a.aufnahmen; track x.artId) {
+                  <span class="chip" translate="no"
+                    >{{ artName(x.artId)
+                    }}{{ x.max !== null && x.max !== undefined ? ' ≤ ' + x.max : '' }}</span
+                  >
+                }
+              </td>
+              <td>
+                <button type="button" (click)="artBearbeiten(a)">
+                  {{ t('organisation.bearbeiten') }}
+                </button>
+              </td>
+            </tr>
+          </ng-template>
         }
         @case ('einstellungen') {
           @if (einstellungEntwurf(); as e) {
             <sw-karte>
-              <form (ngSubmit)="einstellungenSpeichern(e)" data-test="einstellungen-form">
+              <form
+                swAenderungen
+                (ngSubmit)="einstellungenSpeichern(e)"
+                data-test="einstellungen-form"
+              >
                 <label class="feld">
                   {{ t('fahrzeug.standard_uuid') }}
                   <input name="std" [(ngModel)]="e.standardUuid" required translate="no" />
@@ -529,6 +562,12 @@ export class Fahrzeugverwaltung {
   });
   protected readonly arten = computed(() => this.daten.value()?.arten ?? []);
   protected readonly fahrzeuge = computed(() => this.daten.value()?.fahrzeuge ?? []);
+  protected readonly suche = signal('');
+  protected readonly gefilterteFahrzeuge = computed(() =>
+    this.fahrzeuge().filter((f) => passt(this.suche(), f.name, f.kuerzel)),
+  );
+  protected readonly aktiveArten = computed(() => this.arten().filter((a) => a.aktiv));
+  protected readonly deaktivierteArten = computed(() => this.arten().filter((a) => !a.aktiv));
   protected readonly einstellungen = computed(() => this.daten.value()?.einstellungen ?? null);
 
   constructor() {
