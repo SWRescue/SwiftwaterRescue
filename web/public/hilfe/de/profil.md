@@ -16,6 +16,10 @@ Die Liste zeigt alle Browser und Apps, in denen du angemeldet bist. «Abmelden»
 
 Die Oberfläche gibt es auf Deutsch, Englisch, Französisch und Italienisch. Inhalte der Organisation (Einsatztypen, Meldungen, Dokumente) bleiben in der Sprache, in der sie erfasst wurden.
 
+## Einheit der Geschwindigkeit {#einheit}
+
+Geschwindigkeiten (Fliessgeschwindigkeit, Zeiten bis zu den Posten, Helikopter) erscheinen in m/s, km/h oder beidem. Ohne eigene Wahl im Profil gilt die Vorgabe der Organisation. Bei «beide» wird die Fliessgeschwindigkeit in m/s eingegeben.
+
 ## Farbschema und Anzeige {#anzeige}
 
 Unter «Konto», Abschnitt «Profil»:

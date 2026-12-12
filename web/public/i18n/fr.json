@@ -1427,7 +1427,10 @@
     "ausschalten": "Désactiver",
     "stufe": "Niveau de l'alarme de test",
     "testalarm": "Alarme de test pour moi",
-    "test_gesendet": "Alarme de test envoyée."
+    "test_gesendet": "Alarme de test envoyée.",
+    "testalarm_in": "Alarme de test dans {{ s }} s – fermez ou verrouillez l’app pour vérifier l’alarme en arrière-plan.",
+    "test_geplant": "Alarme de test planifiée.",
+    "test_abgebrochen": "Alarme de test annulée."
   },
   "einsatzlog": {
     "start": "a lancé l'intervention : {{ meldung }}",
@@ -1591,8 +1594,8 @@
     "luftlinie": "À vol d’oiseau : {{ m }} m",
     "entlang_ab": "Le long du cours d’eau, en aval : {{ km }} km",
     "entlang_auf": "Le long du cours d’eau, en amont : {{ km }} km",
-    "zeit_aktuell": "à la vitesse de l’intervention ({{ kmh }} km/h) : {{ dauer }}",
-    "zeit_bei": "à {{ kmh }} km/h : {{ dauer }}",
+    "zeit_aktuell": "à la vitesse de l’intervention ({{ tempo }}) : {{ dauer }}",
+    "zeit_bei": "à {{ tempo }} : {{ dauer }}",
     "kein_weg": "Les points ne sont pas reliés par le cours d’eau.",
     "nicht_am_gewaesser": "Un point n’est pas sur un cours d’eau.",
     "neu_messen": "Nouvelle mesure",
@@ -1708,7 +1711,8 @@
     "kraefte": "Intervenants",
     "nachrichten": "Messages",
     "knoepfe_auf": "Afficher les boutons de la carte",
-    "knoepfe_zu": "Masquer les boutons de la carte"
+    "knoepfe_zu": "Masquer les boutons de la carte",
+    "fliess_ms": "Vitesse d’écoulement en m/s"
   },
   "standorte": {
     "titel": "Emplacements fixes",
@@ -1927,7 +1931,7 @@
     "aus": "Masquer les hélicoptères",
     "am_boden": "au sol",
     "hoehe": "{{ m }} m",
-    "tempo": "{{ kmh }} km/h",
+    "tempo": "{{ tempo }}",
     "gesehen": "vu {{ zeit }}",
     "hauptschalter": "Affichage des hélicoptères activé",
     "filter": "Afficher",

@@ -15,6 +15,13 @@ public sealed class EinstellungenAbfrageHandler(IOrganisationSpeicher speicher) 
         EinstellungenText.AlsDto(await speicher.EinstellungenAsync(ct));
 }
 
+/// <summary>Vorgaben der Organisation für andere Module (KO-09).</summary>
+public sealed class Organisationsvorgaben(IOrganisationSpeicher speicher) : IOrganisationsvorgaben
+{
+    public async Task<string> GeschwindigkeitAsync(CancellationToken ct) =>
+        EinstellungenText.Text((await speicher.EinstellungenAsync(ct)).Geschwindigkeit);
+}
+
 /// <summary>Einstellungen speichern (ML-03, KO-09, VW-07).</summary>
 public sealed record EinstellungenSpeichernBefehl(Guid Akteur, EinstellungenDto Daten);
 

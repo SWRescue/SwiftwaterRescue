@@ -1427,7 +1427,10 @@
     "ausschalten": "Turn off",
     "stufe": "Test alert level",
     "testalarm": "Test alert to me",
-    "test_gesendet": "Test alert sent."
+    "test_gesendet": "Test alert sent.",
+    "testalarm_in": "Test alert in {{ s }} s – close or lock the app now to check the alert in the background.",
+    "test_geplant": "Test alert scheduled.",
+    "test_abgebrochen": "Test alert cancelled."
   },
   "einsatzlog": {
     "start": "started the incident: {{ meldung }}",
@@ -1591,8 +1594,8 @@
     "luftlinie": "Straight line: {{ m }} m",
     "entlang_ab": "Along the water, downstream: {{ km }} km",
     "entlang_auf": "Along the water, upstream: {{ km }} km",
-    "zeit_aktuell": "at the mission flow speed ({{ kmh }} km/h): {{ dauer }}",
-    "zeit_bei": "at {{ kmh }} km/h: {{ dauer }}",
+    "zeit_aktuell": "at the mission flow speed ({{ tempo }}): {{ dauer }}",
+    "zeit_bei": "at {{ tempo }}: {{ dauer }}",
     "kein_weg": "The points are not connected along the water.",
     "nicht_am_gewaesser": "A point is not on a watercourse.",
     "neu_messen": "Measure again",
@@ -1708,7 +1711,8 @@
     "kraefte": "Responders",
     "nachrichten": "Messages",
     "knoepfe_auf": "Show map buttons",
-    "knoepfe_zu": "Hide map buttons"
+    "knoepfe_zu": "Hide map buttons",
+    "fliess_ms": "Flow speed in m/s"
   },
   "standorte": {
     "titel": "Fixed locations",
@@ -1927,7 +1931,7 @@
     "aus": "Hide helicopters",
     "am_boden": "on the ground",
     "hoehe": "{{ m }} m",
-    "tempo": "{{ kmh }} km/h",
+    "tempo": "{{ tempo }}",
     "gesehen": "seen {{ zeit }}",
     "hauptschalter": "Helicopter display enabled",
     "filter": "Show",

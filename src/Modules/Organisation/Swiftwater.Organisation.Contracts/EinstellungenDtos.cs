@@ -70,3 +70,10 @@ public sealed record RechtlichesDto(
 /// <param name="Geaendert">Letzte Änderung der Angaben.</param>
 /// <param name="Fristen">Fristen der automatischen Anonymisierung je aktivem Einsatztyp (RC-04).</param>
 public sealed record RechtlicheSeiteDto(RechtlichesDto Angaben, IReadOnlyList<Datenquelle> Quellen, DateTimeOffset? Geaendert, IReadOnlyList<Aufbewahrungsfrist> Fristen);
+
+/// <summary>Vorgaben der Organisation für andere Module, z. B. die Einheit der Geschwindigkeiten der öffentlichen Ansicht (KO-09).</summary>
+public interface IOrganisationsvorgaben
+{
+    /// <summary>Einheit der Geschwindigkeiten: ms, kmh oder beide.</summary>
+    Task<string> GeschwindigkeitAsync(CancellationToken ct);
+}

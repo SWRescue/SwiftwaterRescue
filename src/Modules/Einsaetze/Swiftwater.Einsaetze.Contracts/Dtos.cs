@@ -440,7 +440,8 @@ public sealed record EinsatzlogDto(long Id, DateTimeOffset Zeit, Guid? KontoId, 
 
 /// <summary>Persönlicher Testalarm (EI-42).</summary>
 /// <param name="Stufe">Kritisch, Hoch, Normal oder Leise.</param>
-public sealed record TestalarmAnfrage(string Stufe);
+/// <param name="VerzoegerungSekunden">Wartezeit bis zum Alarm (0–60 s, leer = sofort); vorher abbrechbar.</param>
+public sealed record TestalarmAnfrage(string Stufe, int? VerzoegerungSekunden = null);
 
 /// <summary>Gerät für Push-Nachrichten anmelden.</summary>
 /// <param name="Token">Token von Firebase Cloud Messaging.</param>

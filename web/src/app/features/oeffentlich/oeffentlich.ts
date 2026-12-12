@@ -1,3 +1,4 @@
+import { alsEinheit, geschwindigkeitText } from '../../core/einheiten/einheiten';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -101,10 +102,8 @@ export function oeffentlicheSperren(s: readonly OeffentlicheSperreDto[]): Sperre
         <header class="kopf">
           <span class="typ" [style.background]="typfarbe()" translate="no">{{ a?.typname }}</span>
           <b translate="no">{{ a?.meldung }}</b>
-          @if (fliessKmh(); as f) {
-            <small data-test="oeffentlich-fliess">
-              {{ t('lage.fliess') }}: {{ f | number: '1.0-1' }} km/h
-            </small>
+          @if (fliessText(); as f) {
+            <small data-test="oeffentlich-fliess"> {{ t('lage.fliess') }}: {{ f }} </small>
           }
         </header>
         <div class="knoepfe">
@@ -336,10 +335,11 @@ export class Oeffentlich {
     loader: ({ params }) => this.api.invoke(oeffentlichesLagebildAbfragen, params),
   });
 
-  /** Fliessgeschwindigkeit (gespeichert in m/s) in km/h. */
-  protected readonly fliessKmh = computed(() => {
+  /** Fliessgeschwindigkeit (gespeichert in m/s) in der Einheit der Organisation (KO-09). */
+  protected readonly fliessText = computed(() => {
     const f = this.bild.value()?.lagebild.fliessgeschwindigkeit;
-    return f == null ? null : Number(f) * 3.6;
+    const e = alsEinheit(this.ansicht.value()?.geschwindigkeit) ?? 'kmh';
+    return f == null ? null : geschwindigkeitText(f, e, this.transloco.getActiveLang());
   });
   protected readonly typfarbe = computed(() => farbeOk(this.ansicht.value()?.typfarbe, '#2a7de1'));
 

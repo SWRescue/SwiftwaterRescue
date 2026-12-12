@@ -1427,7 +1427,10 @@
     "ausschalten": "Ausschalten",
     "stufe": "Stufe des Testalarms",
     "testalarm": "Testalarm an mich",
-    "test_gesendet": "Testalarm gesendet."
+    "test_gesendet": "Testalarm gesendet.",
+    "testalarm_in": "Testalarm in {{ s }} s – App jetzt schliessen oder sperren, um den Alarm im Hintergrund zu prüfen.",
+    "test_geplant": "Testalarm geplant.",
+    "test_abgebrochen": "Testalarm abgebrochen."
   },
   "einsatzlog": {
     "start": "hat den Einsatz gestartet: {{ meldung }}",
@@ -1591,8 +1594,8 @@
     "luftlinie": "Luftlinie: {{ m }} m",
     "entlang_ab": "Entlang des Gewässers flussabwärts: {{ km }} km",
     "entlang_auf": "Entlang des Gewässers flussaufwärts: {{ km }} km",
-    "zeit_aktuell": "bei der Fliessgeschwindigkeit des Einsatzes ({{ kmh }} km/h): {{ dauer }}",
-    "zeit_bei": "bei {{ kmh }} km/h: {{ dauer }}",
+    "zeit_aktuell": "bei der Fliessgeschwindigkeit des Einsatzes ({{ tempo }}): {{ dauer }}",
+    "zeit_bei": "bei {{ tempo }}: {{ dauer }}",
     "kein_weg": "Die Punkte sind nicht über das Gewässer verbunden.",
     "nicht_am_gewaesser": "Ein Punkt liegt nicht an einem Gewässer.",
     "neu_messen": "Neu messen",
@@ -1708,7 +1711,8 @@
     "kraefte": "Einsatzkräfte",
     "nachrichten": "Nachrichten",
     "knoepfe_auf": "Kartenknöpfe einblenden",
-    "knoepfe_zu": "Kartenknöpfe ausblenden"
+    "knoepfe_zu": "Kartenknöpfe ausblenden",
+    "fliess_ms": "Fliessgeschwindigkeit in m/s"
   },
   "standorte": {
     "titel": "Feste Standorte",
@@ -1927,7 +1931,7 @@
     "aus": "Helikopter ausblenden",
     "am_boden": "am Boden",
     "hoehe": "{{ m }} m",
-    "tempo": "{{ kmh }} km/h",
+    "tempo": "{{ tempo }}",
     "gesehen": "gesehen {{ zeit }}",
     "hauptschalter": "Helikopter-Anzeige eingeschaltet",
     "filter": "Anzeigen",

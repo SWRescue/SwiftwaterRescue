@@ -26,6 +26,7 @@ public sealed record OeffentlichDto(bool Ein, bool Anonym, bool Log, string? Tok
 /// <param name="Anonym">Namen ausgeblendet.</param>
 /// <param name="Lage">Lage ohne Benutzer-IDs, Nachrichten und Aufgebot; nur während der Einsatz läuft.</param>
 /// <param name="Log">Einsatzlog, neueste zuerst, höchstens 300 Einträge; nur wenn eingeschaltet.</param>
+/// <param name="Geschwindigkeit">Einheit der Geschwindigkeiten nach Vorgabe der Organisation: ms, kmh oder beide (KO-09).</param>
 public sealed record OeffentlicheAnsichtDto(
     string Zustand,
     string? Titel,
@@ -36,7 +37,8 @@ public sealed record OeffentlicheAnsichtDto(
     DateTimeOffset? Beendet,
     bool Anonym,
     EinsatzLageDto? Lage,
-    IReadOnlyList<EinsatzlogDto>? Log);
+    IReadOnlyList<EinsatzlogDto>? Log,
+    string Geschwindigkeit);
 
 /// <summary>
 /// Link der öffentlichen Ansicht für vorbereitete Planungen (OE-05): Das Modul Planungen prüft die Rechte; beim Start
