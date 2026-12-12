@@ -1,0 +1,19 @@
+{
+  "name": "Swiftwater Rescue",
+  "short_name": "Swiftwater",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f2430",
+  "theme_color": "#0f2430",
+  "icons": [
+    { "src": "img/prod/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/prod/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "img/prod/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

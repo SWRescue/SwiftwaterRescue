@@ -11,7 +11,8 @@ public sealed class ZwischenspeicherTests
     [InlineData("config.json", false)]
     [InlineData("de.json", false)]
     [InlineData("einsatz.md", false)]
-    [InlineData("firebase-messaging-sw.js", false)]
+    [InlineData("sw.js", false)]
+    [InlineData("manifest.webmanifest", false)]
     public void Nur_Dateien_mit_Hash_bleiben_lange(string datei, bool lange)
     {
         var wert = Zwischenspeicher.Fuer(datei);

@@ -19,6 +19,13 @@
   },
   "routes": [
     {
+      "route": "/sw.js",
+      "headers": {
+        "Cache-Control": "no-cache",
+        "Service-Worker-Allowed": "/"
+      }
+    },
+    {
       "route": "/config.json",
       "headers": {
         "Cache-Control": "no-cache"

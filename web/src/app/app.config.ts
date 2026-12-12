@@ -2,6 +2,7 @@ import { provideHttpClient, withFetch, withInterceptors } from '@angular/common/
 import {
   ApplicationConfig,
   inject,
+  isDevMode,
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
@@ -13,18 +14,28 @@ import { tokenInterceptor } from './core/anmeldung/token.interceptor';
 import { provideApiConfiguration } from './core/api/generiert/api-configuration';
 import { provideI18n } from './core/i18n/i18n.providers';
 import { LaufzeitKonfiguration } from './core/konfiguration/laufzeit-konfiguration';
+import { Pwa, offlineInterceptor } from './core/pwa/pwa';
 
 export function createAppConfig(konfiguration: LaufzeitKonfiguration): ApplicationConfig {
   return {
     providers: [
       provideBrowserGlobalErrorListeners(),
       provideRouter(routes, withComponentInputBinding()),
-      provideHttpClient(withFetch(), withInterceptors([demoInterceptor, tokenInterceptor])),
+      provideHttpClient(
+        withFetch(),
+        withInterceptors([demoInterceptor, tokenInterceptor, offlineInterceptor]),
+      ),
       provideApiConfiguration(konfiguration.apiBasis),
       provideI18n(),
       // Gespeicherte Sitzung im Hintergrund aufnehmen; die Wächter warten darauf.
       provideAppInitializer(() => {
         void inject(SitzungService).starten();
+      }),
+      // Service Worker nur im fertigen Build (ng serve lädt sonst Dateien aus dem Zwischenspeicher).
+      provideAppInitializer(() => {
+        if (!isDevMode()) {
+          void inject(Pwa).starten();
+        }
       }),
     ],
   };

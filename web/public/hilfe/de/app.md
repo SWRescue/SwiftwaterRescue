@@ -20,6 +20,12 @@ Für die Lage im Einsatz braucht die App den Standort, auch im Hintergrund, sola
 
 Legt die Organisation eine Mindestversion fest, zeigt eine ältere App nur noch den Hinweis, sie zu aktualisieren.
 
+## Web-App installieren {#web-app}
+
+Ohne App-Store lässt sich die Web-App auf den Home-Bildschirm legen: im Browser unter «Benachrichtigungen» auf «App installieren» tippen (Chrome, Edge) bzw. auf dem iPhone «Teilen» → «Zum Home-Bildschirm». Das Symbol zeigt das System: ohne Rand das Produktivsystem, orange umrandet das Testsystem, grün umrandet die Entwicklung.
+
+Ohne Verbindung startet die installierte App trotzdem und zeigt den letzten Stand; ein Balken oben nennt die Zeit der letzten Verbindung. Kehrt die Verbindung zurück, lädt die App neu. Neue Versionen gelten sofort. Beim Abmelden wird der zwischengespeicherte Stand gelöscht.
+
 ## Unterschiede zum Browser {#unterschiede}
 
 Einzelne Funktionen gibt es (noch) nur im Browser, etwa Vektorkarten, der Gross-Modus des Logs und der AI-Assistent.

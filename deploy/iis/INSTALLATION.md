@@ -42,4 +42,4 @@ Es enthält die API und die Weboberfläche (`wwwroot`) in einer Site.
 - `https://<adresse>/` zeigt die Startseite mit Version und Umgebung.
 
 ## Aktualisieren
-Während des Kopierens eine Datei `app_offline.htm` in den Ordner legen, dann das neue Paket darüber kopieren und `app_offline.htm` wieder löschen. `appsettings.Production.json` ist nicht im Paket und bleibt erhalten. `wwwroot/config.json` enthält die Adresse der API; unter IIS bleibt sie leer (gleiche Adresse).
+Während des Kopierens eine Datei `app_offline.htm` in den Ordner legen, dann das neue Paket darüber kopieren und `app_offline.htm` wieder löschen. `appsettings.Production.json` ist nicht im Paket und bleibt erhalten. `wwwroot/config.json` enthält die Adresse der API (unter IIS leer, gleiche Adresse) und das System für die App-Symbole (`-System prod|test|dev` beim Paketieren, RB-11).

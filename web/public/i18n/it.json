@@ -3358,5 +3358,10 @@
       "versucht": "Ultimo tentativo",
       "beispiel": "Esempio"
     }
+  },
+  "pwa": {
+    "offline": "Nessuna connessione – viene mostrato l’ultimo stato.",
+    "offline_stand": "Nessuna connessione – stato del {{zeit}}.",
+    "installieren": "Installa l’app"
   }
 }
