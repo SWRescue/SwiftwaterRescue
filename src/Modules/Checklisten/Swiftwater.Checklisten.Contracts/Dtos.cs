@@ -12,12 +12,15 @@ public sealed record ChecklistenpunktDto(string? Id, string Text, string Art);
 /// <param name="Beschreibung">Beschreibung oder leer.</param>
 /// <param name="Punkte">Punkte in Reihenfolge.</param>
 /// <param name="Einsatztypen">Einsatztypen; leer = alle.</param>
-/// <param name="Ziel">alle oder rollen.</param>
+/// <param name="Ziel">alle, rollen oder fahrzeuge.</param>
 /// <param name="Rollen">Spezialrollen bei «rollen».</param>
-/// <param name="Zeitpunkt">annehmen, abfahrt oder ende.</param>
+/// <param name="Zeitpunkt">annehmen, abfahrt, ende oder periodisch.</param>
 /// <param name="Reihenfolge">Position in der Liste.</param>
 /// <param name="Aktiv">Aktiv.</param>
 /// <param name="Ausgefuellt">Anzahl ausgefüllter Listen (dann wird beim Löschen nur deaktiviert).</param>
+/// <param name="Fahrzeugarten">Fahrzeugarten bei «fahrzeuge».</param>
+/// <param name="IntervallTage">Bei «periodisch»: alle n Tage.</param>
+/// <param name="Gruppen">Bei «periodisch»: zuständige Einsatzgruppen; leer = alle mit dem Recht.</param>
 public sealed record ChecklisteDto(
     Guid Id,
     string Name,
@@ -29,17 +32,23 @@ public sealed record ChecklisteDto(
     string Zeitpunkt,
     int Reihenfolge,
     bool Aktiv,
-    int Ausgefuellt);
+    int Ausgefuellt,
+    IReadOnlyList<Guid> Fahrzeugarten,
+    int? IntervallTage,
+    IReadOnlyList<Guid> Gruppen);
 
 /// <summary>Vorlage anlegen oder ändern.</summary>
 /// <param name="Name">Name (1 bis 80 Zeichen).</param>
 /// <param name="Beschreibung">Beschreibung (höchstens 500 Zeichen).</param>
 /// <param name="Punkte">1 bis 100 Punkte.</param>
 /// <param name="Einsatztypen">Einsatztypen; leer = alle.</param>
-/// <param name="Ziel">alle oder rollen.</param>
+/// <param name="Ziel">alle, rollen oder fahrzeuge.</param>
 /// <param name="Rollen">Spezialrollen bei «rollen».</param>
-/// <param name="Zeitpunkt">annehmen, abfahrt oder ende.</param>
+/// <param name="Zeitpunkt">annehmen, abfahrt, ende oder periodisch (nur bei «fahrzeuge»).</param>
 /// <param name="Aktiv">Aktiv; leer = ja.</param>
+/// <param name="Fahrzeugarten">Fahrzeugarten bei «fahrzeuge».</param>
+/// <param name="IntervallTage">Bei «periodisch»: alle 1 bis 365 Tage.</param>
+/// <param name="Gruppen">Bei «periodisch»: zuständige Einsatzgruppen; leer = alle mit dem Recht.</param>
 public sealed record ChecklisteAnfrage(
     string Name,
     string? Beschreibung,
@@ -48,7 +57,10 @@ public sealed record ChecklisteAnfrage(
     string Ziel,
     IReadOnlyList<Guid>? Rollen,
     string Zeitpunkt,
-    bool? Aktiv);
+    bool? Aktiv,
+    IReadOnlyList<Guid>? Fahrzeugarten = null,
+    int? IntervallTage = null,
+    IReadOnlyList<Guid>? Gruppen = null);
 
 /// <summary>Neue Reihenfolge der Vorlagen.</summary>
 /// <param name="Ids">Alle Vorlagen in der gewünschten Reihenfolge.</param>
@@ -82,6 +94,8 @@ public sealed record LaufpunktDto(string Id, string Text, string Art, string? We
 /// <param name="Begonnen">Mindestens ein Wert oder Mangel ist gespeichert.</param>
 /// <param name="Erledigt">Abgeschlossen am oder leer.</param>
 /// <param name="ErledigtVon">Wer abgeschlossen hat.</param>
+/// <param name="FahrzeugId">Fahrzeug bei Fahrzeuglisten (CL-02), sonst leer.</param>
+/// <param name="Fahrzeug">Name des Fahrzeugs oder leer.</param>
 public sealed record ChecklistenlaufDto(
     Guid ChecklisteId,
     string Name,
@@ -90,11 +104,14 @@ public sealed record ChecklistenlaufDto(
     IReadOnlyList<LaufpunktDto> Punkte,
     bool Begonnen,
     DateTimeOffset? Erledigt,
-    string? ErledigtVon);
+    string? ErledigtVon,
+    Guid? FahrzeugId = null,
+    string? Fahrzeug = null);
 
-/// <summary>Checklisten der Person in einem Einsatz.</summary>
-/// <param name="Listen">Listen in der Reihenfolge der Verwaltung.</param>
-public sealed record EinsatzChecklistenDto(IReadOnlyList<ChecklistenlaufDto> Listen);
+/// <summary>Checklisten der Person und des eigenen Fahrzeugs in einem Einsatz (CL-04).</summary>
+/// <param name="Listen">Eigene Listen und Listen des eigenen Fahrzeugs in der Reihenfolge der Verwaltung.</param>
+/// <param name="Weitere">Listen weiterer Fahrzeuge passender Art (auf Wunsch angezeigt).</param>
+public sealed record EinsatzChecklistenDto(IReadOnlyList<ChecklistenlaufDto> Listen, IReadOnlyList<ChecklistenlaufDto> Weitere);
 
 /// <summary>Wert eines Punkts setzen; leer = zurücksetzen.</summary>
 /// <param name="Wert">«1» bzw. leer bei Häkchen, Zahl oder Text.</param>
@@ -118,6 +135,13 @@ public sealed record ChecklisteErledigtAnfrage(bool Erledigt);
 /// <param name="Liste">Die Liste.</param>
 public sealed record OffeneChecklisteDto(Guid EinsatzId, string Typname, string Meldung, DateTimeOffset Beendet, ChecklistenlaufDto Liste);
 
+/// <summary>Fällige periodische Kontrolle eines Fahrzeugs (CL-07).</summary>
+/// <param name="Faellig">Fällig seit; leer = noch nie erledigt.</param>
+/// <param name="LetzteErledigt">Letzte erledigte Kontrolle oder leer.</param>
+/// <param name="Liste">Die Liste mit <see cref="ChecklistenlaufDto.FahrzeugId"/>.</param>
+public sealed record FahrzeugkontrolleDto(DateTimeOffset? Faellig, DateTimeOffset? LetzteErledigt, ChecklistenlaufDto Liste);
+
 /// <summary>Offene Listen der Person ausserhalb von Einsätzen.</summary>
 /// <param name="Listen">Listen nach dem Einsatzende, neueste zuerst.</param>
-public sealed record MeineChecklistenDto(IReadOnlyList<OffeneChecklisteDto> Listen);
+/// <param name="Kontrollen">Fällige periodische Fahrzeugkontrollen, für die die Person zuständig ist (CL-07).</param>
+public sealed record MeineChecklistenDto(IReadOnlyList<OffeneChecklisteDto> Listen, IReadOnlyList<FahrzeugkontrolleDto> Kontrollen);

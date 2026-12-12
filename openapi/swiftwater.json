@@ -20693,6 +20693,90 @@
         }
       }
     },
+    "/api/t/{mandant}/verwaltung/fahrzeugarten/auswahl": {
+      "get": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeugarten zur Auswahl in den Fahrzeuglisten der Checklisten (CL-03).",
+        "operationId": "FahrzeugartenAuswahl",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/FahrzeugartwahlDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/verwaltung/maengel": {
       "get": {
         "tags": [
@@ -29090,7 +29174,7 @@
         "tags": [
           "Checklisten"
         ],
-        "summary": "Wert eines Punkts sofort speichern (CL-04).",
+        "summary": "Wert eines Punkts sofort speichern (CL-04); mit «fahrzeug» in der Liste des Fahrzeugs (CL-02).",
         "operationId": "ChecklistenpunktSetzen",
         "parameters": [
           {
@@ -29125,6 +29209,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "fahrzeug",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
             }
           }
         ],
@@ -29207,7 +29299,7 @@
         "tags": [
           "Checklisten"
         ],
-        "summary": "Mangel zu einem Punkt melden (CL-05).",
+        "summary": "Mangel zu einem Punkt melden (CL-05); bei Fahrzeuglisten auch in die Mängelliste des Fahrzeugs (CL-08).",
         "operationId": "MangelMelden",
         "parameters": [
           {
@@ -29231,6 +29323,14 @@
             "name": "checklisteId",
             "in": "path",
             "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fahrzeug",
+            "in": "query",
             "schema": {
               "type": "string",
               "format": "uuid"
@@ -29443,6 +29543,14 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          {
+            "name": "fahrzeug",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ],
         "requestBody": {
@@ -29524,7 +29632,7 @@
         "tags": [
           "Checklisten"
         ],
-        "summary": "Offene Listen «nach Einsatzende» bis 30 Tage nach dem Ende (CL-06).",
+        "summary": "Offene Listen «nach Einsatzende» bis 30 Tage nach dem Ende (CL-06) und fällige Fahrzeugkontrollen (CL-07).",
         "operationId": "MeineChecklistenAbfragen",
         "parameters": [
           {
@@ -29583,6 +29691,431 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/MeineChecklistenDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/fahrzeugkontrollen/{fahrzeugId}/{checklisteId}/punkte/{punktId}": {
+      "put": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Wert einer periodischen Kontrolle speichern; nach dem Erledigen beginnt eine neue (CL-07).",
+        "operationId": "FahrzeugkontrollePunktSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fahrzeugId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "checklisteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "punktId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PunktwertAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/fahrzeugkontrollen/{fahrzeugId}/{checklisteId}/maengel": {
+      "post": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Mangel aus einer periodischen Kontrolle melden, auch in die Mängelliste des Fahrzeugs (CL-07, CL-08).",
+        "operationId": "FahrzeugkontrolleMangelMelden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fahrzeugId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "checklisteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MangelAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/fahrzeugkontrollen/maengel/{id}": {
+      "delete": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Eigenen Mangel einer offenen Kontrolle zurückziehen (CL-07).",
+        "operationId": "FahrzeugkontrolleMangelZurueckziehen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/fahrzeugkontrollen/{fahrzeugId}/{checklisteId}/erledigt": {
+      "put": {
+        "tags": [
+          "Checklisten"
+        ],
+        "summary": "Periodische Kontrolle erledigen bzw. wieder öffnen (CL-07).",
+        "operationId": "FahrzeugkontrolleErledigen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fahrzeugId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "checklisteId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChecklisteErledigtAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChecklistenlaufDto"
                 }
               }
             }
@@ -37081,7 +37614,7 @@
           },
           "ziel": {
             "type": "string",
-            "description": "alle oder rollen."
+            "description": "alle, rollen oder fahrzeuge."
           },
           "rollen": {
             "type": [
@@ -37096,7 +37629,7 @@
           },
           "zeitpunkt": {
             "type": "string",
-            "description": "annehmen, abfahrt oder ende."
+            "description": "annehmen, abfahrt, ende oder periodisch (nur bei «fahrzeuge»)."
           },
           "aktiv": {
             "type": [
@@ -37104,6 +37637,38 @@
               "boolean"
             ],
             "description": "Aktiv; leer = ja."
+          },
+          "fahrzeugarten": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Fahrzeugarten bei «fahrzeuge»."
+          },
+          "intervallTage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Bei «periodisch»: alle 1 bis 365 Tage.",
+            "format": "int32"
+          },
+          "gruppen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Bei «periodisch»: zuständige Einsatzgruppen; leer = alle mit dem Recht."
           }
         },
         "description": "Vorlage anlegen oder ändern."
@@ -37120,7 +37685,10 @@
           "zeitpunkt",
           "reihenfolge",
           "aktiv",
-          "ausgefuellt"
+          "ausgefuellt",
+          "fahrzeugarten",
+          "intervallTage",
+          "gruppen"
         ],
         "type": "object",
         "properties": {
@@ -37157,7 +37725,7 @@
           },
           "ziel": {
             "type": "string",
-            "description": "alle oder rollen."
+            "description": "alle, rollen oder fahrzeuge."
           },
           "rollen": {
             "type": "array",
@@ -37169,7 +37737,7 @@
           },
           "zeitpunkt": {
             "type": "string",
-            "description": "annehmen, abfahrt oder ende."
+            "description": "annehmen, abfahrt, ende oder periodisch."
           },
           "reihenfolge": {
             "pattern": "^-?(?:0|[1-9]\\d*)$",
@@ -37192,6 +37760,32 @@
             ],
             "description": "Anzahl ausgefüllter Listen (dann wird beim Löschen nur deaktiviert).",
             "format": "int32"
+          },
+          "fahrzeugarten": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Fahrzeugarten bei «fahrzeuge»."
+          },
+          "intervallTage": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Bei «periodisch»: alle n Tage.",
+            "format": "int32"
+          },
+          "gruppen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Bei «periodisch»: zuständige Einsatzgruppen; leer = alle mit dem Recht."
           }
         },
         "description": "Vorlage einer Checkliste in der Verwaltung (CL-01 bis CL-03)."
@@ -37267,6 +37861,21 @@
               "string"
             ],
             "description": "Wer abgeschlossen hat."
+          },
+          "fahrzeugId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fahrzeug bei Fahrzeuglisten (CL-02), sonst leer.",
+            "format": "uuid"
+          },
+          "fahrzeug": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Name des Fahrzeugs oder leer."
           }
         },
         "description": "Eine Checkliste der Person in einem Einsatz (CL-04)."
@@ -37750,7 +38359,8 @@
       },
       "EinsatzChecklistenDto": {
         "required": [
-          "listen"
+          "listen",
+          "weitere"
         ],
         "type": "object",
         "properties": {
@@ -37759,10 +38369,17 @@
             "items": {
               "$ref": "#/components/schemas/ChecklistenlaufDto"
             },
-            "description": "Listen in der Reihenfolge der Verwaltung."
+            "description": "Eigene Listen und Listen des eigenen Fahrzeugs in der Reihenfolge der Verwaltung."
+          },
+          "weitere": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChecklistenlaufDto"
+            },
+            "description": "Listen weiterer Fahrzeuge passender Art (auf Wunsch angezeigt)."
           }
         },
-        "description": "Checklisten der Person in einem Einsatz."
+        "description": "Checklisten der Person und des eigenen Fahrzeugs in einem Einsatz (CL-04)."
       },
       "EinsatzDto": {
         "required": [
@@ -40505,6 +41122,27 @@
         },
         "description": "Fahrzeugart (FZ-02)."
       },
+      "FahrzeugartwahlDto": {
+        "required": [
+          "id",
+          "name",
+          "aktiv"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "aktiv": {
+            "type": "boolean"
+          }
+        },
+        "description": "Fahrzeugart zur Auswahl, z. B. für Fahrzeuglisten der Checklisten (CL-03)."
+      },
       "FahrzeugBeaconAnfrage": {
         "required": [
           "uuid",
@@ -40894,6 +41532,37 @@
           }
         },
         "description": "Einstellungen der Fahrzeuge (FZ-04 bis FZ-09)."
+      },
+      "FahrzeugkontrolleDto": {
+        "required": [
+          "faellig",
+          "letzteErledigt",
+          "liste"
+        ],
+        "type": "object",
+        "properties": {
+          "faellig": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fällig seit; leer = noch nie erledigt.",
+            "format": "date-time"
+          },
+          "letzteErledigt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte erledigte Kontrolle oder leer.",
+            "format": "date-time"
+          },
+          "liste": {
+            "description": "Die Liste mit Guid? ChecklistenlaufDto.FahrzeugId.",
+            "$ref": "#/components/schemas/ChecklistenlaufDto"
+          }
+        },
+        "description": "Fällige periodische Kontrolle eines Fahrzeugs (CL-07)."
       },
       "FahrzeugLageDto": {
         "required": [
@@ -43860,7 +44529,7 @@
         "properties": {
           "art": {
             "type": "string",
-            "description": "«abwesenheit», «regel» oder «ausbildung»."
+            "description": "«abwesenheit», «regel», «ausbildung», «einsatz», «uebung» oder «fahrzeugkontrolle»."
           },
           "kontoId": {
             "type": "string",
@@ -43896,7 +44565,15 @@
               "null",
               "string"
             ],
-            "description": "Bei Ausbildungen: Stand am Ablauftag."
+            "description": "Bei Ausbildungen: Stand am Ablauftag; bei Übungen: «angemeldet», «abgemeldet» oder leer; bei Fahrzeugkontrollen: «ueberfaellig» oder leer."
+          },
+          "bezug": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatz, Planung oder Fahrzeug, auf das sich der Eintrag bezieht.",
+            "format": "uuid"
           }
         },
         "description": "Eintrag im Kalender (EI-40)."
@@ -46311,7 +46988,8 @@
       },
       "MeineChecklistenDto": {
         "required": [
-          "listen"
+          "listen",
+          "kontrollen"
         ],
         "type": "object",
         "properties": {
@@ -46321,6 +46999,13 @@
               "$ref": "#/components/schemas/OffeneChecklisteDto"
             },
             "description": "Listen nach dem Einsatzende, neueste zuerst."
+          },
+          "kontrollen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FahrzeugkontrolleDto"
+            },
+            "description": "Fällige periodische Fahrzeugkontrollen, für die die Person zuständig ist (CL-07)."
           }
         },
         "description": "Offene Listen der Person ausserhalb von Einsätzen."

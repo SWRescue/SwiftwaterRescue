@@ -124,6 +124,10 @@ internal static class MittelEndpunkte
             .ProducesProblem(StatusCodes.Status403Forbidden)
             .RequireAuthorization(Policies.Recht(Rechte.ChecklistenVerwalten));
 
+        Doku<IReadOnlyList<FahrzeugartwahlDto>>(m.MapGet("/fahrzeugarten/auswahl", async (IHandler<FahrzeugartenAuswahlAbfrage, IReadOnlyList<FahrzeugartwahlDto>> h, CancellationToken ct) =>
+                (await h.Handle(new FahrzeugartenAuswahlAbfrage(), ct)).AlsAntwort()),
+            "FahrzeugartenAuswahl", "Fahrzeugarten zur Auswahl in den Fahrzeuglisten der Checklisten (CL-03).");
+
         Doku<MaengellisteDto>(m.MapGet("/maengel", async (IHandler<MaengellisteAbfrage, MaengellisteDto> h, CancellationToken ct) =>
                 (await h.Handle(new MaengellisteAbfrage(), ct)).AlsAntwort()),
             "MaengelAbfragen", "Mängelliste: offene und in den letzten 90 Tagen behobene Mängel (CL-08).");

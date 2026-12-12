@@ -51,7 +51,11 @@ internal sealed class ChecklisteKonfiguration : IEntityTypeConfiguration<Checkli
         b.Ignore(x => x.Punkte);
         b.Ignore(x => x.Einsatztypen);
         b.Ignore(x => x.Rollen);
+        b.Ignore(x => x.Fahrzeugarten);
+        b.Ignore(x => x.Gruppen);
         JsonListe.Spalte<Checkliste, Punkt>(b, "_punkte", "Punkte");
+        JsonListe.Spalte<Checkliste, Guid>(b, "_fahrzeugarten", "Fahrzeugarten");
+        JsonListe.Spalte<Checkliste, Guid>(b, "_gruppen", "Gruppen");
         JsonListe.Spalte<Checkliste, Guid>(b, "_einsatztypen", "Einsatztypen");
         JsonListe.Spalte<Checkliste, Guid>(b, "_rollen", "Rollen");
     }
@@ -65,7 +69,11 @@ internal sealed class ChecklistenlaufKonfiguration : IEntityTypeConfiguration<Ch
         b.Property(x => x.Id).ValueGeneratedNever();
         b.Property(x => x.Name).HasMaxLength(Checkliste.NameMax);
         b.Property(x => x.Zeitpunkt).HasMaxLength(16);
-        b.HasIndex(x => new { x.TenantId, x.EinsatzId, x.KontoId, x.ChecklisteId }).IsUnique();
+        // Eine Liste je Person bzw. Fahrzeug und Einsatz; periodische Kontrollen (ohne Einsatz) wiederholen sich.
+        b.HasIndex(x => new { x.TenantId, x.EinsatzId, x.KontoId, x.ChecklisteId, x.FahrzeugId })
+            .IsUnique()
+            .HasFilter("[EinsatzId] <> '00000000-0000-0000-0000-000000000000'");
+        b.HasIndex(x => new { x.TenantId, x.FahrzeugId });
         b.HasIndex(x => new { x.TenantId, x.ChecklisteId });
         b.Ignore(x => x.Punkte);
         b.Ignore(x => x.Werte);

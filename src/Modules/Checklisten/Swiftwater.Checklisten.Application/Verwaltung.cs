@@ -42,7 +42,7 @@ public sealed class ChecklistenVerwaltung(IChecklistenSpeicher speicher) :
         }
 
         var d = anfrage.Daten;
-        var c = Checkliste.Neu(alle.Count == 0 ? 0 : alle.Max(x => x.Reihenfolge) + 1, d.Name, d.Beschreibung, Punkte(d), d.Einsatztypen ?? [], d.Ziel, d.Rollen ?? [], d.Zeitpunkt);
+        var c = Checkliste.Neu(alle.Count == 0 ? 0 : alle.Max(x => x.Reihenfolge) + 1, d.Name, d.Beschreibung, Punkte(d), d.Einsatztypen ?? [], d.Ziel, d.Rollen ?? [], d.Zeitpunkt, Vorgaben(d));
         if (!c.IstErfolg)
         {
             return c.Fehler;
@@ -66,7 +66,7 @@ public sealed class ChecklistenVerwaltung(IChecklistenSpeicher speicher) :
         }
 
         var d = anfrage.Daten;
-        var r = c.Aendern(d.Name, d.Beschreibung, Punkte(d), d.Einsatztypen ?? [], d.Ziel, d.Rollen ?? [], d.Zeitpunkt, d.Aktiv ?? true);
+        var r = c.Aendern(d.Name, d.Beschreibung, Punkte(d), d.Einsatztypen ?? [], d.Ziel, d.Rollen ?? [], d.Zeitpunkt, d.Aktiv ?? true, Vorgaben(d));
         if (!r.IstErfolg)
         {
             return r.Fehler!;
@@ -126,7 +126,12 @@ public sealed class ChecklistenVerwaltung(IChecklistenSpeicher speicher) :
             c.Zeitpunkt,
             c.Reihenfolge,
             c.Aktiv,
-            ausgefuellt);
+            ausgefuellt,
+            c.Fahrzeugarten,
+            c.IntervallTage,
+            c.Gruppen);
+
+    private static Fahrzeugvorgaben Vorgaben(ChecklisteAnfrage d) => new(d.Fahrzeugarten ?? [], d.IntervallTage, d.Gruppen ?? []);
 
     private static List<Punkt> Punkte(ChecklisteAnfrage d) =>
         [.. (d.Punkte ?? []).Select(p => new Punkt(p.Id ?? string.Empty, p.Text, p.Art))];

@@ -9,8 +9,8 @@ namespace Swiftwater.Organisation.Application.Verfuegbarkeit;
 
 /// <summary>
 /// Kalender (EI-40): eigene Abwesenheiten, regelmässige Einsatzzeiten je Tag und ablaufende eigene Ausbildungen;
-/// mit «Alle» und dem Recht «Abwesenheiten verwalten» die Abwesenheiten aller Personen. Einsätze und Übungen
-/// folgen mit den Etappen 4 und 9. Zeitraum höchstens 62 Tage.
+/// mit «Alle» und dem Recht «Abwesenheiten verwalten» die Abwesenheiten aller Personen; dazu die Einträge der anderen
+/// Module über <see cref="IKalenderQuelle"/> (Einsätze, Übungen, Fahrzeugkontrollen). Zeitraum höchstens 62 Tage.
 /// </summary>
 public sealed record KalenderAbfrage(Guid Akteur, DateOnly Von, DateOnly Bis, bool Alle);
 
@@ -20,6 +20,7 @@ public sealed class KalenderAbfrageHandler(
     IMitgliederVerzeichnis verzeichnis,
     IBerechtigungen berechtigungen,
     IMandantKontext mandant,
+    IEnumerable<IKalenderQuelle> quellen,
     TimeProvider zeit) : IHandler<KalenderAbfrage, IReadOnlyList<KalenderEintragDto>>
 {
     public const int MaxTage = 62;
@@ -75,6 +76,11 @@ public sealed class KalenderAbfrageHandler(
         {
             var name = faehigkeiten.First(f => f.Id == stand.FaehigkeitId).Name;
             eintraege.Add(new("ausbildung", anfrage.Akteur, Utc(stand.Ablauf!.Value), null, name, null, stand.Stand));
+        }
+
+        foreach (var q in quellen)
+        {
+            eintraege.AddRange(await q.EintraegeAsync(anfrage.Akteur, beginn, ende, ct));
         }
 
         return Result.Erfolg<IReadOnlyList<KalenderEintragDto>>([.. eintraege.OrderBy(e => e.Von)]);

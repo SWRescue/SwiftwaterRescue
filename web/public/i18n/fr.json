@@ -619,7 +619,10 @@
       "wert": "La valeur est trop longue (500 caractères au plus).",
       "zahl": "Saisis un nombre.",
       "zeitpunkt": "Moment non valable.",
-      "zu_viele": "200 check-lists au plus."
+      "zu_viele": "200 check-lists au plus.",
+      "fahrzeugarten": "Veuillez choisir au moins un type de véhicule.",
+      "intervall": "Contrôles réguliers uniquement pour les véhicules, avec un intervalle de 1 à 365 jours.",
+      "nicht_zustaendig": "Tu n’es pas responsable de ce contrôle de véhicule."
     },
     "planungen": {
       "nicht_gefunden": "Cette planification n’existe pas.",
@@ -1089,7 +1092,23 @@
     "alle_abwesenheiten": "Absences de toutes les personnes",
     "liste": "Liste",
     "leer": "Aucune entrée ce mois-ci.",
-    "ausbildung_ablauf": "Formation échue :"
+    "ausbildung_ablauf": "Formation échue :",
+    "art": {
+      "abwesenheit": "Absences",
+      "regel": "Heures d’intervention",
+      "ausbildung": "Formations",
+      "einsatz": "Intervention",
+      "uebungseinsatz": "Intervention d’exercice",
+      "uebung": "Exercice",
+      "fahrzeugkontrolle": "Contrôle du véhicule"
+    },
+    "stand": {
+      "uebung": "Exercice",
+      "angemeldet": "inscrit·e",
+      "abgemeldet": "désinscrit·e",
+      "leitung": "Direction de l’exercice",
+      "ueberfaellig": "en retard"
+    }
   },
   "profil": {
     "titel": "Profil",
@@ -2364,14 +2383,16 @@
     "zeitpunkt": {
       "annehmen": "À l’acceptation",
       "abfahrt": "Avant le départ",
-      "ende": "Après l’intervention"
+      "ende": "Après l’intervention",
+      "periodisch": "Régulièrement (contrôle du véhicule)"
     },
     "einsatztypen": "Types d’intervention",
     "einsatztypen_hinweis": "Sans sélection, la liste vaut pour tous les types d’intervention.",
     "gilt_fuer": "S’applique à",
     "ziel": {
       "alle": "Tous les participants",
-      "rollen": "Seulement certains rôles spéciaux"
+      "rollen": "Seulement certains rôles spéciaux",
+      "fahrzeuge": "Véhicules de certains types"
     },
     "keine_rollen": "Aucun rôle spécial correspondant.",
     "punkte": "Points",
@@ -2395,7 +2416,17 @@
     "wieder_oeffnen": "Rouvrir",
     "keine_offenen": "Il n’y a pas de check-list ici pour ton rôle.",
     "meine": "Mes check-lists",
-    "beendet_am": "terminée {{ zeit }}"
+    "beendet_am": "terminée {{ zeit }}",
+    "weitere_fahrzeuge": "Listes d’autres véhicules ({{anzahl}})",
+    "fahrzeugkontrollen": "Contrôles de véhicules",
+    "faellig_seit": "Dû depuis {{zeit}}",
+    "noch_nie": "Jamais effectué",
+    "alle_tage": "tous les {{anzahl}} jours",
+    "intervall": "Intervalle en jours",
+    "zustaendig": "Responsable",
+    "zustaendig_hinweis": "Sans sélection, toutes les personnes ayant le droit « Gérer les check-lists » sont responsables.",
+    "fahrzeugarten_hinweis": "La liste s’applique à tous les véhicules des types choisis.",
+    "keine_fahrzeugarten": "Aucun type de véhicule saisi."
   },
   "planungen": {
     "titel": "Exercices",

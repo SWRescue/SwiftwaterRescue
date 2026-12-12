@@ -75,11 +75,56 @@ describe('Checklisten verwalten', () => {
       rollen: ['x'],
       zeitpunkt: 'ende',
       aktiv: true,
+      fahrzeugarten: ['f'],
+      intervallTage: 7,
+      gruppen: ['g'],
     });
     expect(a.name).toBe('Material');
+    expect(a.fahrzeugarten).toEqual([]);
+    expect(a.intervallTage).toBeNull();
+    expect(a.gruppen).toEqual([]);
     expect(a.beschreibung).toBeNull();
     expect(a.punkte).toEqual([{ id: null, text: 'Helm', art: 'haken' }]);
     expect(a.rollen).toEqual([]);
+  });
+});
+
+describe('Fahrzeuglisten', () => {
+  const basis = {
+    id: null,
+    name: 'Boot',
+    beschreibung: '',
+    punkte: [{ id: null, text: 'Motor', art: 'haken' }],
+    einsatztypen: [],
+    ziel: 'fahrzeuge',
+    rollen: ['x'],
+    zeitpunkt: 'periodisch',
+    aktiv: true,
+    fahrzeugarten: ['f'],
+    intervallTage: 30,
+    gruppen: ['g'],
+  };
+
+  it('übernimmt Fahrzeugarten, Intervall und Gruppen der periodischen Kontrolle', () => {
+    const a = anfrage(basis);
+    expect(a.rollen).toEqual([]);
+    expect(a.fahrzeugarten).toEqual(['f']);
+    expect(a.intervallTage).toBe(30);
+    expect(a.gruppen).toEqual(['g']);
+    expect(a.zeitpunkt).toBe('periodisch');
+  });
+
+  it('lässt Intervall und Gruppen ohne periodischen Zeitpunkt weg', () => {
+    const a = anfrage({ ...basis, zeitpunkt: 'abfahrt' });
+    expect(a.intervallTage).toBeNull();
+    expect(a.gruppen).toEqual([]);
+    expect(a.fahrzeugarten).toEqual(['f']);
+  });
+
+  it('fällt ohne Ziel «Fahrzeuge» auf einen Einsatz-Zeitpunkt zurück', () => {
+    const a = anfrage({ ...basis, ziel: 'alle' });
+    expect(a.zeitpunkt).toBe('annehmen');
+    expect(a.fahrzeugarten).toEqual([]);
   });
 });
 

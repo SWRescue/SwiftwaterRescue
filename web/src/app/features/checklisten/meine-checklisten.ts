@@ -36,14 +36,32 @@ export function nachEinsatz(listen: OffeneChecklisteDto[]): {
 
 /**
  * «Meine Checklisten» in der Übersicht: Listen für das Einsatzende (z. B. Material retablieren), die nach einem
- * beendeten Einsatz noch offen sind (CL-04). Ohne offene Listen bleibt die Karte weg.
+ * beendeten Einsatz noch offen sind (CL-04), und fällige periodische Fahrzeugkontrollen (CL-07). Ohne offene Listen
+ * bleibt die Karte weg.
  */
 @Component({
   selector: 'sw-meine-checklisten',
   imports: [TranslocoDirective, DatePipe, Karte, ChecklistenAusfuellen],
   template: `
-    @if (gruppen().length) {
+    @if (gruppen().length || kontrollen().length) {
       <sw-karte *transloco="let t" [titel]="t('checklisten.meine')" data-test="meine-checklisten">
+        @if (kontrollen().length) {
+          <h3>{{ t('checklisten.fahrzeugkontrollen') }}</h3>
+          @for (k of kontrollen(); track k.liste.checklisteId + k.liste.fahrzeugId) {
+            <p class="hinweis" data-test="kontrolle">
+              @if (k.faellig) {
+                {{ t('checklisten.faellig_seit', { zeit: (k.faellig | date: 'shortDate') }) }}
+              } @else {
+                {{ t('checklisten.noch_nie') }}
+              }
+            </p>
+            <sw-checklisten-ausfuellen
+              einsatzId=""
+              [listen]="[k.liste]"
+              (geaendert)="daten.reload()"
+            />
+          }
+        }
         @for (g of gruppen(); track g.einsatzId) {
           <h3>
             <span translate="no">{{ g.typname }}</span>
@@ -73,4 +91,5 @@ export class MeineChecklisten {
   });
 
   protected readonly gruppen = computed(() => nachEinsatz(this.daten.value()?.listen ?? []));
+  protected readonly kontrollen = computed(() => this.daten.value()?.kontrollen ?? []);
 }

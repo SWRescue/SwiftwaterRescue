@@ -51,6 +51,9 @@ public interface IFahrzeugSpeicher
 
 public sealed record FahrzeugverwaltungAbfrage;
 
+/// <summary>Fahrzeugarten zur Auswahl (CL-03).</summary>
+public sealed record FahrzeugartenAuswahlAbfrage;
+
 public sealed record FahrzeugeinstellungenAendernBefehl(FahrzeugeinstellungenDto Daten);
 
 public sealed record FahrzeugartSpeichernBefehl(Guid? Id, FahrzeugartAnfrage Daten);
@@ -99,6 +102,7 @@ public sealed class Fahrzeuge(
     IMitgliederVerzeichnis mitglieder,
     TimeProvider zeit) :
     IHandler<FahrzeugverwaltungAbfrage, FahrzeugverwaltungDto>,
+    IHandler<FahrzeugartenAuswahlAbfrage, IReadOnlyList<FahrzeugartwahlDto>>,
     IHandler<FahrzeugeinstellungenAendernBefehl, Erledigt>,
     IHandler<FahrzeugartSpeichernBefehl, FahrzeugartDto>,
     IHandler<FahrzeugartLoeschenBefehl, Erledigt>,
@@ -140,6 +144,11 @@ public sealed class Fahrzeuge(
             [.. Sortiert(fahrzeuge).Select(f => FahrzeugDto(f, maengel.Count(m => m.FahrzeugId == f.Id && m.Behoben is null)))],
             EinstellungenDto(e));
     }
+
+    public async Task<Result<IReadOnlyList<FahrzeugartwahlDto>>> Handle(FahrzeugartenAuswahlAbfrage anfrage, CancellationToken ct) =>
+        (await speicher.ArtenAsync(ct))
+            .OrderBy(a => a.Reihenfolge).ThenBy(a => a.Name, StringComparer.CurrentCulture)
+            .Select(a => new FahrzeugartwahlDto(a.Id, a.Name, a.Aktiv)).ToList();
 
     public async Task<Result<Erledigt>> Handle(FahrzeugeinstellungenAendernBefehl befehl, CancellationToken ct)
     {

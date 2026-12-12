@@ -51,20 +51,20 @@ internal static class ChecklistenEndpunkte
                 (await h.Handle(new EinsatzChecklistenAbfrage(Akteur(http), einsatzId), ct)).AlsAntwort()),
             "EinsatzChecklistenAbfragen", "Eigene Checklisten im Einsatz bzw. nach dem Einsatzende (CL-04, CL-06).");
 
-        Doku<ChecklistenlaufDto>(e.MapPut("/{checklisteId:guid}/punkte/{punktId}", async (Guid einsatzId, Guid checklisteId, string punktId, PunktwertAnfrage daten, HttpContext http, IHandler<PunktSetzenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
-                (await h.Handle(new PunktSetzenBefehl(Akteur(http), einsatzId, checklisteId, punktId, daten.Wert), ct)).AlsAntwort()),
-            "ChecklistenpunktSetzen", "Wert eines Punkts sofort speichern (CL-04).");
+        Doku<ChecklistenlaufDto>(e.MapPut("/{checklisteId:guid}/punkte/{punktId}", async (Guid einsatzId, Guid checklisteId, string punktId, PunktwertAnfrage daten, Guid? fahrzeug, HttpContext http, IHandler<PunktSetzenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
+                (await h.Handle(new PunktSetzenBefehl(Akteur(http), einsatzId, checklisteId, punktId, daten.Wert, fahrzeug), ct)).AlsAntwort()),
+            "ChecklistenpunktSetzen", "Wert eines Punkts sofort speichern (CL-04); mit «fahrzeug» in der Liste des Fahrzeugs (CL-02).");
 
-        Doku<ChecklistenlaufDto>(e.MapPost("/{checklisteId:guid}/maengel", async (Guid einsatzId, Guid checklisteId, MangelAnfrage daten, HttpContext http, IHandler<MangelMeldenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
-                (await h.Handle(new MangelMeldenBefehl(Akteur(http), einsatzId, checklisteId, daten), ct)).AlsAntwort()),
-            "MangelMelden", "Mangel zu einem Punkt melden (CL-05).");
+        Doku<ChecklistenlaufDto>(e.MapPost("/{checklisteId:guid}/maengel", async (Guid einsatzId, Guid checklisteId, MangelAnfrage daten, Guid? fahrzeug, HttpContext http, IHandler<MangelMeldenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
+                (await h.Handle(new MangelMeldenBefehl(Akteur(http), einsatzId, checklisteId, daten, fahrzeug), ct)).AlsAntwort()),
+            "MangelMelden", "Mangel zu einem Punkt melden (CL-05); bei Fahrzeuglisten auch in die Mängelliste des Fahrzeugs (CL-08).");
 
         Doku<ChecklistenlaufDto>(e.MapDelete("/maengel/{id:guid}", async (Guid einsatzId, Guid id, HttpContext http, IHandler<MangelZurueckziehenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
                 (await h.Handle(new MangelZurueckziehenBefehl(Akteur(http), einsatzId, id), ct)).AlsAntwort()),
             "MangelZurueckziehen", "Eigenen Mangel zurückziehen, solange die Liste offen ist (CL-05).");
 
-        Doku<ChecklistenlaufDto>(e.MapPut("/{checklisteId:guid}/erledigt", async (Guid einsatzId, Guid checklisteId, ChecklisteErledigtAnfrage daten, HttpContext http, IHandler<ChecklisteErledigtBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
-                (await h.Handle(new ChecklisteErledigtBefehl(Akteur(http), einsatzId, checklisteId, daten.Erledigt), ct)).AlsAntwort()),
+        Doku<ChecklistenlaufDto>(e.MapPut("/{checklisteId:guid}/erledigt", async (Guid einsatzId, Guid checklisteId, ChecklisteErledigtAnfrage daten, Guid? fahrzeug, HttpContext http, IHandler<ChecklisteErledigtBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
+                (await h.Handle(new ChecklisteErledigtBefehl(Akteur(http), einsatzId, checklisteId, daten.Erledigt, fahrzeug), ct)).AlsAntwort()),
             "ChecklisteErledigen", "Liste abschliessen oder wieder öffnen (CL-04).");
 
         // ---------- Ohne Einsatz ----------
@@ -74,7 +74,29 @@ internal static class ChecklistenEndpunkte
 
         Doku<MeineChecklistenDto>(m.MapGet(string.Empty, async (HttpContext http, IHandler<MeineChecklistenAbfrage, MeineChecklistenDto> h, CancellationToken ct) =>
                 (await h.Handle(new MeineChecklistenAbfrage(Akteur(http)), ct)).AlsAntwort()),
-            "MeineChecklistenAbfragen", "Offene Listen «nach Einsatzende» bis 30 Tage nach dem Ende (CL-06).");
+            "MeineChecklistenAbfragen", "Offene Listen «nach Einsatzende» bis 30 Tage nach dem Ende (CL-06) und fällige Fahrzeugkontrollen (CL-07).");
+
+        // ---------- Periodische Fahrzeugkontrollen (CL-07) ----------
+        var k = mandant.MapGroup("/fahrzeugkontrollen").WithTags("Checklisten")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .RequireAuthorization(Policies.Mitglied);
+
+        Doku<ChecklistenlaufDto>(k.MapPut("/{fahrzeugId:guid}/{checklisteId:guid}/punkte/{punktId}", async (Guid fahrzeugId, Guid checklisteId, string punktId, PunktwertAnfrage daten, HttpContext http, IHandler<PunktSetzenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
+                (await h.Handle(new PunktSetzenBefehl(Akteur(http), Guid.Empty, checklisteId, punktId, daten.Wert, fahrzeugId), ct)).AlsAntwort()),
+            "FahrzeugkontrollePunktSetzen", "Wert einer periodischen Kontrolle speichern; nach dem Erledigen beginnt eine neue (CL-07).");
+
+        Doku<ChecklistenlaufDto>(k.MapPost("/{fahrzeugId:guid}/{checklisteId:guid}/maengel", async (Guid fahrzeugId, Guid checklisteId, MangelAnfrage daten, HttpContext http, IHandler<MangelMeldenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
+                (await h.Handle(new MangelMeldenBefehl(Akteur(http), Guid.Empty, checklisteId, daten, fahrzeugId), ct)).AlsAntwort()),
+            "FahrzeugkontrolleMangelMelden", "Mangel aus einer periodischen Kontrolle melden, auch in die Mängelliste des Fahrzeugs (CL-07, CL-08).");
+
+        Doku<ChecklistenlaufDto>(k.MapDelete("/maengel/{id:guid}", async (Guid id, HttpContext http, IHandler<MangelZurueckziehenBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
+                (await h.Handle(new MangelZurueckziehenBefehl(Akteur(http), Guid.Empty, id), ct)).AlsAntwort()),
+            "FahrzeugkontrolleMangelZurueckziehen", "Eigenen Mangel einer offenen Kontrolle zurückziehen (CL-07).");
+
+        Doku<ChecklistenlaufDto>(k.MapPut("/{fahrzeugId:guid}/{checklisteId:guid}/erledigt", async (Guid fahrzeugId, Guid checklisteId, ChecklisteErledigtAnfrage daten, HttpContext http, IHandler<ChecklisteErledigtBefehl, ChecklistenlaufDto> h, CancellationToken ct) =>
+                (await h.Handle(new ChecklisteErledigtBefehl(Akteur(http), Guid.Empty, checklisteId, daten.Erledigt, fahrzeugId), ct)).AlsAntwort()),
+            "FahrzeugkontrolleErledigen", "Periodische Kontrolle erledigen bzw. wieder öffnen (CL-07).");
 
         return app;
     }

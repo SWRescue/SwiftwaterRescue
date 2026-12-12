@@ -619,7 +619,10 @@
       "wert": "Der Wert ist zu lang (höchstens 500 Zeichen).",
       "zahl": "Bitte eine Zahl eingeben.",
       "zeitpunkt": "Ungültiger Zeitpunkt.",
-      "zu_viele": "Höchstens 200 Checklisten."
+      "zu_viele": "Höchstens 200 Checklisten.",
+      "fahrzeugarten": "Bitte mindestens eine Fahrzeugart wählen.",
+      "intervall": "Regelmässige Kontrollen nur für Fahrzeuge, mit einem Intervall von 1 bis 365 Tagen.",
+      "nicht_zustaendig": "Für diese Fahrzeugkontrolle bist du nicht zuständig."
     },
     "planungen": {
       "nicht_gefunden": "Diese Planung gibt es nicht.",
@@ -1089,7 +1092,23 @@
     "alle_abwesenheiten": "Abwesenheiten aller Personen",
     "liste": "Liste",
     "leer": "Keine Einträge in diesem Monat.",
-    "ausbildung_ablauf": "Ausbildung läuft ab:"
+    "ausbildung_ablauf": "Ausbildung läuft ab:",
+    "art": {
+      "abwesenheit": "Abwesenheiten",
+      "regel": "Einsatzzeiten",
+      "ausbildung": "Ausbildungen",
+      "einsatz": "Einsatz",
+      "uebungseinsatz": "Übungseinsatz",
+      "uebung": "Übung",
+      "fahrzeugkontrolle": "Fahrzeugkontrolle"
+    },
+    "stand": {
+      "uebung": "Übung",
+      "angemeldet": "angemeldet",
+      "abgemeldet": "abgemeldet",
+      "leitung": "Übungsleitung",
+      "ueberfaellig": "überfällig"
+    }
   },
   "profil": {
     "titel": "Profil",
@@ -2364,14 +2383,16 @@
     "zeitpunkt": {
       "annehmen": "Beim Annehmen",
       "abfahrt": "Vor der Abfahrt",
-      "ende": "Nach dem Einsatz"
+      "ende": "Nach dem Einsatz",
+      "periodisch": "Regelmässig (Fahrzeugkontrolle)"
     },
     "einsatztypen": "Einsatztypen",
     "einsatztypen_hinweis": "Ohne Auswahl gilt die Liste für alle Einsatztypen.",
     "gilt_fuer": "Gilt für",
     "ziel": {
       "alle": "Alle Teilnehmenden",
-      "rollen": "Nur bestimmte Spezialrollen"
+      "rollen": "Nur bestimmte Spezialrollen",
+      "fahrzeuge": "Fahrzeuge bestimmter Arten"
     },
     "keine_rollen": "Keine passenden Spezialrollen.",
     "punkte": "Punkte",
@@ -2395,7 +2416,17 @@
     "wieder_oeffnen": "Wieder öffnen",
     "keine_offenen": "Für deine Rolle gibt es hier keine Checklisten.",
     "meine": "Meine Checklisten",
-    "beendet_am": "beendet {{ zeit }}"
+    "beendet_am": "beendet {{ zeit }}",
+    "weitere_fahrzeuge": "Listen weiterer Fahrzeuge ({{anzahl}})",
+    "fahrzeugkontrollen": "Fahrzeugkontrollen",
+    "faellig_seit": "Fällig seit {{zeit}}",
+    "noch_nie": "Noch nie erledigt",
+    "alle_tage": "alle {{anzahl}} Tage",
+    "intervall": "Intervall in Tagen",
+    "zustaendig": "Zuständig",
+    "zustaendig_hinweis": "Ohne Auswahl sind alle mit dem Recht «Checklisten verwalten» zuständig.",
+    "fahrzeugarten_hinweis": "Die Liste gilt für alle Fahrzeuge der gewählten Arten.",
+    "keine_fahrzeugarten": "Keine Fahrzeugarten erfasst."
   },
   "planungen": {
     "titel": "Übungen",

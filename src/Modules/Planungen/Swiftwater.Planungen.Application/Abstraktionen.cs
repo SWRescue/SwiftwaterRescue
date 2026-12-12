@@ -65,6 +65,7 @@ public static class PlanungenApplication
         Handler<Partneruebungen>(services);
         services.AddScoped<Foederation.Contracts.IPartnerroute, PlanungenLeitungRoute>();
         services.AddScoped<IPersonEntfernt, PlanungenPersonEntfernt>();
+        services.AddScoped<Organisation.Contracts.IKalenderQuelle, PlanungKalenderquelle>();
         return services;
     }
 

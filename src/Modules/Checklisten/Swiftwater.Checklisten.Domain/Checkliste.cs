@@ -12,15 +12,17 @@ public static class Checklistenkatalog
     public const string Annehmen = "annehmen";
     public const string Abfahrt = "abfahrt";
     public const string Ende = "ende";
+    public const string Periodisch = "periodisch";
 
     public const string Alle = "alle";
     public const string Rollen = "rollen";
+    public const string Fahrzeuge = "fahrzeuge";
 
     public static IReadOnlyList<string> Arten { get; } = [Haken, Zahl, Text];
 
-    public static IReadOnlyList<string> Zeitpunkte { get; } = [Annehmen, Abfahrt, Ende];
+    public static IReadOnlyList<string> Zeitpunkte { get; } = [Annehmen, Abfahrt, Ende, Periodisch];
 
-    public static IReadOnlyList<string> Ziele { get; } = [Alle, Rollen];
+    public static IReadOnlyList<string> Ziele { get; } = [Alle, Rollen, Fahrzeuge];
 }
 
 /// <summary>Ein Punkt einer Checkliste: Häkchen, Zahl oder Text.</summary>
@@ -29,17 +31,23 @@ public static class Checklistenkatalog
 /// <param name="Art">haken, zahl oder text.</param>
 public sealed record Punkt(string Id, string Text, string Art);
 
-/// <summary>Vorlage einer Checkliste (CL-01 bis CL-03): gilt für alle oder bestimmte Spezialrollen, je Einsatztyp.</summary>
+/// <summary>
+/// Vorlage einer Checkliste (CL-01 bis CL-03, CL-07): gilt für alle, bestimmte Spezialrollen (je Person) oder Fahrzeugarten
+/// (je Fahrzeug, eine gemeinsame Liste der Besatzung), je Einsatztyp; Fahrzeuglisten auch periodisch ohne Einsatz.
+/// </summary>
 public sealed class Checkliste : Entity<Guid>, IMandantGebunden
 {
     public const int NameMax = 80;
     public const int BeschreibungMax = 500;
     public const int PunktMax = 200;
     public const int PunkteMax = 100;
+    public const int IntervallMax = 365;
 
     private List<Punkt> _punkte = [];
     private List<Guid> _einsatztypen = [];
     private List<Guid> _rollen = [];
+    private List<Guid> _fahrzeugarten = [];
+    private List<Guid> _gruppen = [];
 
     private Checkliste(Guid id)
         : base(id)
@@ -69,22 +77,50 @@ public sealed class Checkliste : Entity<Guid>, IMandantGebunden
     /// <summary>Spezialrollen, wenn <see cref="Ziel"/> «rollen» ist.</summary>
     public IReadOnlyList<Guid> Rollen => _rollen;
 
-    /// <summary>annehmen, abfahrt oder ende.</summary>
+    /// <summary>Fahrzeugarten, wenn <see cref="Ziel"/> «fahrzeuge» ist.</summary>
+    public IReadOnlyList<Guid> Fahrzeugarten => _fahrzeugarten;
+
+    /// <summary>annehmen, abfahrt, ende oder periodisch.</summary>
     public string Zeitpunkt { get; private set; } = Checklistenkatalog.Annehmen;
+
+    /// <summary>Bei «periodisch»: fällig alle n Tage ab dem letzten Erledigen (CL-07).</summary>
+    public int? IntervallTage { get; private set; }
+
+    /// <summary>Bei «periodisch»: zuständige Einsatzgruppen; leer = alle mit dem Recht «Checklisten und Mängel verwalten».</summary>
+    public IReadOnlyList<Guid> Gruppen => _gruppen;
 
     public int Reihenfolge { get; private set; }
 
     public bool Aktiv { get; private set; } = true;
 
-    public static Result<Checkliste> Neu(int reihenfolge, string name, string? beschreibung, IReadOnlyList<Punkt> punkte, IReadOnlyList<Guid> einsatztypen, string ziel, IReadOnlyList<Guid> rollen, string zeitpunkt)
+    public static Result<Checkliste> Neu(
+        int reihenfolge,
+        string name,
+        string? beschreibung,
+        IReadOnlyList<Punkt> punkte,
+        IReadOnlyList<Guid> einsatztypen,
+        string ziel,
+        IReadOnlyList<Guid> rollen,
+        string zeitpunkt,
+        Fahrzeugvorgaben? fahrzeuge = null)
     {
         var c = new Checkliste(Guid.CreateVersion7()) { Reihenfolge = reihenfolge };
-        var r = c.Aendern(name, beschreibung, punkte, einsatztypen, ziel, rollen, zeitpunkt, true);
+        var r = c.Aendern(name, beschreibung, punkte, einsatztypen, ziel, rollen, zeitpunkt, true, fahrzeuge);
         return r.IstErfolg ? c : r.Fehler!;
     }
 
-    public Result Aendern(string name, string? beschreibung, IReadOnlyList<Punkt> punkte, IReadOnlyList<Guid> einsatztypen, string ziel, IReadOnlyList<Guid> rollen, string zeitpunkt, bool aktiv)
+    public Result Aendern(
+        string name,
+        string? beschreibung,
+        IReadOnlyList<Punkt> punkte,
+        IReadOnlyList<Guid> einsatztypen,
+        string ziel,
+        IReadOnlyList<Guid> rollen,
+        string zeitpunkt,
+        bool aktiv,
+        Fahrzeugvorgaben? fahrzeuge = null)
     {
+        var fz = fahrzeuge ?? new Fahrzeugvorgaben([], null, []);
         var n = (name ?? string.Empty).Trim();
         if (n.Length is 0 or > NameMax)
         {
@@ -107,6 +143,17 @@ public sealed class Checkliste : Entity<Guid>, IMandantGebunden
             return Fehler.Validierung("checklisten.rollen", "Mindestens eine Spezialrolle wählen.");
         }
 
+        if (ziel == Checklistenkatalog.Fahrzeuge && fz.Arten.Count == 0)
+        {
+            return Fehler.Validierung("checklisten.fahrzeugarten", "Mindestens eine Fahrzeugart wählen.");
+        }
+
+        if (zeitpunkt == Checklistenkatalog.Periodisch
+            && (ziel != Checklistenkatalog.Fahrzeuge || fz.IntervallTage is not (>= 1 and <= IntervallMax)))
+        {
+            return Fehler.Validierung("checklisten.intervall", $"Periodische Kontrollen gelten für Fahrzeugarten, alle 1 bis {IntervallMax} Tage.");
+        }
+
         var p = PunktePruefen(punkte);
         if (!p.IstErfolg)
         {
@@ -119,7 +166,10 @@ public sealed class Checkliste : Entity<Guid>, IMandantGebunden
         _einsatztypen = [.. einsatztypen.Distinct()];
         Ziel = ziel;
         _rollen = ziel == Checklistenkatalog.Rollen ? [.. rollen.Distinct()] : [];
+        _fahrzeugarten = ziel == Checklistenkatalog.Fahrzeuge ? [.. fz.Arten.Distinct()] : [];
         Zeitpunkt = zeitpunkt;
+        IntervallTage = zeitpunkt == Checklistenkatalog.Periodisch ? fz.IntervallTage : null;
+        _gruppen = zeitpunkt == Checklistenkatalog.Periodisch ? [.. fz.Gruppen.Distinct()] : [];
         Aktiv = aktiv;
         return Result.Erfolg();
     }
@@ -131,8 +181,21 @@ public sealed class Checkliste : Entity<Guid>, IMandantGebunden
     /// <summary>Gilt die Liste für eine Person mit dieser Spezialrolle in einem Einsatz dieses Typs (CL-02)?</summary>
     public bool GiltFuer(Guid einsatztypId, Guid? spezialrolleId) =>
         Aktiv
+        && Ziel != Checklistenkatalog.Fahrzeuge
         && (_einsatztypen.Count == 0 || _einsatztypen.Contains(einsatztypId))
         && (Ziel == Checklistenkatalog.Alle || (spezialrolleId is { } r && _rollen.Contains(r)));
+
+    /// <summary>Gilt die Liste im Einsatz für ein Fahrzeug dieser Art (CL-02)?</summary>
+    public bool GiltFuerFahrzeug(Guid einsatztypId, Guid fahrzeugartId) =>
+        Aktiv
+        && Ziel == Checklistenkatalog.Fahrzeuge
+        && Zeitpunkt != Checklistenkatalog.Periodisch
+        && (_einsatztypen.Count == 0 || _einsatztypen.Contains(einsatztypId))
+        && _fahrzeugarten.Contains(fahrzeugartId);
+
+    /// <summary>Periodische Kontrolle für ein Fahrzeug dieser Art (CL-03, CL-07)?</summary>
+    public bool PeriodischFuer(Guid fahrzeugartId) =>
+        Aktiv && Zeitpunkt == Checklistenkatalog.Periodisch && _fahrzeugarten.Contains(fahrzeugartId);
 
     private static Result<List<Punkt>> PunktePruefen(IReadOnlyList<Punkt> punkte)
     {
@@ -173,6 +236,12 @@ public sealed class Checkliste : Entity<Guid>, IMandantGebunden
     }
 }
 
+/// <summary>Angaben für Fahrzeuglisten (CL-02, CL-03, CL-07).</summary>
+/// <param name="Arten">Fahrzeugarten bei Ziel «fahrzeuge».</param>
+/// <param name="IntervallTage">Bei «periodisch»: alle n Tage.</param>
+/// <param name="Gruppen">Bei «periodisch»: zuständige Einsatzgruppen; leer = alle mit dem Recht.</param>
+public sealed record Fahrzeugvorgaben(IReadOnlyList<Guid> Arten, int? IntervallTage, IReadOnlyList<Guid> Gruppen);
+
 /// <summary>Wert eines Punkts in einer ausgefüllten Liste.</summary>
 /// <param name="PunktId">Punkt.</param>
 /// <param name="Wert">«1» für ein Häkchen, Zahl oder Text; leer = nicht ausgefüllt.</param>
@@ -181,8 +250,9 @@ public sealed class Checkliste : Entity<Guid>, IMandantGebunden
 public sealed record Punktwert(string PunktId, string Wert, DateTimeOffset Zeit, Guid KontoId);
 
 /// <summary>
-/// Eine ausgefüllte Checkliste einer Person in einem Einsatz (CL-04): Name und Punkte als Stand der Vorlage beim
-/// ersten Ausfüllen, jede Änderung wird sofort gespeichert; «Erledigt» schliesst ab.
+/// Eine ausgefüllte Checkliste einer Person oder eines Fahrzeugs in einem Einsatz (CL-04) bzw. eine periodische Kontrolle
+/// eines Fahrzeugs ohne Einsatz (CL-07, <see cref="EinsatzId"/> leer): Name und Punkte als Stand der Vorlage beim ersten
+/// Ausfüllen, jede Änderung wird sofort gespeichert; «Erledigt» schliesst ab.
 /// </summary>
 public sealed class Checklistenlauf : Entity<Guid>, IMandantGebunden
 {
@@ -208,7 +278,11 @@ public sealed class Checklistenlauf : Entity<Guid>, IMandantGebunden
 
     public Guid EinsatzId { get; private set; }
 
+    /// <summary>Wer die Liste angelegt hat; bei Fahrzeuglisten gilt sie für die ganze Besatzung.</summary>
     public Guid KontoId { get; private set; }
+
+    /// <summary>Fahrzeug bei Fahrzeuglisten, sonst leer.</summary>
+    public Guid? FahrzeugId { get; private set; }
 
     public string Name { get; private set; } = string.Empty;
 
@@ -224,12 +298,13 @@ public sealed class Checklistenlauf : Entity<Guid>, IMandantGebunden
 
     public Guid? ErledigtVon { get; private set; }
 
-    public static Checklistenlauf Neu(Checkliste vorlage, Guid einsatzId, Guid kontoId, DateTimeOffset jetzt) =>
+    public static Checklistenlauf Neu(Checkliste vorlage, Guid einsatzId, Guid kontoId, DateTimeOffset jetzt, Guid? fahrzeugId = null) =>
         new(Guid.CreateVersion7())
         {
             ChecklisteId = vorlage.Id,
             EinsatzId = einsatzId,
             KontoId = kontoId,
+            FahrzeugId = fahrzeugId,
             Name = vorlage.Name,
             Zeitpunkt = vorlage.Zeitpunkt,
             _punkte = [.. vorlage.Punkte],
@@ -327,6 +402,14 @@ public sealed class Mangel : Entity<Guid>, IMandantGebunden
 
     public DateTimeOffset Gemeldet { get; private set; }
 
+    /// <summary>Fahrzeug bei Fahrzeuglisten (CL-08).</summary>
+    public Guid? FahrzeugId { get; private set; }
+
+    /// <summary>In die Mängelliste des Fahrzeugs übernommener Mangel (CL-08).</summary>
+    public Guid? FahrzeugmangelId { get; private set; }
+
+    public void Uebernommen(Guid fahrzeugmangelId) => FahrzeugmangelId = fahrzeugmangelId;
+
     public static Result<Mangel> Melden(Checklistenlauf lauf, string punktId, string? bemerkung, bool einsatzrelevant, Guid von, DateTimeOffset jetzt)
     {
         if (lauf.Erledigt is not null)
@@ -356,6 +439,7 @@ public sealed class Mangel : Entity<Guid>, IMandantGebunden
             Einsatzrelevant = einsatzrelevant,
             KontoId = von,
             Gemeldet = jetzt,
+            FahrzeugId = lauf.FahrzeugId,
         };
     }
 }

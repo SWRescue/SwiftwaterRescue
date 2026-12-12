@@ -15,6 +15,7 @@ public static class MittelModul
         services.AddMandantDbContext<MittelDbContext>();
         services.AddScoped<IMittelSpeicher, MittelSpeicher>();
         services.AddScoped<IFahrzeugSpeicher, FahrzeugSpeicher>();
+        services.AddScoped<Swiftwater.Mittel.Contracts.IFahrzeugVerzeichnis, FahrzeugVerzeichnis>();
         services.AddScoped<Swiftwater.SharedKernel.IEinsatzAnonymisierung, FahrzeugAnonymisierung>();
         services.AddScoped<Swiftwater.Einsaetze.Contracts.ITeilnahmeBeendet, FahrzeugTeilnahmeEnde>();
         services.AddSingleton<IAdsbQuelle, Adsbdienst>();
