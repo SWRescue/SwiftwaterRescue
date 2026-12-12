@@ -15,6 +15,9 @@ public interface IMandantKatalog
 
     Task<MandantEintrag?> NachIdAsync(MandantId id, CancellationToken ct);
 
+    /// <summary>Alle aktiven Mandanten, ohne Zwischenspeicher; für Hintergrunddienste, die je Mandant arbeiten.</summary>
+    Task<IReadOnlyList<MandantEintrag>> AktiveAsync(CancellationToken ct);
+
     /// <summary>Vergisst zwischengespeicherte Einträge eines Mandanten, z. B. nach dem Sperren.</summary>
     void Vergessen(MandantEintrag eintrag);
 }

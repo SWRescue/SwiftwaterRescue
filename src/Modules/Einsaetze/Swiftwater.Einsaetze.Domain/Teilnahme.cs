@@ -93,6 +93,7 @@ public sealed partial class Teilnahme : Entity<Guid>, IMandantGebunden
         Sekunden += Math.Max(0, (jetzt - Angenommen).TotalSeconds);
         Entfernt = entfernt;
         SpezialrolleId = null;
+        VorOrtAbschliessen(jetzt);
         StatusLoeschen();
     }
 

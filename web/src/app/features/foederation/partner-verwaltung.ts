@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, resource, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
@@ -6,7 +7,9 @@ import { partnerAbfragen } from '../../core/api/generiert/fn/partnerorganisation
 import { partnerAendern } from '../../core/api/generiert/fn/partnerorganisationen/partner-aendern';
 import { partnerAnlegen } from '../../core/api/generiert/fn/partnerorganisationen/partner-anlegen';
 import { partnerEntfernen } from '../../core/api/generiert/fn/partnerorganisationen/partner-entfernen';
+import { partnerAlleTesten } from '../../core/api/generiert/fn/partnerorganisationen/partner-alle-testen';
 import { partnerTesten } from '../../core/api/generiert/fn/partnerorganisationen/partner-testen';
+import { partnertestEinstellen } from '../../core/api/generiert/fn/partnerorganisationen/partnertest-einstellen';
 import type {
   PartnerartDto,
   PartnerDto,
@@ -114,7 +117,7 @@ export function alsDaten(f: Partnerformular): PartnerSpeichernDto {
  */
 @Component({
   selector: 'sw-partner-verwaltung',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('foederation.titel') }}</h2>
@@ -150,6 +153,36 @@ export function alsDaten(f: Partnerformular): PartnerSpeichernDto {
         }
 
         <sw-karte>
+          <h3>{{ t('foederation.stiller_test') }}</h3>
+          <p class="hinweis">{{ t('foederation.stiller_test_hinweis') }}</p>
+          <label>
+            <input
+              type="checkbox"
+              [checked]="d.taeglichTesten"
+              [disabled]="aktion.laeuft()"
+              (change)="taeglichSetzen($event)"
+              data-test="taeglich"
+            />
+            {{ t('foederation.taeglich') }}
+          </label>
+          <div class="knoepfe">
+            <button
+              type="button"
+              [disabled]="aktion.laeuft() || !d.partner.length"
+              (click)="alleTesten()"
+              data-test="alle-testen"
+            >
+              {{ t('foederation.alle_testen') }}
+            </button>
+            @if (d.letzterTest) {
+              <small data-test="letzter-test"
+                >{{ t('foederation.letzter_test') }}: {{ d.letzterTest | date: 'short' }}</small
+              >
+            }
+          </div>
+        </sw-karte>
+
+        <sw-karte>
           <h3>{{ t('foederation.partner') }}</h3>
           @if (d.partner.length) {
             <table class="liste" data-test="liste">
@@ -172,6 +205,14 @@ export function alsDaten(f: Partnerformular): PartnerSpeichernDto {
                     </td>
                     <td>{{ t('foederation.art_' + p.art) }}</td>
                     <td data-test="status">
+                      @if (p.ampel) {
+                        <span
+                          [class]="'ampel ' + p.ampel"
+                          [title]="t('foederation.ampel_' + p.ampel)"
+                          [attr.aria-label]="t('foederation.ampel_' + p.ampel)"
+                          data-test="ampel"
+                        ></span>
+                      }
                       @if (!p.aktiv) {
                         {{ t('foederation.inaktiv') }}
                       } @else if (p.fehler) {
@@ -371,6 +412,23 @@ export function alsDaten(f: Partnerformular): PartnerSpeichernDto {
     .inaktiv {
       opacity: 0.6;
     }
+    .ampel {
+      display: inline-block;
+      width: 0.8rem;
+      height: 0.8rem;
+      border-radius: 50%;
+      margin-right: 0.35rem;
+      vertical-align: middle;
+    }
+    .ampel.rot {
+      background: #dc2626;
+    }
+    .ampel.gelb {
+      background: #eab308;
+    }
+    .ampel.gruen {
+      background: #16a34a;
+    }
     .fehler {
       color: var(--sw-fehler, #b00020);
     }
@@ -441,6 +499,28 @@ export class PartnerVerwaltung {
         await this.api.invoke(partnerTesten, { mandant: this.kontext.kennung(), id: p.id }),
       );
     });
+    this.daten.reload();
+  }
+
+  /** Stiller Test sofort für alle aktiven Partner (ER-10). */
+  protected async alleTesten(): Promise<void> {
+    this.test.set(null);
+    const mandant = this.kontext.kennung();
+    if (
+      await this.aktion.ausfuehren('foederation.alle_getestet', () =>
+        this.api.invoke(partnerAlleTesten, { mandant }),
+      )
+    ) {
+      this.daten.reload();
+    }
+  }
+
+  protected async taeglichSetzen(ereignis: Event): Promise<void> {
+    const taeglichTesten = (ereignis.target as HTMLInputElement).checked;
+    const mandant = this.kontext.kennung();
+    await this.aktion.ausfuehren('foederation.gespeichert', () =>
+      this.api.invoke(partnertestEinstellen, { mandant, body: { taeglichTesten } }),
+    );
     this.daten.reload();
   }
 

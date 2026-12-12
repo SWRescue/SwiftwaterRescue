@@ -141,6 +141,7 @@ public static class Statistik
         IReadOnlyList<Einsatz> einsaetze,
         IReadOnlyList<Teilnahme> teilnahmen,
         IReadOnlyDictionary<(Guid Einsatz, Guid Konto), double> wege,
+        IReadOnlyDictionary<(Guid Einsatz, Guid Konto), double> wasser,
         Func<Guid, string> name,
         Func<Guid, string> option,
         DateTimeOffset jetzt)
@@ -150,6 +151,7 @@ public static class Statistik
         var personen = gueltig.GroupBy(t => t.KontoId).Select(g =>
         {
             var reaktionen = g.Select(t => Reaktion(nachId[t.EinsatzId], t)).OfType<double>().ToList();
+            var eintreffen = g.Select(t => t.Eintreffzeit?.TotalSeconds).OfType<double>().ToList();
             return new PersonKennzahlenDto(
                 g.Key,
                 name(g.Key),
@@ -162,7 +164,10 @@ public static class Statistik
                     .OrderByDescending(o => o.Anzahl).ThenBy(o => o.Name, StringComparer.CurrentCultureIgnoreCase)],
                 g.Count(t => t.SuchgebietErreicht is not null),
                 g.Sum(t => t.Fahrten),
-                Math.Round(g.Sum(t => t.FahrtMeter)));
+                Math.Round(g.Sum(t => t.FahrtMeter)),
+                eintreffen.Count > 0 ? Math.Round(eintreffen.Average()) : null,
+                Math.Round(g.Sum(t => t.VorOrt(nachId[t.EinsatzId].Beendet ?? jetzt).TotalSeconds)),
+                g.Sum(t => wasser.GetValueOrDefault((t.EinsatzId, t.KontoId))));
         }).OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
         return new PersonenstatistikDto(personen, Monate(gueltig.Select(t => nachId[t.EinsatzId])));
@@ -402,7 +407,7 @@ public sealed class EinsatzstatistikAbfrageHandler(EinsatzDienst dienst) : IHand
 /// <summary>Statistik pro Person (LO-05); Recht «Alle Einsätze auswerten».</summary>
 public sealed record PersonenstatistikAbfrage(StatistikFilter Filter);
 
-public sealed class PersonenstatistikAbfrageHandler(EinsatzDienst dienst) : IHandler<PersonenstatistikAbfrage, PersonenstatistikDto>
+public sealed class PersonenstatistikAbfrageHandler(EinsatzDienst dienst, IEnumerable<IWasserzeitsummen> wasserzeiten) : IHandler<PersonenstatistikAbfrage, PersonenstatistikDto>
 {
     public async Task<Result<PersonenstatistikDto>> Handle(PersonenstatistikAbfrage anfrage, CancellationToken ct)
     {
@@ -418,14 +423,31 @@ public sealed class PersonenstatistikAbfrageHandler(EinsatzDienst dienst) : IHan
         var geloest = einsaetze.Where(e => e.IstAnonymisiert(Anonymisierungsstufen.Teilnahmen)).Select(e => e.Id).ToHashSet();
         var teilnahmen = (await dienst.Speicher.TeilnahmenAsync(ids, ct)).Where(t => !geloest.Contains(t.EinsatzId)).ToList();
         var wege = Statistik.Wege(await dienst.Speicher.PersonenspurenAsync(ids, null, ct));
+        var wasser = await Auswertungshilfe.WasserAsync(wasserzeiten, ids, null, ct);
         var namen = await dienst.AlleNamenAsync(ct);
         var optionen = Auswertungshilfe.Optionen(await dienst.KonfigurationAsync(ct));
-        return Statistik.Personen(einsaetze, teilnahmen, wege, id => namen.GetValueOrDefault(id, "?"), optionen, dienst.Jetzt);
+        return Statistik.Personen(einsaetze, teilnahmen, wege, wasser, id => namen.GetValueOrDefault(id, "?"), optionen, dienst.Jetzt);
     }
 }
 
 internal static class Auswertungshilfe
 {
+    /// <summary>Wasserzeiten aus dem Modul Sicherheit (WZT-08); ohne Modul leer.</summary>
+    public static async Task<IReadOnlyDictionary<(Guid Einsatz, Guid Konto), double>> WasserAsync(
+        IEnumerable<IWasserzeitsummen> quellen, IReadOnlyCollection<Guid> ids, Guid? kontoId, CancellationToken ct)
+    {
+        var r = new Dictionary<(Guid Einsatz, Guid Konto), double>();
+        foreach (var q in quellen)
+        {
+            foreach (var (k, v) in await q.SekundenAsync(ids, kontoId, ct))
+            {
+                r[k] = r.GetValueOrDefault(k) + v;
+            }
+        }
+
+        return r;
+    }
+
     public static Func<Guid, string> Optionen(EinsatzkonfigurationDto konfig)
     {
         var namen = konfig.Einrueckoptionen.ToDictionary(o => o.Id, o => o.Name);
@@ -443,7 +465,7 @@ internal static class Auswertungshilfe
 /// <summary>Eigene Statistik (LO-06); jedes Mitglied, unabhängig von der Einsicht.</summary>
 public sealed record MeineStatistikAbfrage(Guid Akteur, StatistikFilter Filter);
 
-public sealed class MeineStatistikAbfrageHandler(EinsatzDienst dienst) : IHandler<MeineStatistikAbfrage, PersonenstatistikDto>
+public sealed class MeineStatistikAbfrageHandler(EinsatzDienst dienst, IEnumerable<IWasserzeitsummen> wasserzeiten) : IHandler<MeineStatistikAbfrage, PersonenstatistikDto>
 {
     public async Task<Result<PersonenstatistikDto>> Handle(MeineStatistikAbfrage anfrage, CancellationToken ct)
     {
@@ -458,9 +480,10 @@ public sealed class MeineStatistikAbfrageHandler(EinsatzDienst dienst) : IHandle
             .Where(e => anfrage.Filter.Passt(e) && teilnahmen.Any(t => t.EinsatzId == e.Id)).ToList();
         var ids = einsaetze.Select(e => e.Id).ToList();
         var wege = Statistik.Wege(await dienst.Speicher.PersonenspurenAsync(ids, anfrage.Akteur, ct));
+        var wasser = await Auswertungshilfe.WasserAsync(wasserzeiten, ids, anfrage.Akteur, ct);
         var name = await dienst.NameAsync(anfrage.Akteur, ct);
         var optionen = Auswertungshilfe.Optionen(await dienst.KonfigurationAsync(ct));
-        return Statistik.Personen(einsaetze, teilnahmen, wege, _ => name, optionen, dienst.Jetzt);
+        return Statistik.Personen(einsaetze, teilnahmen, wege, wasser, _ => name, optionen, dienst.Jetzt);
     }
 }
 

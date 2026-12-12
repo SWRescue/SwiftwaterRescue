@@ -158,8 +158,8 @@ Regeln:
 | SG-22 | Lage | 5 | umgesetzt | Die Einsatzleitung kann Abschnitte und ganze zusammenhängende Strecken von Hand als «abgesucht», «nicht … | |
 | SG-23 | Lage | 5 | umgesetzt | Der Hinweis zum Suchgebiet nennt den Anteil des Abgesuchten, die Gesamtlänge und die grösste Lücke mit … | |
 | SG-24 | Lage | 5 | umgesetzt | Verwaltung → Funktionen → «Abgesuchte Strecken»: Sichtweite über das Ufergebiet hinaus und Zeit bis zum … | Verwaltung → Lage → Funktionen |
-| SG-25 | Lage | 5 | offen | Das gespeicherte Standortraster (Zeitpunkt und wer) erscheint im Datenschutzauszug, wird mit dem Einsatz … | Raster gespeichert und anonymisierbar; Datenschutzauszug und Bereinigung mit Etappe 9 |
-| SG-26 | Lage | 5 | offen | Offen: Abdeckung im Replay über die Zeit | mit dem Replay (Etappe 9) |
+| SG-25 | Lage | 5 | umgesetzt | Das gespeicherte Standortraster (Zeitpunkt und wer) erscheint im Datenschutzauszug, wird mit dem Einsatz … | 11i: Löschen der Aufzeichnung entfernt auch das Standortraster (Absucheart «Standort») |
+| SG-26 | Lage | 5 | umgesetzt | Offen: Abdeckung im Replay über die Zeit | 11i: Replay-Ebene «Abgesucht» zeigt die Rasterzellen bis zum gewählten Zeitpunkt |
 | RE-01 | Einsatz | 4 | umgesetzt | Mehrere Rettlinge pro Einsatz mit Name und Beschreibung; ohne Namen «Unbekannter Rettling» fortlaufend … | Fortlaufende Nummer; «Unbekannter Rettling» übersetzt die Oberfläche |
 | RE-02 | Einsatz | 4 | umgesetzt | Erfassen, bearbeiten, Fundort markieren (eigener Standort oder Karte) und «gerettet» melden bzw. … | Erfassen, gerettet und zurücknehmen durch Teilnehmende, entfernen durch die Leitung; Fundort über die Karte (Personeninfo des Rettlings) – 11d |
 | RE-03 | Einsatz | 4 | offen | Fenster «Rettlinge» gruppiert Vermisst → Standort bekannt → Gerettet (einklappbar), Zähler = nicht … | Liste mit Stand; Gruppierung und Zähler im Seitenfenster mit Etappe 5 |
@@ -344,7 +344,7 @@ Regeln:
 | DM-05 | Oeffentlich | 10 | umgesetzt | Eingaben anderer Personen werden simuliert und lassen sich ausschalten: Im Beispiel nehmen Einsatzkräfte … | 10b |
 | DM-06 | Oeffentlich | 10 | umgesetzt | Die Demo ist dauernd gekennzeichnet («DEMO»); darüber lassen sich die Simulation und die Rechte der … | 10b |
 | DM-07 | Oeffentlich | 10 | umgesetzt | Der Alarm des Beispieleinsatzes erscheint mit Alarmstufe «Hoch» (Vollbild bzw. rote Meldung, einmaliger … | 10b |
-| DM-08 | Oeffentlich | 10 | offen | Startet man angemeldet ein Demo «ohne Daten», übernimmt es als Vorgaben alle aktiven festen Standorte der … | 10b: Start ohne Daten noch ohne Vorgaben der Organisation |
+| DM-08 | Oeffentlich | 10 | offen | Startet man angemeldet ein Demo «ohne Daten», übernimmt es als Vorgaben alle aktiven festen Standorte der … | 11i teilweise: aktive feste Standorte und Einsatztypen der Organisation; Spezialrollen, Einrückoptionen, Messstationen, Symbole, Karten, Vorlagen und Einstellungen offen |
 | FK-01 | Kommunikation | 7 | umgesetzt | Im laufenden Einsatz sprechen Teilnehmende per Sprechtaste auf einem Kanal (gedrückt halten = sprechen, … | Sprechtaste im Fenster «Funk» |
 | FK-02 | Kommunikation | 7 | umgesetzt | Kanäle sind in der Verwaltung frei definierbar: Name, Reihenfolge, wer hört und wer spricht (alle … | Zielgruppen: alle, Einsatzleitung, Spezialrollen, Einrückoptionen |
 | FK-03 | Kommunikation | 7 | umgesetzt | Sprechen dürfen je Spezialrolle (Verwaltung) bzw. Personen ohne Spezialrolle gemäss Einstellung; … | `sprechenOhneRolle` |
@@ -425,9 +425,9 @@ Regeln:
 | SO-02 | Sicherheit | 6 | umgesetzt | Der Notruf alarmiert kritisch (Push x:<id>, Vollbild in der App) je nach Einstellung die Einsatzleitung … | Web; native App offen |
 | SO-03 | Sicherheit | 6 | umgesetzt | Laufende Notrufe stehen bei allen Teilnehmenden als rote Leiste oben und als blinkender Marker auf der … | Web; native App offen |
 | SO-04 | Sicherheit | 6 | umgesetzt | Die auslösende Person sieht, wer quittiert hat. Beenden können sie selbst und die Einsatzleitung; … | Web; native App offen |
-| SO-05 | Sicherheit | 6 | offen | Auslösen, Quittieren und Beenden stehen im Einsatzlog; das Replay zeigt laufende Notrufe an der Person | teilweise: Einsatzlog; Replay mit Etappe 9 |
+| SO-05 | Sicherheit | 6 | umgesetzt | Auslösen, Quittieren und Beenden stehen im Einsatzlog; das Replay zeigt laufende Notrufe an der Person | 11i: Replay zeigt laufende Notrufe (roter Ring, Kennzeichen in der Personenliste) |
 | SO-06 | Sicherheit | 6 | umgesetzt | Funktion «Notruf (SOS)» je Einsatztyp ein-/ausschaltbar; Empfänger, Umkreis, Dauer des Drückens, Countdown … | Web; native App offen |
-| SO-07 | Sicherheit | 6 | offen | Im Demo-Modus löst eine simulierte Einsatzkraft im Beispiel einen Notruf aus, die Einsatzleitung quittiert … | Demo-Modus mit Etappe 10 |
+| SO-07 | Sicherheit | 6 | umgesetzt | Im Demo-Modus löst eine simulierte Einsatzkraft im Beispiel einen Notruf aus, die Einsatzleitung quittiert … | 11i: Demo-Server (Web) mit Notruf von Carla, Quittung durch Beat; eigener Notruf wird quittiert; native App folgt |
 | KZ-01 | Vorbereitung | 8 | umgesetzt | Die Verwaltung legt Einsatzkonzepte an: vorbereitete Lagen für einen Gewässerabschnitt mit Bezeichnung, … | Modul `Konzepte`, Verwaltung «Einsatzkonzepte» (Recht `concepts`) mit Liste, Reihenfolge, Kopie und Aktivierung |
 | KZ-02 | Vorbereitung | 8 | umgesetzt | Der Geltungsbereich ist ein Bereich auf der Karte oder ein Abschnitt entlang des Gewässers von A bis B … | Bereich per Klick oder Koordinaten; Abschnitt A–B im Browser über das Gewässernetz berechnet, Puffer 10–2000 m |
 | KZ-03 | Vorbereitung | 8 | offen | Elemente: Posten (Symbol, Spezialrolle als Auftrag, Zuteilung an Personen und Einsatzgruppen, optional … | Umgesetzt: Posten (Symbol, Auftrag, Spezialrolle setzen, Zuteilung, Fahrzeug), Markierung, Bereich, Linie, Externe (auch aus Vorlage), Nachricht, Nachbieten, «vorausgewählt». Offen: Dokumente, Flusssperre, Funkkanäle, Helikopter, Aufzeichnung |
@@ -446,7 +446,7 @@ Regeln:
 | WZT-05 | Sicherheit | 6 | offen | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … | teilweise: Fenster «Wasserzeit und Totmann»; Chip an der Person mit der Personeninfo |
 | WZT-06 | Sicherheit | 6 | umgesetzt | Bei der Vorwarnung und beim Erreichen des Richtwerts erhalten die Person und die Einsatzleitung eine … |  |
 | WZT-07 | Sicherheit | 6 | umgesetzt | Optional erkennt die App den Aufenthalt im Wasser selbst über den Standort nahe der Gewässerachse (ohne … |  |
-| WZT-08 | Sicherheit | 6 | offen | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | Statistik mit Etappe 9. Teilweise in 9i: AAR-Abschnitt «Wasserzeiten» (ADR 0036) und Einsatzarchiv (9h); Statistik pro Person fehlt noch. |
+| WZT-08 | Sicherheit | 6 | umgesetzt | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | 11i: Wasserzeit je Person in Statistik, CSV und «Meine Einsätze» |
 | WZT-09 | Sicherheit | 6 | umgesetzt | Austritt, Entfernen aus dem Einsatz und Einsatzende beenden eine laufende Wasserzeit. Im Demo-Modus ist … |  |
 | WZT-10 | Sicherheit | 6 | umgesetzt | Die Einsatzleitung setzt den Kälteschutz der übrigen Einsatzkräfte, auch bevor sie ins Wasser gehen; das … |  |
 | WZT-11 | Sicherheit | 6 | umgesetzt | Die Wassertemperatur sucht die nächste Station um die PLS und um die Standorte der Einsatzkräfte; solange … |  |
@@ -479,7 +479,7 @@ Regeln:
 | TM-06 | Sicherheit | 6 | umgesetzt | Eine Meldung endet mit «OK» der Person, mit erkannter Bewegung, mit «Kontakt hergestellt» der … |  |
 | TM-07 | Sicherheit | 6 | umgesetzt | Verwaltung → Funktionen → «Totmann»: überwachte Rollen und Einrückoptionen, Wasserzeit, Stillstand und … |  |
 | TM-08 | Sicherheit | 6 | umgesetzt | Funktion «Totmann» je Einsatztyp ein-/ausschaltbar, standardmässig aus (AG); Web, PWA und native App mit … |  |
-| TM-09 | Sicherheit | 6 | offen | Gespeicherte Totmann-Meldungen (mit letztem Standort und Zeitpunkt) erscheinen im Datenschutzauszug, … | Datenschutzauszug mit Etappe 9 |
+| TM-09 | Sicherheit | 6 | umgesetzt | Gespeicherte Totmann-Meldungen (mit letztem Standort und Zeitpunkt) erscheinen im Datenschutzauszug, … | 11i geprüft: im Datenschutzauszug (allgemeiner Modulexport), Anonymisierung leert Positionen; Einsätze werden nicht gelöscht, sondern anonymisiert |
 | FO-01 | Dokumente | 8 | umgesetzt | Einsatzkräfte nehmen im Einsatz mit der Kamera des Geräts ein Foto auf (Fenster «Fotos», Knopf «Foto … | Aufnahme mit Bemerkung, Standort und Genauigkeit (abwählbar); Blickrichtung aus dem GPS, Kompass mit der nativen App |
 | FO-02 | Dokumente | 8 | umgesetzt | Das Gerät verkleinert das Foto vor dem Senden (Standard: längste Seite 1600 Pixel, JPEG-Qualität 75 %) und … | Verkleinern auf dem Gerät mit Vorschau; der Server entfernt EXIF ohne Bildbibliothek (ADR 0023) |
 | FO-03 | Dokumente | 8 | offen | Ohne Verbindung wartet das Foto auf dem Gerät und wird nachgesendet, sobald die Verbindung zurück ist; als … | Server prüft 24 Stunden und Einsatzende; Warteschlange ohne Verbindung folgt |
@@ -498,9 +498,9 @@ Regeln:
 | ER-05 | Kommunikation | 7 | umgesetzt | Optionaler regelmässiger Probealarm: sichtbarer Testalarm (wie der persönliche Testalarm, EI-42) mit … | Rhythmus, Wochentag, Uhrzeit, Gruppen; entfällt bei laufendem Einsatz |
 | ER-06 | Kommunikation | 7 | umgesetzt | Ohne Cron: Fälligkeiten prüft der Server bei angemeldeten Aufrufen; mehrere gleichzeitige Anfragen lösen … | `POST /faelligkeiten` und Cron (ADR 0022) |
 | ER-07 | Kommunikation | 7 | umgesetzt | «Meine Einsätze» zeigt der Person einen Hinweis mit Gründen, wenn eigene Apps nicht oder nur eingeschränkt … | Hinweis in der Übersicht der Organisation |
-| ER-08 | Kommunikation | 7 | offen | Datenschutz: Der Gerätezustand ist Personendaten; er ist in Datenauskunft und Löschung enthalten, entfällt … | Datenauskunft und Löschung mit Etappe 9 |
+| ER-08 | Kommunikation | 7 | umgesetzt | Datenschutz: Der Gerätezustand ist Personendaten; er ist in Datenauskunft und Löschung enthalten, entfällt … | 11i: Datenauskunft (Modulexport), Löschung mit dem Konto und über «Gerät abmelden» (DELETE geraete/zustand), Rechtliches nennt ihn; Aufruf beim Abmelden in der nativen App folgt mit ER-01 |
 | ER-09 | Kommunikation | 7 | umgesetzt | Grenze: Der Probealarm wird nicht je Person quittiert; Browser werden nicht verfolgt | Grenze übernommen |
-| ER-10 | Kommunikation | 7 | offen | Stiller Test der Partnerorganisationen (#60): Einmal am Tag (ein-/ausschaltbar, Standard ein) prüft der … | mit den Partnerorganisationen (Etappe 10) |
+| ER-10 | Kommunikation | 7 | umgesetzt | Stiller Test der Partnerorganisationen (#60): Einmal am Tag (ein-/ausschaltbar, Standard ein) prüft der … | 11i: Hintergrunddienst je Mandant (stündlich, Test fällig nach 24 h), Ampel und «Alle jetzt prüfen» in der Verwaltung |
 | FS-01 | Plattform | 2 | umgesetzt | Alle Seiten der Web-Oberfläche (Einsatz-App, Verwaltung, öffentliche Ansicht, Funk-Gastseite, … | Alle bisherigen Seiten; neue Seiten verwenden die gemeinsamen Farbvariablen |
 | FS-02 | Plattform | 2 | umgesetzt | Jede Person wählt das Farbschema je Gerät und Browser: «Automatisch (wie Gerät)» (Standard), «Dunkel» oder … | Wahl im Profil, Knopf ☀️/🌙 in der Kopfzeile |
 | FS-03 | Plattform | 2 | umgesetzt | Bei «Automatisch» folgt die Oberfläche der Geräteeinstellung auch während der Anzeige; die Farbe der … | |
@@ -521,6 +521,6 @@ Regeln:
 | ST-08 | Einsatz | 4 | umgesetzt | Ziel: Die Einsatzleitung kann einer Person jederzeit ein neues Ziel geben (PLS, Posten, Markierung, fester … | `PUT /einsaetze/{id}/ziel`, Push «Neues Ziel» an die Person, Person selbst nur Punkt oder kein Ziel |
 | ST-09 | Einsatz | 4 | umgesetzt | Warnung «Unterwegs / Ziel unbekannt», je Einsatztyp einschaltbar: Entfernt sich jemand vor Ort mehr als … | Status «Ziel unbekannt» ausserhalb des doppelten Radius, nur für die Einsatzleitung sichtbar |
 | ST-10 | Einsatz | 4 | umgesetzt | Anzeige: Karte «Mein Status» mit Statusknöpfen, Eintreffzeit, «Zum Ziel» und «Ziel entfernen»; Fenster … | Karte «Mein Status», Status und Eintreffzeit je Person, Gruppierung nach Rolle oder Status mit Zähler; «Zum Ziel» folgt mit der Navigation der nativen App |
-| ST-11 | Einsatz | 4 | offen | Auswertung: Replay zeigt den Status je Person, das AAR den Abschnitt «Statusverlauf», die Statistik pro … | Statuswechsel stehen im Einsatzlog; Replay, AAR-Abschnitt und Statistik offen |
+| ST-11 | Einsatz | 4 | umgesetzt | Auswertung: Replay zeigt den Status je Person, das AAR den Abschnitt «Statusverlauf», die Statistik pro … | 11i: Replay mit Status je Person, AAR-Abschnitt «Statusverlauf», Statistik mit Eintreffzeit Ø und Zeit vor Ort |
 | ST-12 | Einsatz | 4 | umgesetzt | Datenschutz: Status, Ziel und Verlauf sind Personendaten und in Datenauskunft, Löschung und Anonymisierung … | Spalten der Teilnahme im allgemeinen Datenexport und in der Datenauskunft; Austritt löscht Status und Ziel, die Anonymisierung löst die Teilnahme vom Konto und löscht das Ziel |
 | ST-13 | Einsatz | 4 | umgesetzt | Grenze: Keine Benachrichtigung beim Eintreffen; externe Einsatzkräfte ohne Status | Keine Benachrichtigung beim Eintreffen, Externe ohne Status |

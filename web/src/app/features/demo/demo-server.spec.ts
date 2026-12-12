@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { distanz } from '../lage/geo';
 import { BEISPIEL, PERSONEN } from './demo-daten';
-import { DemoServer, neuerStand, schritt } from './demo-server';
+import { DemoServer, neuerStand, schritt, vorgabenUebernehmen } from './demo-server';
 
 const ICH = { id: 'demo-ich', name: 'Ich' };
 const basis = '/api/t/_demo/';
@@ -120,6 +120,73 @@ describe('DemoServer', () => {
     expect(e.rettlinge[0].stand).toBe('Gerettet');
     expect(e.kraefte.map((k) => k.kontoId)).toContain(PERSONEN[4].id);
     expect(e.nachrichten.some((n) => n.text === 'Verstanden.')).toBe(true);
+  });
+
+  it('simuliert Notrufe: Carla löst aus, Beat quittiert; ein eigener wird quittiert (SO-07)', () => {
+    const { s } = server();
+    const e = s.stand.einsaetze[0];
+    const pfad = basis + `einsaetze/${e.einsatz.id}/`;
+    interface Stand {
+      notrufAn: boolean;
+      notrufe: { id: string; eigener: boolean; quittiert: string | null; name: string }[];
+    }
+    const stand = () => s.bearbeiten('GET', pfad + 'sicherheit', null)?.body as Stand;
+    expect(stand().notrufAn).toBe(true);
+    expect(s.bearbeiten('POST', pfad + 'notrufe', {})?.status).toBe(403);
+    s.bearbeiten('POST', pfad + 'annehmen', { einrueckoptionId: 'demo-opt-ort' });
+    for (let i = 0; i < 25; i++) {
+      s.takt();
+    }
+    const carla = stand().notrufe.find((n) => !n.eigener);
+    expect(carla?.name).toBe(PERSONEN[1].name);
+    expect(carla?.quittiert).toBeNull();
+    for (let i = 0; i < 3; i++) {
+      s.takt();
+    }
+    expect(stand().notrufe.find((n) => !n.eigener)?.quittiert).not.toBeNull();
+
+    expect(s.bearbeiten('POST', pfad + 'notrufe', {})?.status).toBe(200);
+    const eigener = stand().notrufe.find((n) => n.eigener)!;
+    expect(eigener.quittiert).toBeNull();
+    s.takt();
+    s.takt();
+    expect(stand().notrufe.find((n) => n.eigener)?.quittiert).not.toBeNull();
+    expect(s.bearbeiten('POST', pfad + `notrufe/${eigener.id}/beenden`, {})?.status).toBe(200);
+    for (let i = 0; i < 5; i++) {
+      s.takt();
+    }
+    expect(stand().notrufe).toEqual([]);
+    expect(e.log.some((z) => z.art === 'sos_ende')).toBe(true);
+  });
+
+  it('übernimmt ohne Daten die Vorgaben der Organisation (DM-08)', () => {
+    const stand = vorgabenUebernehmen(neuerStand(false, ICH), {
+      standorte: { kategorien: [], eigenschaften: [], standorte: [] },
+      typen: [
+        {
+          id: 'typ-1',
+          name: 'Fluss',
+          farbe: '#ff0000',
+          kategorie: 'Primaer',
+          funktionen: [],
+          darfStarten: false,
+          aufzeichnung: false,
+        },
+      ],
+    });
+    const s = new DemoServer(stand);
+    const typen = s.bearbeiten('GET', basis + 'einsatztypen', null)?.body as {
+      id: string;
+      darfStarten: boolean;
+    }[];
+    expect(typen.map((t) => t.id)).toEqual(['typ-1']);
+    expect(typen[0].darfStarten).toBe(true);
+    const kurz = s.bearbeiten('POST', basis + 'einsaetze', { einsatztypId: 'typ-1', meldung: 'X' })
+      ?.body as { typname: string };
+    expect(kurz.typname).toBe('Fluss');
+    expect(
+      vorgabenUebernehmen(neuerStand(true, ICH), { standorte: null, typen: [] }).typen,
+    ).toBeUndefined();
   });
 
   it('steht ohne Simulation still', () => {

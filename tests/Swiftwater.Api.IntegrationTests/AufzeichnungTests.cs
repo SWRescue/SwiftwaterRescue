@@ -23,7 +23,7 @@ public sealed class AufzeichnungTests(SwiftwaterApi api) : IClassFixture<Swiftwa
 
         // AR-01: beim Start wählbar, übersteuert die Vorauswahl des Typs
         var einsatz = await (await admin.SendenAsync($"{Org}/einsaetze", new EinsatzStartenAnfrage(typ.Id, "Aufzeichnung", null, null, null, true, null, true))).LesenAsync<EinsatzKurzDto>();
-        var option = konfiguration.Einrueckoptionen.Single(o => o.Code == "coordinator").Id;
+        var option = konfiguration.Einrueckoptionen.Single(o => o.Code == "direct").Id;
         (await admin.SendenAsync($"{Org}/einsaetze/{einsatz.Id}/annehmen", new AnnehmenAnfrage(option, true))).EnsureSuccessStatusCode();
         var lage = await (await admin.HolenAsync($"{Org}/einsaetze/{einsatz.Id}")).LesenAsync<EinsatzLageDto>();
         Assert.Equal("Laeuft", lage.Einsatz.Aufzeichnung);
@@ -31,7 +31,7 @@ public sealed class AufzeichnungTests(SwiftwaterApi api) : IClassFixture<Swiftwa
         // AR-03: Standortmeldungen werden aufgezeichnet, in der Pause nicht
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/standort", new StandortAnfrage(46.95, 7.44, 10, true))).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/einsaetze/{einsatz.Id}/aufzeichnung", new AufzeichnungAnfrage("pause"))).StatusCode);
-        Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/standort", new StandortAnfrage(46.96, 7.45, 10, true))).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/standort", new StandortAnfrage(46.96, 7.45, 10, false))).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict, (await admin.SendenAsync($"{Org}/einsaetze/{einsatz.Id}/aufzeichnung", new AufzeichnungAnfrage("pause"))).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/einsaetze/{einsatz.Id}/aufzeichnung", new AufzeichnungAnfrage("fortsetzen"))).StatusCode);
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/standort", new StandortAnfrage(46.97, 7.46, 10, true))).StatusCode);
@@ -50,8 +50,13 @@ public sealed class AufzeichnungTests(SwiftwaterApi api) : IClassFixture<Swiftwa
         Assert.Single(replay.Markierungen);
         Assert.Contains(replay.Log, l => l.Art == "aufzeichnung" && l.Daten["aktion"] == "pause");
 
-        // AR-05: löschen; Log bleibt
+        var raster = await (await admin.HolenAsync($"{Org}/einsaetze/{einsatz.Id}/absuche")).LesenAsync<AbsucheDto>();
+        Assert.NotEmpty(raster.Punkte);
+
+        // AR-05: löschen; Log bleibt, das Standortraster entfällt (SG-25)
         Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(new Uri($"{Org}/verwaltung/aufzeichnungen/{einsatz.Id}", UriKind.Relative), Ct)).StatusCode);
+        raster = await (await admin.HolenAsync($"{Org}/einsaetze/{einsatz.Id}/absuche")).LesenAsync<AbsucheDto>();
+        Assert.Empty(raster.Punkte);
         Assert.Equal(HttpStatusCode.NotFound, (await admin.HolenAsync($"{Org}/verwaltung/aufzeichnungen/{einsatz.Id}")).StatusCode);
         var log = await (await admin.HolenAsync($"{Org}/einsaetze/{einsatz.Id}/log")).LesenAsync<List<EinsatzlogDto>>();
         Assert.Contains(log, l => l.Art == "aufzeichnung" && l.Daten["aktion"] == "geloescht");

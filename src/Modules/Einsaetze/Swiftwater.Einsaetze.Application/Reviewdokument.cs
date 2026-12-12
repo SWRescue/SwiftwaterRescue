@@ -145,7 +145,7 @@ internal static partial class Reviewdokument
         }
 
         // LO-13: Wasserzeiten, Checklisten und Mängel aus den anderen Modulen
-        foreach (var abschnitt in new[] { Reviewabschnitte.Wasserzeiten, Reviewabschnitte.Checklisten }.Where(Zeigt))
+        foreach (var abschnitt in new[] { Reviewabschnitte.Wasserzeiten, Reviewabschnitte.Statusverlauf, Reviewabschnitte.Checklisten }.Where(Zeigt))
         {
             bloecke.Add(new Ueberschrift(T("review.abschnitt_" + abschnitt)));
             var tabellen = r.Tabellen.Where(t => t.Abschnitt == abschnitt).ToList();

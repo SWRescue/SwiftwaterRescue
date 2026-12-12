@@ -16,6 +16,18 @@ internal sealed class FoederationSpeicher(FoederationDbContext db) : IFoederatio
     public Task<Partner?> NachInternerKennungAsync(string kennung, CancellationToken ct) =>
         db.Partner.FirstOrDefaultAsync(p => p.Art == Partnerart.Intern && p.Kennung == kennung, ct);
 
+    public async Task<Foederationseinstellung> EinstellungAsync(CancellationToken ct)
+    {
+        var e = await db.Einstellungen.FirstOrDefaultAsync(ct);
+        if (e is null)
+        {
+            e = Foederationseinstellung.Neu();
+            db.Einstellungen.Add(e);
+        }
+
+        return e;
+    }
+
     public void Hinzufuegen(Partner partner) => db.Partner.Add(partner);
 
     public void Entfernen(Partner partner) => db.Partner.Remove(partner);

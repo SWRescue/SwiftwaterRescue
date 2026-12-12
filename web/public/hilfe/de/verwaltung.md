@@ -133,6 +133,8 @@ Datenschutzauszug je Person (PDF oder ZIP) und Export aller Daten der Organisati
 
 Vereinbarungen mit Partnerorganisationen: Adresse, Schlüssel, freigegebene Gruppen und Zuordnung der Einsatztypen. «Verbindung testen» prüft beide Richtungen.
 
+Der stille Test prüft einmal am Tag alle aktiven Partner (abschaltbar); «Alle jetzt prüfen» löst ihn sofort aus. Die Ampel zeigt rot ohne Schlüssel oder Verbindung, gelb, wenn noch nicht geprüft oder der Partner keinen unserer Einsatztypen zugeordnet hat (ein Aufgebot käme nicht an), sonst grün.
+
 ## AI-Assistent {#assistent}
 
 Anbieter, Schlüssel, Freigabe je Rolle und Einsatztyp, Datenschutzfilter und Tageslimiten des AI-Assistenten.

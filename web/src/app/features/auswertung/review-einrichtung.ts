@@ -35,7 +35,7 @@ export const FELDARTEN = [
   'check',
   'img',
 ];
-export const ABSCHNITTE = ['inc', 'people', 'res', 'ext', 'wt', 'chk', 'fb', 'log'];
+export const ABSCHNITTE = ['inc', 'people', 'res', 'ext', 'wt', 'st', 'chk', 'fb', 'log'];
 /** Fragearten des Einsatzfeedbacks: wie im Review, ohne Bilder (LO-18). */
 export const FEEDBACKARTEN = FELDARTEN.filter((a) => a !== 'img');
 

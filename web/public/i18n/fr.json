@@ -2601,7 +2601,9 @@
     "zeige_markierungen": "Marquages",
     "zeige_nachrichten": "Messages",
     "zeige_pls": "DPC",
-    "pause_hinweis": "Enregistrement en pause"
+    "pause_hinweis": "Enregistrement en pause",
+    "notruf": "Urgence",
+    "zeige_abdeckung": "Zones fouillées"
   },
   "rechtliches": {
     "titel": "Mentions légales, licences et protection des données",
@@ -2632,7 +2634,7 @@
     "bereich_helikopter": "Aéronefs (ADS-B)",
     "bereich_hydro": "Débit, niveau et température de l'eau",
     "ds_daten_titel": "Données traitées",
-    "ds_daten": "Compte (nom, nom d'utilisateur, e-mail, téléphone, langue), affiliation, rôles, groupes d'intervention, formation, absences, participations aux interventions avec statut, position pendant la participation, messages, enregistrements vocaux radio, photos, listes de contrôle, journal d'intervention et, si activés, enregistrements des déplacements.",
+    "ds_daten": "Compte (nom, nom d'utilisateur, e-mail, téléphone, langue), affiliation, rôles, groupes d'intervention, formation, absences, participations aux interventions avec statut, position pendant la participation, messages, enregistrements vocaux radio, photos, listes de contrôle, journal d'intervention et, si activés, enregistrements des déplacements. L’état de l’appareil (batterie, réseau, notifications, version de l’app) sert à la joignabilité ; il est supprimé à la déconnexion de l’appareil et avec le compte.",
     "ds_zweck_titel": "Finalité",
     "ds_zweck": "Les données servent à alarmer, coordonner et documenter les interventions et exercices ainsi qu'à la formation et à l'évaluation. Elles ne sont ni utilisées à des fins publicitaires ni vendues.",
     "ds_aufbewahrung_titel": "Conservation",
@@ -2724,7 +2726,10 @@
     "hinweis_personen": "Temps d'intervention de l'acceptation jusqu'à la sortie ou la fin de l'intervention ; temps de réaction de l'alarme à la première acceptation (sans exercices) ; distance selon l'enregistrement.",
     "suchgebiet": "Zone de recherche atteinte",
     "fahrten": "Trajets",
-    "fahrt_km": "Distance parcourue"
+    "fahrt_km": "Distance parcourue",
+    "eintreffen": "Temps d'arrivée moy. (min)",
+    "vor_ort": "Temps sur place",
+    "wasserzeit": "Temps dans l'eau"
   },
   "meine_einsaetze": {
     "titel": "Mes interventions",
@@ -2942,7 +2947,12 @@
     "chk_punkt": "Point",
     "chk_bemerkung": "Remarque",
     "chk_gemeldet": "Signalé",
-    "chk_relevant": "Pertinent pour l’intervention"
+    "chk_relevant": "Pertinent pour l’intervention",
+    "abschnitt_st": "Historique des statuts",
+    "st_status": "Statut",
+    "st_art": "Type",
+    "st_automatisch": "automatique",
+    "st_manuell": "signalé"
   },
   "archiv": {
     "titel": "Archive d’intervention",
@@ -3174,7 +3184,16 @@
     "zeigen": "Afficher",
     "extern": "externe",
     "keine_kraefte": "Aucun intervenant avec position.",
-    "keine_partnerlage": "Pas encore de situation des organisations partenaires."
+    "keine_partnerlage": "Pas encore de situation des organisations partenaires.",
+    "stiller_test": "Test silencieux",
+    "stiller_test_hinweis": "Une fois par jour, le serveur vérifie la connexion avec chaque organisation partenaire active. Rouge : sans clé ou sans connexion ; jaune : pas encore vérifié ou le partenaire n’a associé aucun de nos types d’intervention (une alarme n’arriverait pas) ; vert : en ordre.",
+    "taeglich": "Vérifier une fois par jour",
+    "alle_testen": "Tout vérifier maintenant",
+    "alle_getestet": "Tous les partenaires ont été vérifiés.",
+    "letzter_test": "Dernier test silencieux",
+    "ampel_rot": "Pas de connexion",
+    "ampel_gelb": "Non vérifié ou aucun de nos types d’intervention associé",
+    "ampel_gruen": "En ordre"
   },
   "version": {
     "version": "Version {{version}}",

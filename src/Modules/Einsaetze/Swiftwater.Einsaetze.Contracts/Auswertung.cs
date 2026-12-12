@@ -74,6 +74,9 @@ public sealed record AnzahlDto(string Name, int Anzahl);
 /// <param name="Suchgebiet">Teilnahmen, bei denen die Person das Suchgebiet erreicht hat (EK-06).</param>
 /// <param name="Fahrten">Erkannte Fahrten (EK-05).</param>
 /// <param name="FahrtMeter">Fahrstrecke in Metern (Luftlinie je Abschnitt).</param>
+/// <param name="EintreffMittel">Ø Sekunden vom Einrücken bis «Vor Ort» (ST-11); null ohne Eintreffen.</param>
+/// <param name="VorOrtSekunden">Zeit vor Ort in Sekunden (ST-11).</param>
+/// <param name="Wassersekunden">Wasserzeit in Sekunden (WZT-08).</param>
 public sealed record PersonKennzahlenDto(
     Guid KontoId,
     string Name,
@@ -85,7 +88,17 @@ public sealed record PersonKennzahlenDto(
     IReadOnlyList<AnzahlDto> Einrueckoptionen,
     int Suchgebiet = 0,
     int Fahrten = 0,
-    double FahrtMeter = 0);
+    double FahrtMeter = 0,
+    double? EintreffMittel = null,
+    double VorOrtSekunden = 0,
+    double Wassersekunden = 0);
+
+/// <summary>Abgeschlossene Wasserzeiten je Einsatz und Person (WZT-08); das Modul Sicherheit liefert sie.</summary>
+public interface IWasserzeitsummen
+{
+    /// <summary>Sekunden je (Einsatz, Konto); mit <paramref name="kontoId"/> nur diese Person.</summary>
+    Task<IReadOnlyDictionary<(Guid Einsatz, Guid Konto), double>> SekundenAsync(IReadOnlyCollection<Guid> einsatzIds, Guid? kontoId, CancellationToken ct);
+}
 
 /// <summary>Teilnahmen in einem Monat.</summary>
 /// <param name="Monat">Jahr und Monat, z. B. 2026-11.</param>

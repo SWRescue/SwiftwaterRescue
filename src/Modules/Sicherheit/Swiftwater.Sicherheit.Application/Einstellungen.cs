@@ -132,6 +132,7 @@ public static class SicherheitApplication
         services.AddScoped<ITeilnahmeBeendet, SicherheitTeilnahmeEnde>();
         services.AddScoped<IPersonEntfernt, SicherheitPersonEntfernt>();
         services.AddScoped<IReviewquelle, WasserzeitReviewquelle>();
+        services.AddScoped<IWasserzeitsummen, Wasserzeitsummen>();
         return services;
     }
 

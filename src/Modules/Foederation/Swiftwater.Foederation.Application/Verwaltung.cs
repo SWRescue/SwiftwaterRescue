@@ -16,6 +16,11 @@ public sealed record PartnerEntfernenBefehl(Guid Akteur, Guid Id);
 
 public sealed record PartnerTestBefehl(Guid Akteur, Guid Id);
 
+/// <summary>Stiller Test aller aktiven Partner (ER-10); ohne Akteur vom Hintergrunddienst, dann nur wenn fällig.</summary>
+public sealed record StillerTestBefehl(Guid? Akteur);
+
+public sealed record PartnertestEinstellenBefehl(Guid Akteur, bool TaeglichTesten);
+
 /// <summary>
 /// Verwaltung der Partnerorganisationen (PO-01, PO-03): Vereinbarungen mit Adresse und Schlüssel bzw. mit einem
 /// Mandanten derselben Plattform, Freigaben (Einsatzgruppen, Zuordnung der Einsatztypen) und «Verbindung testen».
@@ -34,7 +39,9 @@ public sealed class FoederationVerwaltung(
     IHandler<FoederationVerwaltungAbfrage, FoederationVerwaltungDto>,
     IHandler<PartnerSpeichernBefehl, PartnerGespeichertDto>,
     IHandler<PartnerEntfernenBefehl, Erledigt>,
-    IHandler<PartnerTestBefehl, PartnertestDto>
+    IHandler<PartnerTestBefehl, PartnertestDto>,
+    IHandler<StillerTestBefehl, FoederationVerwaltungDto>,
+    IHandler<PartnertestEinstellenBefehl, FoederationVerwaltungDto>
 {
     public const string Logbereich = "foederation";
 
@@ -48,7 +55,49 @@ public sealed class FoederationVerwaltung(
         var gruppenliste = (await gruppen.GruppenAsync(ct)).Where(g => g.Aktiv).OrderBy(g => g.Name, StringComparer.CurrentCulture)
             .Select(g => new PartnereintragDto(g.Id.ToString(), g.Name)).ToList();
         var partner = (await speicher.PartnerAsync(ct)).OrderBy(p => p.Name, StringComparer.CurrentCulture).Select(Dto).ToList();
-        return new FoederationVerwaltungDto(instanz.Adresse, eigene?.Kennung ?? string.Empty, partner, typen, gruppenliste);
+        var einstellung = await speicher.EinstellungAsync(ct);
+        return new FoederationVerwaltungDto(instanz.Adresse, eigene?.Kennung ?? string.Empty, partner, typen, gruppenliste, einstellung.TaeglichTesten, einstellung.LetzterTest);
+    }
+
+    public async Task<Result<FoederationVerwaltungDto>> Handle(PartnertestEinstellenBefehl befehl, CancellationToken ct)
+    {
+        var e = await speicher.EinstellungAsync(ct);
+        e.Setzen(befehl.TaeglichTesten);
+        await speicher.SpeichernAsync(ct);
+        await log.SchreibenAsync(Logstufe.Info, Logbereich, $"Stiller Test der Partner {(befehl.TaeglichTesten ? "eingeschaltet" : "ausgeschaltet")}.", befehl.Akteur, ct);
+        return await Handle(new FoederationVerwaltungAbfrage(), ct);
+    }
+
+    /// <summary>
+    /// Stiller Test (ER-10): prüft jeden aktiven Partner mit Schlüssel in beide Richtungen; Partner ohne Schlüssel bleiben rot.
+    /// Der Hintergrunddienst (ohne Akteur) prüft nur, wenn der Test eingeschaltet und seit einem Tag nicht gelaufen ist.
+    /// </summary>
+    public async Task<Result<FoederationVerwaltungDto>> Handle(StillerTestBefehl befehl, CancellationToken ct)
+    {
+        var e = await speicher.EinstellungAsync(ct);
+        var jetzt = zeit.GetUtcNow();
+        if (befehl.Akteur is null && !e.Faellig(jetzt))
+        {
+            return await Handle(new FoederationVerwaltungAbfrage(), ct);
+        }
+
+        e.Getestet(jetzt);
+        await speicher.SpeichernAsync(ct);
+        var partner = (await speicher.PartnerAsync(ct)).Where(p => p.Bereit).ToList();
+        var rot = 0;
+        foreach (var p in partner)
+        {
+            var (_, _, fehler, _, _) = await TestenAsync(p, ct);
+            rot += fehler is null ? 0 : 1;
+        }
+
+        await log.SchreibenAsync(
+            rot == 0 ? Logstufe.Info : Logstufe.Warnung,
+            Logbereich,
+            $"Stiller Test: {partner.Count} Partner geprüft, {rot} ohne Verbindung.",
+            befehl.Akteur,
+            ct);
+        return await Handle(new FoederationVerwaltungAbfrage(), ct);
     }
 
     public async Task<Result<PartnerGespeichertDto>> Handle(PartnerSpeichernBefehl befehl, CancellationToken ct)
@@ -169,6 +218,18 @@ public sealed class FoederationVerwaltung(
             return Fehler.Konflikt("foederation.nicht_bereit", "Die Partnerorganisation ist gesperrt oder hat keinen Schlüssel.");
         }
 
+        var ergebnis = await TestenAsync(p, ct);
+        await log.SchreibenAsync(
+            ergebnis.Fehler is null ? Logstufe.Info : Logstufe.Warnung,
+            Logbereich,
+            $"Verbindung zu «{p.Name}» getestet: {(ergebnis.Fehler is null ? "in Ordnung" : ergebnis.Fehler)} ({ergebnis.Ms} ms).",
+            befehl.Akteur,
+            ct);
+        return ergebnis;
+    }
+
+    private async Task<PartnertestDto> TestenAsync(Partner p, CancellationToken ct)
+    {
         var antwort = await kanal.SendenAsync(p, Begruessung.Route, new JsonObject { ["rueck"] = true }, ct);
         var jetzt = zeit.GetUtcNow();
         var info = antwort.Ok ? Begruessung.Lesen(antwort.Daten, jetzt) : null;
@@ -177,12 +238,6 @@ public sealed class FoederationVerwaltung(
         var fehler = antwort.Ok ? (zurueck ? null : Text(rueck?["fehler"]) ?? "foederation.rueckweg") : antwort.Fehlercode;
         p.Ergebnis(jetzt, fehler, info);
         await speicher.SpeichernAsync(ct);
-        await log.SchreibenAsync(
-            fehler is null ? Logstufe.Info : Logstufe.Warnung,
-            Logbereich,
-            $"Verbindung zu «{p.Name}» getestet: {(fehler is null ? "in Ordnung" : fehler)} ({antwort.Ms} ms).",
-            befehl.Akteur,
-            ct);
         return new PartnertestDto(antwort.Ok, zurueck, fehler, antwort.Ms, info is null ? null : InfoDto(info));
     }
 
@@ -199,7 +254,14 @@ public sealed class FoederationVerwaltung(
         p.Typen.Select(t => new TypzuordnungDto(t.PartnerTyp, t.EigenerTyp)).ToList(),
         p.Info is null ? null : InfoDto(p.Info),
         p.Geprueft,
-        p.Fehler);
+        p.Fehler,
+        p.Ampel switch
+        {
+            Partnerampel.Rot => "rot",
+            Partnerampel.Gelb => "gelb",
+            Partnerampel.Gruen => "gruen",
+            _ => null,
+        });
 
     private static PartnerinfoDto InfoDto(Partnerinfo i) => new(
         i.Name,

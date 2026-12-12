@@ -52,6 +52,19 @@ interface DemoEinsatz {
   /** Antworten auf eigene Nachrichten: fällig ab Takt. */
   antworten: { takt: number; text: string }[];
   beispiel: boolean;
+  /** Notrufe (SO-07); fehlt in älteren gespeicherten Ständen. */
+  notrufe?: DemoNotruf[];
+}
+
+/** Notruf im Demo (SO-07). */
+interface DemoNotruf {
+  id: string;
+  kontoId: string;
+  ausgeloest: string;
+  /** Takt beim Auslösen: die simulierte Einsatzleitung quittiert zwei Schritte später. */
+  takt: number;
+  quittiert: string | null;
+  quittiertVon: string | null;
 }
 
 /** Gespeicherter Stand des Demos (sessionStorage, DM-03). */
@@ -65,6 +78,26 @@ export interface DemoStand {
   zaehler: number;
   einsaetze: DemoEinsatz[];
   standorte: FesteStandorteDto;
+  /** Einsatztypen der Organisation als Vorgaben (DM-08); leer = Demo-Typen. */
+  typen?: EinsatztypKurzDto[];
+}
+
+/** Vorgaben der Organisation für ein Demo «ohne Daten» (DM-08), nur gelesen beim Start. */
+export interface DemoVorgaben {
+  standorte: FesteStandorteDto | null;
+  typen: EinsatztypKurzDto[];
+}
+
+/** Übernimmt die Vorgaben der Organisation in einen leeren Stand (DM-08). */
+export function vorgabenUebernehmen(s: DemoStand, v: DemoVorgaben): DemoStand {
+  if (s.beispiel) {
+    return s;
+  }
+  if (v.standorte) {
+    s.standorte = v.standorte;
+  }
+  s.typen = v.typen.map((t) => ({ ...t, funktionen: DEMO_FUNKTIONEN }));
+  return s;
 }
 
 /** Ein Schritt der Simulation dauert so viele Sekunden. */
@@ -400,6 +433,9 @@ export class DemoServer {
   }
 
   private typen(): EinsatztypKurzDto[] {
+    if (this.stand.typen?.length) {
+      return this.stand.typen.map((t) => ({ ...t, darfStarten: this.stand.leitung }));
+    }
     return [
       {
         id: TYP_ID,
@@ -468,7 +504,7 @@ export class DemoServer {
       case 'log':
         return ok(this.log(e));
       case 'sicherheit':
-        return ok(SICHERHEIT_AUS);
+        return ok(this.sicherheit(e));
       case 'uebung':
         return ok({
           uebung: false,
@@ -656,6 +692,12 @@ export class DemoServer {
     }
     const typ = String(b['einsatztypId'] ?? TYP_ID);
     const e = einsatzAnlegen(this.stand, typ, meldung, this.stand.ich, this.jetzt(), false);
+    const vorgabe = this.stand.typen?.find((t) => t.id === typ);
+    if (vorgabe) {
+      e.einsatz.typname = vorgabe.name;
+      e.einsatz.typfarbe = vorgabe.farbe;
+      e.einsatz.kategorie = vorgabe.kategorie;
+    }
     kraftAnlegen(e, this.stand.ich, 'demo-opt-leitung', null, this.jetzt());
     this.geaendert(e.einsatz.id);
     return ok(this.kurz(e));
@@ -692,6 +734,47 @@ export class DemoServer {
         } else {
           kraftAnlegen(e, this.stand.ich, option, null, jetzt);
         }
+        return ok();
+      }
+      case 'POST notrufe': {
+        if (!this.ich(e)) {
+          return fehler(403, 'einsatz.keine_teilnahme');
+        }
+        const n = (e.notrufe ??= []);
+        if (!n.some((x) => x.kontoId === ich)) {
+          n.push({
+            id: id(this.stand, 'sos'),
+            kontoId: ich,
+            ausgeloest: iso(jetzt),
+            takt: e.takt,
+            quittiert: null,
+            quittiertVon: null,
+          });
+          loggen(e, ich, 'sos', {}, jetzt);
+        }
+        return ok();
+      }
+      case 'POST notrufe/x/quittieren': {
+        const fehlt = nurLeitung();
+        if (fehlt) {
+          return fehlt;
+        }
+        const n = e.notrufe?.find((x) => x.id === y);
+        if (!n) {
+          return fehler(404, 'sicherheit.notruf_unbekannt');
+        }
+        this.quittieren(e, n, ich, jetzt);
+        return ok();
+      }
+      case 'POST notrufe/x/beenden': {
+        const n = e.notrufe?.find((x) => x.id === y);
+        if (!n) {
+          return fehler(404, 'sicherheit.notruf_unbekannt');
+        }
+        if (n.kontoId !== ich && !this.leitung(e)) {
+          return fehler(403, 'einsatz.keine_leitung');
+        }
+        this.notrufBeenden(e, n, ich, jetzt);
         return ok();
       }
       case 'POST austreten':
@@ -1013,6 +1096,7 @@ export class DemoServer {
       e.takt++;
       let anders = this.bewegen(e, jetzt);
       anders = (e.beispiel ? this.beispiel(e, jetzt) : this.eigener(e, jetzt)) || anders;
+      anders = this.notrufe(e, jetzt) || anders;
       for (const a of e.antworten.filter((x) => x.takt <= e.takt)) {
         const k = e.kraefte.find((z) => z.kontoId !== this.stand.ich.id);
         if (k) {
@@ -1025,6 +1109,96 @@ export class DemoServer {
         this.geaendert(e.einsatz.id);
       }
     }
+  }
+
+  /** Sicherheitsstand des Demos: nur der Notruf ist eingeschaltet (SO-07). */
+  private sicherheit(e: DemoEinsatz): SicherheitsstandDto {
+    const ich = this.stand.ich.id;
+    const leitung = this.leitung(e);
+    return {
+      ...SICHERHEIT_AUS,
+      notrufAn: true,
+      notrufe: (e.notrufe ?? []).map((n) => {
+        const k = e.kraefte.find((x) => x.kontoId === n.kontoId);
+        return {
+          id: n.id,
+          kontoId: n.kontoId,
+          name: this.name(n.kontoId) ?? '',
+          ausgeloest: n.ausgeloest,
+          automatisch: false,
+          breite: k?.breite ?? null,
+          laenge: k?.laenge ?? null,
+          quittiert: n.quittiert,
+          quittiertVon: n.quittiertVon ? (this.name(n.quittiertVon) ?? null) : null,
+          eigener: n.kontoId === ich,
+          darfBeenden: n.kontoId === ich || leitung,
+        };
+      }),
+    };
+  }
+
+  private quittieren(e: DemoEinsatz, n: DemoNotruf, von: string, jetzt: number): void {
+    if (n.quittiert) {
+      return;
+    }
+    n.quittiert = iso(jetzt);
+    n.quittiertVon = von;
+    loggen(e, von, 'sos_quittiert', { person: this.name(n.kontoId) ?? '' }, jetzt);
+  }
+
+  private notrufBeenden(e: DemoEinsatz, n: DemoNotruf, von: string, jetzt: number): void {
+    e.notrufe = (e.notrufe ?? []).filter((x) => x.id !== n.id);
+    loggen(e, von, 'sos_ende', { person: this.name(n.kontoId) ?? '' }, jetzt);
+  }
+
+  /**
+   * Notrufe der Simulation (SO-07): Ein eigener Notruf wird zwei Schritte später von der simulierten Einsatzleitung
+   * quittiert; im Beispiel löst Carla einen Notruf aus, Beat quittiert ihn, und Carla beendet ihn wieder.
+   */
+  private notrufe(e: DemoEinsatz, jetzt: number): boolean {
+    let a = false;
+    const ich = this.stand.ich.id;
+    const leitung =
+      e.kraefte.find((k) => k.kontoId !== ich && k.leitung) ??
+      e.kraefte.find((k) => k.kontoId !== ich);
+    for (const n of e.notrufe ?? []) {
+      if (n.kontoId === ich && !n.quittiert && leitung && e.takt >= n.takt + 2) {
+        this.quittieren(e, n, leitung.kontoId, jetzt);
+        a = true;
+      }
+    }
+    if (!e.beispiel) {
+      return a;
+    }
+    const [beat, carla] = PERSONEN;
+    a =
+      this.einmal(e, 'sos', 25, () => {
+        (e.notrufe ??= []).push({
+          id: id(this.stand, 'sos'),
+          kontoId: carla.id,
+          ausgeloest: iso(jetzt),
+          takt: e.takt,
+          quittiert: null,
+          quittiertVon: null,
+        });
+        loggen(e, carla.id, 'sos', {}, jetzt);
+      }) || a;
+    a =
+      this.einmal(e, 'sos_quittiert', 28, () => {
+        const n = e.notrufe?.find((x) => x.kontoId === carla.id);
+        if (n) {
+          this.quittieren(e, n, beat.id, jetzt);
+        }
+      }) || a;
+    a =
+      this.einmal(e, 'sos_ende', 33, () => {
+        const n = e.notrufe?.find((x) => x.kontoId === carla.id);
+        if (n) {
+          this.notrufBeenden(e, n, carla.id, jetzt);
+          this.senden(e, carla.id, 'Fehlalarm, bin ausgerutscht – alles in Ordnung.', jetzt);
+        }
+      }) || a;
+    return a;
   }
 
   private bewegen(e: DemoEinsatz, jetzt: number): boolean {

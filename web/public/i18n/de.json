@@ -2601,7 +2601,9 @@
     "zeige_markierungen": "Markierungen",
     "zeige_nachrichten": "Nachrichten",
     "zeige_pls": "PLS",
-    "pause_hinweis": "Aufzeichnung pausiert"
+    "pause_hinweis": "Aufzeichnung pausiert",
+    "notruf": "Notruf",
+    "zeige_abdeckung": "Abgesucht"
   },
   "rechtliches": {
     "titel": "Impressum, Lizenzen & Datenschutz",
@@ -2632,7 +2634,7 @@
     "bereich_helikopter": "Luftfahrzeuge (ADS-B)",
     "bereich_hydro": "Abfluss, Pegel und Wassertemperatur",
     "ds_daten_titel": "Bearbeitete Daten",
-    "ds_daten": "Konto (Name, Benutzername, E-Mail, Telefon, Sprache), Mitgliedschaft, Rollen, Einsatzgruppen, Ausbildung, Abwesenheiten, Teilnahmen an Einsätzen mit Status, Standort während der Teilnahme, Nachrichten, Sprachaufnahmen im Funk, Fotos, Checklisten, Einsatzlog und, falls eingeschaltet, Aufzeichnungen der Bewegungen.",
+    "ds_daten": "Konto (Name, Benutzername, E-Mail, Telefon, Sprache), Mitgliedschaft, Rollen, Einsatzgruppen, Ausbildung, Abwesenheiten, Teilnahmen an Einsätzen mit Status, Standort während der Teilnahme, Nachrichten, Sprachaufnahmen im Funk, Fotos, Checklisten, Einsatzlog und, falls eingeschaltet, Aufzeichnungen der Bewegungen. Der Gerätezustand (Akku, Netz, Benachrichtigungen, App-Version) dient der Erreichbarkeit; er wird mit der Abmeldung des Geräts und mit dem Konto gelöscht.",
     "ds_zweck_titel": "Zweck",
     "ds_zweck": "Die Daten dienen der Alarmierung, Koordination und Dokumentation von Einsätzen und Übungen sowie der Ausbildung und Auswertung. Sie werden nicht für Werbung verwendet und nicht verkauft.",
     "ds_aufbewahrung_titel": "Aufbewahrung",
@@ -2724,7 +2726,10 @@
     "hinweis_personen": "Einsatzzeit von der Annahme bis zum Austritt bzw. Einsatzende; Reaktionszeit vom Alarm bis zur ersten Annahme (ohne Übungen); Weg laut Aufzeichnung.",
     "suchgebiet": "Suchgebiet erreicht",
     "fahrten": "Fahrten",
-    "fahrt_km": "Fahrstrecke"
+    "fahrt_km": "Fahrstrecke",
+    "eintreffen": "Eintreffzeit Ø (min)",
+    "vor_ort": "Zeit vor Ort",
+    "wasserzeit": "Wasserzeit"
   },
   "meine_einsaetze": {
     "titel": "Meine Einsätze",
@@ -2942,7 +2947,12 @@
     "chk_punkt": "Punkt",
     "chk_bemerkung": "Bemerkung",
     "chk_gemeldet": "Gemeldet",
-    "chk_relevant": "Einsatzrelevant"
+    "chk_relevant": "Einsatzrelevant",
+    "abschnitt_st": "Statusverlauf",
+    "st_status": "Status",
+    "st_art": "Art",
+    "st_automatisch": "automatisch",
+    "st_manuell": "gemeldet"
   },
   "archiv": {
     "titel": "Einsatzarchiv",
@@ -3174,7 +3184,16 @@
     "zeigen": "Zeigen",
     "extern": "extern",
     "keine_kraefte": "Keine Einsatzkräfte mit Standort.",
-    "keine_partnerlage": "Noch keine Lage der Partnerorganisationen."
+    "keine_partnerlage": "Noch keine Lage der Partnerorganisationen.",
+    "stiller_test": "Stiller Test",
+    "stiller_test_hinweis": "Der Server prüft einmal am Tag die Verbindung zu jeder aktiven Partnerorganisation. Rot: ohne Schlüssel oder Verbindung; gelb: noch nicht geprüft oder der Partner hat keinen unserer Einsatztypen zugeordnet (ein Aufgebot käme nicht an); grün: in Ordnung.",
+    "taeglich": "Einmal am Tag prüfen",
+    "alle_testen": "Alle jetzt prüfen",
+    "alle_getestet": "Alle Partner geprüft.",
+    "letzter_test": "Letzter stiller Test",
+    "ampel_rot": "Keine Verbindung",
+    "ampel_gelb": "Ungeprüft oder ohne Zuordnung unserer Einsatztypen",
+    "ampel_gruen": "In Ordnung"
   },
   "version": {
     "version": "Version {{version}}",

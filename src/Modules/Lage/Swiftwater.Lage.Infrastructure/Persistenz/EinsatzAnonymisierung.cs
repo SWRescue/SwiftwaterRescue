@@ -1,13 +1,24 @@
+using Microsoft.EntityFrameworkCore;
 using Swiftwater.Infrastructure.Datenbank;
+using Swiftwater.Lage.Domain;
 using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Lage.Infrastructure.Persistenz;
 
-/// <summary>Markierungen und abgesuchte Strecken eines beendeten Einsatzes anonymisieren (LO-07).</summary>
+/// <summary>
+/// Markierungen und abgesuchte Strecken eines beendeten Einsatzes anonymisieren (LO-07); mit der Aufzeichnung entfällt
+/// das Standortraster (SG-25), von Hand markierte Abschnitte bleiben.
+/// </summary>
 internal sealed class LageAnonymisierung(LageDbContext db) : IEinsatzAnonymisierung
 {
     public async Task AnonymisierenAsync(Anonymisierungsauftrag a, CancellationToken ct)
     {
+        if (a.Stufe == Anonymisierungsstufen.Aufzeichnung)
+        {
+            await db.Absuche.Where(x => x.EinsatzId == a.EinsatzId && x.Art == Absucheart.Standort).ExecuteDeleteAsync(ct);
+            return;
+        }
+
         if (!Anonymisierungshilfe.KontenErsetzen(a.Stufe))
         {
             return;

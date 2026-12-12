@@ -81,6 +81,18 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
                 <dd>{{ minuten(p.reaktionMittel) }}</dd>
               </div>
               <div>
+                <dt>{{ t('statistik.eintreffen') }}</dt>
+                <dd>{{ minuten(p.eintreffMittel ?? null) }}</dd>
+              </div>
+              <div>
+                <dt>{{ t('statistik.vor_ort') }}</dt>
+                <dd>{{ dauer(p.vorOrtSekunden ?? 0) }}</dd>
+              </div>
+              <div>
+                <dt>{{ t('statistik.wasserzeit') }}</dt>
+                <dd>{{ dauer(p.wassersekunden ?? 0) }}</dd>
+              </div>
+              <div>
                 <dt>{{ t('statistik.suchgebiet') }}</dt>
                 <dd>{{ p.suchgebiet ?? 0 }}</dd>
               </div>

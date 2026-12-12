@@ -48,6 +48,7 @@ const partner: PartnerDto = {
   },
   geprueft: '2026-12-11T10:00:00Z',
   fehler: null,
+  ampel: 'gruen',
 };
 
 const verwaltung: FoederationVerwaltungDto = {
@@ -56,6 +57,8 @@ const verwaltung: FoederationVerwaltungDto = {
   partner: [partner],
   typen: [{ id: 't1', name: 'Einsatz' }],
   gruppen: [{ id: 'g1', name: 'Gruppe 1' }],
+  taeglichTesten: true,
+  letzterTest: '2026-12-11T09:00:00Z',
 };
 
 describe('Partnerorganisationen', () => {
@@ -112,6 +115,9 @@ describe('Partnerorganisationen', () => {
     fixture.detectChanges();
     const el: HTMLElement = fixture.nativeElement;
     expect(el.querySelector('[data-test="liste"]')?.textContent).toContain('Nachbarn');
+    expect(el.querySelector('[data-test="ampel"]')?.className).toContain('gruen');
+    expect((el.querySelector('[data-test="taeglich"]') as HTMLInputElement).checked).toBe(true);
+    expect(el.querySelector('[data-test="letzter-test"]')).not.toBeNull();
     expect(el.querySelector('[data-test="eigene"]')?.textContent).toContain(
       'https://wir.example.ch',
     );

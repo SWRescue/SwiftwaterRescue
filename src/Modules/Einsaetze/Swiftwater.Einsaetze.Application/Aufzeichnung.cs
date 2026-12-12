@@ -118,7 +118,7 @@ public sealed class ReplayAbfrageHandler(EinsatzDienst dienst, ILageverlauf lage
 /// <summary>Aufzeichnung eines Einsatzes löschen (AR-05); Recht «Endgültig löschen». Log und übrige Daten bleiben.</summary>
 public sealed record AufzeichnungLoeschenBefehl(Guid Akteur, Guid EinsatzId);
 
-public sealed class AufzeichnungLoeschenHandler(EinsatzDienst dienst) : IHandler<AufzeichnungLoeschenBefehl, Erledigt>
+public sealed class AufzeichnungLoeschenHandler(EinsatzDienst dienst, IEnumerable<IEinsatzAnonymisierung> module) : IHandler<AufzeichnungLoeschenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(AufzeichnungLoeschenBefehl anfrage, CancellationToken ct)
     {
@@ -134,6 +134,14 @@ public sealed class AufzeichnungLoeschenHandler(EinsatzDienst dienst) : IHandler
 
         await dienst.Speicher.AufzeichnungLoeschenAsync(e.Id, ct);
         e.AufzeichnungLoeschen();
+
+        // SG-25: Die Module löschen, was zur Aufzeichnung gehört (z. B. das Standortraster); Konten bleiben
+        var auftrag = new Anonymisierungsauftrag(e.Id, Anonymisierungsstufen.Aufzeichnung, k => k, _ => string.Empty, t => t);
+        foreach (var modul in module)
+        {
+            await modul.AnonymisierenAsync(auftrag, ct);
+        }
+
         dienst.Loggen(e.Id, anfrage.Akteur, "aufzeichnung", new Dictionary<string, string> { ["aktion"] = "geloescht" });
         await dienst.Speicher.SpeichernAsync(ct);
         await dienst.Meldungen.GeaendertAsync(e.Id, ct);

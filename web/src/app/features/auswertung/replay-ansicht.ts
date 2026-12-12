@@ -30,7 +30,11 @@ import { logWerte } from '../einsatz/einsatz';
 import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
 import {
+  abdeckung,
+  personenzustand,
+  Personenzustand,
   position,
+  RASTER,
   sichtbarBei,
   spur,
   Spurpunkt,
@@ -49,6 +53,7 @@ const KATEGORIEN = [
   'markierungen',
   'nachrichten',
   'pls',
+  'abdeckung',
 ] as const;
 type Kategorie = (typeof KATEGORIEN)[number];
 
@@ -117,6 +122,16 @@ const schreiben = (k: string, v: string) => globalThis.localStorage?.setItem(k, 
                 >
                   <span class="punkt" [style.background]="s.farbe"></span>
                   <span translate="no">{{ s.name }}</span>
+                  @if (zustand().get(s.name); as z) {
+                    @if (z.notruf) {
+                      <span class="sos" data-test="replay-sos">{{ t('aufzeichnung.notruf') }}</span>
+                    }
+                    @if (z.status) {
+                      <small class="status" translate="no" data-test="replay-status">{{
+                        z.status
+                      }}</small>
+                    }
+                  }
                   @if (folgen() === s.schluessel) {
                     <span aria-hidden="true">✕</span>
                   }
@@ -265,6 +280,16 @@ const schreiben = (k: string, v: string) => globalThis.localStorage?.setItem(k, 
       width: 100%;
       text-align: left;
     }
+    .person .sos {
+      background: #dc2626;
+      color: #fff;
+      border-radius: 3px;
+      padding: 0 0.3rem;
+      font-size: 0.75rem;
+    }
+    .person .status {
+      opacity: 0.75;
+    }
     .person.aktiv {
       font-weight: bold;
     }
@@ -384,6 +409,11 @@ export class ReplayAnsicht {
   protected readonly zeitText = computed(() => {
     const d = this.daten.value();
     return d ? uhrzeit(d.beginn, this.zeit()) : '';
+  });
+  /** Status und laufende Notrufe je Person zum gewählten Zeitpunkt (ST-11, SO-05). */
+  protected readonly zustand = computed(() => {
+    const d = this.daten.value();
+    return d ? personenzustand(d.log, d.beginn, this.zeit()) : new Map<string, Personenzustand>();
   });
   protected readonly logBis = computed(() => {
     const d = this.daten.value();
@@ -514,6 +544,7 @@ export class ReplayAnsicht {
     const laenge = untracked(this.spurlaenge);
     const radius = (7 * untracked(this.groesse)) / 100;
     const folgen = untracked(this.folgen);
+    const zustand = personenzustand(d.log, d.beginn, t);
     const sichtbar: L.LatLng[] = [];
     for (const s of this.spuren()) {
       const kat: Kategorie =
@@ -527,18 +558,42 @@ export class ReplayAnsicht {
       const p = position(s.punkte, t, raeume);
       if (p) {
         sichtbar.push(L.latLng(p[0], p[1]));
+        const z = s.art === 'Person' ? zustand.get(s.name) : undefined;
+        if (z?.notruf) {
+          L.circleMarker(p, { radius: radius * 2, color: '#dc2626', weight: 3, fill: false }).addTo(
+            this.ebene,
+          );
+        }
+        const titel = [z?.notruf ? 'SOS' : '', esc(s.name), z?.status ? esc(z.status) : '']
+          .filter((x) => x)
+          .join(' · ');
         L.circleMarker(p, {
           radius: s.art === 'Helikopter' ? radius * 1.3 : radius,
-          color: '#fff',
+          color: z?.notruf ? '#dc2626' : '#fff',
           weight: 2,
           fillColor: s.farbe,
           fillOpacity: 1,
         })
-          .bindTooltip(esc(s.name))
+          .bindTooltip(titel)
           .addTo(this.ebene);
         if (folgen === s.schluessel) {
           m.panTo(p, { animate: false });
         }
+      }
+    }
+    if (zeige.has('abdeckung')) {
+      const g = 10 ** -RASTER;
+      const personen = this.spuren()
+        .filter((s) => s.art === 'Person')
+        .map((s) => s.punkte);
+      for (const [b, l] of abdeckung(personen, t, raeume)) {
+        L.rectangle(
+          [
+            [b, l],
+            [b + g, l + g],
+          ],
+          { stroke: false, fillColor: '#16a34a', fillOpacity: 0.35, interactive: false },
+        ).addTo(this.ebene);
       }
     }
     if (zeige.has('markierungen')) {
@@ -648,7 +703,7 @@ export class ReplayAnsicht {
   private static ansichtLesen(): Set<Kategorie> {
     const w = lesen(ANSICHT_KEY);
     if (w === null) {
-      return new Set(KATEGORIEN);
+      return new Set(KATEGORIEN.filter((k) => k !== 'abdeckung'));
     }
     return new Set(
       w.split(',').filter((k): k is Kategorie => (KATEGORIEN as readonly string[]).includes(k)),

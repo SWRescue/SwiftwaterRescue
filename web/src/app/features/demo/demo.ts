@@ -13,7 +13,17 @@ import { DEMO_MANDANT, DemoModus } from '../../core/demo/demo-modus';
 import { Alarm } from '../../core/echtzeit/alarm';
 import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
-import { DemoServer, DemoStand, TAKT_S, neuerStand } from './demo-server';
+import { Api } from '../../core/api/generiert/api';
+import { festeStandorteAbfragen } from '../../core/api/generiert/fn/lage/feste-standorte-abfragen';
+import { meineEinsatztypenAbfragen } from '../../core/api/generiert/fn/einsatzkonfiguration/meine-einsatztypen-abfragen';
+import {
+  DemoServer,
+  DemoStand,
+  DemoVorgaben,
+  TAKT_S,
+  neuerStand,
+  vorgabenUebernehmen,
+} from './demo-server';
 
 /** Schlüssel des Demo-Stands im sessionStorage: bleibt beim Neuladen, endet mit dem Tab (DM-03). */
 export const DEMO_SPEICHER = 'sw-demo';
@@ -146,6 +156,9 @@ export class Demo {
   private readonly sitzung = inject(SitzungService);
   private readonly router = inject(Router);
   private readonly transloco = inject(TranslocoService);
+  private readonly api = inject(Api);
+  /** Angemeldet: die eigene Organisation, aus der ein Demo «ohne Daten» die Vorgaben liest (DM-08). */
+  private readonly organisation = this.kontext.kennung();
   protected readonly mandant = DEMO_MANDANT;
   protected readonly simulation = signal(true);
   protected readonly leitung = signal(true);
@@ -257,8 +270,28 @@ export class Demo {
     this.alle();
   }
 
+  /** Vorgaben der Organisation (DM-08): aktive feste Standorte und Einsatztypen; ohne Anmeldung oder bei Fehlern keine. */
+  private async vorgaben(): Promise<DemoVorgaben | null> {
+    const mandant = this.organisation;
+    if (!this.sitzung.angemeldet() || !mandant || mandant === DEMO_MANDANT) {
+      return null;
+    }
+    const [standorte, typen] = await Promise.all([
+      this.api.invoke(festeStandorteAbfragen, { mandant }).catch(() => null),
+      this.api.invoke(meineEinsatztypenAbfragen, { mandant }).catch(() => []),
+    ]);
+    return {
+      standorte: standorte
+        ? { ...standorte, standorte: standorte.standorte.filter((x) => x.aktiv) }
+        : null,
+      typen,
+    };
+  }
+
   protected async neustart(beispiel: boolean): Promise<void> {
-    this.server.stand = neuerStand(beispiel, this.ich());
+    const stand = neuerStand(beispiel, this.ich());
+    const v = beispiel ? null : await this.vorgaben();
+    this.server.stand = v ? vorgabenUebernehmen(stand, v) : stand;
     this.uebernehmen();
     this.speichern();
     await this.router.navigate(['/demo', 'einsaetze']);
