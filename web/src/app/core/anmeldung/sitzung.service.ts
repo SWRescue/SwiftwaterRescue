@@ -105,6 +105,8 @@ export class SitzungService {
 
   /** Verwirft die Sitzung lokal (z. B. wenn der Server sie nicht mehr kennt). */
   beenden(): void {
+    // Zwischengespeicherte Antworten der API gehören der abgemeldeten Person (PW-04).
+    globalThis.navigator?.serviceWorker?.controller?.postMessage('abmelden');
     globalThis.localStorage?.removeItem(ERNEUERUNG_SCHLUESSEL);
     this.zugriff.set(null);
     this.ich.set(null);

@@ -18,7 +18,7 @@ Regeln:
 
 | ID | Modul | Etappe | Status | Kurztext | Bemerkung |
 |---|---|---|---|---|---|
-| RB-01 | Plattform | 1 | offen | Die App läuft als Web-App im Browser und am Handy, ohne Installation aus einem App-Store (Spec). |  |
+| RB-01 | Plattform | 1 | umgesetzt | Die App läuft als Web-App im Browser und am Handy, ohne Installation aus einem App-Store (Spec). | 11j: installierbare Web-App (Manifest, Service Worker), läuft ohne App-Store |
 | RB-02 | Plattform | 1 | entfällt | Betrieb auf cyon «Webhosting Single»: PHP und MySQL bzw. SQLite, keine WebSockets, kein Dauerprozess, kein … | ersetzt durch ADR 0008 (Azure und Windows/IIS) |
 | RB-03 | Plattform | 1 | entfällt | Aktualisierung der Lage per Polling (alle 4 s) statt Push-Verbindung (AG). | ersetzt durch ADR 0007 (SignalR mit Rückfall Long-Polling) |
 | RB-04 | Plattform | 1 | umgesetzt | Oberfläche, Texte und Meldungen auf Deutsch in Schweizer Rechtschreibung (AG). | Standardsprache Deutsch (`web/public/i18n/de.json`, Schweizer Rechtschreibung); Serverfehler als stabile Codes, übersetzt im Web (ADR 0009) |
@@ -28,7 +28,7 @@ Regeln:
 | RB-08 | Plattform | 1 | umgesetzt | Nach einem Update laden alle Geräte die neue Version (kein Mischstand aus alten und neuen Dateien) | Angular-Bundles mit Hash im Namen bleiben lange im Zwischenspeicher, alle übrigen Dateien mit `no-cache` (Azure: `staticwebapp.config.json`, IIS: `Zwischenspeicher` in der API, 11e); Hinweis «Neue Version verfügbar» (VS-06) |
 | RB-09 | Plattform | 1 | umgesetzt | Zugangsdaten werden nie ins Repository eingecheckt (AG). | `.gitignore` für `appsettings.Production.json` und lokale Einstellungen, Zugangsdaten nur in Konfiguration bzw. Key Vault (ADR 0015) |
 | RB-10 | Plattform | 1 | umgesetzt | Auslieferung per Skript aus einem eingecheckten Git-Stand, mit Syntaxprüfung auf dem Server; Konfiguration … | Auslieferung per Workflow `deploy-azure.yml` bzw. `deploy/iis/paket.ps1` aus einem Git-Stand nach Build und Tests in der CI; Konfiguration und Datenbank bleiben, Schema über EF-Migrationen (ADR 0008) |
-| RB-11 | Plattform | 1 | offen | Test-, Entwicklungs- und Produktivsystem sind an unterschiedlich umrandeten App-Symbolen erkennbar |  |
+| RB-11 | Plattform | 1 | umgesetzt | Test-, Entwicklungs- und Produktivsystem sind an unterschiedlich umrandeten App-Symbolen erkennbar | 11j: Symbole und Name je System über `config.json` (`system`: prod ohne Rand, test orange, dev grün); Azure = test, IIS-Paket `-System` |
 | RB-12 | Plattform | 1 | umgesetzt | Übersichtliche Ordnerstruktur im Repository: Web-App und API in einem eigenen Ordner, der dem Webroot auf … | Ordner `src/` (API, Module), `web/` (Angular), `mobile/` (Flutter), `deploy/`, `docs/`, `tests/`; Webroot ist der Build von `web/` |
 | RB-13 | Plattform | 1 | umgesetzt | Rückfragen erscheinen überall (Einsatz-App, Verwaltung, «Meine Einsätze») als eigener Dialog im Stil der … | Abweichend gelöst: Rückfragen im Stil der App als zweiter Klick auf denselben Knopf («Wirklich entfernen?»), nie als Browserfenster; Hinweise ohne Klick (VW-03) |
 | RB-14 | Plattform | 2 | umgesetzt | Alle Seiten und Antworten der API senden Sicherheits-Header: kein Einbetten in fremde Seiten … | Middleware `SicherheitsHeader` (API, auch IIS) und `staticwebapp.config.json` (Web), HSTS ausser in der Entwicklung |
@@ -241,13 +241,13 @@ Regeln:
 | UE-07 | Vorbereitung | 8 | umgesetzt | Übungsplan: Vorbereitete Übungen können mit Beginn, optionalem Ende, Ort und Angaben im Übungsplan … | Karte «Übungsplan» in Übersicht und Einsätzen; Kalender folgt |
 | UE-08 | Vorbereitung | 8 | umgesetzt | Anmeldung zu geplanten Übungen: je Übung ein-/ausschaltbar, für alle oder nur für Mitglieder gewählter … | Anmeldung mit Bemerkung, Gruppen, Anmeldeschluss; Namen nur für Übungsleitung und `ex_plan` |
 | UE-09 | Vorbereitung | 8 | umgesetzt | Optional werden beim Start die Angemeldeten alarmiert (zusätzlich zum Aufgebot, ohne Auswahl nur sie); … | Zusagen zum Aufgebot; mit «alle» nur die Angemeldeten |
-| PW-01 | Kommunikation | 7 | offen | Installierbar als App (Manifest, Service Worker, Symbole für alle Systeme) |  |
-| PW-02 | Kommunikation | 7 | offen | Web-Push für Alarme, Nachrichten an einen selbst und das Einsatzende, auch bei geschlossener App; ein/aus … |  |
-| PW-03 | Kommunikation | 7 | offen | Keine doppelten Benachrichtigungen zwischen App und Push |  |
-| PW-04 | Kommunikation | 7 | offen | Offline: letzter Stand mit Hinweis auf die letzte Verbindung, Start auch ohne Verbindung, Neuladen bei … |  |
-| PW-05 | Kommunikation | 7 | offen | Updates gelten sofort (eigene Dateien zuerst übers Netz) |  |
-| PW-04 | Kommunikation | 7 | offen | In der nativen App zeigt die Web-App keinen Web-Push und kein «App installieren»; Benachrichtigungen … |  |
-| PW-06 | Kommunikation | 7 | offen | Beim Einsatzende werden die Meldungen des Einsatzes (Alarm, Nachrichten, Durchsagen) auf den Geräten … |  |
+| PW-01 | Kommunikation | 7 | umgesetzt | Installierbar als App (Manifest, Service Worker, Symbole für alle Systeme) | 11j: `manifest.webmanifest` je System, `sw.js`, Symbole 192/512/maskable und Apple-Touch, «App installieren» unter «Benachrichtigungen» |
+| PW-02 | Kommunikation | 7 | umgesetzt | Web-Push für Alarme, Nachrichten an einen selbst und das Einsatzende, auch bei geschlossener App; ein/aus … | Push für Alarm, Nachricht, Einsatzende, Feedback, Testalarm (Etappe 4/7); ein/aus je Gerät mit Hinweis zum Stand; 11j: derselbe Service Worker |
+| PW-03 | Kommunikation | 7 | umgesetzt | Keine doppelten Benachrichtigungen zwischen App und Push | 11j: Firebase zeigt bei sichtbarer App keine Meldung, die App zeigt sie als Banner; gleiche Kennung (tag) je Einsatz ersetzt Meldungen |
+| PW-04 | Kommunikation | 7 | umgesetzt | Offline: letzter Stand mit Hinweis auf die letzte Verbindung, Start auch ohne Verbindung, Neuladen bei … | 11j: API-Abfragen ohne Verbindung aus dem Zwischenspeicher (Kopf `X-Sw-Offline`), Hinweis «Stand vom …», Start ohne Verbindung, Neuladen bei Rückkehr; Speicher wird beim Abmelden geleert |
+| PW-05 | Kommunikation | 7 | umgesetzt | Updates gelten sofort (eigene Dateien zuerst übers Netz) | 11j: eigene Dateien und Seiten zuerst übers Netz (`sw.js`), Zwischenspeicher nur ohne Verbindung |
+| PW-04 | Kommunikation | 7 | umgesetzt | In der nativen App zeigt die Web-App keinen Web-Push und kein «App installieren»; Benachrichtigungen … | 11j: Web-App erkennt die native App an der Browserkennung `SwiftwaterRescueApp/`: kein Service Worker, kein Web-Push, kein «App installieren» |
+| PW-06 | Kommunikation | 7 | umgesetzt | Beim Einsatzende werden die Meldungen des Einsatzes (Alarm, Nachrichten, Durchsagen) auf den Geräten … | Rücknahme beim Einsatzende mit gleicher Kennung je Einsatz (Android stille Datennachricht, Web und iOS ersetzen still); 11j geprüft im Service Worker |
 | VW-01 | Organisation | 2 | umgesetzt | Verwaltung ohne Karte, nach Kategorien gegliedert (Personen, Einsatz, Funktionen, Karte & Daten, … | 11e: Verwaltung nach Kategorien (Personen, Einsatz, Funktionen, Karte & Daten, Auswertung, Übungen, Rechtliches, Dokumente, Konnektivität, System), am Handy als Auswahlliste, jeder Bereich mit eigener Adresse (`Verwaltungsnavigation`) |
 | VW-02 | Organisation | 2 | umgesetzt | Neue Einstellungen erscheinen als Unterpunkt einer Kategorie mit eigenem Recht | 11e: Bereiche mit Kategorie und Recht in `Organisation.bereiche`; Rechte serverseitig |
 | VW-03 | Organisation | 2 | umgesetzt | Hinweise verschwinden von selbst; nur Rückfragen brauchen einen Klick (AG). | 11e: Erfolgsmeldungen verschwinden nach 5 s (`Aktion`, `ERFOLG_MS`); Fehler bleiben bis zur nächsten Aktion |

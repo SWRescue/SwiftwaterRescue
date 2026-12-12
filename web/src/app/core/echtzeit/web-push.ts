@@ -4,6 +4,7 @@ import { pushGeraetAbmelden } from '../api/generiert/fn/push/push-geraet-abmelde
 import { pushGeraetAnmelden } from '../api/generiert/fn/push/push-geraet-anmelden';
 import { pushKonfigurationAbfragen } from '../api/generiert/fn/push/push-konfiguration-abfragen';
 import { PUSH_SCHLUESSEL as TOKEN_SCHLUESSEL } from '../anmeldung/sitzung.service';
+import { istNativeApp } from '../pwa/pwa';
 
 /** Stand von Web-Push auf diesem Gerät. */
 export type PushStand =
@@ -19,7 +20,8 @@ export class WebPush {
   readonly stand = signal<PushStand>('unbekannt');
 
   async pruefen(): Promise<void> {
-    if (!('serviceWorker' in navigator) || typeof Notification === 'undefined') {
+    // In der nativen App kommen die Meldungen über die App (PW-04).
+    if (istNativeApp() || !('serviceWorker' in navigator) || typeof Notification === 'undefined') {
       this.stand.set('nicht_unterstuetzt');
       return;
     }
@@ -48,9 +50,7 @@ export class WebPush {
       import('firebase/messaging'),
     ]);
     const parameter = new URLSearchParams({ config: JSON.stringify(konfiguration.web) });
-    const registrierung = await navigator.serviceWorker.register(
-      `firebase-messaging-sw.js?${parameter.toString()}`,
-    );
+    const registrierung = await navigator.serviceWorker.register(`sw.js?${parameter.toString()}`);
     const app = initializeApp(konfiguration.web, 'swiftwater');
     const token = await getToken(getMessaging(app), {
       vapidKey: konfiguration.vapidSchluessel,

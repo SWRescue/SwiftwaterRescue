@@ -21,7 +21,7 @@ Etappe 0 legt Struktur, Werkzeuge und Muster fest, die alle späteren Module üb
 - **Angular 22** mit Standalone Components, Signals, zoneless und `OnPush`; Tests mit **Vitest** (Standard von Angular), Lint mit **angular-eslint**, Formatierung mit **Prettier**. Präfix der Komponenten `sw-`.
 - **API-Client generiert** mit `ng-openapi-gen` aus `openapi/swiftwater.json` nach `src/app/core/api/generiert/` (nicht eingecheckt, wird vor `start`, `build`, `test` und `lint` erzeugt). Zugriffe kapselt je Fachgebiet ein Service in `core/` bzw. im Feature.
 - **Übersetzung mit Transloco**, Wörterbücher in `web/public/i18n/<sprache>.json`. Startsprache: gespeicherte Wahl, sonst Browser, sonst Deutsch; fehlende Texte fallen auf Deutsch zurück.
-- **Laufzeitkonfiguration** `config.json` neben `index.html` (heute nur `apiBasis`). Derselbe Build läuft so auf Azure (Static Web Apps, API unter eigener Adresse) und auf IIS (gleiche Adresse, `apiBasis` leer).
+- **Laufzeitkonfiguration** `config.json` neben `index.html` (`apiBasis` und `system` für die App-Symbole je System, RB-11). Derselbe Build läuft so auf Azure (Static Web Apps, API unter eigener Adresse) und auf IIS (gleiche Adresse, `apiBasis` leer).
 
 **Auslieferung**
 - **Azure** (Testsystem): Bicep in `deploy/azure/`, Bereitstellung aus GitHub Actions mit **OIDC** (kein gespeichertes Passwort), Datenbank nur mit **Entra-ID-Anmeldung** und verwalteter Identität der App, Blob Storage ohne Schlüsselzugriff.

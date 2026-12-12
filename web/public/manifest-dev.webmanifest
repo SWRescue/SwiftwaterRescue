@@ -1,0 +1,19 @@
+{
+  "name": "Swiftwater Rescue (Entwicklung)",
+  "short_name": "SWR Dev",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f2430",
+  "theme_color": "#0f2430",
+  "icons": [
+    { "src": "img/dev/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/dev/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    {
+      "src": "img/dev/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

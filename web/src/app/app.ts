@@ -4,12 +4,13 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoService } from '@jsverse/transloco';
 import { Kopf } from './shared/kopf/kopf';
+import { VerbindungHinweis } from './shared/verbindung/verbindung-hinweis';
 import { VersionHinweis } from './shared/version/version-hinweis';
 
 @Component({
   selector: 'sw-root',
-  imports: [RouterOutlet, Kopf, VersionHinweis],
-  template: '<sw-kopf /><router-outlet /><sw-version-hinweis />',
+  imports: [RouterOutlet, Kopf, VersionHinweis, VerbindungHinweis],
+  template: '<sw-verbindung-hinweis /><sw-kopf /><router-outlet /><sw-version-hinweis />',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class App {

@@ -19,6 +19,7 @@ import { meineEinsatztypenAbfragen } from '../../core/api/generiert/fn/einsatzko
 import { AufgebotOptionenDto } from '../../core/api/generiert/models/aufgebot-optionen-dto';
 import { AufgebotPersonDto } from '../../core/api/generiert/models/aufgebot-person-dto';
 import { WebPush } from '../../core/echtzeit/web-push';
+import { Pwa } from '../../core/pwa/pwa';
 import { DemoModus } from '../../core/demo/demo-modus';
 import { neuLaden } from '../../core/echtzeit/neu-laden';
 import { fehlerSchluessel } from '../../core/fehler';
@@ -226,8 +227,15 @@ import { Uebungsplan } from '../planungen/uebungsplan';
       </div>
       @if (!demo.aktiv()) {
         <sw-karte [titel]="t('push.titel')">
-          <p class="hinweis">{{ t('push.stand.' + push.stand()) }}</p>
+          @if (!pwa.nativ) {
+            <p class="hinweis">{{ t('push.stand.' + push.stand()) }}</p>
+          }
           <div class="knoepfe">
+            @if (pwa.installierbar()) {
+              <button type="button" (click)="pwa.installieren()" data-test="installieren">
+                {{ t('pwa.installieren') }}
+              </button>
+            }
             @if (push.stand() === 'aus') {
               <button type="button" (click)="pushSchalten(true)" data-test="push-an">
                 {{ t('push.einschalten') }}
@@ -272,6 +280,7 @@ export class Einsaetze {
   private readonly route = inject(ActivatedRoute);
   private readonly kontext = inject(OrganisationKontext);
   protected readonly push = inject(WebPush);
+  protected readonly pwa = inject(Pwa);
   protected readonly demo = inject(DemoModus);
   protected readonly aktion = new Aktion();
   protected readonly farbe = farbe;

@@ -10,6 +10,12 @@ describe('ladeLaufzeitKonfiguration', () => {
       antwort(200, { apiBasis: 'https://api.example.ch/' }),
     );
     expect(konfiguration.apiBasis).toBe('https://api.example.ch');
+    expect(konfiguration.system).toBe('dev');
+  });
+
+  it('liest das System für die App-Symbole', async () => {
+    const konfiguration = await ladeLaufzeitKonfiguration(() => antwort(200, { system: 'test' }));
+    expect(konfiguration.system).toBe('test');
   });
 
   it('fällt ohne config.json auf die gleiche Adresse zurück', async () => {

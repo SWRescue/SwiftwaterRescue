@@ -91,7 +91,7 @@ jobs:
         run: |
           npm ci
           npm run build
-          echo '{ "apiBasis": "${{ steps.bicep.outputs.apiAdresse }}" }' > dist/swiftwater-web/browser/config.json
+          echo '{ "apiBasis": "${{ steps.bicep.outputs.apiAdresse }}", "system": "test" }' > dist/swiftwater-web/browser/config.json
 
       - name: Token der Static Web App
         if: ${{ !inputs.nurInfrastruktur }}

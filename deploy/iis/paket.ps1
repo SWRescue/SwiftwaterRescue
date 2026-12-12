@@ -4,13 +4,16 @@
 
 .EXAMPLE
   ./deploy/iis/paket.ps1                       # Ergebnis in artifacts/iis und artifacts/swiftwater-iis.zip
+  ./deploy/iis/paket.ps1 -System dev           # lokales DEV mit grün umrandeten Symbolen
   ./deploy/iis/paket.ps1 -Version 0.2.0 -Ausgabe C:\temp\swr
 #>
 [CmdletBinding()]
 param(
   [string] $Version = (Get-Content (Join-Path $PSScriptRoot '../../VERSION') -Raw).Trim(),
   [string] $Ausgabe = (Join-Path $PSScriptRoot '../../artifacts/iis'),
-  [switch] $OhneWeb
+  [switch] $OhneWeb,
+  # App-Symbole und Name der installierten App (RB-11): prod ohne Rand, test orange, dev grün
+  [ValidateSet('prod', 'test', 'dev')] [string] $System = 'prod'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -37,6 +40,7 @@ if (-not $OhneWeb) {
   Copy-Item (Join-Path $wurzel 'web/dist/swiftwater-web/browser/*') $wwwroot -Recurse -Force
   # Nur für Azure Static Web Apps; unter IIS ohne Bedeutung
   Remove-Item (Join-Path $wwwroot 'staticwebapp.config.json') -ErrorAction SilentlyContinue
+  Set-Content (Join-Path $wwwroot 'config.json') "{ `"apiBasis`": `"`", `"system`": `"$System`" }" -Encoding utf8
 }
 
 Write-Host '3/3 IIS-Einstellungen und Zip'
