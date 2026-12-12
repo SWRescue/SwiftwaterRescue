@@ -28,6 +28,7 @@
     "@microsoft/signalr": "^11.0.0",
     "firebase": "^13.4.0",
     "leaflet": "^1.9.4",
+    "leaflet-rotate": "^0.6.2",
     "livekit-client": "^2.26.2",
     "protomaps-leaflet": "^5.1.0",
     "qrcode-generator": "^2.0.4",

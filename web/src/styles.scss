@@ -526,6 +526,19 @@ sw-karte > form > :last-child {
   color: #fff;
   font-size: 0.9rem;
 }
+/* Richtungskegel am eigenen Standort (KA-17) */
+.sw-kegel {
+  pointer-events: none;
+  svg {
+    display: block;
+  }
+}
+/* Namen fester Standorte (MB-10) */
+.sw-standortname {
+  padding: 0 0.3rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
 .sw-kuerzel.eckig {
   border-radius: 3px;
   border-style: dashed;

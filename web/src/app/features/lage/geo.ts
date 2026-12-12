@@ -1179,3 +1179,60 @@ export function gms(p: LL): string {
   };
   return `${teil(p.lat, 'N', 'S')}, ${teil(p.lon, 'E', 'W')}`;
 }
+
+/** Koordinatensysteme der Anzeige (WZ-03); «aus» blendet Koordinaten aus. */
+export const KOORDINATENSYSTEME = ['lv95', 'lv03', 'wgs84', 'wgs84dms', 'aus'] as const;
+
+/** Koordinaten eines Punkts im gewählten System, leer bei «aus» (WZ-03). */
+export function koordinatenText(p: LL, system: string): string {
+  switch (system) {
+    case 'aus':
+      return '';
+    case 'lv03': {
+      const { e, n } = lv95(p);
+      const f = (x: number) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      return `${f(e - 2_000_000)} / ${f(n - 1_000_000)}`;
+    }
+    case 'wgs84':
+      return `${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}`;
+    case 'wgs84dms':
+      return gms(p);
+    default:
+      return lv95Text(p);
+  }
+}
+
+/** Navigations-Apps mit Link zum Ziel (WZ-02); «geo» öffnet die Standard-App des Geräts. */
+export const NAVIGATIONS_APPS = ['google', 'apple', 'waze', 'geo'] as const;
+
+/** Link, der die Navigations-App mit dem Ziel öffnet. */
+export function navigationsLink(app: string, p: LL): string {
+  const z = `${p.lat.toFixed(6)},${p.lon.toFixed(6)}`;
+  switch (app) {
+    case 'apple':
+      return `https://maps.apple.com/?daddr=${z}`;
+    case 'waze':
+      return `https://waze.com/ul?ll=${z}&navigate=yes`;
+    case 'geo':
+      return `geo:${z}?q=${z}`;
+    default:
+      return `https://www.google.com/maps/dir/?api=1&destination=${z}`;
+  }
+}
+
+/**
+ * Richtung, in die das Gerät gehalten wird, in Grad ab Nord (KA-17): iOS liefert
+ * `webkitCompassHeading`, sonst `alpha` des absoluten Ereignisses; die Bildschirmdrehung wird abgezogen.
+ */
+export function kompassRichtung(
+  e: { alpha: number | null; absolute?: boolean; webkitCompassHeading?: number },
+  bildschirmWinkel = 0,
+): number | null {
+  if (typeof e.webkitCompassHeading === 'number' && Number.isFinite(e.webkitCompassHeading)) {
+    return (e.webkitCompassHeading + bildschirmWinkel + 360) % 360;
+  }
+  if (e.alpha === null || !e.absolute) {
+    return null;
+  }
+  return (360 - e.alpha + bildschirmWinkel + 360) % 360;
+}

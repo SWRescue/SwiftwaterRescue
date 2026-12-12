@@ -1602,7 +1602,35 @@
     "fundort_karte": "Fundort auf der Karte setzen",
     "standort_gesetzt": "Standort gesetzt.",
     "fundort_gesetzt": "Fundort gesetzt.",
-    "anderer_einsatz": "PLS eines anderen Einsatzes: {{ name }}"
+    "anderer_einsatz": "PLS eines anderen Einsatzes: {{ name }}",
+    "navigationspunkt": "Navigationspunkt",
+    "navi": {
+      "google": "Google Maps",
+      "apple": "Apple Karten",
+      "waze": "Waze",
+      "geo": "Andere App"
+    },
+    "standort_namen": "Namen fester Standorte auf der Karte",
+    "richtungskegel": "Richtungskegel (eigener Standort)",
+    "koordinatensystem": "Koordinaten",
+    "standard_verwaltung": "Standard der Verwaltung",
+    "koordinaten": {
+      "lv95": "LV95",
+      "lv03": "LV03",
+      "wgs84": "WGS84 dezimal",
+      "wgs84dms": "WGS84 Grad/Min/Sek",
+      "aus": "Ausblenden"
+    },
+    "navigations_app": "Navigations-App",
+    "fokus": {
+      "titel": "Kamerafokus",
+      "gebiet": "Suchgebiet",
+      "kraefte": "Einsatzkräfte",
+      "auto": "Auto-Übersicht",
+      "teil": "Teilgebiet {{n}}"
+    },
+    "wirkung_sperre": "begrenzt Suchgebiet",
+    "wirkung_warnung": "Warnung"
   },
   "standorte": {
     "titel": "Feste Standorte",

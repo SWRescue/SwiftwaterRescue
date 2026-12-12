@@ -1602,7 +1602,35 @@
     "fundort_karte": "Imposta il luogo del ritrovamento sulla mappa",
     "standort_gesetzt": "Posizione impostata.",
     "fundort_gesetzt": "Luogo del ritrovamento impostato.",
-    "anderer_einsatz": "UPN di un altro intervento: {{ name }}"
+    "anderer_einsatz": "UPN di un altro intervento: {{ name }}",
+    "navigationspunkt": "Punto di navigazione",
+    "navi": {
+      "google": "Google Maps",
+      "apple": "Mappe di Apple",
+      "waze": "Waze",
+      "geo": "Altra app"
+    },
+    "standort_namen": "Nomi delle postazioni fisse sulla mappa",
+    "richtungskegel": "Cono di direzione (propria posizione)",
+    "koordinatensystem": "Coordinate",
+    "standard_verwaltung": "Predefinito dell’amministrazione",
+    "koordinaten": {
+      "lv95": "MN95",
+      "lv03": "MN03",
+      "wgs84": "WGS84 decimale",
+      "wgs84dms": "WGS84 gradi/min/sec",
+      "aus": "Nascondi"
+    },
+    "navigations_app": "App di navigazione",
+    "fokus": {
+      "titel": "Inquadratura",
+      "gebiet": "Area di ricerca",
+      "kraefte": "Soccorritori",
+      "auto": "Panoramica automatica",
+      "teil": "Sottoarea {{n}}"
+    },
+    "wirkung_sperre": "limita l’area di ricerca",
+    "wirkung_warnung": "Avviso"
   },
   "standorte": {
     "titel": "Luoghi fissi",

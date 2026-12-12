@@ -18,6 +18,8 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import * as L from 'leaflet';
+// KA-04: Drehung der Karte; braucht das globale L, das Leaflet 1.x setzt.
+import 'leaflet-rotate';
 import { Api } from '../../core/api/generiert/api';
 import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
 import { partnerlageAbfragen } from '../../core/api/generiert/fn/einsatz/partnerlage-abfragen';
@@ -78,7 +80,11 @@ import {
   suchgebiet,
   imSuchgebiet,
   gms,
+  koordinatenText,
+  kompassRichtung,
+  KOORDINATENSYSTEME,
   lv95Text,
+  navigationsLink,
 } from '../lage/geo';
 import { Gewaessernetze, schluessel } from '../lage/gewaessernetze';
 import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
@@ -180,6 +186,13 @@ const EBENEN: Ebene[] = [
 const GEBIET = '#ff4d2e';
 const sek = (iso: string) => Math.floor(Date.parse(iso) / 1000);
 const symbolOk = (s: string | null | undefined) => !!s && /^[a-z0-9-]{1,40}$/.test(s);
+/** Richtungskegel (KA-17): Spitze im Mittelpunkt, nach oben (Norden) offen, nach aussen verblassend. */
+const KEGEL_SVG =
+  '<svg viewBox="0 0 80 80" width="80" height="80" aria-hidden="true">' +
+  '<defs><radialGradient id="sw-kegel-v" cx="40" cy="40" r="40" gradientUnits="userSpaceOnUse">' +
+  '<stop offset="0" stop-color="#1a73e8" stop-opacity=".55"/>' +
+  '<stop offset="1" stop-color="#1a73e8" stop-opacity="0"/></radialGradient></defs>' +
+  '<path d="M40 40 L22 4 A40 40 0 0 1 58 4 Z" fill="url(#sw-kegel-v)"/></svg>';
 const gemerkt = (k: string, std: string) => {
   try {
     return localStorage.getItem(k) ?? std;
@@ -485,6 +498,9 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                     <b>{{ t('lage.mein_standort') }}</b>
                     <small>LV95 {{ lv95Text(e) }}</small>
                     <small>{{ gms(e) }}</small>
+                    @if (koordinatensystem() !== 'lv95' && koordinatensystem() !== 'wgs84dms') {
+                      <small>{{ koordinaten(e) }}</small>
+                    }
                     <small class="hinweis">± {{ e.acc | number: '1.0-0' }} m</small>
                   </div>
                 }
@@ -539,6 +555,70 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
               @if (sichtbar().has('objekte') && zoom() < 13) {
                 <p class="hinweis">{{ t('lage.objekte_zoom') }}</p>
               }
+              @if (an('place')) {
+                <label class="zeile">
+                  <input
+                    type="checkbox"
+                    data-test="ansicht-standortnamen"
+                    [checked]="standortNamen()"
+                    (change)="standortNamenSetzen($any($event.target).checked)"
+                  />
+                  {{ t('lage.standort_namen') }}
+                </label>
+              }
+              <label class="zeile">
+                <input
+                  type="checkbox"
+                  data-test="ansicht-kegel"
+                  [checked]="kegel()"
+                  (change)="kegelSetzen($any($event.target).checked)"
+                />
+                {{ t('lage.richtungskegel') }}
+              </label>
+              <label>
+                {{ t('lage.koordinatensystem') }}
+                <select
+                  data-test="ansicht-koordinaten"
+                  [ngModel]="koordinatenWahl()"
+                  (ngModelChange)="koordinatenWaehlen($event)"
+                >
+                  <option value="">{{ t('lage.standard_verwaltung') }}</option>
+                  @for (k of koordinatensysteme; track k) {
+                    <option [value]="k">{{ t('lage.koordinaten.' + k) }}</option>
+                  }
+                </select>
+              </label>
+              @if (erlaubteNavi().length > 1) {
+                <label>
+                  {{ t('lage.navigations_app') }}
+                  <select
+                    data-test="ansicht-navi"
+                    [ngModel]="naviWahl()"
+                    (ngModelChange)="naviWaehlen($event)"
+                  >
+                    <option value="">{{ t('lage.standard_verwaltung') }}</option>
+                    @for (n of erlaubteNavi(); track n) {
+                      <option [value]="n">{{ t('lage.navi.' + n) }}</option>
+                    }
+                  </select>
+                </label>
+              }
+              <h3>{{ t('lage.fokus.titel') }}</h3>
+              <div class="zeile" data-test="fokus">
+                @if (gebiet()) {
+                  <button (click)="fokus('gebiet')">{{ t('lage.fokus.gebiet') }}</button>
+                }
+                @if (lage.value()?.einsatzkraefte?.length) {
+                  <button (click)="fokus('kraefte')">{{ t('lage.fokus.kraefte') }}</button>
+                }
+                <button
+                  data-test="fokus-auto"
+                  [attr.aria-pressed]="autoUebersicht()"
+                  (click)="fokus('auto')"
+                >
+                  {{ t('lage.fokus.auto') }}
+                </button>
+              </div>
             }
             @case ('gebiet') {
               @for (z of gebietZeilen(); track $index) {
@@ -549,8 +629,17 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                   {{ t('lage.absuche_stand', { p: a.prozent, m: (a.luecke | number: '1.0-0') }) }}
                 </p>
               }
-              @if (gebiet()) {
-                <button (click)="gebietZeigen()">{{ t('lage.gebiet_zeigen') }}</button>
+              @if (gebiet(); as g) {
+                <div class="zeile">
+                  <button (click)="gebietZeigen()">{{ t('lage.gebiet_zeigen') }}</button>
+                  @if (g.teile.length > 1) {
+                    @for (tg of g.teile; track tg.schluessel; let i = $index) {
+                      <button data-test="fokus-teil" (click)="fokus('gebiet', i)">
+                        {{ t('lage.fokus.teil', { n: i + 1 }) }}
+                      </button>
+                    }
+                  }
+                </div>
               }
             }
             @case ('pls') {
@@ -657,6 +746,13 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                       })
                     }}
                   </p>
+                  @for (w of d.warnungen ?? []; track $index) {
+                    <p data-test="distanz-warnung">
+                      ⚠️ <span translate="no">{{ w.name }}</span> ({{
+                        t(w.sperre ? 'lage.wirkung_sperre' : 'lage.wirkung_warnung')
+                      }})
+                    </p>
+                  }
                   <ul class="liste">
                     @for (z of d.zeiten; track z.kmh) {
                       <li>
@@ -826,6 +922,20 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                     @if (eta(a.f.punkte.length ? a.f.punkte : [[a.f.breite, a.f.laenge]]); as e) {
                       <p class="eta">⏱ {{ e }}</p>
                     }
+                    @for (n of a.f.navigation; track $index) {
+                      <p class="zeile" data-test="navigationspunkt">
+                        <span translate="no">{{ n.notiz || t('lage.navigationspunkt') }}</span>
+                        @for (app of navApps(); track app) {
+                          <a
+                            class="navi"
+                            [href]="navLink(app, { lat: +n.breite, lon: +n.laenge })"
+                            target="_blank"
+                            rel="noopener"
+                            >🧭 {{ t('lage.navi.' + app) }}</a
+                          >
+                        }
+                      </p>
+                    }
                     @if (
                       leitung() && an('area') && istSperre(a.f) && bild.value()?.flusssperren?.an
                     ) {
@@ -941,6 +1051,18 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                       </button>
                     }
                   }
+                }
+                @if (punktVon(a); as p) {
+                  @if (koordinaten(p); as k) {
+                    <p class="hinweis" data-test="koordinaten">{{ k }}</p>
+                  }
+                  <div class="zeile" data-test="navigation">
+                    @for (app of navApps(); track app) {
+                      <a class="navi" [href]="navLink(app, p)" target="_blank" rel="noopener"
+                        >🧭 {{ t('lage.navi.' + app) }}</a
+                      >
+                    }
+                  </div>
                 }
               }
             }
@@ -1190,6 +1312,8 @@ export class Lagekarte {
     abwaerts: boolean;
     fehler?: string;
     zeiten: { kmh: number; s: number; aktuell: boolean }[];
+    /** Feste Standorte mit Warnung oder Sperre am Weg (WZ-04). */
+    warnungen?: { name: string; sperre: boolean }[];
   } | null>(null);
 
   protected plsFuer: string | null = null;
@@ -1310,6 +1434,79 @@ export class Lagekarte {
   /* ---------- Einsatzkräfte auf der Karte (EK-01 bis EK-09, EI-25, EI-35, EI-37) ---------- */
   private readonly router = inject(Router);
   protected readonly lv95Text = lv95Text;
+  protected readonly koordinatensysteme = KOORDINATENSYSTEME;
+
+  /** Koordinatensystem dieses Geräts; leer = Standard der Verwaltung (WZ-03). */
+  protected readonly koordinatenWahl = signal(gemerkt('sw_koordinaten', ''));
+  protected readonly koordinatensystem = computed(
+    () => this.koordinatenWahl() || this.bild.value()?.einstellungen?.koordinatensystem || 'lv95',
+  );
+  protected koordinaten(p: LL): string {
+    return koordinatenText(p, this.koordinatensystem());
+  }
+  protected koordinatenWaehlen(w: string): void {
+    this.koordinatenWahl.set(w);
+    merken('sw_koordinaten', w);
+  }
+
+  /** Navigations-App dieses Geräts; leer = Standard der Verwaltung (WZ-02). */
+  protected readonly naviWahl = signal(gemerkt('sw_navi', ''));
+  protected readonly erlaubteNavi = computed(
+    () => this.bild.value()?.einstellungen?.navigationsApps ?? [],
+  );
+  protected readonly navApps = computed(() => {
+    const erlaubt = this.erlaubteNavi();
+    const std = this.bild.value()?.einstellungen?.navigationStandard ?? '';
+    const w = erlaubt.includes(this.naviWahl()) ? this.naviWahl() : std;
+    return erlaubt.includes(w) ? [w] : erlaubt.slice(0, 1);
+  });
+  protected navLink(app: string, p: LL): string {
+    return navigationsLink(app, p);
+  }
+  protected naviWaehlen(w: string): void {
+    this.naviWahl.set(w);
+    merken('sw_navi', w);
+  }
+
+  /** Richtungskegel am eigenen Standort (KA-17), pro Gerät ausschaltbar, Standard an. */
+  protected readonly kegel = signal(gemerkt('sw_kegel', '1') !== '0');
+  /** Richtung aus dem Kompass bzw. aus der GPS-Bewegung, in Grad ab Norden. */
+  private readonly kompass = signal<number | null>(null);
+  private readonly gpsRichtung = signal<number | null>(null);
+  protected readonly richtung = computed(() => this.kompass() ?? this.gpsRichtung());
+  protected kegelSetzen(an: boolean): void {
+    this.kegel.set(an);
+    merken('sw_kegel', an ? '1' : '0');
+  }
+
+  /** Namen fester Standorte auf der Karte (MB-10), pro Gerät, Standard an. */
+  protected readonly standortNamen = signal(gemerkt('sw_standortnamen', '1') !== '0');
+  protected standortNamenSetzen(an: boolean): void {
+    this.standortNamen.set(an);
+    merken('sw_standortnamen', an ? '1' : '0');
+  }
+
+  /** Auto-Übersicht (KA-06): hält alle aktiven Positionen im Bild, bis die Karte von Hand verschoben wird. */
+  protected readonly autoUebersicht = signal(false);
+
+  /** Punkt einer Auswahl für Koordinaten und Navigation. */
+  protected punktVon(a: Auswahl): LL | null {
+    const ll = (b: number | string, l: number | string) => ({ lat: Number(b), lon: Number(l) });
+    switch (a.art) {
+      case 'person':
+        return a.p;
+      case 'standort':
+        return ll(a.f.breite, a.f.laenge);
+      case 'objekt':
+        return ll(a.o.breite, a.o.laenge);
+      case 'station':
+        return ll(a.s.breite, a.s.laenge);
+      case 'markierung':
+        return a.m.punkte.length ? ll(a.m.punkte[0][0], a.m.punkte[0][1]) : null;
+      default:
+        return null;
+    }
+  }
   protected readonly gms = gms;
   /** Eigener Standort des Geräts, nur zur Anzeige (das Teilen regelt die Einsatzansicht). */
   protected readonly eigenePos = signal<(LL & { acc: number }) | null>(null);
@@ -1412,16 +1609,54 @@ export class Lagekarte {
       return;
     }
     const id = navigator.geolocation.watchPosition(
-      (p) =>
+      (p) => {
         this.eigenePos.set({
           lat: p.coords.latitude,
           lon: p.coords.longitude,
           acc: p.coords.accuracy,
-        }),
+        });
+        // KA-17: ohne Kompass gilt die Bewegungsrichtung, sofern das Gerät sich bewegt
+        const h = p.coords.heading;
+        this.gpsRichtung.set(h != null && !isNaN(h) && (p.coords.speed ?? 0) > 0.5 ? h : null);
+      },
       () => this.eigenePos.set(null),
       { enableHighAccuracy: true, maximumAge: 10_000 },
     );
     inject(DestroyRef).onDestroy(() => navigator.geolocation.clearWatch(id));
+  }
+
+  /** Kompass (KA-17): läuft nur, solange der Richtungskegel angezeigt wird. */
+  private kompassBeobachten(): void {
+    if (typeof window === 'undefined' || !('DeviceOrientationEvent' in window)) {
+      return;
+    }
+    const art =
+      'ondeviceorientationabsolute' in window ? 'deviceorientationabsolute' : 'deviceorientation';
+    const hoeren = (e: Event) => {
+      const r = kompassRichtung(e as DeviceOrientationEvent, screen.orientation?.angle ?? 0);
+      const alt = this.kompass();
+      if (r == null || alt == null || Math.abs(((r - alt + 540) % 360) - 180) >= 2) {
+        this.kompass.set(r == null ? null : Math.round(r));
+      }
+    };
+    let aktiv = false;
+    const aus = () => {
+      if (aktiv) {
+        window.removeEventListener(art, hoeren);
+        aktiv = false;
+        this.kompass.set(null);
+      }
+    };
+    effect(() => {
+      const an = this.kegel() && !!this.eigenePos();
+      if (an && !aktiv) {
+        window.addEventListener(art, hoeren);
+        aktiv = true;
+      } else if (!an) {
+        aus();
+      }
+    });
+    inject(DestroyRef).onDestroy(aus);
   }
 
   private andereZeichnen(): void {
@@ -1585,6 +1820,7 @@ export class Lagekarte {
     // FS-08: Bildschirm wach halten, solange die Karte offen ist; FS-06: Sonnenuntergang am Einsatzort.
     bildschirmWachHalten();
     this.eigenenStandortBeobachten();
+    this.kompassBeobachten();
     // EK-06: einmal melden, sobald der eigene Standort im Suchgebiet liegt (der Server loggt es nur einmal)
     let gemeldet = '';
     effect(() => {
@@ -1687,6 +1923,7 @@ export class Lagekarte {
     effect(() => this.markierungenZeichnen());
     effect(() => this.standorteZeichnen());
     effect(() => this.personenZeichnen());
+    effect(() => this.kegelZeichnen());
     effect(() => this.objekteZeichnen());
     effect(() => this.pegelZeichnen());
     effect(() => this.heliZeichnen());
@@ -1717,10 +1954,15 @@ export class Lagekarte {
   /* ---------- Karte ---------- */
 
   private karteAnlegen(): void {
+    // KA-04: drehbar mit zwei Fingern, Shift + Mausrad und dem Kompassknopf (Klick richtet nach Norden)
     const m = L.map(this.element().nativeElement, {
       zoomControl: false,
       attributionControl: true,
-    }).setView([46.8, 8.2], 8);
+      rotate: true,
+      touchRotate: true,
+      shiftKeyRotate: true,
+      rotateControl: { position: 'bottomright', closeOnZeroBearing: true },
+    } as L.MapOptions).setView([46.8, 8.2], 8);
     L.control.zoom({ position: 'bottomright' }).addTo(m);
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(m);
     for (const e of [...EBENEN, 'pls', 'uebung', 'konzept']) {
@@ -1732,7 +1974,10 @@ export class Lagekarte {
     }
     m.on('click', (e: L.LeafletMouseEvent) => this.klick({ lat: e.latlng.lat, lon: e.latlng.lng }));
     m.on('zoomend moveend', () => this.zoom.set(m.getZoom()));
-    m.on('dragstart', () => this.folgen.set(null));
+    m.on('dragstart', () => {
+      this.folgen.set(null);
+      this.autoUebersicht.set(false);
+    });
     this.zoom.set(m.getZoom());
     this.karte.set(m);
   }
@@ -1828,36 +2073,80 @@ export class Lagekarte {
     this.fenster.set('auswahl');
   }
 
-  private einpassen(): void {
-    const m = this.karte();
+  /** Punkte für den Kamerafokus (KA-05, KA-06): Suchgebiet (ganz oder ein Teilgebiet), PLS, Einsatzkräfte. */
+  private fokusPunkte(art: 'alles' | 'gebiet' | 'kraefte', teil?: number): L.LatLngExpression[] {
     const g = this.gebiet();
     const b = this.bild.value();
-    if (!m || this.eingepasst || !b) {
-      return;
-    }
     const pts: L.LatLngExpression[] = [];
-    g?.teile.forEach((t) => {
-      t.linien.forEach((l) => l.forEach((p) => pts.push([p.lat, p.lon])));
-      if (t.kreis) {
-        const kr = L.latLng(t.kreis.lat, t.kreis.lon).toBounds(t.kreis.r * 2);
-        pts.push(kr.getSouthWest(), kr.getNorthEast());
+    if (art !== 'kraefte') {
+      g?.teile.forEach((t, i) => {
+        if (teil != null && teil !== i) {
+          return;
+        }
+        t.linien.forEach((l) => l.forEach((p) => pts.push([p.lat, p.lon])));
+        if (t.kreis) {
+          const kr = L.latLng(t.kreis.lat, t.kreis.lon).toBounds(t.kreis.r * 2);
+          pts.push(kr.getSouthWest(), kr.getNorthEast());
+        }
+      });
+      if (teil == null) {
+        if (b?.pls) {
+          pts.push([Number(b.pls.breite), Number(b.pls.laenge)]);
+        }
+        b?.rettlingPls.forEach((r) => pts.push([Number(r.breite), Number(r.laenge)]));
       }
-    });
-    if (b.pls) {
-      pts.push([Number(b.pls.breite), Number(b.pls.laenge)]);
     }
-    b.rettlingPls.forEach((r) => pts.push([Number(r.breite), Number(r.laenge)]));
-    if (!pts.length) {
+    if (art !== 'gebiet') {
+      this.lage.value()?.einsatzkraefte.forEach((k) => {
+        if (k.breite != null && k.laenge != null) {
+          pts.push([Number(k.breite), Number(k.laenge)]);
+        }
+      });
+    }
+    return pts;
+  }
+
+  private fokusSetzen(pts: L.LatLngExpression[]): boolean {
+    const m = this.karte();
+    if (!m || !pts.length) {
+      return false;
+    }
+    untracked(() => m.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 }));
+    return true;
+  }
+
+  /** Startansicht (KA-05): einmal über alle aktiven Positionen; danach Auto-Übersicht, solange eingeschaltet. */
+  private einpassen(): void {
+    const m = this.karte();
+    const b = this.bild.value();
+    this.gebiet();
+    this.lage.value();
+    if (!m || !b) {
       return;
     }
-    this.eingepasst = true;
-    untracked(() => m.fitBounds(L.latLngBounds(pts), { padding: [40, 40], maxZoom: 15 }));
+    if (this.eingepasst && !this.autoUebersicht()) {
+      return;
+    }
+    if (this.fokusSetzen(this.fokusPunkte('alles'))) {
+      this.eingepasst = true;
+    }
   }
 
   protected gebietZeigen(): void {
-    this.eingepasst = false;
+    this.fokus('gebiet');
+  }
+
+  /** Kamerafokus (KA-06). */
+  protected fokus(art: 'gebiet' | 'kraefte' | 'auto', teil?: number): void {
     this.fenster.set(null);
-    this.einpassen();
+    this.folgen.set(null);
+    if (art === 'auto') {
+      this.autoUebersicht.set(true);
+      this.fokusSetzen(this.fokusPunkte('alles'));
+      return;
+    }
+    this.autoUebersicht.set(false);
+    this.fokusSetzen(this.fokusPunkte(art, teil));
   }
 
   /* ---------- Zeichnen ---------- */
@@ -2016,6 +2305,7 @@ export class Lagekarte {
     }
     const eingeblendet = new Set(f.kategorien.filter((k) => k.eingeblendet).map((k) => k.id));
     const sperrAus = new Set(this.bild.value()?.flusssperren?.aus ?? []);
+    const namen = this.standortNamen();
     for (const s of f.standorte) {
       if (!s.aktiv || (s.kategorieId && !eingeblendet.has(s.kategorieId))) {
         continue;
@@ -2039,12 +2329,53 @@ export class Lagekarte {
           }),
         });
       }
+      // MB-10: Namen auf der Karte (pro Gerät ausschaltbar), sonst nur beim Darüberfahren
+      const punkt =
+        !(s.form === 'Linie' && pts.length > 1) && !(s.form === 'Bereich' && pts.length > 2);
+      l.bindTooltip(esc(s.name), {
+        permanent: punkt && namen,
+        direction: 'right',
+        offset: punkt ? [14, 0] : [0, 0],
+        className: 'sw-standortname',
+      });
       l.on('click', (e) => {
         L.DomEvent.stopPropagation(e as L.LeafletEvent);
         this.waehlen({ art: 'standort', f: s });
       });
       z.addLayer(l);
     }
+  }
+
+  private kegelMarke: L.Marker | null = null;
+
+  /** Richtungskegel (KA-17) in eigener Marke, damit der Kompass nicht alle Personen neu zeichnet. */
+  private kegelZeichnen(): void {
+    const m = this.karte();
+    const e = this.eigenePos();
+    const r = this.richtung();
+    if (!m || !e || !this.kegel() || r == null) {
+      this.kegelMarke?.remove();
+      this.kegelMarke = null;
+      return;
+    }
+    const w = (r * Math.PI) / 180;
+    if (this.kegelMarke) {
+      this.kegelMarke.setLatLng([e.lat, e.lon]);
+      (this.kegelMarke as L.Marker & { setRotation(w: number): void }).setRotation(w);
+      return;
+    }
+    this.kegelMarke = L.marker([e.lat, e.lon], {
+      interactive: false,
+      keyboard: false,
+      rotation: w,
+      rotateWithView: true,
+      icon: L.divIcon({
+        className: 'sw-kegel',
+        html: KEGEL_SVG,
+        iconSize: [80, 80],
+        iconAnchor: [40, 40],
+      }),
+    } as L.MarkerOptions).addTo(m);
   }
 
   private personenZeichnen(): void {
@@ -2931,7 +3262,13 @@ export class Lagekarte {
           .filter((v) => v > 0)
           .map((kmh) => ({ kmh, s: w.d / (kmh / 3.6), aktuell: false })),
       ];
-      this.distanzErgebnis.set({ luft, fluss: w.d, abwaerts: !!ab, zeiten });
+      this.distanzErgebnis.set({
+        luft,
+        fluss: w.d,
+        abwaerts: !!ab,
+        zeiten,
+        warnungen: this.standorteAmWeg(w.pts),
+      });
     } catch (f) {
       this.distanzErgebnis.set({
         luft,
@@ -2941,6 +3278,30 @@ export class Lagekarte {
         zeiten: [],
       });
     }
+  }
+
+  /** Feste Standorte mit Wirkung «Warnung» oder «begrenzt Suchgebiet», die der Weg passiert (WZ-04). */
+  private standorteAmWeg(weg: LL[]): { name: string; sperre: boolean }[] {
+    const f = this.fest.value();
+    if (!f || weg.length < 2) {
+      return [];
+    }
+    const wirkung = new Map(f.eigenschaften.map((e) => [e.id, e.wirkung]));
+    const aus: { name: string; sperre: boolean }[] = [];
+    for (const s of f.standorte) {
+      const w = s.eigenschaften.map((e) => wirkung.get(e));
+      const sperre = w.includes('Sperre');
+      if (!s.aktiv || (!sperre && !w.includes('Warnung'))) {
+        continue;
+      }
+      const punkte = s.punkte.length
+        ? s.punkte.map((p) => ({ lat: Number(p[0]), lon: Number(p[1]) }))
+        : [{ lat: Number(s.breite), lon: Number(s.laenge) }];
+      if (punkte.some((p) => weg.some((q) => distanz(p, q) < 60))) {
+        aus.push({ name: s.name, sperre });
+      }
+    }
+    return aus;
   }
 
   /** Positionen, für die die ETA das Gewässernetz weiter laden soll (Markierungen, Externe, feste Standorte im Umkreis). */

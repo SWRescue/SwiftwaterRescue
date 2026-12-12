@@ -24,6 +24,7 @@ export const BIBLIOTHEKEN: readonly { name: string; lizenz: string; link: string
   { name: 'Transloco', lizenz: 'MIT', link: 'https://github.com/jsverse/transloco' },
   { name: 'RxJS', lizenz: 'Apache-2.0', link: 'https://rxjs.dev' },
   { name: 'Leaflet', lizenz: 'BSD-2-Clause', link: 'https://leafletjs.com' },
+  { name: 'leaflet-rotate', lizenz: 'GPL-3.0', link: 'https://github.com/Raruto/leaflet-rotate' },
   { name: 'protomaps-leaflet', lizenz: 'BSD-3-Clause', link: 'https://github.com/protomaps' },
   {
     name: 'LiveKit Client',
