@@ -64,6 +64,7 @@ import { Uebungsplan } from '../planungen/uebungsplan';
     <section *transloco="let t">
       <div class="knoepfe">
         <h2>{{ t('einsatz.titel') }}</h2>
+        <a routerLink="../karte" class="knopf" data-test="karte-link">🗺 {{ t('karte.oeffnen') }}</a>
         @if (startbar().length > 0) {
           <button type="button" class="haupt" (click)="neu()" data-test="einsatz-neu">
             {{ t('einsatz.starten') }}

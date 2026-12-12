@@ -3519,5 +3519,14 @@
     "keine": "Aucun défaut ouvert.",
     "behoben": "Défaut corrigé.",
     "geloescht": "Défaut supprimé."
+  },
+  "karte": {
+    "oeffnen": "Carte",
+    "zurueck": "Retour",
+    "feste_standorte": "Emplacements fixes",
+    "mein_standort": "Ma position",
+    "navigation": "Navigation",
+    "laden_fehler": "Impossible de charger les emplacements fixes.",
+    "keine_standorte": "Aucun emplacement fixe actif."
   }
 }

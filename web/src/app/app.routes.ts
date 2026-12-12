@@ -59,6 +59,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/einsatz/einsaetze').then((m) => m.Einsaetze),
       },
       {
+        // Karte ohne laufenden Einsatz (KA-10, MB-05).
+        path: 'karte',
+        loadComponent: () =>
+          import('./features/lage/uebersichtskarte').then((m) => m.Uebersichtskarte),
+      },
+      {
         path: 'einsaetze/:id',
         loadComponent: () => import('./features/einsatz/lagekarte').then((m) => m.Lagekarte),
       },
@@ -95,6 +101,12 @@ export const routes: Routes = [
       {
         path: 'einsaetze',
         loadComponent: () => import('./features/einsatz/einsaetze').then((m) => m.Einsaetze),
+      },
+      {
+        // Karte ohne laufenden Einsatz (KA-10, MB-05).
+        path: 'karte',
+        loadComponent: () =>
+          import('./features/lage/uebersichtskarte').then((m) => m.Uebersichtskarte),
       },
       {
         path: 'einsaetze/:id',

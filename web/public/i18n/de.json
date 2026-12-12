@@ -3519,5 +3519,14 @@
     "keine": "Keine offenen Mängel.",
     "behoben": "Mangel behoben.",
     "geloescht": "Mangel gelöscht."
+  },
+  "karte": {
+    "oeffnen": "Karte",
+    "zurueck": "Zurück",
+    "feste_standorte": "Feste Standorte",
+    "mein_standort": "Mein Standort",
+    "navigation": "Navigation",
+    "laden_fehler": "Die festen Standorte konnten nicht geladen werden.",
+    "keine_standorte": "Keine aktiven festen Standorte."
   }
 }

@@ -3519,5 +3519,14 @@
     "keine": "Nessun difetto aperto.",
     "behoben": "Difetto risolto.",
     "geloescht": "Difetto eliminato."
+  },
+  "karte": {
+    "oeffnen": "Mappa",
+    "zurueck": "Indietro",
+    "feste_standorte": "Postazioni fisse",
+    "mein_standort": "La mia posizione",
+    "navigation": "Navigazione",
+    "laden_fehler": "Impossibile caricare le postazioni fisse.",
+    "keine_standorte": "Nessuna postazione fissa attiva."
   }
 }
