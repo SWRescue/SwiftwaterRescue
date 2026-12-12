@@ -14,6 +14,7 @@ Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organi
 | 6 | Auswertung und Verwaltung | Fahrten (Anzahl, km) und «Suchgebiet erreicht» in der Statistik pro Person und unter «Meine Einsätze»; Verwaltung nach Kategorien mit Suche und Auswahlliste am Handy; Hinweise verschwinden von selbst; Zwischenspeicher-Regeln bei IIS; Prüfung der Plattformpunkte | LO-01, LO-05, LO-06, VW-01 bis VW-05, VW-08, RB-04, RB-06, RB-08 bis RB-10, RB-12, RB-13, RB-15, RB-16 | 11e umgesetzt |
 | 7 | Lagekarte II | Kartendrehung mit Kompass, Startansicht und Kamerafokus, Richtungskegel am eigenen Standort, Koordinaten im gewählten System und Navigation 🧭, Namen fester Standorte, Warnungen in der Flussdistanz | KA-04 bis KA-06, KA-08, KA-09, KA-17, MB-10, WZ-02 bis WZ-04 | 11f umgesetzt (Web) |
 | 8 | Unwetterwarnungen | Warnungen von MeteoSchweiz (MeteoAlarm) als Kartenebene, betroffene Warnungen im Einsatz mit Log und Meldung, Liste ohne Einsatz, Typen pro Gerät, zuklappbare Gruppen in der Ansicht, Verwaltung mit Test | UW-01 bis UW-10 | 11g umgesetzt (Web; native App folgt) |
+| 9 | Pegelwarnung und Schwallbetriebe | Überwachung der Stationen zu Beginn und flussaufwärts, Warnung mit Log und Meldung, Einstellungen, Schwallbetriebe als Eigenschaft fester Standorte mit Vorgabe | PA-18 bis PA-20 | 11h umgesetzt (Web; native App folgt) |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Anzeigemodi je Gerät**: Nacht, Handschuh und Wachhalten gelten für das Gerät, nicht für das Konto.

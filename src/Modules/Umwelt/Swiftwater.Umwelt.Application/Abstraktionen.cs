@@ -28,6 +28,11 @@ public interface IUmweltSpeicher
 
     void Hinzufuegen(Unwettermeldung meldung);
 
+    /// <summary>Überwachung von Pegel und Abfluss des Einsatzes, leer = noch keine.</summary>
+    Task<Pegelueberwachung?> PegelueberwachungAsync(Guid einsatzId, CancellationToken ct);
+
+    void Hinzufuegen(Pegelueberwachung ueberwachung);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 

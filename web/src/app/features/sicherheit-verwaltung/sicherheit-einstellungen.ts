@@ -346,6 +346,53 @@ interface HeliEntwurf extends HelikoptereinstellungenDto {
               <input name="seen" type="checkbox" [(ngModel)]="u.seen" />
               {{ t('sicherheitseinstellungen.seen') }}
             </label>
+            <h3>{{ t('umwelt.verwaltung.warnung') }}</h3>
+            <p>
+              <small>{{ t('umwelt.verwaltung.warnung_text') }}</small>
+            </p>
+            <label class="feld zeile">
+              <input
+                name="uwan"
+                type="checkbox"
+                data-test="pegelwarnung-an"
+                [(ngModel)]="u.warnungAn"
+              />
+              {{ t('umwelt.verwaltung.warnung_an') }}
+            </label>
+            @if (u.warnungAn) {
+              <label class="feld">
+                {{ t('umwelt.verwaltung.anstieg_prozent') }}
+                <input name="uwpz" type="number" min="5" max="200" [(ngModel)]="u.anstiegProzent" />
+              </label>
+              <label class="feld">
+                {{ t('umwelt.verwaltung.anstieg_cm') }}
+                <input name="uwcm" type="number" min="2" max="200" [(ngModel)]="u.anstiegCm" />
+              </label>
+              <label class="feld">
+                {{ t('umwelt.verwaltung.zeitfenster') }}
+                <input
+                  name="uwzf"
+                  type="number"
+                  min="10"
+                  max="120"
+                  [(ngModel)]="u.zeitfensterMin"
+                />
+              </label>
+              <label class="feld">
+                {{ t('umwelt.verwaltung.flussaufwaerts') }}
+                <input
+                  name="uwfa"
+                  type="number"
+                  min="0"
+                  max="100"
+                  [(ngModel)]="u.flussaufwaertsKm"
+                />
+              </label>
+              <label class="feld zeile">
+                <input name="uwgs" type="checkbox" [(ngModel)]="u.gefahrenstufeWarnen" />
+                {{ t('umwelt.verwaltung.gefahrenstufe') }}
+              </label>
+            }
             <button class="haupt" type="submit" [disabled]="aktion.laeuft()">
               {{ t('allgemein.speichern') }}
             </button>
@@ -649,7 +696,17 @@ export class SicherheitEinstellungen {
   }
 
   protected async umweltSpeichern(u: UmwelteinstellungenDto): Promise<void> {
-    const body = { umkreisKm: Number(u.umkreisKm), anzahl: Number(u.anzahl), seen: u.seen };
+    const body: UmwelteinstellungenDto = {
+      umkreisKm: Number(u.umkreisKm),
+      anzahl: Number(u.anzahl),
+      seen: u.seen,
+      warnungAn: u.warnungAn ?? true,
+      anstiegProzent: Number(u.anstiegProzent ?? 20),
+      anstiegCm: Number(u.anstiegCm ?? 10),
+      zeitfensterMin: Number(u.zeitfensterMin ?? 30),
+      flussaufwaertsKm: Number(u.flussaufwaertsKm ?? 30),
+      gefahrenstufeWarnen: u.gefahrenstufeWarnen ?? true,
+    };
     if (
       await this.aktion.ausfuehren('organisation.gespeichert', () =>
         this.api.invoke(umwelteinstellungenAendern, { mandant: this.kontext.kennung(), body }),

@@ -238,6 +238,9 @@ namespace Swiftwater.Lage.Infrastructure.Persistenz.Migrationen
                     b.Property<bool>("OhneSymbol")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("SchwallVorgabe")
+                        .HasColumnType("bit");
+
                     b.Property<string>("StandardKarte")
                         .IsRequired()
                         .HasMaxLength(40)

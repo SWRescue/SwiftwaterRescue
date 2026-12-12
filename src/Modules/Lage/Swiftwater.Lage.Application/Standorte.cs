@@ -71,10 +71,35 @@ public sealed class Standorte(ILageSpeicher speicher, IGeodaten geodaten, TimePr
         var eigenschaften = await speicher.EigenschaftenAsync(ct);
         var standorte = await speicher.StandorteAsync(ct);
         var v = anfrage.Verwaltung;
+        if (v && await SchwallVorgabeAsync(eigenschaften, ct))
+        {
+            eigenschaften = await speicher.EigenschaftenAsync(ct);
+        }
         return new FesteStandorteDto(
             [.. kategorien.OrderBy(k => k.Sortierung).Select(k => k.AlsDto())],
             [.. eigenschaften.Where(e => v || e.Aktiv).OrderBy(e => e.Sortierung).Select(e => e.AlsDto())],
             [.. Sortiert(standorte.Where(s => v || s.Aktiv)).Select(s => s.AlsDto(v))]);
+    }
+
+    /// <summary>Vorgabe-Eigenschaft «Schwallbetrieb (Kraftwerk)» einmalig anlegen (PA-20), ausser es gibt schon eine mit dieser Wirkung.</summary>
+    private async Task<bool> SchwallVorgabeAsync(IReadOnlyList<Standorteigenschaft> eigenschaften, CancellationToken ct)
+    {
+        var e = await speicher.EinstellungenAsync(ct);
+        if (e.SchwallVorgabe)
+        {
+            return false;
+        }
+
+        e.SchwallVorgabeAngelegt();
+        var neu = !eigenschaften.Any(x => x.Wirkung == Wirkung.Schwall);
+        if (neu)
+        {
+            var eigenschaft = Standorteigenschaft.Anlegen("Schwallbetrieb (Kraftwerk)", "🌊", "#0284c7", Wirkung.Schwall, true, eigenschaften.Count == 0 ? 0 : eigenschaften.Max(k => k.Sortierung) + 1).Wert;
+            speicher.Hinzufuegen(eigenschaft);
+        }
+
+        await speicher.SpeichernAsync(ct);
+        return neu;
     }
 
     public async Task<Result<FesterStandortDto>> Handle(StandortAnlegenBefehl anfrage, CancellationToken ct)

@@ -514,6 +514,14 @@ sw-karte > form > :last-child {
   font-size: 0.7rem;
   font-weight: 700;
 }
+/* Schwallbetrieb an einem festen Standort (PA-20) */
+.sw-schwall {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  font-size: 14px;
+  text-shadow: 0 0 2px #fff;
+}
 /* Luftfahrzeug auf der Karte, gedreht nach Kurs (HE-01) */
 .sw-heli {
   display: grid;

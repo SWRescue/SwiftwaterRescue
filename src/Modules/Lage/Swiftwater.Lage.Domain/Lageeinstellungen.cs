@@ -74,6 +74,11 @@ public sealed partial class Lageeinstellungen : Entity<Guid>, IMandantGebunden
     /// <summary>Markierungen auch ohne Symbol erlaubt.</summary>
     public bool OhneSymbol { get; private set; } = true;
 
+    /// <summary>Die Vorgabe-Eigenschaft «Schwallbetrieb (Kraftwerk)» wurde angelegt (PA-20); gelöscht wird sie nicht wieder erzeugt.</summary>
+    public bool SchwallVorgabe { get; private set; }
+
+    public void SchwallVorgabeAngelegt() => SchwallVorgabe = true;
+
     public IReadOnlyList<string> NavigationAus => _navigationAus;
 
     public string NavigationStandard { get; private set; } = "google";

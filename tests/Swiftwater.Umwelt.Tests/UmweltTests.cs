@@ -221,6 +221,13 @@ internal sealed class SpeicherFake : IUmweltSpeicher
 
     public void Hinzufuegen(Unwettermeldung meldung) => Unwettermeldungen.Add(meldung);
 
+    public List<Pegelueberwachung> Ueberwachungen { get; } = [];
+
+    public Task<Pegelueberwachung?> PegelueberwachungAsync(Guid einsatzId, CancellationToken ct) =>
+        Task.FromResult(Ueberwachungen.FirstOrDefault(u => u.EinsatzId == einsatzId));
+
+    public void Hinzufuegen(Pegelueberwachung ueberwachung) => Ueberwachungen.Add(ueberwachung);
+
     public Task SpeichernAsync(CancellationToken ct) => Task.CompletedTask;
 }
 
@@ -271,6 +278,10 @@ internal sealed class OrteFake : IEinsatzorte
     public Task<IReadOnlyList<OrtDto>> LageorteAsync(Guid einsatzId, CancellationToken ct) => Task.FromResult<IReadOnlyList<OrtDto>>(Orte);
 
     public Task<IReadOnlyList<OrtDto>> FesteStandorteAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<OrtDto>>(Orte);
+
+    public List<BenannterOrtDto> Schwall { get; } = [];
+
+    public Task<IReadOnlyList<BenannterOrtDto>> SchwallbetriebeAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<BenannterOrtDto>>(Schwall);
 
     public Task<Swiftwater.SharedKernel.Result> SystemPlsAsync(Guid einsatzId, DateTimeOffset alarmzeit, double breite, double laenge, CancellationToken ct) =>
         Task.FromResult(Swiftwater.SharedKernel.Result.Erfolg());

@@ -152,6 +152,39 @@ public sealed class Umwelteinstellungen : Entity<Guid>, IMandantGebunden
         Seen = seen;
         return Result.Erfolg();
     }
+    /// <summary>Warnung bei steigendem Pegel oder Abfluss im Einsatz (PA-18, PA-19).</summary>
+    public bool WarnungAn { get; private set; } = true;
+
+    /// <summary>Anstieg des Abflusses in % (5 bis 200).</summary>
+    public int AnstiegProzent { get; private set; } = 20;
+
+    /// <summary>Anstieg des Pegels in cm an Stationen ohne Abfluss (2 bis 200).</summary>
+    public int AnstiegCm { get; private set; } = 10;
+
+    /// <summary>Zeitfenster des Anstiegs in Minuten (10 bis 120).</summary>
+    public int ZeitfensterMin { get; private set; } = 30;
+
+    /// <summary>Umkreis um den PLS für Stationen flussaufwärts und Schwallbetriebe in km (0 = keine Stationen flussaufwärts).</summary>
+    public int FlussaufwaertsKm { get; private set; } = 30;
+
+    /// <summary>Warnung bei höherer Gefahrenstufe des BAFU.</summary>
+    public bool GefahrenstufeWarnen { get; private set; } = true;
+
+    public Result WarnungAendern(bool an, int anstiegProzent, int anstiegCm, int zeitfensterMin, int flussaufwaertsKm, bool gefahrenstufe)
+    {
+        if (anstiegProzent is < 5 or > 200 || anstiegCm is < 2 or > 200 || zeitfensterMin is < 10 or > 120 || flussaufwaertsKm is < 0 or > 100)
+        {
+            return Fehler.Validierung("umwelt.warnung", "Ein Wert der Warnung liegt ausserhalb des Bereichs.");
+        }
+
+        WarnungAn = an;
+        AnstiegProzent = anstiegProzent;
+        AnstiegCm = anstiegCm;
+        ZeitfensterMin = zeitfensterMin;
+        FlussaufwaertsKm = flussaufwaertsKm;
+        GefahrenstufeWarnen = gefahrenstufe;
+        return Result.Erfolg();
+    }
 }
 
 /// <summary>Persönlich gewählte Messstationen einer Person (PA-07).</summary>

@@ -486,7 +486,8 @@
       "anzahl": "Il numero di stazioni deve essere tra 1 e 10.",
       "station": "Questa stazione di misura non esiste.",
       "umkreis": "Il raggio deve essere tra 1 e 100 km.",
-      "zu_viele": "Troppe stazioni personali (max. 20)."
+      "zu_viele": "Troppe stazioni personali (max. 20).",
+      "warnung": "Un valore dell’avviso di livello è fuori dall’intervallo consentito."
     },
     "funk": {
       "audio": "La registrazione è vuota o troppo grande.",
@@ -1435,8 +1436,8 @@
     "tm_kontakt": "Uomo a terra: contatto stabilito con {{ person }}",
     "tm_wieder": "Uomo a terra: posizione di {{ person }} ripristinata",
     "tm_bewegt": "Uomo a terra: {{ person }} si muove di nuovo",
-    "pa_beginn": "Valori all’inizio: {{ station }} ({{ distanz }} m): {{ werte }}",
-    "pa_ende": "Valori alla fine: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "pa_beginn": "Valori all’inizio: {{ station }} ({{ distanz }} km): {{ werte }}",
+    "pa_ende": "Valori alla fine: {{ station }} ({{ distanz }} km): {{ werte }}",
     "heli_an": "ha attivato la visualizzazione elicotteri",
     "heli_aus": "ha disattivato la visualizzazione elicotteri",
     "durchsage": "ha inviato un annuncio in «{{ kanal }}» ({{ dauer }} s)",
@@ -1484,7 +1485,9 @@
     "fahrt_ohne_ort_unterwegs": "è in viaggio (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h)",
     "suchgebiet": "ha raggiunto l’area di ricerca",
     "unwetter": "Allerta maltempo: {{ warnung }}",
-    "unwetter_erhoeht": "Allerta maltempo aumentata (prima livello {{ vorher }}): {{ warnung }}"
+    "unwetter_erhoeht": "Allerta maltempo aumentata (prima livello {{ vorher }}): {{ warnung }}",
+    "pa_warnung": "Avviso livello {{ station }}: {{ von }} → {{ bis }} in {{ minuten }} min",
+    "pa_schwall": "Centrali con deflussi discontinui nelle vicinanze: {{ standorte }}"
   },
   "lage": {
     "menue": "Menu",
@@ -1830,7 +1833,29 @@
       "ende": "Fine dell’intervento"
     },
     "abgerufen": "Recuperato alle {{ zeit }}",
-    "quelle": "Fonte: Ufficio federale dell’ambiente UFAM"
+    "quelle": "Fonte: Ufficio federale dell’ambiente UFAM",
+    "warnungen": "Avvisi",
+    "flussaufwaerts": "a monte",
+    "warnung_hinweis": "L’app non dà raccomandazioni sulla velocità della corrente; valutare la situazione sul posto.",
+    "schwall": "Centrali con deflussi discontinui nelle vicinanze",
+    "schwall_hinweis": "Nelle centrali con deflussi discontinui, livello e portata possono salire improvvisamente.",
+    "warnung_aus": "L’avviso di aumento del livello è disattivato.",
+    "ueberwacht": "Sono sorvegliate {{ anzahl }} stazioni (all’inizio e a monte).",
+    "warnung": {
+      "abfluss": "Portata {{ von }} → {{ bis }} m³/s (+{{ prozent }} %) in {{ minuten }} min",
+      "pegel": "Livello +{{ cm }} cm in {{ minuten }} min",
+      "gefahrenstufe": "Grado di pericolo {{ von }} → {{ bis }}"
+    },
+    "verwaltung": {
+      "warnung": "Avviso di aumento del livello",
+      "warnung_text": "Durante un intervento vengono sorvegliate le stazioni dell’inizio e fino a due stazioni a monte. Chi partecipa riceve un avviso quando la soglia viene superata.",
+      "warnung_an": "Attivare l’avviso",
+      "anstieg_prozent": "Aumento della portata in %",
+      "anstieg_cm": "Aumento del livello in cm (stazioni senza portata)",
+      "zeitfenster": "Finestra temporale in minuti",
+      "flussaufwaerts": "Raggio a monte in km (0 = nessuna)",
+      "gefahrenstufe": "Avvisare con grado di pericolo più alto"
+    }
   },
   "heli": {
     "titel": "Elicotteri",

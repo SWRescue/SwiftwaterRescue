@@ -56,6 +56,10 @@ Ohne Einsatz zeigt die Seite «Einsätze» die aktuellen Warnungen, wenn die Ver
 
 Messstationen des BAFU zeigen Pegel, Abfluss und Wassertemperatur. Im Fenster «Pegel und Abfluss» siehst du den Verlauf.
 
+Während eines Einsatzes überwacht der Server die Stationen zu Beginn und bis zu zwei Stationen flussaufwärts. Steigt der Abfluss (an Stationen ohne Abfluss der Pegel) im eingestellten Zeitfenster über die Schwelle oder meldet das BAFU eine höhere Gefahrenstufe, steht eine Warnung im Einsatzlog, alle Teilnehmenden erhalten eine Meldung und oben auf der Karte erscheint ein Hinweis mit 🌊. Eine weitere Warnung kommt erst, wenn der Wert nochmals um die Schwelle steigt. Die App gibt dazu bewusst keine Empfehlung zur Fliessgeschwindigkeit.
+
+Feste Standorte mit der Eigenschaft «Schwallbetrieb» (Kraftwerke mit Schwall und Sunk) tragen auf der Karte ein 🌊. Liegen solche im Umkreis um den PLS, stehen sie im Fenster «Pegel und Abfluss», zu Beginn im Einsatzlog und in jeder Warnung: Dort können Pegel und Abfluss plötzlich steigen.
+
 ## Anzeigemodi {#anzeige}
 
 - **Nachtmodus (rot)**: schont die Nachtsicht. Fest oder automatisch nach Sonnenstand am Einsatzort (Konto → Profil → Farbschema).

@@ -23,7 +23,7 @@ public sealed record QuellenstandAbfrage;
 /// Pegel und Abfluss: Messstationen des BAFU mit aktuellen Werten (PA-01 bis PA-08). Die Werte holt der Server
 /// für alle Mandanten gemeinsam und hält sie zwischen (<see cref="IMessdatenQuelle"/>); Funktion «hydro» je Einsatztyp.
 /// </summary>
-public sealed class Messstationen(
+public sealed partial class Messstationen(
     IUmweltSpeicher speicher,
     IMessdatenQuelle quelle,
     IEinsatzZugriff einsaetze,
@@ -76,11 +76,13 @@ public sealed class Messstationen(
             protokoll = [.. protokoll, .. await Festhalten.AsyncFuer(speicher, einsaetze, z.Wert.Id, Einsatzmessung.Beginn, naechste, daten, zeit.GetUtcNow(), ct)];
         }
 
+        var ueberwachung = await UeberwachenAsync(anfrage.Akteur, z.Wert, e, daten, punkte, protokoll, ct);
         return new EinsatzMessstationenDto(
             [.. naechste.Select(x => Dto(x.Station, daten.WerteVon(x.Station.Id), Math.Round(x.DistanzM)))],
             [.. protokoll.Select(m => new EinsatzmessungDto(m.Phase, m.Zeit, m.StationId, m.Name, m.DistanzM, m.Abfluss, m.PegelMeereshoehe, m.Pegel, m.Temperatur, m.Gefahrenstufe, m.Messzeit))],
             daten.Abgerufen,
-            daten.Erreichbar);
+            daten.Erreichbar,
+            ueberwachung);
     }
 
     public async Task<Result<Erledigt>> Handle(MeineStationenBefehl befehl, CancellationToken ct)
@@ -99,13 +101,20 @@ public sealed class Messstationen(
     public async Task<Result<UmwelteinstellungenDto>> Handle(UmwelteinstellungenAbfrage anfrage, CancellationToken ct)
     {
         var e = await speicher.EinstellungenAsync(ct);
-        return new UmwelteinstellungenDto(e.UmkreisKm, e.Anzahl, e.Seen);
+        return new UmwelteinstellungenDto(e.UmkreisKm, e.Anzahl, e.Seen, e.WarnungAn, e.AnstiegProzent, e.AnstiegCm, e.ZeitfensterMin, e.FlussaufwaertsKm, e.GefahrenstufeWarnen);
     }
 
     public async Task<Result<Erledigt>> Handle(UmwelteinstellungenAendernBefehl befehl, CancellationToken ct)
     {
         var e = await speicher.EinstellungenAsync(ct);
-        var r = e.Aendern(befehl.Daten.UmkreisKm, befehl.Daten.Anzahl, befehl.Daten.Seen);
+        var d = befehl.Daten;
+        var r = e.Aendern(d.UmkreisKm, d.Anzahl, d.Seen);
+        if (!r.IstErfolg)
+        {
+            return r.Fehler!;
+        }
+
+        r = e.WarnungAendern(d.WarnungAn, d.AnstiegProzent, d.AnstiegCm, d.ZeitfensterMin, d.FlussaufwaertsKm, d.GefahrenstufeWarnen);
         if (!r.IstErfolg)
         {
             return r.Fehler!;

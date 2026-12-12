@@ -39,6 +39,19 @@ internal sealed class Einsatzorte(ILageSpeicher speicher, IEinsatzZugriff einsae
     public async Task<IReadOnlyList<OrtDto>> FesteStandorteAsync(CancellationToken ct) =>
         [.. (await speicher.StandorteAsync(ct)).Where(s => s.Aktiv).Select(s => new OrtDto(s.Breite, s.Laenge))];
 
+    public async Task<IReadOnlyList<BenannterOrtDto>> SchwallbetriebeAsync(CancellationToken ct)
+    {
+        var schwall = (await speicher.EigenschaftenAsync(ct)).Where(e => e.Aktiv && e.Wirkung == Wirkung.Schwall).Select(e => e.Id).ToHashSet();
+        if (schwall.Count == 0)
+        {
+            return [];
+        }
+
+        return [.. (await speicher.StandorteAsync(ct))
+            .Where(s => s.Aktiv && s.Eigenschaften.Any(schwall.Contains))
+            .Select(s => new BenannterOrtDto(s.Id, s.Name, s.Breite, s.Laenge))];
+    }
+
     public async Task<Result> SystemPlsAsync(Guid einsatzId, DateTimeOffset alarmzeit, double breite, double laenge, CancellationToken ct)
     {
         var lage = await speicher.LageAsync(einsatzId, ct);

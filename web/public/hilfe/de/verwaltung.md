@@ -71,6 +71,8 @@ Kartenanbieter, Gewässernetz und Vorgaben für Suchgebiet, Fliessgeschwindigkei
 
 Notruf, Totmann, Richtwerte der Wasserzeit nach Wassertemperatur, Messstationen und Helikopter.
 
+Unter «Pegel und Abfluss» stellst du auch die Warnung bei steigendem Pegel ein: ein oder aus, Anstieg des Abflusses in Prozent, Anstieg des Pegels in Zentimetern (für Stationen ohne Abfluss), Zeitfenster, Umkreis flussaufwärts (0 = keine Stationen flussaufwärts) und Warnung bei höherer Gefahrenstufe. Die Eigenschaft «Schwallbetrieb (Kraftwerk)» für feste Standorte legt die App beim ersten Öffnen der festen Standorte einmal an; weitere Eigenschaften mit der Wirkung «Schwallbetrieb» sind möglich.
+
 ## Konnektivität {#konnektivitaet}
 
 Push, E-Mail-Versand, E-Mail-Alarm (Postfach, Regeln), Funk und Konferenz.

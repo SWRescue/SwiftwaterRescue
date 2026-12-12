@@ -486,7 +486,8 @@
       "anzahl": "Le nombre de stations doit être compris entre 1 et 10.",
       "station": "Cette station de mesure n’existe pas.",
       "umkreis": "Le rayon doit être compris entre 1 et 100 km.",
-      "zu_viele": "Trop de stations personnelles (20 au plus)."
+      "zu_viele": "Trop de stations personnelles (20 au plus).",
+      "warnung": "Une valeur de l’alerte de niveau est hors de la plage autorisée."
     },
     "funk": {
       "audio": "L’enregistrement est vide ou trop volumineux.",
@@ -1435,8 +1436,8 @@
     "tm_kontakt": "Homme mort : contact établi avec {{ person }}",
     "tm_wieder": "Homme mort : position de {{ person }} rétablie",
     "tm_bewegt": "Homme mort : {{ person }} bouge à nouveau",
-    "pa_beginn": "Valeurs au début : {{ station }} ({{ distanz }} m) : {{ werte }}",
-    "pa_ende": "Valeurs à la fin : {{ station }} ({{ distanz }} m) : {{ werte }}",
+    "pa_beginn": "Valeurs au début : {{ station }} ({{ distanz }} km) : {{ werte }}",
+    "pa_ende": "Valeurs à la fin : {{ station }} ({{ distanz }} km) : {{ werte }}",
     "heli_an": "a activé l’affichage des hélicoptères",
     "heli_aus": "a désactivé l’affichage des hélicoptères",
     "durchsage": "a envoyé une annonce dans «{{ kanal }}» ({{ dauer }} s)",
@@ -1484,7 +1485,9 @@
     "fahrt_ohne_ort_unterwegs": "roule (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h, en route)",
     "suchgebiet": "a atteint la zone de recherche",
     "unwetter": "Alerte intempéries : {{ warnung }}",
-    "unwetter_erhoeht": "Alerte intempéries relevée (avant niveau {{ vorher }}) : {{ warnung }}"
+    "unwetter_erhoeht": "Alerte intempéries relevée (avant niveau {{ vorher }}) : {{ warnung }}",
+    "pa_warnung": "Alerte de niveau {{ station }} : {{ von }} → {{ bis }} en {{ minuten }} min",
+    "pa_schwall": "Centrales à éclusées à proximité : {{ standorte }}"
   },
   "lage": {
     "menue": "Menu",
@@ -1830,7 +1833,29 @@
       "ende": "Fin de l’intervention"
     },
     "abgerufen": "Récupéré à {{ zeit }}",
-    "quelle": "Source : Office fédéral de l’environnement OFEV"
+    "quelle": "Source : Office fédéral de l’environnement OFEV",
+    "warnungen": "Alertes",
+    "flussaufwaerts": "en amont",
+    "warnung_hinweis": "L’app ne donne aucune recommandation sur la vitesse d’écoulement ; évaluer la situation sur place.",
+    "schwall": "Centrales à éclusées à proximité",
+    "schwall_hinweis": "Aux centrales à éclusées, le niveau et le débit peuvent monter brusquement.",
+    "warnung_aus": "L’alerte de crue est désactivée.",
+    "ueberwacht": "{{ anzahl }} stations sont surveillées (au début et en amont).",
+    "warnung": {
+      "abfluss": "Débit {{ von }} → {{ bis }} m³/s (+{{ prozent }} %) en {{ minuten }} min",
+      "pegel": "Niveau +{{ cm }} cm en {{ minuten }} min",
+      "gefahrenstufe": "Degré de danger {{ von }} → {{ bis }}"
+    },
+    "verwaltung": {
+      "warnung": "Alerte de montée des eaux",
+      "warnung_text": "Pendant une intervention, les stations du début et jusqu’à deux stations en amont sont surveillées. Les participant·es reçoivent une alerte lorsque le seuil est dépassé.",
+      "warnung_an": "Activer l’alerte",
+      "anstieg_prozent": "Hausse du débit en %",
+      "anstieg_cm": "Hausse du niveau en cm (stations sans débit)",
+      "zeitfenster": "Fenêtre de temps en minutes",
+      "flussaufwaerts": "Rayon en amont en km (0 = aucune)",
+      "gefahrenstufe": "Alerter en cas de degré de danger plus élevé"
+    }
   },
   "heli": {
     "titel": "Hélicoptères",

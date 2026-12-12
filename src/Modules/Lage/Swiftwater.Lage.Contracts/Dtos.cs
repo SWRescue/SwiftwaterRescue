@@ -414,6 +414,9 @@ public sealed record LageverwaltungDto(
 /// <param name="Laenge">Länge.</param>
 public sealed record OrtDto(double Breite, double Laenge);
 
+/// <summary>Fester Standort mit Name und Bezugspunkt.</summary>
+public sealed record BenannterOrtDto(Guid Id, string Name, double Breite, double Laenge);
+
 /// <summary>Bezugspunkte eines Einsatzes für andere Module (z. B. Messstationen, Wassertemperatur, Unwetter).</summary>
 public interface IEinsatzorte
 {
@@ -425,6 +428,9 @@ public interface IEinsatzorte
 
     /// <summary>Bezugspunkte der aktiven festen Standorte des Mandanten (HE-05).</summary>
     Task<IReadOnlyList<OrtDto>> FesteStandorteAsync(CancellationToken ct);
+
+    /// <summary>Aktive feste Standorte mit einer Eigenschaft der Wirkung «Schwallbetrieb» (PA-20).</summary>
+    Task<IReadOnlyList<BenannterOrtDto>> SchwallbetriebeAsync(CancellationToken ct);
 
     /// <summary>PLS ohne Person setzen, z. B. aus den Koordinaten eines E-Mail-Alarms (EM-05); im Log «System».</summary>
     Task<Result> SystemPlsAsync(Guid einsatzId, DateTimeOffset alarmzeit, double breite, double laenge, CancellationToken ct);
