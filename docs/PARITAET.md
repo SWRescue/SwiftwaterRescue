@@ -306,15 +306,15 @@ Regeln:
 | PA-06 | Umwelt | 6 | umgesetzt | Je Station die Gefahrenstufe (1–5, aus den Schwellen des BAFU) und die Einordnung (sehr tief … sehr hoch); … |  |
 | PA-07 | Umwelt | 6 | umgesetzt | Zwei Datenquellen, je in der Verwaltung ein- und ausschaltbar, mit Lizenz, Hinweis, Stand und Test: die … |  |
 | PA-08 | Umwelt | 6 | umgesetzt | Kartenknopf «Messstationen» rechts unten (Schnellzugriff): Seitenfenster mit denselben Stationen wie im … |  |
-| PA-09 | Umwelt | 6 | offen | Vorhersage der Fliessgeschwindigkeit an der massgebenden Station des Einsatzes: Kennlinie v(Q) je Station … |  |
-| PA-10 | Umwelt | 6 | offen | Relevante Veränderungen (Abweichung vom eingestellten Wert innerhalb des Horizonts, Anstieg des Abflusses, … |  |
+| PA-09 | Umwelt | 6 | umgesetzt | Vorhersage der Fliessgeschwindigkeit an der massgebenden Station des Einsatzes: Kennlinie v(Q) je Station … | Bezugsstation am Gewässer des PLS (unterhalb vor oberhalb, sonst Luftlinie); Kennlinie aus Querprofilen und Pegel, sonst Strickler; Driftspanne −12 h bis +96 h aus der BAFU-Vorhersage. Seitenfenster «Fliessgeschwindigkeit» mit Diagramm und Vorschlag. Native App folgt mit den NT-Punkten. |
+| PA-10 | Umwelt | 6 | umgesetzt | Relevante Veränderungen (Abweichung vom eingestellten Wert innerhalb des Horizonts, Anstieg des Abflusses, … | Funktion «Meldungen zur Fliessgeschwindigkeit» (flownote) je Einsatztyp; Server prüft beim Abruf des Fensters (solange eine Lagekarte offen ist, alle 5 min), höchstens alle 5 min, an die Einsatzleitung oder alle; Eintrag im Einsatzlog. |
 | PA-11 | Umwelt | 6 | offen | Abschnitte je Gewässer (Stau, Schwellen, Engstelle, frei) mit eigener Geschwindigkeit; auf der Karte als … |  |
 | PA-13 | Umwelt | 6 | offen | Vorschlag der Abschnitte je Gewässer lückenlos über alle Stationen mit Flussvermessung (oberste bis … |  |
 | PA-15 | Umwelt | 6 | offen | Fliessgeschwindigkeit aus den Messstationen (Feedback zu PR #257): Gibt es beim PLS eine Station mit … |  |
 | PA-14 | Umwelt | 6 | offen | Geschwindigkeit je Abschnitt im Suchgebiet: Ohne Station mit Kennlinie bzw. von Hand ist die eingegebene … |  |
 | PA-16 | Umwelt | 6 | offen | Einsatzkarte: Schalter «Ganzer Flusslauf» im Fenster «Ansicht» zeigt alle Abschnitte der Gewässer beim … |  |
 | PA-17 | Umwelt | 6 | offen | Weitere Flussläufe je Gewässer (z. B. Kanal neben dem alten Lauf, Restwasserstrecke): in der Verwaltung … |  |
-| PA-12 | Umwelt | 6 | offen | Verwaltung → «Pegel & Abfluss»: Kennlinien je Station berechnen, prüfen und von Hand übersteuern … |  |
+| PA-12 | Umwelt | 6 | umgesetzt | Verwaltung → «Pegel & Abfluss»: Kennlinien je Station berechnen, prüfen und von Hand übersteuern … | Verwaltung → Sicherheit und Umwelt → Fliessgeschwindigkeit: Kennlinien anzeigen (Querprofil, v(Q), Kennwerte), neu berechnen, von Hand setzen und zurücksetzen; nächtliche Erneuerung. |
 | PA-18 | Umwelt | 6 | umgesetzt | Warnung bei steigendem Pegel oder Abfluss im Einsatz (#246): Während eines Einsatzes überwacht die App die … | Server prüft beim Abruf der Messstationen (solange eine Lagekarte des Einsatzes offen ist, alle 2½ min), höchstens alle 5 min; Meldung mit Stufe «Hoch». Native App folgt mit den NT-Punkten. |
 | PA-19 | Umwelt | 6 | umgesetzt | Einstellungen der Warnung in der Verwaltung («Pegel & Abfluss»): ein/aus, Anstieg des Abflusses in %, … | Verwaltung → Sicherheit und Umwelt → Pegel und Abfluss. |
 | PA-20 | Umwelt | 6 | umgesetzt | Schwallbetriebe: Feste Standorte mit einer Eigenschaft der Wirkung «Schwallbetrieb» (z. B. Kraftwerke mit … | Vorgabe-Eigenschaft beim ersten Öffnen der festen Standorte in der Verwaltung. Native App folgt mit den NT-Punkten. |

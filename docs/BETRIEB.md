@@ -147,6 +147,7 @@ Messdaten des BAFU (ADR 0021) holt die API für alle Mandanten gemeinsam und hä
 | `Umwelt:Unwetter` | Unwetterwarnungen von MeteoSchweiz über MeteoAlarm abrufen (Standard ein). |
 | `Umwelt:UnwetterAdresse` | Feed der Warnungen (Standard `https://feeds.meteoalarm.org/api/v1/warnings/feeds-switzerland`); der Server muss diesen Host erreichen. |
 
+- Fliessgeschwindigkeit (PA-09, PA-10, PA-12): Kennlinien rechnet ein Hintergrunddienst aus der BAFU-Datenplattform `data.bafu.admin.ch` (GraphQL: Stationen, Flussvermessung, Stundenwerte), die Abflussvorhersage kommt von `www.hydrodaten.admin.ch/plots/q_forecast/…`. Kennlinien älter als 30 Tage erneuert der Dienst nachts (1 bis 5 Uhr Schweizer Zeit, je Lauf höchstens 3). Ohne Erreichbarkeit von `data.bafu.admin.ch` bleiben Kennlinien leer («BAFU-Datenplattform nicht erreichbar») und das Fenster zeigt keine Vorhersage; die Lagekarte funktioniert weiter.
 - Stand der Quellen: «Sicherheit und Umwelt» in der Verwaltung der Organisation (Messstationen und ADS-B).
 - Helikopter: Quellen, Filter und Umkreis stellt jede Organisation ein; fallen alle Quellen aus, pausiert die Abfrage 20 s.
 

@@ -51,6 +51,7 @@ public static class Funktionen
     [
         "area", "res", "msg", "poi", "ext", "rd", "pub", "rec", "nav", "place", "hydro", "pinfo", "geo", "voice",
         "veh", "vehp", "call", "docs", "wtime", "sos", "dman", "cc", "check", "sitrep", "meteo", "swept", "photos", "status",
+        "flow", "flownote",
     ];
 
     public static bool IstBekannt(string schluessel) => Alle.Contains(schluessel, StringComparer.Ordinal);

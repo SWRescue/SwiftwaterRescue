@@ -228,12 +228,28 @@ internal sealed class SpeicherFake : IUmweltSpeicher
 
     public void Hinzufuegen(Pegelueberwachung ueberwachung) => Ueberwachungen.Add(ueberwachung);
 
+    public List<Kennlinie> Kennlinien { get; } = [];
+
+    public Task<Kennlinie?> KennlinieAsync(string stationId, CancellationToken ct) =>
+        Task.FromResult(Kennlinien.FirstOrDefault(k => k.StationId == stationId));
+
+    public Task<IReadOnlyList<Kennlinie>> KennlinienAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<Kennlinie>>([.. Kennlinien]);
+
+    public void Hinzufuegen(Kennlinie kennlinie) => Kennlinien.Add(kennlinie);
+
+    public List<Fliessueberwachung> Fliessueberwachungen { get; } = [];
+
+    public Task<Fliessueberwachung?> FliessueberwachungAsync(Guid einsatzId, CancellationToken ct) =>
+        Task.FromResult(Fliessueberwachungen.FirstOrDefault(u => u.EinsatzId == einsatzId));
+
+    public void Hinzufuegen(Fliessueberwachung ueberwachung) => Fliessueberwachungen.Add(ueberwachung);
+
     public Task SpeichernAsync(CancellationToken ct) => Task.CompletedTask;
 }
 
 internal sealed class EinsatzFake : IEinsatzZugriff
 {
-    public EinsatzZugriffDto Einsatz { get; init; } = Neu(["hydro"]);
+    public EinsatzZugriffDto Einsatz { get; set; } = Neu(["hydro"]);
 
     public List<(string Art, IReadOnlyDictionary<string, string>? Daten)> Log { get; } = [];
 

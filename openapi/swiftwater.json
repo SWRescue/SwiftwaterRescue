@@ -18304,6 +18304,269 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/fliessvorhersage": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Vorhersage der Fliessgeschwindigkeit an der Bezugsstation des PLS mit Driftspanne; meldet relevante Veränderungen ins Log und an die Einsatzleitung (PA-09, PA-10).",
+        "operationId": "FliessvorhersageAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FliessvorhersageDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/umwelt/fliessgeschwindigkeiten": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Aktuelle Fliessgeschwindigkeit und Driftspanne der Stationen mit Kennlinie (PA-12).",
+        "operationId": "FliessgeschwindigkeitenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/StationsgeschwindigkeitDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/umwelt/kennlinien/{station}": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Kennlinie einer Station mit Querprofilen und Kennwerten; stösst die Berechnung an, wenn sie fehlt (PA-09).",
+        "operationId": "KennlinieAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "station",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KennlinieDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/umwelt/unwetter": {
       "get": {
         "tags": [
@@ -19052,6 +19315,441 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/umwelt/kennlinien": {
+      "get": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Berechnete Kennlinien des Mandanten (PA-09).",
+        "operationId": "KennlinienAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/KennlinieKurzDto"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/umwelt/kennlinien/{station}/berechnen": {
+      "post": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Kennlinie einer Station sofort neu berechnen (BAFU-Datenplattform, bis rund eine Minute).",
+        "operationId": "KennlinieBerechnen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "station",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KennlinieDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/umwelt/kennlinien/{station}": {
+      "put": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Kennlinie von Hand setzen (a, m) oder die Übersteuerung aufheben (beide leer).",
+        "operationId": "KennlinieUebersteuern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "station",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KennlinieAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KennlinieDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/umwelt/fliess": {
+      "get": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen der Fliessgeschwindigkeit: Driftfaktoren und Schwellen der Meldungen (PA-09, PA-10).",
+        "operationId": "FliesseinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FliesseinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen der Fliessgeschwindigkeit ändern.",
+        "operationId": "FliesseinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FliesseinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -38719,6 +39417,41 @@
         },
         "description": "Einstellung «Direktanruf» der Organisation (EK-10)."
       },
+      "DriftspanneDto": {
+        "required": [
+          "tief",
+          "hoch",
+          "mitte"
+        ],
+        "type": "object",
+        "properties": {
+          "tief": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "hoch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "mitte": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Driftspanne in m/s: Unter-, Obergrenze (mit Marge) und Mitte."
+      },
       "DurchsageDto": {
         "required": [
           "id",
@@ -43082,6 +43815,129 @@
         },
         "description": "Feste Standorte mit Kategorien und Eigenschaften (MB-05: auch ohne Einsatz)."
       },
+      "FliessabweichungDto": {
+        "required": [
+          "stunden",
+          "abfluss",
+          "drift"
+        ],
+        "type": "object",
+        "properties": {
+          "stunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "drift": {
+            "$ref": "#/components/schemas/DriftspanneDto"
+          }
+        },
+        "description": "Erwartete Abweichung vom eingestellten Wert im Horizont."
+      },
+      "FliesseinstellungenDto": {
+        "required": [
+          "driftTief",
+          "driftHoch",
+          "margeProzent",
+          "abweichungProzent",
+          "mindestKmh",
+          "horizontH",
+          "abflussProzent",
+          "gefahrenstufe",
+          "neueVorhersage",
+          "alle"
+        ],
+        "type": "object",
+        "properties": {
+          "driftTief": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Faktor der Untergrenze (0.5 bis 1.0).",
+            "format": "double"
+          },
+          "driftHoch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Faktor der Obergrenze (0.6 bis 1.2).",
+            "format": "double"
+          },
+          "margeProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Zusatzmarge der Obergrenze in % (0 bis 100).",
+            "format": "int32"
+          },
+          "abweichungProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Meldung ab Abweichung in % (5 bis 100).",
+            "format": "int32"
+          },
+          "mindestKmh": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Abweichung mindestens in km/h (0.2 bis 5).",
+            "format": "double"
+          },
+          "horizontH": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Horizont in Stunden (1 bis 48).",
+            "format": "int32"
+          },
+          "abflussProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Meldung ab Änderung des Abflusses in 3 h in % (5 bis 100).",
+            "format": "int32"
+          },
+          "gefahrenstufe": {
+            "type": "boolean",
+            "description": "Höhere Gefahrenstufe melden."
+          },
+          "neueVorhersage": {
+            "type": "boolean",
+            "description": "Neue BAFU-Vorhersage mit deutlich höherem Abfluss melden."
+          },
+          "alle": {
+            "type": "boolean",
+            "description": "An alle Teilnehmenden statt nur an die Einsatzleitung."
+          }
+        },
+        "description": "Einstellungen der Fliessgeschwindigkeit: Faktoren der Drift und Schwellen der Meldungen (PA-09, PA-10)."
+      },
       "FliessgeschwindigkeitAnfrage": {
         "required": [
           "meterProSekunde",
@@ -43107,6 +43963,227 @@
           }
         },
         "description": "Fliessgeschwindigkeit setzen (SG-04)."
+      },
+      "FliessmeldungDto": {
+        "required": [
+          "art",
+          "zeit",
+          "titel",
+          "text"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string"
+          },
+          "zeit": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "titel": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "description": "Meldung zur Fliessgeschwindigkeit (PA-10)."
+      },
+      "FliessvorhersageDto": {
+        "required": [
+          "zustand",
+          "stationId",
+          "name",
+          "gewaesser",
+          "breite",
+          "laenge",
+          "distanzM",
+          "lage",
+          "quelle",
+          "meldung",
+          "abfluss",
+          "messzeit",
+          "vorhersageAusgabe",
+          "reihe",
+          "kennzahlen",
+          "eingestellt",
+          "vorschlag",
+          "abweichung",
+          "letzte",
+          "horizontH"
+        ],
+        "type": "object",
+        "properties": {
+          "zustand": {
+            "type": "string",
+            "description": "bereit, berechnung (Kennlinie wird berechnet), keine_station, keine_kennlinie, keine_werte, kein_pls."
+          },
+          "stationId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezugsstation."
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ort der Station."
+          },
+          "gewaesser": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gewässer."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Lage der Station.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Lage der Station.",
+            "format": "double"
+          },
+          "distanzM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Distanz zum PLS (entlang des Gewässers, sonst Luftlinie).",
+            "format": "double"
+          },
+          "lage": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "unterhalb, oberhalb oder luft (Station relativ zum PLS)."
+          },
+          "quelle": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Quelle der Kennlinie."
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Hinweis der Kennlinie."
+          },
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Letzter Messwert.",
+            "format": "double"
+          },
+          "messzeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit des Messwerts.",
+            "format": "date-time"
+          },
+          "vorhersageAusgabe": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Ausgabe der BAFU-Vorhersage, leer = keine (der Abfluss bleibt).",
+            "format": "date-time"
+          },
+          "reihe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/VorhersagepunktDto"
+            },
+            "description": "Stündlich −12 h bis +96 h."
+          },
+          "kennzahlen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KennzahlDto"
+            },
+            "description": "Nach 0, 3, 12, 24 und 48 h."
+          },
+          "eingestellt": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Eingestellte Fliessgeschwindigkeit des Einsatzes (m/s).",
+            "format": "double"
+          },
+          "vorschlag": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Vorschlag jetzt (Mitte der Driftspanne), zum Übernehmen von Hand.",
+                "$ref": "#/components/schemas/DriftspanneDto"
+              }
+            ]
+          },
+          "abweichung": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Relevante Abweichung im Horizont.",
+                "$ref": "#/components/schemas/FliessabweichungDto"
+              }
+            ]
+          },
+          "letzte": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Letzte Meldung.",
+                "$ref": "#/components/schemas/FliessmeldungDto"
+              }
+            ]
+          },
+          "horizontH": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Horizont der Abweichung.",
+            "format": "int32"
+          }
+        },
+        "description": "Vorhersage der Fliessgeschwindigkeit an der massgebenden Station des Einsatzes (PA-09)."
       },
       "FlusssperrenAnfrage": {
         "required": [
@@ -45461,6 +46538,384 @@
           }
         },
         "description": "Kartenanbieter im Katalog der Verwaltung (KA-13, KA-15)."
+      },
+      "KennlinieAnfrage": {
+        "required": [
+          "a",
+          "m"
+        ],
+        "type": "object",
+        "properties": {
+          "a": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "m": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Kennlinie übersteuern; a und m leer = Übersteuerung aufheben und neu berechnen."
+      },
+      "KennlinieDto": {
+        "required": [
+          "stationId",
+          "name",
+          "gewaesser",
+          "quelle",
+          "a",
+          "m",
+          "r2",
+          "anzahl",
+          "abflussTief",
+          "abflussHoch",
+          "kennwerte",
+          "anpassung",
+          "profile",
+          "meldung",
+          "sohlenbreite",
+          "gefaelle",
+          "manuell",
+          "aktualisiert",
+          "abfluss",
+          "geschwindigkeit",
+          "drift",
+          "schwellen"
+        ],
+        "type": "object",
+        "properties": {
+          "stationId": {
+            "type": "string",
+            "description": "Station."
+          },
+          "name": {
+            "type": "string",
+            "description": "Ort der Station."
+          },
+          "gewaesser": {
+            "type": "string",
+            "description": "Gewässer."
+          },
+          "quelle": {
+            "type": "string",
+            "description": "profil, strickler, manuell oder keine."
+          },
+          "a": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Faktor a.",
+            "format": "double"
+          },
+          "m": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Exponent m.",
+            "format": "double"
+          },
+          "r2": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Bestimmtheitsmass.",
+            "format": "double"
+          },
+          "anzahl": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Stundenwerte der Messreihe.",
+            "format": "int32"
+          },
+          "abflussTief": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Kleinster Abfluss der Messreihe.",
+            "format": "double"
+          },
+          "abflussHoch": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Grösster Abfluss der Messreihe.",
+            "format": "double"
+          },
+          "kennwerte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/KennpunktDto"
+            },
+            "description": "Kennwerte."
+          },
+          "anpassung": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            },
+            "description": "[Q, v] der Messpunkte."
+          },
+          "profile": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuerprofilDto"
+            },
+            "description": "Querprofile."
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Code des Hinweises (station_fehlt, keine_vermessung, keine_stundenwerte, strickler, kein_profil, berechnung)."
+          },
+          "sohlenbreite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Bei «strickler»: m.",
+            "format": "double"
+          },
+          "gefaelle": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Bei «strickler»: m/m.",
+            "format": "double"
+          },
+          "manuell": {
+            "type": "boolean",
+            "description": "Von Hand übersteuert."
+          },
+          "aktualisiert": {
+            "type": "string",
+            "description": "Letzte Berechnung.",
+            "format": "date-time"
+          },
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Aktueller Abfluss.",
+            "format": "double"
+          },
+          "geschwindigkeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Mittlere Geschwindigkeit beim aktuellen Abfluss (m/s).",
+            "format": "double"
+          },
+          "drift": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Driftspanne beim aktuellen Abfluss.",
+                "$ref": "#/components/schemas/DriftspanneDto"
+              }
+            ]
+          },
+          "schwellen": {
+            "type": "array",
+            "items": {
+              "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+              "type": [
+                "number",
+                "string"
+              ],
+              "format": "double"
+            },
+            "description": "Abfluss der Gefahrenstufen 2 bis 5 des BAFU."
+          }
+        },
+        "description": "Kennlinie v = a·Q^m einer Station mit aktuellem Wert."
+      },
+      "KennlinieKurzDto": {
+        "required": [
+          "stationId",
+          "name",
+          "gewaesser",
+          "quelle",
+          "a",
+          "m",
+          "manuell",
+          "aktualisiert",
+          "meldung"
+        ],
+        "type": "object",
+        "properties": {
+          "stationId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "gewaesser": {
+            "type": "string"
+          },
+          "quelle": {
+            "type": "string"
+          },
+          "a": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "m": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "manuell": {
+            "type": "boolean"
+          },
+          "aktualisiert": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "meldung": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Kurzangabe einer Kennlinie für die Liste der Verwaltung."
+      },
+      "KennpunktDto": {
+        "required": [
+          "abfluss",
+          "pegel",
+          "flaeche",
+          "geschwindigkeit"
+        ],
+        "type": "object",
+        "properties": {
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "pegel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "flaeche": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "geschwindigkeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Punkt der Kennlinie."
+      },
+      "KennzahlDto": {
+        "required": [
+          "stunden",
+          "abfluss",
+          "drift"
+        ],
+        "type": "object",
+        "properties": {
+          "stunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "drift": {
+            "$ref": "#/components/schemas/DriftspanneDto"
+          }
+        },
+        "description": "Kennzahl nach einigen Stunden (0, 3, 12, 24, 48)."
       },
       "KonferenzBeitrittAnfrage": {
         "required": [
@@ -51873,6 +53328,55 @@
         },
         "description": "Stand eines Objekts der Geodaten (MB-16)."
       },
+      "QuerprofilDto": {
+        "required": [
+          "gewiss",
+          "abstand",
+          "datum",
+          "abschnitt",
+          "punkte"
+        ],
+        "type": "object",
+        "properties": {
+          "gewiss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "abstand": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "datum": {
+            "type": "string"
+          },
+          "abschnitt": {
+            "type": "string"
+          },
+          "punkte": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "format": "double"
+              }
+            }
+          }
+        },
+        "description": "Querprofil der Flussvermessung: [Distanz quer, Höhe m ü. M.]."
+      },
       "QuittungAnfrage": {
         "required": [
           "geraet"
@@ -54187,6 +55691,51 @@
         },
         "description": "Planung, die die Person als Übungsleitung starten kann."
       },
+      "StationsgeschwindigkeitDto": {
+        "required": [
+          "stationId",
+          "geschwindigkeit",
+          "drift",
+          "in12h",
+          "quelle"
+        ],
+        "type": "object",
+        "properties": {
+          "stationId": {
+            "type": "string",
+            "description": "Station."
+          },
+          "geschwindigkeit": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Mittlere Geschwindigkeit (m/s).",
+            "format": "double"
+          },
+          "drift": {
+            "description": "Driftspanne jetzt.",
+            "$ref": "#/components/schemas/DriftspanneDto"
+          },
+          "in12h": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Driftspanne in 12 h gemäss Vorhersage, leer = keine.",
+                "$ref": "#/components/schemas/DriftspanneDto"
+              }
+            ]
+          },
+          "quelle": {
+            "type": "string",
+            "description": "Quelle der Kennlinie."
+          }
+        },
+        "description": "Aktuelle Fliessgeschwindigkeit einer Station mit Kennlinie (Popups, PA-12)."
+      },
       "StatistikEinsatzDto": {
         "required": [
           "id",
@@ -56030,6 +57579,40 @@
           }
         },
         "description": "Version einer Datei."
+      },
+      "VorhersagepunktDto": {
+        "required": [
+          "zeit",
+          "abfluss",
+          "gemessen",
+          "drift"
+        ],
+        "type": "object",
+        "properties": {
+          "zeit": {
+            "type": "string",
+            "description": "Stunde.",
+            "format": "date-time"
+          },
+          "abfluss": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Abfluss (Median).",
+            "format": "double"
+          },
+          "gemessen": {
+            "type": "boolean",
+            "description": "Messwert statt Vorhersage."
+          },
+          "drift": {
+            "description": "Driftspanne (mit der Spanne der Vorhersage).",
+            "$ref": "#/components/schemas/DriftspanneDto"
+          }
+        },
+        "description": "Punkt der Vorhersage mit Driftspanne."
       },
       "VorlageExterneDto": {
         "required": [

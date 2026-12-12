@@ -26,6 +26,7 @@ Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organi
 | 18 | Rechte zum Löschen | Personen mit Einsatz- oder Übungsdaten nur mit «Endgültig löschen»; Fahrzeugarten samt Fahrzeugen, deaktivierte Einrückoptionen und Spezialrollen endgültig löschen; Recht «Geodaten übernehmen und abgleichen» geprüft | BE-07, BE-11, BE-13 | 11q umgesetzt (Server und Web) |
 | 19 | Einsatz-App | «Zum laufenden Einsatz» mit gemerkter Wahl und automatischem Wechsel beim Alarm, Seitenfenster «Markierungen» (PLS, Lage, feste Standorte nach Suchgebiet, priorisierte Kategorien), Direktanruf mit Telefonnummer je Person und Einstellung der Organisation | EI-35, MB-02, MB-18, EK-10 | 11r umgesetzt (Server und Web) |
 | 20 | Menü und Hinweise | Menükopf mit Alarmzeit, PLS, Fliessgeschwindigkeit und Aufzeichnung, Wasserzeit-Chips an Personen, Hinweise zu Ausbildungen und offenen Checklisten, Datums- und Zahlenformat je Sprache | KA-11, WZT-05, AU-04, CL-06, ML-05 | 11s umgesetzt (Web) |
+| 21 | Kennlinie und Vorhersage | Kennlinie v(Q) je BAFU-Station aus Flussvermessung und Pegel, Driftspanne mit Abflussvorhersage bis 96 h, Meldungen bei Abweichung, Verwaltung der Kennlinien | PA-09, PA-10, PA-12 | 11t umgesetzt (Server und Web) |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Anzeigemodi je Gerät**: Nacht, Handschuh und Wachhalten gelten für das Gerät, nicht für das Konto.

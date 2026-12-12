@@ -33,6 +33,18 @@ public interface IUmweltSpeicher
 
     void Hinzufuegen(Pegelueberwachung ueberwachung);
 
+    /// <summary>Kennlinie einer Station, leer = noch keine.</summary>
+    Task<Kennlinie?> KennlinieAsync(string stationId, CancellationToken ct);
+
+    Task<IReadOnlyList<Kennlinie>> KennlinienAsync(CancellationToken ct);
+
+    void Hinzufuegen(Kennlinie kennlinie);
+
+    /// <summary>Meldungen zur Fliessgeschwindigkeit des Einsatzes, leer = noch keine.</summary>
+    Task<Fliessueberwachung?> FliessueberwachungAsync(Guid einsatzId, CancellationToken ct);
+
+    void Hinzufuegen(Fliessueberwachung ueberwachung);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 
@@ -56,6 +68,31 @@ public interface IUnwetterQuelle
     (DateTimeOffset? Versucht, int Millisekunden, string? Fehler) Versuch();
 }
 
+/// <summary>
+/// Berechnet Kennlinien aus der Datenplattform des BAFU (Messreihen und Flussvermessung, PA-09); Ergebnisse gemeinsam für alle
+/// Mandanten zwischengespeichert, Berechnungen im Hintergrund einzeln je Station.
+/// </summary>
+public interface IKennlinienrechner
+{
+    /// <summary>Berechnet sofort (bis rund eine Minute) und speichert das Ergebnis zwischen.</summary>
+    Task<Kennliniendaten> BerechnenAsync(Station station, CancellationToken ct);
+
+    /// <summary>Zuletzt berechnetes Ergebnis, jünger als <see cref="Kennlinie.Alter"/>; leer = keines.</summary>
+    Kennliniendaten? Ergebnis(string stationId);
+
+    /// <summary>Berechnung im Hintergrund anstossen; läuft schon eine, geschieht nichts.</summary>
+    void Einreihen(Station station);
+
+    /// <summary>Lage eines Punkts am Gewässer der Station (nächster Vermessungspunkt in <paramref name="maxM"/>): Gewässerlauf und GEWISS-Adresse.</summary>
+    Task<(string Gwl, int Gewiss)?> LagepunktAsync(string stationId, double breite, double laenge, double maxM, CancellationToken ct);
+}
+
+/// <summary>Abflussvorhersage des BAFU und Stundenwerte der letzten Stunden einer Station, gemeinsam zwischengespeichert.</summary>
+public interface IAbflussvorhersage
+{
+    Task<(IReadOnlyDictionary<DateTimeOffset, double> Stunden, BafuVorhersage? Vorhersage)> AbrufenAsync(string stationId, CancellationToken ct);
+}
+
 public static class UmweltApplication
 {
     /// <summary>Registriert die Handler der Anwendungsfälle des Moduls.</summary>
@@ -63,6 +100,7 @@ public static class UmweltApplication
     {
         Handler<Messstationen>(services);
         Handler<Unwetterwarnungen>(services);
+        Handler<Fliessgeschwindigkeit>(services);
         services.AddScoped<ITeilnahmeBeendet, UmweltEinsatzEnde>();
         services.AddScoped<IWassertemperatur, Wassertemperatur>();
         services.AddScoped<IDatenquellen, UmweltDatenquellen>();

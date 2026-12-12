@@ -71,6 +71,19 @@ internal static class SicherheitEndpunkte
                 (await h.Handle(new MeineStationenBefehl(Akteur(http), daten), ct)).AlsAntwort()),
             "MeineMessstationenSetzen", "Persönliche Messstationen (höchstens 20) (PA-07).");
 
+        // ---------- Fliessgeschwindigkeit ----------
+        Doku<FliessvorhersageDto>(g.MapGet("/einsaetze/{id:guid}/fliessvorhersage", async (Guid id, HttpContext http, IHandler<EinsatzFliessAbfrage, FliessvorhersageDto> h, CancellationToken ct) =>
+                (await h.Handle(new EinsatzFliessAbfrage(Akteur(http), id), ct)).AlsAntwort()),
+            "FliessvorhersageAbfragen", "Vorhersage der Fliessgeschwindigkeit an der Bezugsstation des PLS mit Driftspanne; meldet relevante Veränderungen ins Log und an die Einsatzleitung (PA-09, PA-10).");
+
+        Doku<IReadOnlyList<StationsgeschwindigkeitDto>>(g.MapGet("/umwelt/fliessgeschwindigkeiten", async (IHandler<StationsgeschwindigkeitenAbfrage, IReadOnlyList<StationsgeschwindigkeitDto>> h, CancellationToken ct) =>
+                (await h.Handle(new StationsgeschwindigkeitenAbfrage(), ct)).AlsAntwort()),
+            "FliessgeschwindigkeitenAbfragen", "Aktuelle Fliessgeschwindigkeit und Driftspanne der Stationen mit Kennlinie (PA-12).");
+
+        Doku<KennlinieDto>(g.MapGet("/umwelt/kennlinien/{station}", async (string station, IHandler<KennlinieAbfrage, KennlinieDto> h, CancellationToken ct) =>
+                (await h.Handle(new KennlinieAbfrage(station), ct)).AlsAntwort()),
+            "KennlinieAbfragen", "Kennlinie einer Station mit Querprofilen und Kennwerten; stösst die Berechnung an, wenn sie fehlt (PA-09).");
+
         // ---------- Unwetterwarnungen ----------
         Doku<UnwetterDto>(g.MapGet("/umwelt/unwetter", async (Guid? einsatz, HttpContext http, IHandler<UnwetterAbfrage, UnwetterDto> h, CancellationToken ct) =>
                 (await h.Handle(new UnwetterAbfrage(Akteur(http), einsatz), ct)).AlsAntwort()),
@@ -115,6 +128,26 @@ internal static class SicherheitEndpunkte
         Doku<IReadOnlyList<QuellenstandDto>>(v.MapGet("/umwelt/quellen", async (IHandler<QuellenstandAbfrage, IReadOnlyList<QuellenstandDto>> h, CancellationToken ct) =>
                 (await h.Handle(new QuellenstandAbfrage(), ct)).AlsAntwort()),
             "UmweltquellenAbfragen", "Stand der Datenquellen der Messstationen (PA-08).");
+
+        Doku<IReadOnlyList<KennlinieKurzDto>>(v.MapGet("/umwelt/kennlinien", async (IHandler<KennlinienAbfrage, IReadOnlyList<KennlinieKurzDto>> h, CancellationToken ct) =>
+                (await h.Handle(new KennlinienAbfrage(), ct)).AlsAntwort()),
+            "KennlinienAbfragen", "Berechnete Kennlinien des Mandanten (PA-09).");
+
+        Doku<KennlinieDto>(v.MapPost("/umwelt/kennlinien/{station}/berechnen", async (string station, IHandler<KennlinieBerechnenBefehl, KennlinieDto> h, CancellationToken ct) =>
+                (await h.Handle(new KennlinieBerechnenBefehl(station), ct)).AlsAntwort()),
+            "KennlinieBerechnen", "Kennlinie einer Station sofort neu berechnen (BAFU-Datenplattform, bis rund eine Minute).");
+
+        Doku<KennlinieDto>(v.MapPut("/umwelt/kennlinien/{station}", async (string station, KennlinieAnfrage daten, IHandler<KennlinieUebersteuernBefehl, KennlinieDto> h, CancellationToken ct) =>
+                (await h.Handle(new KennlinieUebersteuernBefehl(station, daten), ct)).AlsAntwort()),
+            "KennlinieUebersteuern", "Kennlinie von Hand setzen (a, m) oder die Übersteuerung aufheben (beide leer).");
+
+        Doku<FliesseinstellungenDto>(v.MapGet("/umwelt/fliess", async (IHandler<FliesseinstellungenAbfrage, FliesseinstellungenDto> h, CancellationToken ct) =>
+                (await h.Handle(new FliesseinstellungenAbfrage(), ct)).AlsAntwort()),
+            "FliesseinstellungenAbfragen", "Einstellungen der Fliessgeschwindigkeit: Driftfaktoren und Schwellen der Meldungen (PA-09, PA-10).");
+
+        Doku<Erledigt>(v.MapPut("/umwelt/fliess", async (FliesseinstellungenDto daten, IHandler<FliesseinstellungenAendernBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new FliesseinstellungenAendernBefehl(daten), ct)).AlsAntwort()),
+            "FliesseinstellungenAendern", "Einstellungen der Fliessgeschwindigkeit ändern.");
 
         var karte = mandant.MapGroup("/verwaltung").WithTags("Sicherheit-Verwaltung")
             .ProducesProblem(StatusCodes.Status401Unauthorized)

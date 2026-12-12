@@ -493,7 +493,8 @@
       "station": "Diese Messstation gibt es nicht.",
       "umkreis": "Der Umkreis muss zwischen 1 und 100 km liegen.",
       "zu_viele": "Zu viele persönliche Messstationen (höchstens 20).",
-      "warnung": "Ein Wert der Pegelwarnung liegt ausserhalb des erlaubten Bereichs."
+      "warnung": "Ein Wert der Pegelwarnung liegt ausserhalb des erlaubten Bereichs.",
+      "fliess": "Ein Wert der Fliessgeschwindigkeit liegt ausserhalb des erlaubten Bereichs."
     },
     "funk": {
       "audio": "Die Aufnahme ist leer oder zu gross.",
@@ -869,6 +870,9 @@
     "telefon": {
       "ungueltig": "Ungültige Telefonnummer.",
       "nur_verwaltung": "Die Telefonnummer pflegt die Verwaltung."
+    },
+    "station": {
+      "unbekannt": "Diese Messstation ist nicht bekannt."
     }
   },
   "recht": {
@@ -1220,7 +1224,9 @@
     "status": "Statusmeldungen und Eintreffzeit der Einsatzkräfte",
     "titel": "Funktionen",
     "hinweis": "Funktionen der Einsatz-App je Einsatztyp ein- und ausschalten.",
-    "spalte": "Funktion"
+    "spalte": "Funktion",
+    "flow": "Fliessgeschwindigkeit nach Kennlinie (BAFU)",
+    "flownote": "Meldungen zur Fliessgeschwindigkeit"
   },
   "ton": {
     "horn2": "Zweiklanghorn (Martinshorn)",
@@ -1561,7 +1567,8 @@
     "fz_verladen": "{{ fahrzeug }} auf {{ traeger }} verladen",
     "fz_abgeladen": "{{ fahrzeug }} von {{ traeger }} abgeladen",
     "fz_angehaengt": "{{ fahrzeug }} an {{ traeger }} angehängt",
-    "fz_abgehaengt": "{{ fahrzeug }} von {{ traeger }} abgehängt"
+    "fz_abgehaengt": "{{ fahrzeug }} von {{ traeger }} abgehängt",
+    "fliess_meldung": "Fliessgeschwindigkeit: {{ text }}"
   },
   "lage": {
     "menue": "Menü",
@@ -3597,5 +3604,92 @@
     "ausbildung_laeuft_bald_ab": "Ausbildung läuft bald ab",
     "ausbildung_fehlt": "Pflicht-Ausbildung fehlt",
     "checklisten": "{{anzahl}} offene Checklisten nach Einsätzen"
+  },
+  "fliess": {
+    "zustand": {
+      "bereit": "Bereit",
+      "berechnung": "Die Kennlinie der Station wird berechnet. Das dauert ein bis zwei Minuten.",
+      "keine_station": "Keine Messstation mit Abfluss in der Nähe des PLS.",
+      "keine_kennlinie": "Für diese Station lässt sich keine Kennlinie bestimmen.",
+      "keine_werte": "Die Station liefert zurzeit keinen Abfluss.",
+      "kein_pls": "Zuerst den PLS setzen."
+    },
+    "lage": {
+      "unterhalb": "unterhalb des PLS",
+      "oberhalb": "oberhalb des PLS",
+      "luft": "anderes Gewässer, Luftlinie"
+    },
+    "abweichung": "In {{ stunden }} h erwartet: {{ spanne }}. Die eingestellte Fliessgeschwindigkeit weicht deutlich ab.",
+    "diagramm": "Driftspanne über die Zeit",
+    "legende": "Driftspanne in {{ einheit }} von −12 h bis +96 h; ausgezogen gemessen, gestrichelt Vorhersage, rot eingestellt.",
+    "abfluss_kurz": "Abfluss m³/s",
+    "drift": "Driftspanne",
+    "in_h": "in {{ h }} h",
+    "jetzt": "jetzt",
+    "vorschlag": "Vorschlag: {{ wert }} (Spanne {{ spanne }})",
+    "uebernehmen": "Vorschlag übernehmen",
+    "quelle": {
+      "profil": "Kennlinie aus Querprofilen und Pegel",
+      "strickler": "Schätzung nach Strickler (Gefälle und Sohlenbreite)",
+      "manuell": "Kennlinie von Hand",
+      "keine": "Keine Kennlinie"
+    },
+    "quelle_text": "Kennlinie {{ station }}",
+    "ausgabe": "BAFU-Vorhersage vom {{ zeit }}",
+    "ohne_vorhersage": "Für diese Station gibt es keine Abflussvorhersage; der aktuelle Abfluss gilt weiter.",
+    "letzte": "Letzte Meldung {{ zeit }}:",
+    "hinweis": "Richtwert für die Drift einer Person: mittlere Geschwindigkeit des Querschnitts mal Faktoren. Die Lage vor Ort hat Vorrang.",
+    "manuell": "Von Hand setzen",
+    "station": "Fliessgeschwindigkeit {{ wert }}, Drift {{ tief }} – {{ hoch }}",
+    "station_12h": "in 12 h: {{ tief }} – {{ hoch }}",
+    "verwaltung": {
+      "titel": "Fliessgeschwindigkeit",
+      "hinweis": "Aus dem Abfluss der nächsten BAFU-Station und ihrer Kennlinie wird die Driftspanne berechnet und mit der Vorhersage bis 96 h fortgeschrieben.",
+      "drift": "Driftspanne",
+      "drift_tief": "Faktor Untergrenze (0.5–1.0)",
+      "drift_hoch": "Faktor Obergrenze (0.6–1.2)",
+      "marge": "Zusatzmarge oben in %",
+      "meldungen": "Meldungen",
+      "meldungen_text": "Während eines laufenden Einsatzes mit der Funktion «Meldungen zur Fliessgeschwindigkeit» gehen Meldungen an die Einsatzleitung, höchstens alle 5 Minuten.",
+      "abweichung": "Abweichung ab %",
+      "mindest": "Abweichung mindestens km/h",
+      "horizont": "Horizont in Stunden",
+      "abfluss": "Abfluss ändert in 3 h um %",
+      "gefahrenstufe": "Höhere Gefahrenstufe melden",
+      "neue_vorhersage": "Neue Vorhersage mit deutlich höherem Abfluss melden",
+      "alle": "An alle Teilnehmenden statt nur an die Einsatzleitung",
+      "kennlinien": "Kennlinien",
+      "kennlinien_text": "Kennlinien werden bei Bedarf berechnet (BAFU-Datenplattform) und nachts erneuert. Eine von Hand gesetzte Kennlinie bleibt, bis sie zurückgesetzt wird.",
+      "station": "Stationsnummer",
+      "anzeigen": "Anzeigen",
+      "keine": "Noch keine Kennlinien.",
+      "uebersteuern": "Von Hand setzen",
+      "uebersteuern_text": "v = a · Q^m (v in m/s, Q in m³/s). Typisch sind a 0.1–1 und m 0.2–0.5.",
+      "zuruecksetzen": "Auf berechnete zurücksetzen",
+      "berechnen": "Neu berechnen",
+      "berechnen_frage": "Die von Hand gesetzte Kennlinie bleibt bestehen; berechnet wird nur zum Vergleich. Trotzdem berechnen?",
+      "berechnet": "Kennlinie berechnet."
+    }
+  },
+  "kennlinie": {
+    "manuell": "von Hand gesetzt",
+    "meldung": {
+      "station_fehlt": "Die Station fehlt auf der BAFU-Datenplattform.",
+      "keine_vermessung": "Keine Vermessung des Gewässers in der Nähe der Station.",
+      "keine_stundenwerte": "Zu wenige Stundenwerte für eine Kennlinie.",
+      "strickler": "Kein brauchbares Querprofil, geschätzt nach Strickler.",
+      "kein_profil": "Kein Querprofil in der Nähe der Station.",
+      "berechnung": "Wird berechnet …",
+      "bafu_fehler": "Die BAFU-Datenplattform ist zurzeit nicht erreichbar."
+    },
+    "aktuell": "Bei {{ abfluss }} m³/s: {{ wert }}",
+    "profil": "Querprofil",
+    "profil_text": "Breite {{ breite }} m, Höhe {{ tiefe }} m",
+    "jetzt": "Wasserspiegel jetzt",
+    "kurve": "Geschwindigkeit nach Abfluss",
+    "kurve_text": "Mittlere Geschwindigkeit in {{ einheit }} über dem Abfluss in m³/s; Punkte aus der Messreihe, gestrichelt die Gefahrenstufen, rot jetzt.",
+    "pegel": "Pegel m ü. M.",
+    "strickler": "Gefälle {{ gefaelle }} ‰, Sohlenbreite {{ breite }} m",
+    "quelle_bafu": "Quelle: BAFU (Messwerte, Vermessung der Gewässer, Abflussvorhersage)"
   }
 }

@@ -499,7 +499,7 @@ public sealed class Importeur(IServiceProvider dienste, TimeProvider zeit)
                 php.Einzelpersonen, php.FuerAlle, php.Planungen,
                 php.Bezug switch { 0 => Bezug.Kein, 2 => Bezug.Pflicht, _ => Bezug.Optional },
                 php.Ton is { Length: > 0 } ton2 && Toene.IstGueltig(ton2) ? ton2 : null,
-                php.FunktionenAus.Where(Funktionen.IstBekannt).Distinct().ToList(),
+                php.FunktionenAus.Concat(FliessAus(d.Einstellungen, php)).Where(Funktionen.IstBekannt).Distinct().ToList(),
                 Gruppen(php.GruppenAus), Gruppen(php.GruppenVorauswahl), startrollen, php.Aktiv);
             var typ = Einsatztyp.Anlegen(daten, php.Pos);
             if (!typ.IstErfolg)
@@ -552,5 +552,51 @@ public sealed class Importeur(IServiceProvider dienste, TimeProvider zeit)
         }
 
         return w.Length == 7 && w[0] == '#' && w.Skip(1).All(Uri.IsHexDigit) ? w : Ersatzfarbe;
+    }
+
+    /// <summary>
+    /// Fliessgeschwindigkeit je Einsatztyp (Einstellung <c>flow</c>, <c>kinds.{id}.show/note</c>): «anzeigen» aus = Funktion «flow» aus,
+    /// «melden» aus = «flownote» aus; ohne Eintrag melden Übungstypen (mit Planungen) nicht.
+    /// </summary>
+    internal static IEnumerable<string> FliessAus(IReadOnlyDictionary<string, string> einstellungen, PhpEinsatztyp typ)
+    {
+        System.Text.Json.JsonElement? eintrag = null;
+        if (einstellungen.TryGetValue("flow", out var json) && json.Length > 0)
+        {
+            try
+            {
+                using var doc = System.Text.Json.JsonDocument.Parse(json);
+                if (doc.RootElement.ValueKind == System.Text.Json.JsonValueKind.Object
+                    && doc.RootElement.TryGetProperty("kinds", out var kinds) && kinds.ValueKind == System.Text.Json.JsonValueKind.Object
+                    && kinds.TryGetProperty(typ.Id.ToString(System.Globalization.CultureInfo.InvariantCulture), out var k)
+                    && k.ValueKind == System.Text.Json.JsonValueKind.Object)
+                {
+                    eintrag = k.Clone();
+                }
+            }
+            catch (System.Text.Json.JsonException)
+            {
+                // ungültige Einstellung: Standard
+            }
+        }
+
+        static bool? Wert(System.Text.Json.JsonElement? e, string name) =>
+            e is { } x && x.TryGetProperty(name, out var v) ? v.ValueKind switch
+            {
+                System.Text.Json.JsonValueKind.True => true,
+                System.Text.Json.JsonValueKind.False => false,
+                System.Text.Json.JsonValueKind.Number => v.GetDouble() != 0,
+                _ => null,
+            } : null;
+
+        if (Wert(eintrag, "show") == false)
+        {
+            yield return "flow";
+        }
+
+        if ((Wert(eintrag, "note") ?? !typ.Planungen) == false)
+        {
+            yield return "flownote";
+        }
     }
 }

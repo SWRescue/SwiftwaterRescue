@@ -35,6 +35,9 @@ public sealed record Messwerte(
 {
     public static readonly Messwerte Leer = new(null, null, null, null, null, null, null);
 
+    /// <summary>Schwellen der Gefahrenstufen 2 bis 5 für den Abfluss (m³/s), leer wenn die Station keine hat oder sie für den Pegel gelten.</summary>
+    public IReadOnlyList<double>? AbflussSchwellen { get; init; }
+
     public bool Vorhanden => Abfluss is not null || PegelMeereshoehe is not null || Pegel is not null || Temperatur is not null;
 
     /// <summary>Fehlende Werte aus einer zweiten Quelle ergänzen; die eigenen gehen vor (PA-03).</summary>
@@ -45,7 +48,10 @@ public sealed record Messwerte(
         Temperatur ?? andere.Temperatur,
         Gefahrenstufe ?? andere.Gefahrenstufe,
         Einordnung ?? andere.Einordnung,
-        Messzeit is null ? andere.Messzeit : andere.Messzeit is null ? Messzeit : Messzeit > andere.Messzeit ? Messzeit : andere.Messzeit);
+        Messzeit is null ? andere.Messzeit : andere.Messzeit is null ? Messzeit : Messzeit > andere.Messzeit ? Messzeit : andere.Messzeit)
+    {
+        AbflussSchwellen = AbflussSchwellen ?? andere.AbflussSchwellen,
+    };
 }
 
 /// <summary>Stand aller Messstationen aus den Quellen (ein Abruf für alle).</summary>
@@ -183,6 +189,73 @@ public sealed class Umwelteinstellungen : Entity<Guid>, IMandantGebunden
         ZeitfensterMin = zeitfensterMin;
         FlussaufwaertsKm = flussaufwaertsKm;
         GefahrenstufeWarnen = gefahrenstufe;
+        return Result.Erfolg();
+    }
+
+    /// <summary>Faktor der Untergrenze der Drift (0.5 bis 1.0, PA-09).</summary>
+    public double DriftTief { get; private set; } = 0.8;
+
+    /// <summary>Faktor der Obergrenze der Drift (0.6 bis 1.2).</summary>
+    public double DriftHoch { get; private set; } = 1.0;
+
+    /// <summary>Zusatzmarge der Obergrenze für die Hauptströmung in % (0 bis 100).</summary>
+    public int MargeProzent { get; private set; } = 20;
+
+    /// <summary>Meldung bei Abweichung vom eingestellten Wert in % (5 bis 100, PA-10).</summary>
+    public int AbweichungProzent { get; private set; } = 20;
+
+    /// <summary>Abweichung mindestens in km/h (0.2 bis 5).</summary>
+    public double MindestKmh { get; private set; } = 1.0;
+
+    /// <summary>Horizont der Abweichung in Stunden (1 bis 48).</summary>
+    public int HorizontH { get; private set; } = 2;
+
+    /// <summary>Meldung bei Änderung des Abflusses in 3 h in % (5 bis 100).</summary>
+    public int AbflussProzent { get; private set; } = 25;
+
+    /// <summary>Höhere Gefahrenstufe in der Vorhersage melden.</summary>
+    public bool VorhersageGefahrenstufe { get; private set; } = true;
+
+    /// <summary>Neue BAFU-Vorhersage mit deutlich höherem Abfluss melden.</summary>
+    public bool NeueVorhersage { get; private set; } = true;
+
+    /// <summary>Meldungen an alle Teilnehmenden statt nur an die Einsatzleitung.</summary>
+    public bool FliessAlle { get; private set; }
+
+    public Driftfaktoren Drift => new(DriftTief, DriftHoch, MargeProzent);
+
+    public Meldeschwellen Meldeschwellen =>
+        new(Drift, AbweichungProzent, MindestKmh, HorizontH, AbflussProzent, VorhersageGefahrenstufe, NeueVorhersage);
+
+    public Result FliessAendern(
+        double driftTief,
+        double driftHoch,
+        int margeProzent,
+        int abweichungProzent,
+        double mindestKmh,
+        int horizontH,
+        int abflussProzent,
+        bool gefahrenstufe,
+        bool neueVorhersage,
+        bool alle)
+    {
+        if (driftTief is < 0.5 or > 1.0 || driftHoch is < 0.6 or > 1.2 || driftTief > driftHoch || margeProzent is < 0 or > 100
+            || abweichungProzent is < 5 or > 100 || mindestKmh is < 0.2 or > 5 || horizontH is < 1 or > 48 || abflussProzent is < 5 or > 100
+            || double.IsNaN(driftTief) || double.IsNaN(driftHoch) || double.IsNaN(mindestKmh))
+        {
+            return Fehler.Validierung("umwelt.fliess", "Ein Wert der Fliessgeschwindigkeit liegt ausserhalb des Bereichs.");
+        }
+
+        DriftTief = Math.Round(driftTief, 2);
+        DriftHoch = Math.Round(driftHoch, 2);
+        MargeProzent = margeProzent;
+        AbweichungProzent = abweichungProzent;
+        MindestKmh = Math.Round(mindestKmh, 1);
+        HorizontH = horizontH;
+        AbflussProzent = abflussProzent;
+        VorhersageGefahrenstufe = gefahrenstufe;
+        NeueVorhersage = neueVorhersage;
+        FliessAlle = alle;
         return Result.Erfolg();
     }
 }

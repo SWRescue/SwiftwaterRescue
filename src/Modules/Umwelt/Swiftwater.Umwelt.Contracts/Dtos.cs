@@ -165,3 +165,159 @@ public sealed record UnwettereinstellungenDto(IReadOnlyList<string> Typen, int M
 /// <param name="Fehler">Art des letzten Fehlers.</param>
 /// <param name="Beispiel">Erste angezeigte Warnung als Text (Deutsch), nur nach «Jetzt abrufen».</param>
 public sealed record UnwetterstandDto(int Alle, int Angezeigt, DateTimeOffset? Abgerufen, DateTimeOffset? Versucht, bool Erreichbar, int Millisekunden, string? Fehler, string? Beispiel);
+
+// ---------- Kennlinie und Vorhersage der Fliessgeschwindigkeit (PA-09, PA-10, PA-12) ----------
+
+/// <summary>Punkt der Kennlinie.</summary>
+public sealed record KennpunktDto(double Abfluss, double? Pegel, double? Flaeche, double Geschwindigkeit);
+
+/// <summary>Querprofil der Flussvermessung: [Distanz quer, Höhe m ü. M.].</summary>
+public sealed record QuerprofilDto(int Gewiss, int Abstand, string Datum, string Abschnitt, IReadOnlyList<double[]> Punkte);
+
+/// <summary>Kennlinie v = a·Q^m einer Station mit aktuellem Wert.</summary>
+/// <param name="StationId">Station.</param>
+/// <param name="Name">Ort der Station.</param>
+/// <param name="Gewaesser">Gewässer.</param>
+/// <param name="Quelle">profil, strickler, manuell oder keine.</param>
+/// <param name="A">Faktor a.</param>
+/// <param name="M">Exponent m.</param>
+/// <param name="R2">Bestimmtheitsmass.</param>
+/// <param name="Anzahl">Stundenwerte der Messreihe.</param>
+/// <param name="AbflussTief">Kleinster Abfluss der Messreihe.</param>
+/// <param name="AbflussHoch">Grösster Abfluss der Messreihe.</param>
+/// <param name="Kennwerte">Kennwerte.</param>
+/// <param name="Anpassung">[Q, v] der Messpunkte.</param>
+/// <param name="Profile">Querprofile.</param>
+/// <param name="Meldung">Code des Hinweises (station_fehlt, keine_vermessung, keine_stundenwerte, strickler, kein_profil, berechnung).</param>
+/// <param name="Sohlenbreite">Bei «strickler»: m.</param>
+/// <param name="Gefaelle">Bei «strickler»: m/m.</param>
+/// <param name="Manuell">Von Hand übersteuert.</param>
+/// <param name="Aktualisiert">Letzte Berechnung.</param>
+/// <param name="Abfluss">Aktueller Abfluss.</param>
+/// <param name="Geschwindigkeit">Mittlere Geschwindigkeit beim aktuellen Abfluss (m/s).</param>
+/// <param name="Drift">Driftspanne beim aktuellen Abfluss.</param>
+/// <param name="Schwellen">Abfluss der Gefahrenstufen 2 bis 5 des BAFU.</param>
+public sealed record KennlinieDto(
+    string StationId,
+    string Name,
+    string Gewaesser,
+    string Quelle,
+    double? A,
+    double? M,
+    double? R2,
+    int? Anzahl,
+    double? AbflussTief,
+    double? AbflussHoch,
+    IReadOnlyList<KennpunktDto> Kennwerte,
+    IReadOnlyList<double[]> Anpassung,
+    IReadOnlyList<QuerprofilDto> Profile,
+    string? Meldung,
+    double? Sohlenbreite,
+    double? Gefaelle,
+    bool Manuell,
+    DateTimeOffset Aktualisiert,
+    double? Abfluss,
+    double? Geschwindigkeit,
+    DriftspanneDto? Drift,
+    IReadOnlyList<double> Schwellen);
+
+/// <summary>Driftspanne in m/s: Unter-, Obergrenze (mit Marge) und Mitte.</summary>
+public sealed record DriftspanneDto(double Tief, double Hoch, double Mitte);
+
+/// <summary>Kurzangabe einer Kennlinie für die Liste der Verwaltung.</summary>
+public sealed record KennlinieKurzDto(string StationId, string Name, string Gewaesser, string Quelle, double? A, double? M, bool Manuell, DateTimeOffset Aktualisiert, string? Meldung);
+
+/// <summary>Aktuelle Fliessgeschwindigkeit einer Station mit Kennlinie (Popups, PA-12).</summary>
+/// <param name="StationId">Station.</param>
+/// <param name="Geschwindigkeit">Mittlere Geschwindigkeit (m/s).</param>
+/// <param name="Drift">Driftspanne jetzt.</param>
+/// <param name="In12h">Driftspanne in 12 h gemäss Vorhersage, leer = keine.</param>
+/// <param name="Quelle">Quelle der Kennlinie.</param>
+public sealed record StationsgeschwindigkeitDto(string StationId, double Geschwindigkeit, DriftspanneDto Drift, DriftspanneDto? In12h, string Quelle);
+
+/// <summary>Kennlinie übersteuern; a und m leer = Übersteuerung aufheben und neu berechnen.</summary>
+public sealed record KennlinieAnfrage(double? A, double? M);
+
+/// <summary>Punkt der Vorhersage mit Driftspanne.</summary>
+/// <param name="Zeit">Stunde.</param>
+/// <param name="Abfluss">Abfluss (Median).</param>
+/// <param name="Gemessen">Messwert statt Vorhersage.</param>
+/// <param name="Drift">Driftspanne (mit der Spanne der Vorhersage).</param>
+public sealed record VorhersagepunktDto(DateTimeOffset Zeit, double Abfluss, bool Gemessen, DriftspanneDto Drift);
+
+/// <summary>Kennzahl nach einigen Stunden (0, 3, 12, 24, 48).</summary>
+public sealed record KennzahlDto(int Stunden, double Abfluss, DriftspanneDto Drift);
+
+/// <summary>Meldung zur Fliessgeschwindigkeit (PA-10).</summary>
+public sealed record FliessmeldungDto(string Art, DateTimeOffset Zeit, string Titel, string Text);
+
+/// <summary>Erwartete Abweichung vom eingestellten Wert im Horizont.</summary>
+public sealed record FliessabweichungDto(int Stunden, double Abfluss, DriftspanneDto Drift);
+
+/// <summary>
+/// Vorhersage der Fliessgeschwindigkeit an der massgebenden Station des Einsatzes (PA-09).
+/// </summary>
+/// <param name="Zustand">bereit, berechnung (Kennlinie wird berechnet), keine_station, keine_kennlinie, keine_werte, kein_pls.</param>
+/// <param name="StationId">Bezugsstation.</param>
+/// <param name="Name">Ort der Station.</param>
+/// <param name="Gewaesser">Gewässer.</param>
+/// <param name="Breite">Lage der Station.</param>
+/// <param name="Laenge">Lage der Station.</param>
+/// <param name="DistanzM">Distanz zum PLS (entlang des Gewässers, sonst Luftlinie).</param>
+/// <param name="Lage">unterhalb, oberhalb oder luft (Station relativ zum PLS).</param>
+/// <param name="Quelle">Quelle der Kennlinie.</param>
+/// <param name="Meldung">Hinweis der Kennlinie.</param>
+/// <param name="Abfluss">Letzter Messwert.</param>
+/// <param name="Messzeit">Zeit des Messwerts.</param>
+/// <param name="VorhersageAusgabe">Ausgabe der BAFU-Vorhersage, leer = keine (der Abfluss bleibt).</param>
+/// <param name="Reihe">Stündlich −12 h bis +96 h.</param>
+/// <param name="Kennzahlen">Nach 0, 3, 12, 24 und 48 h.</param>
+/// <param name="Eingestellt">Eingestellte Fliessgeschwindigkeit des Einsatzes (m/s).</param>
+/// <param name="Vorschlag">Vorschlag jetzt (Mitte der Driftspanne), zum Übernehmen von Hand.</param>
+/// <param name="Abweichung">Relevante Abweichung im Horizont.</param>
+/// <param name="Letzte">Letzte Meldung.</param>
+/// <param name="HorizontH">Horizont der Abweichung.</param>
+public sealed record FliessvorhersageDto(
+    string Zustand,
+    string? StationId,
+    string? Name,
+    string? Gewaesser,
+    double? Breite,
+    double? Laenge,
+    double? DistanzM,
+    string? Lage,
+    string? Quelle,
+    string? Meldung,
+    double? Abfluss,
+    DateTimeOffset? Messzeit,
+    DateTimeOffset? VorhersageAusgabe,
+    IReadOnlyList<VorhersagepunktDto> Reihe,
+    IReadOnlyList<KennzahlDto> Kennzahlen,
+    double? Eingestellt,
+    DriftspanneDto? Vorschlag,
+    FliessabweichungDto? Abweichung,
+    FliessmeldungDto? Letzte,
+    int HorizontH);
+
+/// <summary>Einstellungen der Fliessgeschwindigkeit: Faktoren der Drift und Schwellen der Meldungen (PA-09, PA-10).</summary>
+/// <param name="DriftTief">Faktor der Untergrenze (0.5 bis 1.0).</param>
+/// <param name="DriftHoch">Faktor der Obergrenze (0.6 bis 1.2).</param>
+/// <param name="MargeProzent">Zusatzmarge der Obergrenze in % (0 bis 100).</param>
+/// <param name="AbweichungProzent">Meldung ab Abweichung in % (5 bis 100).</param>
+/// <param name="MindestKmh">Abweichung mindestens in km/h (0.2 bis 5).</param>
+/// <param name="HorizontH">Horizont in Stunden (1 bis 48).</param>
+/// <param name="AbflussProzent">Meldung ab Änderung des Abflusses in 3 h in % (5 bis 100).</param>
+/// <param name="Gefahrenstufe">Höhere Gefahrenstufe melden.</param>
+/// <param name="NeueVorhersage">Neue BAFU-Vorhersage mit deutlich höherem Abfluss melden.</param>
+/// <param name="Alle">An alle Teilnehmenden statt nur an die Einsatzleitung.</param>
+public sealed record FliesseinstellungenDto(
+    double DriftTief,
+    double DriftHoch,
+    int MargeProzent,
+    int AbweichungProzent,
+    double MindestKmh,
+    int HorizontH,
+    int AbflussProzent,
+    bool Gefahrenstufe,
+    bool NeueVorhersage,
+    bool Alle);
