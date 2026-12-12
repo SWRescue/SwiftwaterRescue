@@ -6,6 +6,7 @@ import {
   effect,
   inject,
   input,
+  output,
   resource,
   signal,
 } from '@angular/core';
@@ -14,6 +15,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
+import { RettlingDto } from '../../core/api/generiert/models/rettling-dto';
 import { aufzeichnungSteuern } from '../../core/api/generiert/fn/einsatz/aufzeichnung-steuern';
 import { beitrittErlauben } from '../../core/api/generiert/fn/einsatz/beitritt-erlauben';
 import { einsatzAnnehmen } from '../../core/api/generiert/fn/einsatz/einsatz-annehmen';
@@ -23,6 +25,7 @@ import { einsatzkraftEntfernen } from '../../core/api/generiert/fn/einsatz/einsa
 import { einsatzlogAbfragen } from '../../core/api/generiert/fn/einsatz/einsatzlog-abfragen';
 import { externeEntfernen } from '../../core/api/generiert/fn/einsatz/externe-entfernen';
 import { externeErfassen } from '../../core/api/generiert/fn/einsatz/externe-erfassen';
+import { fundortSetzen } from '../../core/api/generiert/fn/einsatz/fundort-setzen';
 import { gerettetSetzen } from '../../core/api/generiert/fn/einsatz/gerettet-setzen';
 import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
 import { nachbieten } from '../../core/api/generiert/fn/einsatz/nachbieten';
@@ -48,6 +51,32 @@ import { Meldung } from '../../shared/meldung/meldung';
 import { PartnerAufgebot, PartnerWahl, partnerAuswahl } from './partner-aufgebot';
 import { gemeinsamSchreiben } from '../../core/api/generiert/fn/einsatz/gemeinsam-schreiben';
 import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
+
+/** Teile der Einsatzansicht, die die Lagekarte als eigene Seitenfenster zeigt. */
+export type EinsatzTeil = 'alles' | 'kraefte' | 'rettlinge' | 'nachrichten';
+
+/** Reihenfolge der Gruppen im Fenster «Rettlinge» (RE-03). */
+export const RETTLING_STAENDE = ['Vermisst', 'StandortBekannt', 'Gerettet'] as const;
+const RETTLINGE_ZU = 'sw_rettlinge_zu';
+
+/** Rettlinge nach Stand gruppiert: Vermisst → Standort bekannt → Gerettet; leere Gruppen fallen weg. */
+export function rettlingeNachStand(
+  liste: RettlingDto[],
+): { stand: string; liste: RettlingDto[] }[] {
+  return RETTLING_STAENDE.map((stand) => ({
+    stand,
+    liste: liste.filter((r) => r.stand === stand),
+  })).filter((g) => g.liste.length > 0);
+}
+
+function gemerkteListe(k: string): string[] {
+  try {
+    const w: unknown = JSON.parse(localStorage.getItem(k) ?? '[]');
+    return Array.isArray(w) ? w.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
 
 /** Einsatzansicht ohne Karte (EI-05…EI-40, NA, RE, EX): Lage, Annahme, Nachrichten, Rettlinge, Externe und Log. */
 /** Werte eines Logeintrags für die Übersetzung; Schlüssel (Kälteschutz, Grund) werden übersetzt. */
@@ -88,7 +117,9 @@ export function logWerte(
   ],
   template: `
     <section *transloco="let t">
-      <a routerLink="..">← {{ t('einsatz.titel') }}</a>
+      @if (alles()) {
+        <a routerLink="..">← {{ t('einsatz.titel') }}</a>
+      }
       @if (aktion.meldung(); as m) {
         <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'" data-test="meldung">{{
           t(m.text)
@@ -101,260 +132,263 @@ export function logWerte(
         @let e = l.einsatz;
         @let ich = l.ich;
         @let offen = !e.beendet;
-        <h2>
-          <span class="punkt" [style.background]="farbe(e.typfarbe)"></span>
-          <span translate="no">{{ e.typname }}</span>
-          @if (e.beendet) {
-            <span class="chip">{{ t('einsatz.beendet') }}</span>
-          }
-          @if (e.aufzeichnung !== 'Aus') {
-            <span class="chip aufzeichnung" data-test="aufzeichnung-stand">{{
-              t('aufzeichnung.stand_' + e.aufzeichnung)
-            }}</span>
-          }
-        </h2>
-        <p translate="no" data-test="einsatz-meldung">{{ e.meldung }}</p>
-        <p class="hinweis">
-          {{ t('einsatz.alarmiert_von', { name: e.gestartetVonName }) }} ·
-          {{ e.alarmzeit | date: 'dd.MM.yyyy HH:mm' }}
-        </p>
-
-        @if (offen) {
-          <sw-karte [titel]="t('einsatz.teilnahme')">
-            @if (ich.andererEinsatzId && !ich.teilnehmend) {
-              <p class="hinweis">
-                {{ t('einsatz.anderer_einsatz') }}
-                <a [routerLink]="['..', ich.andererEinsatzId]">{{ t('alarm.oeffnen') }}</a>
-              </p>
+        @if (alles()) {
+          <h2>
+            <span class="punkt" [style.background]="farbe(e.typfarbe)"></span>
+            <span translate="no">{{ e.typname }}</span>
+            @if (e.beendet) {
+              <span class="chip">{{ t('einsatz.beendet') }}</span>
             }
-            <div class="knoepfe" data-test="einrueckoptionen">
-              @for (o of aktiveOptionen(); track o.id) {
+            @if (e.aufzeichnung !== 'Aus') {
+              <span class="chip aufzeichnung" data-test="aufzeichnung-stand">{{
+                t('aufzeichnung.stand_' + e.aufzeichnung)
+              }}</span>
+            }
+          </h2>
+          <p translate="no" data-test="einsatz-meldung">{{ e.meldung }}</p>
+          <p class="hinweis">
+            {{ t('einsatz.alarmiert_von', { name: e.gestartetVonName }) }} ·
+            {{ e.alarmzeit | date: 'dd.MM.yyyy HH:mm' }}
+          </p>
+
+          @if (offen) {
+            <sw-karte [titel]="t('einsatz.teilnahme')">
+              @if (ich.andererEinsatzId && !ich.teilnehmend) {
+                <p class="hinweis">
+                  {{ t('einsatz.anderer_einsatz') }}
+                  <a [routerLink]="['..', ich.andererEinsatzId]">{{ t('alarm.oeffnen') }}</a>
+                </p>
+              }
+              <div class="knoepfe" data-test="einrueckoptionen">
+                @for (o of aktiveOptionen(); track o.id) {
+                  <button
+                    type="button"
+                    [class.haupt]="ich.einrueckoptionId === o.id"
+                    [disabled]="aktion.laeuft() || ich.einrueckoptionId === o.id"
+                    (click)="annehmen(o.id, !!ich.andererEinsatzId && !ich.teilnehmend)"
+                    translate="no"
+                  >
+                    {{ o.name }}
+                  </button>
+                }
+                @if (ich.teilnehmend) {
+                  <button type="button" class="gefahr" (click)="austreten()" data-test="austreten">
+                    {{
+                      t(
+                        nachfrage() === 'austreten'
+                          ? 'einsatz.wirklich_austreten'
+                          : 'einsatz.austreten'
+                      )
+                    }}
+                  </button>
+                }
+              </div>
+            </sw-karte>
+          }
+
+          @if (hat('meteo') && unwetter.value(); as u) {
+            @if (u.betroffen.length || !u.erreichbar) {
+              <sw-karte [titel]="t('unwetter.titel')" data-test="unwetter-karte">
+                <sw-unwetter [daten]="u" />
+              </sw-karte>
+            }
+          }
+
+          @if (offen && hat('status') && ich.teilnehmend && meinEintrag(); as mk) {
+            <sw-karte [titel]="t('status.mein')" data-test="mein-status">
+              <p>
+                <span class="punkt" [style.background]="statusFarbe(mk.status)"></span>
+                <strong translate="no">{{ statusName(mk.status) }}</strong>
+                @if (mk.ziel && mk.ziel.art !== 'keins') {
+                  · {{ t('status.ziel') }}:
+                  <span translate="no">{{ zielName(mk.ziel) }}</span>
+                }
+                @if (etaMinuten(mk); as m) {
+                  · <span data-test="mein-eta">{{ t('status.eta', { min: m }) }}</span>
+                }
+              </p>
+              <div class="knoepfe" data-test="status-knoepfe">
+                @for (s of l.status ?? []; track s.code) {
+                  <button
+                    type="button"
+                    [class.haupt]="mk.status === s.code"
+                    [disabled]="aktion.laeuft() || mk.status === s.code"
+                    (click)="statusWaehlen(null, s.code)"
+                    translate="no"
+                  >
+                    <span class="punkt" [style.background]="farbe(s.farbe)"></span>{{ s.name }}
+                  </button>
+                }
+              </div>
+              <div class="knoepfe">
+                <label class="zeile">
+                  {{ t('status.eintreffen_in') }}
+                  <input
+                    type="number"
+                    min="0"
+                    max="600"
+                    [(ngModel)]="etaEingabe"
+                    [attr.aria-label]="t('status.minuten')"
+                    data-test="eta-eingabe"
+                  />
+                  {{ t('status.minuten') }}
+                </label>
                 <button
                   type="button"
-                  [class.haupt]="ich.einrueckoptionId === o.id"
-                  [disabled]="aktion.laeuft() || ich.einrueckoptionId === o.id"
-                  (click)="annehmen(o.id, !!ich.andererEinsatzId && !ich.teilnehmend)"
-                  translate="no"
+                  [disabled]="aktion.laeuft() || etaEingabe === null"
+                  (click)="etaMelden()"
                 >
-                  {{ o.name }}
+                  {{ t('status.melden') }}
                 </button>
-              }
-              @if (ich.teilnehmend) {
-                <button type="button" class="gefahr" (click)="austreten()" data-test="austreten">
-                  {{
-                    t(
-                      nachfrage() === 'austreten'
-                        ? 'einsatz.wirklich_austreten'
-                        : 'einsatz.austreten'
-                    )
-                  }}
-                </button>
-              }
-            </div>
-          </sw-karte>
-        }
-
-        @if (hat('meteo') && unwetter.value(); as u) {
-          @if (u.betroffen.length || !u.erreichbar) {
-            <sw-karte [titel]="t('unwetter.titel')" data-test="unwetter-karte">
-              <sw-unwetter [daten]="u" />
+                @if (mk.ziel && mk.ziel.art !== 'keins') {
+                  <button
+                    type="button"
+                    (click)="zielWaehlen(null, 'keins')"
+                    data-test="ziel-entfernen"
+                  >
+                    {{ t('status.ziel_entfernen') }}
+                  </button>
+                }
+              </div>
             </sw-karte>
           }
         }
-
-        @if (offen && hat('status') && ich.teilnehmend && meinEintrag(); as mk) {
-          <sw-karte [titel]="t('status.mein')" data-test="mein-status">
-            <p>
-              <span class="punkt" [style.background]="statusFarbe(mk.status)"></span>
-              <strong translate="no">{{ statusName(mk.status) }}</strong>
-              @if (mk.ziel && mk.ziel.art !== 'keins') {
-                · {{ t('status.ziel') }}:
-                <span translate="no">{{ zielName(mk.ziel) }}</span>
-              }
-              @if (etaMinuten(mk); as m) {
-                · <span data-test="mein-eta">{{ t('status.eta', { min: m }) }}</span>
-              }
-            </p>
-            <div class="knoepfe" data-test="status-knoepfe">
-              @for (s of l.status ?? []; track s.code) {
-                <button
-                  type="button"
-                  [class.haupt]="mk.status === s.code"
-                  [disabled]="aktion.laeuft() || mk.status === s.code"
-                  (click)="statusWaehlen(null, s.code)"
-                  translate="no"
-                >
-                  <span class="punkt" [style.background]="farbe(s.farbe)"></span>{{ s.name }}
-                </button>
-              }
-            </div>
-            <div class="knoepfe">
-              <label class="zeile">
-                {{ t('status.eintreffen_in') }}
-                <input
-                  type="number"
-                  min="0"
-                  max="600"
-                  [(ngModel)]="etaEingabe"
-                  [attr.aria-label]="t('status.minuten')"
-                  data-test="eta-eingabe"
-                />
-                {{ t('status.minuten') }}
+        @if (zeigt('kraefte')) {
+          <sw-karte [titel]="t('einsatz.einsatzkraefte', { n: l.einsatzkraefte.length })">
+            @if (hat('status')) {
+              <label class="feld zeile">
+                {{ t('status.gruppieren') }}
+                <select [(ngModel)]="gruppierung" data-test="gruppierung">
+                  <option value="keine">{{ t('status.gruppe_keine') }}</option>
+                  <option value="rolle">{{ t('status.gruppe_rolle') }}</option>
+                  <option value="status">{{ t('status.gruppe_status') }}</option>
+                </select>
               </label>
-              <button
-                type="button"
-                [disabled]="aktion.laeuft() || etaEingabe === null"
-                (click)="etaMelden()"
-              >
-                {{ t('status.melden') }}
-              </button>
-              @if (mk.ziel && mk.ziel.art !== 'keins') {
-                <button
-                  type="button"
-                  (click)="zielWaehlen(null, 'keins')"
-                  data-test="ziel-entfernen"
-                >
-                  {{ t('status.ziel_entfernen') }}
-                </button>
-              }
+              <p class="hinweis" data-test="verfuegbar">
+                {{ t('status.verfuegbar', { n: verfuegbare(), von: l.einsatzkraefte.length }) }}
+              </p>
+            }
+            <div class="tabelle">
+              <table class="liste" data-test="einsatzkraefte">
+                <tbody>
+                  @for (g of gruppen(); track g.titel) {
+                    @if (g.titel) {
+                      <tr>
+                        <th colspan="5">
+                          <span translate="no">{{ g.titel }}</span> ({{ g.kraefte.length }})
+                        </th>
+                      </tr>
+                    }
+                    @for (k of g.kraefte; track k.kontoId) {
+                      <tr>
+                        <td>
+                          @if (hat('status') && k.status) {
+                            <span
+                              class="punkt"
+                              [style.background]="statusFarbe(k.status)"
+                              [attr.title]="statusName(k.status)"
+                            ></span>
+                          }
+                          <span translate="no">{{ k.name }}</span>
+                          @if (k.leitung) {
+                            <span class="chip">{{ t('einsatz.leitung') }}</span>
+                          }
+                        </td>
+                        <td translate="no">{{ optionName(k.einrueckoptionId) }}</td>
+                        <td>
+                          @if (ich.leitung && offen) {
+                            <select
+                              [ngModel]="k.spezialrolleId ?? null"
+                              (ngModelChange)="rolle(k.kontoId, $event)"
+                              [attr.aria-label]="t('einsatz.rolle')"
+                            >
+                              <option [ngValue]="null">{{ t('einsatz.ohne_rolle') }}</option>
+                              @for (r of l.spezialrollen; track r.id) {
+                                @if (r.aktiv || r.id === k.spezialrolleId) {
+                                  <option [ngValue]="r.id" translate="no">{{ r.name }}</option>
+                                }
+                              }
+                            </select>
+                          } @else {
+                            <span translate="no">{{ rollenName(k.spezialrolleId) }}</span>
+                          }
+                        </td>
+                        <td>
+                          @if (hat('status') && k.status) {
+                            @if (ich.leitung && offen) {
+                              <select
+                                [ngModel]="k.status"
+                                (ngModelChange)="statusWaehlen(k.kontoId, $event)"
+                                [attr.aria-label]="t('status.titel')"
+                                data-test="status-leitung"
+                              >
+                                @for (s of l.status ?? []; track s.code) {
+                                  <option [value]="s.code" translate="no">{{ s.name }}</option>
+                                }
+                              </select>
+                              <select
+                                [ngModel]="k.ziel?.art ?? 'keins'"
+                                (ngModelChange)="zielWaehlen(k.kontoId, $event)"
+                                [attr.aria-label]="t('status.ziel')"
+                              >
+                                @for (a of zielarten; track a) {
+                                  <option [value]="a">
+                                    {{ t('statuseinstellungen.zielart.' + a) }}
+                                  </option>
+                                }
+                                @if (k.ziel && !zielarten.includes(k.ziel.art)) {
+                                  <option [value]="k.ziel.art" translate="no">
+                                    {{ zielName(k.ziel) }}
+                                  </option>
+                                }
+                              </select>
+                            } @else {
+                              <small translate="no">{{ statusName(k.status) }}</small>
+                              @if (k.ziel && k.ziel.art !== 'keins') {
+                                <small>
+                                  → <span translate="no">{{ zielName(k.ziel) }}</span></small
+                                >
+                              }
+                            }
+                            @if (etaMinuten(k); as m) {
+                              <small class="hinweis" data-test="eta">{{
+                                t('status.eta', { min: m })
+                              }}</small>
+                            }
+                          }
+                          @if (k.standortZeit) {
+                            <small class="hinweis">{{
+                              t('einsatz.standort_von', { zeit: (k.standortZeit | date: 'HH:mm') })
+                            }}</small>
+                          }
+                        </td>
+                        <td>
+                          @if (ich.leitung && offen) {
+                            <button type="button" class="gefahr" (click)="entfernen(k.kontoId)">
+                              {{
+                                t(
+                                  nachfrage() === k.kontoId
+                                    ? 'allgemein.wirklich_loeschen'
+                                    : 'einsatz.entfernen'
+                                )
+                              }}
+                            </button>
+                          }
+                        </td>
+                      </tr>
+                    }
+                  } @empty {
+                    <tr>
+                      <td class="hinweis">{{ t('einsatz.keine_einsatzkraefte') }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
             </div>
           </sw-karte>
         }
 
-        <sw-karte [titel]="t('einsatz.einsatzkraefte', { n: l.einsatzkraefte.length })">
-          @if (hat('status')) {
-            <label class="feld zeile">
-              {{ t('status.gruppieren') }}
-              <select [(ngModel)]="gruppierung" data-test="gruppierung">
-                <option value="keine">{{ t('status.gruppe_keine') }}</option>
-                <option value="rolle">{{ t('status.gruppe_rolle') }}</option>
-                <option value="status">{{ t('status.gruppe_status') }}</option>
-              </select>
-            </label>
-            <p class="hinweis" data-test="verfuegbar">
-              {{ t('status.verfuegbar', { n: verfuegbare(), von: l.einsatzkraefte.length }) }}
-            </p>
-          }
-          <div class="tabelle">
-            <table class="liste" data-test="einsatzkraefte">
-              <tbody>
-                @for (g of gruppen(); track g.titel) {
-                  @if (g.titel) {
-                    <tr>
-                      <th colspan="5">
-                        <span translate="no">{{ g.titel }}</span> ({{ g.kraefte.length }})
-                      </th>
-                    </tr>
-                  }
-                  @for (k of g.kraefte; track k.kontoId) {
-                    <tr>
-                      <td>
-                        @if (hat('status') && k.status) {
-                          <span
-                            class="punkt"
-                            [style.background]="statusFarbe(k.status)"
-                            [attr.title]="statusName(k.status)"
-                          ></span>
-                        }
-                        <span translate="no">{{ k.name }}</span>
-                        @if (k.leitung) {
-                          <span class="chip">{{ t('einsatz.leitung') }}</span>
-                        }
-                      </td>
-                      <td translate="no">{{ optionName(k.einrueckoptionId) }}</td>
-                      <td>
-                        @if (ich.leitung && offen) {
-                          <select
-                            [ngModel]="k.spezialrolleId ?? null"
-                            (ngModelChange)="rolle(k.kontoId, $event)"
-                            [attr.aria-label]="t('einsatz.rolle')"
-                          >
-                            <option [ngValue]="null">{{ t('einsatz.ohne_rolle') }}</option>
-                            @for (r of l.spezialrollen; track r.id) {
-                              @if (r.aktiv || r.id === k.spezialrolleId) {
-                                <option [ngValue]="r.id" translate="no">{{ r.name }}</option>
-                              }
-                            }
-                          </select>
-                        } @else {
-                          <span translate="no">{{ rollenName(k.spezialrolleId) }}</span>
-                        }
-                      </td>
-                      <td>
-                        @if (hat('status') && k.status) {
-                          @if (ich.leitung && offen) {
-                            <select
-                              [ngModel]="k.status"
-                              (ngModelChange)="statusWaehlen(k.kontoId, $event)"
-                              [attr.aria-label]="t('status.titel')"
-                              data-test="status-leitung"
-                            >
-                              @for (s of l.status ?? []; track s.code) {
-                                <option [value]="s.code" translate="no">{{ s.name }}</option>
-                              }
-                            </select>
-                            <select
-                              [ngModel]="k.ziel?.art ?? 'keins'"
-                              (ngModelChange)="zielWaehlen(k.kontoId, $event)"
-                              [attr.aria-label]="t('status.ziel')"
-                            >
-                              @for (a of zielarten; track a) {
-                                <option [value]="a">
-                                  {{ t('statuseinstellungen.zielart.' + a) }}
-                                </option>
-                              }
-                              @if (k.ziel && !zielarten.includes(k.ziel.art)) {
-                                <option [value]="k.ziel.art" translate="no">
-                                  {{ zielName(k.ziel) }}
-                                </option>
-                              }
-                            </select>
-                          } @else {
-                            <small translate="no">{{ statusName(k.status) }}</small>
-                            @if (k.ziel && k.ziel.art !== 'keins') {
-                              <small>
-                                → <span translate="no">{{ zielName(k.ziel) }}</span></small
-                              >
-                            }
-                          }
-                          @if (etaMinuten(k); as m) {
-                            <small class="hinweis" data-test="eta">{{
-                              t('status.eta', { min: m })
-                            }}</small>
-                          }
-                        }
-                        @if (k.standortZeit) {
-                          <small class="hinweis">{{
-                            t('einsatz.standort_von', { zeit: (k.standortZeit | date: 'HH:mm') })
-                          }}</small>
-                        }
-                      </td>
-                      <td>
-                        @if (ich.leitung && offen) {
-                          <button type="button" class="gefahr" (click)="entfernen(k.kontoId)">
-                            {{
-                              t(
-                                nachfrage() === k.kontoId
-                                  ? 'allgemein.wirklich_loeschen'
-                                  : 'einsatz.entfernen'
-                              )
-                            }}
-                          </button>
-                        }
-                      </td>
-                    </tr>
-                  }
-                } @empty {
-                  <tr>
-                    <td class="hinweis">{{ t('einsatz.keine_einsatzkraefte') }}</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
-        </sw-karte>
-
-        @if (hat('msg') && ich.nachrichtenLesen) {
+        @if (zeigt('nachrichten') && hat('msg') && ich.nachrichtenLesen) {
           <sw-karte [titel]="t('einsatz.nachrichten', { n: ungelesen() })">
             <ul class="nachrichten" data-test="nachrichten">
               @for (n of l.nachrichten; track n.id) {
@@ -406,7 +440,7 @@ export function logWerte(
           </sw-karte>
         }
 
-        @if (l.gemeinsam; as g) {
+        @if (alles() && l.gemeinsam; as g) {
           <sw-karte [titel]="t('foederation.gemeinsam_titel')">
             <div data-test="gemeinsam">
               <p class="hinweis">
@@ -475,38 +509,93 @@ export function logWerte(
           </sw-karte>
         }
 
-        @if (hat('res')) {
+        @if (zeigt('rettlinge') && hat('res')) {
           <sw-karte [titel]="t('einsatz.rettlinge')">
-            <ul class="liste-einfach" data-test="rettlinge">
-              @for (r of l.rettlinge; track r.id) {
-                <li>
-                  <strong>#{{ r.nummer }}</strong>
-                  <span translate="no">{{ r.name }}</span>
-                  <small class="hinweis" translate="no">{{ r.beschreibung }}</small>
-                  <span class="chip">{{
-                    t('einsatz.rettling_' + (r.gerettet ? 'gerettet' : 'vermisst'))
-                  }}</span>
-                  @if (ich.teilnehmend && offen) {
-                    <button type="button" (click)="gerettet(r.id, !r.gerettet)">
-                      {{ t(r.gerettet ? 'einsatz.als_vermisst' : 'einsatz.als_gerettet') }}
-                    </button>
-                    @if (ich.leitung) {
-                      <button type="button" class="gefahr" (click)="rettlingWeg(r.id)">
-                        {{
-                          t(
-                            nachfrage() === r.id
-                              ? 'allgemein.wirklich_loeschen'
-                              : 'allgemein.loeschen'
-                          )
-                        }}
-                      </button>
-                    }
+            @for (g of rettlingGruppen(); track g.stand) {
+              <details
+                class="rettlinge"
+                [open]="!zu().has(g.stand)"
+                (toggle)="zuklappen(g.stand, $event)"
+                [attr.data-test]="'rettlinge-' + g.stand"
+              >
+                <summary>{{ t('einsatz.rettlinge_' + g.stand) }} ({{ g.liste.length }})</summary>
+                <ul class="liste-einfach" data-test="rettlinge">
+                  @for (r of g.liste; track r.id) {
+                    <li>
+                      <strong>#{{ r.nummer }}</strong>
+                      <span translate="no">{{ r.name }}</span>
+                      <small class="hinweis" translate="no">{{ r.beschreibung }}</small>
+                      <div class="zeile knopfzeile">
+                        @if (aufKarte() && ich.teilnehmend && offen) {
+                          <button
+                            type="button"
+                            data-test="rettling-fundort"
+                            (click)="fundort.emit(r.id)"
+                          >
+                            {{ t('einsatz.rettling_fundort') }}
+                          </button>
+                        }
+                        @if (aufKarte() && ich.teilnehmend && offen && r.breite !== null) {
+                          <button
+                            type="button"
+                            data-test="rettling-fundort-weg"
+                            (click)="fundortWeg(r.id)"
+                          >
+                            {{ t('einsatz.rettling_fundort_weg') }}
+                          </button>
+                        }
+                        @if (ich.teilnehmend && offen) {
+                          <button type="button" (click)="gerettet(r.id, !r.gerettet)">
+                            {{ t(r.gerettet ? 'einsatz.als_vermisst' : 'einsatz.als_gerettet') }}
+                          </button>
+                        }
+                        @if (aufKarte() && ich.teilnehmend && offen && !r.gerettet) {
+                          <button
+                            type="button"
+                            data-test="rettling-pls"
+                            (click)="suchgebiet.emit(r.id)"
+                          >
+                            {{ t('einsatz.rettling_suchgebiet') }}
+                          </button>
+                        }
+                        @if (aufKarte() && r.breite !== null) {
+                          <button
+                            type="button"
+                            data-test="rettling-zeigen"
+                            (click)="zeigen.emit(r.id)"
+                          >
+                            {{ t('einsatz.zeigen') }}
+                          </button>
+                          @if (navigation(); as n) {
+                            <a
+                              class="navi"
+                              target="_blank"
+                              rel="noopener"
+                              [href]="n(r)"
+                              data-test="rettling-navi"
+                              >🧭</a
+                            >
+                          }
+                        }
+                        @if (ich.leitung && ich.teilnehmend && offen) {
+                          <button type="button" class="gefahr" (click)="rettlingWeg(r.id)">
+                            {{
+                              t(
+                                nachfrage() === r.id
+                                  ? 'allgemein.wirklich_loeschen'
+                                  : 'allgemein.loeschen'
+                              )
+                            }}
+                          </button>
+                        }
+                      </div>
+                    </li>
                   }
-                </li>
-              } @empty {
-                <li class="hinweis">{{ t('einsatz.keine_rettlinge') }}</li>
-              }
-            </ul>
+                </ul>
+              </details>
+            } @empty {
+              <p class="hinweis">{{ t('einsatz.keine_rettlinge') }}</p>
+            }
             @if (ich.teilnehmend && offen) {
               <form class="zeile" (ngSubmit)="rettling()" data-test="rettling-form">
                 <input
@@ -529,7 +618,7 @@ export function logWerte(
           </sw-karte>
         }
 
-        @if (hat('ext')) {
+        @if (zeigt('kraefte') && hat('ext')) {
           <sw-karte [titel]="t('einsatz.externe')">
             <ul class="liste-einfach" data-test="externe">
               @for (x of l.externe; track x.id) {
@@ -580,131 +669,135 @@ export function logWerte(
           </sw-karte>
         }
 
-        @if (ich.leitung && offen) {
-          <sw-karte [titel]="t('einsatz.leitung_titel')">
-            <div class="knoepfe">
-              <label class="zeile">
-                <input
-                  type="checkbox"
-                  [checked]="e.beitrittFuerAlle"
-                  (change)="beitritt(!e.beitrittFuerAlle)"
-                  data-test="beitritt"
-                />
-                {{ t('einsatz.beitritt_alle') }}
-              </label>
-            </div>
-            @if (aufgebot.value(); as o) {
-              <details>
-                <summary>{{ t('einsatz.nachbieten') }}</summary>
-                @if (o.alleErlaubt) {
-                  <label class="zeile">
-                    <input type="checkbox" [(ngModel)]="nachAlle" />
-                    {{ t('einsatz.alle') }}
-                  </label>
-                }
-                @for (g of o.gruppen; track g.id) {
-                  <label class="zeile">
-                    <input
-                      type="checkbox"
-                      [checked]="nachGruppen.has(g.id)"
-                      (change)="umschalten(nachGruppen, g.id)"
-                    />
-                    <span class="punkt" [style.background]="farbe(g.farbe)"></span>
-                    <span translate="no">{{ g.name }}</span>
-                  </label>
-                }
-                @for (p of o.personen; track p.kontoId) {
-                  <label class="zeile">
-                    <input
-                      type="checkbox"
-                      [checked]="nachPersonen.has(p.kontoId)"
-                      (change)="umschalten(nachPersonen, p.kontoId)"
-                    />
-                    <span translate="no">{{ p.name }}</span>
-                  </label>
-                }
-                <sw-partner-aufgebot [typId]="e.einsatztypId" [wahl]="nachPartner" />
-                <button
-                  type="button"
-                  [disabled]="aktion.laeuft()"
-                  (click)="nachbieten()"
-                  data-test="nachbieten"
-                >
-                  {{ t('einsatz.nachbieten') }}
-                </button>
-              </details>
-            }
-            <div class="knoepfe" data-test="aufzeichnung">
-              <span>{{ t('aufzeichnung.titel') }}:</span>
-              @if (e.aufzeichnung === 'Aus') {
-                <button type="button" (click)="aufzeichnen('start')">
-                  {{ t('aufzeichnung.start') }}
-                </button>
-              } @else {
-                @if (e.aufzeichnung === 'Laeuft') {
-                  <button type="button" (click)="aufzeichnen('pause')">
-                    {{ t('aufzeichnung.pause') }}
+        @if (alles()) {
+          @if (ich.leitung && offen) {
+            <sw-karte [titel]="t('einsatz.leitung_titel')">
+              <div class="knoepfe">
+                <label class="zeile">
+                  <input
+                    type="checkbox"
+                    [checked]="e.beitrittFuerAlle"
+                    (change)="beitritt(!e.beitrittFuerAlle)"
+                    data-test="beitritt"
+                  />
+                  {{ t('einsatz.beitritt_alle') }}
+                </label>
+              </div>
+              @if (aufgebot.value(); as o) {
+                <details>
+                  <summary>{{ t('einsatz.nachbieten') }}</summary>
+                  @if (o.alleErlaubt) {
+                    <label class="zeile">
+                      <input type="checkbox" [(ngModel)]="nachAlle" />
+                      {{ t('einsatz.alle') }}
+                    </label>
+                  }
+                  @for (g of o.gruppen; track g.id) {
+                    <label class="zeile">
+                      <input
+                        type="checkbox"
+                        [checked]="nachGruppen.has(g.id)"
+                        (change)="umschalten(nachGruppen, g.id)"
+                      />
+                      <span class="punkt" [style.background]="farbe(g.farbe)"></span>
+                      <span translate="no">{{ g.name }}</span>
+                    </label>
+                  }
+                  @for (p of o.personen; track p.kontoId) {
+                    <label class="zeile">
+                      <input
+                        type="checkbox"
+                        [checked]="nachPersonen.has(p.kontoId)"
+                        (change)="umschalten(nachPersonen, p.kontoId)"
+                      />
+                      <span translate="no">{{ p.name }}</span>
+                    </label>
+                  }
+                  <sw-partner-aufgebot [typId]="e.einsatztypId" [wahl]="nachPartner" />
+                  <button
+                    type="button"
+                    [disabled]="aktion.laeuft()"
+                    (click)="nachbieten()"
+                    data-test="nachbieten"
+                  >
+                    {{ t('einsatz.nachbieten') }}
+                  </button>
+                </details>
+              }
+              <div class="knoepfe" data-test="aufzeichnung">
+                <span>{{ t('aufzeichnung.titel') }}:</span>
+                @if (e.aufzeichnung === 'Aus') {
+                  <button type="button" (click)="aufzeichnen('start')">
+                    {{ t('aufzeichnung.start') }}
                   </button>
                 } @else {
-                  <button type="button" (click)="aufzeichnen('fortsetzen')">
-                    {{ t('aufzeichnung.fortsetzen') }}
+                  @if (e.aufzeichnung === 'Laeuft') {
+                    <button type="button" (click)="aufzeichnen('pause')">
+                      {{ t('aufzeichnung.pause') }}
+                    </button>
+                  } @else {
+                    <button type="button" (click)="aufzeichnen('fortsetzen')">
+                      {{ t('aufzeichnung.fortsetzen') }}
+                    </button>
+                  }
+                  <button type="button" (click)="aufzeichnen('stopp')">
+                    {{ t('aufzeichnung.stopp') }}
                   </button>
                 }
-                <button type="button" (click)="aufzeichnen('stopp')">
-                  {{ t('aufzeichnung.stopp') }}
-                </button>
-              }
-            </div>
-            <div class="knoepfe">
-              <button type="button" class="gefahr" (click)="beenden()" data-test="beenden">
-                {{ t(nachfrage() === 'beenden' ? 'einsatz.wirklich_beenden' : 'einsatz.beenden') }}
-              </button>
-            </div>
-          </sw-karte>
-        }
-
-        @if (log.value()) {
-          <sw-karte [titel]="t('einsatz.log')">
-            <p class="knoepfe">
-              <button type="button" (click)="logGross.set(true)" data-test="log-gross">
-                {{ t('einsatz.log_gross') }}
-              </button>
-            </p>
-            @if (logGross()) {
-              <div
-                class="log-gross"
-                role="dialog"
-                [attr.aria-label]="t('einsatz.log')"
-                data-test="log-gross-ansicht"
-                (keydown.escape)="logGross.set(false)"
-              >
-                <header>
-                  <b translate="no">{{ e.meldung }}</b>
-                  <button type="button" (click)="logGross.set(false)" data-test="log-gross-zu">
-                    {{ t('allgemein.schliessen') }}
-                  </button>
-                </header>
-                <ul>
-                  @for (z of logNeusteZuerst(); track z.id) {
-                    <li [class.nachricht]="z.art === 'nachricht'">
-                      <span class="zeit">{{ z.zeit | date: 'HH:mm' }}</span>
-                      <span translate="no">{{ z.person }}</span>
-                      {{ t('einsatzlog.' + z.art, werte(z)) }}
-                    </li>
-                  }
-                </ul>
               </div>
-            }
-            <ul class="liste-einfach" data-test="einsatzlog">
-              @for (z of log.value() ?? []; track z.id) {
-                <li>
-                  <small class="hinweis">{{ z.zeit | date: 'dd.MM. HH:mm' }}</small>
-                  <span translate="no">{{ z.person }}</span>
-                  {{ t('einsatzlog.' + z.art, werte(z)) }}
-                </li>
+              <div class="knoepfe">
+                <button type="button" class="gefahr" (click)="beenden()" data-test="beenden">
+                  {{
+                    t(nachfrage() === 'beenden' ? 'einsatz.wirklich_beenden' : 'einsatz.beenden')
+                  }}
+                </button>
+              </div>
+            </sw-karte>
+          }
+
+          @if (log.value()) {
+            <sw-karte [titel]="t('einsatz.log')">
+              <p class="knoepfe">
+                <button type="button" (click)="logGross.set(true)" data-test="log-gross">
+                  {{ t('einsatz.log_gross') }}
+                </button>
+              </p>
+              @if (logGross()) {
+                <div
+                  class="log-gross"
+                  role="dialog"
+                  [attr.aria-label]="t('einsatz.log')"
+                  data-test="log-gross-ansicht"
+                  (keydown.escape)="logGross.set(false)"
+                >
+                  <header>
+                    <b translate="no">{{ e.meldung }}</b>
+                    <button type="button" (click)="logGross.set(false)" data-test="log-gross-zu">
+                      {{ t('allgemein.schliessen') }}
+                    </button>
+                  </header>
+                  <ul>
+                    @for (z of logNeusteZuerst(); track z.id) {
+                      <li [class.nachricht]="z.art === 'nachricht'">
+                        <span class="zeit">{{ z.zeit | date: 'HH:mm' }}</span>
+                        <span translate="no">{{ z.person }}</span>
+                        {{ t('einsatzlog.' + z.art, werte(z)) }}
+                      </li>
+                    }
+                  </ul>
+                </div>
               }
-            </ul>
-          </sw-karte>
+              <ul class="liste-einfach" data-test="einsatzlog">
+                @for (z of log.value() ?? []; track z.id) {
+                  <li>
+                    <small class="hinweis">{{ z.zeit | date: 'dd.MM. HH:mm' }}</small>
+                    <span translate="no">{{ z.person }}</span>
+                    {{ t('einsatzlog.' + z.art, werte(z)) }}
+                  </li>
+                }
+              </ul>
+            </sw-karte>
+          }
         }
       } @else if (!lage.error()) {
         <p>{{ t('allgemein.laedt') }}</p>
@@ -712,6 +805,14 @@ export function logWerte(
     </section>
   `,
   styles: `
+    details.rettlinge summary {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .knopfzeile {
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
     .log-gross {
       position: fixed;
       inset: 0;
@@ -786,6 +887,44 @@ export class Einsatz {
 
   /** Kennung des Einsatzes aus der Adresse. */
   readonly id = input.required<string>();
+  /**
+   * Teil der Ansicht: alles oder nur ein Seitenfenster der Lagekarte (EK-02, RE-03, NA-04).
+   */
+  readonly teil = input<EinsatzTeil>('alles');
+  /** In der Lagekarte: Knöpfe mit Bezug zur Karte (RE-04). */
+  readonly aufKarte = input(false);
+  /** Link zur Navigations-App für einen Rettling mit Standort; leer = keiner. */
+  readonly navigation = input<((r: RettlingDto) => string) | null>(null);
+  /** Fundort eines Rettlings auf der Karte setzen. */
+  readonly fundort = output<string>();
+  /** Suchgebiet (PLS) für einen Rettling setzen. */
+  readonly suchgebiet = output<string>();
+  /** Rettling auf der Karte zeigen. */
+  readonly zeigen = output<string>();
+
+  protected readonly alles = computed(() => this.teil() === 'alles');
+  protected zeigt(t: EinsatzTeil): boolean {
+    return this.teil() === 'alles' || this.teil() === t;
+  }
+
+  /** Zugeklappte Gruppen der Rettlinge, je Gerät gemerkt (RE-03). */
+  protected readonly zu = signal(new Set<string>(gemerkteListe(RETTLINGE_ZU)));
+  protected readonly rettlingGruppen = computed(() =>
+    rettlingeNachStand(this.lage.value()?.rettlinge ?? []),
+  );
+  protected zuklappen(stand: string, e: Event): void {
+    const offen = (e.target as HTMLDetailsElement).open;
+    const neu = new Set(this.zu());
+    if (offen) neu.delete(stand);
+    else neu.add(stand);
+    if (neu.size === this.zu().size && [...neu].every((x) => this.zu().has(x))) return;
+    this.zu.set(neu);
+    try {
+      localStorage.setItem(RETTLINGE_ZU, JSON.stringify([...neu]));
+    } catch {
+      // Speicher voll oder gesperrt: nur für diese Sitzung
+    }
+  }
 
   protected readonly nachfrage = signal<string | null>(null);
   protected readonly empfaenger = signal(new Set<string>());
@@ -950,7 +1089,9 @@ export class Einsatz {
   protected readonly gruppen = computed(() => {
     const l = this.lage.value();
     const alle = l?.einsatzkraefte ?? [];
-    const w = this.hat('status') ? this.gruppierungWahl() : 'keine';
+    // EK-02: Im Seitenfenster «Einsatzkräfte» ist nach Spezialrolle gruppiert, solange nichts gewählt ist.
+    const wahl = this.hat('status') ? this.gruppierungWahl() : 'keine';
+    const w = wahl === 'keine' && this.teil() === 'kraefte' ? 'rolle' : wahl;
     if (w === 'keine') {
       return [{ titel: '', kraefte: alle }];
     }
@@ -1200,6 +1341,16 @@ export class Einsatz {
   protected async gerettet(rid: string, gerettet: boolean): Promise<void> {
     await this.ausfuehren(null, () =>
       this.api.invoke(gerettetSetzen, { ...this.params()!, rid, body: { gerettet } }),
+    );
+  }
+
+  protected async fundortWeg(rid: string): Promise<void> {
+    await this.ausfuehren(null, () =>
+      this.api.invoke(fundortSetzen, {
+        ...this.params()!,
+        rid,
+        body: { breite: null, laenge: null },
+      }),
     );
   }
 
