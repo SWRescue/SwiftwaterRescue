@@ -146,12 +146,14 @@ public sealed record AbschnitteAnfrage(IReadOnlyList<string> Abschnitte, bool Ab
 /// <param name="Name">Name.</param>
 /// <param name="Eingeblendet">Standardmässig eingeblendet.</param>
 /// <param name="Sortierung">Reihenfolge.</param>
-public sealed record StandortkategorieDto(Guid Id, string Name, bool Eingeblendet, int Sortierung);
+/// <param name="Priorisiert">Standorte im Fenster «Markierungen» immer zuoberst (MB-18).</param>
+public sealed record StandortkategorieDto(Guid Id, string Name, bool Eingeblendet, int Sortierung, bool Priorisiert = false);
 
 /// <summary>Kategorie anlegen oder ändern.</summary>
 /// <param name="Name">Name.</param>
 /// <param name="Eingeblendet">Standardmässig eingeblendet.</param>
-public sealed record StandortkategorieAnfrage(string? Name, bool Eingeblendet);
+/// <param name="Priorisiert">Standorte im Fenster «Markierungen» immer zuoberst (MB-18).</param>
+public sealed record StandortkategorieAnfrage(string? Name, bool Eingeblendet, bool Priorisiert = false);
 
 /// <summary>Eigenschaft fester Standorte (MB-14).</summary>
 /// <param name="Id">Kennung.</param>

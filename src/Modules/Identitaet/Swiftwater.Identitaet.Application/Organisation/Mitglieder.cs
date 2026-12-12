@@ -242,7 +242,8 @@ internal static class Mitglied
         konto.ZweiFaktorAktiv,
         konto.LetzteAnmeldungAm,
         mitgliedschaft.Status == MitgliedschaftStatus.Deaktiviert,
-        konto.Profilbild);
+        konto.Profilbild,
+        mitgliedschaft.Telefon);
 
     /// <summary>Alle Rollen gibt es, der Systemadministrator nur durch einen Systemadministrator, sonst Rechte im eigenen Rahmen.</summary>
     public static Result RollenPruefen(Berechtigung akteur, IReadOnlyList<Guid>? gewuenscht, IReadOnlyList<Benutzerrolle> gefunden)

@@ -865,6 +865,10 @@
       "uuids": "Invalid UUID in the list.",
       "verbund": "Loading is not allowed here.",
       "voll": "This vehicle cannot carry it (type or maximum)."
+    },
+    "telefon": {
+      "ungueltig": "Invalid phone number.",
+      "nur_verwaltung": "The phone number is maintained by the administration."
     }
   },
   "recht": {
@@ -1410,7 +1414,9 @@
     "zeigen": "Show",
     "rettlinge_Vermisst": "Missing",
     "rettlinge_StandortBekannt": "Location known",
-    "rettlinge_Gerettet": "Rescued"
+    "rettlinge_Gerettet": "Rescued",
+    "laufenden_oeffnen": "Go to ongoing incident",
+    "gemerkt": "Shown"
   },
   "alarm": {
     "alarm": "Alert",
@@ -1667,7 +1673,8 @@
       "lagebild": "Situation report",
       "oeffentlich": "Public view",
       "partner": "Partner organisations",
-      "unwetter": "Severe weather warnings"
+      "unwetter": "Severe weather warnings",
+      "markierungen": "Markers"
     },
     "objekt_uebernehmen": "Adopt as fixed location",
     "objekt_uebernommen": "Adopted as fixed location.",
@@ -1766,7 +1773,9 @@
       "Warnung": "Highlight on the map and warn when tapped.",
       "Sperre": "The search area ends here (river barrier).",
       "Schwall": "Caution surge: water level can rise quickly."
-    }
+    },
+    "priorisiert": "Prioritised",
+    "priorisiert_hinweis": "Locations of this category are always listed first in the “Markers” panel, regardless of the operation area."
   },
   "lageeinstellungen": {
     "titel": "Situation",
@@ -3545,5 +3554,36 @@
     "frage": "Discard unsaved changes?\n\nThe changes in this section will be lost.",
     "verwerfen": "Discard",
     "bleiben": "Keep editing"
+  },
+  "markierungen": {
+    "pls": "LKP",
+    "lage": "Situation",
+    "punkte": "Markers",
+    "bereiche": "Areas",
+    "linien": "Lines",
+    "zeigen": "Show",
+    "keine": "No markers.",
+    "ohne_kategorie": "No category",
+    "abschnitt": {
+      "prio": "Prioritised",
+      "im": "In the operation area",
+      "aus": "Outside the operation area",
+      "alle": "Fixed locations"
+    }
+  },
+  "direktanruf": {
+    "titel": "Direct call",
+    "erklaerung": "Show the phone numbers of participants during a mission. The «Direct call» function must also be switched on for the mission type. Only participants of the mission see the numbers.",
+    "feld": {
+      "anzeigen": "Show phone numbers during a mission",
+      "anrufen": "Show «Call» button",
+      "selbst": "Everyone maintains their own number (otherwise only user management)",
+      "nurLeitung": "Numbers only for mission command"
+    },
+    "knopf": "Call",
+    "mein_telefon": "Phone number",
+    "telefon": "Phone number",
+    "telefon_hinweis": "For direct calls during a mission, if your organisation has switched them on.",
+    "nur_verwaltung": "The phone number is maintained by the administration."
   }
 }

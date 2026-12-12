@@ -63,13 +63,24 @@ Statusmeldungen und Eintreffzeit der Einsatzkräfte. Die Funktion «Statusmeldun
 - **Je Einsatztyp**: Radien um PLS, Posten, feste Standorte und Markierungen, ab denen jemand «Vor Ort» ist, die Warnung «Ziel unbekannt» und ausgeblendete Status.
 - **Ziel je Einrückoption**: PLS, Posten, fester Standort (ein bestimmter oder der nächste) oder kein Ziel, das Folgeziel nach dem Stützpunkt und der Status beim Einrücken.
 
+## Direktanruf {#direktanruf}
+
+Telefonnummern der Teilnehmenden im Einsatz, mit Knopf «Anrufen». Zusätzlich muss die Funktion «Direktanruf» beim Einsatztyp eingeschaltet sein.
+
+- **Telefonnummern im Einsatz anzeigen**: Hauptschalter; ohne ihn sieht niemand Nummern.
+- **Knopf «Anrufen»**: öffnet die Telefon-App mit der Nummer.
+- **Jede Person pflegt ihre Nummer selbst**: sonst trägt nur die Personenverwaltung die Nummer ein (unter «Personen» → Bearbeiten).
+- **Nur für die Einsatzleitung**: sonst sehen alle Teilnehmenden die Nummern.
+
+Nummern sieht nur, wer am Einsatz teilnimmt; die öffentliche Ansicht, das Replay und der Demo-Modus zeigen keine.
+
 ## Funktionen {#funktionen}
 
 Welche Funktionen der App für die Organisation grundsätzlich zur Verfügung stehen.
 
 ## Feste Standorte {#standorte}
 
-Standorte wie Bootshaus, Materialdepot oder Einwasserstellen, die in jedem Einsatz auf der Karte erscheinen.
+Standorte wie Bootshaus, Materialdepot oder Einwasserstellen, die in jedem Einsatz auf der Karte erscheinen. Kategorien mit «Priorisiert» stehen im Fenster «Markierungen» zuoberst.
 
 ## Fahrzeuge {#fahrzeuge}
 

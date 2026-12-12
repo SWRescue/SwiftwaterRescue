@@ -180,6 +180,10 @@ namespace Swiftwater.Identitaet.Infrastructure.Persistenz.Katalog.Migrationen
                     b.Property<byte>("Status")
                         .HasColumnType("tinyint");
 
+                    b.Property<string>("Telefon")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("MandantId");
@@ -206,6 +210,18 @@ namespace Swiftwater.Identitaet.Infrastructure.Persistenz.Katalog.Migrationen
                         .HasColumnType("int");
 
                     b.Property<bool>("NichtBenutzername")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TelefonAnrufen")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TelefonAnzeigen")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TelefonNurLeitung")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("TelefonSelbst")
                         .HasColumnType("bit");
 
                     b.PrimitiveCollection<string>("VerboteneBegriffe")

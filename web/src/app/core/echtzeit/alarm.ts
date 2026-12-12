@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { alarmtonSpielen } from './alarmton';
 import { EchtzeitService, MeldungDto } from './echtzeit.service';
+import { einsatzMerken } from '../../features/einsatz/einsatzwahl';
 
 /**
  * Anzeige eingehender Meldungen, solange die App offen ist (EI-41): Alarm und Test rot mit Ton, Nachrichten und
@@ -27,7 +28,7 @@ import { EchtzeitService, MeldungDto } from './echtzeit.service';
           @if (m.einsatzId) {
             <a
               [routerLink]="[pfad() ?? '/o/' + mandant() + '/einsaetze', m.einsatzId]"
-              (click)="offen.set(null)"
+              (click)="oeffnen(m)"
             >
               {{ t('alarm.oeffnen') }}
             </a>
@@ -71,6 +72,12 @@ export class Alarm {
   /** Liste der Einsätze, falls nicht unter /o/<mandant> (Demo). */
   readonly pfad = input<string | null>(null);
   protected readonly offen = signal<MeldungDto | null>(null);
+
+  /** EI-35: Das Antippen einer Alarmmeldung zeigt deren Einsatz und merkt ihn als Wahl. */
+  protected oeffnen(m: MeldungDto): void {
+    einsatzMerken(this.mandant(), m.einsatzId ?? null);
+    this.offen.set(null);
+  }
 
   constructor() {
     effect(() => {

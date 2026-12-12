@@ -1,5 +1,6 @@
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsaetze.Domain;
+using Swiftwater.Identitaet.Contracts;
 using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Einsaetze.Application;
@@ -100,8 +101,11 @@ public sealed class AufgebotOptionenAbfrageHandler(EinsatzDienst dienst) : IHand
 /// <summary>Ganze Lage eines Einsatzes (EI-25, EK-02, NA-04, RE-03).</summary>
 public sealed record LageAbfrage(Guid Akteur, Guid EinsatzId);
 
-public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verbund = null, Statusdienst? status = null) : IHandler<LageAbfrage, EinsatzLageDto>
+public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verbund = null, Statusdienst? status = null, IDirektanruf? direktanruf = null) : IHandler<LageAbfrage, EinsatzLageDto>
 {
+    /// <summary>Funktion «Direktanruf» am Einsatztyp (EK-10).</summary>
+    public const string FunktionDirektanruf = "call";
+
     public async Task<Result<EinsatzLageDto>> Handle(LageAbfrage anfrage, CancellationToken ct)
     {
         var geladen = await dienst.LadenAsync(anfrage.Akteur, anfrage.EinsatzId, ct);
@@ -126,12 +130,17 @@ public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verb
         var ich = new IchImEinsatzDto(k.Teilnehmend, k.Ich?.Aktiv == true ? k.Ich.EinrueckoptionId : null, k.Ich?.Aktiv == true ? k.Ich.SpezialrolleId : null, k.Leitung, k.DarfNachrichtenSenden, k.DarfNachrichtenLesen, andere, lesestand?.GelesenBis, k.Akteur);
 
         var statusAn = status is not null && k.FunktionAn(Statusdienst.Funktion);
+
+        // EK-10: Nummern nur mit Funktion «call», Freigabe der Organisation und eigener Teilnahme
+        var regel = direktanruf is not null && k.FunktionAn(FunktionDirektanruf) && k.Teilnehmend ? await direktanruf.RegelAsync(ct) : null;
+        var nummern = regel is { Anzeigen: true } && (!regel.NurLeitung || k.Leitung) ? await direktanruf!.NummernAsync(ct) : null;
         var kraefte = k.Aktive.OrderBy(t => t.Angenommen)
             .Select(t =>
             {
                 var (code, ziel) = statusAn ? Statusdienst.Anzeige(t, k.Leitung, t.KontoId == k.Akteur) : (null, null);
                 return new EinsatzkraftDto(t.KontoId, Name(t.KontoId), t.EinrueckoptionId, t.SpezialrolleId, t.Angenommen, k.IstLeitung(t.KontoId), t.Breite, t.Laenge, t.StandortZeit,
-                    code, statusAn ? t.StatusSeit : null, ziel, statusAn && code == "travel" ? t.Eta : null, statusAn && code == "travel" ? t.EtaQuelle : null);
+                    code, statusAn ? t.StatusSeit : null, ziel, statusAn && code == "travel" ? t.Eta : null, statusAn && code == "travel" ? t.EtaQuelle : null,
+                    nummern is not null && t.KontoId != k.Akteur ? nummern.GetValueOrDefault(t.KontoId) : null);
             })
             .ToList();
         var statusliste = statusAn ? await status!.ListeAsync(e.EinsatztypId, ct) : null;
@@ -147,7 +156,7 @@ public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verb
             : [];
 
         var gemeinsam = verbund is null ? null : await verbund.LageAsync(k, ct);
-        return new EinsatzLageDto(e.AlsDto(Name(e.GestartetVon)), k.Funktionen, ich, optionen, rollen, kraefte, externe, rettlinge, nachrichten, gemeinsam, statusliste);
+        return new EinsatzLageDto(e.AlsDto(Name(e.GestartetVon)), k.Funktionen, ich, optionen, rollen, kraefte, externe, rettlinge, nachrichten, gemeinsam, statusliste, nummern is not null && regel!.Anrufen);
     }
 }
 

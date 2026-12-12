@@ -865,6 +865,10 @@
       "uuids": "UUID non valido nell'elenco.",
       "verbund": "Il carico non è consentito qui.",
       "voll": "Questo veicolo non può trasportarlo (tipo o massimo)."
+    },
+    "telefon": {
+      "ungueltig": "Numero di telefono non valido.",
+      "nur_verwaltung": "Il numero di telefono è gestito dall’amministrazione."
     }
   },
   "recht": {
@@ -1410,7 +1414,9 @@
     "zeigen": "Mostra",
     "rettlinge_Vermisst": "Disperse",
     "rettlinge_StandortBekannt": "Posizione nota",
-    "rettlinge_Gerettet": "Soccorse"
+    "rettlinge_Gerettet": "Soccorse",
+    "laufenden_oeffnen": "All’intervento in corso",
+    "gemerkt": "Visualizzato"
   },
   "alarm": {
     "alarm": "Allarme",
@@ -1667,7 +1673,8 @@
       "lagebild": "Rapporto sulla situazione",
       "oeffentlich": "Vista pubblica",
       "partner": "Organizzazioni partner",
-      "unwetter": "Allerte maltempo"
+      "unwetter": "Allerte maltempo",
+      "markierungen": "Marcatori"
     },
     "objekt_uebernehmen": "Riprendi come luogo fisso",
     "objekt_uebernommen": "Ripreso come luogo fisso.",
@@ -1766,7 +1773,9 @@
       "Warnung": "Evidenzia sulla mappa e avvisa al tocco.",
       "Sperre": "L’area di ricerca termina qui (sbarramento).",
       "Schwall": "Attenzione ondata: il livello può salire rapidamente."
-    }
+    },
+    "priorisiert": "Prioritaria",
+    "priorisiert_hinweis": "Le ubicazioni di questa categoria sono sempre elencate per prime nella finestra «Marcatori», indipendentemente dall’area d’intervento."
   },
   "lageeinstellungen": {
     "titel": "Situazione",
@@ -3545,5 +3554,36 @@
     "frage": "Scartare le modifiche non salvate?\n\nLe modifiche in questa sezione andranno perse.",
     "verwerfen": "Scarta",
     "bleiben": "Continua a modificare"
+  },
+  "markierungen": {
+    "pls": "UPN",
+    "lage": "Situazione",
+    "punkte": "Marcatori",
+    "bereiche": "Aree",
+    "linien": "Linee",
+    "zeigen": "Mostra",
+    "keine": "Nessun marcatore.",
+    "ohne_kategorie": "Senza categoria",
+    "abschnitt": {
+      "prio": "Prioritari",
+      "im": "Nell’area d’intervento",
+      "aus": "Fuori dall’area d’intervento",
+      "alle": "Ubicazioni fisse"
+    }
+  },
+  "direktanruf": {
+    "titel": "Chiamata diretta",
+    "erklaerung": "Mostrare i numeri di telefono dei partecipanti durante l’intervento. Anche la funzione «Chiamata diretta» deve essere attivata per il tipo di intervento. Solo i partecipanti all’intervento vedono i numeri.",
+    "feld": {
+      "anzeigen": "Mostrare i numeri di telefono durante l’intervento",
+      "anrufen": "Mostrare il pulsante «Chiama»",
+      "selbst": "Ogni persona gestisce il proprio numero (altrimenti solo la gestione utenti)",
+      "nurLeitung": "Numeri solo per la direzione dell’intervento"
+    },
+    "knopf": "Chiama",
+    "mein_telefon": "Numero di telefono",
+    "telefon": "Numero di telefono",
+    "telefon_hinweis": "Per la chiamata diretta durante l’intervento, se l’organizzazione l’ha attivata.",
+    "nur_verwaltung": "Il numero di telefono è gestito dall’amministrazione."
   }
 }

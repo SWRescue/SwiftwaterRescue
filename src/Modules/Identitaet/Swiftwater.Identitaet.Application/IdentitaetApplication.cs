@@ -18,6 +18,13 @@ public static class IdentitaetApplication
         services.AddScoped<IBerechtigungen>(sp => sp.GetRequiredService<BerechtigungenDienst>());
         services.AddScoped<IMitgliederVerzeichnis, MitgliederVerzeichnis>();
         services.AddScoped<IRollenVerzeichnis, RollenVerzeichnis>();
+        services.AddScoped<DirektanrufHandler>();
+        services.AddScoped<IDirektanruf>(sp => sp.GetRequiredService<DirektanrufHandler>());
+        services.AddScoped<IHandler<DirektanrufAbfrage, DirektanrufDto>>(sp => sp.GetRequiredService<DirektanrufHandler>());
+        services.AddScoped<IHandler<DirektanrufSpeichernBefehl, DirektanrufDto>>(sp => sp.GetRequiredService<DirektanrufHandler>());
+        services.AddScoped<IHandler<MeinTelefonAbfrage, TelefonDto>>(sp => sp.GetRequiredService<DirektanrufHandler>());
+        services.AddScoped<IHandler<MeinTelefonSetzenBefehl, TelefonDto>>(sp => sp.GetRequiredService<DirektanrufHandler>());
+        services.AddScoped<IHandler<MitgliedTelefonSetzenBefehl, TelefonDto>>(sp => sp.GetRequiredService<DirektanrufHandler>());
 
         services.AddScoped<IHandler<AnmeldenBefehl, AnmeldungDto>, AnmeldenHandler>();
         services.AddScoped<IHandler<ZweiFaktorAnmeldenBefehl, TokenDto>, ZweiFaktorAnmeldenHandler>();

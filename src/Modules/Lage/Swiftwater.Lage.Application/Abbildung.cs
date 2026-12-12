@@ -57,7 +57,7 @@ internal static class Abbildung
     public static MarkierungDto AlsDto(this Markierung m) =>
         new(m.Id, m.Form.AlsDto(), m.Name, m.Farbe, m.Symbol, m.Punkte.AlsDto(), m.ErstelltVon, m.Erstellt, m.KonzeptId, m.AuftragRolleId);
 
-    public static StandortkategorieDto AlsDto(this Standortkategorie k) => new(k.Id, k.Name, k.Eingeblendet, k.Sortierung);
+    public static StandortkategorieDto AlsDto(this Standortkategorie k) => new(k.Id, k.Name, k.Eingeblendet, k.Sortierung, k.Priorisiert);
 
     public static StandorteigenschaftDto AlsDto(this Standorteigenschaft e) =>
         new(e.Id, e.Name, e.Symbol, e.Farbe, (StandortWirkung)(int)e.Wirkung, e.Aktiv, e.Sortierung);

@@ -2207,6 +2207,366 @@
         }
       }
     },
+    "/api/t/{mandant}/mitglieder/{kontoId}/telefon": {
+      "put": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Telefonnummer einer Person für den Direktanruf setzen (EK-10).",
+        "operationId": "MitgliedTelefonSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kontoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelefonAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelefonDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/mein-telefon": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Eigene Telefonnummer für den Direktanruf und ob sie selbst gepflegt werden darf.",
+        "operationId": "MeinTelefonAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelefonDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Eigene Telefonnummer setzen; nur wenn die Organisation das erlaubt.",
+        "operationId": "MeinTelefonSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TelefonAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelefonDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/direktanruf": {
+      "get": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Einstellung Direktanruf: Nummern anzeigen, Anrufen, selbst pflegen, nur Einsatzleitung (EK-10).",
+        "operationId": "DirektanrufAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirektanrufDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Organisation"
+        ],
+        "summary": "Einstellung Direktanruf speichern.",
+        "operationId": "DirektanrufSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DirektanrufDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DirektanrufDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/gruppen": {
       "get": {
         "tags": [
@@ -38331,6 +38691,34 @@
         },
         "description": "Eintrag im Verlauf der Auszüge und Exporte (RC-09)."
       },
+      "DirektanrufDto": {
+        "required": [
+          "anzeigen",
+          "anrufen",
+          "selbst",
+          "nurLeitung"
+        ],
+        "type": "object",
+        "properties": {
+          "anzeigen": {
+            "type": "boolean",
+            "description": "Nummer bei den Einsatzkräften anzeigen."
+          },
+          "anrufen": {
+            "type": "boolean",
+            "description": "Knopf «Anrufen» (öffnet die Telefon-App)."
+          },
+          "selbst": {
+            "type": "boolean",
+            "description": "Jede Person pflegt ihre Nummer im Profil; sonst nur die Benutzerverwaltung."
+          },
+          "nurLeitung": {
+            "type": "boolean",
+            "description": "Nummern nur für die Einsatzleitung statt für alle Teilnehmenden."
+          }
+        },
+        "description": "Einstellung «Direktanruf» der Organisation (EK-10)."
+      },
       "DurchsageDto": {
         "required": [
           "id",
@@ -39097,6 +39485,13 @@
               "string"
             ],
             "description": "luftlinie, schaetzung, routing oder manuell."
+          },
+          "telefon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Telefonnummer für den Direktanruf (EK-10), nur wenn die Organisation sie freigibt."
           }
         },
         "description": "Teilnehmende Einsatzkraft (EK-02)."
@@ -39267,6 +39662,11 @@
               "$ref": "#/components/schemas/StatusImEinsatzDto"
             },
             "description": "Status zur Auswahl (ST-02), leer wenn die Funktion aus ist."
+          },
+          "anrufen": {
+            "type": "boolean",
+            "description": "Knopf «Anrufen» bei den Telefonnummern zeigen (EK-10).",
+            "default": false
           }
         },
         "description": "Ganze Lage eines Einsatzes für die Einsatz-App; Teile ausgeschalteter Funktionen sind leer (FU-02)."
@@ -47891,6 +48291,13 @@
               "string"
             ],
             "description": "Profilbild als Data-URL (BE-09)."
+          },
+          "telefon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Telefonnummer für den Direktanruf (EK-10)."
           }
         },
         "description": "Person einer Organisation."
@@ -53618,6 +54025,11 @@
           "eingeblendet": {
             "type": "boolean",
             "description": "Standardmässig eingeblendet."
+          },
+          "priorisiert": {
+            "type": "boolean",
+            "description": "Standorte im Fenster «Markierungen» immer zuoberst (MB-18).",
+            "default": false
           }
         },
         "description": "Kategorie anlegen oder ändern."
@@ -53652,6 +54064,11 @@
             ],
             "description": "Reihenfolge.",
             "format": "int32"
+          },
+          "priorisiert": {
+            "type": "boolean",
+            "description": "Standorte im Fenster «Markierungen» immer zuoberst (MB-18).",
+            "default": false
           }
         },
         "description": "Kategorie fester Standorte (MB-07)."
@@ -54376,6 +54793,43 @@
           }
         },
         "description": "Angaben zum laufenden System, ohne Anmeldung abrufbar (heute Route `version`)."
+      },
+      "TelefonAnfrage": {
+        "required": [
+          "telefon"
+        ],
+        "type": "object",
+        "properties": {
+          "telefon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nummer."
+          }
+        },
+        "description": "Telefonnummer setzen; leer = entfernen."
+      },
+      "TelefonDto": {
+        "required": [
+          "telefon",
+          "selbst"
+        ],
+        "type": "object",
+        "properties": {
+          "telefon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Nummer oder leer."
+          },
+          "selbst": {
+            "type": "boolean",
+            "description": "Darf die Person sie selbst ändern."
+          }
+        },
+        "description": "Eigene Telefonnummer in der Organisation."
       },
       "TestalarmAnfrage": {
         "required": [

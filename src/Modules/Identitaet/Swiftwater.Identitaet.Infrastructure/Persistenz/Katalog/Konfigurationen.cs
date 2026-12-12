@@ -64,6 +64,7 @@ internal sealed class MitgliedschaftKonfiguration : IEntityTypeConfiguration<Mit
         builder.HasIndex(m => new { m.KontoId, m.MandantId }).IsUnique();
         builder.HasIndex(m => m.MandantId);
         builder.HasOne<Konto>().WithMany().HasForeignKey(m => m.KontoId).OnDelete(DeleteBehavior.Cascade);
+        builder.Property(m => m.Telefon).HasMaxLength(Mitgliedschaft.TelefonMaxLaenge);
         builder.Ignore(m => m.IstAktiv);
     }
 }

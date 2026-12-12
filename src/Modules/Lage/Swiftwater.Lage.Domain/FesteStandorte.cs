@@ -26,16 +26,19 @@ public sealed class Standortkategorie : Entity<Guid>, IMandantGebunden
     /// <summary>Im Fenster «Ansicht» ohne eigene Wahl eingeblendet.</summary>
     public bool Eingeblendet { get; private set; } = true;
 
+    /// <summary>Standorte stehen im Fenster «Markierungen» immer zuoberst (MB-18).</summary>
+    public bool Priorisiert { get; private set; }
+
     public int Sortierung { get; set; }
 
-    public static Result<Standortkategorie> Anlegen(string? name, bool eingeblendet, int sortierung)
+    public static Result<Standortkategorie> Anlegen(string? name, bool eingeblendet, int sortierung, bool priorisiert = false)
     {
         var k = new Standortkategorie(Guid.CreateVersion7()) { Sortierung = sortierung };
-        var r = k.Aendern(name, eingeblendet);
+        var r = k.Aendern(name, eingeblendet, priorisiert);
         return r.IstErfolg ? k : r.Fehler!;
     }
 
-    public Result Aendern(string? name, bool eingeblendet)
+    public Result Aendern(string? name, bool eingeblendet, bool priorisiert = false)
     {
         if (Texte.Kurz(name, NameMaxLaenge) is not { } n)
         {
@@ -44,6 +47,7 @@ public sealed class Standortkategorie : Entity<Guid>, IMandantGebunden
 
         Name = n;
         Eingeblendet = eingeblendet;
+        Priorisiert = priorisiert;
         return Result.Erfolg();
     }
 }

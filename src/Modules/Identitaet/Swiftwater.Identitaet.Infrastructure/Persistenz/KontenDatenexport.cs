@@ -34,8 +34,8 @@ internal sealed class KontenDatenexport(IdentitaetDbContext db, IMandantKontext 
                     k.Id.Wert, k.Anmeldename, k.Name, k.Email, k.Sprache, k.Geschwindigkeit, k.Profilbild is null ? null : "profilbild",
                     k.TotpSchluessel is not null, k.Aktiv, k.ErstelltAm, k.LetzteAnmeldungAm, k.PasswortGeaendertAm]).ToList()),
             new(Modul, "Mitgliedschaften",
-                ["KontoId", "Status", "ErstelltAm", "DeaktiviertAm"],
-                mitgliedschaften.Select(m => (IReadOnlyList<object?>)[m.KontoId.Wert, m.Status.ToString(), m.ErstelltAm, m.DeaktiviertAm]).ToList()),
+                ["KontoId", "Status", "ErstelltAm", "DeaktiviertAm", "Telefon"],
+                mitgliedschaften.Select(m => (IReadOnlyList<object?>)[m.KontoId.Wert, m.Status.ToString(), m.ErstelltAm, m.DeaktiviertAm, m.Telefon]).ToList()),
         };
         var dateien = new List<Exportdatei>();
         if (umfang.Person is { } person)

@@ -80,4 +80,29 @@ public sealed class Mitgliedschaft : Entity<Guid>
             DeaktiviertAm = null;
         }
     }
+
+    public const int TelefonMaxLaenge = 30;
+
+    /// <summary>Telefonnummer für den Direktanruf im Einsatz (EK-10); je Organisation.</summary>
+    public string? Telefon { get; private set; }
+
+    /// <summary>Nummer setzen; leer = entfernen. Erlaubt sind Ziffern, «+», Leerzeichen, «-», «/», «(» und «)».</summary>
+    public Result TelefonSetzen(string? nummer)
+    {
+        var n = string.Join(' ', (nummer ?? string.Empty).Split(' ', StringSplitOptions.RemoveEmptyEntries));
+        if (n.Length == 0)
+        {
+            Telefon = null;
+            return Result.Erfolg();
+        }
+
+        if (n.Length > TelefonMaxLaenge || !n.All(c => char.IsAsciiDigit(c) || c is '+' or ' ' or '-' or '/' or '(' or ')')
+            || n.Count(char.IsAsciiDigit) < 3 || n.LastIndexOf('+') > 0)
+        {
+            return Fehler.Validierung("telefon.ungueltig", "Ungültige Telefonnummer.");
+        }
+
+        Telefon = n;
+        return Result.Erfolg();
+    }
 }

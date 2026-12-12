@@ -52,6 +52,7 @@ export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
 
 /** Einsätze der Organisation (EI-01, EI-11), Einsatz starten mit Aufgebot (EI-02, EI-04) und Testalarm (EI-42). */
 import { Uebungsplan } from '../planungen/uebungsplan';
+import { angezeigterEinsatz, gemerkterEinsatz } from './einsatzwahl';
 @Component({
   selector: 'sw-einsaetze',
   imports: [
@@ -70,6 +71,11 @@ import { Uebungsplan } from '../planungen/uebungsplan';
       <div class="knoepfe">
         <h2>{{ t('einsatz.titel') }}</h2>
         <a routerLink="../karte" class="knopf" data-test="karte-link">🗺 {{ t('karte.oeffnen') }}</a>
+        @if (angezeigt(); as a) {
+          <a [routerLink]="[a.id]" class="knopf haupt" data-test="einsatz-laufend">{{
+            t('einsatz.laufenden_oeffnen')
+          }}</a>
+        }
         @if (startbar().length > 0) {
           <button type="button" class="haupt" (click)="neu()" data-test="einsatz-neu">
             {{ t('einsatz.starten') }}
@@ -211,6 +217,9 @@ import { Uebungsplan } from '../planungen/uebungsplan';
                 <td>
                   <span class="punkt" [style.background]="farbe(e.typfarbe)"></span>
                   <a [routerLink]="[e.id]" translate="no">{{ e.typname }}</a>
+                  @if (!e.beendet && e.id === angezeigt()?.id && mehrere()) {
+                    <span class="chip">{{ t('einsatz.gemerkt') }}</span>
+                  }
                   @if (e.beendet) {
                     <span class="chip">{{ t('einsatz.beendet') }}</span>
                   } @else if (e.teilnehmend) {
@@ -331,6 +340,15 @@ export class Einsaetze {
       return o;
     },
   });
+
+  /** EI-35: gemerkte Wahl des Geräts, sonst Teilnahme, sonst der neuste laufende Einsatz. */
+  protected readonly gemerkt = computed(() => gemerkterEinsatz(this.kontext.kennung()));
+  protected readonly angezeigt = computed(() =>
+    angezeigterEinsatz(this.einsaetze.value() ?? [], this.gemerkt()),
+  );
+  protected readonly mehrere = computed(
+    () => (this.einsaetze.value() ?? []).filter((e) => !e.beendet).length > 1,
+  );
 
   constructor() {
     neuLaden(() => this.einsaetze.reload());

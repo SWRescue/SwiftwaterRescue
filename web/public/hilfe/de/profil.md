@@ -30,6 +30,10 @@ Unter «Konto», Abschnitt «Profil»:
 
 Diese Einstellungen gelten für das Gerät, nicht für das Konto.
 
+## Telefonnummer {#telefon}
+
+Unter «Meine Angaben» hinterlegst du deine Telefonnummer für den Direktanruf im Einsatz. Hat die Organisation das nicht freigegeben, pflegt die Verwaltung die Nummer.
+
 ## Verfügbarkeit und Abwesenheit {#verfuegbarkeit}
 
 Abwesenheiten (Ferien, Krankheit) trägst du selbst ein. Während einer Abwesenheit erscheinst du im Aufgebot als abwesend.

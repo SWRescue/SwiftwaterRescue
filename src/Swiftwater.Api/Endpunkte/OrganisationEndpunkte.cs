@@ -159,6 +159,47 @@ internal static class OrganisationEndpunkte
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .RequireAuthorization(benutzer);
 
+        gruppe.MapPut("/mitglieder/{kontoId:guid}/telefon", async (Guid kontoId, TelefonAnfrage daten, HttpContext http, IHandler<MitgliedTelefonSetzenBefehl, TelefonDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new MitgliedTelefonSetzenBefehl(http.User.KontoId(), new KontoId(kontoId), daten), ct)).AlsAntwort())
+            .WithName("MitgliedTelefonSetzen")
+            .WithSummary("Telefonnummer einer Person für den Direktanruf setzen (EK-10).")
+            .Produces<TelefonDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(benutzer);
+
+        gruppe.MapGet("/mein-telefon", async (HttpContext http, IHandler<MeinTelefonAbfrage, TelefonDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new MeinTelefonAbfrage(http.User.KontoId()), ct)).AlsAntwort())
+            .WithName("MeinTelefonAbfragen")
+            .WithSummary("Eigene Telefonnummer für den Direktanruf und ob sie selbst gepflegt werden darf.")
+            .Produces<TelefonDto>()
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(Policies.Mitglied);
+
+        gruppe.MapPut("/mein-telefon", async (TelefonAnfrage daten, HttpContext http, IHandler<MeinTelefonSetzenBefehl, TelefonDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new MeinTelefonSetzenBefehl(http.User.KontoId(), daten), ct)).AlsAntwort())
+            .WithName("MeinTelefonSetzen")
+            .WithSummary("Eigene Telefonnummer setzen; nur wenn die Organisation das erlaubt.")
+            .Produces<TelefonDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(Policies.Mitglied);
+
+        var einsatzEinstellen = Policies.Recht(Rechte.EinsatzEinstellen);
+        gruppe.MapGet("/direktanruf", async (IHandler<DirektanrufAbfrage, DirektanrufDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new DirektanrufAbfrage(), ct)).AlsAntwort())
+            .WithName("DirektanrufAbfragen")
+            .WithSummary("Einstellung Direktanruf: Nummern anzeigen, Anrufen, selbst pflegen, nur Einsatzleitung (EK-10).")
+            .Produces<DirektanrufDto>()
+            .RequireAuthorization(einsatzEinstellen);
+
+        gruppe.MapPut("/direktanruf", async (DirektanrufDto daten, IHandler<DirektanrufSpeichernBefehl, DirektanrufDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new DirektanrufSpeichernBefehl(daten), ct)).AlsAntwort())
+            .WithName("DirektanrufSpeichern")
+            .WithSummary("Einstellung Direktanruf speichern.")
+            .Produces<DirektanrufDto>()
+            .RequireAuthorization(einsatzEinstellen);
+
         return app;
     }
 }

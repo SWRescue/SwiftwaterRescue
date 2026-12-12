@@ -51,6 +51,7 @@ import { Meldung } from '../../shared/meldung/meldung';
 import { PartnerAufgebot, PartnerWahl, partnerAuswahl } from './partner-aufgebot';
 import { gemeinsamSchreiben } from '../../core/api/generiert/fn/einsatz/gemeinsam-schreiben';
 import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
+import { telLink } from './telefon';
 
 /** Teile der Einsatzansicht, die die Lagekarte als eigene Seitenfenster zeigt. */
 export type EinsatzTeil = 'alles' | 'kraefte' | 'rettlinge' | 'nachrichten';
@@ -292,6 +293,14 @@ export function logWerte(
                           <span translate="no">{{ k.name }}</span>
                           @if (k.leitung) {
                             <span class="chip">{{ t('einsatz.leitung') }}</span>
+                          }
+                          @if (k.telefon) {
+                            <br /><span class="hinweis" translate="no">{{ k.telefon }}</span>
+                            @if (l.anrufen && telLink(k.telefon); as href) {
+                              <a class="knopf" [href]="href" data-test="anrufen">{{
+                                t('direktanruf.knopf')
+                              }}</a>
+                            }
                           }
                         </td>
                         <td translate="no">{{ optionName(k.einrueckoptionId) }}</td>
@@ -884,6 +893,7 @@ export class Einsatz {
   protected readonly aktion = new Aktion();
   protected readonly farbe = farbe;
   protected readonly fehler = fehlerSchluessel;
+  protected readonly telLink = telLink;
 
   /** Kennung des Einsatzes aus der Adresse. */
   readonly id = input.required<string>();

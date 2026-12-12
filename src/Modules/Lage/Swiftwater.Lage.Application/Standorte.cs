@@ -293,7 +293,7 @@ public sealed class Standorte(ILageSpeicher speicher, IGeodaten geodaten, TimePr
     public async Task<Result<StandortkategorieDto>> Handle(KategorieAnlegenBefehl anfrage, CancellationToken ct)
     {
         var alle = await speicher.KategorienAsync(ct);
-        var r = Standortkategorie.Anlegen(anfrage.Daten.Name, anfrage.Daten.Eingeblendet, alle.Count == 0 ? 0 : alle.Max(k => k.Sortierung) + 1);
+        var r = Standortkategorie.Anlegen(anfrage.Daten.Name, anfrage.Daten.Eingeblendet, alle.Count == 0 ? 0 : alle.Max(k => k.Sortierung) + 1, anfrage.Daten.Priorisiert);
         if (!r.IstErfolg)
         {
             return r.Fehler!;
@@ -311,7 +311,7 @@ public sealed class Standorte(ILageSpeicher speicher, IGeodaten geodaten, TimePr
             return Abbildung.NichtGefunden;
         }
 
-        var r = k.Aendern(anfrage.Daten.Name, anfrage.Daten.Eingeblendet);
+        var r = k.Aendern(anfrage.Daten.Name, anfrage.Daten.Eingeblendet, anfrage.Daten.Priorisiert);
         if (!r.IstErfolg)
         {
             return r.Fehler!;

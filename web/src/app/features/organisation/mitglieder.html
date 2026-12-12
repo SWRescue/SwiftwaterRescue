@@ -167,6 +167,21 @@
                       {{ t('allgemein.speichern') }}
                     </button>
                   </fieldset>
+                  <form class="knoepfe" (ngSubmit)="telefonSetzen(mitglied.kontoId)">
+                    <label class="feld">
+                      {{ t('direktanruf.telefon') }}
+                      <input
+                        name="telefon"
+                        type="tel"
+                        maxlength="30"
+                        [(ngModel)]="telefon"
+                        data-test="mitglied-telefon"
+                      />
+                    </label>
+                    <button type="submit" [disabled]="laeuft()">
+                      {{ t('allgemein.speichern') }}
+                    </button>
+                  </form>
                   <form class="knoepfe" (ngSubmit)="passwortSetzen(mitglied.kontoId)">
                     <label class="feld">
                       {{ t('organisation.passwort_zuruecksetzen') }}

@@ -34,6 +34,8 @@ Menü → Fliessgeschwindigkeit: Den Wert eingeben oder mit zwei Punkten und der
 
 Markierungen sind Punkte, Linien oder Flächen mit Symbol, Farbe und Text: Posten, Sperren, Sichtungen, Gefahren. Lange auf die Karte tippen oder Menü → neue Markierung. Posten und Flusssperren begrenzen das Suchgebiet.
 
+Das Seitenfenster «Markierungen» (Menü) listet PLS, die Lage (Punkte, Bereiche, Linien) und die festen Standorte. Mit Suchgebiet stehen die festen Standorte getrennt nach «Im Suchgebiet» (nach Distanz) und «Ausserhalb»; Kategorien, die die Verwaltung als «priorisiert» markiert, stehen zuoberst. Blöcke und Gruppen klappst du auf und zu (das Gerät merkt es sich), mit den Kästchen blendest du einzelne Einträge, Gruppen oder ganze Blöcke auf der Karte aus, «Zeigen» führt die Karte hin.
+
 ## Flussdistanz {#distanz}
 
 Menü → Flussdistanz: Zwei Punkte antippen. Die App zeigt die Distanz entlang des Flusses und die Zeit, die das Wasser dafür braucht. Passiert der Weg feste Standorte mit der Wirkung «Warnung» oder «begrenzt Suchgebiet» (z. B. ein Wehr), nennt die App sie mit ⚠️.
