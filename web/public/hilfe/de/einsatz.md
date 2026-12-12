@@ -54,6 +54,10 @@ Auf der Lagekarte öffnen drei Knöpfe rechts unten eigene Seitenfenster:
 
 Mit dem kleinen Knopf darunter klappst du die Knöpfe ein; eingeklappt zeigt er die Summe der roten Zahlen. Das Gerät merkt sich die Wahl.
 
+## Karte ohne Einsatz {#karte}
+
+Unter «Einsätze» öffnet «🗺 Karte» die Übersichtskarte. Sie zeigt deinen Standort und alle aktiven festen Standorte; trifft dein Standort erst später ein, folgt die Ansicht in den ersten 20 Sekunden, solange du die Karte nicht selbst bewegst. Der Knopf 📍 öffnet die Liste der festen Standorte nach Kategorie: Häkchen blenden einzelne Standorte oder ganze Kategorien aus (das Gerät merkt sich die Wahl), «Zeigen» springt hin, 🧭 navigiert. Hat ein Standort Navigationspunkte (Zufahrt, Parkplatz), wählst du einen davon; der nächste steht zuoberst.
+
 ## Notruf (SOS) {#sos}
 
 Den roten Knopf SOS einige Sekunden gedrückt halten. Danach läuft ein kurzer Countdown; «Sofort senden» überspringt ihn, «Beenden» bricht ab. Der Notruf geht mit deinem Standort an alle Teilnehmenden. Wer hilft, meldet «Ich komme».

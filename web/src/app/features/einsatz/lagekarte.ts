@@ -92,6 +92,7 @@ import {
 } from '../lage/geo';
 import { Gewaessernetze, schluessel } from '../lage/gewaessernetze';
 import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
+import { naviZiele } from '../lage/uebersichtskarte';
 import { posten, quellen, rettlingName, sperren } from '../lage/quellen';
 import { Funk } from '../funk/funk';
 import { ExterneDokumente } from '../dokumente/externe-dokumente';
@@ -1083,13 +1084,20 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                     @if (eta(a.f.punkte.length ? a.f.punkte : [[a.f.breite, a.f.laenge]]); as e) {
                       <p class="eta">⏱ {{ e }}</p>
                     }
-                    @for (n of a.f.navigation; track $index) {
+                    @for (n of naviPunkte(a.f); track $index) {
                       <p class="zeile" data-test="navigationspunkt">
                         <span translate="no">{{ n.notiz || t('lage.navigationspunkt') }}</span>
+                        @if (n.meter !== null) {
+                          <small
+                            >({{
+                              n.meter < 1000 ? n.meter + ' m' : (n.meter / 1000).toFixed(1) + ' km'
+                            }})</small
+                          >
+                        }
                         @for (app of navApps(); track app) {
                           <a
                             class="navi"
-                            [href]="navLink(app, { lat: +n.breite, lon: +n.laenge })"
+                            [href]="navLink(app, n.ziel)"
                             target="_blank"
                             rel="noopener"
                             >🧭 {{ t('lage.navi.' + app) }}</a
@@ -1807,6 +1815,10 @@ export class Lagekarte {
     const w = erlaubt.includes(this.naviWahl()) ? this.naviWahl() : std;
     return erlaubt.includes(w) ? [w] : erlaubt.slice(0, 1);
   });
+  /** MB-15: Navigationspunkte nach Luftlinie vom eigenen Standort. */
+  protected naviPunkte(f: FesterStandortDto) {
+    return f.navigation.length ? naviZiele(f, this.eigenePos()) : [];
+  }
   protected navLink(app: string, p: LL): string {
     return navigationsLink(app, p);
   }

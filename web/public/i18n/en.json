@@ -3519,5 +3519,14 @@
     "keine": "No open defects.",
     "behoben": "Defect resolved.",
     "geloescht": "Defect deleted."
+  },
+  "karte": {
+    "oeffnen": "Map",
+    "zurueck": "Back",
+    "feste_standorte": "Fixed locations",
+    "mein_standort": "My location",
+    "navigation": "Navigation",
+    "laden_fehler": "The fixed locations could not be loaded.",
+    "keine_standorte": "No active fixed locations."
   }
 }

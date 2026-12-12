@@ -112,7 +112,7 @@ Regeln:
 | KA-07 | Lage | 5 | umgesetzt | Kartenknöpfe rechts unten einklappbar; eingeklappt zeigen sie die Summe der roten Zähler | Kartenknöpfe rechts unten mit roten Zählern, einklappbar (pro Gerät gemerkt), eingeklappt mit Summe |
 | KA-08 | Lage | 5 | umgesetzt | Die Seite selbst scrollt und zoomt nie, nur die Karte | Web: Lagekarte fest positioniert, `overflow: hidden`, `touch-action: none`; nur die Karte zoomt |
 | KA-09 | Lage | 5 | umgesetzt | Am Handy decken Seitenfenster die Kartenknöpfe ab (AG). | Web: Seitenfenster liegen über den Kartenknöpfen (z-index), am Handy in voller Breite |
-| KA-10 | Lage | 5 | offen | Startansicht beim Öffnen der App ohne laufenden Einsatz: eigener Standort und alle eingeblendeten festen … |  |
+| KA-10 | Lage | 5 | umgesetzt | Startansicht beim Öffnen der App ohne laufenden Einsatz: eigener Standort und alle eingeblendeten festen … | Übersichtskarte `/o/:mandant/karte`: eigener Standort und eingeblendete feste Standorte im Bild, 20 s nachgeführt bis zur ersten eigenen Bewegung |
 | KA-11 | Lage | 5 | offen | Das Menü (☰) zeigt im Einsatz oben den Einsatz mit Alarmzeit, Alarmstufe, PLS, Fliessgeschwindigkeit, … |  |
 | KA-12 | Lage | 5 | offen | Wird eine Benachrichtigung zum laufenden Einsatz geöffnet (Alarm, Nachricht, Entfernen; als … |  |
 | KA-13 | Lage | 5 | umgesetzt | Kartenanbieter (#106): Katalog freier Anbieter ohne Schlüssel mit Angabe von Abdeckung, Lizenz, … | Katalog im Modul Lage |
@@ -174,7 +174,7 @@ Regeln:
 | MB-18 | Lage | 5 | offen | Im Fenster «Markierungen» stehen die festen Standorte während eines Einsatzes mit Suchgebiet getrennt «Im … | Distanz einstellbar; Aufteilung im Fenster «Markierungen» fehlt |
 | MB-03 | Lage | 5 | umgesetzt | Feste Standorte: in der Verwaltung gepflegte Orte (Name, Beschreibung, Kürzel, Farbe, Standort, … | Verwaltung → Feste Standorte |
 | MB-04 | Lage | 5 | offen | Vorbereitete Übungen wählen, welche festen Standorte gelten (alle aktiven oder eine Auswahl), und können … | mit den vorbereiteten Übungen (Etappe 8) |
-| MB-05 | Lage | 5 | offen | Feste Standorte stehen auch ohne laufenden Einsatz auf der Karte der Einsatz-App (alle aktiven … | Karte ohne Einsatz fehlt noch |
+| MB-05 | Lage | 5 | umgesetzt | Feste Standorte stehen auch ohne laufenden Einsatz auf der Karte der Einsatz-App (alle aktiven … | Übersichtskarte ohne Einsatz mit allen aktiven festen Standorten; Knopf 📍 öffnet die Liste nach Kategorie, je Standort und Kategorie ein-/ausblendbar (pro Gerät), Zeigen, Navigation |
 | MB-06 | Lage | 5 | offen | Auswahl- und Vorschaukarten der Verwaltung sind gross genug zum Wählen und bieten alle Kartenanbieter zur … | Auswahlkarte in der Verwaltung fehlt; Koordinaten als Text |
 | MB-07 | Lage | 5 | offen | Kategorien fester Standorte (z. B. Bootseinwasserungen, Magazine): in der Verwaltung angelegt, je Standort … | Kategorien mit Standard umgesetzt; Wahl wird pro Gerät statt pro Person gespeichert |
 | MB-10 | Lage | 5 | umgesetzt | Namen fester Standorte: Im Fenster «Ansicht» lässt sich unter «Feste Standorte» einstellen, ob die Namen … | Web: «Namen fester Standorte auf der Karte» im Fenster «Ansicht» (pro Gerät, Standard an); sonst Name beim Darüberfahren (11f) |
@@ -184,7 +184,7 @@ Regeln:
 | MB-12 | Lage | 5 | umgesetzt | Linien im Einsatz: Die Einsatzleitung zeichnet neben Markierungen und Bereichen auch Linien (2–200 Punkte … | |
 | MB-13 | Lage | 5 | umgesetzt | Einsatzsymbole: Beim Setzen einer Markierung wählt die Einsatzleitung ein Symbol (Suche, «Zuletzt … | Symbole in `web/public/sym`; Ein- und Ausschalten in Verwaltung → Lage |
 | MB-14 | Lage | 5 | umgesetzt | Eigenschaften fester Standorte: in der Verwaltung gepflegt (Name, Symbol, Farbe, Wirkung «nur Anzeige», … | |
-| MB-15 | Lage | 5 | offen | Navigationspunkte: Ein fester Standort kann bis zu 10 Navigationspunkte mit Kommentar haben (z. B. … | Navigationspunkte gepflegt; Auswahl mit 🧭 fehlt (WZ-02) |
+| MB-15 | Lage | 5 | umgesetzt | Navigationspunkte: Ein fester Standort kann bis zu 10 Navigationspunkte mit Kommentar haben (z. B. … | 🧭 mit Auswahl der Navigationspunkte nach Luftlinie vom eigenen Standort, ohne Punkt zum Standort selbst (Übersichtskarte und Lagekarte) |
 | MB-16 | Lage | 5 | offen | Vorbereitungsansicht «Geodaten übernehmen» (Verwaltung → Karte & Daten): Objekte am Gewässer aus … | Übernahme aus der Lagekarte; eigene Vorbereitungsansicht in der Verwaltung fehlt |
 | MB-17 | Lage | 5 | offen | Abgleich mit der Quelle: Übernommene Standorte bleiben mit dem OSM-Objekt verknüpft und werden täglich … | Abgleich auf Knopfdruck umgesetzt; täglicher Lauf im Hintergrund fehlt |
 | WZ-01 | Lage | 5 | umgesetzt | Flussdistanz: zwei Punkte antippen, Distanz entlang Gewässer und Luftlinie, Richtung, Koordinaten, … | Vergleichsgeschwindigkeiten in Verwaltung → Lage |

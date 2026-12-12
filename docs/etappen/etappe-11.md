@@ -20,6 +20,7 @@ Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organi
 | 12 | Fahrzeuge | Fahrzeugarten mit Aufnahmen, Fahrzeuge mit iBeacon, Sichtungen mit Verbund (verladen, angehängt) automatisch und von Hand, Personen an Bord, Sichtbarkeit, Mängelliste und «nicht einsatzbereit», Ebene auf der Lagekarte, Log, Replay und Demo; BLE-Scan in der nativen App folgt | FZ-01 bis FZ-05, FZ-07 bis FZ-11, FZ-13, FZ-15, CL-08, CL-09, BE-12 | 11k umgesetzt (Server und Web) |
 | 13 | Fahrzeuglisten und Kalender | Checklisten für Fahrzeugarten, eigene und weitere Fahrzeuge im Seitenfenster, Mängel in die Mängelliste, regelmässige Fahrzeugkontrollen mit Gruppen, «Meine Checklisten», Kalender mit Einsätzen, Übungen und Kontrollen | CL-02 bis CL-04, CL-07, EI-40 | 11l umgesetzt (Server und Web) |
 | 14 | Seitenfenster der Lagekarte | Kartenknöpfe rechts unten für Einsatzkräfte, Rettlinge und Nachrichten mit roten Zählern, einklappbar mit Summe; Rettlinge nach Stand gruppiert mit Knopfzeile (Fundort, zurücksetzen, Gerettet, Suchgebiet, Zeigen, Navigation); Einsatzkräfte nach Spezialrolle mit Externen | KA-07, EK-02, RE-03, RE-04, NA-04 | 11m umgesetzt (Web) |
+| 15 | Karte ohne Einsatz | Übersichtskarte mit eigenem Standort und festen Standorten, Liste nach Kategorie mit Ein-/Ausblenden, Zeigen und Navigation, Navigationspunkte nach Luftlinie | KA-10, MB-05, MB-15 | 11n umgesetzt (Web) |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Anzeigemodi je Gerät**: Nacht, Handschuh und Wachhalten gelten für das Gerät, nicht für das Konto.
