@@ -2657,7 +2657,10 @@
     "einsatzzeit": "Tempo di intervento (h:min)",
     "weg": "Percorso (km)",
     "einrueckoptionen": "Opzioni di ingaggio",
-    "hinweis_personen": "Tempo di intervento dall'accettazione all'uscita o alla fine dell'intervento; tempo di reazione dall'allarme alla prima accettazione (senza esercitazioni); percorso secondo la registrazione."
+    "hinweis_personen": "Tempo di intervento dall'accettazione all'uscita o alla fine dell'intervento; tempo di reazione dall'allarme alla prima accettazione (senza esercitazioni); percorso secondo la registrazione.",
+    "suchgebiet": "Area di ricerca raggiunta",
+    "fahrten": "Viaggi",
+    "fahrt_km": "Distanza percorsa"
   },
   "meine_einsaetze": {
     "titel": "I miei interventi",
@@ -3204,5 +3207,19 @@
     "gruppe_rolle": "Per ruolo",
     "gruppe_status": "Per stato",
     "verfuegbar": "{{ n }} di {{ von }} disponibili"
+  },
+  "verwaltung_nav": {
+    "personen": "Persone",
+    "einsatz": "Intervento",
+    "funktionen": "Funzioni",
+    "karte": "Mappa e dati",
+    "auswertung": "Valutazione",
+    "uebungen": "Esercitazioni",
+    "rechtliches": "Aspetti legali",
+    "dokumente": "Documenti",
+    "konnektivitaet": "Connettività",
+    "system": "Sistema",
+    "suchen": "Cerca sezione …",
+    "keine_treffer": "Nessuna sezione trovata"
   }
 }

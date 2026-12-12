@@ -118,7 +118,14 @@ app.UseStatusCodePages();
 app.UseDefaultFiles();
 var dateitypen = new Microsoft.AspNetCore.StaticFiles.FileExtensionContentTypeProvider();
 dateitypen.Mappings[".md"] = "text/markdown; charset=utf-8"; // Kapitel der Bedienungsanleitung (BA-02)
-app.UseStaticFiles(new StaticFileOptions { ContentTypeProvider = dateitypen });
+// RB-08: Dateien mit Hash im Namen bleiben lange im Zwischenspeicher, alle übrigen (index.html,
+// config.json, Wörterbücher, Hilfe) fragt der Browser jedes Mal nach, damit kein Mischstand entsteht.
+var statischeDateien = new StaticFileOptions
+{
+    ContentTypeProvider = dateitypen,
+    OnPrepareResponse = d => d.Context.Response.Headers.CacheControl = Swiftwater.Api.Zwischenspeicher.Fuer(d.File.Name),
+};
+app.UseStaticFiles(statischeDateien);
 
 app.UseRouting();
 app.UseCors();
@@ -156,6 +163,6 @@ app.Map("/api/{**rest}", () => Results.Problem(statusCode: StatusCodes.Status404
     .ExcludeFromDescription();
 
 // Routen der Angular-Oberfläche (z. B. /anmelden) liefern index.html.
-app.MapFallbackToFile("index.html").AllowAnonymous();
+app.MapFallbackToFile("index.html", statischeDateien).AllowAnonymous();
 
 await app.RunAsync();

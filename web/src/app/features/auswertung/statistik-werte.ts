@@ -75,6 +75,9 @@ export function personenCsv(
       Number(p.uebungen),
       dauer(p.sekunden),
       minuten(p.reaktionMittel),
+      Number(p.suchgebiet ?? 0),
+      Number(p.fahrten ?? 0),
+      km(Number(p.fahrtMeter ?? 0)),
       km(p.meter),
       p.einrueckoptionen.map((o) => `${o.name} (${Number(o.anzahl)})`).join(', '),
     ]

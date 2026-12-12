@@ -159,7 +159,10 @@ public static class Statistik
                 reaktionen.Count > 0 ? Math.Round(reaktionen.Average()) : null,
                 g.Sum(t => wege.GetValueOrDefault((t.EinsatzId, t.KontoId))),
                 [.. g.GroupBy(t => option(t.EinrueckoptionId)).Select(o => new AnzahlDto(o.Key, o.Count()))
-                    .OrderByDescending(o => o.Anzahl).ThenBy(o => o.Name, StringComparer.CurrentCultureIgnoreCase)]);
+                    .OrderByDescending(o => o.Anzahl).ThenBy(o => o.Name, StringComparer.CurrentCultureIgnoreCase)],
+                g.Count(t => t.SuchgebietErreicht is not null),
+                g.Sum(t => t.Fahrten),
+                Math.Round(g.Sum(t => t.FahrtMeter)));
         }).OrderBy(p => p.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
 
         return new PersonenstatistikDto(personen, Monate(gueltig.Select(t => nachId[t.EinsatzId])));

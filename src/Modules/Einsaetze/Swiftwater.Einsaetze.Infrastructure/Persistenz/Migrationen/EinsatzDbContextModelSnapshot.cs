@@ -820,11 +820,17 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.Property<double?>("FahrtLaenge")
                         .HasColumnType("float");
 
+                    b.Property<double>("FahrtMeter")
+                        .HasColumnType("float");
+
                     b.Property<DateTimeOffset?>("FahrtSeit")
                         .HasColumnType("datetimeoffset");
 
                     b.Property<DateTimeOffset?>("FahrtZuletzt")
                         .HasColumnType("datetimeoffset");
+
+                    b.Property<int>("Fahrten")
+                        .HasColumnType("int");
 
                     b.Property<Guid?>("FolgezielId")
                         .HasColumnType("uniqueidentifier");

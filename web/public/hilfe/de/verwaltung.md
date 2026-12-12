@@ -1,6 +1,8 @@
 # Verwaltung
 
-Die Bereiche der Verwaltung stehen links in der Organisation. Jeder Bereich braucht ein eigenes Recht; wer es nicht hat, sieht den Bereich nicht. Geprüft wird immer im Server.
+Die Bereiche der Verwaltung stehen links in der Organisation, gegliedert nach Kategorien (Personen, Einsatz, Funktionen, Karte & Daten, Auswertung, Übungen, Rechtliches, Dokumente, Konnektivität, System). Ein Klick auf eine Kategorie klappt sie auf oder zu; das Gerät merkt sich, welche offen sind. Das Suchfeld darüber findet einen Bereich nach Namen, Enter öffnet den ersten Treffer. Am Handy steht statt der Navigation eine Auswahlliste. Jeder Bereich braucht ein eigenes Recht; wer es nicht hat, sieht den Bereich nicht. Geprüft wird immer im Server.
+
+Hinweise wie «Gespeichert.» verschwinden nach wenigen Sekunden von selbst; Fehler bleiben stehen. Vor dem Entfernen fragt der Knopf nach («Wirklich entfernen?»).
 
 ## Personen {#mitglieder}
 
