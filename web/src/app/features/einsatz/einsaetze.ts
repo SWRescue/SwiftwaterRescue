@@ -52,6 +52,7 @@ export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
 
 /** Einsätze der Organisation (EI-01, EI-11), Einsatz starten mit Aufgebot (EI-02, EI-04) und Testalarm (EI-42). */
 import { Uebungsplan } from '../planungen/uebungsplan';
+import { Hinweise } from './hinweise';
 import { angezeigterEinsatz, gemerkterEinsatz } from './einsatzwahl';
 @Component({
   selector: 'sw-einsaetze',
@@ -63,6 +64,7 @@ import { angezeigterEinsatz, gemerkterEinsatz } from './einsatzwahl';
     Karte,
     Meldung,
     Uebungsplan,
+    Hinweise,
     PartnerAufgebot,
     Unwetterwarnung,
   ],
@@ -88,6 +90,9 @@ import { angezeigterEinsatz, gemerkterEinsatz } from './einsatzwahl';
         }}</sw-meldung>
       }
       @if (!demo.aktiv()) {
+        @if (!angezeigt()) {
+          <sw-hinweise />
+        }
         <sw-uebungsplan />
       }
       @if (unwetter.value(); as u) {

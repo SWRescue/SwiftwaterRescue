@@ -1725,7 +1725,13 @@
     "nachrichten": "Messages",
     "knoepfe_auf": "Afficher les boutons de la carte",
     "knoepfe_zu": "Masquer les boutons de la carte",
-    "fliess_ms": "Vitesse d’écoulement en m/s"
+    "fliess_ms": "Vitesse d’écoulement en m/s",
+    "kopf": {
+      "alarm": "Alarme",
+      "fliess": "Vitesse d'écoulement",
+      "fehlt": "non définie",
+      "aufzeichnung": "Enregistrement"
+    }
   },
   "standorte": {
     "titel": "Emplacements fixes",
@@ -3585,5 +3591,11 @@
     "telefon": "Numéro de téléphone",
     "telefon_hinweis": "Pour l’appel direct pendant l’intervention, si l’organisation l’a activé.",
     "nur_verwaltung": "Le numéro de téléphone est géré par l’administration."
+  },
+  "hinweise": {
+    "ausbildung_abgelaufen": "Formation expirée",
+    "ausbildung_laeuft_bald_ab": "Formation bientôt expirée",
+    "ausbildung_fehlt": "Formation obligatoire manquante",
+    "checklisten": "{{anzahl}} listes de contrôle ouvertes après des interventions"
   }
 }

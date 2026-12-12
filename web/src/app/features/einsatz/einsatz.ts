@@ -52,6 +52,7 @@ import { PartnerAufgebot, PartnerWahl, partnerAuswahl } from './partner-aufgebot
 import { gemeinsamSchreiben } from '../../core/api/generiert/fn/einsatz/gemeinsam-schreiben';
 import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
 import { telLink } from './telefon';
+import { WasserzeitChip } from '../sicherheit/sicherheitsstand';
 
 /** Teile der Einsatzansicht, die die Lagekarte als eigene Seitenfenster zeigt. */
 export type EinsatzTeil = 'alles' | 'kraefte' | 'rettlinge' | 'nachrichten';
@@ -293,6 +294,16 @@ export function logWerte(
                           <span translate="no">{{ k.name }}</span>
                           @if (k.leitung) {
                             <span class="chip">{{ t('einsatz.leitung') }}</span>
+                          }
+                          @if (wasserzeiten()?.get(k.kontoId); as wz) {
+                            <span
+                              class="chip"
+                              [class.warnung]="wz.stufe === 1"
+                              [class.schlecht]="wz.stufe === 2"
+                              data-test="wasserzeit-chip"
+                              [title]="t('sicherheit.wasserzeit')"
+                              >💧 {{ wz.text }}</span
+                            >
                           }
                           @if (k.telefon) {
                             <br /><span class="hinweis" translate="no">{{ k.telefon }}</span>
@@ -903,6 +914,8 @@ export class Einsatz {
   readonly teil = input<EinsatzTeil>('alles');
   /** In der Lagekarte: Knöpfe mit Bezug zur Karte (RE-04). */
   readonly aufKarte = input(false);
+  /** WZT-05: laufende Wasserzeiten je Konto (nur auf der Lagekarte). */
+  readonly wasserzeiten = input<Map<string, WasserzeitChip> | null>(null);
   /** Link zur Navigations-App für einen Rettling mit Standort; leer = keiner. */
   readonly navigation = input<((r: RettlingDto) => string) | null>(null);
   /** Fundort eines Rettlings auf der Karte setzen. */

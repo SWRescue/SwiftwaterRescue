@@ -1725,7 +1725,13 @@
     "nachrichten": "Messaggi",
     "knoepfe_auf": "Mostra i pulsanti della mappa",
     "knoepfe_zu": "Nascondi i pulsanti della mappa",
-    "fliess_ms": "Velocità della corrente in m/s"
+    "fliess_ms": "Velocità della corrente in m/s",
+    "kopf": {
+      "alarm": "Allarme",
+      "fliess": "Velocità della corrente",
+      "fehlt": "non impostata",
+      "aufzeichnung": "Registrazione"
+    }
   },
   "standorte": {
     "titel": "Luoghi fissi",
@@ -3585,5 +3591,11 @@
     "telefon": "Numero di telefono",
     "telefon_hinweis": "Per la chiamata diretta durante l’intervento, se l’organizzazione l’ha attivata.",
     "nur_verwaltung": "Il numero di telefono è gestito dall’amministrazione."
+  },
+  "hinweise": {
+    "ausbildung_abgelaufen": "Formazione scaduta",
+    "ausbildung_laeuft_bald_ab": "Formazione in scadenza",
+    "ausbildung_fehlt": "Formazione obbligatoria mancante",
+    "checklisten": "{{anzahl}} checklist aperte dopo interventi"
   }
 }

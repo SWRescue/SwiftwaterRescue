@@ -113,7 +113,7 @@ Regeln:
 | KA-08 | Lage | 5 | umgesetzt | Die Seite selbst scrollt und zoomt nie, nur die Karte | Web: Lagekarte fest positioniert, `overflow: hidden`, `touch-action: none`; nur die Karte zoomt |
 | KA-09 | Lage | 5 | umgesetzt | Am Handy decken Seitenfenster die Kartenknöpfe ab (AG). | Web: Seitenfenster liegen über den Kartenknöpfen (z-index), am Handy in voller Breite |
 | KA-10 | Lage | 5 | umgesetzt | Startansicht beim Öffnen der App ohne laufenden Einsatz: eigener Standort und alle eingeblendeten festen … | Übersichtskarte `/o/:mandant/karte`: eigener Standort und eingeblendete feste Standorte im Bild, 20 s nachgeführt bis zur ersten eigenen Bewegung |
-| KA-11 | Lage | 5 | offen | Das Menü (☰) zeigt im Einsatz oben den Einsatz mit Alarmzeit, Alarmstufe, PLS, Fliessgeschwindigkeit, … |  |
+| KA-11 | Lage | 5 | umgesetzt | Das Menü (☰) zeigt im Einsatz oben den Einsatz mit Alarmzeit, Alarmstufe, PLS, Fliessgeschwindigkeit, … | 11s: Menükopf mit Alarmzeit, PLS, Fliessgeschwindigkeit und Aufzeichnung; Alarmstufe und öffentliche Ansicht stehen in ihren Fenstern, das Menü bleibt eine Liste statt Register |
 | KA-12 | Lage | 5 | offen | Wird eine Benachrichtigung zum laufenden Einsatz geöffnet (Alarm, Nachricht, Entfernen; als … |  |
 | KA-13 | Lage | 5 | umgesetzt | Kartenanbieter (#106): Katalog freier Anbieter ohne Schlüssel mit Angabe von Abdeckung, Lizenz, … | Katalog im Modul Lage |
 | KA-14 | Lage | 5 | offen | Eigene OSM-Karte (#106): Vektorkarte aus OpenStreetMap als PMTiles-Datei auf dem eigenen Webserver, ohne … | eigene PMTiles-Karte noch nicht |
@@ -381,7 +381,7 @@ Regeln:
 | AU-01 | Organisation | 2 | umgesetzt | Die Verwaltung richtet Fähigkeiten ein (Name, Kategorie, Beschreibung, Reihenfolge): Gültigkeit … | |
 | AU-02 | Organisation | 2 | umgesetzt | Je Person wird die Ausbildung bzw. Auffrischung mit Datum und optionaler Bemerkung erfasst; es gilt der … | |
 | AU-03 | Organisation | 2 | umgesetzt | Stand je Fähigkeit: gültig (mit Ablaufdatum), läuft bald ab (innerhalb der Vorwarnung), abgelaufen, fehlt … | |
-| AU-04 | Organisation | 5 | offen | Jede Person sieht ihre Ausbildungen im Profil der Einsatz-App (Web und nativ) und erhält im Menü ohne … | Etappe 2: Ausbildungen in der Übersicht der Organisation (Web); Hinweis im Menü der Einsatz-App und nativ mit Etappe 5 |
+| AU-04 | Organisation | 5 | umgesetzt | Jede Person sieht ihre Ausbildungen im Profil der Einsatz-App (Web und nativ) und erhält im Menü ohne … | 11s: Hinweis auf der Einsatzseite ohne laufenden Einsatz (abgelaufen, läuft bald ab, fehlende Pflicht), Ausbildungen in der Übersicht; nativ folgt mit der App |
 | AU-05 | Organisation | 2 | umgesetzt | Verwaltung → Personen → «Ausbildung» (Recht «Ausbildung verwalten»): Übersicht Personen × Fähigkeiten mit … | |
 | BA-01 | Plattform | 1 | umgesetzt | Eine Bedienungsanleitung für Einsatzkräfte, Einsatzleitung, Übungsleitung und Verwaltung steht ohne … | Bereich «Hilfe» (`/hilfe/:kapitel`) mit zehn Kapiteln, ohne Anmeldung erreichbar |
 | BA-02 | Plattform | 1 | umgesetzt | Die Kapitel sind Markdown-Dateien (hilfe/*.md) mit Bildschirmfotos aus dem Demo-Modus; die Fotos entstehen … | Kapitel in `web/public/hilfe/de/*.md`, Bildschirmfotos aus dem Demo-Modus mit `tools/hilfe/aufnahmen.mjs` |
@@ -418,7 +418,7 @@ Regeln:
 | ML-02 | Plattform | 2 | umgesetzt | Jede Person wählt ihre Sprache (bei der Anmeldung, im Profil, im Konto-Menü der Verwaltung, in den … | Wahl im Profil, gilt für das Konto; in der nativen App mit Etappe 5 |
 | ML-03 | Plattform | 2 | umgesetzt | Die Organisation legt eine Vorgabesprache fest (Verwaltung → Funktionen → «Sprache») | Verwaltung → Einstellungen |
 | ML-04 | Plattform | 1 | offen | Push-Meldungen (Alarm, Nachrichten, Einsatzende, Durchsagen, Dokumente, Feedback, Testalarm) kommen in der … |  |
-| ML-05 | Plattform | 1 | offen | Datum und Zahlen erscheinen im Format der gewählten Sprache; der AI-Assistent antwortet in der Sprache der … |  |
+| ML-05 | Plattform | 1 | umgesetzt | Datum und Zahlen erscheinen im Format der gewählten Sprache; der AI-Assistent antwortet in der Sprache der … | 11s: Datum und Zahlen über LOCALE_ID je Sprache (de-CH, fr-CH, it-CH, en-CH); AI-Assistent antwortet in der Sprache der Person (Etappe 10c) |
 | ML-06 | Plattform | 1 | umgesetzt | Übersetzt werden die Texte der App; Eingaben der Organisation (Einsatztypen, Rollen, Meldungen, Dokumente … | Rückfall auf Deutsch (Transloco `fallbackLang`); Eingaben der Organisation werden nicht übersetzt |
 | ML-07 | Plattform | 1 | umgesetzt | Kapitel der Bedienungsanleitung können je Sprache übersetzt vorliegen; fehlt ein Kapitel, erscheint das … | Kapitel je Sprache unter `hilfe/<sprache>/`, sonst das deutsche mit Hinweis |
 | SO-01 | Sicherheit | 6 | umgesetzt | Wer an einem Einsatz teilnimmt, kann über den Kartenknopf «SOS» einen Notruf auslösen: langes Drücken … | Web; native App offen |
@@ -443,7 +443,7 @@ Regeln:
 | WZT-02 | Sicherheit | 6 | umgesetzt | Beim Start wählt die Person ihren Kälteschutz (ohne, Neoprenanzug, Trockenanzug); vorgewählt ist die … |  |
 | WZT-03 | Sicherheit | 6 | umgesetzt | Der Richtwert in Minuten hängt vom Kälteschutz und von der Wassertemperatur ab; die Tabelle … |  |
 | WZT-04 | Sicherheit | 6 | umgesetzt | Die Wassertemperatur kommt von der nächsten BAFU-Station mit Wassertemperatur; die Einsatzleitung kann sie … |  |
-| WZT-05 | Sicherheit | 6 | offen | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … | teilweise: Fenster «Wasserzeit und Totmann»; Chip an der Person mit der Personeninfo |
+| WZT-05 | Sicherheit | 6 | umgesetzt | Die laufende Zeit steht bei der Person im Fenster «Einsatzkräfte», in der Personeninfo, als Chip unter dem … | 11s: Chip unter dem Marker, Zeile in der Personeninfo, Chip im Fenster «Einsatzkräfte», eigene Zeit oben auf der Karte; gelb ab Vorwarnung, rot ab 100 % |
 | WZT-06 | Sicherheit | 6 | umgesetzt | Bei der Vorwarnung und beim Erreichen des Richtwerts erhalten die Person und die Einsatzleitung eine … |  |
 | WZT-07 | Sicherheit | 6 | umgesetzt | Optional erkennt die App den Aufenthalt im Wasser selbst über den Standort nahe der Gewässerachse (ohne … |  |
 | WZT-08 | Sicherheit | 6 | umgesetzt | Die Wasserzeit je Person erscheint in der Statistik pro Person (auch «Meine Statistik») und im After … | 11i: Wasserzeit je Person in Statistik, CSV und «Meine Einsätze» |
@@ -455,7 +455,7 @@ Regeln:
 | CL-03 | Vorbereitung | 8 | umgesetzt | Zeitpunkte: beim Annehmen, vor der Abfahrt, nach Einsatzende oder periodisch alle n Tage je Fahrzeug ohne … | beim Annehmen, vor der Abfahrt, nach Einsatzende; «regelmässig» alle n Tage je Fahrzeug ohne Einsatz (11l) |
 | CL-04 | Vorbereitung | 8 | umgesetzt | Im Einsatz zeigt das Register «Einsatz» eine Karte mit den Listen der eigenen Person und des eigenen … | Seitenfenster «Checklisten» mit eigenen Listen und denen des eigenen Fahrzeugs (Sichtung im laufenden Einsatz); Listen weiterer Fahrzeuge zuschaltbar; Mängel gehen in die Mängelliste des Fahrzeugs (11l) |
 | CL-05 | Vorbereitung | 8 | umgesetzt | Zu jedem Punkt lässt sich ein Mangel mit Bemerkung melden und, solange die Liste offen ist, von der … | Mangel mit Bemerkung und «einsatzrelevant», Zurückziehen nur eigene und solange offen, Einsatzlog |
-| CL-06 | Vorbereitung | 8 | offen | Listen «nach Einsatzende» erscheinen nach dem Einsatz als Hinweis im Menü und unter «Meine Einsätze», bis … | teilweise: «Meine Checklisten» in der Übersicht bis erledigt, höchstens 30 Tage; Hinweis im Menü folgt mit «Meine Einsätze» |
+| CL-06 | Vorbereitung | 8 | umgesetzt | Listen «nach Einsatzende» erscheinen nach dem Einsatz als Hinweis im Menü und unter «Meine Einsätze», bis … | 11s: Hinweis auf der Einsatzseite ohne laufenden Einsatz mit der Zahl offener Listen, Listen in der Übersicht bis erledigt, höchstens 30 Tage |
 | CL-07 | Vorbereitung | 8 | umgesetzt | Periodische Kontrollen sind ab dem letzten Erledigen alle n Tage fällig, erscheinen den zuständigen … | fällig ab dem letzten Erledigen; zuständige Einsatzgruppen (keine = Recht «Checklisten verwalten»), unter «Meine Checklisten» und im Kalender (Kategorie «Fahrzeugkontrolle», überfällige am heutigen Tag) (11l) |
 | CL-08 | Vorbereitung | 8 | umgesetzt | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … | 11k: Verwaltung «Mängel» |
 | CL-09 | Vorbereitung | 8 | umgesetzt | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … | 11k: nicht einsatzbereit mit Grund, Anzeige auf der Lagekarte |

@@ -12,6 +12,7 @@ import { SitzungService } from './core/anmeldung/sitzung.service';
 import { demoInterceptor } from './core/demo/demo-modus';
 import { tokenInterceptor } from './core/anmeldung/token.interceptor';
 import { provideApiConfiguration } from './core/api/generiert/api-configuration';
+import { provideGebietsschema } from './core/i18n/gebietsschema';
 import { provideI18n } from './core/i18n/i18n.providers';
 import { LaufzeitKonfiguration } from './core/konfiguration/laufzeit-konfiguration';
 import { Pwa, offlineInterceptor } from './core/pwa/pwa';
@@ -27,6 +28,7 @@ export function createAppConfig(konfiguration: LaufzeitKonfiguration): Applicati
       ),
       provideApiConfiguration(konfiguration.apiBasis),
       provideI18n(),
+      provideGebietsschema(),
       // Gespeicherte Sitzung im Hintergrund aufnehmen; die Wächter warten darauf.
       provideAppInitializer(() => {
         void inject(SitzungService).starten();

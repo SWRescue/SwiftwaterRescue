@@ -576,3 +576,23 @@ small.zahlbereich {
   color: var(--muted);
   font-size: 0.8em;
 }
+
+/* WZT-05: laufende Wasserzeit unter dem Marker einer Person. */
+.sw-wz-chip {
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #1f6fd1;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 3px #000a;
+}
+.sw-wz-chip.stufe1 {
+  background: #e0a800;
+  color: #000;
+}
+.sw-wz-chip.stufe2 {
+  background: #c0392b;
+}

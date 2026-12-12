@@ -1725,7 +1725,13 @@
     "nachrichten": "Nachrichten",
     "knoepfe_auf": "Kartenknöpfe einblenden",
     "knoepfe_zu": "Kartenknöpfe ausblenden",
-    "fliess_ms": "Fliessgeschwindigkeit in m/s"
+    "fliess_ms": "Fliessgeschwindigkeit in m/s",
+    "kopf": {
+      "alarm": "Alarm",
+      "fliess": "Fliessgeschwindigkeit",
+      "fehlt": "nicht gesetzt",
+      "aufzeichnung": "Aufzeichnung"
+    }
   },
   "standorte": {
     "titel": "Feste Standorte",
@@ -3585,5 +3591,11 @@
     "telefon": "Telefonnummer",
     "telefon_hinweis": "Für den Direktanruf im Einsatz, wenn die Organisation ihn eingeschaltet hat.",
     "nur_verwaltung": "Die Telefonnummer pflegt die Verwaltung."
+  },
+  "hinweise": {
+    "ausbildung_abgelaufen": "Ausbildung abgelaufen",
+    "ausbildung_laeuft_bald_ab": "Ausbildung läuft bald ab",
+    "ausbildung_fehlt": "Pflicht-Ausbildung fehlt",
+    "checklisten": "{{anzahl}} offene Checklisten nach Einsätzen"
   }
 }
