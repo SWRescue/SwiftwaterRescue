@@ -211,11 +211,17 @@ internal static class EinsaetzeEndpunkte
             .ProducesProblem(StatusCodes.Status404NotFound);
 
         g.MapPost("/testalarm", async (TestalarmAnfrage daten, HttpContext http, IHandler<TestalarmBefehl, Erledigt> h, CancellationToken ct) =>
-                (await h.Handle(new TestalarmBefehl(Akteur(http), daten.Stufe), ct)).AlsAntwort())
+                (await h.Handle(new TestalarmBefehl(Akteur(http), daten.Stufe, daten.VerzoegerungSekunden ?? 0), ct)).AlsAntwort())
             .WithName("TestalarmSenden")
-            .WithSummary("Testalarm an sich selbst in der gewählten Stufe (EI-40).")
+            .WithSummary("Testalarm an sich selbst in der gewählten Stufe, sofort oder nach einer Wartezeit bis 60 s (EI-42).")
             .Produces(StatusCodes.Status204NoContent)
             .ProducesProblem(StatusCodes.Status400BadRequest);
+
+        g.MapDelete("/testalarm", async (HttpContext http, IHandler<TestalarmAbbrechenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new TestalarmAbbrechenBefehl(Akteur(http)), ct)).AlsAntwort())
+            .WithName("TestalarmAbbrechen")
+            .WithSummary("Geplanten Testalarm der Person abbrechen (EI-42).")
+            .Produces(StatusCodes.Status204NoContent);
 
         var push = app.MapGroup("/api/push").WithTags("Push");
         push.MapGet("/konfiguration", async (IHandler<PushKonfigurationAbfrage, PushKonfigurationDto> h, CancellationToken ct) =>

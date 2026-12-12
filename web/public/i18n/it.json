@@ -1427,7 +1427,10 @@
     "ausschalten": "Disattiva",
     "stufe": "Livello dell'allarme di prova",
     "testalarm": "Allarme di prova a me",
-    "test_gesendet": "Allarme di prova inviato."
+    "test_gesendet": "Allarme di prova inviato.",
+    "testalarm_in": "Allarme di prova tra {{ s }} s – chiudi o blocca ora l’app per verificare l’allarme in background.",
+    "test_geplant": "Allarme di prova pianificato.",
+    "test_abgebrochen": "Allarme di prova annullato."
   },
   "einsatzlog": {
     "start": "ha avviato l'intervento: {{ meldung }}",
@@ -1591,8 +1594,8 @@
     "luftlinie": "In linea d’aria: {{ m }} m",
     "entlang_ab": "Lungo il corso d’acqua, a valle: {{ km }} km",
     "entlang_auf": "Lungo il corso d’acqua, a monte: {{ km }} km",
-    "zeit_aktuell": "alla velocità dell’intervento ({{ kmh }} km/h): {{ dauer }}",
-    "zeit_bei": "a {{ kmh }} km/h: {{ dauer }}",
+    "zeit_aktuell": "alla velocità dell’intervento ({{ tempo }}): {{ dauer }}",
+    "zeit_bei": "a {{ tempo }}: {{ dauer }}",
     "kein_weg": "I punti non sono collegati lungo il corso d’acqua.",
     "nicht_am_gewaesser": "Un punto non si trova su un corso d’acqua.",
     "neu_messen": "Misura di nuovo",
@@ -1708,7 +1711,8 @@
     "kraefte": "Soccorritori",
     "nachrichten": "Messaggi",
     "knoepfe_auf": "Mostra i pulsanti della mappa",
-    "knoepfe_zu": "Nascondi i pulsanti della mappa"
+    "knoepfe_zu": "Nascondi i pulsanti della mappa",
+    "fliess_ms": "Velocità della corrente in m/s"
   },
   "standorte": {
     "titel": "Luoghi fissi",
@@ -1927,7 +1931,7 @@
     "aus": "Nascondi elicotteri",
     "am_boden": "a terra",
     "hoehe": "{{ m }} m",
-    "tempo": "{{ kmh }} km/h",
+    "tempo": "{{ tempo }}",
     "gesehen": "visto {{ zeit }}",
     "hauptschalter": "Visualizzazione elicotteri attivata",
     "filter": "Mostra",

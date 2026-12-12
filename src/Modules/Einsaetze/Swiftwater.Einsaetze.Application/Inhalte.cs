@@ -1,3 +1,5 @@
+using System.Collections.Concurrent;
+using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsaetze.Domain;
 using Swiftwater.SharedKernel;
@@ -324,12 +326,17 @@ public sealed class ExterneHandler(EinsatzDienst dienst) : IHandler<ExterneSpeic
     }
 }
 
-/// <summary>Persönlicher Testalarm (EI-42): nur an die Person selbst, ohne Einsatz.</summary>
-public sealed record TestalarmBefehl(Guid Akteur, string Stufe);
+/// <summary>Persönlicher Testalarm (EI-42): nur an die Person selbst, ohne Einsatz, sofort oder nach einer Wartezeit.</summary>
+public sealed record TestalarmBefehl(Guid Akteur, string Stufe, int VerzoegerungSekunden = 0);
 
-public sealed class TestalarmHandler(IMeldungen meldungen) : IHandler<TestalarmBefehl, Erledigt>
+/// <summary>Geplanten Testalarm der Person abbrechen (EI-42).</summary>
+public sealed record TestalarmAbbrechenBefehl(Guid Akteur);
+
+public sealed class TestalarmHandler(IMeldungen meldungen, Testalarmplaner planer, IMandantKontext mandant) :
+    IHandler<TestalarmBefehl, Erledigt>,
+    IHandler<TestalarmAbbrechenBefehl, Erledigt>
 {
-    private static readonly string[] Stufen = ["Kritisch", "Hoch", "Normal", "Leise"];
+    internal static readonly string[] Stufen = ["Kritisch", "Hoch", "Normal", "Leise"];
 
     public async Task<Result<Erledigt>> Handle(TestalarmBefehl anfrage, CancellationToken ct)
     {
@@ -338,12 +345,94 @@ public sealed class TestalarmHandler(IMeldungen meldungen) : IHandler<TestalarmB
             return Fehler.Validierung("testalarm.stufe_ungueltig", "Unbekannte Stufe.");
         }
 
-        await meldungen.SendenAsync([anfrage.Akteur], new MeldungDto("test", string.Empty, null, anfrage.Stufe, "Testalarm", anfrage.Stufe, null, null), push: true, ct);
+        if (anfrage.VerzoegerungSekunden is < 0 or > 60)
+        {
+            return Fehler.Validierung("testalarm.verzoegerung_ungueltig", "Wartezeit 0 bis 60 Sekunden.");
+        }
+
+        if (anfrage.VerzoegerungSekunden > 0)
+        {
+            planer.Planen(mandant.MandantId, mandant.Verbindungsname, anfrage.Akteur, anfrage.Stufe, TimeSpan.FromSeconds(anfrage.VerzoegerungSekunden));
+            return Erledigt.Wert;
+        }
+
+        await SendenAsync(meldungen, anfrage.Akteur, anfrage.Stufe, ct);
         return Erledigt.Wert;
+    }
+
+    public Task<Result<Erledigt>> Handle(TestalarmAbbrechenBefehl anfrage, CancellationToken ct)
+    {
+        planer.Abbrechen(mandant.MandantId, anfrage.Akteur);
+        return Task.FromResult<Result<Erledigt>>(Erledigt.Wert);
+    }
+
+    internal static Task SendenAsync(IMeldungen meldungen, Guid konto, string stufe, CancellationToken ct) =>
+        meldungen.SendenAsync([konto], new MeldungDto("test", string.Empty, null, stufe, "Testalarm", stufe, null, null), push: true, ct);
+}
+
+/// <summary>
+/// Geplante Testalarme (EI-42) im Speicher des Servers: je Person höchstens einer, abbrechbar; nach einem Neustart des
+/// Servers entfallen sie (die Person startet den Test neu).
+/// </summary>
+public sealed class Testalarmplaner(IServiceScopeFactory scopes, TimeProvider zeit)
+{
+    private readonly ConcurrentDictionary<(MandantId, Guid), CancellationTokenSource> _geplant = new();
+
+    public void Planen(MandantId mandant, string verbindung, Guid konto, string stufe, TimeSpan warten)
+    {
+        var quelle = new CancellationTokenSource();
+        if (_geplant.TryRemove((mandant, konto), out var alt))
+        {
+            alt.Cancel();
+            alt.Dispose();
+        }
+
+        _geplant[(mandant, konto)] = quelle;
+        _ = AusfuehrenAsync(mandant, verbindung, konto, stufe, warten, quelle);
+    }
+
+    public bool Abbrechen(MandantId mandant, Guid konto)
+    {
+        if (!_geplant.TryRemove((mandant, konto), out var quelle))
+        {
+            return false;
+        }
+
+        quelle.Cancel();
+        quelle.Dispose();
+        return true;
+    }
+
+    public bool IstGeplant(MandantId mandant, Guid konto) => _geplant.ContainsKey((mandant, konto));
+
+    private async Task AusfuehrenAsync(MandantId mandant, string verbindung, Guid konto, string stufe, TimeSpan warten, CancellationTokenSource quelle)
+    {
+        try
+        {
+            await Task.Delay(warten, zeit, quelle.Token);
+            if (!_geplant.TryRemove(new KeyValuePair<(MandantId, Guid), CancellationTokenSource>((mandant, konto), quelle)))
+            {
+                return;
+            }
+
+            using var scope = scopes.CreateScope();
+            scope.ServiceProvider.GetRequiredService<IMandantKontextSetzen>().Setzen(mandant, verbindung);
+            await TestalarmHandler.SendenAsync(scope.ServiceProvider.GetRequiredService<IMeldungen>(), konto, stufe, CancellationToken.None);
+            quelle.Dispose();
+        }
+        catch (OperationCanceledException)
+        {
+            // abgebrochen
+        }
+#pragma warning disable CA1031 // Ein fehlgeschlagener Testalarm darf den Server nicht stören.
+        catch (Exception)
+#pragma warning restore CA1031
+        {
+            // Versand fehlgeschlagen: wie beim sofortigen Testalarm ohne weitere Folgen
+        }
     }
 }
 
-/// <summary>Einsatzdaten für andere Module (BE-06, BE-07).</summary>
 public sealed class EinsatzVerzeichnis(IEinsatzSpeicher speicher, IMeldungen meldungen, TimeProvider zeit, IEnumerable<ITeilnahmeBeendet> beendet) : IEinsatzVerzeichnis
 {
     public Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct) => speicher.KommtVorAsync(kontoId, ct);

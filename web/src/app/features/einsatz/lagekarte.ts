@@ -93,6 +93,7 @@ import {
 import { Gewaessernetze, schluessel } from '../lage/gewaessernetze';
 import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
 import { naviZiele } from '../lage/uebersichtskarte';
+import { Einheiten, geschwindigkeitText, nachMs, vonMs } from '../../core/einheiten/einheiten';
 import { posten, quellen, rettlingName, sperren } from '../lage/quellen';
 import { Funk } from '../funk/funk';
 import { ExterneDokumente } from '../dokumente/externe-dokumente';
@@ -831,11 +832,11 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
             }
             @case ('fliess') {
               <label>
-                {{ t('lage.fliess_kmh') }}
+                {{ t(einheiten.eingabeKmh() ? 'lage.fliess_kmh' : 'lage.fliess_ms') }}
                 <input
                   type="number"
                   min="0"
-                  max="54"
+                  [max]="einheiten.eingabeKmh() ? 54 : 15"
                   step="0.1"
                   data-test="fliess-kmh"
                   [(ngModel)]="fliessKmh"
@@ -913,7 +914,7 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                       <li>
                         {{
                           t(z.aktuell ? 'lage.zeit_aktuell' : 'lage.zeit_bei', {
-                            kmh: (z.kmh | number: '1.0-1'),
+                            tempo: tempo(z.kmh / 3.6),
                             dauer: dauer(z.s),
                           })
                         }}
@@ -1189,9 +1190,7 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                       }
                       @if (a.h.geschwindigkeitMs !== null && a.h.geschwindigkeitMs !== undefined) {
                         ·
-                        {{
-                          t('heli.tempo', { kmh: (+a.h.geschwindigkeitMs * 3.6 | number: '1.0-0') })
-                        }}
+                        {{ t('heli.tempo', { tempo: tempo(+a.h.geschwindigkeitMs, 0) }) }}
                       }
                     </p>
                     <p class="hinweis">
@@ -1809,6 +1808,16 @@ export class Lagekarte {
   protected readonly erlaubteNavi = computed(
     () => this.bild.value()?.einstellungen?.navigationsApps ?? [],
   );
+  protected readonly einheiten = inject(Einheiten);
+  /** KO-09: Geschwindigkeit (m/s) in der Einheit aus Profil bzw. Organisation. */
+  protected tempo(ms: number, stellen = 1): string {
+    return geschwindigkeitText(
+      ms,
+      this.einheiten.einheit(),
+      this.transloco.getActiveLang(),
+      stellen,
+    );
+  }
   protected readonly navApps = computed(() => {
     const erlaubt = this.erlaubteNavi();
     const std = this.bild.value()?.einstellungen?.navigationStandard ?? '';
@@ -3675,7 +3684,7 @@ export class Lagekarte {
 
   protected fliessVorbereiten(): void {
     const f = this.fliess();
-    this.fliessKmh = f == null ? null : Math.round(f * 36) / 10;
+    this.fliessKmh = f == null ? null : Math.round(vonMs(f, this.einheiten.einheit()) * 10) / 10;
     this.fenster.set('fliess');
   }
 
@@ -3685,7 +3694,7 @@ export class Lagekarte {
       await this.aktion.ausfuehren('lage.gespeichert', () =>
         this.api.invoke(fliessgeschwindigkeitSetzen, {
           ...this.params()!,
-          body: { meterProSekunde: kmh / 3.6, quelle: null },
+          body: { meterProSekunde: nachMs(kmh, this.einheiten.einheit()), quelle: null },
         }),
       )
     ) {

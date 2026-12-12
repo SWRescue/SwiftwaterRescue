@@ -22,6 +22,8 @@ Unter «Einsätze» stehen die laufenden Einsätze. Ein Einsatz zeigt:
 
 Läuft bereits ein anderer Einsatz, in dem du teilnimmst, weist die App darauf hin.
 
+**Testalarm**: Unter «Push» schickt «Testalarm» nach 30 Sekunden einen Alarm an dich selbst. In dieser Zeit die App schliessen oder das Handy sperren, um zu prüfen, ob der Alarm auch im Hintergrund ankommt. «Abbrechen» stoppt den Countdown. Startet der Server in dieser Zeit neu, entfällt der Testalarm.
+
 ## Einsatz starten {#starten}
 
 Wer das Recht hat, startet unter «Einsatz starten» einen Einsatz:

@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   inject,
   resource,
@@ -14,6 +15,7 @@ import { Api } from '../../core/api/generiert/api';
 import { aufgebotOptionenAbfragen } from '../../core/api/generiert/fn/einsatz/aufgebot-optionen-abfragen';
 import { einsaetzeAbfragen } from '../../core/api/generiert/fn/einsatz/einsaetze-abfragen';
 import { einsatzStarten } from '../../core/api/generiert/fn/einsatz/einsatz-starten';
+import { testalarmAbbrechen } from '../../core/api/generiert/fn/einsatz/testalarm-abbrechen';
 import { testalarmSenden } from '../../core/api/generiert/fn/einsatz/testalarm-senden';
 import { meineEinsatztypenAbfragen } from '../../core/api/generiert/fn/einsatzkonfiguration/meine-einsatztypen-abfragen';
 import { AufgebotOptionenDto } from '../../core/api/generiert/models/aufgebot-optionen-dto';
@@ -42,6 +44,9 @@ interface Start {
   aufzeichnen: boolean;
   partner: PartnerWahl;
 }
+
+/** Wartezeit des persönlichen Testalarms (EI-42). */
+export const TESTALARM_SEKUNDEN = 30;
 
 export const STUFEN = ['Kritisch', 'Hoch', 'Normal', 'Leise'] as const;
 
@@ -251,14 +256,21 @@ import { Uebungsplan } from '../planungen/uebungsplan';
                 <option [value]="s">{{ t('alarmstufe.' + s) }}</option>
               }
             </select>
-            <button
-              type="button"
-              [disabled]="aktion.laeuft()"
-              (click)="testalarm()"
-              data-test="testalarm"
-            >
-              {{ t('push.testalarm') }}
-            </button>
+            @if (countdown(); as c) {
+              <span data-test="testalarm-countdown">{{ t('push.testalarm_in', { s: c }) }}</span>
+              <button type="button" (click)="testalarmAbbrechen()" data-test="testalarm-abbrechen">
+                {{ t('allgemein.abbrechen') }}
+              </button>
+            } @else {
+              <button
+                type="button"
+                [disabled]="aktion.laeuft()"
+                (click)="testalarm()"
+                data-test="testalarm"
+              >
+                {{ t('push.testalarm') }}
+              </button>
+            }
           </div>
         </sw-karte>
       }
@@ -409,12 +421,37 @@ export class Einsaetze {
     }
   }
 
+  /** EI-42: Der Server löst den Testalarm nach 30 s aus; so lange läuft die Anzeige und er lässt sich abbrechen. */
+  protected readonly countdown = signal(0);
+  private countdownTimer: ReturnType<typeof setInterval> | undefined;
+  private readonly aufraeumen = inject(DestroyRef).onDestroy(() =>
+    clearInterval(this.countdownTimer),
+  );
+
   protected async testalarm(): Promise<void> {
-    await this.aktion.ausfuehren('push.test_gesendet', () =>
+    const ok = await this.aktion.ausfuehren('push.test_geplant', () =>
       this.api.invoke(testalarmSenden, {
         mandant: this.kontext.kennung(),
-        body: { stufe: this.teststufe },
+        body: { stufe: this.teststufe, verzoegerungSekunden: TESTALARM_SEKUNDEN },
       }),
+    );
+    if (ok) {
+      this.countdown.set(TESTALARM_SEKUNDEN);
+      clearInterval(this.countdownTimer);
+      this.countdownTimer = setInterval(() => {
+        this.countdown.update((c) => Math.max(0, c - 1));
+        if (!this.countdown()) {
+          clearInterval(this.countdownTimer);
+        }
+      }, 1000);
+    }
+  }
+
+  protected async testalarmAbbrechen(): Promise<void> {
+    clearInterval(this.countdownTimer);
+    this.countdown.set(0);
+    await this.aktion.ausfuehren('push.test_abgebrochen', () =>
+      this.api.invoke(testalarmAbbrechen, { mandant: this.kontext.kennung() }),
     );
   }
 

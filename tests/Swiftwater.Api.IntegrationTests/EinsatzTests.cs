@@ -228,6 +228,10 @@ public sealed class EinsatzTests(SwiftwaterApi api) : IClassFixture<SwiftwaterAp
         var admin = await AdminAsync();
         Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/testalarm", new TestalarmAnfrage("Kritisch"))).StatusCode);
         Assert.Equal("testalarm.stufe_ungueltig", await (await admin.SendenAsync($"{Org}/testalarm", new TestalarmAnfrage("Laut"))).CodeAsync());
+        // EI-42: nach einer Wartezeit, vorher abbrechbar
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.SendenAsync($"{Org}/testalarm", new TestalarmAnfrage("Hoch", 30))).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(new Uri($"{Org}/testalarm", UriKind.Relative), TestContext.Current.CancellationToken)).StatusCode);
+        Assert.Equal("testalarm.verzoegerung_ungueltig", await (await admin.SendenAsync($"{Org}/testalarm", new TestalarmAnfrage("Hoch", 61))).CodeAsync());
 
         var konfiguration = await (await _client.HolenAsync("/api/push/konfiguration")).LesenAsync<PushKonfigurationDto>();
         Assert.False(konfiguration.Aktiv);

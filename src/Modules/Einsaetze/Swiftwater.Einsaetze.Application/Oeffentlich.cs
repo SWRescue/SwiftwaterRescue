@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsaetze.Domain;
+using Swiftwater.Organisation.Contracts;
 using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Einsaetze.Application;
@@ -19,7 +20,7 @@ public sealed record OeffentlicheAnsichtAbfrage(string Token);
 /// beim nächsten Einschalten gibt es einen neuen. Gezeigt wird nur, was zum Zuschauen nötig ist: keine Benutzer-IDs
 /// (Ersatzkennungen je Link), keine Nachrichten ausser im Einsatzlog (falls eingeschaltet), kein Aufgebot.
 /// </summary>
-public sealed class OeffentlichHandler(EinsatzDienst dienst, IGeheimnisschutz schutz) :
+public sealed class OeffentlichHandler(EinsatzDienst dienst, IGeheimnisschutz schutz, IOrganisationsvorgaben vorgaben) :
     IHandler<OeffentlichAbfrage, OeffentlichDto>,
     IHandler<OeffentlichBefehl, OeffentlichDto>,
     IHandler<OeffentlicheAnsichtAbfrage, OeffentlicheAnsichtDto>,
@@ -98,13 +99,13 @@ public sealed class OeffentlichHandler(EinsatzDienst dienst, IGeheimnisschutz sc
 
         if (k is null)
         {
-            return new OeffentlicheAnsichtDto("wartet", link.Titel, null, null, null, null, null, link.Anonym, null, null);
+            return new OeffentlicheAnsichtDto("wartet", link.Titel, null, null, null, null, null, link.Anonym, null, null, await vorgaben.GeschwindigkeitAsync(ct));
         }
 
         var e = k.Einsatz;
         if (!e.Laeuft)
         {
-            return new OeffentlicheAnsichtDto("beendet", null, e.Typname, e.Typfarbe, e.Meldung, e.Alarmzeit, e.Beendet, link.Anonym, null, null);
+            return new OeffentlicheAnsichtDto("beendet", null, e.Typname, e.Typfarbe, e.Meldung, e.Alarmzeit, e.Beendet, link.Anonym, null, null, await vorgaben.GeschwindigkeitAsync(ct));
         }
 
         var lage = await LageAsync(link, k, ct);
@@ -118,7 +119,7 @@ public sealed class OeffentlichHandler(EinsatzDienst dienst, IGeheimnisschutz sc
                 .Select(l => (pseudonyme is null ? l : pseudonyme.Log(l)) with { KontoId = null })];
         }
 
-        return new OeffentlicheAnsichtDto("laeuft", null, e.Typname, e.Typfarbe, e.Meldung, e.Alarmzeit, null, link.Anonym, lage, log);
+        return new OeffentlicheAnsichtDto("laeuft", null, e.Typname, e.Typfarbe, e.Meldung, e.Alarmzeit, null, link.Anonym, lage, log, await vorgaben.GeschwindigkeitAsync(ct));
     }
 
     public async Task<OeffentlichDto> PlanungAsync(Guid planungId, CancellationToken ct) =>

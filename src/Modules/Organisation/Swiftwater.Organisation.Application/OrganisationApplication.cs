@@ -16,6 +16,7 @@ public static class OrganisationApplication
     {
         services.AddScoped<VerfuegbarkeitDienst>();
         services.AddScoped<IGruppenVerzeichnis, GruppenVerzeichnis>();
+        services.AddScoped<IOrganisationsvorgaben, Organisationsvorgaben>();
         services.AddScoped<IVerfuegbarkeitVerzeichnis, VerfuegbarkeitVerzeichnis>();
 
         services.AddScoped<RechtlichesHandler>();

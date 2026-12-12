@@ -9657,7 +9657,7 @@
         "tags": [
           "Einsatz"
         ],
-        "summary": "Testalarm an sich selbst in der gewählten Stufe (EI-40).",
+        "summary": "Testalarm an sich selbst in der gewählten Stufe, sofort oder nach einer Wartezeit bis 60 s (EI-42).",
         "operationId": "TestalarmSenden",
         "parameters": [
           {
@@ -9722,6 +9722,58 @@
                 }
               }
             }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Geplanten Testalarm der Person abbrechen (EI-42).",
+        "operationId": "TestalarmAbbrechen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -48456,7 +48508,8 @@
           "beendet",
           "anonym",
           "lage",
-          "log"
+          "log",
+          "geschwindigkeit"
         ],
         "type": "object",
         "properties": {
@@ -48532,6 +48585,10 @@
               "$ref": "#/components/schemas/EinsatzlogDto"
             },
             "description": "Einsatzlog, neueste zuerst, höchstens 300 Einträge; nur wenn eingeschaltet."
+          },
+          "geschwindigkeit": {
+            "type": "string",
+            "description": "Einheit der Geschwindigkeiten nach Vorgabe der Organisation: ms, kmh oder beide (KO-09)."
           }
         },
         "description": "Was die öffentliche Ansicht zeigt (OE-02, OE-05)."
@@ -54187,6 +54244,16 @@
           "stufe": {
             "type": "string",
             "description": "Kritisch, Hoch, Normal oder Leise."
+          },
+          "verzoegerungSekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Wartezeit bis zum Alarm (0–60 s, leer = sofort); vorher abbrechbar.",
+            "format": "int32"
           }
         },
         "description": "Persönlicher Testalarm (EI-42)."

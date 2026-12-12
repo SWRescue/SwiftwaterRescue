@@ -114,7 +114,10 @@ public static class EinsaetzeApplication
         services.AddScoped<ExterneHandler>();
         services.AddScoped<IHandler<ExterneSpeichernBefehl, ExterneDto>>(sp => sp.GetRequiredService<ExterneHandler>());
         services.AddScoped<IHandler<ExterneEntfernenBefehl, Erledigt>>(sp => sp.GetRequiredService<ExterneHandler>());
-        services.AddScoped<IHandler<TestalarmBefehl, Erledigt>, TestalarmHandler>();
+        services.AddSingleton<Testalarmplaner>();
+        services.AddScoped<TestalarmHandler>();
+        services.AddScoped<IHandler<TestalarmBefehl, Erledigt>>(sp => sp.GetRequiredService<TestalarmHandler>());
+        services.AddScoped<IHandler<TestalarmAbbrechenBefehl, Erledigt>>(sp => sp.GetRequiredService<TestalarmHandler>());
         services.AddScoped<PushGeraetHandler>();
         services.AddScoped<IHandler<PushGeraetAnmeldenBefehl, Erledigt>>(sp => sp.GetRequiredService<PushGeraetHandler>());
         services.AddScoped<IHandler<PushGeraetAbmeldenBefehl, Erledigt>>(sp => sp.GetRequiredService<PushGeraetHandler>());
