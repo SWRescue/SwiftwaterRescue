@@ -1602,7 +1602,35 @@
     "fundort_karte": "Définir le lieu de découverte sur la carte",
     "standort_gesetzt": "Position définie.",
     "fundort_gesetzt": "Lieu de découverte défini.",
-    "anderer_einsatz": "DPC d’une autre intervention : {{ name }}"
+    "anderer_einsatz": "DPC d’une autre intervention : {{ name }}",
+    "navigationspunkt": "Point de navigation",
+    "navi": {
+      "google": "Google Maps",
+      "apple": "Plans d’Apple",
+      "waze": "Waze",
+      "geo": "Autre app"
+    },
+    "standort_namen": "Noms des sites fixes sur la carte",
+    "richtungskegel": "Cône de direction (propre position)",
+    "koordinatensystem": "Coordonnées",
+    "standard_verwaltung": "Valeur par défaut de l’administration",
+    "koordinaten": {
+      "lv95": "MN95",
+      "lv03": "MN03",
+      "wgs84": "WGS84 décimal",
+      "wgs84dms": "WGS84 deg/min/sec",
+      "aus": "Masquer"
+    },
+    "navigations_app": "App de navigation",
+    "fokus": {
+      "titel": "Cadrage de la carte",
+      "gebiet": "Zone de recherche",
+      "kraefte": "Intervenants",
+      "auto": "Vue d’ensemble auto",
+      "teil": "Sous-zone {{n}}"
+    },
+    "wirkung_sperre": "limite la zone de recherche",
+    "wirkung_warnung": "Avertissement"
   },
   "standorte": {
     "titel": "Emplacements fixes",

@@ -106,12 +106,12 @@ Regeln:
 | KA-01 | Lage | 5 | umgesetzt | Karte im Vollbild; alle Bedienelemente in einem versteckten Menü (☰) (AG). | Web: Lagekarte im Vollbild mit Menü und Seitenfenstern |
 | KA-02 | Lage | 5 | umgesetzt | Grundkarte swisstopo Luftbild (Standard), umschaltbar auf die in der Verwaltung eingeschalteten … | Web; Wahl pro Gerät |
 | KA-03 | Lage | 5 | offen | Fenster «Ansicht»: Grundkarte und je Kategorie ein Häkchen (Einsatzkräfte, Externe, Rettlinge, PLS, … | teilweise: Grundkarte und Ebenen inkl. Messstationen und Helikopter; Fahrzeuge und Unwetter offen |
-| KA-04 | Lage | 5 | offen | Karte drehbar (zwei Finger, Shift + Mausrad, Kompass); Klick auf den Kompass richtet nach Norden aus (AG). | Drehen der Karte (leaflet-rotate) und Kompass fehlen |
-| KA-05 | Lage | 5 | offen | Startansicht beim Öffnen eines Einsatzes: Übersicht über alle aktiven Positionen (AG). |  |
-| KA-06 | Lage | 5 | offen | Kamerafokus: Suchgebiet (ganz und je Teilgebiet), Einsatzkräfte, Auto-Übersicht (hält alle sichtbaren … |  |
+| KA-04 | Lage | 5 | umgesetzt | Karte drehbar (zwei Finger, Shift + Mausrad, Kompass); Klick auf den Kompass richtet nach Norden aus (AG). | Web: leaflet-rotate, zwei Finger, Shift + Mausrad, rechte Maustaste; Kompassknopf unten rechts richtet nach Norden (11f) |
+| KA-05 | Lage | 5 | umgesetzt | Startansicht beim Öffnen eines Einsatzes: Übersicht über alle aktiven Positionen (AG). | Web: Startansicht über Suchgebiet, PLS und Einsatzkräfte (`fokusPunkte`, 11f) |
+| KA-06 | Lage | 5 | umgesetzt | Kamerafokus: Suchgebiet (ganz und je Teilgebiet), Einsatzkräfte, Auto-Übersicht (hält alle sichtbaren … | Web: «Kamerafokus» im Fenster «Ansicht» (Suchgebiet, Einsatzkräfte, Auto-Übersicht bis zum Verschieben) und je Teilgebiet im Fenster «Suchgebiet» (11f) |
 | KA-07 | Lage | 5 | offen | Kartenknöpfe rechts unten einklappbar; eingeklappt zeigen sie die Summe der roten Zähler |  |
-| KA-08 | Lage | 5 | offen | Die Seite selbst scrollt und zoomt nie, nur die Karte |  |
-| KA-09 | Lage | 5 | offen | Am Handy decken Seitenfenster die Kartenknöpfe ab (AG). |  |
+| KA-08 | Lage | 5 | umgesetzt | Die Seite selbst scrollt und zoomt nie, nur die Karte | Web: Lagekarte fest positioniert, `overflow: hidden`, `touch-action: none`; nur die Karte zoomt |
+| KA-09 | Lage | 5 | umgesetzt | Am Handy decken Seitenfenster die Kartenknöpfe ab (AG). | Web: Seitenfenster liegen über den Kartenknöpfen (z-index), am Handy in voller Breite |
 | KA-10 | Lage | 5 | offen | Startansicht beim Öffnen der App ohne laufenden Einsatz: eigener Standort und alle eingeblendeten festen … |  |
 | KA-11 | Lage | 5 | offen | Das Menü (☰) zeigt im Einsatz oben den Einsatz mit Alarmzeit, Alarmstufe, PLS, Fliessgeschwindigkeit, … |  |
 | KA-12 | Lage | 5 | offen | Wird eine Benachrichtigung zum laufenden Einsatz geöffnet (Alarm, Nachricht, Entfernen; als … |  |
@@ -119,7 +119,7 @@ Regeln:
 | KA-14 | Lage | 5 | offen | Eigene OSM-Karte (#106): Vektorkarte aus OpenStreetMap als PMTiles-Datei auf dem eigenen Webserver, ohne … | eigene PMTiles-Karte noch nicht |
 | KA-15 | Lage | 5 | umgesetzt | Kartenanbieter in der Verwaltung einstellbar: ein/aus, Reihenfolge, Standard, Test einer Beispielkachel im … | Verwaltung → Lage; je Einsatztyp |
 | KA-16 | Lage | 5 | umgesetzt | Geodaten-Ebene: Objekte am Gewässer aus OpenStreetMap (Wehre, Staumauern, Kraftwerke, Schleusen, Brücken … | Geodaten-Ebene mit Übernahme als fester Standort (Recht `geo`) |
-| KA-17 | Lage | 5 | offen | Richtungskegel am eigenen Standort (#317): Am blauen Punkt zeigt ein nach aussen verblassender blauer … |  |
+| KA-17 | Lage | 5 | umgesetzt | Richtungskegel am eigenen Standort (#317): Am blauen Punkt zeigt ein nach aussen verblassender blauer … | Web: Kegel als gedrehte Marke (rotateWithView), Kompass `deviceorientationabsolute` nur bei eingeblendetem Kegel, sonst GPS-Richtung; Ansicht pro Gerät (11f) |
 | EK-01 | Einsatz | 4 | umgesetzt | Teilnehmende teilen ihren Standort (sofern die Einrückoption es vorsieht) und können ihn manuell setzen … | Standort teilen im Web (alle 20 s, gemäss Einrückoption); von Hand setzen im Menü der Karte (`manuell`) – 11d |
 | EK-02 | Einsatz | 4 | offen | Fenster «Einsatzkräfte»: Liste nach Spezialrolle gruppiert (Reihenfolge wie in der Verwaltung, ohne Rolle … | Liste mit Spezialrolle und Einrückoption; Gruppierung und Zähler am Knopf mit Etappe 5 |
 | EK-03 | Einsatz | 4 | umgesetzt | «Zentrieren» und «Folgen» je Person; Folgen endet über ✕, beim Verschieben von Hand und beim Austreten (AG). | «Zentrieren» und «Folgen» in der Personeninfo; Folgen endet über ✕, beim Verschieben und wenn die Person nicht mehr teilnimmt – 11d |
@@ -177,7 +177,7 @@ Regeln:
 | MB-05 | Lage | 5 | offen | Feste Standorte stehen auch ohne laufenden Einsatz auf der Karte der Einsatz-App (alle aktiven … | Karte ohne Einsatz fehlt noch |
 | MB-06 | Lage | 5 | offen | Auswahl- und Vorschaukarten der Verwaltung sind gross genug zum Wählen und bieten alle Kartenanbieter zur … | Auswahlkarte in der Verwaltung fehlt; Koordinaten als Text |
 | MB-07 | Lage | 5 | offen | Kategorien fester Standorte (z. B. Bootseinwasserungen, Magazine): in der Verwaltung angelegt, je Standort … | Kategorien mit Standard umgesetzt; Wahl wird pro Gerät statt pro Person gespeichert |
-| MB-10 | Lage | 5 | offen | Namen fester Standorte: Im Fenster «Ansicht» lässt sich unter «Feste Standorte» einstellen, ob die Namen … | |
+| MB-10 | Lage | 5 | umgesetzt | Namen fester Standorte: Im Fenster «Ansicht» lässt sich unter «Feste Standorte» einstellen, ob die Namen … | Web: «Namen fester Standorte auf der Karte» im Fenster «Ansicht» (pro Gerät, Standard an); sonst Name beim Darüberfahren (11f) |
 | MB-09 | Lage | 5 | umgesetzt | Reihenfolge fester Standorte: In der Verwaltung lassen sich die Kategorien und innerhalb jeder Kategorie … | |
 | MB-08 | Lage | 5 | umgesetzt | Feste Bereiche: Ein fester Standort kann statt eines Punkts eine Fläche sein (3–200 Eckpunkte, in der … | |
 | MB-11 | Lage | 5 | umgesetzt | Feste Linien, z. B. Fahrrinnen: Ein fester Standort kann statt eines Punkts oder einer Fläche eine Linie … | |
@@ -188,9 +188,9 @@ Regeln:
 | MB-16 | Lage | 5 | offen | Vorbereitungsansicht «Geodaten übernehmen» (Verwaltung → Karte & Daten): Objekte am Gewässer aus … | Übernahme aus der Lagekarte; eigene Vorbereitungsansicht in der Verwaltung fehlt |
 | MB-17 | Lage | 5 | offen | Abgleich mit der Quelle: Übernommene Standorte bleiben mit dem OSM-Objekt verknüpft und werden täglich … | Abgleich auf Knopfdruck umgesetzt; täglicher Lauf im Hintergrund fehlt |
 | WZ-01 | Lage | 5 | umgesetzt | Flussdistanz: zwei Punkte antippen, Distanz entlang Gewässer und Luftlinie, Richtung, Koordinaten, … | Vergleichsgeschwindigkeiten in Verwaltung → Lage |
-| WZ-02 | Lage | 5 | offen | Navigation: Knopf 🧭 bei allen Positionen öffnet die Navigations-App (Google Maps, Apple Karten, Waze, … | Navigations-Apps einstellbar; Knopf 🧭 auf der Karte fehlt |
-| WZ-03 | Lage | 5 | offen | Koordinaten in allen Listen im gewählten System (LV95 Standard, LV03, WGS84 dezimal, WGS84 Grad/Min/Sek, … | Koordinatensystem einstellbar; Anzeige in den Listen fehlt |
-| WZ-04 | Lage | 5 | offen | Die Flussdistanz nennt feste Standorte mit Wirkung «Warnung» oder «begrenzt Suchgebiet», die der Weg passiert | |
+| WZ-02 | Lage | 5 | umgesetzt | Navigation: Knopf 🧭 bei allen Positionen öffnet die Navigations-App (Google Maps, Apple Karten, Waze, … | Web: Knopf 🧭 bei jeder Auswahl und bei Navigationspunkten fester Standorte; App pro Gerät wählbar unter den in der Verwaltung erlaubten (11f) |
+| WZ-03 | Lage | 5 | umgesetzt | Koordinaten in allen Listen im gewählten System (LV95 Standard, LV03, WGS84 dezimal, WGS84 Grad/Min/Sek, … | Web: Koordinaten der Auswahl und des eigenen Standorts im gewählten System, Standard der Verwaltung, pro Gerät übersteuerbar (11f) |
+| WZ-04 | Lage | 5 | umgesetzt | Die Flussdistanz nennt feste Standorte mit Wirkung «Warnung» oder «begrenzt Suchgebiet», die der Weg passiert | Web: feste Standorte mit Wirkung «Warnung» oder «Sperre» bis 60 m vom Weg (`standorteAmWeg`, 11f) |
 | HE-01 | Mittel | 6 | umgesetzt | Luftfahrzeuge aus offenen ADS-B-Daten auf der Karte, über den Server abgefragt |  |
 | HE-02 | Mittel | 6 | umgesetzt | Hauptschalter, Ein/Aus je Einsatz mit Vorauswahl je Art; die Einsatzleitung schaltet im Einsatz um |  |
 | HE-03 | Mittel | 6 | umgesetzt | Konfigurierbar: Quellen (nur gratis und ohne Schlüssel), Filter (Rettungshelikopter, Helikopter, alle), … |  |

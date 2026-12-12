@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  koordinatenText,
+  kompassRichtung,
+  navigationsLink,
   gms,
   lv95,
   lv95Text,
@@ -167,5 +170,33 @@ describe('Koordinaten (EK-04)', () => {
 
   it('schreibt Grad, Minuten und Sekunden', () => {
     expect(gms({ lat: 47.5, lon: -8.25 })).toBe('47° 30′ 0.0″ N, 8° 15′ 0.0″ W');
+  });
+});
+
+describe('Anzeige und Navigation (WZ-02, WZ-03, KA-17)', () => {
+  const bern = { lat: 46.95108, lon: 7.43863 };
+
+  it('schreibt Koordinaten im gewählten System', () => {
+    expect(koordinatenText(bern, 'lv95')).toBe('2 600 000 / 1 200 000');
+    expect(koordinatenText(bern, 'lv03')).toBe('600 000 / 200 000');
+    expect(koordinatenText(bern, 'wgs84')).toBe('46.95108, 7.43863');
+    expect(koordinatenText(bern, 'wgs84dms')).toContain('46° 57′');
+    expect(koordinatenText(bern, 'aus')).toBe('');
+  });
+
+  it('baut Links für die Navigations-Apps', () => {
+    expect(navigationsLink('google', bern)).toBe(
+      'https://www.google.com/maps/dir/?api=1&destination=46.951080,7.438630',
+    );
+    expect(navigationsLink('apple', bern)).toContain('maps.apple.com/?daddr=46.951080,7.438630');
+    expect(navigationsLink('waze', bern)).toContain('navigate=yes');
+    expect(navigationsLink('geo', bern)).toMatch(/^geo:46\.951080,7\.438630/);
+  });
+
+  it('liest die Richtung aus dem Kompass', () => {
+    expect(kompassRichtung({ alpha: 90, webkitCompassHeading: 10 }, 90)).toBe(100);
+    expect(kompassRichtung({ alpha: 90, absolute: true })).toBe(270);
+    expect(kompassRichtung({ alpha: 90, absolute: false })).toBeNull();
+    expect(kompassRichtung({ alpha: null, absolute: true })).toBeNull();
   });
 });

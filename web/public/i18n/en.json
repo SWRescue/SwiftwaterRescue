@@ -1602,7 +1602,35 @@
     "fundort_karte": "Set place of discovery on the map",
     "standort_gesetzt": "Position set.",
     "fundort_gesetzt": "Place of discovery set.",
-    "anderer_einsatz": "LKP of another incident: {{ name }}"
+    "anderer_einsatz": "LKP of another incident: {{ name }}",
+    "navigationspunkt": "Navigation point",
+    "navi": {
+      "google": "Google Maps",
+      "apple": "Apple Maps",
+      "waze": "Waze",
+      "geo": "Other app"
+    },
+    "standort_namen": "Names of fixed sites on the map",
+    "richtungskegel": "Direction cone (own position)",
+    "koordinatensystem": "Coordinates",
+    "standard_verwaltung": "Administration default",
+    "koordinaten": {
+      "lv95": "LV95",
+      "lv03": "LV03",
+      "wgs84": "WGS84 decimal",
+      "wgs84dms": "WGS84 deg/min/sec",
+      "aus": "Hide"
+    },
+    "navigations_app": "Navigation app",
+    "fokus": {
+      "titel": "Camera focus",
+      "gebiet": "Search area",
+      "kraefte": "Responders",
+      "auto": "Auto overview",
+      "teil": "Sub-area {{n}}"
+    },
+    "wirkung_sperre": "limits search area",
+    "wirkung_warnung": "Warning"
   },
   "standorte": {
     "titel": "Fixed locations",
