@@ -175,6 +175,7 @@ public sealed record IchImEinsatzDto(bool Teilnehmend, Guid? EinrueckoptionId, G
 /// <param name="Ziel">Ziel der Person (ST-03, ST-08) oder leer.</param>
 /// <param name="Eta">Erwartetes Eintreffen (ST-05).</param>
 /// <param name="EtaQuelle">luftlinie, schaetzung, routing oder manuell.</param>
+/// <param name="Telefon">Telefonnummer für den Direktanruf (EK-10), nur wenn die Organisation sie freigibt.</param>
 public sealed record EinsatzkraftDto(
     Guid KontoId,
     string Name,
@@ -189,7 +190,8 @@ public sealed record EinsatzkraftDto(
     DateTimeOffset? StatusSeit = null,
     EinsatzzielDto? Ziel = null,
     DateTimeOffset? Eta = null,
-    string? EtaQuelle = null);
+    string? EtaQuelle = null,
+    string? Telefon = null);
 
 /// <summary>Ziel einer Einsatzkraft (ST-03, ST-08).</summary>
 /// <param name="Art">pls, posten, standort, markierung, punkt oder keins.</param>
@@ -310,6 +312,7 @@ public sealed record RolleImEinsatzDto(Guid Id, string Name, string Farbe, bool 
 /// <param name="Nachrichten">Nachrichten, neuste zuletzt.</param>
 /// <param name="Gemeinsam">Gemeinsamer Einsatz mit Partnerorganisationen oder null.</param>
 /// <param name="Status">Status zur Auswahl (ST-02), leer wenn die Funktion aus ist.</param>
+/// <param name="Anrufen">Knopf «Anrufen» bei den Telefonnummern zeigen (EK-10).</param>
 public sealed record EinsatzLageDto(
     EinsatzDto Einsatz,
     IReadOnlyList<string> Funktionen,
@@ -321,7 +324,8 @@ public sealed record EinsatzLageDto(
     IReadOnlyList<RettlingDto> Rettlinge,
     IReadOnlyList<NachrichtDto> Nachrichten,
     GemeinsamDto? Gemeinsam = null,
-    IReadOnlyList<StatusImEinsatzDto>? Status = null);
+    IReadOnlyList<StatusImEinsatzDto>? Status = null,
+    bool Anrufen = false);
 
 /// <summary>Lage einer Partnerorganisation im gemeinsamen Einsatz (PO-06, PO-07); nur lesend.</summary>
 /// <param name="Organisation">Name der Organisation.</param>

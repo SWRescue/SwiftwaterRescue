@@ -140,6 +140,11 @@ const basis: Routes = [
           import('./features/organisation/einstellungen').then((m) => m.Einstellungen),
       },
       {
+        path: 'direktanruf',
+        loadComponent: () =>
+          import('./features/organisation/direktanruf').then((m) => m.Direktanruf),
+      },
+      {
         path: 'einsatztypen',
         loadComponent: () =>
           import('./features/einsatzkonfiguration/einsatztypen').then((m) => m.Einsatztypen),

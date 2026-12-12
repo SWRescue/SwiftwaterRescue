@@ -419,6 +419,9 @@ namespace Swiftwater.Lage.Infrastructure.Persistenz.Migrationen
                         .HasMaxLength(60)
                         .HasColumnType("nvarchar(60)");
 
+                    b.Property<bool>("Priorisiert")
+                        .HasColumnType("bit");
+
                     b.Property<int>("Sortierung")
                         .HasColumnType("int");
 

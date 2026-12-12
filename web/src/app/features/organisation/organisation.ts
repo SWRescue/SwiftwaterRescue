@@ -215,6 +215,7 @@ export class Organisation {
     neu(this.einsatz(), 'einsatz', 'einsatzkraefte', 'einsatzkraefte.titel');
     neu(this.einsatz(), 'einsatz', 'vorlagen-externe', 'vorlage.titel');
     neu(this.einsatz(), 'einsatz', 'status', 'statuseinstellungen.titel');
+    neu(this.einsatz(), 'einsatz', 'direktanruf', 'direktanruf.titel');
     neu(this.einsatz() || this.einstellungen(), 'funktionen', 'funktionen', 'funktion.titel');
     neu(this.einstellungen(), 'funktionen', 'einstellungen', 'einstellungen.titel');
     neu(this.einstellungen(), 'funktionen', 'fotos', 'fotoeinstellungen.titel');

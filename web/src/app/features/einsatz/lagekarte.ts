@@ -62,6 +62,7 @@ import { Lageform } from '../../core/api/generiert/models/lageform';
 import { MarkierungDto } from '../../core/api/generiert/models/markierung-dto';
 import { ObjektDto } from '../../core/api/generiert/models/objekt-dto';
 import { neuLaden } from '../../core/echtzeit/neu-laden';
+import { EchtzeitService } from '../../core/echtzeit/echtzeit.service';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Aktion } from '../../shared/aktion/aktion';
 import { Meldung } from '../../shared/meldung/meldung';
@@ -74,6 +75,7 @@ import {
   absucheZusammenfassung,
   abdeckungRechnen,
   abschnitte,
+  abstandSuchgebiet,
   distanz,
   fangen,
   flussweg,
@@ -121,6 +123,10 @@ import {
   unwetterText,
 } from '../umwelt/unwetter';
 import { besetzung, erreicht } from '../konzepte/konzepte';
+import { einsatzMerken } from './einsatzwahl';
+import { telLink } from './telefon';
+import { MarkierungenFenster, PlsEintrag } from './markierungen-fenster';
+import { standortAbschnitte } from './markierungsliste';
 import { Einsatz } from './einsatz';
 import { LagebildFenster, Linienzug } from './lagebild-fenster';
 import { AssistentFenster } from '../assistent/assistent-fenster';
@@ -151,7 +157,8 @@ type Fenster =
   | 'unwetter'
   | 'kraefte'
   | 'rettlinge'
-  | 'nachrichten';
+  | 'nachrichten'
+  | 'markierungen';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -257,6 +264,7 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
 @Component({
   selector: 'sw-lagekarte',
   imports: [
+    MarkierungenFenster,
     TranslocoDirective,
     FormsModule,
     DatePipe,
@@ -538,6 +546,9 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                     {{ t('lage.markierung_neu') }}
                   </button>
                 }
+                <button data-test="markierungen-fenster" (click)="fenster.set('markierungen')">
+                  {{ t('lage.fenster.markierungen') }}
+                </button>
                 @if (an('wtime') || (an('dman') && leitung())) {
                   <button data-test="wasserzeit-fenster" (click)="fenster.set('wasserzeit')">
                     {{ t(an('wtime') ? 'sicherheit.wasserzeit' : 'sicherheit.totmann') }}
@@ -937,6 +948,17 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                 [kraefte]="lage.value()?.einsatzkraefte ?? []"
               />
             }
+            @case ('markierungen') {
+              <sw-markierungen-fenster
+                [pls]="plsEintraege()"
+                [markierungen]="bild.value()?.markierungen ?? []"
+                [standorte]="standortAbschnitte()"
+                [aus]="markierungenAus()"
+                [ohneKategorie]="t('markierungen.ohne_kategorie')"
+                (umschalten)="markierungenUmschalten($event)"
+                (zeigen)="punkteZeigen($event)"
+              />
+            }
             @case ('funk') {
               <sw-funk [einsatzId]="id()" [gemeinsam]="!!lage.value()?.gemeinsam" />
             }
@@ -1139,6 +1161,16 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                       @for (z of i; track $index) {
                         <p translate="no">{{ z }}</p>
                       }
+                    }
+                    @if (personTelefon(a); as tel) {
+                      <p>
+                        <span translate="no">{{ tel }}</span>
+                        @if (lage.value()?.anrufen && telLink(tel); as href) {
+                          <a class="knopf" [href]="href" data-test="person-anrufen">{{
+                            t('direktanruf.knopf')
+                          }}</a>
+                        }
+                      </p>
                     }
                     @if (a.zeit) {
                       <p>{{ t('lage.standort_zeit', { zeit: (a.zeit | date: 'shortTime') }) }}</p>
@@ -1590,10 +1622,12 @@ export class Lagekarte {
   private readonly sicherheit = inject(Sicherheitsstand);
   private readonly sitzung = inject(SitzungService);
   private readonly demo = inject(DemoModus);
+  private readonly echtzeit = inject(EchtzeitService);
   protected readonly ich = computed(() => this.demo.ichId() ?? this.sitzung.ich()?.id ?? null);
   protected readonly stationText = (s: MessstationDto) => stationText(s, (k, p) => this.text(k, p));
   protected readonly aktion = new Aktion();
   protected readonly fehler = fehlerSchluessel;
+  protected readonly telLink = telLink;
   protected readonly ebenen = EBENEN;
 
   /** Kennung des Einsatzes aus der Adresse. */
@@ -1911,6 +1945,7 @@ export class Lagekarte {
 
   protected einsatzWechseln(id: string): void {
     if (id && id !== this.id()) {
+      einsatzMerken(this.kontext.kennung(), id);
       this.fenster.set(null);
       const pfad = this.router.url.split(/[?#]/)[0].replace(/[^/]+$/, encodeURIComponent(id));
       void this.router.navigateByUrl(pfad);
@@ -1973,6 +2008,13 @@ export class Lagekarte {
   protected folgenStarten(kontoId: string): void {
     this.folgen.set(kontoId);
     this.fenster.set(null);
+  }
+
+  /** Telefonnummer für den Direktanruf (EK-10), wenn der Server sie liefert. */
+  protected personTelefon(a: Extract<Auswahl, { art: 'person' }>): string | null {
+    return a.kontoId
+      ? (this.lage.value()?.einsatzkraefte.find((k) => k.kontoId === a.kontoId)?.telefon ?? null)
+      : null;
   }
 
   /** Personeninfo (EK-09): Rolle, Einrückoption und bei Rettlingen der Stand. */
@@ -2233,7 +2275,95 @@ export class Lagekarte {
   private readonly kacheln = new Map<string, ObjektDto[] | 'laedt'>();
   private readonly kachelVersion = signal(0);
 
+  /* ---------- Fenster «Markierungen» (MB-02, MB-18) ---------- */
+  /** Im Fenster ausgeblendete Einträge (nur auf diesem Gerät, bis zum Schliessen der Karte). */
+  protected readonly markierungenAus = signal<ReadonlySet<string>>(new Set());
+  protected readonly plsEintraege = computed<PlsEintrag[]>(() => {
+    const b = this.bild.value();
+    const l = this.lage.value();
+    const aus: PlsEintrag[] = [];
+    if (b?.pls) {
+      aus.push({
+        key: 'pls:einsatz',
+        name: this.text('lage.pls_einsatz'),
+        punkt: { lat: Number(b.pls.breite), lon: Number(b.pls.laenge) },
+      });
+    }
+    b?.rettlingPls.forEach((r) => {
+      const rt = l?.rettlinge.find((x) => x.id === r.rettlingId);
+      aus.push({
+        key: 'pls:' + r.rettlingId,
+        name: rt ? this.name(rt) : 'PLS',
+        punkt: { lat: Number(r.breite), lon: Number(r.laenge) },
+      });
+    });
+    return aus;
+  });
+  protected readonly standortAbschnitte = computed(() => {
+    const f = this.fest.value();
+    if (!f || !this.an('place')) {
+      return [];
+    }
+    const g = this.gebiet();
+    const nahe = Number(this.bild.value()?.einstellungen.standortNaeheKm ?? 10) * 1000;
+    const ausGebiet = g?.teile.some((t) => t.linien.length || t.kreis);
+    return standortAbschnitte(
+      f.standorte,
+      f.kategorien,
+      g && ausGebiet
+        ? (s: FesterStandortDto) =>
+            Math.min(
+              ...(s.punkte.length
+                ? s.punkte.map((p) => ({ lat: Number(p[0]), lon: Number(p[1]) }))
+                : [{ lat: Number(s.breite), lon: Number(s.laenge) }]
+              ).map((p) => abstandSuchgebiet(g, p)),
+            )
+        : null,
+      nahe,
+      this.text('markierungen.ohne_kategorie'),
+    );
+  });
+
+  protected markierungenUmschalten(keys: string[]): void {
+    this.markierungenAus.update((a) => {
+      const n = new Set(a);
+      const einblenden = keys.every((k) => n.has(k));
+      keys.forEach((k) => (einblenden ? n.delete(k) : n.add(k)));
+      return n;
+    });
+  }
+
+  protected punkteZeigen(p: LL[]): void {
+    const m = this.karte();
+    if (!m || !p.length) {
+      return;
+    }
+    this.autoUebersicht.set(false);
+    if (p.length === 1) {
+      m.setView([p[0].lat, p[0].lon], Math.max(m.getZoom(), 16));
+    } else {
+      m.fitBounds(L.latLngBounds(p.map((q) => [q.lat, q.lon])), { padding: [40, 40], maxZoom: 17 });
+    }
+  }
+
   constructor() {
+    // EI-35: Ein neuer Alarm zu einem anderen Einsatz wird gemeldet (Banner); nimmt man an keinem
+    // teil, wechselt die Anzeige dorthin, ohne die Wahl zu merken.
+    effect(() => {
+      const m = this.echtzeit.meldung();
+      if (
+        m?.art === 'alarm' &&
+        m.einsatzId &&
+        m.einsatzId !== untracked(() => this.id()) &&
+        m.mandant.toLowerCase() === this.kontext.kennung().toLowerCase() &&
+        !untracked(() => this.laufende()).some((e) => e.teilnehmend)
+      ) {
+        const pfad = this.router.url
+          .split(/[?#]/)[0]
+          .replace(/[^/]+$/, encodeURIComponent(m.einsatzId));
+        void this.router.navigateByUrl(pfad);
+      }
+    });
     // FS-08: Bildschirm wach halten, solange die Karte offen ist; FS-06: Sonnenuntergang am Einsatzort.
     bildschirmWachHalten();
     this.eigenenStandortBeobachten();
@@ -2622,7 +2752,8 @@ export class Lagekarte {
     const pls = this.gruppe('pls');
     pls.clearLayers();
     const l = this.lage.value();
-    if (b?.pls) {
+    const verborgen = this.markierungenAus();
+    if (b?.pls && !verborgen.has('pls:einsatz')) {
       pls.addLayer(
         this.textMarker(
           [Number(b.pls.breite), Number(b.pls.laenge)],
@@ -2633,6 +2764,9 @@ export class Lagekarte {
       );
     }
     b?.rettlingPls.forEach((r) => {
+      if (verborgen.has('pls:' + r.rettlingId)) {
+        return;
+      }
       const rt = l?.rettlinge.find((x) => x.id === r.rettlingId);
       pls.addLayer(
         this.textMarker(
@@ -2692,7 +2826,11 @@ export class Lagekarte {
     }
     const z = this.gruppe('markierungen');
     z.clearLayers();
+    const verborgen = this.markierungenAus();
     for (const mk of b?.markierungen ?? []) {
+      if (verborgen.has('mk:' + mk.id)) {
+        continue;
+      }
       const farbe = farbeOk(mk.farbe);
       const pts = mk.punkte.map((p) => [Number(p[0]), Number(p[1])] as [number, number]);
       let l: L.Layer;
@@ -2735,8 +2873,13 @@ export class Lagekarte {
     const eingeblendet = new Set(f.kategorien.filter((k) => k.eingeblendet).map((k) => k.id));
     const sperrAus = new Set(this.bild.value()?.flusssperren?.aus ?? []);
     const namen = this.standortNamen();
+    const verborgen = this.markierungenAus();
     for (const s of f.standorte) {
-      if (!s.aktiv || (s.kategorieId && !eingeblendet.has(s.kategorieId))) {
+      if (
+        !s.aktiv ||
+        verborgen.has('fs:' + s.id) ||
+        (s.kategorieId && !eingeblendet.has(s.kategorieId))
+      ) {
         continue;
       }
       const farbe = farbeOk(s.farbe, '#1f6fd1');

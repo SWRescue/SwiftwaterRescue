@@ -865,6 +865,10 @@
       "uuids": "UUID invalide dans la liste.",
       "verbund": "Le chargement n'est pas autorisé ici.",
       "voll": "Ce véhicule ne peut pas le transporter (type ou maximum)."
+    },
+    "telefon": {
+      "ungueltig": "Numéro de téléphone invalide.",
+      "nur_verwaltung": "Le numéro de téléphone est géré par l’administration."
     }
   },
   "recht": {
@@ -1410,7 +1414,9 @@
     "zeigen": "Afficher",
     "rettlinge_Vermisst": "Disparues",
     "rettlinge_StandortBekannt": "Position connue",
-    "rettlinge_Gerettet": "Secourues"
+    "rettlinge_Gerettet": "Secourues",
+    "laufenden_oeffnen": "Vers l’intervention en cours",
+    "gemerkt": "Affichée"
   },
   "alarm": {
     "alarm": "Alarme",
@@ -1667,7 +1673,8 @@
       "lagebild": "Rapport de situation",
       "oeffentlich": "Vue publique",
       "partner": "Organisations partenaires",
-      "unwetter": "Alertes intempéries"
+      "unwetter": "Alertes intempéries",
+      "markierungen": "Repères"
     },
     "objekt_uebernehmen": "Reprendre comme emplacement fixe",
     "objekt_uebernommen": "Repris comme emplacement fixe.",
@@ -1766,7 +1773,9 @@
       "Warnung": "Mettre en évidence sur la carte et avertir au toucher.",
       "Sperre": "La zone de recherche se termine ici (barrage).",
       "Schwall": "Attention éclusée : le niveau peut monter rapidement."
-    }
+    },
+    "priorisiert": "Prioritaire",
+    "priorisiert_hinweis": "Les emplacements de cette catégorie figurent toujours en tête de la fenêtre « Repères », indépendamment de la zone d’intervention."
   },
   "lageeinstellungen": {
     "titel": "Situation",
@@ -3545,5 +3554,36 @@
     "frage": "Abandonner les modifications non enregistrées ?\n\nLes modifications de cette section seront perdues.",
     "verwerfen": "Abandonner",
     "bleiben": "Continuer"
+  },
+  "markierungen": {
+    "pls": "DPC",
+    "lage": "Situation",
+    "punkte": "Repères",
+    "bereiche": "Zones",
+    "linien": "Lignes",
+    "zeigen": "Afficher",
+    "keine": "Aucun repère.",
+    "ohne_kategorie": "Sans catégorie",
+    "abschnitt": {
+      "prio": "Prioritaires",
+      "im": "Dans la zone d’intervention",
+      "aus": "Hors de la zone d’intervention",
+      "alle": "Emplacements fixes"
+    }
+  },
+  "direktanruf": {
+    "titel": "Appel direct",
+    "erklaerung": "Afficher les numéros de téléphone des participants pendant l’intervention. La fonction «Appel direct» doit aussi être activée pour le type d’intervention. Seuls les participants de l’intervention voient les numéros.",
+    "feld": {
+      "anzeigen": "Afficher les numéros de téléphone pendant l’intervention",
+      "anrufen": "Afficher le bouton «Appeler»",
+      "selbst": "Chaque personne gère son propre numéro (sinon uniquement la gestion des utilisateurs)",
+      "nurLeitung": "Numéros uniquement pour la direction d’intervention"
+    },
+    "knopf": "Appeler",
+    "mein_telefon": "Numéro de téléphone",
+    "telefon": "Numéro de téléphone",
+    "telefon_hinweis": "Pour l’appel direct pendant l’intervention, si l’organisation l’a activé.",
+    "nur_verwaltung": "Le numéro de téléphone est géré par l’administration."
   }
 }

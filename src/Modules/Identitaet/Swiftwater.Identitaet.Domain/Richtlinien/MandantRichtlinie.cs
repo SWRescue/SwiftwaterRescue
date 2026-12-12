@@ -54,4 +54,24 @@ public sealed class MandantRichtlinie : Entity<MandantId>
     }
 
     public void ZweiFaktorVerlangen(bool wert) => ZweiFaktorVerlangt = wert;
+
+    /// <summary>Direktanruf (EK-10): Nummer bei den Einsatzkräften anzeigen.</summary>
+    public bool TelefonAnzeigen { get; private set; }
+
+    /// <summary>Knopf «Anrufen».</summary>
+    public bool TelefonAnrufen { get; private set; } = true;
+
+    /// <summary>Jede Person pflegt ihre Nummer selbst im Profil; sonst nur die Benutzerverwaltung.</summary>
+    public bool TelefonSelbst { get; private set; } = true;
+
+    /// <summary>Nummern nur für die Einsatzleitung statt für alle Teilnehmenden.</summary>
+    public bool TelefonNurLeitung { get; private set; }
+
+    public void DirektanrufSetzen(bool anzeigen, bool anrufen, bool selbst, bool nurLeitung)
+    {
+        TelefonAnzeigen = anzeigen;
+        TelefonAnrufen = anrufen;
+        TelefonSelbst = selbst;
+        TelefonNurLeitung = nurLeitung;
+    }
 }

@@ -11,6 +11,8 @@ import { FormsModule } from '@angular/forms';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
 import { Api } from '../../core/api/generiert/api';
+import { meinTelefonAbfragen } from '../../core/api/generiert/fn/organisation/mein-telefon-abfragen';
+import { meinTelefonSetzen } from '../../core/api/generiert/fn/organisation/mein-telefon-setzen';
 import { meineAbwesenheitAendern } from '../../core/api/generiert/fn/verwaltung/meine-abwesenheit-aendern';
 import { meineAbwesenheitBeenden } from '../../core/api/generiert/fn/verwaltung/meine-abwesenheit-beenden';
 import { meineAbwesenheitErfassen } from '../../core/api/generiert/fn/verwaltung/meine-abwesenheit-erfassen';
@@ -147,6 +149,35 @@ import { AbwesenheitForm, RegelForm, RegelText, Stand } from './verfuegbarkeit-f
         }
       </sw-karte>
 
+      @if (telefon.value(); as tel) {
+        <sw-karte [titel]="t('direktanruf.mein_telefon')" data-test="mein-telefon">
+          @if (tel.selbst) {
+            <form class="knoepfe" (ngSubmit)="telefonSpeichern()">
+              <label class="feld">
+                {{ t('direktanruf.telefon') }}
+                <input
+                  name="telefon"
+                  type="tel"
+                  autocomplete="tel"
+                  maxlength="30"
+                  [ngModel]="telefonEntwurf() ?? tel.telefon ?? ''"
+                  (ngModelChange)="telefonEntwurf.set($event)"
+                  data-test="telefon"
+                />
+              </label>
+              <button type="submit" [disabled]="aktion.laeuft()">
+                {{ t('allgemein.speichern') }}
+              </button>
+            </form>
+          } @else {
+            <p translate="no">{{ tel.telefon || '–' }}</p>
+          }
+          <p class="hinweis">
+            {{ t(tel.selbst ? 'direktanruf.telefon_hinweis' : 'direktanruf.nur_verwaltung') }}
+          </p>
+        </sw-karte>
+      }
+
       <sw-karte [titel]="t('gruppen.meine')" data-test="meine-gruppen">
         @for (g of meineGruppen(); track g.id) {
           <span class="chip"
@@ -240,6 +271,12 @@ export class MeineAngaben {
     loader: ({ params: mandant }) => this.api.invoke(meineAusbildungAbfragen, { mandant }),
   });
 
+  protected readonly telefon = resource({
+    params: () => this.mandant(),
+    loader: ({ params: mandant }) => this.api.invoke(meinTelefonAbfragen, { mandant }),
+  });
+  protected readonly telefonEntwurf = signal<string | null>(null);
+
   protected readonly abwesenheitOffen = signal<string | null>(null);
   protected readonly regelOffen = signal<string | null>(null);
   protected readonly neueFaehigkeit = signal('');
@@ -267,6 +304,18 @@ export class MeineAngaben {
       (f) => f.aktiv && f.selbstErfassbar && this.staende().has(f.id),
     ),
   );
+
+  protected async telefonSpeichern(): Promise<void> {
+    const telefon = leer(this.telefonEntwurf() ?? this.telefon.value()?.telefon ?? '');
+    if (
+      await this.aktion.ausfuehren('organisation.gespeichert', () =>
+        this.api.invoke(meinTelefonSetzen, { mandant: this.kontext.kennung(), body: { telefon } }),
+      )
+    ) {
+      this.telefonEntwurf.set(null);
+      this.telefon.reload();
+    }
+  }
 
   protected async abwesenheitSpeichern(
     id: string | null,

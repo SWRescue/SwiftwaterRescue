@@ -62,6 +62,7 @@ interface KategorieEntwurf {
   id: string | null;
   name: string;
   eingeblendet: boolean;
+  priorisiert: boolean;
 }
 
 interface EigenschaftEntwurf {
@@ -375,6 +376,11 @@ const zahl = (w: number | string) => Number(w);
                 <input name="eingeblendet" type="checkbox" [(ngModel)]="k.eingeblendet" />
                 {{ t('standorte.eingeblendet') }}
               </label>
+              <label class="feld zeile">
+                <input name="priorisiert" type="checkbox" [(ngModel)]="k.priorisiert" />
+                {{ t('standorte.priorisiert') }}
+              </label>
+              <small class="hinweis">{{ t('standorte.priorisiert_hinweis') }}</small>
               <div class="knoepfe">
                 <button class="haupt" type="submit" [disabled]="aktion.laeuft()">
                   {{ t('allgemein.speichern') }}
@@ -407,6 +413,9 @@ const zahl = (w: number | string) => Number(w);
                     <span translate="no">{{ k.name }}</span>
                     @if (!k.eingeblendet) {
                       <span class="chip">{{ t('standorte.ausgeblendet') }}</span>
+                    }
+                    @if (k.priorisiert) {
+                      <span class="chip">{{ t('standorte.priorisiert') }}</span>
                     }
                   </td>
                   <td class="knoepfe">
@@ -676,14 +685,18 @@ export class FesteStandorte {
     this.nachfrage.set(null);
     this.kategorie.set(
       k
-        ? { id: k.id, name: k.name, eingeblendet: k.eingeblendet }
-        : { id: null, name: '', eingeblendet: true },
+        ? { id: k.id, name: k.name, eingeblendet: k.eingeblendet, priorisiert: !!k.priorisiert }
+        : { id: null, name: '', eingeblendet: true, priorisiert: false },
     );
   }
 
   protected async kategorieSpeichern(k: KategorieEntwurf): Promise<void> {
     const mandant = this.kontext.kennung();
-    const body = { name: k.name.trim(), eingeblendet: k.eingeblendet };
+    const body = {
+      name: k.name.trim(),
+      eingeblendet: k.eingeblendet,
+      priorisiert: k.priorisiert,
+    };
     const ok = await this.aktion.ausfuehren('organisation.gespeichert', () =>
       k.id
         ? this.api.invoke(standortkategorieAendern, { mandant, id: k.id, body })

@@ -14,6 +14,7 @@ import { mitgliedAufnehmen } from '../../core/api/generiert/fn/organisation/mitg
 import { mitgliedDeaktivieren } from '../../core/api/generiert/fn/organisation/mitglied-deaktivieren';
 import { mitgliedEntfernen } from '../../core/api/generiert/fn/organisation/mitglied-entfernen';
 import { mitgliedReaktivieren } from '../../core/api/generiert/fn/organisation/mitglied-reaktivieren';
+import { mitgliedTelefonSetzen } from '../../core/api/generiert/fn/organisation/mitglied-telefon-setzen';
 import { mitgliederAbfragen } from '../../core/api/generiert/fn/organisation/mitglieder-abfragen';
 import { passwortZuruecksetzen } from '../../core/api/generiert/fn/organisation/passwort-zuruecksetzen';
 import { rollenAbfragen } from '../../core/api/generiert/fn/organisation/rollen-abfragen';
@@ -89,6 +90,7 @@ export class Mitglieder {
   protected readonly offen = signal<string | null>(null);
   protected readonly auswahl = signal<string[]>([]);
   protected readonly neuesPasswort = signal('');
+  protected readonly telefon = signal('');
   protected readonly nachfrage = signal<string | null>(null);
 
   protected readonly aufnehmenOffen = signal(false);
@@ -107,6 +109,7 @@ export class Mitglieder {
     this.offen.set(schliessen ? null : mitglied.kontoId);
     this.auswahl.set([...mitglied.rollen]);
     this.neuesPasswort.set('');
+    this.telefon.set(mitglied.telefon ?? '');
     this.nachfrage.set(null);
     this.meldung.set(null);
   }
@@ -136,6 +139,16 @@ export class Mitglieder {
       });
       this.neuesPasswort.set('');
     });
+  }
+
+  protected telefonSetzen(kontoId: string): Promise<void> {
+    return this.ausfuehren('organisation.gespeichert', () =>
+      this.api.invoke(mitgliedTelefonSetzen, {
+        mandant: this.mandant(),
+        kontoId,
+        body: { telefon: this.telefon().trim() || null },
+      }),
+    );
   }
 
   protected zweiFaktorZuruecksetzen(kontoId: string): Promise<void> {

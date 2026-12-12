@@ -710,6 +710,22 @@ export function imSuchgebiet(s: Suchgebiet, p: LL): boolean {
   );
 }
 
+/** Abstand von p zum Suchgebiet in Metern; 0 = im Suchgebiet (MB-18). */
+export function abstandSuchgebiet(s: Suchgebiet, p: LL): number {
+  let best = Infinity;
+  for (const t of s.teile) {
+    if (t.kreis) {
+      best = Math.min(best, Math.max(0, distanz(p, t.kreis) - t.kreis.r));
+    }
+    for (const l of t.linien) {
+      for (let j = 1; j < l.length; j++) {
+        best = Math.min(best, Math.max(0, streckenabstand(l[j - 1], l[j], p) - UFER_M));
+      }
+    }
+  }
+  return best;
+}
+
 /* ---------- Abgesuchte Strecken (AS) ---------- */
 
 export interface Abschnitt {

@@ -44,6 +44,7 @@ public sealed record RolleSpeichernAnfrage(
 /// <param name="LetzteAnmeldungAm">Letzte Anmeldung (UTC).</param>
 /// <param name="Deaktiviert">Deaktiviert (BE-06): kein Zugriff, Daten bleiben, reaktivierbar.</param>
 /// <param name="Profilbild">Profilbild als Data-URL (BE-09).</param>
+/// <param name="Telefon">Telefonnummer für den Direktanruf (EK-10).</param>
 public sealed record MitgliedDto(
     Guid KontoId,
     string Anmeldename,
@@ -55,7 +56,8 @@ public sealed record MitgliedDto(
     bool ZweiFaktorAktiv,
     DateTimeOffset? LetzteAnmeldungAm,
     bool Deaktiviert,
-    string? Profilbild);
+    string? Profilbild,
+    string? Telefon = null);
 
 /// <summary>Ergebnis des Entfernens einer Person (BE-07).</summary>
 /// <param name="KontoGeloescht">Das Konto gehörte zu keiner weiteren Organisation und wurde ganz gelöscht.</param>

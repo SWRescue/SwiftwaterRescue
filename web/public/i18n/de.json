@@ -865,6 +865,10 @@
       "uuids": "Ungültige UUID in der Liste.",
       "verbund": "Verladen ist hier nicht erlaubt.",
       "voll": "Dieses Fahrzeug kann es nicht aufnehmen (Art oder Höchstzahl)."
+    },
+    "telefon": {
+      "ungueltig": "Ungültige Telefonnummer.",
+      "nur_verwaltung": "Die Telefonnummer pflegt die Verwaltung."
     }
   },
   "recht": {
@@ -1410,7 +1414,9 @@
     "zeigen": "Zeigen",
     "rettlinge_Vermisst": "Vermisst",
     "rettlinge_StandortBekannt": "Standort bekannt",
-    "rettlinge_Gerettet": "Gerettet"
+    "rettlinge_Gerettet": "Gerettet",
+    "laufenden_oeffnen": "Zum laufenden Einsatz",
+    "gemerkt": "Angezeigt"
   },
   "alarm": {
     "alarm": "Alarm",
@@ -1667,7 +1673,8 @@
       "lagebild": "Lagebild",
       "oeffentlich": "Öffentliche Ansicht",
       "partner": "Partnerorganisationen",
-      "unwetter": "Unwetterwarnungen"
+      "unwetter": "Unwetterwarnungen",
+      "markierungen": "Markierungen"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
     "objekt_uebernommen": "Als fester Standort übernommen.",
@@ -1766,7 +1773,9 @@
       "Warnung": "Auf der Karte hervorheben und beim Antippen warnen.",
       "Sperre": "Das Suchgebiet endet hier (Flusssperre).",
       "Schwall": "Achtung Schwall: Wasserstand kann rasch steigen."
-    }
+    },
+    "priorisiert": "Priorisiert",
+    "priorisiert_hinweis": "Standorte dieser Kategorie stehen im Fenster «Markierungen» immer zuoberst, unabhängig vom Einsatzgebiet."
   },
   "lageeinstellungen": {
     "titel": "Lage",
@@ -3545,5 +3554,36 @@
     "frage": "Ungespeicherte Änderungen verwerfen?\n\nDie Änderungen in diesem Bereich gehen verloren.",
     "verwerfen": "Verwerfen",
     "bleiben": "Weiter bearbeiten"
+  },
+  "markierungen": {
+    "pls": "PLS",
+    "lage": "Lage",
+    "punkte": "Markierungen",
+    "bereiche": "Bereiche",
+    "linien": "Linien",
+    "zeigen": "Zeigen",
+    "keine": "Keine Markierungen.",
+    "ohne_kategorie": "Ohne Kategorie",
+    "abschnitt": {
+      "prio": "Priorisiert",
+      "im": "Im Einsatzgebiet",
+      "aus": "Ausserhalb des Einsatzgebiets",
+      "alle": "Feste Standorte"
+    }
+  },
+  "direktanruf": {
+    "titel": "Direktanruf",
+    "erklaerung": "Telefonnummern der Teilnehmenden im Einsatz anzeigen. Zusätzlich muss die Funktion «Direktanruf» beim Einsatztyp eingeschaltet sein. Die Nummern sehen nur Teilnehmende des Einsatzes.",
+    "feld": {
+      "anzeigen": "Telefonnummern im Einsatz anzeigen",
+      "anrufen": "Knopf «Anrufen» zeigen",
+      "selbst": "Jede Person pflegt ihre Nummer selbst (sonst nur die Benutzerverwaltung)",
+      "nurLeitung": "Nummern nur für die Einsatzleitung"
+    },
+    "knopf": "Anrufen",
+    "mein_telefon": "Telefonnummer",
+    "telefon": "Telefonnummer",
+    "telefon_hinweis": "Für den Direktanruf im Einsatz, wenn die Organisation ihn eingeschaltet hat.",
+    "nur_verwaltung": "Die Telefonnummer pflegt die Verwaltung."
   }
 }
