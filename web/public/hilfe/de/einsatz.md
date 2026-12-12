@@ -8,6 +8,8 @@ Die Lagekarte ist der Arbeitsplatz im Einsatz. Die Karte füllt den ganzen Bilds
 
 ![Menü](img/menue.png)
 
+Oben im Menü steht der Einsatz auf einen Blick: Alarmzeit, Zeit des PLS, Fliessgeschwindigkeit und, wenn sie läuft, die Aufzeichnung.
+
 Das Menü (☰ oben links) öffnet:
 
 - **Einsatz**: Teilnahme, Einsatzkräfte, Nachrichten, Rettlinge, Externe und Einsatzlog,
@@ -60,6 +62,8 @@ Mit dem kleinen Knopf darunter klappst du die Knöpfe ein; eingeklappt zeigt er 
 
 ## Karte ohne Einsatz {#karte}
 
+Ohne laufenden Einsatz zeigt die Seite «Einsätze» oben Hinweise: Ausbildungen, die abgelaufen sind, bald ablaufen oder als Pflicht fehlen, und Checklisten, die nach einem Einsatz noch offen sind. Ein Tipp darauf öffnet die Übersicht.
+
 Unter «Einsätze» öffnet «🗺 Karte» die Übersichtskarte. Sie zeigt deinen Standort und alle aktiven festen Standorte; trifft dein Standort erst später ein, folgt die Ansicht in den ersten 20 Sekunden, solange du die Karte nicht selbst bewegst. Der Knopf 📍 öffnet die Liste der festen Standorte nach Kategorie: Häkchen blenden einzelne Standorte oder ganze Kategorien aus (das Gerät merkt sich die Wahl), «Zeigen» springt hin, 🧭 navigiert. Hat ein Standort Navigationspunkte (Zufahrt, Parkplatz), wählst du einen davon; der nächste steht zuoberst.
 
 ## Notruf (SOS) {#sos}
@@ -68,7 +72,7 @@ Den roten Knopf SOS einige Sekunden gedrückt halten. Danach läuft ein kurzer C
 
 ## Wasserzeit und Totmann {#wasserzeit}
 
-Wer ins Wasser geht, startet die Wasserzeit. Vor dem Richtwert (abhängig von der Wassertemperatur) warnt die App, beim Richtwert meldet sie es der Einsatzleitung. Der Totmann fragt nach einer Zeit ohne Bewegung «Alles in Ordnung?»; ohne «Alles ok» löst er einen Notruf aus.
+Wer ins Wasser geht, startet die Wasserzeit. Vor dem Richtwert (abhängig von der Wassertemperatur) warnt die App, beim Richtwert meldet sie es der Einsatzleitung. Die laufende Zeit steht als Chip unter dem Marker der Person, in der Personeninfo und im Fenster «Einsatzkräfte»; deine eigene oben auf der Karte. Gelb heisst Vorwarnung (Standard 75 % des Richtwerts), rot heisst Richtwert erreicht. Der Totmann fragt nach einer Zeit ohne Bewegung «Alles in Ordnung?»; ohne «Alles ok» löst er einen Notruf aus.
 
 ## Funk {#funk}
 

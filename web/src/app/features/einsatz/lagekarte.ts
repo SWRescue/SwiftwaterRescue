@@ -36,7 +36,7 @@ import { MessstationDto } from '../../core/api/generiert/models/messstation-dto'
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
 import { DemoModus } from '../../core/demo/demo-modus';
 import { Sicherheitsleiste } from '../sicherheit/sicherheitsleiste';
-import { Sicherheitsstand } from '../sicherheit/sicherheitsstand';
+import { Sicherheitsstand, wasserzeitChips } from '../sicherheit/sicherheitsstand';
 import { Wasserzeit } from '../sicherheit/wasserzeit';
 import { Pegel, neueWarnungen, stationText, warnungText } from '../umwelt/pegel';
 import { standortUebernehmen } from '../../core/api/generiert/fn/lage-verwaltung/standort-uebernehmen';
@@ -475,6 +475,16 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
           {{ t('lage.nicht_angenommen') }}
         </button>
       }
+      @if (eigeneWasserzeit(); as w) {
+        <button
+          class="wz-oben"
+          [class]="'wz-oben stufe' + w.stufe"
+          data-test="wasserzeit-eigen"
+          (click)="fenster.set('wasserzeit')"
+        >
+          {{ t('sicherheit.wasserzeit') }} {{ w.text }}
+        </button>
+      }
       @if (folgen(); as f) {
         <div class="folgen-chip" data-test="folgen">
           {{ t('lage.folgen_aktiv', { name: kontoName(f) }) }}
@@ -498,6 +508,24 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
           </header>
           @switch (fenster()) {
             @case ('menue') {
+              @if (lage.value(); as l) {
+                <dl class="menuekopf" data-test="menuekopf">
+                  <dt>{{ t('lage.kopf.alarm') }}</dt>
+                  <dd>{{ l.einsatz.alarmzeit | date: 'dd.MM. HH:mm' }}</dd>
+                  @if (bild.value()?.pls; as p) {
+                    <dt>{{ t('lage.pls') }}</dt>
+                    <dd>{{ p.zeit | date: 'dd.MM. HH:mm' }}</dd>
+                  }
+                  @if (an('area')) {
+                    <dt>{{ t('lage.kopf.fliess') }}</dt>
+                    <dd>{{ fliessText() ?? t('lage.kopf.fehlt') }}</dd>
+                  }
+                  @if (l.einsatz.aufzeichnung && l.einsatz.aufzeichnung !== 'Aus') {
+                    <dt>{{ t('lage.kopf.aufzeichnung') }}</dt>
+                    <dd>{{ t('aufzeichnung.stand_' + l.einsatz.aufzeichnung) }}</dd>
+                  }
+                </dl>
+              }
               <nav class="menue" data-test="menueliste">
                 <a routerLink="..">← {{ t('einsatz.titel') }}</a>
                 <a routerLink="/hilfe/einsatz" target="_blank" data-test="menue-hilfe"
@@ -1364,6 +1392,7 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
             <sw-einsatz
               [id]="id()"
               [teil]="teil.fenster"
+              [wasserzeiten]="wasserzeitJe()"
               [aufKarte]="true"
               [navigation]="rettlingNavi()"
               (fundort)="modusStart({ art: 'fundort', rettlingId: $event })"
@@ -1559,6 +1588,39 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
     .fenster input,
     .fenster select {
       font-size: 16px;
+    }
+    .wz-oben {
+      position: absolute;
+      top: calc(env(safe-area-inset-top) + 0.6rem);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 650;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      border: 0;
+      background: #1f6fd1;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .wz-oben.stufe1 {
+      background: #e0a800;
+      color: #000;
+    }
+    .wz-oben.stufe2 {
+      background: #c0392b;
+    }
+    .menuekopf {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.15rem 0.6rem;
+      margin: 0 0 0.6rem;
+      font-size: 0.85rem;
+    }
+    .menuekopf dt {
+      opacity: 0.7;
+    }
+    .menuekopf dd {
+      margin: 0;
     }
     .menue {
       display: grid;
@@ -2029,9 +2091,12 @@ export class Lagekarte {
       const k = l.einsatzkraefte.find((x) => x.kontoId === a.kontoId);
       const option = l.einrueckoptionen.find((o) => o.id === k?.einrueckoptionId)?.name ?? '';
       const status = l.status?.find((s) => s.code === k?.status)?.name ?? '';
-      return [[rolle(k?.spezialrolleId), option].filter((x) => x).join(' · '), status].filter(
-        (x) => x,
-      );
+      const wz = this.wasserzeitJe().get(a.kontoId);
+      return [
+        [rolle(k?.spezialrolleId), option].filter((x) => x).join(' · '),
+        status,
+        wz ? `${this.text('sicherheit.wasserzeit')}: ${wz.text}` : '',
+      ].filter((x) => x);
     }
     if (a.externId) {
       const x = l.externe.find((e) => e.id === a.externId);
@@ -2160,6 +2225,22 @@ export class Lagekarte {
   private readonly fliess = computed(() => {
     const f = this.bild.value()?.fliessgeschwindigkeit;
     return f == null ? null : Number(f);
+  });
+
+  /** WZT-05: laufende Wasserzeiten je Konto für Chips an Personen und im Fenster «Einsatzkräfte». */
+  protected readonly wasserzeitJe = computed(() => {
+    const st = this.sicherheit.stand.hasValue() ? this.sicherheit.stand.value() : undefined;
+    return wasserzeitChips(st?.wasserzeitAn ? st.wasserzeiten : [], this.jetzt());
+  });
+  protected readonly eigeneWasserzeit = computed(() => {
+    const ich = this.lage.value()?.ich.kontoId;
+    return ich ? (this.wasserzeitJe().get(ich) ?? null) : null;
+  });
+
+  /** KA-11: Fliessgeschwindigkeit für den Menükopf. */
+  protected readonly fliessText = computed(() => {
+    const f = this.fliess();
+    return f == null ? null : this.tempo(f);
   });
 
   /** Suchgebiet als Linienzüge für das Lagebild (LO-21): Linien, Ränder der Flächen und Kreise. */
@@ -3000,6 +3081,21 @@ export class Lagekarte {
         farbe(k.spezialrolleId),
         k.name,
       );
+      const wz = this.wasserzeitJe().get(k.kontoId);
+      if (wz) {
+        z.addLayer(
+          L.marker([p.lat, p.lon], {
+            interactive: false,
+            keyboard: false,
+            icon: L.divIcon({
+              className: 'sw-wz-chip stufe' + wz.stufe,
+              html: esc(wz.text),
+              iconSize: [52, 18],
+              iconAnchor: [26, -16],
+            }),
+          }),
+        );
+      }
       mk.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
         this.waehlen({

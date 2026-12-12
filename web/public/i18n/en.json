@@ -1725,7 +1725,13 @@
     "nachrichten": "Messages",
     "knoepfe_auf": "Show map buttons",
     "knoepfe_zu": "Hide map buttons",
-    "fliess_ms": "Flow speed in m/s"
+    "fliess_ms": "Flow speed in m/s",
+    "kopf": {
+      "alarm": "Alarm",
+      "fliess": "Flow velocity",
+      "fehlt": "not set",
+      "aufzeichnung": "Recording"
+    }
   },
   "standorte": {
     "titel": "Fixed locations",
@@ -3585,5 +3591,11 @@
     "telefon": "Phone number",
     "telefon_hinweis": "For direct calls during a mission, if your organisation has switched them on.",
     "nur_verwaltung": "The phone number is maintained by the administration."
+  },
+  "hinweise": {
+    "ausbildung_abgelaufen": "Training expired",
+    "ausbildung_laeuft_bald_ab": "Training expires soon",
+    "ausbildung_fehlt": "Mandatory training missing",
+    "checklisten": "{{anzahl}} open checklists after missions"
   }
 }

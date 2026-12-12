@@ -14,7 +14,7 @@ Die Liste zeigt alle Browser und Apps, in denen du angemeldet bist. «Abmelden»
 
 ## Sprache {#sprache}
 
-Die Oberfläche gibt es auf Deutsch, Englisch, Französisch und Italienisch. Inhalte der Organisation (Einsatztypen, Meldungen, Dokumente) bleiben in der Sprache, in der sie erfasst wurden.
+Die Oberfläche gibt es auf Deutsch, Englisch, Französisch und Italienisch. Inhalte der Organisation (Einsatztypen, Meldungen, Dokumente) bleiben in der Sprache, in der sie erfasst wurden. Datum und Zahlen erscheinen im Schweizer Format der gewählten Sprache (z. B. 12.12.26 und 1’234.5 auf Deutsch).
 
 ## Einheit der Geschwindigkeit {#einheit}
 

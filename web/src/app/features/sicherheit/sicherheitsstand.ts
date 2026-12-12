@@ -62,3 +62,38 @@ export function uhr(sekunden: number): string {
   const r = String(s % 60).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
 }
+
+/** Laufende Wasserzeit einer Person für Chips (WZT-05). */
+export interface WasserzeitChip {
+  text: string;
+  /** 0 = normal, 1 = gelb (Vorwarnung), 2 = rot (Richtwert erreicht). */
+  stufe: number;
+}
+
+/**
+ * Laufende Wasserzeiten je Konto (WZT-05): gelb ab der Vorwarnung (Standard 75 % des Richtwerts), rot ab 100 %.
+ * Die Stufe des Servers gilt als Untergrenze, falls er strenger eingestellt ist.
+ */
+export function wasserzeitChips(
+  liste: readonly {
+    kontoId: string;
+    start: string;
+    richtwertS: number | string;
+    stufe: number | string;
+  }[],
+  jetztS: number,
+  vorwarnung = 0.75,
+): Map<string, WasserzeitChip> {
+  const aus = new Map<string, WasserzeitChip>();
+  for (const w of liste) {
+    const dauer = Math.max(0, jetztS - Date.parse(w.start) / 1000);
+    const richtwert = Number(w.richtwertS);
+    const anteil = richtwert > 0 ? dauer / richtwert : 0;
+    const lokal = anteil >= 1 ? 2 : anteil >= vorwarnung ? 1 : 0;
+    aus.set(w.kontoId, {
+      text: uhr(dauer),
+      stufe: Math.max(lokal, Math.min(2, Number(w.stufe) || 0)),
+    });
+  }
+  return aus;
+}
