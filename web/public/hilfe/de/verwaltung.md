@@ -61,6 +61,22 @@ Welche Funktionen der App für die Organisation grundsätzlich zur Verfügung st
 
 Standorte wie Bootshaus, Materialdepot oder Einwasserstellen, die in jedem Einsatz auf der Karte erscheinen.
 
+## Fahrzeuge {#fahrzeuge}
+
+Fahrzeuge mit einem Bluetooth-Beacon (iBeacon) erscheinen im Einsatz auf der Karte, sobald ein Gerät der Teilnehmenden sie sieht.
+
+**Fahrzeuge**: Name, Art, Kürzel, Farbe, Beschreibung und Beacon (UUID, Major, Minor; UUID leer = Standard-UUID der Organisation). «Verladen auf» legt fest, auf welchem Fahrzeug es ohne Einsatz steht oder hängt; «Standort» setzt den Standort ohne Einsatz von Hand, etwa das Depot.
+
+**Arten**: Name, Symbol, ob die Art Personen aufnimmt und ob sie ein Wasserfahrzeug ist. Unter «Kann aufnehmen» stehen die Arten, die dieses Fahrzeug tragen oder ziehen kann, mit der Höchstzahl je Art und insgesamt. Arten mit Fahrzeugen lassen sich nur deaktivieren.
+
+**Einstellungen**: wer Fahrzeuge im und ohne Einsatz sieht (ohne Einsatz auch nur Personen mit dem Recht «Fahrzeuge sehen»), nach wie vielen Minuten ohne Sichtung der Marker blass wird, Meldeabstände, ob Geräte auch ausserhalb von Einsätzen melden dürfen, ob das Verladen automatisch erkannt wird (gleicher Ort, gleiche Bewegung) und ob Personen ab einer Signalstärke als «an Bord» gelten.
+
+Auf der Lagekarte steht je Verbund ein Marker an der Spitze, etwa das Zugfahrzeug mit Anhänger und Boot. Das Popup zeigt Art, letzte Sichtung, Batterie, Mängel, Personen an Bord und die geladenen Fahrzeuge; Teilnehmende und die Einsatzleitung verladen und laden dort von Hand ab. Verladen, Abladen und die erste Sichtung stehen im Einsatzlog, die Spur im Replay.
+
+## Mängel {#maengel}
+
+Mängelliste je Fahrzeug: Mangel erfassen (einsatzrelevant ja/nein), bearbeiten, beheben mit Bemerkung, wieder öffnen oder löschen. «Als nicht einsatzbereit melden» kennzeichnet ein Fahrzeug mit Grund. Einsatzrelevante offene Mängel und «nicht einsatzbereit» erscheinen im Einsatz beim Fahrzeug auf der Lagekarte (durchgestrichener Marker mit rotem Rand).
+
 ## Lage {#lage}
 
 Kartenanbieter, Gewässernetz und Vorgaben für Suchgebiet, Fliessgeschwindigkeit und Markierungen.

@@ -669,9 +669,11 @@ export class ReplayAnsicht {
           ? '#dc2626'
           : s.art === 'Helikopter'
             ? '#7c3aed'
-            : rolle
-              ? farbeOk(rolle.farbe)
-              : '#2563eb';
+            : s.art === 'Fahrzeug'
+              ? '#0d9488'
+              : rolle
+                ? farbeOk(rolle.farbe)
+                : '#2563eb';
       return {
         schluessel: s.art + ':' + s.bezug,
         art: s.art,

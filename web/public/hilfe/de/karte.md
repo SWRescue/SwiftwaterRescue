@@ -2,7 +2,7 @@
 
 ## Grundkarte und Ebenen {#ebenen}
 
-Im Fenster «Ansicht» wählst du die Grundkarte (Standard: Luftbild swisstopo) und blendest Ebenen ein oder aus: Suchgebiet, Markierungen, Einsatzkräfte, Externe, Fotos, Messstationen, Helikopter, feste Standorte, Partnerorganisationen und Unwetterwarnungen. Gruppen mit Unterpunkten (Partnerorganisationen, Unwetterwarnungen) klappst du mit dem Pfeil rechts auf und zu, ohne das Häkchen zu ändern; das Gerät merkt sich, welche offen sind.
+Im Fenster «Ansicht» wählst du die Grundkarte (Standard: Luftbild swisstopo) und blendest Ebenen ein oder aus: Suchgebiet, Markierungen, Einsatzkräfte, Externe, Fotos, Messstationen, Helikopter, Fahrzeuge, feste Standorte, Partnerorganisationen und Unwetterwarnungen. Gruppen mit Unterpunkten (Partnerorganisationen, Unwetterwarnungen) klappst du mit dem Pfeil rechts auf und zu, ohne das Häkchen zu ändern; das Gerät merkt sich, welche offen sind.
 
 Ebenfalls im Fenster «Ansicht», gespeichert auf diesem Gerät:
 

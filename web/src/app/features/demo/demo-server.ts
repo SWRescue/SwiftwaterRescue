@@ -6,6 +6,7 @@ import { EinsatzlogDto } from '../../core/api/generiert/models/einsatzlog-dto';
 import { EinsatztypKurzDto } from '../../core/api/generiert/models/einsatztyp-kurz-dto';
 import { ExterneDto } from '../../core/api/generiert/models/externe-dto';
 import { HelikopterDto } from '../../core/api/generiert/models/helikopter-dto';
+import { FahrzeugeDto } from '../../core/api/generiert/models/fahrzeuge-dto';
 import { FesteStandorteDto } from '../../core/api/generiert/models/feste-standorte-dto';
 import { LagebildDto } from '../../core/api/generiert/models/lagebild-dto';
 import { MarkierungDto } from '../../core/api/generiert/models/markierung-dto';
@@ -516,6 +517,8 @@ export class DemoServer {
         });
       case 'helikopter':
         return ok(this.helikopter(e));
+      case 'fahrzeuge':
+        return ok(this.fahrzeuge(e));
       case 'absuche':
         return ok({ abschnitte: [], punkte: [], jetzt: iso(this.jetzt()) });
     }
@@ -626,6 +629,64 @@ export class DemoServer {
           kurs: Math.round(((-(jetzt / 120_000) * 360) % 360) + 360) % 360,
           gesehen: iso(jetzt),
           spur: [8, 7, 6, 5, 4, 3, 2, 1].map((i) => ort(jetzt - i * 5000)),
+        },
+      ],
+    };
+  }
+
+  /** Fahrzeuge im Beispiel (FZ-13): Tanklöschfahrzeug am PLS mit verladenem Boot, Anhänger daneben. */
+  fahrzeuge(e: DemoEinsatz): FahrzeugeDto {
+    if (!e.beispiel) {
+      return { sichtbar: true, verbindbar: true, blassMin: 10, fahrzeuge: [] };
+    }
+    const gesehen = iso(this.jetzt() - 30_000);
+    const basis = {
+      artId: 'demo-art',
+      batterieProzent: 80,
+      genauigkeitM: 5,
+      gesehen,
+      symbol: null,
+      maengel: [],
+      nichtEinsatzbereit: null,
+      vonHand: false,
+      anBord: [],
+      traeger: [],
+    };
+    const lat = BEISPIEL.pls.lat;
+    const lon = BEISPIEL.pls.lon;
+    return {
+      sichtbar: true,
+      verbindbar: true,
+      blassMin: 10,
+      fahrzeuge: [
+        {
+          ...basis,
+          id: 'demo-fz-1',
+          name: 'Mannschaftsfahrzeug (Demo)',
+          kuerzel: 'MTF',
+          art: 'Mannschaftsfahrzeug',
+          farbe: '#1565c0',
+          breite: lat + 0.0004,
+          laenge: lon + 0.0006,
+          nimmtPersonen: true,
+          wasserfahrzeug: false,
+          traegerId: null,
+          anBord: e.kraefte.slice(0, 2).map((k) => k.kontoId),
+        },
+        {
+          ...basis,
+          id: 'demo-fz-2',
+          name: 'Rettungsboot (Demo)',
+          kuerzel: 'RB',
+          art: 'Boot',
+          farbe: '#ef6c00',
+          breite: lat + 0.0004,
+          laenge: lon + 0.0006,
+          nimmtPersonen: true,
+          wasserfahrzeug: true,
+          traegerId: 'demo-fz-1',
+          vonHand: true,
+          maengel: ['Paddel fehlt'],
         },
       ],
     };

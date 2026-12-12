@@ -20,8 +20,8 @@ public sealed record AufgezeichneterEinsatzDto(Guid Id, string Typname, string T
 public sealed record AufzeichnungsabschnittDto(DateTimeOffset Von, DateTimeOffset? Bis);
 
 /// <summary>Spur einer Person, eines Rettlings oder eines Helikopters (AR-03).</summary>
-/// <param name="Art">Person, Rettling oder Helikopter.</param>
-/// <param name="Bezug">Konto, Rettling oder ICAO-Adresse.</param>
+/// <param name="Art">Person, Rettling, Helikopter oder Fahrzeug.</param>
+/// <param name="Bezug">Konto, Rettling, ICAO-Adresse oder Fahrzeug.</param>
 /// <param name="Name">Anzeigename.</param>
 /// <param name="SpezialrolleId">Spezialrolle am Einsatzende (nur Personen).</param>
 /// <param name="Punkte">[Sekunden seit Beginn des Replays, Breite, Länge], nach Zeit.</param>
@@ -78,6 +78,14 @@ public sealed record ReplayDto(
 /// <param name="Zeit">Zeit der Position.</param>
 public sealed record LuftfahrzeugPosition(string Hex, string Name, double Breite, double Laenge, DateTimeOffset Zeit);
 
+/// <summary>Position eines Fahrzeugs für die Aufzeichnung (FZ-10).</summary>
+/// <param name="FahrzeugId">Fahrzeug.</param>
+/// <param name="Name">Anzeigename.</param>
+/// <param name="Breite">WGS84.</param>
+/// <param name="Laenge">WGS84.</param>
+/// <param name="Zeit">Zeit der Sichtung.</param>
+public sealed record FahrzeugPosition(Guid FahrzeugId, string Name, double Breite, double Laenge, DateTimeOffset Zeit);
+
 /// <summary>Nimmt Positionen anderer Module in die Aufzeichnung auf (AR-03), z. B. Helikopter aus dem Modul Mittel.</summary>
 public interface IAufzeichnungsspur
 {
@@ -86,4 +94,7 @@ public interface IAufzeichnungsspur
     /// alle 10 Sekunden, auch wenn mehrere Apps gleichzeitig abfragen.
     /// </summary>
     Task LuftfahrzeugeAsync(Guid einsatzId, IReadOnlyList<LuftfahrzeugPosition> positionen, CancellationToken ct);
+
+    /// <summary>Speichert Fahrzeugpositionen (FZ-10), wenn der Einsatz aufgezeichnet wird; je Fahrzeug höchstens ein Punkt alle 10 Sekunden.</summary>
+    Task FahrzeugeAsync(Guid einsatzId, IReadOnlyList<FahrzeugPosition> positionen, CancellationToken ct);
 }

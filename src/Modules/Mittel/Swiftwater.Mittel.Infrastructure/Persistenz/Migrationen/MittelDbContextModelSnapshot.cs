@@ -48,6 +48,243 @@ namespace Swiftwater.Mittel.Infrastructure.Persistenz.Migrationen
                     b.ToTable("EinsatzHelikopter", "mittel");
                 });
 
+            modelBuilder.Entity("Swiftwater.Mittel.Domain.Fahrzeug", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("ArtId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("BatterieProzent")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("BatterieZeit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Beschreibung")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<double?>("Breite")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Farbe")
+                        .IsRequired()
+                        .HasMaxLength(7)
+                        .HasColumnType("nvarchar(7)");
+
+                    b.Property<bool>("Geloescht")
+                        .HasColumnType("bit");
+
+                    b.Property<double?>("GenauigkeitM")
+                        .HasColumnType("float");
+
+                    b.Property<int?>("GesamtMax")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset?>("Gesehen")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Kuerzel")
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
+                    b.Property<double?>("Laenge")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Mac")
+                        .HasMaxLength(17)
+                        .HasColumnType("nvarchar(17)");
+
+                    b.Property<int?>("Major")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Minor")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<string>("NichtEinsatzbereit")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<int>("Reihenfolge")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("Rssi")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<Guid?>("TraegerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Uuid")
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)");
+
+                    b.Property<bool>("VonHand")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Fahrzeuge", "mittel");
+                });
+
+            modelBuilder.Entity("Swiftwater.Mittel.Domain.Fahrzeugart", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Aktiv")
+                        .HasColumnType("bit");
+
+                    b.Property<int?>("GesamtMax")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)");
+
+                    b.Property<bool>("NimmtPersonen")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Reihenfolge")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Symbol")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<bool>("Wasserfahrzeug")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("_aufnahmen")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Aufnahmen");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Fahrzeugarten", "mittel");
+                });
+
+            modelBuilder.Entity("Swiftwater.Mittel.Domain.Fahrzeugeinstellungen", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AbstandAusserhalbMin")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AbstandEinsatzS")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("AusserhalbErlaubt")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Automatik")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("BlassMin")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InsassenRssi")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("Oeffentlich")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("PersonenImFahrzeug")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("SichtEinsatz")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<string>("SichtOhneEinsatz")
+                        .IsRequired()
+                        .HasMaxLength(15)
+                        .HasColumnType("nvarchar(15)");
+
+                    b.Property<string>("StandardUuid")
+                        .IsRequired()
+                        .HasMaxLength(36)
+                        .HasColumnType("nvarchar(36)");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("_weitereUuids")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)")
+                        .HasColumnName("WeitereUuids");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId")
+                        .IsUnique();
+
+                    b.ToTable("Fahrzeugeinstellungen", "mittel");
+                });
+
+            modelBuilder.Entity("Swiftwater.Mittel.Domain.Fahrzeugsichtung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double>("Breite")
+                        .HasColumnType("float");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FahrzeugId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("KontoId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double>("Laenge")
+                        .HasColumnType("float");
+
+                    b.Property<int?>("Rssi")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<DateTimeOffset>("Zeit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "EinsatzId", "FahrzeugId", "Zeit");
+
+                    b.ToTable("Fahrzeugsichtungen", "mittel");
+                });
+
             modelBuilder.Entity("Swiftwater.Mittel.Domain.Helikoptereinstellungen", b =>
                 {
                     b.Property<Guid>("Id")
@@ -116,6 +353,82 @@ namespace Swiftwater.Mittel.Infrastructure.Persistenz.Migrationen
                         .IsUnique();
 
                     b.ToTable("Helikoptereinstellungen", "mittel");
+                });
+
+            modelBuilder.Entity("Swiftwater.Mittel.Domain.Insasse", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FahrzeugId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("KontoId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset>("Seit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "EinsatzId", "KontoId")
+                        .IsUnique();
+
+                    b.ToTable("Insassen", "mittel");
+                });
+
+            modelBuilder.Entity("Swiftwater.Mittel.Domain.Mangel", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("Behoben")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("BehobenVon")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Bemerkung")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<bool>("Einsatzrelevant")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset>("Erfasst")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid?>("ErfasstVon")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("FahrzeugId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId");
+
+                    b.HasIndex("TenantId", "FahrzeugId");
+
+                    b.ToTable("Maengel", "mittel");
                 });
 #pragma warning restore 612, 618
         }

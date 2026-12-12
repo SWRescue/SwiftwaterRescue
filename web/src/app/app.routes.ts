@@ -159,6 +159,15 @@ export const routes: Routes = [
           import('./features/lage-verwaltung/standorte').then((m) => m.FesteStandorte),
       },
       {
+        path: 'fahrzeuge',
+        loadComponent: () =>
+          import('./features/mittel-verwaltung/fahrzeuge').then((m) => m.Fahrzeugverwaltung),
+      },
+      {
+        path: 'maengel',
+        loadComponent: () => import('./features/mittel-verwaltung/maengel').then((m) => m.Maengel),
+      },
+      {
         path: 'lage',
         loadComponent: () =>
           import('./features/lage-verwaltung/lage-einstellungen').then((m) => m.LageEinstellungen),

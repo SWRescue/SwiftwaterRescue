@@ -149,7 +149,7 @@ public sealed class AufzeichnungLoeschenHandler(EinsatzDienst dienst, IEnumerabl
     }
 }
 
-/// <summary>Helikopter-Positionen aus dem Modul Mittel in die Aufzeichnung (AR-03).</summary>
+/// <summary>Helikopter- und Fahrzeugpositionen aus dem Modul Mittel in die Aufzeichnung (AR-03, FZ-10).</summary>
 public sealed class Aufzeichnungsspur(EinsatzDienst dienst) : IAufzeichnungsspur
 {
     /// <summary>Mindestabstand zweier Punkte desselben Luftfahrzeugs.</summary>
@@ -172,6 +172,33 @@ public sealed class Aufzeichnungsspur(EinsatzDienst dienst) : IAufzeichnungsspur
             }
 
             Aufzeichnen.Punkt(dienst, e, Spurart.Helikopter, p.Hex, p.Name, p.Breite, p.Laenge, zeit);
+            neu = true;
+        }
+
+        if (neu)
+        {
+            await dienst.Speicher.SpeichernAsync(ct);
+        }
+    }
+
+    public async Task FahrzeugeAsync(Guid einsatzId, IReadOnlyList<FahrzeugPosition> positionen, CancellationToken ct)
+    {
+        if (positionen.Count == 0 || await dienst.Speicher.EinsatzAsync(einsatzId, ct) is not { ZeichnetAuf: true, Laeuft: true } e)
+        {
+            return;
+        }
+
+        var neu = false;
+        foreach (var p in positionen.DistinctBy(p => p.FahrzeugId))
+        {
+            var bezug = p.FahrzeugId.ToString("D");
+            var zeit = p.Zeit > dienst.Jetzt ? dienst.Jetzt : p.Zeit;
+            if (await dienst.Speicher.LetzterSpurpunktAsync(e.Id, bezug, ct) is { } letzte && zeit - letzte < Abstand)
+            {
+                continue;
+            }
+
+            Aufzeichnen.Punkt(dienst, e, Spurart.Fahrzeug, bezug, p.Name, p.Breite, p.Laenge, zeit);
             neu = true;
         }
 

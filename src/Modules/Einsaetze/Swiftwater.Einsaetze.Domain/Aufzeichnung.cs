@@ -27,6 +27,7 @@ public static class Spurart
     public const string Person = "Person";
     public const string Rettling = "Rettling";
     public const string Helikopter = "Helikopter";
+    public const string Fahrzeug = "Fahrzeug";
 }
 
 /// <summary>Ein aufgezeichneter Zeitraum (AR-04: Balken unter dem Zeitregler); offen, solange die Aufzeichnung läuft.</summary>

@@ -59,7 +59,7 @@ Regeln:
 | BE-09 | Identitaet | 2 | umgesetzt | Die Benutzerkarten in der Verwaltung zeigen Status, letzte Anmeldung und Passwort (gesetzt bzw. Wechsel … | Profilbild, Status-Chip, letzte Anmeldung, Passwort und Zwei-Faktor; Rollen und Einsatzgruppen als Chips |
 | BE-10 | Identitaet | 2 | umgesetzt | Die Benutzerliste ist nach aktiven und deaktivierten Personen getrennt (deaktivierte eingeklappt) und ab … | Suche immer sichtbar (Name, Anmeldename, E-Mail, Rolle, Gruppe) |
 | BE-11 | Identitaet | 1 | offen | Eigenes Recht «Geodaten übernehmen und abgleichen»: Objekte aus OpenStreetMap als feste Standorte … |  |
-| BE-12 | Identitaet | 1 | offen | Recht «Fahrzeuge ausserhalb von Einsätzen sehen», wirksam, wenn die Verwaltung die Sichtbarkeit ohne … |  |
+| BE-12 | Identitaet | 1 | umgesetzt | Recht «Fahrzeuge ausserhalb von Einsätzen sehen», wirksam, wenn die Verwaltung die Sichtbarkeit ohne … | 11k: Recht veh_home |
 | BE-13 | Identitaet | 1 | offen | Spezialrecht «Endgültig löschen»: zusammen mit dem Recht des Bereichs lassen sich auch Elemente löschen, … |  |
 | EI-01 | Einsatz | 4 | umgesetzt | Einsatz bzw. Übung starten mit Alarmmeldung; getrennte Knöpfe «Einsatz starten» und «Übung starten», je … | Start mit Typwahl und Meldung; Übungen sind eigene Einsatztypen, der Knopf «Starten» zeigt nur Typen mit Startrecht. Getrennte Knöpfe je Typ in der Einsatz-App mit Etappe 5 |
 | EI-02 | Einsatz | 4 | umgesetzt | Der Zeitpunkt des Alarmeingangs kann beim Start übersteuert werden (AG). | Alarmzeit beim Start, nicht in der Zukunft |
@@ -363,21 +363,21 @@ Regeln:
 | FK-10 | Kommunikation | 7 | umgesetzt | Die Einsatzleitung erstellt je Organisation einen Link für Externe (Kanal, nur hören oder hören und … | Link mit QR-Code, Gastseite `/gast/funk/<mandant>/<token>` |
 | FK-11 | Kommunikation | 7 | umgesetzt | Verwaltung → Konnektivität → «Funk & Konferenz» (Recht «Konnektivität einstellen»): Medienserver mit … | Verwaltung «Konnektivität» |
 | FK-12 | Kommunikation | 7 | offen | Funk auch in der nativen App: Kartenknopf und Seitenfenster «Funk», Sprechtaste auf der Karte, Mithören, … | native Oberfläche folgt; Server bereit |
-| FZ-01 | Mittel | 6 | offen | Fahrzeuge mit einem BLE-Beacon (iBeacon: UUID, Major, Minor) erscheinen auf der Karte. Den Standort … |  |
-| FZ-02 | Mittel | 6 | offen | Fahrzeugarten frei konfigurierbar (Name, Symbol, Reihenfolge, aktiv): nimmt Personen auf ja/nein, welche … |  |
-| FZ-03 | Mittel | 6 | offen | Fahrzeuge erfassen in der Verwaltung (Karte & Daten → «Fahrzeuge»): Name, Beschreibung, Art, Kürzel, … |  |
-| FZ-04 | Mittel | 6 | offen | Im Einsatz meldet die App die Beacons mit der normalen Standortmeldung, solange man teilnimmt und den … |  |
-| FZ-05 | Mittel | 6 | offen | Ausserhalb von Einsätzen nur reduziert und freiwillig: Die Verwaltung erlaubt es, jede Person schaltet es … |  |
-| FZ-06 | Mittel | 6 | offen | Akku: Ausserhalb von Einsätzen sucht das Betriebssystem die Beacons selbst (Android: Scan mit … |  |
-| FZ-07 | Mittel | 6 | offen | Wer Fahrzeuge sieht, ist konfigurierbar: im Einsatz alle, Teilnehmende, nur die Einsatzleitung oder … |  |
-| FZ-08 | Mittel | 6 | offen | Verbund: Ein Fahrzeug kann auf ein anderes verladen bzw. an eines angehängt sein (gemäss den Arten und … |  |
-| FZ-09 | Mittel | 6 | offen | Personen im Fahrzeug: Sieht das Gerät ein Beacon stark genug, gilt die Person als «im Fahrzeug X» (nur … |  |
-| FZ-10 | Mittel | 6 | offen | Einsatzlog: Fahrzeug gesehen, verladen/abgeladen bzw. angehängt/abgehängt (automatisch oder mit Person), … |  |
-| FZ-11 | Mittel | 6 | offen | Anzeige: Kategorie «Fahrzeuge» im Fenster «Ansicht», Gruppe «Fahrzeuge» im Fenster «Einsatzkräfte» … |  |
-| FZ-12 | Mittel | 6 | offen | «Beacon einlernen» in der nativen App (Recht «Karte & Daten einstellen»): Beacons in der Nähe mit … |  |
-| FZ-13 | Mittel | 6 | offen | Der Demo-Modus zeigt fiktive Fahrzeuge (Bus mit Anhänger und Boot, Kommandofahrzeug): Sie fahren mit den … |  |
-| FZ-14 | Mittel | 6 | offen | «Fahrzeuge jetzt scannen» in der nativen App (Fenster «Einsatzkräfte» unter «Fahrzeuge» und Profil, Karte … |  |
-| FZ-15 | Mittel | 6 | offen | Batteriestand der Beacons (#224): Beacons von DX-Smart mit eingeschaltetem Frame «Device Info» senden … |  |
+| FZ-01 | Mittel | 6 | umgesetzt | Fahrzeuge mit einem BLE-Beacon (iBeacon: UUID, Major, Minor) erscheinen auf der Karte. Den Standort … | 11k: Server, Verwaltung und Lagekarte (Web); BLE-Scan folgt in der nativen App |
+| FZ-02 | Mittel | 6 | umgesetzt | Fahrzeugarten frei konfigurierbar (Name, Symbol, Reihenfolge, aktiv): nimmt Personen auf ja/nein, welche … | 11k: Arten mit Aufnahmen und Höchstzahlen, Standardarten |
+| FZ-03 | Mittel | 6 | umgesetzt | Fahrzeuge erfassen in der Verwaltung (Karte & Daten → «Fahrzeuge»): Name, Beschreibung, Art, Kürzel, … | 11k: Verwaltung «Fahrzeuge» |
+| FZ-04 | Mittel | 6 | umgesetzt | Im Einsatz meldet die App die Beacons mit der normalen Standortmeldung, solange man teilnimmt und den … | 11k: Server (POST /fahrzeuge/sichtungen, Abstand, stärkste Meldung); Scan in der nativen App folgt |
+| FZ-05 | Mittel | 6 | umgesetzt | Ausserhalb von Einsätzen nur reduziert und freiwillig: Die Verwaltung erlaubt es, jede Person schaltet es … | 11k: Server und Einstellung; Schalter im Profil der nativen App folgt |
+| FZ-06 | Mittel | 6 | offen | Akku: Ausserhalb von Einsätzen sucht das Betriebssystem die Beacons selbst (Android: Scan mit … | native App (Region Monitoring, Hardware-Filter) |
+| FZ-07 | Mittel | 6 | umgesetzt | Wer Fahrzeuge sieht, ist konfigurierbar: im Einsatz alle, Teilnehmende, nur die Einsatzleitung oder … | 11k: Sicht im und ohne Einsatz, Recht veh_home (BE-12) |
+| FZ-08 | Mittel | 6 | umgesetzt | Verbund: Ein Fahrzeug kann auf ein anderes verladen bzw. an eines angehängt sein (gemäss den Arten und … | 11k: Verbund mit Automatik und von Hand |
+| FZ-09 | Mittel | 6 | umgesetzt | Personen im Fahrzeug: Sieht das Gerät ein Beacon stark genug, gilt die Person als «im Fahrzeug X» (nur … | 11k: Server (Insassen nach Signalstärke) und «An Bord» im Popup; Erkennung in der nativen App folgt |
+| FZ-10 | Mittel | 6 | umgesetzt | Einsatzlog: Fahrzeug gesehen, verladen/abgeladen bzw. angehängt/abgehängt (automatisch oder mit Person), … | 11k: Log gesehen/verladen/abgeladen/angehängt/abgehängt, Spur im Replay; «Fahrten der Kette» offen |
+| FZ-11 | Mittel | 6 | umgesetzt | Anzeige: Kategorie «Fahrzeuge» im Fenster «Ansicht», Gruppe «Fahrzeuge» im Fenster «Einsatzkräfte» … | 11k: Ebene «Fahrzeuge», Marker je Kette, Popup mit Verladen/Abladen; Gruppe im Fenster «Einsatzkräfte» und Kamerafokus offen |
+| FZ-12 | Mittel | 6 | offen | «Beacon einlernen» in der nativen App (Recht «Karte & Daten einstellen»): Beacons in der Nähe mit … | native App (Beacon einlernen); Zuordnung per API vorhanden |
+| FZ-13 | Mittel | 6 | umgesetzt | Der Demo-Modus zeigt fiktive Fahrzeuge (Bus mit Anhänger und Boot, Kommandofahrzeug): Sie fahren mit den … | 11k: Demo-Fahrzeuge im Beispiel (Web), ohne Bewegung; nativ folgt |
+| FZ-14 | Mittel | 6 | offen | «Fahrzeuge jetzt scannen» in der nativen App (Fenster «Einsatzkräfte» unter «Fahrzeuge» und Profil, Karte … | native App (Fahrzeuge jetzt scannen) |
+| FZ-15 | Mittel | 6 | umgesetzt | Batteriestand der Beacons (#224): Beacons von DX-Smart mit eingeschaltetem Frame «Device Info» senden … | 11k: Batteriestand in Sichtung, Popup und Verwaltung, Warnung unter 20 %; Auslesen in der nativen App folgt |
 | AU-01 | Organisation | 2 | umgesetzt | Die Verwaltung richtet Fähigkeiten ein (Name, Kategorie, Beschreibung, Reihenfolge): Gültigkeit … | |
 | AU-02 | Organisation | 2 | umgesetzt | Je Person wird die Ausbildung bzw. Auffrischung mit Datum und optionaler Bemerkung erfasst; es gilt der … | |
 | AU-03 | Organisation | 2 | umgesetzt | Stand je Fähigkeit: gültig (mit Ablaufdatum), läuft bald ab (innerhalb der Vorwarnung), abgelaufen, fehlt … | |
@@ -392,7 +392,7 @@ Regeln:
 | PO-03 | Foederation | 10 | umgesetzt | Jede Seite legt selbst fest, was der Partner bei ihr darf: welche Einsatzgruppen er aufbieten darf (alle … |  10d-1 Freigaben, 10d-2 Anwendung beim Aufgebot (ADR 0040) |
 | PO-04 | Foederation | 10 | umgesetzt | Wer alle Einsatzgruppen aufbieten darf, bietet beim Start und beim Nachbieten auch freigegebene Gruppen … |  10d-2 (ADR 0040) |
 | PO-05 | Foederation | 10 | umgesetzt | Der Partner erhält auf seinem Server einen eigenen, verknüpften Einsatz mit seinen Einstellungen, … |  10d-2 (ADR 0040) |
-| PO-06 | Foederation | 10 | offen | Im verknüpften Einsatz sieht jede Organisation die Lage der übrigen auf der Karte (PLS, Markierungen, … | Teilweise in 10d-3: PLS, Markierungen, Einsatzkräfte, Externe und feste Standorte je Organisation als eigene Ebene; Fahrzeuge folgen mit FZ-01 |
+| PO-06 | Foederation | 10 | offen | Im verknüpften Einsatz sieht jede Organisation die Lage der übrigen auf der Karte (PLS, Markierungen, … | Teilweise in 10d-3: PLS, Markierungen, Einsatzkräfte, Externe und feste Standorte je Organisation als eigene Ebene; Fahrzeuge der Partner noch offen |
 | PO-07 | Foederation | 10 | offen | Die Fenster «Einsatzkräfte» und «Markierungen» zeigen je Partnerorganisation eine eigene, … | Teilweise in 10d-3: Fenster «Partnerorganisationen» mit Einsatzkräften und Externen je Organisation und «Zeigen»; Folgen und Anrufen kommen mit EK-03 und EK-10 |
 | PO-08 | Foederation | 10 | umgesetzt | Rettlinge sind gemeinsam: Erfassen, Bearbeiten, Fundort, «gerettet» und Entfernen gelten sofort in allen … |  |
 | PO-09 | Foederation | 10 | umgesetzt | Gemeinsamer Kanal (alle Beteiligten mit Funktion «Nachrichten», ohne Benachrichtigung, im Einsatzlog jeder … |  10d-2 Kanal und Ende, 10d-4 gemeinsame Konferenz (ADR 0040) |
@@ -457,8 +457,8 @@ Regeln:
 | CL-05 | Vorbereitung | 8 | umgesetzt | Zu jedem Punkt lässt sich ein Mangel mit Bemerkung melden und, solange die Liste offen ist, von der … | Mangel mit Bemerkung und «einsatzrelevant», Zurückziehen nur eigene und solange offen, Einsatzlog |
 | CL-06 | Vorbereitung | 8 | offen | Listen «nach Einsatzende» erscheinen nach dem Einsatz als Hinweis im Menü und unter «Meine Einsätze», bis … | teilweise: «Meine Checklisten» in der Übersicht bis erledigt, höchstens 30 Tage; Hinweis im Menü folgt mit «Meine Einsätze» |
 | CL-07 | Vorbereitung | 8 | offen | Periodische Kontrollen sind ab dem letzten Erledigen alle n Tage fällig, erscheinen den zuständigen … | folgt mit den Fahrzeugen (Etappe 6 offen) |
-| CL-08 | Vorbereitung | 8 | offen | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … | folgt mit den Fahrzeugen |
-| CL-09 | Vorbereitung | 8 | offen | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … | folgt mit den Fahrzeugen |
+| CL-08 | Vorbereitung | 8 | umgesetzt | Die Verwaltung führt eine Mängelliste je Fahrzeug (Verwaltung → Einsatz → «Mängel»): Mängel erfassen, … | 11k: Verwaltung «Mängel» |
+| CL-09 | Vorbereitung | 8 | umgesetzt | Ein Fahrzeug lässt sich als «nicht einsatzbereit» (mit Grund) kennzeichnen. Im Einsatz erscheinen «nicht … | 11k: nicht einsatzbereit mit Grund, Anzeige auf der Lagekarte |
 | CL-10 | Vorbereitung | 8 | umgesetzt | Einsatzlog und After Action Review (Abschnitt «Checklisten und Mängel») enthalten die ausgefüllten Listen … | Einsatzlog (Mängel, Abschliessen, Wieder öffnen), AAR-Abschnitt «Checklisten und Mängel» (9i, ADR 0036), Einsatzarchiv (9h), Datenschutzauszug und Anonymisierung (9c/9e) |
 | CL-11 | Vorbereitung | 8 | offen | Funktion «Checklisten» je Einsatztyp ein-/ausschaltbar; Web, PWA und native App (Listen ohne Einsatz über … | teilweise: Funktion `check` je Einsatztyp, Web und PWA; native App und Demo folgen |
 | UW-01 | Umwelt | 6 | umgesetzt | Die App zeigt die amtlichen Unwetterwarnungen von MeteoSchweiz (Quelle MeteoAlarm, Quellenangabe … | Web: Ebene «Unwetterwarnungen» auf der Lagekarte, Warngebiete nach Stufe gefärbt, künftige gestrichelt, ⚠ öffnet Ereignis, Gültigkeit, Texte (Sprache der Oberfläche, sonst Deutsch) und Quellenangabe; Quelle MeteoAlarm-Feed Schweiz, Datenquelle «unwetter» unter Rechtliches (11g) |

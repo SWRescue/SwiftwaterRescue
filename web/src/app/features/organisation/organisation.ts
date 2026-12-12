@@ -204,6 +204,7 @@ export class Organisation {
     neu(this.einstellungen(), 'funktionen', 'fotos', 'fotoeinstellungen.titel');
     neu(this.assistent(), 'funktionen', 'assistent', 'assistent.titel', 'nav-assistent');
     neu(this.karte() || this.geo(), 'karte', 'standorte', 'standorte.titel');
+    neu(this.karte(), 'karte', 'fahrzeuge', 'fahrzeug.titel', 'nav-fahrzeuge');
     neu(
       this.karte() || this.einstellungen() || this.geo(),
       'karte',
@@ -240,6 +241,7 @@ export class Organisation {
       'nav-anonymisierung',
     );
     neu(this.checklisten(), 'uebungen', 'checklisten', 'checklisten.titel', 'nav-checklisten');
+    neu(this.checklisten(), 'uebungen', 'maengel', 'mangel.titel', 'nav-maengel');
     neu(this.planungen(), 'uebungen', 'planungen', 'planungen.titel', 'nav-planungen');
     neu(this.konzepte(), 'uebungen', 'konzepte', 'konzepte.titel', 'nav-konzepte');
     neu(
