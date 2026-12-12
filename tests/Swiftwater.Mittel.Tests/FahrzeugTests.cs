@@ -4,6 +4,7 @@ using Swiftwater.Identitaet.Contracts;
 using Swiftwater.Mittel.Application;
 using Swiftwater.Mittel.Contracts;
 using Swiftwater.Mittel.Domain;
+using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Mittel.Tests;
 
@@ -162,8 +163,9 @@ public sealed class FahrzeugHandlerTests
     private readonly EinsatzFake _einsaetze = new();
     private readonly AufzeichnungFake _aufzeichnung = new();
     private readonly BerechtigungenFake _rechte = new();
+    private readonly LogFake _log = new();
 
-    private Fahrzeuge Handler() => new(_speicher, _einsaetze, _aufzeichnung, _rechte, new MitgliederFake(Konto), _zeit);
+    private Fahrzeuge Handler() => new(_speicher, _einsaetze, _aufzeichnung, _rechte, new MitgliederFake(Konto), _log, _zeit);
 
     private EinsatzZugriffDto Einsatz(bool teilnehmend = true, bool laeuft = true, params string[] funktionen) =>
         _einsaetze.Einsatz = new EinsatzZugriffDto(Guid.NewGuid(), Guid.NewGuid(), _zeit.GetUtcNow(), laeuft, false, teilnehmend, funktionen.Length == 0 ? ["veh", "vehp"] : funktionen, []);
@@ -269,7 +271,21 @@ public sealed class FahrzeugHandlerTests
         var boot = _speicher.Arten.First(x => x.Name == "Boot");
         var r = await Handler().Handle(new FahrzeugSpeichernBefehl(null, new FahrzeugAnfrage("Boot 3", null, boot.Id, null, null, null, 1, 3, null, 0, null)), ct);
         Assert.Equal("fz.beacon_doppelt", r.Fehler!.Code);
-        Assert.Equal("fz.art_benutzt", (await Handler().Handle(new FahrzeugartLoeschenBefehl(a.ArtId), ct)).Fehler!.Code);
+        Assert.Equal("fz.art_benutzt", (await Handler().Handle(new FahrzeugartLoeschenBefehl(Konto, a.ArtId), ct)).Fehler!.Code);
+    }
+
+    [Fact]
+    public async Task Endgueltig_loeschen_entfernt_Art_mit_Fahrzeugen_und_Maengeln()
+    {
+        var ct = TestContext.Current.CancellationToken;
+        var (a, _) = Flotte();
+        await Handler().Handle(new MangelSpeichernBefehl(Konto, null, new FahrzeugmangelAnfrage(a.Id, "Leck", false)), ct);
+        _rechte.Rechte.Add(Rechte.EndgueltigLoeschen);
+        Assert.True((await Handler().Handle(new FahrzeugartLoeschenBefehl(Konto, a.ArtId), ct)).IstErfolg);
+        Assert.DoesNotContain(_speicher.Fahrzeuge, f => f.Id == a.Id);
+        Assert.DoesNotContain(_speicher.Arten, x => x.Id == a.ArtId);
+        Assert.Empty(_speicher.Maengel);
+        Assert.Contains("endgültig", Assert.Single(_log.Texte));
     }
 
     [Fact]
@@ -349,6 +365,8 @@ internal sealed class FahrzeugSpeicherFake : IFahrzeugSpeicher
 
     public void Entfernen(Fahrzeugart art) => Arten.Remove(art);
 
+    public void Entfernen(Fahrzeug fahrzeug) => Fahrzeuge.Remove(fahrzeug);
+
     public void Entfernen(Mangel mangel) => Maengel.Remove(mangel);
 
     public void Entfernen(Insasse insasse) => Insassen.Remove(insasse);
@@ -369,4 +387,15 @@ internal sealed class MitgliederFake(Guid konto) : IMitgliederVerzeichnis
         Task.FromResult<IReadOnlyList<MitgliedKurz>>([new MitgliedKurz(konto, "Test Person", "test", MitgliedStatus.Aktiv)]);
 
     public Task<IReadOnlyList<Guid>> MandantenAsync(Guid kontoId, CancellationToken ct) => Task.FromResult<IReadOnlyList<Guid>>([]);
+}
+
+internal sealed class LogFake : IApplikationslog
+{
+    public List<string> Texte { get; } = [];
+
+    public Task SchreibenAsync(Logstufe stufe, string bereich, string text, Guid? kontoId, CancellationToken ct)
+    {
+        Texte.Add(text);
+        return Task.CompletedTask;
+    }
 }

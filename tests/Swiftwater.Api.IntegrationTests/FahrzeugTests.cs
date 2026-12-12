@@ -1,6 +1,7 @@
 using System.Net;
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsatzkonfiguration.Contracts;
+using Swiftwater.Identitaet.Contracts;
 using Swiftwater.Mittel.Contracts;
 
 namespace Swiftwater.Api.IntegrationTests;
@@ -36,7 +37,13 @@ public sealed class FahrzeugTests(SwiftwaterApi api) : IClassFixture<SwiftwaterA
         var anh = await (await admin.SendenAsync($"{Org}/verwaltung/fahrzeuge", new FahrzeugAnfrage("Anhänger 1", null, anhaengerArt, "A1", "#555555", null, 1, 1, null, 0, null))).LesenAsync<FahrzeugDto>();
         var boot = await (await admin.SendenAsync($"{Org}/verwaltung/fahrzeuge", new FahrzeugAnfrage("Boot 1", null, bootArt, "B1", "#1565c0", null, 1, 2, null, 0, null))).LesenAsync<FahrzeugDto>();
         Assert.Equal(HttpStatusCode.Conflict, (await admin.SendenAsync($"{Org}/verwaltung/fahrzeuge", new FahrzeugAnfrage("Boot 2", null, bootArt, null, "#1565c0", null, 1, 2, null, 0, null))).StatusCode);
-        Assert.Equal(HttpStatusCode.Conflict, (await admin.DeleteAsync(new Uri($"{Org}/verwaltung/fahrzeugarten/{bootArt}", UriKind.Relative), TestContext.Current.CancellationToken)).StatusCode);
+        // Ohne «Endgültig löschen» bleibt eine Art mit Fahrzeugen stehen (BE-13).
+        var karte = await (await admin.SendenAsync($"{Org}/rollen", new RolleSpeichernAnfrage("Karte", [Rechte.KarteEinstellen], false))).LesenAsync<RolleDto>();
+        await admin.SendenAsync($"{Org}/mitglieder", new MitgliedAufnehmenAnfrage("kartenpflege", "Kartenpflege", null, "Vorlaeufig-2026!", [karte.Id]));
+        var vorlaeufig = api.Mit(await _client.AnmeldenAsync("kartenpflege", "Vorlaeufig-2026!"));
+        (await vorlaeufig.SendenAsync("/api/konto/passwort", new PasswortAendernAnfrage("Vorlaeufig-2026!", "Eigenes-karte-2026!"))).EnsureSuccessStatusCode();
+        var kartenpflege = api.Mit(await _client.AnmeldenAsync("kartenpflege", "Eigenes-karte-2026!"));
+        Assert.Equal(HttpStatusCode.Conflict, (await kartenpflege.DeleteAsync(new Uri($"{Org}/verwaltung/fahrzeugarten/{bootArt}", UriKind.Relative), TestContext.Current.CancellationToken)).StatusCode);
 
         var konfig = await (await admin.HolenAsync($"{Org}/fahrzeuge/beacons")).LesenAsync<BeaconkonfigurationDto>();
         Assert.Equal(2, konfig.Fahrzeuge.Count);

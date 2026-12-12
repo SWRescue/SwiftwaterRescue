@@ -42,6 +42,8 @@ public interface IFahrzeugSpeicher
 
     void Entfernen(Fahrzeugart art);
 
+    void Entfernen(Fahrzeug fahrzeug);
+
     void Entfernen(Mangel mangel);
 
     void Entfernen(Insasse insasse);
@@ -58,7 +60,8 @@ public sealed record FahrzeugeinstellungenAendernBefehl(FahrzeugeinstellungenDto
 
 public sealed record FahrzeugartSpeichernBefehl(Guid? Id, FahrzeugartAnfrage Daten);
 
-public sealed record FahrzeugartLoeschenBefehl(Guid Id);
+/// <summary>Löscht eine Fahrzeugart; mit «Endgültig löschen» auch samt ihren Fahrzeugen (BE-13).</summary>
+public sealed record FahrzeugartLoeschenBefehl(Guid Akteur, Guid Id);
 
 public sealed record FahrzeugSpeichernBefehl(Guid? Id, FahrzeugAnfrage Daten);
 
@@ -100,6 +103,7 @@ public sealed class Fahrzeuge(
     IAufzeichnungsspur aufzeichnung,
     IBerechtigungen berechtigungen,
     IMitgliederVerzeichnis mitglieder,
+    IApplikationslog log,
     TimeProvider zeit) :
     IHandler<FahrzeugverwaltungAbfrage, FahrzeugverwaltungDto>,
     IHandler<FahrzeugartenAuswahlAbfrage, IReadOnlyList<FahrzeugartwahlDto>>,
@@ -217,9 +221,31 @@ public sealed class Fahrzeuge(
             return Fehler.NichtGefunden("fz.art", "Fahrzeugart nicht gefunden.");
         }
 
+        var fahrzeuge = new List<Fahrzeug>();
         if (await speicher.ArtBenutztAsync(art.Id, ct))
         {
-            return Fehler.Konflikt("fz.art_benutzt", "Die Art hat Fahrzeuge; stattdessen deaktivieren.");
+            // BE-13: nur mit «Endgültig löschen» samt Fahrzeugen (auch gelöschten) und deren Mängeln
+            if (!(await berechtigungen.ImMandantAsync(befehl.Akteur, ct)).Hat(Rechte.EndgueltigLoeschen))
+            {
+                return Fehler.Konflikt("fz.art_benutzt", "Die Art hat Fahrzeuge; stattdessen deaktivieren.");
+            }
+
+            fahrzeuge = [.. (await speicher.FahrzeugeAsync(true, ct)).Where(f => f.ArtId == art.Id)];
+            var ids = fahrzeuge.Select(f => f.Id).ToHashSet();
+            foreach (var mangel in (await speicher.MaengelAsync(DateTimeOffset.MinValue, ct)).Where(m => ids.Contains(m.FahrzeugId)))
+            {
+                speicher.Entfernen(mangel);
+            }
+
+            foreach (var geladen in (await speicher.FahrzeugeAsync(true, ct)).Where(f => f.TraegerId is { } t && ids.Contains(t) && !ids.Contains(f.Id)))
+            {
+                geladen.Verbinden(null, false);
+            }
+
+            foreach (var fahrzeug in fahrzeuge)
+            {
+                speicher.Entfernen(fahrzeug);
+            }
         }
 
         foreach (var andere in arten.Where(a => a.Aufnahmen.Any(x => x.ArtId == art.Id)))
@@ -231,6 +257,11 @@ public sealed class Fahrzeuge(
 
         speicher.Entfernen(art);
         await speicher.SpeichernAsync(ct);
+        if (fahrzeuge.Count > 0)
+        {
+            await log.SchreibenAsync(Logstufe.Warnung, "fahrzeuge", $"Fahrzeugart «{art.Name}» mit {fahrzeuge.Count} Fahrzeugen endgültig gelöscht", befehl.Akteur, ct);
+        }
+
         return Erledigt.Wert;
     }
 

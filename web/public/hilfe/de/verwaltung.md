@@ -12,9 +12,11 @@ Alle Bereiche sind gleich aufgebaut:
 - **Zahlenfelder** zeigen darunter den erlaubten Bereich (und, wo festgelegt, Einheit und Standard).
 - **Ladefehler** erscheinen als Meldung mit «Erneut versuchen».
 
+**Endgültig löschen** ist ein Spezialrecht und keiner Standardrolle zugeteilt. Zusammen mit dem Recht des Bereichs löscht es auch, was sonst nur deaktiviert wird: Personen, die sich schon angemeldet haben oder in Einsatz- oder Übungsdaten vorkommen, beendete Einsätze, Fähigkeiten mit Einträgen, Fahrzeugarten samt ihren Fahrzeugen und Mängeln sowie deaktivierte Einrückoptionen und Spezialrollen. Vorher fragt ein Dialog mit den Folgen nach; das Löschen lässt sich nicht rückgängig machen und steht im Applikationslog. Bisherige Einsätze zeigen gelöschte Personen als «Gelöschte Person», gelöschte Einrückoptionen und Spezialrollen behalten dort ihren Namen.
+
 ## Personen {#mitglieder}
 
-Personen aufnehmen (neues Konto mit vorläufigem Passwort oder Einladung eines bestehenden Kontos), Rollen und Gruppen zuweisen, deaktivieren oder entfernen. Passwort und Zwei-Faktor-Anmeldung lassen sich zurücksetzen. Rollen vergeben kann nur, wer selbst mindestens diese Rechte hat.
+Personen aufnehmen (neues Konto mit vorläufigem Passwort oder Einladung eines bestehenden Kontos), Rollen und Gruppen zuweisen, deaktivieren oder entfernen. Entfernen lassen sich ohne Spezialrecht nur eingeladene oder nie angemeldete Personen, die in keinem Einsatz und keiner Übung vorkommen; alle anderen werden deaktiviert. Passwort und Zwei-Faktor-Anmeldung lassen sich zurücksetzen. Rollen vergeben kann nur, wer selbst mindestens diese Rechte hat.
 
 ## Benutzerrollen {#rollen}
 
@@ -46,7 +48,7 @@ Einsatztypen sind frei konfigurierbar. Je Typ lassen sich Funktionen ein- und au
 
 ## Einrücken und Rollen {#einsatzkraefte}
 
-Spezialrollen im Einsatz (Boot, Schwimmer, Sicherung …) und Einstellungen zum Einrücken.
+Spezialrollen im Einsatz (Boot, Schwimmer, Sicherung …) und Einstellungen zum Einrücken. Deaktivierte Einrückoptionen und Spezialrollen lassen sich mit «Endgültig löschen» entfernen.
 
 ## Vorlagen für Externe {#vorlagen-externe}
 
@@ -75,7 +77,7 @@ Fahrzeuge mit einem Bluetooth-Beacon (iBeacon) erscheinen im Einsatz auf der Kar
 
 **Fahrzeuge**: Name, Art, Kürzel, Farbe, Beschreibung und Beacon (UUID, Major, Minor; UUID leer = Standard-UUID der Organisation). «Verladen auf» legt fest, auf welchem Fahrzeug es ohne Einsatz steht oder hängt; «Standort» setzt den Standort ohne Einsatz von Hand, etwa das Depot.
 
-**Arten**: Name, Symbol, ob die Art Personen aufnimmt und ob sie ein Wasserfahrzeug ist. Unter «Kann aufnehmen» stehen die Arten, die dieses Fahrzeug tragen oder ziehen kann, mit der Höchstzahl je Art und insgesamt. Arten mit Fahrzeugen lassen sich nur deaktivieren.
+**Arten**: Name, Symbol, ob die Art Personen aufnimmt und ob sie ein Wasserfahrzeug ist. Unter «Kann aufnehmen» stehen die Arten, die dieses Fahrzeug tragen oder ziehen kann, mit der Höchstzahl je Art und insgesamt. Arten mit Fahrzeugen lassen sich nur deaktivieren; mit dem Recht «Endgültig löschen» nach einer Rückfrage samt ihren Fahrzeugen löschen.
 
 **Einstellungen**: wer Fahrzeuge im und ohne Einsatz sieht (ohne Einsatz auch nur Personen mit dem Recht «Fahrzeuge sehen»), nach wie vielen Minuten ohne Sichtung der Marker blass wird, Meldeabstände, ob Geräte auch ausserhalb von Einsätzen melden dürfen, ob das Verladen automatisch erkannt wird (gleicher Ort, gleiche Bewegung) und ob Personen ab einer Signalstärke als «an Bord» gelten.
 

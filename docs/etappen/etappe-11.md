@@ -23,6 +23,7 @@ Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organi
 | 15 | Karte ohne Einsatz | Übersichtskarte mit eigenem Standort und festen Standorten, Liste nach Kategorie mit Ein-/Ausblenden, Zeigen und Navigation, Navigationspunkte nach Luftlinie | KA-10, MB-05, MB-15 | 11n umgesetzt (Web) |
 | 16 | Einheiten und Testalarm | Geschwindigkeiten in m/s, km/h oder beidem auf Lagekarte und öffentlicher Ansicht; Testalarm nach 30 s mit Countdown und Abbrechen | KO-09, EI-42 | 11o umgesetzt (Server und Web); KO-04/06 Karten Alarmierung und Anzeige bleiben bei der Einsätze-Seite bzw. im Konto, EK-10 offen |
 | 17 | Einheitliche Verwaltung | Gemeinsame Bausteine: Listenleiste mit Neu und Suche, Gruppe «Deaktiviert (N)», ungespeicherte Änderungen mit Rückfrage, Zahlenbereich unter Zahlenfeldern, Ladefehler mit «Erneut versuchen» | VW-09 bis VW-12 | 11p umgesetzt (Web) |
+| 18 | Rechte zum Löschen | Personen mit Einsatz- oder Übungsdaten nur mit «Endgültig löschen»; Fahrzeugarten samt Fahrzeugen, deaktivierte Einrückoptionen und Spezialrollen endgültig löschen; Recht «Geodaten übernehmen und abgleichen» geprüft | BE-07, BE-11, BE-13 | 11q umgesetzt (Server und Web) |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Anzeigemodi je Gerät**: Nacht, Handschuh und Wachhalten gelten für das Gerät, nicht für das Konto.

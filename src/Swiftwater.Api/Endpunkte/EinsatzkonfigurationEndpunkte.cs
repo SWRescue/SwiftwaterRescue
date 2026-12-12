@@ -116,6 +116,26 @@ internal static class EinsatzkonfigurationEndpunkte
             .ProducesProblem(StatusCodes.Status409Conflict)
             .RequireAuthorization(einstellen);
 
+        gruppe.MapDelete("/einrueckoptionen/{id:guid}", async (Guid id, HttpContext http, IHandler<EinrueckoptionLoeschenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new EinrueckoptionLoeschenBefehl(http.User.KontoId().Wert, id), ct)).AlsAntwort())
+            .WithName("EinrueckoptionLoeschen")
+            .WithSummary("Deaktivierte Einrückoption endgültig löschen (BE-13).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(einstellen)
+            .RequireAuthorization(Policies.Recht(Rechte.EndgueltigLoeschen));
+
+        gruppe.MapDelete("/spezialrollen/{id:guid}", async (Guid id, HttpContext http, IHandler<SpezialrolleLoeschenBefehl, Erledigt> handler, CancellationToken ct) =>
+                (await handler.Handle(new SpezialrolleLoeschenBefehl(http.User.KontoId().Wert, id), ct)).AlsAntwort())
+            .WithName("SpezialrolleLoeschen")
+            .WithSummary("Deaktivierte Spezialrolle endgültig löschen (BE-13).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .RequireAuthorization(einstellen)
+            .RequireAuthorization(Policies.Recht(Rechte.EndgueltigLoeschen));
+
         gruppe.MapPut("/einsatzeinstellungen", async (EinsatzeinstellungenDto daten, HttpContext http, IHandler<EinsatzeinstellungenSpeichernBefehl, EinsatzeinstellungenDto> handler, CancellationToken ct) =>
                 (await handler.Handle(new EinsatzeinstellungenSpeichernBefehl(http.User.KontoId().Wert, daten), ct)).AlsAntwort())
             .WithName("EinsatzeinstellungenSpeichern")

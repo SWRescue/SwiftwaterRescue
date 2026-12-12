@@ -17,7 +17,10 @@
     "entfernen": "Remove",
     "deaktiviert": "Deactivated ({{ anzahl }})",
     "erneut": "Try again",
-    "standard": "Default {{ wert }}"
+    "standard": "Default {{ wert }}",
+    "endgueltig_loeschen": "Delete permanently",
+    "endgueltig_frage": "Delete «{{ name }}» permanently? Past operations keep the name. This cannot be undone.",
+    "geloescht": "Deleted."
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3506,7 +3509,8 @@
     "an_bord": "On board",
     "geladen": "Carrying",
     "abladen": "Unload",
-    "verladen": "Load onto"
+    "verladen": "Load onto",
+    "art_endgueltig_frage": "This type has {{ anzahl }} vehicles. Permanently delete the type and its vehicles including defects? This cannot be undone."
   },
   "mangel": {
     "titel": "Defects",

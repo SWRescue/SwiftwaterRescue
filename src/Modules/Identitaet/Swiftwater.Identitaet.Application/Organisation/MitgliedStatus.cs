@@ -81,6 +81,7 @@ public sealed class MitgliedEntfernenHandler(
     IBerechtigungen berechtigungen,
     IMandantKontext mandant,
     IEnumerable<IPersonEntfernt> module,
+    IEnumerable<IPersonVerwendet> verwendungen,
     IApplikationslog log) : IHandler<MitgliedEntfernenBefehl, MitgliedEntferntDto>
 {
     public async Task<Result<MitgliedEntferntDto>> Handle(MitgliedEntfernenBefehl anfrage, CancellationToken ct)
@@ -99,10 +100,11 @@ public sealed class MitgliedEntfernenHandler(
         var konto = ziel.Wert;
         var mitgliedschaft = (await katalog.MitgliedschaftAsync(anfrage.KontoId, mandant.MandantId, ct))!;
         var endgueltig = (await berechtigungen.ImMandantAsync(anfrage.Akteur.Wert, ct)).Hat(Rechte.EndgueltigLoeschen);
-        var einfach = mitgliedschaft.Status == MitgliedschaftStatus.Eingeladen || konto.LetzteAnmeldungAm is null;
+        var einfach = (mitgliedschaft.Status == MitgliedschaftStatus.Eingeladen || konto.LetzteAnmeldungAm is null)
+            && !await KommtVorAsync(anfrage.KontoId.Wert, ct);
         if (!einfach && !endgueltig)
         {
-            return Fehler.Verboten("mitglied.nur_deaktivieren", "Personen, die sich schon angemeldet haben, werden deaktiviert; löschen nur mit dem Recht «Endgültig löschen».");
+            return Fehler.Verboten("mitglied.nur_deaktivieren", "Personen, die sich schon angemeldet haben oder in Einsatz- oder Übungsdaten vorkommen, werden deaktiviert; löschen nur mit dem Recht «Endgültig löschen».");
         }
 
         if (await Mitglied.LetzterAdminAsync(katalog, rollen, mandant, anfrage.KontoId, ct))
@@ -138,5 +140,18 @@ public sealed class MitgliedEntfernenHandler(
             anfrage.Akteur.Wert,
             ct);
         return new MitgliedEntferntDto(kontoLoeschen);
+    }
+
+    private async Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct)
+    {
+        foreach (var v in verwendungen)
+        {
+            if (await v.KommtVorAsync(kontoId, ct))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

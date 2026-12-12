@@ -15,6 +15,8 @@ public static class EinsatzkonfigurationApplication
         services.AddScoped<IHandler<EinsatztypSpeichernBefehl, EinsatztypDto>, EinsatztypSpeichernHandler>();
         services.AddScoped<IHandler<FunktionenSpeichernBefehl, EinsatztypDto>, FunktionenSpeichernHandler>();
         services.AddScoped<IHandler<EinsatztypEntfernenBefehl, Erledigt>, EinsatztypEntfernenHandler>();
+        services.AddScoped<IHandler<EinrueckoptionLoeschenBefehl, Erledigt>, EinrueckoptionLoeschenHandler>();
+        services.AddScoped<IHandler<SpezialrolleLoeschenBefehl, Erledigt>, SpezialrolleLoeschenHandler>();
         services.AddScoped<IHandler<ReihenfolgeBefehl, Erledigt>, ReihenfolgeHandler>();
         services.AddScoped<IHandler<EinrueckoptionSpeichernBefehl, EinrueckoptionDto>, EinrueckoptionSpeichernHandler>();
         services.AddScoped<IHandler<SpezialrolleSpeichernBefehl, SpezialrolleDto>, SpezialrolleSpeichernHandler>();

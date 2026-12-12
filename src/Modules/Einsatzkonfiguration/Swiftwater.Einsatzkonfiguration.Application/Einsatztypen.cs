@@ -19,8 +19,8 @@ public sealed class KonfigurationAbfrageHandler(IKonfigurationSpeicher speicher,
         var vorhanden = alleRollen.Select(r => r.Id).ToHashSet();
         return new EinsatzkonfigurationDto(
             [.. (await speicher.EinsatztypenAsync(ct)).Where(t => !t.Geloescht).Select(t => t.AlsDto(einstellungen.StandardTon, vorhanden))],
-            [.. (await speicher.EinrueckoptionenAsync(ct)).Select(o => o.AlsDto())],
-            [.. (await speicher.SpezialrollenAsync(ct)).Select(r => r.AlsDto())],
+            [.. (await speicher.EinrueckoptionenAsync(ct)).Where(o => !o.Geloescht).Select(o => o.AlsDto())],
+            [.. (await speicher.SpezialrollenAsync(ct)).Where(r => !r.Geloescht).Select(r => r.AlsDto())],
             einstellungen.AlsDto(),
             Funktionen.Alle,
             [.. Toene.Alle.Select(t => new TonDto(t.Schluessel, t.Gruppe))],

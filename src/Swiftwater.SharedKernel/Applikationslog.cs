@@ -27,6 +27,15 @@ public interface IPersonEntfernt
 }
 
 /// <summary>
+/// Frage an die Module, ob eine Person in Einsatz- oder Übungsdaten der Organisation der Anfrage vorkommt (BE-07).
+/// Solche Personen lassen sich nur mit dem Recht «Endgültig löschen» löschen, sonst nur deaktivieren.
+/// </summary>
+public interface IPersonVerwendet
+{
+    Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct);
+}
+
+/// <summary>
 /// Benachrichtigung, dass eine Person in der Organisation der Anfrage deaktiviert wurde (BE-06): Module beenden
 /// laufende Beteiligungen, z. B. die Teilnahme an Einsätzen; die Daten bleiben.
 /// </summary>

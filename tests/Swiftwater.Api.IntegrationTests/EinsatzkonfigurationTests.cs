@@ -122,6 +122,23 @@ public sealed class EinsatzkonfigurationTests(SwiftwaterApi api) : IClassFixture
     }
 
     [Fact]
+    public async Task Deaktivierte_Spezialrolle_endgueltig_loeschen()
+    {
+        var admin = await AdminAsync();
+        var rolle = await (await admin.SendenAsync($"{Org}/spezialrollen", new SpezialrolleSpeichernAnfrage("Alt", "#334455", "Primaer", false, false, true, true, true))).LesenAsync<SpezialrolleDto>();
+        Assert.Equal("spezialrolle.erst_deaktivieren", await (await admin.DeleteAsync(Konten.U($"{Org}/spezialrollen/{rolle.Id}"), Ct)).CodeAsync());
+
+        (await admin.ErsetzenAsync($"{Org}/spezialrollen/{rolle.Id}", new SpezialrolleSpeichernAnfrage("Alt", "#334455", "Primaer", false, false, true, true, false))).EnsureSuccessStatusCode();
+        var einstellen = await RolleAsync("Einstellen", Rechte.EinsatzEinstellen);
+        var ohne = await MitgliedAsync("ohnepurge", einstellen.Id);
+        Assert.Equal(HttpStatusCode.Forbidden, (await ohne.DeleteAsync(Konten.U($"{Org}/spezialrollen/{rolle.Id}"), Ct)).StatusCode);
+
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.DeleteAsync(Konten.U($"{Org}/spezialrollen/{rolle.Id}"), Ct)).StatusCode);
+        var konfiguration = await (await admin.HolenAsync($"{Org}/einsatzkonfiguration")).LesenAsync<EinsatzkonfigurationDto>();
+        Assert.DoesNotContain(konfiguration.Spezialrollen, r => r.Id == rolle.Id);
+    }
+
+    [Fact]
     public async Task Spezialrollen_und_Vorlagen_Externe()
     {
         var admin = await AdminAsync();

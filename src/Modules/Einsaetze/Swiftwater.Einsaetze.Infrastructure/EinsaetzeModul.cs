@@ -26,6 +26,7 @@ public static class EinsaetzeModul
         services.AddScoped<PersonEreignisse>();
         services.AddScoped<IPersonDeaktiviert>(sp => sp.GetRequiredService<PersonEreignisse>());
         services.AddScoped<IPersonEntfernt>(sp => sp.GetRequiredService<PersonEreignisse>());
+        services.AddScoped<IPersonVerwendet>(sp => sp.GetRequiredService<PersonEreignisse>());
 
         services.Configure<FirebaseEinstellungen>(konfiguration.GetSection(FirebaseEinstellungen.Abschnitt));
         services.AddSingleton<PushKonfiguration>();

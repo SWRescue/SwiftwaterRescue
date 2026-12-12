@@ -91,9 +91,9 @@ internal static class MittelEndpunkte
                 (await h.Handle(new FahrzeugartSpeichernBefehl(id, daten), ct)).AlsAntwort()),
             "FahrzeugartAendern", "Fahrzeugart ändern.");
 
-        Doku<Erledigt>(v.MapDelete("/fahrzeugarten/{id:guid}", async (Guid id, IHandler<FahrzeugartLoeschenBefehl, Erledigt> h, CancellationToken ct) =>
-                (await h.Handle(new FahrzeugartLoeschenBefehl(id), ct)).AlsAntwort()),
-            "FahrzeugartLoeschen", "Unbenutzte Fahrzeugart löschen.");
+        Doku<Erledigt>(v.MapDelete("/fahrzeugarten/{id:guid}", async (Guid id, HttpContext http, IHandler<FahrzeugartLoeschenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new FahrzeugartLoeschenBefehl(http.User.KontoId().Wert, id), ct)).AlsAntwort()),
+            "FahrzeugartLoeschen", "Unbenutzte Fahrzeugart löschen; mit «Endgültig löschen» samt Fahrzeugen (BE-13).");
 
         Doku<FahrzeugDto>(v.MapPost("/fahrzeuge", async (FahrzeugAnfrage daten, IHandler<FahrzeugSpeichernBefehl, FahrzeugDto> h, CancellationToken ct) =>
                 (await h.Handle(new FahrzeugSpeichernBefehl(null, daten), ct)).AlsAntwort()),

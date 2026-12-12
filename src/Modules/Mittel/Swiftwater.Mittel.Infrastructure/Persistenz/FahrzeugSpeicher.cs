@@ -75,6 +75,8 @@ internal sealed class FahrzeugSpeicher(MittelDbContext db) : IFahrzeugSpeicher
 
     public void Entfernen(Fahrzeugart art) => db.Fahrzeugarten.Remove(art);
 
+    public void Entfernen(Fahrzeug fahrzeug) => db.Fahrzeuge.Remove(fahrzeug);
+
     public void Entfernen(Mangel mangel) => db.Maengel.Remove(mangel);
 
     public void Entfernen(Insasse insasse) => db.Insassen.Remove(insasse);
