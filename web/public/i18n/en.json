@@ -1397,7 +1397,14 @@
     "beenden": "End incident",
     "wirklich_beenden": "Really end?",
     "beendet_meldung": "Incident ended.",
-    "log_gross": "Show large"
+    "log_gross": "Show large",
+    "rettling_fundort": "Set location found",
+    "rettling_fundort_weg": "Reset location found",
+    "rettling_suchgebiet": "Search area from here",
+    "zeigen": "Show",
+    "rettlinge_Vermisst": "Missing",
+    "rettlinge_StandortBekannt": "Location known",
+    "rettlinge_Gerettet": "Rescued"
   },
   "alarm": {
     "alarm": "Alert",
@@ -1697,7 +1704,11 @@
     },
     "wirkung_sperre": "limits search area",
     "wirkung_warnung": "Warning",
-    "unterpunkte": "Expand or collapse sub-items"
+    "unterpunkte": "Expand or collapse sub-items",
+    "kraefte": "Responders",
+    "nachrichten": "Messages",
+    "knoepfe_auf": "Show map buttons",
+    "knoepfe_zu": "Hide map buttons"
   },
   "standorte": {
     "titel": "Fixed locations",

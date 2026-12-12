@@ -1397,7 +1397,14 @@
     "beenden": "Termina intervento",
     "wirklich_beenden": "Terminare davvero?",
     "beendet_meldung": "Intervento terminato.",
-    "log_gross": "Mostra in grande"
+    "log_gross": "Mostra in grande",
+    "rettling_fundort": "Imposta luogo di ritrovamento",
+    "rettling_fundort_weg": "Reimposta luogo di ritrovamento",
+    "rettling_suchgebiet": "Area di ricerca da qui",
+    "zeigen": "Mostra",
+    "rettlinge_Vermisst": "Disperse",
+    "rettlinge_StandortBekannt": "Posizione nota",
+    "rettlinge_Gerettet": "Soccorse"
   },
   "alarm": {
     "alarm": "Allarme",
@@ -1697,7 +1704,11 @@
     },
     "wirkung_sperre": "limita l’area di ricerca",
     "wirkung_warnung": "Avviso",
-    "unterpunkte": "Espandi o comprimi le sottovoci"
+    "unterpunkte": "Espandi o comprimi le sottovoci",
+    "kraefte": "Soccorritori",
+    "nachrichten": "Messaggi",
+    "knoepfe_auf": "Mostra i pulsanti della mappa",
+    "knoepfe_zu": "Nascondi i pulsanti della mappa"
   },
   "standorte": {
     "titel": "Luoghi fissi",

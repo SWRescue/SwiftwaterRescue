@@ -1397,7 +1397,14 @@
     "beenden": "Einsatz beenden",
     "wirklich_beenden": "Wirklich beenden?",
     "beendet_meldung": "Einsatz beendet.",
-    "log_gross": "Gross anzeigen"
+    "log_gross": "Gross anzeigen",
+    "rettling_fundort": "Fundort setzen",
+    "rettling_fundort_weg": "Fundort zurücksetzen",
+    "rettling_suchgebiet": "Suchgebiet ab hier",
+    "zeigen": "Zeigen",
+    "rettlinge_Vermisst": "Vermisst",
+    "rettlinge_StandortBekannt": "Standort bekannt",
+    "rettlinge_Gerettet": "Gerettet"
   },
   "alarm": {
     "alarm": "Alarm",
@@ -1697,7 +1704,11 @@
     },
     "wirkung_sperre": "begrenzt Suchgebiet",
     "wirkung_warnung": "Warnung",
-    "unterpunkte": "Unterpunkte ein- oder ausklappen"
+    "unterpunkte": "Unterpunkte ein- oder ausklappen",
+    "kraefte": "Einsatzkräfte",
+    "nachrichten": "Nachrichten",
+    "knoepfe_auf": "Kartenknöpfe einblenden",
+    "knoepfe_zu": "Kartenknöpfe ausblenden"
   },
   "standorte": {
     "titel": "Feste Standorte",

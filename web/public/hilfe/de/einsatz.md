@@ -44,6 +44,16 @@ Nachrichten gehen an alle Teilnehmenden. Wen du als Empfänger markierst, der wi
 
 Die Einsatzleitung führt die gesuchten Personen (Rettlinge) mit Name, Beschreibung und Fundort und markiert sie als gerettet. Den Fundort setzt du auch auf der Karte: Rettling antippen, «Fundort auf der Karte setzen» und die Stelle antippen. Externe Einsatzkräfte (Polizei, Feuerwehr, Helikopter) erscheinen mit Vorlage, Standort und Bemerkung.
 
+## Kartenknöpfe rechts unten {#kartenknoepfe}
+
+Auf der Lagekarte öffnen drei Knöpfe rechts unten eigene Seitenfenster:
+
+- 👥 **Einsatzkräfte**: nach Spezialrolle gruppiert (ohne Rolle zuletzt), darunter die Externen. Die Zahl nennt die Einsatzkräfte.
+- 🛟 **Rettlinge**: gruppiert nach «Vermisst», «Standort bekannt» und «Gerettet»; jede Gruppe lässt sich zuklappen. Je Rettling stehen Knöpfe für Fundort setzen oder zurücksetzen, Gerettet, Suchgebiet ab hier, Zeigen und Navigation. Die rote Zahl nennt die noch nicht Geretteten.
+- ✉ **Nachrichten**: die rote Zahl nennt die ungelesenen Nachrichten; an dich gerichtete sind markiert.
+
+Mit dem kleinen Knopf darunter klappst du die Knöpfe ein; eingeklappt zeigt er die Summe der roten Zahlen. Das Gerät merkt sich die Wahl.
+
 ## Notruf (SOS) {#sos}
 
 Den roten Knopf SOS einige Sekunden gedrückt halten. Danach läuft ein kurzer Countdown; «Sofort senden» überspringt ihn, «Beenden» bricht ab. Der Notruf geht mit deinem Standort an alle Teilnehmenden. Wer hilft, meldet «Ich komme».

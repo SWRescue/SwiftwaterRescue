@@ -1397,7 +1397,14 @@
     "beenden": "Terminer l'intervention",
     "wirklich_beenden": "Vraiment terminer ?",
     "beendet_meldung": "Intervention terminée.",
-    "log_gross": "Afficher en grand"
+    "log_gross": "Afficher en grand",
+    "rettling_fundort": "Définir le lieu de découverte",
+    "rettling_fundort_weg": "Réinitialiser le lieu de découverte",
+    "rettling_suchgebiet": "Zone de recherche à partir d’ici",
+    "zeigen": "Afficher",
+    "rettlinge_Vermisst": "Disparues",
+    "rettlinge_StandortBekannt": "Position connue",
+    "rettlinge_Gerettet": "Secourues"
   },
   "alarm": {
     "alarm": "Alarme",
@@ -1697,7 +1704,11 @@
     },
     "wirkung_sperre": "limite la zone de recherche",
     "wirkung_warnung": "Avertissement",
-    "unterpunkte": "Déplier ou replier les sous-éléments"
+    "unterpunkte": "Déplier ou replier les sous-éléments",
+    "kraefte": "Intervenants",
+    "nachrichten": "Messages",
+    "knoepfe_auf": "Afficher les boutons de la carte",
+    "knoepfe_zu": "Masquer les boutons de la carte"
   },
   "standorte": {
     "titel": "Emplacements fixes",

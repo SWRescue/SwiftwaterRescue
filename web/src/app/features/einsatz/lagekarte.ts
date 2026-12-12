@@ -21,6 +21,7 @@ import * as L from 'leaflet';
 // KA-04: Drehung der Karte; braucht das globale L, das Leaflet 1.x setzt.
 import 'leaflet-rotate';
 import { Api } from '../../core/api/generiert/api';
+import { RettlingDto } from '../../core/api/generiert/models/rettling-dto';
 import { lageAbfragen } from '../../core/api/generiert/fn/einsatz/lage-abfragen';
 import { partnerlageAbfragen } from '../../core/api/generiert/fn/einsatz/partnerlage-abfragen';
 import { PartnerlageDto } from '../../core/api/generiert/models/partnerlage-dto';
@@ -145,7 +146,10 @@ type Fenster =
   | 'assistent'
   | 'oeffentlich'
   | 'partner'
-  | 'unwetter';
+  | 'unwetter'
+  | 'kraefte'
+  | 'rettlinge'
+  | 'nachrichten';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -306,6 +310,62 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
           {{ t('lage.einsatz') }}
         </button>
       </div>
+
+      @if (lage.value(); as l) {
+        <div class="kartenknoepfe" data-test="kartenknoepfe">
+          @if (!knoepfeZu()) {
+            <button
+              class="fab"
+              data-test="kraefte-fenster"
+              [attr.aria-expanded]="fenster() === 'kraefte'"
+              [title]="t('lage.kraefte')"
+              (click)="umschalten('kraefte')"
+            >
+              👥<span class="zahl">{{ l.einsatzkraefte.length }}</span>
+            </button>
+            @if (an('res')) {
+              <button
+                class="fab"
+                data-test="rettlinge-fenster"
+                [attr.aria-expanded]="fenster() === 'rettlinge'"
+                [title]="t('einsatz.rettlinge')"
+                (click)="umschalten('rettlinge')"
+              >
+                🛟
+                @if (zaehler().vermisst) {
+                  <span class="zahl rot">{{ zaehler().vermisst }}</span>
+                }
+              </button>
+            }
+            @if (an('msg') && l.ich.nachrichtenLesen) {
+              <button
+                class="fab"
+                data-test="nachrichten-fenster"
+                [attr.aria-expanded]="fenster() === 'nachrichten'"
+                [title]="t('lage.nachrichten')"
+                (click)="umschalten('nachrichten')"
+              >
+                ✉
+                @if (zaehler().ungelesen) {
+                  <span class="zahl rot">{{ zaehler().ungelesen }}</span>
+                }
+              </button>
+            }
+          }
+          <button
+            class="fab klein"
+            data-test="knoepfe-zu"
+            [attr.aria-expanded]="!knoepfeZu()"
+            [title]="t(knoepfeZu() ? 'lage.knoepfe_auf' : 'lage.knoepfe_zu')"
+            (click)="knoepfeUmschalten()"
+          >
+            {{ knoepfeZu() ? '‹' : '›' }}
+            @if (knoepfeZu() && zaehler().vermisst + zaehler().ungelesen) {
+              <span class="zahl rot">{{ zaehler().vermisst + zaehler().ungelesen }}</span>
+            }
+          </button>
+        </div>
+      }
 
       @if (lage.value()?.einsatz?.aufzeichnung; as a) {
         @if (a !== 'Aus') {
@@ -1253,6 +1313,27 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
         </header>
         <sw-einsatz [id]="id()" />
       </aside>
+      @for (teil of einsatzTeile; track teil.fenster) {
+        @if (fenster() === teil.fenster) {
+          <aside class="fenster" role="dialog" [attr.aria-label]="t(teil.titel)">
+            <header>
+              <b>{{ t(teil.titel) }}</b>
+              <button [attr.aria-label]="t('allgemein.schliessen')" (click)="fenster.set(null)">
+                ✕
+              </button>
+            </header>
+            <sw-einsatz
+              [id]="id()"
+              [teil]="teil.fenster"
+              [aufKarte]="true"
+              [navigation]="rettlingNavi()"
+              (fundort)="modusStart({ art: 'fundort', rettlingId: $event })"
+              (suchgebiet)="plsFuerRettling($event)"
+              (zeigen)="rettlingZeigen($event)"
+            />
+          </aside>
+        }
+      }
       @if (lage.error()) {
         <div class="meldung-oben">
           <sw-meldung>{{ t(fehler(lage.error())) }}</sw-meldung>
@@ -1281,6 +1362,38 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
       z-index: 1000;
       display: flex;
       gap: 0.4rem;
+    }
+    .kartenknoepfe {
+      position: absolute;
+      right: 0.6rem;
+      bottom: calc(7rem + env(safe-area-inset-bottom));
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+    .kartenknoepfe .fab {
+      position: relative;
+    }
+    .fab.klein {
+      min-height: 2rem;
+    }
+    .zahl {
+      position: absolute;
+      top: -0.4rem;
+      right: -0.4rem;
+      min-width: 1.2rem;
+      padding: 0 0.25rem;
+      border-radius: 0.6rem;
+      font-size: 0.75rem;
+      line-height: 1.2rem;
+      background: var(--hov, #ddd);
+      color: inherit;
+    }
+    .zahl.rot {
+      background: var(--alarm, #c62828);
+      color: #fff;
     }
     .fab {
       min-width: 2.75rem;
@@ -1781,6 +1894,55 @@ export class Lagekarte {
       const pfad = this.router.url.split(/[?#]/)[0].replace(/[^/]+$/, encodeURIComponent(id));
       void this.router.navigateByUrl(pfad);
     }
+  }
+
+  /** Seitenfenster aus der Einsatzansicht (EK-02, RE-03, NA-04). */
+  protected readonly einsatzTeile = [
+    { fenster: 'kraefte', titel: 'lage.kraefte' },
+    { fenster: 'rettlinge', titel: 'einsatz.rettlinge' },
+    { fenster: 'nachrichten', titel: 'lage.nachrichten' },
+  ] as const;
+  /** Kartenknöpfe eingeklappt, je Gerät gemerkt (KA-07). */
+  protected readonly knoepfeZu = signal(gemerkt('sw_knoepfe_zu', '') === '1');
+  /** Rote Zähler: nicht gerettete Rettlinge und ungelesene Nachrichten anderer. */
+  protected readonly zaehler = computed(() => {
+    const l = this.lage.value();
+    if (!l) return { vermisst: 0, ungelesen: 0 };
+    const bis = l.ich.gelesenBis ? Date.parse(l.ich.gelesenBis) : 0;
+    return {
+      vermisst: this.an('res') ? l.rettlinge.filter((r) => r.stand !== 'Gerettet').length : 0,
+      ungelesen:
+        this.an('msg') && l.ich.nachrichtenLesen
+          ? l.nachrichten.filter((n) => Date.parse(n.zeit) > bis && n.kontoId !== l.ich.kontoId)
+              .length
+          : 0,
+    };
+  });
+  protected knoepfeUmschalten(): void {
+    const zu = !this.knoepfeZu();
+    this.knoepfeZu.set(zu);
+    try {
+      localStorage.setItem('sw_knoepfe_zu', zu ? '1' : '');
+    } catch {
+      // nur für diese Sitzung
+    }
+  }
+  /** Navigation zum Fundort eines Rettlings (RE-04). */
+  protected readonly rettlingNavi = computed(() => {
+    const app = this.navApps()[0];
+    return app
+      ? (r: RettlingDto) => navigationsLink(app, { lat: Number(r.breite), lon: Number(r.laenge) })
+      : null;
+  });
+  protected plsFuerRettling(id: string): void {
+    this.plsFuer = id;
+    this.fenster.set('pls');
+  }
+  protected rettlingZeigen(id: string): void {
+    const r = this.lage.value()?.rettlinge.find((x) => x.id === id);
+    if (r?.breite == null || r.laenge == null) return;
+    this.zentrieren({ lat: Number(r.breite), lon: Number(r.laenge) });
+    if (innerWidth < 700) this.fenster.set(null);
   }
 
   protected zentrieren(p: LL): void {
