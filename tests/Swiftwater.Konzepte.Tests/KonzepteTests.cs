@@ -283,6 +283,8 @@ public sealed class KonzepteTests
 
         public Task<IReadOnlyList<OrtDto>> FesteStandorteAsync(CancellationToken ct) => throw new NotSupportedException();
 
+        public Task<IReadOnlyList<BenannterOrtDto>> SchwallbetriebeAsync(CancellationToken ct) => throw new NotSupportedException();
+
         public Task<Result> SystemPlsAsync(Guid einsatzId, DateTimeOffset alarmzeit, double breite, double laenge, CancellationToken ct) => throw new NotSupportedException();
 
         public Task<Result> UebungsPlsAsync(Guid einsatzId, Guid? rettlingId, int? rettlingNummer, double breite, double laenge, DateTimeOffset plsZeit, Guid? akteur, CancellationToken ct) => throw new NotSupportedException();

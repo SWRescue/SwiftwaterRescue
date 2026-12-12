@@ -315,9 +315,9 @@ Regeln:
 | PA-16 | Umwelt | 6 | offen | Einsatzkarte: Schalter «Ganzer Flusslauf» im Fenster «Ansicht» zeigt alle Abschnitte der Gewässer beim … |  |
 | PA-17 | Umwelt | 6 | offen | Weitere Flussläufe je Gewässer (z. B. Kanal neben dem alten Lauf, Restwasserstrecke): in der Verwaltung … |  |
 | PA-12 | Umwelt | 6 | offen | Verwaltung → «Pegel & Abfluss»: Kennlinien je Station berechnen, prüfen und von Hand übersteuern … |  |
-| PA-18 | Umwelt | 6 | offen | Warnung bei steigendem Pegel oder Abfluss im Einsatz (#246): Während eines Einsatzes überwacht die App die … |  |
-| PA-19 | Umwelt | 6 | offen | Einstellungen der Warnung in der Verwaltung («Pegel & Abfluss»): ein/aus, Anstieg des Abflusses in %, … |  |
-| PA-20 | Umwelt | 6 | offen | Schwallbetriebe: Feste Standorte mit einer Eigenschaft der Wirkung «Schwallbetrieb» (z. B. Kraftwerke mit … |  |
+| PA-18 | Umwelt | 6 | umgesetzt | Warnung bei steigendem Pegel oder Abfluss im Einsatz (#246): Während eines Einsatzes überwacht die App die … | Server prüft beim Abruf der Messstationen (solange eine Lagekarte des Einsatzes offen ist, alle 2½ min), höchstens alle 5 min; Meldung mit Stufe «Hoch». Native App folgt mit den NT-Punkten. |
+| PA-19 | Umwelt | 6 | umgesetzt | Einstellungen der Warnung in der Verwaltung («Pegel & Abfluss»): ein/aus, Anstieg des Abflusses in %, … | Verwaltung → Sicherheit und Umwelt → Pegel und Abfluss. |
+| PA-20 | Umwelt | 6 | umgesetzt | Schwallbetriebe: Feste Standorte mit einer Eigenschaft der Wirkung «Schwallbetrieb» (z. B. Kraftwerke mit … | Vorgabe-Eigenschaft beim ersten Öffnen der festen Standorte in der Verwaltung. Native App folgt mit den NT-Punkten. |
 | EM-01 | Kommunikation | 7 | umgesetzt | Ein Einsatz kann über eine eingehende E-Mail gestartet werden; je Einsatztyp ein- und ausschaltbar | Regel je Einsatztyp, Verwaltung «Konnektivität» |
 | EM-02 | Kommunikation | 7 | umgesetzt | Je Einsatztyp sind Schlüsselwörter definierbar; eine E-Mail startet den ersten Einsatztyp (Reihenfolge der … | Reihenfolge der Einsatztypen, optional auch im Text |
 | EM-03 | Kommunikation | 7 | umgesetzt | Nur E-Mails von je Einsatztyp erlaubten Absendern (Adressen oder Domains, Domains inklusive Subdomains) … | Adressen und Domains inkl. Subdomains, optional nur bestätigt (SPF/DKIM/DMARC) |

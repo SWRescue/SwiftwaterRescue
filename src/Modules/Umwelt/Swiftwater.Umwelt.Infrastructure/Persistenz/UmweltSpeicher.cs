@@ -54,5 +54,11 @@ internal sealed class UmweltSpeicher(UmweltDbContext db) : IUmweltSpeicher
 
     public void Hinzufuegen(Unwettermeldung meldung) => db.Unwettermeldungen.Add(meldung);
 
+    public async Task<Pegelueberwachung?> PegelueberwachungAsync(Guid einsatzId, CancellationToken ct) =>
+        db.Pegelueberwachungen.Local.FirstOrDefault(x => x.EinsatzId == einsatzId)
+        ?? await db.Pegelueberwachungen.FirstOrDefaultAsync(x => x.EinsatzId == einsatzId, ct);
+
+    public void Hinzufuegen(Pegelueberwachung ueberwachung) => db.Pegelueberwachungen.Add(ueberwachung);
+
     public Task SpeichernAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
 }

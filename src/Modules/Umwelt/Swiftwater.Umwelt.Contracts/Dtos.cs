@@ -42,14 +42,64 @@ public sealed record MessstationenDto(IReadOnlyList<MessstationDto> Stationen, D
 public sealed record EinsatzmessungDto(string Phase, DateTimeOffset Zeit, string StationId, string Name, double DistanzM,
     double? Abfluss, double? PegelMeereshoehe, double? Pegel, double? Temperatur, int? Gefahrenstufe, DateTimeOffset? Messzeit);
 
-/// <summary>Messstationen eines Einsatzes: die nächsten zu den PLS und die festgehaltenen Werte.</summary>
-public sealed record EinsatzMessstationenDto(IReadOnlyList<MessstationDto> Stationen, IReadOnlyList<EinsatzmessungDto> Protokoll, DateTimeOffset? Abgerufen, bool Erreichbar);
+/// <summary>Messstationen eines Einsatzes: die nächsten zu den PLS, die festgehaltenen Werte und die Überwachung (PA-18).</summary>
+public sealed record EinsatzMessstationenDto(
+    IReadOnlyList<MessstationDto> Stationen,
+    IReadOnlyList<EinsatzmessungDto> Protokoll,
+    DateTimeOffset? Abgerufen,
+    bool Erreichbar,
+    PegelueberwachungDto? Ueberwachung);
+
+/// <summary>Warnung bei steigendem Pegel oder Abfluss (PA-18).</summary>
+/// <param name="StationId">Station.</param>
+/// <param name="Name">Gewässer und Ort.</param>
+/// <param name="Art"><c>abfluss</c> (m³/s), <c>pegel</c> (m) oder <c>gefahrenstufe</c>.</param>
+/// <param name="Von">Vergleichswert.</param>
+/// <param name="Bis">Aktueller Wert.</param>
+/// <param name="Seit">Zeit des Vergleichswerts.</param>
+/// <param name="Flussaufwaerts">Station flussaufwärts.</param>
+/// <param name="Zeit">Messzeit.</param>
+public sealed record PegelwarnungDto(string StationId, string Name, string Art, double Von, double Bis, DateTimeOffset Seit, bool Flussaufwaerts, DateTimeOffset Zeit);
+
+/// <summary>Überwachte Station (PA-18).</summary>
+public sealed record UeberwachteStationDto(string Id, string Name, bool Flussaufwaerts);
+
+/// <summary>Schwallbetrieb im Umkreis eines PLS (PA-20).</summary>
+public sealed record SchwallbetriebDto(Guid Id, string Name, double DistanzM, double Breite, double Laenge);
+
+/// <summary>Überwachung von Pegel und Abfluss im Einsatz (PA-18, PA-20).</summary>
+/// <param name="An">Warnung in der Verwaltung eingeschaltet.</param>
+/// <param name="Warnungen">Warnungen der letzten 24 h, neueste zuerst.</param>
+/// <param name="Stationen">Überwachte Stationen.</param>
+/// <param name="Schwallbetriebe">Schwallbetriebe im Umkreis eines PLS.</param>
+/// <param name="Geprueft">Letzte Prüfung.</param>
+public sealed record PegelueberwachungDto(
+    bool An,
+    IReadOnlyList<PegelwarnungDto> Warnungen,
+    IReadOnlyList<UeberwachteStationDto> Stationen,
+    IReadOnlyList<SchwallbetriebDto> Schwallbetriebe,
+    DateTimeOffset? Geprueft);
 
 /// <summary>Einstellungen «Pegel und Abfluss» (PA-05).</summary>
 /// <param name="UmkreisKm">Umkreis um jeden PLS (1 bis 100 km).</param>
 /// <param name="Anzahl">Stationen je PLS (1 bis 10).</param>
 /// <param name="Seen">Auch Stationen an Seen.</param>
-public sealed record UmwelteinstellungenDto(int UmkreisKm, int Anzahl, bool Seen);
+/// <param name="WarnungAn">Warnung bei steigendem Pegel oder Abfluss (PA-18).</param>
+/// <param name="AnstiegProzent">Anstieg des Abflusses in % (5 bis 200).</param>
+/// <param name="AnstiegCm">Anstieg des Pegels in cm (2 bis 200).</param>
+/// <param name="ZeitfensterMin">Zeitfenster in Minuten (10 bis 120).</param>
+/// <param name="FlussaufwaertsKm">Umkreis für Stationen flussaufwärts in km (0 bis 100; 0 = keine).</param>
+/// <param name="GefahrenstufeWarnen">Warnung bei höherer Gefahrenstufe.</param>
+public sealed record UmwelteinstellungenDto(
+    int UmkreisKm,
+    int Anzahl,
+    bool Seen,
+    bool WarnungAn = true,
+    int AnstiegProzent = 20,
+    int AnstiegCm = 10,
+    int ZeitfensterMin = 30,
+    int FlussaufwaertsKm = 30,
+    bool GefahrenstufeWarnen = true);
 
 /// <summary>Stand einer Datenquelle (PA-08).</summary>
 public sealed record QuellenstandDto(string Quelle, bool Eingeschaltet, bool Erreichbar, DateTimeOffset? Versucht, DateTimeOffset? Erfolgreich, int Stationen, int Werte, int Millisekunden, string? Fehler);

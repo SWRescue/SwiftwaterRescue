@@ -34,7 +34,7 @@ import { DemoModus } from '../../core/demo/demo-modus';
 import { Sicherheitsleiste } from '../sicherheit/sicherheitsleiste';
 import { Sicherheitsstand } from '../sicherheit/sicherheitsstand';
 import { Wasserzeit } from '../sicherheit/wasserzeit';
-import { Pegel, stationText } from '../umwelt/pegel';
+import { Pegel, neueWarnungen, stationText, warnungText } from '../umwelt/pegel';
 import { standortUebernehmen } from '../../core/api/generiert/fn/lage-verwaltung/standort-uebernehmen';
 import { objektkachelAbfragen } from '../../core/api/generiert/fn/geodaten/objektkachel-abfragen';
 import { abschnitteMarkieren } from '../../core/api/generiert/fn/lage/abschnitte-markieren';
@@ -105,6 +105,7 @@ import { KonzepteFenster } from '../konzepte/konzepte-fenster';
 import { unwetterAbfragen } from '../../core/api/generiert/fn/sicherheit/unwetter-abfragen';
 import { einsatzUnwetterAbfragen } from '../../core/api/generiert/fn/sicherheit/einsatz-unwetter-abfragen';
 import { UnwetterwarnungDto } from '../../core/api/generiert/models/unwetterwarnung-dto';
+import { PegelwarnungDto } from '../../core/api/generiert/models/pegelwarnung-dto';
 import {
   UNWETTER_TYPEN,
   Unwetter,
@@ -319,6 +320,18 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
             }}</span
           >
           <button class="primaer" (click)="fenster.set('unwetter')">
+            {{ t('unwetter.ansehen') }}
+          </button>
+        </div>
+      }
+      @if (!modus() && fenster() !== 'pegel' && pegelNeu().length) {
+        <div class="leiste pegel-hinweis" role="status" data-test="pegel-hinweis">
+          <span
+            >🌊
+            <b translate="no">{{ pegelNeu()[0].name }}</b>
+            {{ pegelText(pegelNeu()[0]) }}</span
+          >
+          <button class="primaer" (click)="fenster.set('pegel')">
             {{ t('unwetter.ansehen') }}
           </button>
         </div>
@@ -907,7 +920,11 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
               <sw-unwetter [daten]="unwetterEinsatz.value() ?? null" />
             }
             @case ('pegel') {
-              <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
+              <sw-pegel
+                [daten]="pegel.value() ?? null"
+                (waehlen)="stationZeigen($event)"
+                (ortZeigen)="ortZeigen($event)"
+              />
             }
             @case ('partner') {
               @for (o of partner.value() ?? []; track o.organisation) {
@@ -1358,6 +1375,9 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
     .unwetter-hinweis {
       border-left: 4px solid #e3001b;
     }
+    .pegel-hinweis {
+      border-left: 4px solid #0284c7;
+    }
     .liste {
       padding-left: 1.1rem;
     }
@@ -1508,6 +1528,10 @@ export class Lagekarte {
       anzahl: u.warnungen.filter((w) => w.typ === typ).length,
     }));
   });
+  /** Pegelwarnungen der letzten Stunde (PA-18). */
+  protected readonly pegelNeu = computed(() =>
+    neueWarnungen(this.pegel.value()?.ueberwachung?.warnungen, this.jetzt() * 1000),
+  );
   protected readonly unwetterHoechste = computed(() =>
     Math.max(0, ...(this.unwetterEinsatz.value()?.betroffen ?? []).map((w) => Number(w.stufe))),
   );
@@ -2026,7 +2050,7 @@ export class Lagekarte {
         }
       }
     }, 15_000);
-    // Helikopter im eingestellten Intervall, Messwerte alle 5 Minuten (der Server hält sie zwischen)
+    // Helikopter im eingestellten Intervall, Messwerte alle 2½ Minuten (der Server hält sie zwischen)
     let sekunden = 0;
     const sekundentakt = setInterval(() => {
       sekunden++;
@@ -2037,7 +2061,8 @@ export class Lagekarte {
       if (h?.an && h.sichtbar && sekunden % Math.max(5, Number(h.intervallS)) === 0) {
         this.heli.reload();
       }
-      if (sekunden % 300 === 0 && this.an('hydro')) {
+      // Der Server prüft dabei auch die Pegelwarnung (PA-18), höchstens alle 5 Minuten
+      if (sekunden % 150 === 0 && this.an('hydro')) {
         this.pegel.reload();
       }
       if (sekunden % 120 === 0 && this.an('meteo')) {
@@ -2453,6 +2478,7 @@ export class Lagekarte {
       const farbe = farbeOk(s.farbe, '#1f6fd1');
       const pts = s.punkte.map((p) => [Number(p[0]), Number(p[1])] as [number, number]);
       const sperre = this.istSperre(s) && !sperrAus.has(s.id);
+      const schwall = this.istSchwall(s);
       let l: L.Layer;
       if (s.form === 'Linie' && pts.length > 1) {
         l = L.polyline(pts, { color: farbe, weight: sperre ? 6 : 4 });
@@ -2463,7 +2489,9 @@ export class Lagekarte {
         l = L.marker([Number(s.breite), Number(s.laenge)], {
           icon: L.divIcon({
             className: 'sw-marke',
-            html: `<span class="sw-kuerzel" style="background:${farbe}" translate="no">${k}</span>`,
+            html:
+              `<span class="sw-kuerzel" style="background:${farbe}" translate="no">${k}</span>` +
+              (schwall ? '<span class="sw-schwall" aria-hidden="true">🌊</span>' : ''),
             iconSize: [28, 28],
             iconAnchor: [14, 14],
           }),
@@ -3109,6 +3137,14 @@ export class Lagekarte {
     this.karte()?.setView([Number(f.breite), Number(f.laenge)], Math.max(this.zoom(), 16));
   }
 
+  protected pegelText(w: PegelwarnungDto): string {
+    return warnungText(w, (k, p) => this.text(k, p));
+  }
+
+  protected ortZeigen(o: { breite: number | string; laenge: number | string }): void {
+    this.karte()?.setView([Number(o.breite), Number(o.laenge)], Math.max(this.zoom(), 14));
+  }
+
   protected stationZeigen(s: MessstationDto): void {
     this.karte()?.setView([Number(s.breite), Number(s.laenge)], Math.max(this.zoom(), 13));
     this.waehlen({ art: 'station', s });
@@ -3218,6 +3254,16 @@ export class Lagekarte {
         .map((e) => e.id),
     );
     return f.eigenschaften.some((e) => sperrend.has(e));
+  }
+
+  /** Schwallbetrieb (PA-20): Pegel und Abfluss können plötzlich steigen. */
+  protected istSchwall(f: FesterStandortDto): boolean {
+    const schwall = new Set(
+      (this.fest.value()?.eigenschaften ?? [])
+        .filter((e) => e.wirkung === 'Schwall')
+        .map((e) => e.id),
+    );
+    return f.eigenschaften.some((e) => schwall.has(e));
   }
 
   protected sperreAus(id: string): boolean {

@@ -253,6 +253,18 @@ public sealed class LageHandlerTests
     }
 
     [Fact]
+    public async Task Vorgabe_Schwallbetrieb_wird_einmal_angelegt()
+    {
+        Assert.Empty((await Standorte.Handle(new FesteStandorteAbfrage(false), Ct)).Wert.Eigenschaften);
+
+        var e = Assert.Single((await Standorte.Handle(new FesteStandorteAbfrage(true), Ct)).Wert.Eigenschaften);
+        Assert.Equal(("Schwallbetrieb (Kraftwerk)", "🌊", "Schwall"), (e.Name, e.Symbol, e.Wirkung.ToString()));
+
+        await Standorte.Handle(new EigenschaftLoeschenBefehl(e.Id), Ct);
+        Assert.Empty((await Standorte.Handle(new FesteStandorteAbfrage(true), Ct)).Wert.Eigenschaften);
+    }
+
+    [Fact]
     public async Task Karte_ohne_Verwaltung_zeigt_nur_aktive_ohne_Quelle()
     {
         await Standorte.Handle(new StandortAnlegenBefehl(Anfrage("aktiv")), Ct);

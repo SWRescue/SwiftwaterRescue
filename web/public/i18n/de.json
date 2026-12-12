@@ -486,7 +486,8 @@
       "anzahl": "Die Anzahl Stationen muss zwischen 1 und 10 liegen.",
       "station": "Diese Messstation gibt es nicht.",
       "umkreis": "Der Umkreis muss zwischen 1 und 100 km liegen.",
-      "zu_viele": "Zu viele persönliche Messstationen (höchstens 20)."
+      "zu_viele": "Zu viele persönliche Messstationen (höchstens 20).",
+      "warnung": "Ein Wert der Pegelwarnung liegt ausserhalb des erlaubten Bereichs."
     },
     "funk": {
       "audio": "Die Aufnahme ist leer oder zu gross.",
@@ -1435,8 +1436,8 @@
     "tm_kontakt": "Totmann: Kontakt mit {{ person }} hergestellt",
     "tm_wieder": "Totmann: Standort von {{ person }} wieder da",
     "tm_bewegt": "Totmann: {{ person }} bewegt sich wieder",
-    "pa_beginn": "Messwerte bei Einsatzbeginn: {{ station }} ({{ distanz }} m): {{ werte }}",
-    "pa_ende": "Messwerte bei Einsatzende: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "pa_beginn": "Messwerte bei Einsatzbeginn: {{ station }} ({{ distanz }} km): {{ werte }}",
+    "pa_ende": "Messwerte bei Einsatzende: {{ station }} ({{ distanz }} km): {{ werte }}",
     "heli_an": "hat die Helikopter-Anzeige eingeschaltet",
     "heli_aus": "hat die Helikopter-Anzeige ausgeschaltet",
     "durchsage": "hat eine Durchsage in «{{ kanal }}» gesendet ({{ dauer }} s)",
@@ -1484,7 +1485,9 @@
     "fahrt_ohne_ort_unterwegs": "fährt (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h, unterwegs)",
     "suchgebiet": "hat das Suchgebiet erreicht",
     "unwetter": "Unwetterwarnung: {{ warnung }}",
-    "unwetter_erhoeht": "Unwetterwarnung erhöht (vorher Stufe {{ vorher }}): {{ warnung }}"
+    "unwetter_erhoeht": "Unwetterwarnung erhöht (vorher Stufe {{ vorher }}): {{ warnung }}",
+    "pa_warnung": "Pegelwarnung {{ station }}: {{ von }} → {{ bis }} in {{ minuten }} min",
+    "pa_schwall": "Schwallbetriebe im Umkreis: {{ standorte }}"
   },
   "lage": {
     "menue": "Menü",
@@ -1830,7 +1833,29 @@
       "ende": "Einsatzende"
     },
     "abgerufen": "Abgerufen um {{ zeit }}",
-    "quelle": "Quelle: Bundesamt für Umwelt BAFU"
+    "quelle": "Quelle: Bundesamt für Umwelt BAFU",
+    "warnungen": "Warnungen",
+    "flussaufwaerts": "flussaufwärts",
+    "warnung_hinweis": "Die App gibt keine Empfehlung zur Fliessgeschwindigkeit; die Lage vor Ort beurteilen.",
+    "schwall": "Schwallbetriebe im Umkreis",
+    "schwall_hinweis": "Bei Kraftwerken mit Schwall und Sunk können Pegel und Abfluss plötzlich steigen.",
+    "warnung_aus": "Die Warnung bei steigendem Pegel ist ausgeschaltet.",
+    "ueberwacht": "Überwacht werden {{ anzahl }} Stationen (zu Beginn und flussaufwärts).",
+    "warnung": {
+      "abfluss": "Abfluss {{ von }} → {{ bis }} m³/s (+{{ prozent }} %) in {{ minuten }} min",
+      "pegel": "Pegel +{{ cm }} cm in {{ minuten }} min",
+      "gefahrenstufe": "Gefahrenstufe {{ von }} → {{ bis }}"
+    },
+    "verwaltung": {
+      "warnung": "Warnung bei steigendem Pegel",
+      "warnung_text": "Während eines Einsatzes werden die Stationen zu Beginn und bis zu zwei Stationen flussaufwärts überwacht. Die Teilnehmenden erhalten eine Warnung, wenn die Schwelle überschritten wird.",
+      "warnung_an": "Warnung einschalten",
+      "anstieg_prozent": "Anstieg des Abflusses in %",
+      "anstieg_cm": "Anstieg des Pegels in cm (Stationen ohne Abfluss)",
+      "zeitfenster": "Zeitfenster in Minuten",
+      "flussaufwaerts": "Umkreis flussaufwärts in km (0 = keine)",
+      "gefahrenstufe": "Bei höherer Gefahrenstufe warnen"
+    }
   },
   "heli": {
     "titel": "Helikopter",

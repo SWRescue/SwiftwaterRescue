@@ -83,6 +83,35 @@ namespace Swiftwater.Umwelt.Infrastructure.Persistenz.Migrationen
                     b.ToTable("Einsatzmessungen", "umwelt");
                 });
 
+            modelBuilder.Entity("Swiftwater.Umwelt.Domain.Pegelueberwachung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("Geprueft")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<string>("Zustand")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId")
+                        .IsUnique();
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Pegelueberwachungen", "umwelt");
+                });
+
             modelBuilder.Entity("Swiftwater.Umwelt.Domain.PersoenlicheStationen", b =>
                 {
                     b.Property<Guid>("Id")
@@ -116,8 +145,20 @@ namespace Swiftwater.Umwelt.Infrastructure.Persistenz.Migrationen
                     b.Property<Guid>("Id")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int>("AnstiegCm")
+                        .HasColumnType("int");
+
+                    b.Property<int>("AnstiegProzent")
+                        .HasColumnType("int");
+
                     b.Property<int>("Anzahl")
                         .HasColumnType("int");
+
+                    b.Property<int>("FlussaufwaertsKm")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("GefahrenstufeWarnen")
+                        .HasColumnType("bit");
 
                     b.Property<bool>("Seen")
                         .HasColumnType("bit");
@@ -127,6 +168,12 @@ namespace Swiftwater.Umwelt.Infrastructure.Persistenz.Migrationen
                         .HasColumnName("TenantId");
 
                     b.Property<int>("UmkreisKm")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("WarnungAn")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("ZeitfensterMin")
                         .HasColumnType("int");
 
                     b.HasKey("Id");

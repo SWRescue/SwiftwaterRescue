@@ -486,7 +486,8 @@
       "anzahl": "The number of stations must be between 1 and 10.",
       "station": "This gauging station does not exist.",
       "umkreis": "The radius must be between 1 and 100 km.",
-      "zu_viele": "Too many personal gauging stations (max. 20)."
+      "zu_viele": "Too many personal gauging stations (max. 20).",
+      "warnung": "A value of the water level warning is outside the allowed range."
     },
     "funk": {
       "audio": "The recording is empty or too large.",
@@ -1435,8 +1436,8 @@
     "tm_kontakt": "Man-down: contact made with {{ person }}",
     "tm_wieder": "Man-down: location of {{ person }} restored",
     "tm_bewegt": "Man-down: {{ person }} is moving again",
-    "pa_beginn": "Values at start of operation: {{ station }} ({{ distanz }} m): {{ werte }}",
-    "pa_ende": "Values at end of operation: {{ station }} ({{ distanz }} m): {{ werte }}",
+    "pa_beginn": "Values at start of operation: {{ station }} ({{ distanz }} km): {{ werte }}",
+    "pa_ende": "Values at end of operation: {{ station }} ({{ distanz }} km): {{ werte }}",
     "heli_an": "enabled the helicopter display",
     "heli_aus": "disabled the helicopter display",
     "durchsage": "sent an announcement in «{{ kanal }}» ({{ dauer }} s)",
@@ -1484,7 +1485,9 @@
     "fahrt_ohne_ort_unterwegs": "is driving (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h, en route)",
     "suchgebiet": "has reached the search area",
     "unwetter": "Severe weather warning: {{ warnung }}",
-    "unwetter_erhoeht": "Severe weather warning raised (previously level {{ vorher }}): {{ warnung }}"
+    "unwetter_erhoeht": "Severe weather warning raised (previously level {{ vorher }}): {{ warnung }}",
+    "pa_warnung": "Water level warning {{ station }}: {{ von }} → {{ bis }} in {{ minuten }} min",
+    "pa_schwall": "Hydropeaking plants nearby: {{ standorte }}"
   },
   "lage": {
     "menue": "Menu",
@@ -1830,7 +1833,29 @@
       "ende": "End of operation"
     },
     "abgerufen": "Retrieved at {{ zeit }}",
-    "quelle": "Source: Federal Office for the Environment FOEN"
+    "quelle": "Source: Federal Office for the Environment FOEN",
+    "warnungen": "Warnings",
+    "flussaufwaerts": "upstream",
+    "warnung_hinweis": "The app gives no recommendation on flow speed; assess the situation on site.",
+    "schwall": "Hydropeaking plants nearby",
+    "schwall_hinweis": "At power plants with hydropeaking, water level and discharge can rise suddenly.",
+    "warnung_aus": "The rising water level warning is switched off.",
+    "ueberwacht": "{{ anzahl }} stations are monitored (at the start and upstream).",
+    "warnung": {
+      "abfluss": "Discharge {{ von }} → {{ bis }} m³/s (+{{ prozent }} %) in {{ minuten }} min",
+      "pegel": "Water level +{{ cm }} cm in {{ minuten }} min",
+      "gefahrenstufe": "Danger level {{ von }} → {{ bis }}"
+    },
+    "verwaltung": {
+      "warnung": "Rising water level warning",
+      "warnung_text": "During an incident, the stations at the start and up to two stations upstream are monitored. Participants receive a warning when the threshold is exceeded.",
+      "warnung_an": "Enable warning",
+      "anstieg_prozent": "Rise in discharge in %",
+      "anstieg_cm": "Rise in water level in cm (stations without discharge)",
+      "zeitfenster": "Time window in minutes",
+      "flussaufwaerts": "Upstream radius in km (0 = none)",
+      "gefahrenstufe": "Warn at a higher danger level"
+    }
   },
   "heli": {
     "titel": "Helicopters",

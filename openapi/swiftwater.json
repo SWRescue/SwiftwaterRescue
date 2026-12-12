@@ -36161,7 +36161,8 @@
           "stationen",
           "protokoll",
           "abgerufen",
-          "erreichbar"
+          "erreichbar",
+          "ueberwachung"
         ],
         "type": "object",
         "properties": {
@@ -36186,9 +36187,19 @@
           },
           "erreichbar": {
             "type": "boolean"
+          },
+          "ueberwachung": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/PegelueberwachungDto"
+              }
+            ]
           }
         },
-        "description": "Messstationen eines Einsatzes: die nächsten zu den PLS und die festgehaltenen Werte."
+        "description": "Messstationen eines Einsatzes: die nächsten zu den PLS, die festgehaltenen Werte und die Überwachung (PA-18)."
       },
       "EinsatzmessungDto": {
         "required": [
@@ -45694,6 +45705,112 @@
         },
         "description": "Administrator setzt ein Passwort zurück; die Person muss beim nächsten Anmelden ein eigenes setzen (KO-03)."
       },
+      "PegelueberwachungDto": {
+        "required": [
+          "an",
+          "warnungen",
+          "stationen",
+          "schwallbetriebe",
+          "geprueft"
+        ],
+        "type": "object",
+        "properties": {
+          "an": {
+            "type": "boolean",
+            "description": "Warnung in der Verwaltung eingeschaltet."
+          },
+          "warnungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PegelwarnungDto"
+            },
+            "description": "Warnungen der letzten 24 h, neueste zuerst."
+          },
+          "stationen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UeberwachteStationDto"
+            },
+            "description": "Überwachte Stationen."
+          },
+          "schwallbetriebe": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SchwallbetriebDto"
+            },
+            "description": "Schwallbetriebe im Umkreis eines PLS."
+          },
+          "geprueft": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzte Prüfung.",
+            "format": "date-time"
+          }
+        },
+        "description": "Überwachung von Pegel und Abfluss im Einsatz (PA-18, PA-20)."
+      },
+      "PegelwarnungDto": {
+        "required": [
+          "stationId",
+          "name",
+          "art",
+          "von",
+          "bis",
+          "seit",
+          "flussaufwaerts",
+          "zeit"
+        ],
+        "type": "object",
+        "properties": {
+          "stationId": {
+            "type": "string",
+            "description": "Station."
+          },
+          "name": {
+            "type": "string",
+            "description": "Gewässer und Ort."
+          },
+          "art": {
+            "type": "string",
+            "description": "`abfluss` (m³/s), `pegel` (m) oder `gefahrenstufe`."
+          },
+          "von": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Vergleichswert.",
+            "format": "double"
+          },
+          "bis": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Aktueller Wert.",
+            "format": "double"
+          },
+          "seit": {
+            "type": "string",
+            "description": "Zeit des Vergleichswerts.",
+            "format": "date-time"
+          },
+          "flussaufwaerts": {
+            "type": "boolean",
+            "description": "Station flussaufwärts."
+          },
+          "zeit": {
+            "type": "string",
+            "description": "Messzeit.",
+            "format": "date-time"
+          }
+        },
+        "description": "Warnung bei steigendem Pegel oder Abfluss (PA-18)."
+      },
       "PersoenlicherKaelteschutzDto": {
         "required": [
           "kaelteschutz",
@@ -48442,6 +48559,50 @@
         },
         "description": "Verbindungstest des Routingdienstes mit noch ungespeicherten Angaben (ST-05)."
       },
+      "SchwallbetriebDto": {
+        "required": [
+          "id",
+          "name",
+          "distanzM",
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "distanzM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Schwallbetrieb im Umkreis eines PLS (PA-20)."
+      },
       "SicherheitseinstellungenDto": {
         "required": [
           "notruf",
@@ -50258,6 +50419,26 @@
         },
         "description": "Objekte der Geodaten als festen Standort übernehmen (MB-16); mehrere = zusammengefasst."
       },
+      "UeberwachteStationDto": {
+        "required": [
+          "id",
+          "name",
+          "flussaufwaerts"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "flussaufwaerts": {
+            "type": "boolean"
+          }
+        },
+        "description": "Überwachte Station (PA-18)."
+      },
       "UebungselementAnfrage": {
         "required": [
           "art",
@@ -50496,6 +50677,56 @@
           "seen": {
             "type": "boolean",
             "description": "Auch Stationen an Seen."
+          },
+          "warnungAn": {
+            "type": "boolean",
+            "description": "Warnung bei steigendem Pegel oder Abfluss (PA-18).",
+            "default": true
+          },
+          "anstiegProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anstieg des Abflusses in % (5 bis 200).",
+            "format": "int32",
+            "default": 20
+          },
+          "anstiegCm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anstieg des Pegels in cm (2 bis 200).",
+            "format": "int32",
+            "default": 10
+          },
+          "zeitfensterMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Zeitfenster in Minuten (10 bis 120).",
+            "format": "int32",
+            "default": 30
+          },
+          "flussaufwaertsKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Umkreis für Stationen flussaufwärts in km (0 bis 100; 0 = keine).",
+            "format": "int32",
+            "default": 30
+          },
+          "gefahrenstufeWarnen": {
+            "type": "boolean",
+            "description": "Warnung bei höherer Gefahrenstufe.",
+            "default": true
           }
         },
         "description": "Einstellungen «Pegel und Abfluss» (PA-05)."

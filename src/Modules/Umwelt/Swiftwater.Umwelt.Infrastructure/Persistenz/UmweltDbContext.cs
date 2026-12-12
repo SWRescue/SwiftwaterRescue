@@ -23,6 +23,31 @@ public sealed class UmweltDbContext(DbContextOptions<UmweltDbContext> options, I
     public DbSet<Unwettereinstellungen> Unwettereinstellungen => Set<Unwettereinstellungen>();
 
     public DbSet<Unwettermeldung> Unwettermeldungen => Set<Unwettermeldung>();
+
+    public DbSet<Pegelueberwachung> Pegelueberwachungen => Set<Pegelueberwachung>();
+}
+
+internal sealed class PegelueberwachungKonfiguration : IEntityTypeConfiguration<Pegelueberwachung>
+{
+    private static readonly JsonSerializerOptions Optionen = new(JsonSerializerDefaults.Web);
+
+    public void Configure(EntityTypeBuilder<Pegelueberwachung> b)
+    {
+        b.ToTable("Pegelueberwachungen");
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.HasIndex(x => x.EinsatzId).IsUnique();
+
+        // Zustand als JSON; der Vergleich über das JSON erkennt Änderungen innerhalb der Listen
+        b.Property(x => x.Zustand)
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, Optionen),
+                s => JsonSerializer.Deserialize<Pegelzustand>(s, Optionen) ?? new Pegelzustand(),
+                new ValueComparer<Pegelzustand>(
+                    (a, c) => JsonSerializer.Serialize(a, Optionen) == JsonSerializer.Serialize(c, Optionen),
+                    v => JsonSerializer.Serialize(v, Optionen).GetHashCode(StringComparison.Ordinal),
+                    v => JsonSerializer.Deserialize<Pegelzustand>(JsonSerializer.Serialize(v, Optionen), Optionen)!))
+            .IsRequired();
+    }
 }
 
 internal sealed class UnwettereinstellungenKonfiguration : IEntityTypeConfiguration<Unwettereinstellungen>
