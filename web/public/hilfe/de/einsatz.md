@@ -64,6 +64,10 @@ Im Fenster «Fotos» nimmst du ein Foto auf, auf Wunsch mit Standort und Richtun
 
 Checklisten des Einsatztyps (z. B. Material, Sicherheit) hakst du im Fenster «Checklisten» ab. Mängel meldest du direkt dort.
 
+Sitzt du in einem Fahrzeug (erkannt über den Beacon), erscheinen auch dessen Listen. «Listen weiterer Fahrzeuge» zeigt die Fahrzeuglisten der übrigen Fahrzeuge. Ein Mangel auf einer Fahrzeugliste landet zusätzlich in der Mängelliste des Fahrzeugs.
+
+Regelmässige Fahrzeugkontrollen ohne Einsatz findest du unter «Meine Checklisten», sobald sie fällig sind und du zuständig bist.
+
 ## Einsatzende {#ende}
 
 Die Einsatzleitung beendet den Einsatz. Danach ist die Lagekarte nur noch lesend; die Auswertung folgt unter «Meine Einsätze».

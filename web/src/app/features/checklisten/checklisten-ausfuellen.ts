@@ -5,6 +5,10 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { checklisteErledigen } from '../../core/api/generiert/fn/checklisten/checkliste-erledigen';
 import { checklistenpunktSetzen } from '../../core/api/generiert/fn/checklisten/checklistenpunkt-setzen';
+import { fahrzeugkontrolleErledigen } from '../../core/api/generiert/fn/checklisten/fahrzeugkontrolle-erledigen';
+import { fahrzeugkontrolleMangelMelden } from '../../core/api/generiert/fn/checklisten/fahrzeugkontrolle-mangel-melden';
+import { fahrzeugkontrolleMangelZurueckziehen } from '../../core/api/generiert/fn/checklisten/fahrzeugkontrolle-mangel-zurueckziehen';
+import { fahrzeugkontrollePunktSetzen } from '../../core/api/generiert/fn/checklisten/fahrzeugkontrolle-punkt-setzen';
 import { mangelMelden } from '../../core/api/generiert/fn/checklisten/mangel-melden';
 import { mangelZurueckziehen } from '../../core/api/generiert/fn/checklisten/mangel-zurueckziehen';
 import { ChecklistenlaufDto } from '../../core/api/generiert/models/checklistenlauf-dto';
@@ -16,6 +20,7 @@ import { OrganisationKontext } from '../organisation/organisation-kontext';
 /** Offener Mangel im Formular. */
 interface MangelEntwurf {
   checklisteId: string;
+  fahrzeugId: string | null;
   punktId: string;
   bemerkung: string;
   einsatzrelevant: boolean;
@@ -26,10 +31,15 @@ export function fortschritt(l: ChecklistenlaufDto): { erledigt: number; gesamt: 
   return { erledigt: l.punkte.filter((p) => !!p.wert).length, gesamt: l.punkte.length };
 }
 
+/** Kennung einer Liste: Vorlage und bei Fahrzeuglisten das Fahrzeug. */
+export function listenKey(l: ChecklistenlaufDto): string {
+  return l.checklisteId + ':' + (l.fahrzeugId ?? '');
+}
+
 /**
  * Checklisten eines Einsatzes ausfüllen (CL-02, CL-04, CL-06): Werte speichern sofort, Mängel mit Bemerkung
  * und Einsatzrelevanz melden, Liste abschliessen oder wieder öffnen. Für das Einsatzfenster und «Meine
- * Checklisten» nach dem Einsatz.
+ * Checklisten» nach dem Einsatz; ohne Einsatz (leere Kennung) für periodische Fahrzeugkontrollen (CL-07).
  */
 @Component({
   selector: 'sw-checklisten-ausfuellen',
@@ -41,11 +51,14 @@ export function fortschritt(l: ChecklistenlaufDto): { erledigt: number; gesamt: 
           t(m.text)
         }}</sw-meldung>
       }
-      @for (l of listen(); track l.checklisteId) {
+      @for (l of listen(); track key(l)) {
         @let fertig = !!l.erledigt;
         @let f = fortschritt(l);
         <details [open]="listen().length === 1 || !fertig" data-test="checkliste">
           <summary>
+            @if (l.fahrzeug) {
+              <span class="chip" translate="no" data-test="fahrzeug">🚐 {{ l.fahrzeug }}</span>
+            }
             <b translate="no">{{ l.name }}</b>
             <small>
               {{ f.erledigt }}/{{ f.gesamt }}
@@ -103,7 +116,11 @@ export function fortschritt(l: ChecklistenlaufDto): { erledigt: number; gesamt: 
                 }
                 @if (!fertig) {
                   @if (mangel(); as e) {
-                    @if (e.checklisteId === l.checklisteId && e.punktId === p.id) {
+                    @if (
+                      e.checklisteId === l.checklisteId &&
+                      e.fahrzeugId === (l.fahrzeugId ?? null) &&
+                      e.punktId === p.id
+                    ) {
                       <form (ngSubmit)="melden(e)" data-test="mangel-form">
                         <label class="feld">
                           {{ t('checklisten.bemerkung') }}
@@ -186,6 +203,7 @@ export class ChecklistenAusfuellen {
   private readonly kontext = inject(OrganisationKontext);
   protected readonly aktion = new Aktion();
   protected readonly fortschritt = fortschritt;
+  protected readonly key = listenKey;
   protected readonly mangel = signal<MangelEntwurf | null>(null);
 
   readonly einsatzId = input.required<string>();
@@ -195,20 +213,32 @@ export class ChecklistenAusfuellen {
 
   protected async setzen(l: ChecklistenlaufDto, p: LaufpunktDto, wert: string): Promise<void> {
     if ((p.wert ?? '') === wert) return;
+    const mandant = this.kontext.kennung();
+    const body = { wert: wert || null };
     await this.ausfuehren(() =>
-      this.api.invoke(checklistenpunktSetzen, {
-        mandant: this.kontext.kennung(),
-        einsatzId: this.einsatzId(),
-        checklisteId: l.checklisteId,
-        punktId: p.id,
-        body: { wert: wert || null },
-      }),
+      this.periodisch(l)
+        ? this.api.invoke(fahrzeugkontrollePunktSetzen, {
+            mandant,
+            fahrzeugId: l.fahrzeugId!,
+            checklisteId: l.checklisteId,
+            punktId: p.id,
+            body,
+          })
+        : this.api.invoke(checklistenpunktSetzen, {
+            mandant,
+            einsatzId: this.einsatzId(),
+            checklisteId: l.checklisteId,
+            punktId: p.id,
+            fahrzeug: l.fahrzeugId ?? undefined,
+            body,
+          }),
     );
   }
 
   protected mangelNeu(l: ChecklistenlaufDto, p: LaufpunktDto): void {
     this.mangel.set({
       checklisteId: l.checklisteId,
+      fahrzeugId: l.fahrzeugId ?? null,
       punktId: p.id,
       bemerkung: '',
       einsatzrelevant: false,
@@ -216,18 +246,28 @@ export class ChecklistenAusfuellen {
   }
 
   protected async melden(e: MangelEntwurf): Promise<void> {
+    const mandant = this.kontext.kennung();
+    const body = {
+      punktId: e.punktId,
+      bemerkung: e.bemerkung.trim(),
+      einsatzrelevant: e.einsatzrelevant,
+    };
     if (
       await this.ausfuehren(() =>
-        this.api.invoke(mangelMelden, {
-          mandant: this.kontext.kennung(),
-          einsatzId: this.einsatzId(),
-          checklisteId: e.checklisteId,
-          body: {
-            punktId: e.punktId,
-            bemerkung: e.bemerkung.trim(),
-            einsatzrelevant: e.einsatzrelevant,
-          },
-        }),
+        !this.einsatzId() && e.fahrzeugId
+          ? this.api.invoke(fahrzeugkontrolleMangelMelden, {
+              mandant,
+              fahrzeugId: e.fahrzeugId,
+              checklisteId: e.checklisteId,
+              body,
+            })
+          : this.api.invoke(mangelMelden, {
+              mandant,
+              einsatzId: this.einsatzId(),
+              checklisteId: e.checklisteId,
+              fahrzeug: e.fahrzeugId ?? undefined,
+              body,
+            }),
       )
     ) {
       this.mangel.set(null);
@@ -235,24 +275,37 @@ export class ChecklistenAusfuellen {
   }
 
   protected zurueckziehen(id: string): Promise<boolean> {
+    const mandant = this.kontext.kennung();
     return this.ausfuehren(() =>
-      this.api.invoke(mangelZurueckziehen, {
-        mandant: this.kontext.kennung(),
-        einsatzId: this.einsatzId(),
-        id,
-      }),
+      this.einsatzId()
+        ? this.api.invoke(mangelZurueckziehen, { mandant, einsatzId: this.einsatzId(), id })
+        : this.api.invoke(fahrzeugkontrolleMangelZurueckziehen, { mandant, id }),
     );
   }
 
   protected erledigen(l: ChecklistenlaufDto, erledigt: boolean): Promise<boolean> {
+    const mandant = this.kontext.kennung();
     return this.ausfuehren(() =>
-      this.api.invoke(checklisteErledigen, {
-        mandant: this.kontext.kennung(),
-        einsatzId: this.einsatzId(),
-        checklisteId: l.checklisteId,
-        body: { erledigt },
-      }),
+      this.periodisch(l)
+        ? this.api.invoke(fahrzeugkontrolleErledigen, {
+            mandant,
+            fahrzeugId: l.fahrzeugId!,
+            checklisteId: l.checklisteId,
+            body: { erledigt },
+          })
+        : this.api.invoke(checklisteErledigen, {
+            mandant,
+            einsatzId: this.einsatzId(),
+            checklisteId: l.checklisteId,
+            fahrzeug: l.fahrzeugId ?? undefined,
+            body: { erledigt },
+          }),
     );
+  }
+
+  /** Periodische Kontrolle ohne Einsatz (CL-07). */
+  private periodisch(l: ChecklistenlaufDto): boolean {
+    return !this.einsatzId() && !!l.fahrzeugId;
   }
 
   private async ausfuehren(aufgabe: () => Promise<unknown>): Promise<boolean> {

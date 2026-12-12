@@ -10,6 +10,8 @@ public static class ChecklistenApplication
     {
         services.AddScoped<IMitgliedernamen, Mitgliedernamen>();
         services.AddScoped<Einsaetze.Contracts.IReviewquelle, ChecklistenReviewquelle>();
+        services.AddScoped<Fahrzeugkontrollen>();
+        services.AddScoped<Organisation.Contracts.IKalenderQuelle, FahrzeugkontrollenKalender>();
         Handler<ChecklistenVerwaltung>(services);
         Handler<ChecklistenAusfuellen>(services);
         return services;

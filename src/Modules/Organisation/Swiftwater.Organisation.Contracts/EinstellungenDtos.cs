@@ -24,14 +24,24 @@ public sealed record LogeintragDto(long Id, DateTimeOffset Zeit, string Stufe, s
 public sealed record ApplogDto(IReadOnlyList<LogeintragDto> Eintraege, bool Weitere);
 
 /// <summary>Eintrag im Kalender (EI-40).</summary>
-/// <param name="Art">«abwesenheit», «regel» oder «ausbildung».</param>
+/// <param name="Art">«abwesenheit», «regel», «ausbildung», «einsatz», «uebung» oder «fahrzeugkontrolle».</param>
 /// <param name="KontoId">Person.</param>
 /// <param name="Von">Beginn.</param>
 /// <param name="Bis">Ende; leer = bis auf Weiteres bzw. ein Zeitpunkt.</param>
 /// <param name="Text">Art der Abwesenheit, Name der Fähigkeit oder Regel.</param>
 /// <param name="Bemerkung">Bemerkung.</param>
-/// <param name="Stand">Bei Ausbildungen: Stand am Ablauftag.</param>
-public sealed record KalenderEintragDto(string Art, Guid KontoId, DateTimeOffset Von, DateTimeOffset? Bis, string Text, string? Bemerkung, string? Stand);
+/// <param name="Stand">Bei Ausbildungen: Stand am Ablauftag; bei Übungen: «angemeldet», «abgemeldet» oder leer; bei Fahrzeugkontrollen: «ueberfaellig» oder leer.</param>
+/// <param name="Bezug">Einsatz, Planung oder Fahrzeug, auf das sich der Eintrag bezieht.</param>
+public sealed record KalenderEintragDto(string Art, Guid KontoId, DateTimeOffset Von, DateTimeOffset? Bis, string Text, string? Bemerkung, string? Stand, Guid? Bezug = null);
+
+/// <summary>
+/// Liefert weitere Einträge für den Kalender (EI-40) aus anderen Modulen: Einsätze, Übungen, Fahrzeugkontrollen. Jede
+/// Quelle prüft selbst, was die Person sehen darf.
+/// </summary>
+public interface IKalenderQuelle
+{
+    Task<IReadOnlyList<KalenderEintragDto>> EintraegeAsync(Guid akteur, DateTimeOffset von, DateTimeOffset bis, CancellationToken ct);
+}
 
 /// <summary>Angaben für Impressum und Datenschutz (RC-05) und Logo (RC-06); leere Felder = keine Angabe.</summary>
 /// <param name="Name">Name im Impressum; leer = Name der Organisation.</param>

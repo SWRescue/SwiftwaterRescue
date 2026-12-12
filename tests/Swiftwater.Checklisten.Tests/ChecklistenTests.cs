@@ -3,6 +3,9 @@ using Swiftwater.Checklisten.Application;
 using Swiftwater.Checklisten.Contracts;
 using Swiftwater.Checklisten.Domain;
 using Swiftwater.Einsaetze.Contracts;
+using Swiftwater.Identitaet.Contracts;
+using Swiftwater.Mittel.Contracts;
+using Swiftwater.Organisation.Contracts;
 using Swiftwater.SharedKernel;
 
 namespace Swiftwater.Checklisten.Tests;
@@ -13,6 +16,9 @@ public sealed class ChecklistenTests
     private static readonly Guid Typ = Guid.NewGuid();
     private static readonly Guid Rolle = Guid.NewGuid();
     private static readonly Guid Person = Guid.NewGuid();
+    private static readonly Guid Art = Guid.NewGuid();
+    private static readonly FahrzeugEintrag Boot = new(Guid.NewGuid(), "Boot 1", Art, "B1", 0);
+    private static readonly FahrzeugEintrag Boot2 = new(Guid.NewGuid(), "Boot 2", Art, "B2", 1);
 
     private static CancellationToken Ct => TestContext.Current.CancellationToken;
 
@@ -142,6 +148,88 @@ public sealed class ChecklistenTests
         Assert.Equal("checklisten.abgelaufen", (await w.Handler.Handle(new EinsatzChecklistenAbfrage(Person, w.Einsatz), Ct)).Fehler!.Code);
     }
 
+    private static Checkliste Fahrzeugliste(string zeitpunkt = Checklistenkatalog.Abfahrt, int? intervall = null, IReadOnlyList<Guid>? gruppen = null) =>
+        Checkliste.Neu(0, "Boot", null, [new Punkt(string.Empty, "Motor", Checklistenkatalog.Haken)], [], Checklistenkatalog.Fahrzeuge, [], zeitpunkt, new Fahrzeugvorgaben([Art], intervall, gruppen ?? [])).Wert;
+
+    [Fact]
+    public void Fahrzeugliste_gilt_je_Fahrzeugart_und_periodisch_nur_mit_Intervall()
+    {
+        var f = Fahrzeugliste();
+        Assert.True(f.GiltFuerFahrzeug(Typ, Art));
+        Assert.False(f.GiltFuerFahrzeug(Typ, Guid.NewGuid()));
+        Assert.False(f.GiltFuer(Typ, null));
+        Assert.False(Checkliste.Neu(0, "X", null, [new Punkt(string.Empty, "A", "haken")], [], "fahrzeuge", [], "abfahrt").IstErfolg);
+        Assert.False(Checkliste.Neu(0, "X", null, [new Punkt(string.Empty, "A", "haken")], [], "fahrzeuge", [], "periodisch", new Fahrzeugvorgaben([Art], 0, [])).IstErfolg);
+        var p = Fahrzeugliste(Checklistenkatalog.Periodisch, 30);
+        Assert.True(p.PeriodischFuer(Art));
+        Assert.False(p.GiltFuerFahrzeug(Typ, Art));
+        Assert.Equal(30, p.IntervallTage);
+    }
+
+    [Fact]
+    public async Task Fahrzeugliste_im_Einsatz_gilt_fuer_die_Besatzung_und_meldet_Maengel_ans_Fahrzeug()
+    {
+        var w = new Welt { MeinFahrzeug = Boot.Id };
+        var v = w.Vorlage(Fahrzeugliste());
+        var d = (await w.Handler.Handle(new EinsatzChecklistenAbfrage(Person, w.Einsatz), Ct)).Wert;
+        var eigen = Assert.Single(d.Listen);
+        Assert.Equal(Boot.Id, eigen.FahrzeugId);
+        Assert.Equal("Boot 1", eigen.Fahrzeug);
+        Assert.Equal(Boot2.Id, Assert.Single(d.Weitere).FahrzeugId);
+
+        var punkt = v.Punkte[0].Id;
+        var m = await w.Handler.Handle(new MangelMeldenBefehl(Person, w.Einsatz, v.Id, new MangelAnfrage(punkt, "Startet nicht", true), Boot2.Id), Ct);
+        Assert.True(m.IstErfolg);
+        Assert.Equal(Boot2.Id, m.Wert.FahrzeugId);
+        var gemeldet = Assert.Single(w.Fahrzeugmaengel);
+        Assert.Equal(Boot2.Id, gemeldet.Fahrzeug);
+        Assert.Contains("Startet nicht", gemeldet.Text);
+
+        var mangel = m.Wert.Punkte[0].Maengel[0];
+        Assert.True((await w.Handler.Handle(new MangelZurueckziehenBefehl(Person, w.Einsatz, mangel.Id), Ct)).IstErfolg);
+        Assert.Empty(w.Fahrzeugmaengel);
+        Assert.Single(w.Speicher.Laeufe, l => l.FahrzeugId == Boot2.Id);
+    }
+
+    [Fact]
+    public async Task Periodische_Kontrolle_ist_nach_dem_Erledigen_erst_wieder_nach_n_Tagen_faellig()
+    {
+        var w = new Welt { Recht = true };
+        var v = w.Vorlage(Fahrzeugliste(Checklistenkatalog.Periodisch, 7));
+        var meine = (await w.Handler.Handle(new MeineChecklistenAbfrage(Person), Ct)).Wert;
+        Assert.Equal(2, meine.Kontrollen.Count);
+        Assert.All(meine.Kontrollen, k => Assert.Null(k.Faellig));
+
+        var r = await w.Handler.Handle(new ChecklisteErledigtBefehl(Person, Guid.Empty, v.Id, true, Boot.Id), Ct);
+        Assert.NotNull(r.Wert.Erledigt);
+        meine = (await w.Handler.Handle(new MeineChecklistenAbfrage(Person), Ct)).Wert;
+        Assert.Equal(Boot2.Id, Assert.Single(meine.Kontrollen).Liste.FahrzeugId);
+
+        var k = new FahrzeugkontrollenKalender(w.Kontrollen, new FakeTimeProvider(Jetzt));
+        var eintraege = await k.EintraegeAsync(Person, Jetzt.AddDays(-1), Jetzt.AddDays(10), Ct);
+        Assert.Contains(eintraege, e => e.Bezug == Boot.Id && e.Von == Jetzt.AddDays(7) && e.Stand is null);
+        Assert.Contains(eintraege, e => e.Bezug == Boot2.Id && e.Stand == "ueberfaellig");
+
+        // Wieder setzen beginnt eine neue Kontrolle; ohne Recht und ohne Gruppe nicht zuständig.
+        Assert.True((await w.Handler.Handle(new PunktSetzenBefehl(Person, Guid.Empty, v.Id, v.Punkte[0].Id, "1", Boot.Id), Ct)).IstErfolg);
+        Assert.Equal(2, w.Speicher.Laeufe.Count(l => l.FahrzeugId == Boot.Id));
+        var ohne = new Welt();
+        ohne.Vorlage(Fahrzeugliste(Checklistenkatalog.Periodisch, 7));
+        Assert.Empty((await ohne.Handler.Handle(new MeineChecklistenAbfrage(Person), Ct)).Wert.Kontrollen);
+        Assert.Equal("checklisten.nicht_zustaendig", (await ohne.Handler.Handle(new ChecklisteErledigtBefehl(Person, Guid.Empty, ohne.Vorlagen[0].Id, true, Boot.Id), Ct)).Fehler!.Code);
+    }
+
+    [Fact]
+    public async Task Periodische_Kontrolle_gilt_fuer_die_gewaehlten_Gruppen()
+    {
+        var gruppe = Guid.NewGuid();
+        var w = new Welt();
+        w.Vorlage(Fahrzeugliste(Checklistenkatalog.Periodisch, 7, [gruppe]));
+        Assert.Empty((await w.Handler.Handle(new MeineChecklistenAbfrage(Person), Ct)).Wert.Kontrollen);
+        w.Gruppen.Add(new GruppeDto(gruppe, "Boote", "#000000", false, true, [Person]));
+        Assert.Equal(2, (await w.Handler.Handle(new MeineChecklistenAbfrage(Person), Ct)).Wert.Kontrollen.Count);
+    }
+
     [Fact]
     public async Task Verwaltung_loescht_benutzte_Vorlagen_nicht()
     {
@@ -163,12 +251,45 @@ public sealed class ChecklistenTests
         Assert.Equal(1, rest.Ausgefuellt);
     }
 
-    private sealed class Welt : IEinsatzZugriff, ITeilnahmeVerlauf, IMitgliedernamen
+    private sealed class Welt : IEinsatzZugriff, ITeilnahmeVerlauf, IMitgliedernamen, IFahrzeugVerzeichnis, IBerechtigungen, IGruppenVerzeichnis
     {
         public Welt()
         {
-            Handler = new ChecklistenAusfuellen(Speicher, this, this, this, new FakeTimeProvider(Jetzt));
+            Kontrollen = new Fahrzeugkontrollen(Speicher, this, this, this);
+            Handler = new ChecklistenAusfuellen(Speicher, this, this, this, this, Kontrollen, new FakeTimeProvider(Jetzt));
         }
+
+        public Guid? MeinFahrzeug { get; init; }
+
+        public bool Recht { get; init; }
+
+        public List<GruppeDto> Gruppen { get; } = [];
+
+        public List<(Guid Id, Guid Fahrzeug, string Text)> Fahrzeugmaengel { get; } = [];
+
+        public Fahrzeugkontrollen Kontrollen { get; }
+
+        public Task<IReadOnlyList<FahrzeugEintrag>> FahrzeugeAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<FahrzeugEintrag>>([Boot, Boot2]);
+
+        public Task<Guid?> FahrzeugImEinsatzAsync(Guid einsatzId, Guid kontoId, CancellationToken ct) => Task.FromResult(MeinFahrzeug);
+
+        public Task<Guid?> MangelMeldenAsync(Guid fahrzeugId, string text, bool einsatzrelevant, Guid von, CancellationToken ct)
+        {
+            var id = Guid.NewGuid();
+            Fahrzeugmaengel.Add((id, fahrzeugId, text));
+            return Task.FromResult<Guid?>(id);
+        }
+
+        public Task MangelEntfernenAsync(Guid mangelId, CancellationToken ct)
+        {
+            Fahrzeugmaengel.RemoveAll(m => m.Id == mangelId);
+            return Task.CompletedTask;
+        }
+
+        public Task<Berechtigung> ImMandantAsync(Guid kontoId, CancellationToken ct) =>
+            Task.FromResult(new Berechtigung(true, false, false, Recht ? new HashSet<string> { Rechte.ChecklistenVerwalten } : new HashSet<string>()));
+
+        public Task<IReadOnlyList<GruppeDto>> GruppenAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<GruppeDto>>([.. Gruppen]);
 
         public Guid Einsatz { get; } = Guid.NewGuid();
 
@@ -246,6 +367,11 @@ public sealed class ChecklistenTests
             Task.FromResult<IReadOnlyList<Mangel>>([.. Maengel.Where(m => laufIds.Contains(m.LaufId))]);
 
         public Task<Mangel?> MangelAsync(Guid id, CancellationToken ct) => Task.FromResult(Maengel.FirstOrDefault(m => m.Id == id));
+
+        public Task<IReadOnlyList<Checklistenlauf>> KontrollenAsync(CancellationToken ct) =>
+            Task.FromResult<IReadOnlyList<Checklistenlauf>>([.. Laeufe.Where(l => l.EinsatzId == Guid.Empty)]);
+
+        public Task<Checklistenlauf?> LaufAsync(Guid id, CancellationToken ct) => Task.FromResult(Laeufe.FirstOrDefault(l => l.Id == id));
 
         public void Hinzufuegen<T>(T eintrag)
             where T : class

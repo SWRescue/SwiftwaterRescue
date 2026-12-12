@@ -31,6 +31,15 @@ internal sealed class ChecklistenSpeicher(ChecklistenDbContext db) : ICheckliste
         return [.. db.Laeufe.Local.Where(x => x.EinsatzId == einsatzId)];
     }
 
+    public async Task<IReadOnlyList<Checklistenlauf>> KontrollenAsync(CancellationToken ct)
+    {
+        await db.Laeufe.Where(x => x.EinsatzId == Guid.Empty).LoadAsync(ct);
+        return [.. db.Laeufe.Local.Where(x => x.EinsatzId == Guid.Empty)];
+    }
+
+    public async Task<Checklistenlauf?> LaufAsync(Guid id, CancellationToken ct) =>
+        db.Laeufe.Local.FirstOrDefault(x => x.Id == id) ?? await db.Laeufe.FirstOrDefaultAsync(x => x.Id == id, ct);
+
     public async Task<IReadOnlyList<Mangel>> MaengelAsync(IReadOnlyCollection<Guid> laufIds, CancellationToken ct)
     {
         if (laufIds.Count == 0)

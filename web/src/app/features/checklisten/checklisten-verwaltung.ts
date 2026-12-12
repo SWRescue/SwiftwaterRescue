@@ -14,6 +14,7 @@ import { checklisteAnlegen } from '../../core/api/generiert/fn/checklisten/check
 import { checklisteLoeschen } from '../../core/api/generiert/fn/checklisten/checkliste-loeschen';
 import { checklistenAbfragen } from '../../core/api/generiert/fn/checklisten/checklisten-abfragen';
 import { checklistenEinordnen } from '../../core/api/generiert/fn/checklisten/checklisten-einordnen';
+import { fahrzeugartenAuswahl } from '../../core/api/generiert/fn/mittel-verwaltung/fahrzeugarten-auswahl';
 import { ChecklisteAnfrage } from '../../core/api/generiert/models/checkliste-anfrage';
 import { ChecklisteDto } from '../../core/api/generiert/models/checkliste-dto';
 import { SpezialrolleDto } from '../../core/api/generiert/models/spezialrolle-dto';
@@ -26,6 +27,10 @@ import { OrganisationKontext } from '../organisation/organisation-kontext';
 
 export const PUNKTARTEN = ['haken', 'zahl', 'text'] as const;
 export const ZEITPUNKTE = ['annehmen', 'abfahrt', 'ende'] as const;
+/** Zeitpunkt der regelmässigen Fahrzeugkontrolle, nur mit Ziel «Fahrzeuge» (CL-04). */
+export const PERIODISCH = 'periodisch';
+/** Höchstes Intervall in Tagen (wie der Server). */
+export const INTERVALL_MAX = 365;
 /** Höchstzahl Punkte je Checkliste (wie der Server). */
 export const PUNKTE_MAX = 100;
 
@@ -40,6 +45,12 @@ export interface ChecklistenEntwurf {
   rollen: string[];
   zeitpunkt: string;
   aktiv: boolean;
+  /** Fahrzeugarten bei Ziel «Fahrzeuge» (CL-03). */
+  fahrzeugarten: string[];
+  /** Intervall der periodischen Kontrolle in Tagen (CL-04). */
+  intervallTage: number | null;
+  /** Zuständige Gruppen der periodischen Kontrolle; leer = alle mit «Checklisten verwalten». */
+  gruppen: string[];
 }
 
 /** Schaltet einen Wert in einer Liste ein oder aus (neue Liste). */
@@ -78,6 +89,7 @@ export function rollenNachKategorie(
 
 /** Anfrage an den Server aus dem Formular; leere Punkte fallen weg. */
 export function anfrage(f: ChecklistenEntwurf): ChecklisteAnfrage {
+  const periodisch = f.ziel === 'fahrzeuge' && f.zeitpunkt === PERIODISCH;
   return {
     name: f.name.trim(),
     beschreibung: leer(f.beschreibung),
@@ -87,14 +99,17 @@ export function anfrage(f: ChecklistenEntwurf): ChecklisteAnfrage {
     einsatztypen: f.einsatztypen,
     ziel: f.ziel,
     rollen: f.ziel === 'rollen' ? f.rollen : [],
-    zeitpunkt: f.zeitpunkt,
+    zeitpunkt: f.zeitpunkt === PERIODISCH && !periodisch ? ZEITPUNKTE[0] : f.zeitpunkt,
     aktiv: f.aktiv,
+    fahrzeugarten: f.ziel === 'fahrzeuge' ? f.fahrzeugarten : [],
+    intervallTage: periodisch ? f.intervallTage : null,
+    gruppen: periodisch ? f.gruppen : [],
   };
 }
 
 /**
- * Verwaltung «Checklisten» mit dem Recht «Checklisten verwalten» (CL-01, CL-03, CL-05): Vorlagen mit Punkten,
- * Einsatztypen, Zielgruppe (alle oder Spezialrollen), Zeitpunkt und Reihenfolge.
+ * Verwaltung «Checklisten» mit dem Recht «Checklisten verwalten» (CL-01 bis CL-05): Vorlagen mit Punkten,
+ * Einsatztypen, Zielgruppe (alle, Spezialrollen oder Fahrzeugarten), Zeitpunkt bzw. Intervall und Reihenfolge.
  */
 @Component({
   selector: 'sw-checklisten-verwaltung',
@@ -124,7 +139,11 @@ export function anfrage(f: ChecklistenEntwurf): ChecklisteAnfrage {
                   }
                   <br />
                   <small>
-                    {{ t('checklisten.zeitpunkt.' + c.zeitpunkt) }} ·
+                    {{ t('checklisten.zeitpunkt.' + c.zeitpunkt) }}
+                    @if (c.intervallTage) {
+                      ({{ t('checklisten.alle_tage', { anzahl: c.intervallTage }) }})
+                    }
+                    ·
                     {{ t('checklisten.punkte_anzahl', { anzahl: c.punkte.length }) }} ·
                     {{ t('checklisten.ausgefuellt', { anzahl: c.ausgefuellt }) }}
                   </small>
@@ -183,8 +202,39 @@ export function anfrage(f: ChecklistenEntwurf): ChecklisteAnfrage {
                 @for (z of zeitpunkte; track z) {
                   <option [value]="z">{{ t('checklisten.zeitpunkt.' + z) }}</option>
                 }
+                @if (f.ziel === 'fahrzeuge') {
+                  <option [value]="periodisch">{{ t('checklisten.zeitpunkt.periodisch') }}</option>
+                }
               </select>
             </label>
+            @if (f.ziel === 'fahrzeuge' && f.zeitpunkt === periodisch) {
+              <label class="feld">
+                {{ t('checklisten.intervall') }}
+                <input
+                  name="intervall"
+                  type="number"
+                  min="1"
+                  [max]="intervallMax"
+                  required
+                  data-test="intervall"
+                  [(ngModel)]="f.intervallTage"
+                />
+              </label>
+              <fieldset data-test="gruppen">
+                <legend>{{ t('checklisten.zustaendig') }}</legend>
+                <p class="hinweis">{{ t('checklisten.zustaendig_hinweis') }}</p>
+                @for (g of gruppen(); track g.id) {
+                  <label>
+                    <input
+                      type="checkbox"
+                      [checked]="f.gruppen.includes(g.id)"
+                      (change)="f.gruppen = umschalten(f.gruppen, g.id)"
+                    />
+                    <span translate="no">{{ g.name }}</span>
+                  </label>
+                }
+              </fieldset>
+            }
 
             <fieldset>
               <legend>{{ t('checklisten.einsatztypen') }}</legend>
@@ -211,6 +261,33 @@ export function anfrage(f: ChecklistenEntwurf): ChecklisteAnfrage {
                 <input type="radio" name="ziel" value="rollen" [(ngModel)]="f.ziel" />
                 {{ t('checklisten.ziel.rollen') }}
               </label>
+              <label>
+                <input
+                  type="radio"
+                  name="ziel"
+                  value="fahrzeuge"
+                  data-test="ziel-fahrzeuge"
+                  [(ngModel)]="f.ziel"
+                />
+                {{ t('checklisten.ziel.fahrzeuge') }}
+              </label>
+              @if (f.ziel === 'fahrzeuge') {
+                <p class="hinweis">{{ t('checklisten.fahrzeugarten_hinweis') }}</p>
+                @for (a of fahrzeugarten.value() ?? []; track a.id) {
+                  @if (a.aktiv || f.fahrzeugarten.includes(a.id)) {
+                    <label>
+                      <input
+                        type="checkbox"
+                        [checked]="f.fahrzeugarten.includes(a.id)"
+                        (change)="f.fahrzeugarten = umschalten(f.fahrzeugarten, a.id)"
+                      />
+                      <span translate="no">{{ a.name }}</span>
+                    </label>
+                  }
+                } @empty {
+                  <p class="hinweis">{{ t('checklisten.keine_fahrzeugarten') }}</p>
+                }
+              }
               @if (f.ziel === 'rollen') {
                 @for (g of rollenGruppen(); track g.kategorie) {
                   <p>
@@ -322,6 +399,14 @@ export class ChecklistenVerwaltung {
   protected readonly arten = PUNKTARTEN;
   protected readonly zeitpunkte = ZEITPUNKTE;
   protected readonly punkteMax = PUNKTE_MAX;
+  protected readonly periodisch = PERIODISCH;
+  protected readonly intervallMax = INTERVALL_MAX;
+  protected readonly umschalten = umschalten;
+  protected readonly gruppen = computed(() =>
+    (this.kontext.gruppen.value() ?? []).filter(
+      (g) => g.aktiv || this.entwurf()?.gruppen.includes(g.id),
+    ),
+  );
   protected readonly entwurf = signal<ChecklistenEntwurf | null>(null);
   protected readonly nachfrage = signal<string | null>(null);
   /** Zähler, damit die Rollenauswahl nach Änderungen am Entwurf neu rechnet. */
@@ -330,6 +415,13 @@ export class ChecklistenVerwaltung {
   protected readonly listen = resource({
     params: () => this.kontext.kennung() || undefined,
     loader: ({ params: mandant }) => this.api.invoke(checklistenAbfragen, { mandant }),
+  });
+
+  /** Fahrzeugarten für das Ziel «Fahrzeuge»; ohne Fahrzeugmodul bleibt die Liste leer. */
+  protected readonly fahrzeugarten = resource({
+    params: () => (this.entwurf() ? this.kontext.kennung() || undefined : undefined),
+    loader: ({ params: mandant }) =>
+      this.api.invoke(fahrzeugartenAuswahl, { mandant }).catch(() => []),
   });
 
   protected readonly typen = computed(() =>
@@ -360,6 +452,9 @@ export class ChecklistenVerwaltung {
       rollen: [],
       zeitpunkt: 'annehmen',
       aktiv: true,
+      fahrzeugarten: [],
+      intervallTage: null,
+      gruppen: [],
     });
   }
 
@@ -374,6 +469,9 @@ export class ChecklistenVerwaltung {
       rollen: [...c.rollen],
       zeitpunkt: c.zeitpunkt,
       aktiv: c.aktiv,
+      fahrzeugarten: [...(c.fahrzeugarten ?? [])],
+      intervallTage: c.intervallTage == null ? null : Number(c.intervallTage),
+      gruppen: [...(c.gruppen ?? [])],
     });
   }
 

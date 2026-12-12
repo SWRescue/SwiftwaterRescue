@@ -33,7 +33,7 @@ Unter «Dokumente» stehen die Dokumente der Organisation: Konzepte, Merkblätte
 
 ## Kalender {#kalender}
 
-Der Kalender zeigt je Monat Übungen, Abwesenheiten und ablaufende Ausbildungen, wahlweise als Liste.
+Der Kalender zeigt je Monat Abwesenheiten, Einsatzzeiten, ablaufende Ausbildungen, deine Einsätze, Übungen (mit deinem Anmeldestand) und fällige Fahrzeugkontrollen, darunter als Liste. Mit den Kästchen oben blendest du einzelne Kategorien aus. Überfällige Kontrollen stehen am heutigen Tag.
 
 ## Version {#version}
 

@@ -11,6 +11,7 @@ public static class EinsaetzeApplication
     public static IServiceCollection AddEinsaetzeApplication(this IServiceCollection services)
     {
         services.AddScoped<EinsatzDienst>();
+        services.AddScoped<Organisation.Contracts.IKalenderQuelle, EinsatzKalenderquelle>();
         services.AddScoped<Statusdienst>();
         services.AddScoped<ITeilnahmestatus, Teilnahmestatus>();
         services.AddScoped<IHandler<StatusSetzenBefehl, Erledigt>, StatusSetzenHandler>();

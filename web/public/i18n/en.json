@@ -619,7 +619,10 @@
       "wert": "The value is too long (at most 500 characters).",
       "zahl": "Please enter a number.",
       "zeitpunkt": "Invalid time.",
-      "zu_viele": "At most 200 checklists."
+      "zu_viele": "At most 200 checklists.",
+      "fahrzeugarten": "Please select at least one vehicle type.",
+      "intervall": "Regular checks only for vehicles, with an interval of 1 to 365 days.",
+      "nicht_zustaendig": "You are not responsible for this vehicle check."
     },
     "planungen": {
       "nicht_gefunden": "This plan does not exist.",
@@ -1089,7 +1092,23 @@
     "alle_abwesenheiten": "Absences of everyone",
     "liste": "List",
     "leer": "No entries this month.",
-    "ausbildung_ablauf": "Training expires:"
+    "ausbildung_ablauf": "Training expires:",
+    "art": {
+      "abwesenheit": "Absences",
+      "regel": "Duty times",
+      "ausbildung": "Qualifications",
+      "einsatz": "Mission",
+      "uebungseinsatz": "Training mission",
+      "uebung": "Exercise",
+      "fahrzeugkontrolle": "Vehicle check"
+    },
+    "stand": {
+      "uebung": "Exercise",
+      "angemeldet": "registered",
+      "abgemeldet": "declined",
+      "leitung": "Exercise lead",
+      "ueberfaellig": "overdue"
+    }
   },
   "profil": {
     "titel": "Profile",
@@ -2364,14 +2383,16 @@
     "zeitpunkt": {
       "annehmen": "On accepting",
       "abfahrt": "Before departure",
-      "ende": "After the incident"
+      "ende": "After the incident",
+      "periodisch": "Regularly (vehicle check)"
     },
     "einsatztypen": "Incident types",
     "einsatztypen_hinweis": "Without a selection the list applies to all incident types.",
     "gilt_fuer": "Applies to",
     "ziel": {
       "alle": "All participants",
-      "rollen": "Only certain special roles"
+      "rollen": "Only certain special roles",
+      "fahrzeuge": "Vehicles of certain types"
     },
     "keine_rollen": "No matching special roles.",
     "punkte": "Items",
@@ -2395,7 +2416,17 @@
     "wieder_oeffnen": "Reopen",
     "keine_offenen": "There are no checklists here for your role.",
     "meine": "My checklists",
-    "beendet_am": "ended {{ zeit }}"
+    "beendet_am": "ended {{ zeit }}",
+    "weitere_fahrzeuge": "Lists of other vehicles ({{anzahl}})",
+    "fahrzeugkontrollen": "Vehicle checks",
+    "faellig_seit": "Due since {{zeit}}",
+    "noch_nie": "Never done",
+    "alle_tage": "every {{anzahl}} days",
+    "intervall": "Interval in days",
+    "zustaendig": "Responsible",
+    "zustaendig_hinweis": "Without a selection, everyone with the right “Manage checklists” is responsible.",
+    "fahrzeugarten_hinweis": "The list applies to all vehicles of the selected types.",
+    "keine_fahrzeugarten": "No vehicle types recorded."
   },
   "planungen": {
     "titel": "Exercises",

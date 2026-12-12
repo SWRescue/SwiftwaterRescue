@@ -18,6 +18,11 @@ public interface IChecklistenSpeicher
     /// <summary>Alle Listen eines Einsatzes (After Action Review).</summary>
     Task<IReadOnlyList<Checklistenlauf>> EinsatzlaeufeAsync(Guid einsatzId, CancellationToken ct);
 
+    /// <summary>Periodische Fahrzeugkontrollen (ohne Einsatz, CL-07).</summary>
+    Task<IReadOnlyList<Checklistenlauf>> KontrollenAsync(CancellationToken ct);
+
+    Task<Checklistenlauf?> LaufAsync(Guid id, CancellationToken ct);
+
     Task<IReadOnlyList<Mangel>> MaengelAsync(IReadOnlyCollection<Guid> laufIds, CancellationToken ct);
 
     Task<Mangel?> MangelAsync(Guid id, CancellationToken ct);

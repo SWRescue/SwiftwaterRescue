@@ -8,6 +8,8 @@
     <ProjectReference Include="..\Swiftwater.Checklisten.Contracts\Swiftwater.Checklisten.Contracts.csproj" />
     <ProjectReference Include="..\..\Einsaetze\Swiftwater.Einsaetze.Contracts\Swiftwater.Einsaetze.Contracts.csproj" />
     <ProjectReference Include="..\..\Identitaet\Swiftwater.Identitaet.Contracts\Swiftwater.Identitaet.Contracts.csproj" />
+    <ProjectReference Include="..\..\Mittel\Swiftwater.Mittel.Contracts\Swiftwater.Mittel.Contracts.csproj" />
+    <ProjectReference Include="..\..\Organisation\Swiftwater.Organisation.Contracts\Swiftwater.Organisation.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Swiftwater.Checklisten.Tests" />

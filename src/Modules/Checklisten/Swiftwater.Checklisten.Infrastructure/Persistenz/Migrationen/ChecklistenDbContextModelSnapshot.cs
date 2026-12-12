@@ -35,6 +35,9 @@ namespace Swiftwater.Checklisten.Infrastructure.Persistenz.Migrationen
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<int?>("IntervallTage")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(80)
@@ -61,6 +64,16 @@ namespace Swiftwater.Checklisten.Infrastructure.Persistenz.Migrationen
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("Einsatztypen");
+
+                    b.Property<string>("_fahrzeugarten")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Fahrzeugarten");
+
+                    b.Property<string>("_gruppen")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("Gruppen");
 
                     b.Property<string>("_punkte")
                         .IsRequired()
@@ -99,6 +112,9 @@ namespace Swiftwater.Checklisten.Infrastructure.Persistenz.Migrationen
                     b.Property<DateTimeOffset>("Erstellt")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<Guid?>("FahrzeugId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<Guid>("KontoId")
                         .HasColumnType("uniqueidentifier");
 
@@ -132,8 +148,11 @@ namespace Swiftwater.Checklisten.Infrastructure.Persistenz.Migrationen
 
                     b.HasIndex("TenantId", "ChecklisteId");
 
-                    b.HasIndex("TenantId", "EinsatzId", "KontoId", "ChecklisteId")
-                        .IsUnique();
+                    b.HasIndex("TenantId", "FahrzeugId");
+
+                    b.HasIndex("TenantId", "EinsatzId", "KontoId", "ChecklisteId", "FahrzeugId")
+                        .IsUnique()
+                        .HasFilter("[EinsatzId] <> '00000000-0000-0000-0000-000000000000'");
 
                     b.ToTable("Laeufe", "checklisten");
                 });
@@ -153,6 +172,12 @@ namespace Swiftwater.Checklisten.Infrastructure.Persistenz.Migrationen
 
                     b.Property<bool>("Einsatzrelevant")
                         .HasColumnType("bit");
+
+                    b.Property<Guid?>("FahrzeugId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("FahrzeugmangelId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTimeOffset>("Gemeldet")
                         .HasColumnType("datetimeoffset");

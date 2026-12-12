@@ -8,6 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { kalenderAbfragen } from '../../core/api/generiert/fn/verwaltung/kalender-abfragen';
@@ -18,6 +19,19 @@ import { OrganisationKontext } from './organisation-kontext';
 
 const TAG_MS = 86_400_000;
 
+/** Kategorien, die man im Kalender ein- und ausblenden kann (EI-40). */
+export const KALENDER_ARTEN = [
+  'abwesenheit',
+  'regel',
+  'ausbildung',
+  'einsatz',
+  'uebung',
+  'fahrzeugkontrolle',
+] as const;
+
+/** Arten mit Namen aus Benutzerinhalten (Einsatztyp, Übung, Fahrzeug und Checkliste). */
+const MIT_TEXT = new Set(['ausbildung', 'einsatz', 'uebung', 'fahrzeugkontrolle']);
+
 /** Datum als JJJJ-MM-TT in Ortszeit. */
 function tagText(d: Date): string {
   const z = (n: number) => String(n).padStart(2, '0');
@@ -26,11 +40,12 @@ function tagText(d: Date): string {
 
 /**
  * Kalender (EI-40) ohne Verwaltungsrecht: Monatsansicht und Liste der terminlichen Angaben. In Etappe 2
- * Abwesenheiten, regelmässige Einsatzzeiten und ablaufende Ausbildungen; Einsätze und Übungen folgen.
+ * Abwesenheiten, regelmässige Einsatzzeiten und ablaufende Ausbildungen; dazu Einsätze, Übungen und fällige
+ * Fahrzeugkontrollen (CL-04). Jede Kategorie lässt sich ausblenden.
  */
 @Component({
   selector: 'sw-kalender',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Meldung, Name],
+  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Meldung, Name],
   template: `
     <section *transloco="let t">
       <div class="knoepfe">
@@ -47,6 +62,14 @@ function tagText(d: Date): string {
           <label class="feld zeile">
             <input type="checkbox" [ngModel]="alle()" (ngModelChange)="alle.set($event)" />
             {{ t('kalender.alle_abwesenheiten') }}
+          </label>
+        }
+      </div>
+      <div class="knoepfe arten" data-test="kalender-arten">
+        @for (a of arten; track a) {
+          <label class="zeile">
+            <input type="checkbox" [checked]="!ausgeblendet().has(a)" (change)="umschalten(a)" />
+            <span class="eintrag" [class]="a">{{ t('kalender.art.' + a) }}</span>
           </label>
         }
       </div>
@@ -75,10 +98,19 @@ function tagText(d: Date): string {
               – {{ e.bis | date: 'EE dd.MM. HH:mm' }}
             }
             · {{ t(kurz(e)) }}
-            @if (e.art === 'ausbildung') {
-              <span translate="no">{{ e.text }}</span>
+            @if (mitText(e)) {
+              @if (e.art === 'einsatz' && e.bis && e.bezug) {
+                <a [routerLink]="['../meine-einsaetze', e.bezug]" translate="no">{{ e.text }}</a>
+              } @else {
+                <span translate="no">{{ e.text }}</span>
+              }
             }
-            @if (alle()) {
+            @if (e.art !== 'ausbildung' && e.stand) {
+              <span class="chip" [class.warnung]="e.stand === 'ueberfaellig'">{{
+                t('kalender.stand.' + e.stand)
+              }}</span>
+            }
+            @if (alle() && e.art !== 'fahrzeugkontrolle') {
               · <sw-name [kontoId]="e.kontoId" />
             }
             @if (e.bemerkung) {
@@ -138,6 +170,22 @@ function tagText(d: Date): string {
     .ausbildung {
       background: color-mix(in srgb, #e0a100 30%, transparent);
     }
+    .einsatz {
+      background: color-mix(in srgb, #c62828 35%, transparent);
+    }
+    .uebung {
+      background: color-mix(in srgb, #2e7d32 30%, transparent);
+    }
+    .fahrzeugkontrolle {
+      background: color-mix(in srgb, #6a1b9a 25%, transparent);
+    }
+    .arten .eintrag {
+      display: inline-block;
+      font-size: 0.85rem;
+    }
+    .warnung {
+      color: var(--alarm);
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -147,6 +195,9 @@ export class Kalender {
   protected readonly wochentage = [0, 1, 2, 3, 4, 5, 6];
   protected readonly darfAlle = this.kontext.darf('avail');
   protected readonly alle = signal(false);
+  protected readonly arten = KALENDER_ARTEN;
+  /** Ausgeblendete Kategorien. */
+  protected readonly ausgeblendet = signal(new Set<string>());
   protected readonly monat = signal(new Date(new Date().getFullYear(), new Date().getMonth(), 1));
 
   /** Erster Montag der Monatsansicht. */
@@ -166,9 +217,14 @@ export class Kalender {
       }),
   });
 
+  private readonly sichtbar = computed(() => {
+    const aus = this.ausgeblendet();
+    return (this.eintraege.value() ?? []).filter((e) => !aus.has(e.art));
+  });
+
   protected readonly zellen = computed(() => {
     const heute = tagText(new Date());
-    const eintraege = this.eintraege.value() ?? [];
+    const eintraege = this.sichtbar();
     return Array.from({ length: 42 }, (_, i) => {
       const s = this.start();
       const datum = new Date(s.getFullYear(), s.getMonth(), s.getDate() + i);
@@ -192,7 +248,7 @@ export class Kalender {
     const m = this.monat();
     const beginn = m.getTime();
     const ende = new Date(m.getFullYear(), m.getMonth() + 1, 1).getTime();
-    return (this.eintraege.value() ?? []).filter((e) => {
+    return this.sichtbar().filter((e) => {
       const von = new Date(e.von).getTime();
       const bis = e.bis ? new Date(e.bis).getTime() : von + 1;
       return von < ende && bis > beginn;
@@ -207,9 +263,25 @@ export class Kalender {
         return e.text === 'einsatzzeit'
           ? 'verfuegbarkeit.einsatzzeit'
           : 'verfuegbarkeit.regel_ausgesetzt';
+      case 'einsatz':
+        return e.stand === 'uebung' ? 'kalender.art.uebungseinsatz' : 'kalender.art.einsatz';
+      case 'uebung':
+        return 'kalender.art.uebung';
+      case 'fahrzeugkontrolle':
+        return 'kalender.art.fahrzeugkontrolle';
       default:
         return 'kalender.ausbildung_ablauf';
     }
+  }
+
+  protected mitText(e: KalenderEintragDto): boolean {
+    return MIT_TEXT.has(e.art);
+  }
+
+  protected umschalten(art: string): void {
+    const neu = new Set(this.ausgeblendet());
+    if (!neu.delete(art)) neu.add(art);
+    this.ausgeblendet.set(neu);
   }
 
   protected blaettern(richtung: number): void {

@@ -190,6 +190,9 @@ public sealed record MangelfahrzeugDto(Guid Id, string Name, string? Kuerzel, st
 /// <summary>Mängelliste: offene und in den letzten 90 Tagen behobene Mängel (CL-08).</summary>
 public sealed record MaengellisteDto(IReadOnlyList<MangelfahrzeugDto> Fahrzeuge, IReadOnlyList<MangelDto> Maengel);
 
+/// <summary>Fahrzeugart zur Auswahl, z. B. für Fahrzeuglisten der Checklisten (CL-03).</summary>
+public sealed record FahrzeugartwahlDto(Guid Id, string Name, bool Aktiv);
+
 /// <summary>Mangel erfassen oder ändern.</summary>
 public sealed record FahrzeugmangelAnfrage(Guid FahrzeugId, string? Text, bool Einsatzrelevant);
 

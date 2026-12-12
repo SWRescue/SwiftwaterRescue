@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, resource } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, resource, signal } from '@angular/core';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { einsatzChecklistenAbfragen } from '../../core/api/generiert/fn/checklisten/einsatz-checklisten-abfragen';
@@ -7,7 +7,10 @@ import { Meldung } from '../../shared/meldung/meldung';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
 import { ChecklistenAusfuellen } from './checklisten-ausfuellen';
 
-/** Seitenfenster «Checklisten» in der Lagekarte: die Listen der eigenen Rolle für diesen Einsatz (CL-02). */
+/**
+ * Seitenfenster «Checklisten» in der Lagekarte: die Listen der eigenen Rolle und des eigenen Fahrzeugs für diesen
+ * Einsatz (CL-02, CL-04), auf Wunsch die Listen weiterer Fahrzeuge passender Art.
+ */
 @Component({
   selector: 'sw-checklisten-fenster',
   imports: [TranslocoDirective, Meldung, ChecklistenAusfuellen],
@@ -22,10 +25,35 @@ import { ChecklistenAusfuellen } from './checklisten-ausfuellen';
           [listen]="d.listen"
           (geaendert)="daten.reload()"
         />
+        @if (d.weitere.length) {
+          <label class="weitere">
+            <input
+              type="checkbox"
+              data-test="weitere"
+              [checked]="weitere()"
+              (change)="weitere.set($any($event.target).checked)"
+            />
+            {{ t('checklisten.weitere_fahrzeuge', { anzahl: d.weitere.length }) }}
+          </label>
+          @if (weitere()) {
+            <sw-checklisten-ausfuellen
+              [einsatzId]="einsatzId()"
+              [listen]="d.weitere"
+              (geaendert)="daten.reload()"
+            />
+          }
+        }
       } @else if (!daten.error()) {
         <p>{{ t('allgemein.laedt') }}</p>
       }
     </div>
+  `,
+  styles: `
+    .weitere {
+      display: flex;
+      gap: 0.4rem;
+      margin: 0.6rem 0;
+    }
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -34,6 +62,7 @@ export class ChecklistenFenster {
   private readonly kontext = inject(OrganisationKontext);
   protected readonly fehler = fehlerSchluessel;
   readonly einsatzId = input.required<string>();
+  protected readonly weitere = signal(false);
 
   protected readonly daten = resource({
     params: () => ({ mandant: this.kontext.kennung(), einsatzId: this.einsatzId() }),

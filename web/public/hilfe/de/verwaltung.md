@@ -99,7 +99,7 @@ Probealarme planen, Erreichbarkeit der Geräte als Ampel je Person, Mindestversi
 
 ## Checklisten {#checklisten}
 
-Vorlagen für Checklisten je Einsatztyp oder für Material, mit Mängelmeldung.
+Vorlagen für Checklisten je Einsatztyp oder für Material, mit Mängelmeldung. Eine Vorlage gilt für alle Teilnehmenden, für bestimmte Spezialrollen oder für Fahrzeuge bestimmter Arten. Fahrzeuglisten lassen sich zusätzlich «regelmässig» stellen: Sie sind dann alle n Tage ab dem letzten Erledigen fällig. Ohne gewählte Gruppen sind alle mit dem Recht «Checklisten verwalten» zuständig.
 
 ## Übungen {#planungen}
 
