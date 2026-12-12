@@ -1466,7 +1466,10 @@
     "jmsg": "{{ name }} ({{ organisation }}) nel canale comune: {{ text }}",
     "partner_ende": "{{ organisation }} ha terminato l’intervento congiunto",
     "konferenz_gemeinsam_beitritt": "si è unito alla conferenza comune",
-    "konferenz_gemeinsam_austritt": "ha lasciato la conferenza comune"
+    "konferenz_gemeinsam_austritt": "ha lasciato la conferenza comune",
+    "status": "Stato {{ person }}: {{ status }}",
+    "eta": "{{ person }} arriva tra {{ minuten }} min",
+    "ziel": "Nuova destinazione per {{ person }}: {{ ziel }}"
   },
   "lage": {
     "menue": "Menu",
@@ -3121,5 +3124,64 @@
       "verwaltung": "Amministrazione",
       "app": "App nativa"
     }
+  },
+  "statuseinstellungen": {
+    "titel": "Stato",
+    "hinweis": "Stati e orario di arrivo dei soccorritori: elenco degli stati, calcolo dell’orario di arrivo, raggi per tipo d’intervento e destinazioni per opzione d’ingaggio. La funzione «Stati» si attiva per tipo d’intervento.",
+    "liste": "Elenco degli stati",
+    "farbe": "Colore",
+    "name": "Nome",
+    "system": "Sistema",
+    "verfuegbar": "disponibile",
+    "hoch": "Sposta su",
+    "neu": "Stato personalizzato",
+    "berechnung": "Orario di arrivo",
+    "umwegfaktor": "Fattore di deviazione sulla linea d’aria (da 1 a 3)",
+    "rueckfall": "Velocità mentre la persona è ferma (km/h)",
+    "routing": "Servizio di calcolo del percorso",
+    "routing_kein": "Nessuno (linea d’aria)",
+    "routing_url": "Indirizzo del servizio",
+    "routing_hinweis": "Il server interroga il servizio al massimo una volta al minuto per persona con punto di partenza e destinazione; senza risposta vale la linea d’aria.",
+    "testen": "Prova connessione",
+    "test_ok": "Risposta in {{ ms }} ms: {{ min }} min per {{ km }} km.",
+    "test_fehler": "Nessun tempo di percorrenza dopo {{ ms }} ms.",
+    "typen": "Per tipo d’intervento",
+    "radius_pls": "Raggio attorno all’UPN (m)",
+    "radius_posten": "Raggio attorno ai posti (m)",
+    "radius_standort": "Raggio attorno alle sedi fisse (m)",
+    "radius_markierung": "Raggio attorno a marcature e punti (m)",
+    "warnung": "Avviso «In viaggio / destinazione sconosciuta» quando qualcuno si allontana dalla destinazione",
+    "ausgeblendet": "Stati nascosti",
+    "ziele": "Destinazione per opzione d’ingaggio",
+    "ziele_hinweis": "Dove si dirige la persona all’ingaggio; dalla base prosegue verso la destinazione successiva.",
+    "ziel": "Destinazione",
+    "standort": "Sede fissa",
+    "naechster": "La più vicina",
+    "folgeziel": "Destinazione dopo la base",
+    "anfangsstatus": "Stato all’ingaggio",
+    "abgeleitet": "Derivato",
+    "zielart": {
+      "keins": "Nessuna destinazione",
+      "pls": "UPN",
+      "posten": "Posto",
+      "standort": "Sede fissa",
+      "markierung": "Marcatura",
+      "punkt": "Punto"
+    }
+  },
+  "status": {
+    "titel": "Stato",
+    "mein": "Il mio stato",
+    "ziel": "Destinazione",
+    "eta": "Arrivo tra {{ min }} min",
+    "eintreffen_in": "Arrivo tra",
+    "minuten": "min",
+    "melden": "Comunica",
+    "ziel_entfernen": "Rimuovi destinazione",
+    "gruppieren": "Raggruppa",
+    "gruppe_keine": "Senza raggruppamento",
+    "gruppe_rolle": "Per ruolo",
+    "gruppe_status": "Per stato",
+    "verfuegbar": "{{ n }} di {{ von }} disponibili"
   }
 }

@@ -1466,7 +1466,10 @@
     "jmsg": "{{ name }} ({{ organisation }}) in the joint channel: {{ text }}",
     "partner_ende": "{{ organisation }} ended the joint incident",
     "konferenz_gemeinsam_beitritt": "joined the joint conference",
-    "konferenz_gemeinsam_austritt": "left the joint conference"
+    "konferenz_gemeinsam_austritt": "left the joint conference",
+    "status": "Status {{ person }}: {{ status }}",
+    "eta": "{{ person }} arrives in {{ minuten }} min",
+    "ziel": "New destination for {{ person }}: {{ ziel }}"
   },
   "lage": {
     "menue": "Menu",
@@ -3121,5 +3124,64 @@
       "verwaltung": "Administration",
       "app": "Native app"
     }
+  },
+  "statuseinstellungen": {
+    "titel": "Status",
+    "hinweis": "Status reports and arrival time of responders: status list, arrival time calculation, radii per incident type and destinations per response option. The «Status reports» feature is switched on per incident type.",
+    "liste": "Status list",
+    "farbe": "Colour",
+    "name": "Name",
+    "system": "System",
+    "verfuegbar": "available",
+    "hoch": "Move up",
+    "neu": "Custom status",
+    "berechnung": "Arrival time",
+    "umwegfaktor": "Detour factor on the straight line (1 to 3)",
+    "rueckfall": "Speed while the person is stationary (km/h)",
+    "routing": "Routing service",
+    "routing_kein": "None (straight line)",
+    "routing_url": "Routing service address",
+    "routing_hinweis": "The server queries the service at most once a minute per person with start and destination; without a response the straight line applies.",
+    "testen": "Test connection",
+    "test_ok": "Response in {{ ms }} ms: {{ min }} min for {{ km }} km.",
+    "test_fehler": "No travel time after {{ ms }} ms.",
+    "typen": "Per incident type",
+    "radius_pls": "Radius around the LKP (m)",
+    "radius_posten": "Radius around posts (m)",
+    "radius_standort": "Radius around fixed locations (m)",
+    "radius_markierung": "Radius around markers and points (m)",
+    "warnung": "Warning «En route / destination unknown» when someone moves away from the destination",
+    "ausgeblendet": "Hidden statuses",
+    "ziele": "Destination per response option",
+    "ziele_hinweis": "Where the person heads when responding; from the base they continue to the next destination.",
+    "ziel": "Destination",
+    "standort": "Fixed location",
+    "naechster": "The nearest",
+    "folgeziel": "Next destination after the base",
+    "anfangsstatus": "Status when responding",
+    "abgeleitet": "Derived",
+    "zielart": {
+      "keins": "No destination",
+      "pls": "LKP",
+      "posten": "Post",
+      "standort": "Fixed location",
+      "markierung": "Marker",
+      "punkt": "Point"
+    }
+  },
+  "status": {
+    "titel": "Status",
+    "mein": "My status",
+    "ziel": "Destination",
+    "eta": "Arrival in {{ min }} min",
+    "eintreffen_in": "Arriving in",
+    "minuten": "min",
+    "melden": "Report",
+    "ziel_entfernen": "Remove destination",
+    "gruppieren": "Group",
+    "gruppe_keine": "Not grouped",
+    "gruppe_rolle": "By role",
+    "gruppe_status": "By status",
+    "verfuegbar": "{{ n }} of {{ von }} available"
   }
 }

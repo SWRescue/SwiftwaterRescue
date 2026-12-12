@@ -22,6 +22,9 @@ public static class EinsatzkonfigurationApplication
         services.AddScoped<IHandler<VorlageSpeichernBefehl, VorlageExterneDto>, VorlageSpeichernHandler>();
         services.AddScoped<IHandler<VorlageEntfernenBefehl, Erledigt>, VorlageEntfernenHandler>();
         services.AddScoped<IHandler<EinsatzeinstellungenSpeichernBefehl, EinsatzeinstellungenDto>, EinsatzeinstellungenSpeichernHandler>();
+        services.AddScoped<IHandler<StatusvorgabenAbfrage, StatusvorgabenDto>, StatusvorgabenAbfrageHandler>();
+        services.AddScoped<IHandler<StatusvorgabenSpeichernBefehl, StatusvorgabenDto>, StatusvorgabenSpeichernHandler>();
+        services.AddScoped<IHandler<RoutingTestBefehl, RoutingErgebnisDto>, RoutingTestHandler>();
         return services;
     }
 }

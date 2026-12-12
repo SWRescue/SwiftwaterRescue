@@ -100,7 +100,7 @@ public sealed class AufgebotOptionenAbfrageHandler(EinsatzDienst dienst) : IHand
 /// <summary>Ganze Lage eines Einsatzes (EI-25, EK-02, NA-04, RE-03).</summary>
 public sealed record LageAbfrage(Guid Akteur, Guid EinsatzId);
 
-public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verbund = null) : IHandler<LageAbfrage, EinsatzLageDto>
+public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verbund = null, Statusdienst? status = null) : IHandler<LageAbfrage, EinsatzLageDto>
 {
     public async Task<Result<EinsatzLageDto>> Handle(LageAbfrage anfrage, CancellationToken ct)
     {
@@ -123,11 +123,18 @@ public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verb
 
         var andere = k.Teilnehmend ? null : (await dienst.Speicher.AktiveTeilnahmenAsync(k.Akteur, ct)).FirstOrDefault(t => t.EinsatzId != e.Id)?.EinsatzId;
         var lesestand = await dienst.Speicher.LesestandAsync(e.Id, k.Akteur, ct);
-        var ich = new IchImEinsatzDto(k.Teilnehmend, k.Ich?.Aktiv == true ? k.Ich.EinrueckoptionId : null, k.Ich?.Aktiv == true ? k.Ich.SpezialrolleId : null, k.Leitung, k.DarfNachrichtenSenden, k.DarfNachrichtenLesen, andere, lesestand?.GelesenBis);
+        var ich = new IchImEinsatzDto(k.Teilnehmend, k.Ich?.Aktiv == true ? k.Ich.EinrueckoptionId : null, k.Ich?.Aktiv == true ? k.Ich.SpezialrolleId : null, k.Leitung, k.DarfNachrichtenSenden, k.DarfNachrichtenLesen, andere, lesestand?.GelesenBis, k.Akteur);
 
+        var statusAn = status is not null && k.FunktionAn(Statusdienst.Funktion);
         var kraefte = k.Aktive.OrderBy(t => t.Angenommen)
-            .Select(t => new EinsatzkraftDto(t.KontoId, Name(t.KontoId), t.EinrueckoptionId, t.SpezialrolleId, t.Angenommen, k.IstLeitung(t.KontoId), t.Breite, t.Laenge, t.StandortZeit))
+            .Select(t =>
+            {
+                var (code, ziel) = statusAn ? Statusdienst.Anzeige(t, k.Leitung, t.KontoId == k.Akteur) : (null, null);
+                return new EinsatzkraftDto(t.KontoId, Name(t.KontoId), t.EinrueckoptionId, t.SpezialrolleId, t.Angenommen, k.IstLeitung(t.KontoId), t.Breite, t.Laenge, t.StandortZeit,
+                    code, statusAn ? t.StatusSeit : null, ziel, statusAn && code == "travel" ? t.Eta : null, statusAn && code == "travel" ? t.EtaQuelle : null);
+            })
             .ToList();
+        var statusliste = statusAn ? await status!.ListeAsync(e.EinsatztypId, ct) : null;
 
         IReadOnlyList<ExterneDto> externe = k.FunktionAn(EinsatzDienst.FunktionExterne)
             ? [.. (await dienst.Speicher.ExterneAsync(e.Id, ct)).Where(x => !x.Entfernt).Select(Abbildung.AlsDto)]
@@ -140,7 +147,7 @@ public sealed class LageAbfrageHandler(EinsatzDienst dienst, Verbunddienst? verb
             : [];
 
         var gemeinsam = verbund is null ? null : await verbund.LageAsync(k, ct);
-        return new EinsatzLageDto(e.AlsDto(Name(e.GestartetVon)), k.Funktionen, ich, optionen, rollen, kraefte, externe, rettlinge, nachrichten, gemeinsam);
+        return new EinsatzLageDto(e.AlsDto(Name(e.GestartetVon)), k.Funktionen, ich, optionen, rollen, kraefte, externe, rettlinge, nachrichten, gemeinsam, statusliste);
     }
 }
 

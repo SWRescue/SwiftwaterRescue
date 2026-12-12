@@ -128,6 +128,7 @@ public static class SicherheitApplication
         Handler<SicherheitImEinsatz>(services);
         Handler<SicherheitEinstellungen>(services);
         services.AddScoped<IStandortEmpfaenger>(sp => sp.GetRequiredService<SicherheitImEinsatz>());
+        services.AddScoped<IStatusEmpfaenger>(sp => sp.GetRequiredService<SicherheitImEinsatz>());
         services.AddScoped<ITeilnahmeBeendet, SicherheitTeilnahmeEnde>();
         services.AddScoped<IPersonEntfernt, SicherheitPersonEntfernt>();
         services.AddScoped<IReviewquelle, WasserzeitReviewquelle>();

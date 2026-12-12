@@ -99,6 +99,7 @@ export const FAELLIGKEITEN_MS = 60_000;
               t('einsatzkraefte.titel')
             }}</a>
             <a routerLink="vorlagen-externe" routerLinkActive="aktiv">{{ t('vorlage.titel') }}</a>
+            <a routerLink="status" routerLinkActive="aktiv">{{ t('statuseinstellungen.titel') }}</a>
           }
           @if (einsatz() || einstellungen()) {
             <a routerLink="funktionen" routerLinkActive="aktiv">{{ t('funktion.titel') }}</a>

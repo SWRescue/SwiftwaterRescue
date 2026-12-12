@@ -36,7 +36,7 @@ builder.Services.AddSwiftwaterInfrastruktur(builder.Configuration);
 builder.Services.AddPlattformModul();
 builder.Services.AddIdentitaetModul();
 builder.Services.AddOrganisationModul();
-builder.Services.AddEinsatzkonfigurationModul();
+builder.Services.AddEinsatzkonfigurationModul(builder.Configuration);
 builder.Services.AddEinsaetzeModul(builder.Configuration);
 builder.Services.AddGeodatenModul(builder.Configuration);
 builder.Services.AddLageModul(builder.Configuration);

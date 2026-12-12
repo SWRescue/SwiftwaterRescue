@@ -11,6 +11,10 @@ public static class EinsaetzeApplication
     public static IServiceCollection AddEinsaetzeApplication(this IServiceCollection services)
     {
         services.AddScoped<EinsatzDienst>();
+        services.AddScoped<Statusdienst>();
+        services.AddScoped<ITeilnahmestatus, Teilnahmestatus>();
+        services.AddScoped<IHandler<StatusSetzenBefehl, Erledigt>, StatusSetzenHandler>();
+        services.AddScoped<IHandler<ZielSetzenBefehl, Erledigt>, ZielSetzenHandler>();
         services.AddScoped<Verbunddienst>();
         services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundOptionenRoute>();
         services.AddScoped<Foederation.Contracts.IPartnerroute, VerbundStartRoute>();

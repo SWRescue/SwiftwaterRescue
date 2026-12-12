@@ -1466,7 +1466,10 @@
     "jmsg": "{{ name }} ({{ organisation }}) dans le canal commun : {{ text }}",
     "partner_ende": "{{ organisation }} a terminé l’intervention commune",
     "konferenz_gemeinsam_beitritt": "a rejoint la conférence commune",
-    "konferenz_gemeinsam_austritt": "a quitté la conférence commune"
+    "konferenz_gemeinsam_austritt": "a quitté la conférence commune",
+    "status": "Statut {{ person }} : {{ status }}",
+    "eta": "{{ person }} arrive dans {{ minuten }} min",
+    "ziel": "Nouvelle destination pour {{ person }} : {{ ziel }}"
   },
   "lage": {
     "menue": "Menu",
@@ -3121,5 +3124,64 @@
       "verwaltung": "Administration",
       "app": "App native"
     }
+  },
+  "statuseinstellungen": {
+    "titel": "Statut",
+    "hinweis": "Statuts et heure d’arrivée des intervenant·e·s : liste des statuts, calcul de l’heure d’arrivée, rayons par type d’intervention et destinations par option d’engagement. La fonction « Statuts » s’active par type d’intervention.",
+    "liste": "Liste des statuts",
+    "farbe": "Couleur",
+    "name": "Nom",
+    "system": "Système",
+    "verfuegbar": "disponible",
+    "hoch": "Monter",
+    "neu": "Statut personnalisé",
+    "berechnung": "Heure d’arrivée",
+    "umwegfaktor": "Facteur de détour sur la ligne droite (1 à 3)",
+    "rueckfall": "Vitesse tant que la personne est immobile (km/h)",
+    "routing": "Service de calcul d’itinéraire",
+    "routing_kein": "Aucun (ligne droite)",
+    "routing_url": "Adresse du service",
+    "routing_hinweis": "Le serveur interroge le service au plus une fois par minute et par personne avec le point de départ et la destination ; sans réponse, la ligne droite s’applique.",
+    "testen": "Tester la connexion",
+    "test_ok": "Réponse en {{ ms }} ms : {{ min }} min pour {{ km }} km.",
+    "test_fehler": "Aucun temps de trajet après {{ ms }} ms.",
+    "typen": "Par type d’intervention",
+    "radius_pls": "Rayon autour du DPC (m)",
+    "radius_posten": "Rayon autour des postes (m)",
+    "radius_standort": "Rayon autour des sites fixes (m)",
+    "radius_markierung": "Rayon autour des repères et points (m)",
+    "warnung": "Avertissement « En route / destination inconnue » quand quelqu’un s’éloigne de la destination",
+    "ausgeblendet": "Statuts masqués",
+    "ziele": "Destination par option d’engagement",
+    "ziele_hinweis": "Où la personne se rend lors de l’engagement ; depuis la base, elle continue vers la destination suivante.",
+    "ziel": "Destination",
+    "standort": "Site fixe",
+    "naechster": "Le plus proche",
+    "folgeziel": "Destination suivante après la base",
+    "anfangsstatus": "Statut à l’engagement",
+    "abgeleitet": "Déduit",
+    "zielart": {
+      "keins": "Aucune destination",
+      "pls": "DPC",
+      "posten": "Poste",
+      "standort": "Site fixe",
+      "markierung": "Repère",
+      "punkt": "Point"
+    }
+  },
+  "status": {
+    "titel": "Statut",
+    "mein": "Mon statut",
+    "ziel": "Destination",
+    "eta": "Arrivée dans {{ min }} min",
+    "eintreffen_in": "Arrivée dans",
+    "minuten": "min",
+    "melden": "Annoncer",
+    "ziel_entfernen": "Supprimer la destination",
+    "gruppieren": "Regrouper",
+    "gruppe_keine": "Sans regroupement",
+    "gruppe_rolle": "Par rôle",
+    "gruppe_status": "Par statut",
+    "verfuegbar": "{{ n }} sur {{ von }} disponibles"
   }
 }

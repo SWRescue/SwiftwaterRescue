@@ -156,6 +156,29 @@ internal static class EinsatzkonfigurationEndpunkte
             .ProducesProblem(StatusCodes.Status404NotFound)
             .RequireAuthorization(einstellen);
 
+        gruppe.MapGet("/status-einstellungen", async (IHandler<StatusvorgabenAbfrage, StatusvorgabenDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new StatusvorgabenAbfrage(), ct)).AlsAntwort())
+            .WithName("StatusvorgabenAbfragen")
+            .WithSummary("Statusliste, Eintreffzeit-Berechnung, Routing, Einstellungen je Einsatztyp und Ziele je Einrückoption (ST-01..13).")
+            .Produces<StatusvorgabenDto>()
+            .RequireAuthorization(einstellen);
+
+        gruppe.MapPut("/status-einstellungen", async (StatusvorgabenDto daten, HttpContext http, IHandler<StatusvorgabenSpeichernBefehl, StatusvorgabenDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new StatusvorgabenSpeichernBefehl(http.User.KontoId().Wert, daten), ct)).AlsAntwort())
+            .WithName("StatusvorgabenSpeichern")
+            .WithSummary("Statusmeldungen einstellen.")
+            .Produces<StatusvorgabenDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(einstellen);
+
+        gruppe.MapPost("/status-einstellungen/routing-test", async (RoutingTestAnfrage daten, HttpContext http, IHandler<RoutingTestBefehl, RoutingErgebnisDto> handler, CancellationToken ct) =>
+                (await handler.Handle(new RoutingTestBefehl(http.User.KontoId().Wert, daten), ct)).AlsAntwort())
+            .WithName("RoutingTesten")
+            .WithSummary("Testfahrt Bern–Thun über den eingestellten Routing-Dienst (ST-04).")
+            .Produces<RoutingErgebnisDto>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .RequireAuthorization(einstellen);
+
         return app;
     }
 }

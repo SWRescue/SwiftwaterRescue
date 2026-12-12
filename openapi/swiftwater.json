@@ -6605,6 +6605,227 @@
         }
       }
     },
+    "/api/t/{mandant}/status-einstellungen": {
+      "get": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Statusliste, Eintreffzeit-Berechnung, Routing, Einstellungen je Einsatztyp und Ziele je Einrückoption (ST-01..13).",
+        "operationId": "StatusvorgabenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusvorgabenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Statusmeldungen einstellen.",
+        "operationId": "StatusvorgabenSpeichern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusvorgabenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StatusvorgabenDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/status-einstellungen/routing-test": {
+      "post": {
+        "tags": [
+          "Einsatzkonfiguration"
+        ],
+        "summary": "Testfahrt Bern–Thun über den eingestellten Routing-Dienst (ST-04).",
+        "operationId": "RoutingTesten",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoutingTestAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoutingErgebnisDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/einsaetze": {
       "get": {
         "tags": [
@@ -8018,6 +8239,172 @@
           },
           "204": {
             "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/status": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Eigenen Status setzen oder «Eintreffen in X min» angeben; für andere nur Einsatzleitung (ST-05, ST-06).",
+        "operationId": "StatusSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StatusSetzenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/ziel": {
+      "put": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Neues Ziel: Einsatzleitung für alle, die Person selbst nur Punkt (Navigation) und kein Ziel (ST-08).",
+        "operationId": "ZielSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ZielSetzenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
           }
         }
       }
@@ -35016,6 +35403,47 @@
             ],
             "description": "Zeit des Standorts.",
             "format": "date-time"
+          },
+          "status": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Statuscode (ST-01) oder leer, wenn die Funktion aus ist."
+          },
+          "statusSeit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Seit wann.",
+            "format": "date-time"
+          },
+          "ziel": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "description": "Ziel der Person (ST-03, ST-08) oder leer.",
+                "$ref": "#/components/schemas/EinsatzzielDto"
+              }
+            ]
+          },
+          "eta": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Erwartetes Eintreffen (ST-05).",
+            "format": "date-time"
+          },
+          "etaQuelle": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "luftlinie, schaetzung, routing oder manuell."
           }
         },
         "description": "Teilnehmende Einsatzkraft (EK-02)."
@@ -35176,6 +35604,16 @@
                 "$ref": "#/components/schemas/GemeinsamDto"
               }
             ]
+          },
+          "status": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StatusImEinsatzDto"
+            },
+            "description": "Status zur Auswahl (ST-02), leer wenn die Funktion aus ist."
           }
         },
         "description": "Ganze Lage eines Einsatzes für die Einsatz-App; Teile ausgeschalteter Funktionen sind leer (FU-02)."
@@ -35852,6 +36290,66 @@
           }
         },
         "description": "Einsatztyp anlegen oder ändern; Werte wie in EinsatztypDto."
+      },
+      "EinsatzzielDto": {
+        "required": [
+          "art",
+          "id",
+          "name",
+          "breite",
+          "laenge",
+          "folgeziel"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "pls, posten, standort, markierung, punkt oder keins."
+          },
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markierung oder fester Standort.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezeichnung."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Zuletzt aufgelöste Lage (WGS84).",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Zuletzt aufgelöste Lage.",
+            "format": "double"
+          },
+          "folgeziel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Art des Folgeziels nach dem Stützpunkt."
+          }
+        },
+        "description": "Ziel einer Einsatzkraft (ST-03, ST-08)."
       },
       "EinsichtDto": {
         "required": [
@@ -39434,6 +39932,14 @@
             ],
             "description": "Nachrichten gelesen bis.",
             "format": "date-time"
+          },
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Eigenes Konto (für den eigenen Status, ST-04).",
+            "format": "uuid"
           }
         },
         "description": "Die eigene Lage im Einsatz."
@@ -47313,6 +47819,88 @@
         },
         "description": "Rolle anlegen oder ändern."
       },
+      "RoutingErgebnisDto": {
+        "required": [
+          "ok",
+          "sekunden",
+          "meter",
+          "millisekunden",
+          "http",
+          "fehler"
+        ],
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "Antwort mit Fahrzeit."
+          },
+          "sekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Fahrzeit.",
+            "format": "double"
+          },
+          "meter": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Strecke.",
+            "format": "double"
+          },
+          "millisekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Antwortzeit.",
+            "format": "int64"
+          },
+          "http": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "HTTP-Status oder leer.",
+            "format": "int32"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fehlertext oder leer."
+          }
+        },
+        "description": "Ergebnis einer Fahrt beim Routingdienst."
+      },
+      "RoutingTestAnfrage": {
+        "required": [
+          "art",
+          "url"
+        ],
+        "type": "object",
+        "properties": {
+          "art": {
+            "type": "string",
+            "description": "osrm oder valhalla."
+          },
+          "url": {
+            "type": "string",
+            "description": "Adresse."
+          }
+        },
+        "description": "Verbindungstest des Routingdienstes mit noch ungespeicherten Angaben (ST-05)."
+      },
       "SicherheitseinstellungenDto": {
         "required": [
           "notruf",
@@ -48232,6 +48820,286 @@
             ]
           }
         }
+      },
+      "StatusartDto": {
+        "required": [
+          "code",
+          "name",
+          "farbe",
+          "verfuegbar",
+          "aktiv",
+          "system"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Stabiler Schlüssel: travel, base, site, task, water, pause, relieved, nopos, lost oder eigene «c_…»; neue leer."
+          },
+          "name": {
+            "type": "string",
+            "description": "Anzeigename, höchstens 40 Zeichen."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "#rrggbb."
+          },
+          "verfuegbar": {
+            "type": "boolean",
+            "description": "Zählt als verfügbar."
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv (Systemstatus immer)."
+          },
+          "system": {
+            "type": "boolean",
+            "description": "Systemstatus: nicht löschbar, die Automatik arbeitet nur mit ihnen."
+          }
+        },
+        "description": "Ein Status der globalen Statusliste (ST-02)."
+      },
+      "StatusImEinsatzDto": {
+        "required": [
+          "code",
+          "name",
+          "farbe",
+          "verfuegbar",
+          "system"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Code."
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "#rrggbb."
+          },
+          "verfuegbar": {
+            "type": "boolean",
+            "description": "Zählt als verfügbar."
+          },
+          "system": {
+            "type": "boolean",
+            "description": "Systemstatus der Automatik."
+          }
+        },
+        "description": "Status im Einsatz, wie ihn der Einsatztyp anbietet (ST-02)."
+      },
+      "StatusSetzenAnfrage": {
+        "required": [
+          "kontoId",
+          "code",
+          "etaMinuten"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Andere Person (nur Einsatzleitung) oder leer für sich selbst.",
+            "format": "uuid"
+          },
+          "code": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Neuer Status oder leer, um nur die Eintreffzeit anzugeben."
+          },
+          "etaMinuten": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "«Eintreffen in X min» (0 bis 600) oder leer.",
+            "format": "int32"
+          }
+        },
+        "description": "Status setzen oder Eintreffen angeben (ST-05, ST-06)."
+      },
+      "StatustypDto": {
+        "required": [
+          "aus",
+          "radiusPls",
+          "radiusPosten",
+          "radiusStandort",
+          "radiusMarkierung",
+          "warnung"
+        ],
+        "type": "object",
+        "properties": {
+          "aus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Ausgeblendete Status (die der Automatik bleiben)."
+          },
+          "radiusPls": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Radius um den PLS in m (20 bis 5000).",
+            "format": "int32"
+          },
+          "radiusPosten": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Radius um Posten in m.",
+            "format": "int32"
+          },
+          "radiusStandort": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Radius um feste Standorte in m.",
+            "format": "int32"
+          },
+          "radiusMarkierung": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Radius um Markierungen und Punkte in m.",
+            "format": "int32"
+          },
+          "warnung": {
+            "type": "boolean",
+            "description": "Warnung «Unterwegs / Ziel unbekannt» (ST-09)."
+          }
+        },
+        "description": "Status-Einstellungen eines Einsatztyps."
+      },
+      "StatusvorgabenDto": {
+        "required": [
+          "liste",
+          "umwegfaktor",
+          "rueckfallKmh",
+          "routingArt",
+          "routingUrl",
+          "typen",
+          "ziele"
+        ],
+        "type": "object",
+        "properties": {
+          "liste": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StatusartDto"
+            },
+            "description": "Statusliste in Reihenfolge."
+          },
+          "umwegfaktor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Faktor auf die Luftlinie (1 bis 3, Vorgabe 1.4).",
+            "format": "double"
+          },
+          "rueckfallKmh": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Geschwindigkeit, wenn die Person steht (5 bis 150, Vorgabe 50).",
+            "format": "double"
+          },
+          "routingArt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "osrm, valhalla oder leer."
+          },
+          "routingUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Adresse des Routingdienstes."
+          },
+          "typen": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StatustypDto"
+            },
+            "description": "Einstellungen je Einsatztyp (ohne Eintrag gilt die Vorgabe)."
+          },
+          "ziele": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StatuszielDto"
+            },
+            "description": "Ziel je Einrückoption (Code; ohne Eintrag PLS bzw. keins)."
+          }
+        },
+        "description": "Statusmeldungen und Eintreffzeit (ST-01 bis ST-09)."
+      },
+      "StatuszielDto": {
+        "required": [
+          "zielart",
+          "standortId",
+          "folgezielart",
+          "folgeStandortId",
+          "anfangsstatus"
+        ],
+        "type": "object",
+        "properties": {
+          "zielart": {
+            "type": "string",
+            "description": "keins, pls, posten oder standort."
+          },
+          "standortId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fester Standort; leer = der nächste.",
+            "format": "uuid"
+          },
+          "folgezielart": {
+            "type": "string",
+            "description": "keins, pls, posten oder standort."
+          },
+          "folgeStandortId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fester Standort des Folgeziels; leer = der nächste.",
+            "format": "uuid"
+          },
+          "anfangsstatus": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Status beim Einrücken; leer = abgeleitet."
+          }
+        },
+        "description": "Ziel einer Einrückoption (ST-03)."
       },
       "StummAnfrage": {
         "required": [
@@ -49869,6 +50737,67 @@
           }
         },
         "description": "Zielgruppe eines Kanals (FK-02)."
+      },
+      "ZielSetzenAnfrage": {
+        "required": [
+          "kontoId",
+          "art",
+          "id",
+          "breite",
+          "laenge",
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "kontoId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Andere Person oder leer für sich selbst.",
+            "format": "uuid"
+          },
+          "art": {
+            "type": "string",
+            "description": "pls, posten, standort, markierung, punkt oder keins."
+          },
+          "id": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Markierung, Posten oder fester Standort.",
+            "format": "uuid"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Punkt (WGS84).",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Punkt (WGS84).",
+            "format": "double"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bezeichnung des Punkts."
+          }
+        },
+        "description": "Neues Ziel (ST-08): Einsatzleitung für alle, die Person selbst nur «punkt» (Navigation) und «keins»."
       },
       "ZugriffDto": {
         "required": [

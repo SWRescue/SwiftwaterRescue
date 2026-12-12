@@ -22,6 +22,12 @@ Welche Punkte erscheinen, hängt vom Einsatztyp und deinen Rechten ab.
 
 Mit der Teilnahme teilst du deinen Standort mit allen Teilnehmenden. Die Karte zeigt die Einsatzkräfte mit Namen und Rolle. Ohne Teilnahme siehst du die Lage nur, wenn dein Recht das erlaubt.
 
+## Status und Eintreffzeit {#status}
+
+Ist die Funktion eingeschaltet, zeigt die Karte «Mein Status» deinen Status, dein Ziel und die Eintreffzeit. Der Status wechselt anhand deines Standorts von selbst (unterwegs, am Stützpunkt, vor Ort); du kannst ihn jederzeit selbst setzen, etwa «Pause» oder «Im Wasser» (startet die Wasserzeit). Mit «Eintreffen in … min» meldest du deine Eintreffzeit von Hand, «Ziel entfernen» löscht das Ziel. Ein «~» vor der Zeit heisst geschätzt.
+
+Die Liste der Einsatzkräfte zeigt Status, Ziel und Eintreffzeit je Person und lässt sich nach Rolle oder Status gruppieren. Die Einsatzleitung setzt dort Status und Ziel anderer Personen; wer ein neues Ziel bekommt, wird benachrichtigt.
+
 ## Nachrichten {#nachrichten}
 
 Nachrichten gehen an alle Teilnehmenden. Wen du als Empfänger markierst, der wird benachrichtigt; alle anderen sehen die Nachricht im Verlauf.

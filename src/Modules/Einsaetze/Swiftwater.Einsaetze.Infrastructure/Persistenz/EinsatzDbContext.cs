@@ -91,6 +91,12 @@ internal sealed class TeilnahmeKonfiguration : IEntityTypeConfiguration<Teilnahm
         builder.HasOne<Einsatz>().WithMany().HasForeignKey(t => t.EinsatzId).OnDelete(DeleteBehavior.Cascade);
         builder.HasIndex(t => new { t.EinsatzId, t.KontoId }).IsUnique();
         builder.HasIndex(t => new { t.KontoId, t.Ausgetreten });
+        builder.Property(t => t.Status).HasMaxLength(20);
+        builder.Property(t => t.StatusVorher).HasMaxLength(20);
+        builder.Property(t => t.Zielart).HasMaxLength(20);
+        builder.Property(t => t.ZielName).HasMaxLength(200);
+        builder.Property(t => t.Folgezielart).HasMaxLength(20);
+        builder.Property(t => t.EtaQuelle).HasMaxLength(20);
     }
 }
 

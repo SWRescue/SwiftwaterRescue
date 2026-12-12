@@ -1,3 +1,4 @@
+import { StatusImEinsatzDto } from '../../core/api/generiert/models/status-im-einsatz-dto';
 import { FesteStandorteDto } from '../../core/api/generiert/models/feste-standorte-dto';
 import { KarteDto } from '../../core/api/generiert/models/karte-dto';
 import { OptionImEinsatzDto } from '../../core/api/generiert/models/option-im-einsatz-dto';
@@ -5,7 +6,19 @@ import { RolleImEinsatzDto } from '../../core/api/generiert/models/rolle-im-eins
 import { LL } from '../lage/geo';
 
 /** Funktionen der Einsatz-App, die das Demo nachbildet (DM-06: ohne öffentliche Ansicht, Funk, Fotos usw.). */
-export const DEMO_FUNKTIONEN = ['area', 'res', 'msg', 'poi', 'ext', 'rd', 'place', 'nav'];
+export const DEMO_FUNKTIONEN = ['area', 'res', 'msg', 'poi', 'ext', 'rd', 'place', 'nav', 'status'];
+
+/** Statusliste der Demo (Vorgabe des Servers, ST-01). */
+export const DEMO_STATUS: StatusImEinsatzDto[] = [
+  { code: 'travel', name: 'Unterwegs', farbe: '#1d7fd1', verfuegbar: false, system: true },
+  { code: 'base', name: 'Am Stützpunkt', farbe: '#6c757d', verfuegbar: false, system: true },
+  { code: 'site', name: 'Vor Ort', farbe: '#2a9d5c', verfuegbar: true, system: true },
+  { code: 'task', name: 'Im Auftrag', farbe: '#e6a100', verfuegbar: false, system: true },
+  { code: 'water', name: 'Im Wasser', farbe: '#0077b6', verfuegbar: false, system: true },
+  { code: 'pause', name: 'Pause', farbe: '#9c6644', verfuegbar: false, system: true },
+  { code: 'relieved', name: 'Abgelöst', farbe: '#495057', verfuegbar: false, system: true },
+  { code: 'nopos', name: 'Kein Standort', farbe: '#adb5bd', verfuegbar: false, system: true },
+];
 
 export const TYP_ID = 'demo-typ-wasser';
 export const TYP_UEBUNG_ID = 'demo-typ-uebung';

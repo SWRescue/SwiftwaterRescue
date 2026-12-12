@@ -6,7 +6,7 @@ namespace Swiftwater.Einsaetze.Domain;
 /// Teilnahme einer Person an einem Einsatz (EI-04, EI-07): Einrückoption, Spezialrolle und Standort (EK-01).
 /// Je Person und Einsatz gibt es eine Zeile; Austreten und Wiedereinstieg ändern sie, das Einsatzlog hält den Verlauf.
 /// </summary>
-public sealed class Teilnahme : Entity<Guid>, IMandantGebunden
+public sealed partial class Teilnahme : Entity<Guid>, IMandantGebunden
 {
     private Teilnahme(Guid id)
         : base(id)
@@ -93,6 +93,7 @@ public sealed class Teilnahme : Entity<Guid>, IMandantGebunden
         Sekunden += Math.Max(0, (jetzt - Angenommen).TotalSeconds);
         Entfernt = entfernt;
         SpezialrolleId = null;
+        StatusLoeschen();
     }
 
     public void RolleSetzen(Guid? spezialrolleId) => SpezialrolleId = spezialrolleId;
@@ -126,5 +127,6 @@ public sealed class Teilnahme : Entity<Guid>, IMandantGebunden
     {
         KontoId = pseudonym;
         StandortEntfernen();
+        ZielEntfernen();
     }
 }

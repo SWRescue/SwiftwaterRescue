@@ -807,6 +807,20 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.Property<DateTimeOffset?>("ErstAngenommen")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<DateTimeOffset?>("Eta")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("EtaQuelle")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<Guid?>("FolgezielId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Folgezielart")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
                     b.Property<double?>("Genauigkeit")
                         .HasColumnType("float");
 
@@ -815,6 +829,15 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
 
                     b.Property<double?>("Laenge")
                         .HasColumnType("float");
+
+                    b.Property<double?>("RoutingBreite")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("RoutingLaenge")
+                        .HasColumnType("float");
+
+                    b.Property<DateTimeOffset?>("RoutingZeit")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<double>("Sekunden")
                         .HasColumnType("float");
@@ -828,9 +851,40 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.Property<DateTimeOffset?>("StandortZeit")
                         .HasColumnType("datetimeoffset");
 
+                    b.Property<string>("Status")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTimeOffset?>("StatusSeit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("StatusVorher")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
+
+                    b.Property<double?>("Tempo")
+                        .HasColumnType("float");
+
                     b.Property<Guid>("TenantId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("TenantId");
+
+                    b.Property<double?>("ZielBreite")
+                        .HasColumnType("float");
+
+                    b.Property<Guid?>("ZielId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<double?>("ZielLaenge")
+                        .HasColumnType("float");
+
+                    b.Property<string>("ZielName")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Zielart")
+                        .HasMaxLength(20)
+                        .HasColumnType("nvarchar(20)");
 
                     b.HasKey("Id");
 

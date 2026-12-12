@@ -247,6 +247,8 @@ public sealed class PlanungenTests
 
         public Task<EinsatzkonfigurationDto> KonfigurationAsync(CancellationToken ct) => throw new NotSupportedException();
 
+        public Task<StatusvorgabenDto> StatusAsync(CancellationToken ct) => throw new NotSupportedException();
+
         public Task<VorlageExterneDto?> VorlageAsync(Guid id, CancellationToken ct) => Task.FromResult<VorlageExterneDto?>(null);
 
         public Task<IReadOnlyList<VorlageExterneDto>> VorlagenAsync(CancellationToken ct) => Task.FromResult<IReadOnlyList<VorlageExterneDto>>([]);

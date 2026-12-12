@@ -511,16 +511,16 @@ Regeln:
 | FS-08 | Plattform | 1 | umgesetzt | Bildschirm wach halten: Je Gerät lässt sich einschalten, dass der Bildschirm nicht abdunkelt, solange ein … | Bildschirm wach halten (Wake Lock) auf der Lagekarte; Web |
 | FS-09 | Plattform | 1 | offen | Nachtmodus, Handschuhmodus und Wachhalten gibt es auch in der nativen App (Einstellungen, Abschnitt … |  |
 | FS-10 | Plattform | 1 | offen | Grenze: Grosse Kacheln für SOS, Wasserzeit und Nachricht im Handschuhmodus sind nicht umgesetzt |  |
-| ST-01 | Einsatz | 4 | offen | Funktion «Statusmeldungen und Eintreffzeit der Einsatzkräfte», je Einsatztyp ein-/ausschaltbar. Jede … | Mit Etappe 5 (Karte und Ziele) |
-| ST-02 | Einsatz | 4 | offen | Globale Statusliste in der Verwaltung (Einsatz → «Status»): Name, Farbe, Reihenfolge, «zählt als … | Mit Etappe 5 (Karte und Ziele) |
-| ST-03 | Einsatz | 4 | offen | Jede Einrückoption erhält ein Ziel (PLS, Posten gemäss geladenem Einsatzkonzept, fester Standort, kein … | Mit Etappe 5 (Karte und Ziele) |
-| ST-04 | Einsatz | 4 | offen | Automatik anhand des Standorts, serverseitig (Web, native App und Hintergrundstandort wirken gleich): … | Mit Etappe 5 (Karte und Ziele) |
-| ST-05 | Einsatz | 4 | offen | Eintreffzeit: Luftlinie zum Ziel mal Umwegfaktor (Vorgabe 1.4) geteilt durch die geglättete … | Mit Etappe 5 (Karte und Ziele) |
-| ST-06 | Einsatz | 4 | offen | Status setzen: die Person selbst, die Einsatzleitung für andere und die Automatik; das Log nennt, wer bzw. … | Mit Etappe 5 (Karte und Ziele) |
-| ST-07 | Einsatz | 4 | offen | «Im Wasser» ist in beide Richtungen mit der Wasserzeit gekoppelt; nach dem Ende gilt wieder der Status … | Mit Etappe 5 (Karte und Ziele) |
-| ST-08 | Einsatz | 4 | offen | Ziel: Die Einsatzleitung kann einer Person jederzeit ein neues Ziel geben (PLS, Posten, Markierung, fester … | Mit Etappe 5 (Karte und Ziele) |
-| ST-09 | Einsatz | 4 | offen | Warnung «Unterwegs / Ziel unbekannt», je Einsatztyp einschaltbar: Entfernt sich jemand vor Ort mehr als … | Mit Etappe 5 (Karte und Ziele) |
-| ST-10 | Einsatz | 4 | offen | Anzeige: Karte «Mein Status» mit Statusknöpfen, Eintreffzeit, «Zum Ziel» und «Ziel entfernen»; Fenster … | Mit Etappe 5 (Karte und Ziele) |
-| ST-11 | Einsatz | 4 | offen | Auswertung: Replay zeigt den Status je Person, das AAR den Abschnitt «Statusverlauf», die Statistik pro … | Mit Etappe 5 (Karte und Ziele) |
-| ST-12 | Einsatz | 4 | offen | Datenschutz: Status, Ziel und Verlauf sind Personendaten und in Datenauskunft, Löschung und Anonymisierung … | Mit Etappe 5 (Karte und Ziele) |
-| ST-13 | Einsatz | 4 | offen | Grenze: Keine Benachrichtigung beim Eintreffen; externe Einsatzkräfte ohne Status | Mit Etappe 5 (Karte und Ziele) |
+| ST-01 | Einsatz | 4 | umgesetzt | Funktion «Statusmeldungen und Eintreffzeit der Einsatzkräfte», je Einsatztyp ein-/ausschaltbar. Jede … | Funktion `status` je Einsatztyp; Web und Demo |
+| ST-02 | Einsatz | 4 | umgesetzt | Globale Statusliste in der Verwaltung (Einsatz → «Status»): Name, Farbe, Reihenfolge, «zählt als … | Verwaltung «Status» (`/status-einstellungen`): Liste, Systemstatus nicht löschbar, eigene Status, zählt als verfügbar |
+| ST-03 | Einsatz | 4 | umgesetzt | Jede Einrückoption erhält ein Ziel (PLS, Posten gemäss geladenem Einsatzkonzept, fester Standort, kein … | Ziel, Folgeziel und Anfangsstatus je Einrückoption; Posten aus dem geladenen Einsatzkonzept über `ILagestand` |
+| ST-04 | Einsatz | 4 | umgesetzt | Automatik anhand des Standorts, serverseitig (Web, native App und Hintergrundstandort wirken gleich): … | Automatik im Server bei jeder Standortmeldung (`Statusdienst.AutomatikAsync`), Radien je Einsatztyp |
+| ST-05 | Einsatz | 4 | umgesetzt | Eintreffzeit: Luftlinie zum Ziel mal Umwegfaktor (Vorgabe 1.4) geteilt durch die geglättete … | Luftlinie × Umwegfaktor ÷ geglättete Geschwindigkeit, Rückfallgeschwindigkeit, OSRM/Valhalla höchstens jede Minute oder nach 500 m, Verbindungstest |
+| ST-06 | Einsatz | 4 | umgesetzt | Status setzen: die Person selbst, die Einsatzleitung für andere und die Automatik; das Log nennt, wer bzw. … | `PUT /einsaetze/{id}/status`, Log «status»/«eta» mit Person bzw. Automatik, manuelle Eintreffzeit |
+| ST-07 | Einsatz | 4 | umgesetzt | «Im Wasser» ist in beide Richtungen mit der Wasserzeit gekoppelt; nach dem Ende gilt wieder der Status … | «Im Wasser» startet und beendet die Wasserzeit und umgekehrt (`IStatusEmpfaenger`, `ITeilnahmestatus`) |
+| ST-08 | Einsatz | 4 | umgesetzt | Ziel: Die Einsatzleitung kann einer Person jederzeit ein neues Ziel geben (PLS, Posten, Markierung, fester … | `PUT /einsaetze/{id}/ziel`, Push «Neues Ziel» an die Person, Person selbst nur Punkt oder kein Ziel |
+| ST-09 | Einsatz | 4 | umgesetzt | Warnung «Unterwegs / Ziel unbekannt», je Einsatztyp einschaltbar: Entfernt sich jemand vor Ort mehr als … | Status «Ziel unbekannt» ausserhalb des doppelten Radius, nur für die Einsatzleitung sichtbar |
+| ST-10 | Einsatz | 4 | umgesetzt | Anzeige: Karte «Mein Status» mit Statusknöpfen, Eintreffzeit, «Zum Ziel» und «Ziel entfernen»; Fenster … | Karte «Mein Status», Status und Eintreffzeit je Person, Gruppierung nach Rolle oder Status mit Zähler; «Zum Ziel» folgt mit der Navigation der nativen App |
+| ST-11 | Einsatz | 4 | offen | Auswertung: Replay zeigt den Status je Person, das AAR den Abschnitt «Statusverlauf», die Statistik pro … | Statuswechsel stehen im Einsatzlog; Replay, AAR-Abschnitt und Statistik offen |
+| ST-12 | Einsatz | 4 | umgesetzt | Datenschutz: Status, Ziel und Verlauf sind Personendaten und in Datenauskunft, Löschung und Anonymisierung … | Spalten der Teilnahme im allgemeinen Datenexport und in der Datenauskunft; Austritt löscht Status und Ziel, die Anonymisierung löst die Teilnahme vom Konto und löscht das Ziel |
+| ST-13 | Einsatz | 4 | umgesetzt | Grenze: Keine Benachrichtigung beim Eintreffen; externe Einsatzkräfte ohne Status | Keine Benachrichtigung beim Eintreffen, Externe ohne Status |

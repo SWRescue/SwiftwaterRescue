@@ -31,6 +31,9 @@ import { nachrichtenGelesen } from '../../core/api/generiert/fn/einsatz/nachrich
 import { rettlingEntfernen } from '../../core/api/generiert/fn/einsatz/rettling-entfernen';
 import { rettlingErfassen } from '../../core/api/generiert/fn/einsatz/rettling-erfassen';
 import { standortMelden } from '../../core/api/generiert/fn/einsatz/standort-melden';
+import { statusSetzen } from '../../core/api/generiert/fn/einsatz/status-setzen';
+import { zielSetzen } from '../../core/api/generiert/fn/einsatz/ziel-setzen';
+import { EinsatzkraftDto } from '../../core/api/generiert/models/einsatzkraft-dto';
 import { spezialrolleSetzen } from '../../core/api/generiert/fn/einsatz/spezialrolle-setzen';
 import { vorlagenExterneAbfragen } from '../../core/api/generiert/fn/einsatzkonfiguration/vorlagen-externe-abfragen';
 import { aufgebotOptionenAbfragen } from '../../core/api/generiert/fn/einsatz/aufgebot-optionen-abfragen';
@@ -140,58 +143,188 @@ export function logWerte(
           </sw-karte>
         }
 
+        @if (offen && hat('status') && ich.teilnehmend && meinEintrag(); as mk) {
+          <sw-karte [titel]="t('status.mein')" data-test="mein-status">
+            <p>
+              <span class="punkt" [style.background]="statusFarbe(mk.status)"></span>
+              <strong translate="no">{{ statusName(mk.status) }}</strong>
+              @if (mk.ziel && mk.ziel.art !== 'keins') {
+                · {{ t('status.ziel') }}:
+                <span translate="no">{{ zielName(mk.ziel) }}</span>
+              }
+              @if (etaMinuten(mk); as m) {
+                · <span data-test="mein-eta">{{ t('status.eta', { min: m }) }}</span>
+              }
+            </p>
+            <div class="knoepfe" data-test="status-knoepfe">
+              @for (s of l.status ?? []; track s.code) {
+                <button
+                  type="button"
+                  [class.haupt]="mk.status === s.code"
+                  [disabled]="aktion.laeuft() || mk.status === s.code"
+                  (click)="statusWaehlen(null, s.code)"
+                  translate="no"
+                >
+                  <span class="punkt" [style.background]="farbe(s.farbe)"></span>{{ s.name }}
+                </button>
+              }
+            </div>
+            <div class="knoepfe">
+              <label class="zeile">
+                {{ t('status.eintreffen_in') }}
+                <input
+                  type="number"
+                  min="0"
+                  max="600"
+                  [(ngModel)]="etaEingabe"
+                  [attr.aria-label]="t('status.minuten')"
+                  data-test="eta-eingabe"
+                />
+                {{ t('status.minuten') }}
+              </label>
+              <button
+                type="button"
+                [disabled]="aktion.laeuft() || etaEingabe === null"
+                (click)="etaMelden()"
+              >
+                {{ t('status.melden') }}
+              </button>
+              @if (mk.ziel && mk.ziel.art !== 'keins') {
+                <button
+                  type="button"
+                  (click)="zielWaehlen(null, 'keins')"
+                  data-test="ziel-entfernen"
+                >
+                  {{ t('status.ziel_entfernen') }}
+                </button>
+              }
+            </div>
+          </sw-karte>
+        }
+
         <sw-karte [titel]="t('einsatz.einsatzkraefte', { n: l.einsatzkraefte.length })">
+          @if (hat('status')) {
+            <label class="feld zeile">
+              {{ t('status.gruppieren') }}
+              <select [(ngModel)]="gruppierung" data-test="gruppierung">
+                <option value="keine">{{ t('status.gruppe_keine') }}</option>
+                <option value="rolle">{{ t('status.gruppe_rolle') }}</option>
+                <option value="status">{{ t('status.gruppe_status') }}</option>
+              </select>
+            </label>
+            <p class="hinweis" data-test="verfuegbar">
+              {{ t('status.verfuegbar', { n: verfuegbare(), von: l.einsatzkraefte.length }) }}
+            </p>
+          }
           <div class="tabelle">
             <table class="liste" data-test="einsatzkraefte">
               <tbody>
-                @for (k of l.einsatzkraefte; track k.kontoId) {
-                  <tr>
-                    <td>
-                      <span translate="no">{{ k.name }}</span>
-                      @if (k.leitung) {
-                        <span class="chip">{{ t('einsatz.leitung') }}</span>
-                      }
-                    </td>
-                    <td translate="no">{{ optionName(k.einrueckoptionId) }}</td>
-                    <td>
-                      @if (ich.leitung && offen) {
-                        <select
-                          [ngModel]="k.spezialrolleId ?? null"
-                          (ngModelChange)="rolle(k.kontoId, $event)"
-                          [attr.aria-label]="t('einsatz.rolle')"
-                        >
-                          <option [ngValue]="null">{{ t('einsatz.ohne_rolle') }}</option>
-                          @for (r of l.spezialrollen; track r.id) {
-                            @if (r.aktiv || r.id === k.spezialrolleId) {
-                              <option [ngValue]="r.id" translate="no">{{ r.name }}</option>
+                @for (g of gruppen(); track g.titel) {
+                  @if (g.titel) {
+                    <tr>
+                      <th colspan="5">
+                        <span translate="no">{{ g.titel }}</span> ({{ g.kraefte.length }})
+                      </th>
+                    </tr>
+                  }
+                  @for (k of g.kraefte; track k.kontoId) {
+                    <tr>
+                      <td>
+                        @if (hat('status') && k.status) {
+                          <span
+                            class="punkt"
+                            [style.background]="statusFarbe(k.status)"
+                            [attr.title]="statusName(k.status)"
+                          ></span>
+                        }
+                        <span translate="no">{{ k.name }}</span>
+                        @if (k.leitung) {
+                          <span class="chip">{{ t('einsatz.leitung') }}</span>
+                        }
+                      </td>
+                      <td translate="no">{{ optionName(k.einrueckoptionId) }}</td>
+                      <td>
+                        @if (ich.leitung && offen) {
+                          <select
+                            [ngModel]="k.spezialrolleId ?? null"
+                            (ngModelChange)="rolle(k.kontoId, $event)"
+                            [attr.aria-label]="t('einsatz.rolle')"
+                          >
+                            <option [ngValue]="null">{{ t('einsatz.ohne_rolle') }}</option>
+                            @for (r of l.spezialrollen; track r.id) {
+                              @if (r.aktiv || r.id === k.spezialrolleId) {
+                                <option [ngValue]="r.id" translate="no">{{ r.name }}</option>
+                              }
+                            }
+                          </select>
+                        } @else {
+                          <span translate="no">{{ rollenName(k.spezialrolleId) }}</span>
+                        }
+                      </td>
+                      <td>
+                        @if (hat('status') && k.status) {
+                          @if (ich.leitung && offen) {
+                            <select
+                              [ngModel]="k.status"
+                              (ngModelChange)="statusWaehlen(k.kontoId, $event)"
+                              [attr.aria-label]="t('status.titel')"
+                              data-test="status-leitung"
+                            >
+                              @for (s of l.status ?? []; track s.code) {
+                                <option [value]="s.code" translate="no">{{ s.name }}</option>
+                              }
+                            </select>
+                            <select
+                              [ngModel]="k.ziel?.art ?? 'keins'"
+                              (ngModelChange)="zielWaehlen(k.kontoId, $event)"
+                              [attr.aria-label]="t('status.ziel')"
+                            >
+                              @for (a of zielarten; track a) {
+                                <option [value]="a">
+                                  {{ t('statuseinstellungen.zielart.' + a) }}
+                                </option>
+                              }
+                              @if (k.ziel && !zielarten.includes(k.ziel.art)) {
+                                <option [value]="k.ziel.art" translate="no">
+                                  {{ zielName(k.ziel) }}
+                                </option>
+                              }
+                            </select>
+                          } @else {
+                            <small translate="no">{{ statusName(k.status) }}</small>
+                            @if (k.ziel && k.ziel.art !== 'keins') {
+                              <small>
+                                → <span translate="no">{{ zielName(k.ziel) }}</span></small
+                              >
                             }
                           }
-                        </select>
-                      } @else {
-                        <span translate="no">{{ rollenName(k.spezialrolleId) }}</span>
-                      }
-                    </td>
-                    <td>
-                      @if (k.standortZeit) {
-                        <small class="hinweis">{{
-                          t('einsatz.standort_von', { zeit: (k.standortZeit | date: 'HH:mm') })
-                        }}</small>
-                      }
-                    </td>
-                    <td>
-                      @if (ich.leitung && offen) {
-                        <button type="button" class="gefahr" (click)="entfernen(k.kontoId)">
-                          {{
-                            t(
-                              nachfrage() === k.kontoId
-                                ? 'allgemein.wirklich_loeschen'
-                                : 'einsatz.entfernen'
-                            )
-                          }}
-                        </button>
-                      }
-                    </td>
-                  </tr>
+                          @if (etaMinuten(k); as m) {
+                            <small class="hinweis" data-test="eta">{{
+                              t('status.eta', { min: m })
+                            }}</small>
+                          }
+                        }
+                        @if (k.standortZeit) {
+                          <small class="hinweis">{{
+                            t('einsatz.standort_von', { zeit: (k.standortZeit | date: 'HH:mm') })
+                          }}</small>
+                        }
+                      </td>
+                      <td>
+                        @if (ich.leitung && offen) {
+                          <button type="button" class="gefahr" (click)="entfernen(k.kontoId)">
+                            {{
+                              t(
+                                nachfrage() === k.kontoId
+                                  ? 'allgemein.wirklich_loeschen'
+                                  : 'einsatz.entfernen'
+                              )
+                            }}
+                          </button>
+                        }
+                      </td>
+                    </tr>
+                  }
                 } @empty {
                   <tr>
                     <td class="hinweis">{{ t('einsatz.keine_einsatzkraefte') }}</td>
@@ -763,6 +896,109 @@ export class Einsatz {
       );
     });
     inject(DestroyRef).onDestroy(stoppen);
+  }
+
+  /** Statusmeldungen (ST-04 bis ST-08): eigener Eintrag, Gruppen, Anzeige. */
+  protected readonly zielarten = ['keins', 'pls', 'posten', 'standort'];
+  protected etaEingabe: number | null = null;
+  protected readonly gruppierungWahl = signal<'keine' | 'rolle' | 'status'>('keine');
+  protected get gruppierung(): 'keine' | 'rolle' | 'status' {
+    return this.gruppierungWahl();
+  }
+  protected set gruppierung(w: 'keine' | 'rolle' | 'status') {
+    this.gruppierungWahl.set(w);
+  }
+  protected readonly meinEintrag = computed(() => {
+    const l = this.lage.value();
+    return l?.einsatzkraefte.find((k) => k.kontoId === l.ich.kontoId) ?? null;
+  });
+  protected readonly verfuegbare = computed(() => {
+    const l = this.lage.value();
+    const ja = new Set((l?.status ?? []).filter((s) => s.verfuegbar).map((s) => s.code));
+    return (l?.einsatzkraefte ?? []).filter((k) => k.status && ja.has(k.status)).length;
+  });
+  protected readonly gruppen = computed(() => {
+    const l = this.lage.value();
+    const alle = l?.einsatzkraefte ?? [];
+    const w = this.hat('status') ? this.gruppierungWahl() : 'keine';
+    if (w === 'keine') {
+      return [{ titel: '', kraefte: alle }];
+    }
+    const schluessel = (k: EinsatzkraftDto) =>
+      w === 'rolle' ? this.rollenName(k.spezialrolleId) || '–' : this.statusName(k.status);
+    const reihenfolge =
+      w === 'status'
+        ? (l?.status ?? []).map((s) => s.name)
+        : (l?.spezialrollen ?? []).map((r) => r.name);
+    const map = new Map<string, EinsatzkraftDto[]>();
+    for (const k of alle) {
+      const g = schluessel(k);
+      map.set(g, [...(map.get(g) ?? []), k]);
+    }
+    return [...map.entries()]
+      .sort(([a], [b]) => {
+        const ia = reihenfolge.indexOf(a);
+        const ib = reihenfolge.indexOf(b);
+        return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || a.localeCompare(b);
+      })
+      .map(([titel, kraefte]) => ({ titel, kraefte }));
+  });
+
+  protected statusName(code: string | null | undefined): string {
+    return this.lage.value()?.status?.find((s) => s.code === code)?.name ?? code ?? '–';
+  }
+
+  protected statusFarbe(code: string | null | undefined): string {
+    return farbe(this.lage.value()?.status?.find((s) => s.code === code)?.farbe ?? '#adb5bd');
+  }
+
+  protected zielName(z: { art: string; name?: string | null }): string {
+    return (
+      z.name ||
+      this.transloco.translate(
+        this.zielarten.includes(z.art) || z.art === 'markierung' || z.art === 'punkt'
+          ? 'statuseinstellungen.zielart.' + z.art
+          : z.art,
+      )
+    );
+  }
+
+  /** Minuten bis zum Eintreffen; «~» vor geschätzten Werten (ST-06). */
+  protected etaMinuten(k: EinsatzkraftDto): string | null {
+    if (!k.eta) {
+      return null;
+    }
+    const min = Math.max(0, Math.round((Date.parse(k.eta) - Date.now()) / 60_000));
+    return (k.etaQuelle === 'schaetzung' || k.etaQuelle === 'luftlinie' ? '~' : '') + min;
+  }
+
+  protected async statusWaehlen(kontoId: string | null, code: string): Promise<void> {
+    await this.ausfuehren(null, () =>
+      this.api.invoke(statusSetzen, {
+        ...this.params()!,
+        body: { kontoId, code, etaMinuten: null },
+      }),
+    );
+  }
+
+  protected async etaMelden(): Promise<void> {
+    const min = this.etaEingabe;
+    await this.ausfuehren(null, () =>
+      this.api.invoke(statusSetzen, {
+        ...this.params()!,
+        body: { kontoId: null, code: null, etaMinuten: min },
+      }),
+    );
+    this.etaEingabe = null;
+  }
+
+  protected async zielWaehlen(kontoId: string | null, art: string): Promise<void> {
+    await this.ausfuehren(null, () =>
+      this.api.invoke(zielSetzen, {
+        ...this.params()!,
+        body: { kontoId, art, id: null, breite: null, laenge: null, name: null },
+      }),
+    );
   }
 
   protected hat(funktion: string): boolean {

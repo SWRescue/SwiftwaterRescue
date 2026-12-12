@@ -251,6 +251,8 @@ public sealed class Einsatzkonfiguration(IKonfigurationSpeicher speicher, IRolle
     public async Task<EinsatzkonfigurationDto> KonfigurationAsync(CancellationToken ct) =>
         (await new KonfigurationAbfrageHandler(speicher, rollen).Handle(new KonfigurationAbfrage(), ct)).Wert;
 
+    public async Task<StatusvorgabenDto> StatusAsync(CancellationToken ct) => (await speicher.EinstellungenAsync(ct)).Status.AlsDto();
+
     public async Task<VorlageExterneDto?> VorlageAsync(Guid id, CancellationToken ct) =>
         (await speicher.VorlagenAsync(ct)).FirstOrDefault(v => v.Id == id)?.AlsDto();
 

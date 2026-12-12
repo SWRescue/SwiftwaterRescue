@@ -1466,7 +1466,10 @@
     "jmsg": "{{ name }} ({{ organisation }}) im gemeinsamen Kanal: {{ text }}",
     "partner_ende": "{{ organisation }} hat den gemeinsamen Einsatz beendet",
     "konferenz_gemeinsam_beitritt": "ist der gemeinsamen Konferenz beigetreten",
-    "konferenz_gemeinsam_austritt": "hat die gemeinsame Konferenz verlassen"
+    "konferenz_gemeinsam_austritt": "hat die gemeinsame Konferenz verlassen",
+    "status": "Status {{ person }}: {{ status }}",
+    "eta": "{{ person }} trifft in {{ minuten }} min ein",
+    "ziel": "Neues Ziel für {{ person }}: {{ ziel }}"
   },
   "lage": {
     "menue": "Menü",
@@ -3121,5 +3124,64 @@
       "verwaltung": "Verwaltung",
       "app": "Native App"
     }
+  },
+  "statuseinstellungen": {
+    "titel": "Status",
+    "hinweis": "Statusmeldungen und Eintreffzeit der Einsatzkräfte: Statusliste, Berechnung der Eintreffzeit, Radien je Einsatztyp und Ziele je Einrückoption. Die Funktion «Statusmeldungen» wird je Einsatztyp eingeschaltet.",
+    "liste": "Statusliste",
+    "farbe": "Farbe",
+    "name": "Name",
+    "system": "System",
+    "verfuegbar": "verfügbar",
+    "hoch": "Nach oben",
+    "neu": "Eigener Status",
+    "berechnung": "Eintreffzeit",
+    "umwegfaktor": "Umwegfaktor auf die Luftlinie (1 bis 3)",
+    "rueckfall": "Geschwindigkeit, solange die Person steht (km/h)",
+    "routing": "Routingdienst",
+    "routing_kein": "Keiner (Luftlinie)",
+    "routing_url": "Adresse des Routingdienstes",
+    "routing_hinweis": "Der Server fragt den Dienst höchstens jede Minute je Person mit Start- und Zielpunkt an; ohne Antwort gilt die Luftlinie.",
+    "testen": "Verbindung testen",
+    "test_ok": "Antwort in {{ ms }} ms: {{ min }} min für {{ km }} km.",
+    "test_fehler": "Keine Fahrzeit nach {{ ms }} ms.",
+    "typen": "Je Einsatztyp",
+    "radius_pls": "Radius um den PLS (m)",
+    "radius_posten": "Radius um Posten (m)",
+    "radius_standort": "Radius um feste Standorte (m)",
+    "radius_markierung": "Radius um Markierungen und Punkte (m)",
+    "warnung": "Warnung «Unterwegs / Ziel unbekannt», wenn sich jemand vom Ziel entfernt",
+    "ausgeblendet": "Ausgeblendete Status",
+    "ziele": "Ziel je Einrückoption",
+    "ziele_hinweis": "Wohin die Person beim Einrücken unterwegs ist; vom Stützpunkt geht es danach zum Folgeziel.",
+    "ziel": "Ziel",
+    "standort": "Fester Standort",
+    "naechster": "Der nächste",
+    "folgeziel": "Folgeziel nach dem Stützpunkt",
+    "anfangsstatus": "Status beim Einrücken",
+    "abgeleitet": "Abgeleitet",
+    "zielart": {
+      "keins": "Kein Ziel",
+      "pls": "PLS",
+      "posten": "Posten",
+      "standort": "Fester Standort",
+      "markierung": "Markierung",
+      "punkt": "Punkt"
+    }
+  },
+  "status": {
+    "titel": "Status",
+    "mein": "Mein Status",
+    "ziel": "Ziel",
+    "eta": "Eintreffen in {{ min }} min",
+    "eintreffen_in": "Eintreffen in",
+    "minuten": "min",
+    "melden": "Melden",
+    "ziel_entfernen": "Ziel entfernen",
+    "gruppieren": "Gruppieren",
+    "gruppe_keine": "Nicht gruppiert",
+    "gruppe_rolle": "Nach Rolle",
+    "gruppe_status": "Nach Status",
+    "verfuegbar": "{{ n }} von {{ von }} verfügbar"
   }
 }

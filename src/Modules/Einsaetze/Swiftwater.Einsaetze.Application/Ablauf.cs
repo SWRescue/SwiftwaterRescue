@@ -170,7 +170,7 @@ public sealed class EinsatzStartenHandler(EinsatzDienst dienst, Verbunddienst? v
 /// <summary>Annehmen mit Einrückoption oder Option wechseln (EI-04, EI-07, EI-36).</summary>
 public sealed record AnnehmenBefehl(Guid Akteur, Guid EinsatzId, AnnehmenAnfrage Daten);
 
-public sealed class AnnehmenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet) : IHandler<AnnehmenBefehl, Erledigt>
+public sealed class AnnehmenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeBeendet> beendet, Statusdienst? status = null) : IHandler<AnnehmenBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(AnnehmenBefehl anfrage, CancellationToken ct)
     {
@@ -205,13 +205,21 @@ public sealed class AnnehmenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahme
 
         var wieder = k.Ich is { Aktiv: false };
         var wechsel = k.Ich is { Aktiv: true } && k.Ich.EinrueckoptionId != option.Id;
-        if (k.Ich is { } ich)
+        var teilnahme = k.Ich;
+        if (teilnahme is not null)
         {
-            ich.Wiedereintreten(option.Id, dienst.Jetzt);
+            teilnahme.Wiedereintreten(option.Id, dienst.Jetzt);
         }
         else
         {
-            dienst.Speicher.Hinzufuegen(Teilnahme.Annehmen(k.Einsatz.Id, anfrage.Akteur, option.Id, dienst.Jetzt));
+            teilnahme = Teilnahme.Annehmen(k.Einsatz.Id, anfrage.Akteur, option.Id, dienst.Jetzt);
+            dienst.Speicher.Hinzufuegen(teilnahme);
+        }
+
+        // ST-03: Ziel und Anfangsstatus aus der Einrückoption
+        if (status is not null && k.FunktionAn(Statusdienst.Funktion) && (k.Ich is null || wieder || wechsel))
+        {
+            await status.AnfangAsync(k.Einsatz, teilnahme, option, ct);
         }
 
         if (k.Ich is null || wieder || wechsel)
@@ -519,7 +527,7 @@ public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeB
 /// <summary>Eigenen Standort setzen (EK-01); geteilt nur, wenn die Einrückoption es vorsieht oder von Hand gesetzt.</summary>
 public sealed record StandortBefehl(Guid Akteur, StandortAnfrage Daten);
 
-public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortEmpfaenger> empfaenger) : IHandler<StandortBefehl, Erledigt>
+public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortEmpfaenger> empfaenger, Statusdienst? status = null) : IHandler<StandortBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(StandortBefehl anfrage, CancellationToken ct)
     {
@@ -537,10 +545,23 @@ public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortE
             return Fehler.Validierung("einsatz.standort_nicht_geteilt", "Mit dieser Einrückoption wird der Standort nicht geteilt.");
         }
 
+        var (alteBreite, alteLaenge, alteZeit) = (teilnahme.Breite, teilnahme.Laenge, teilnahme.StandortZeit);
         var ergebnis = teilnahme.StandortSetzen(d.Breite, d.Laenge, d.Genauigkeit, d.Manuell, dienst.Jetzt);
         if (!ergebnis.IstErfolg)
         {
             return ergebnis.Fehler;
+        }
+
+        // ST-04: Automatik serverseitig, damit Web, native App und Hintergrundstandort gleich wirken
+        var statusGeaendert = false;
+        if (status is not null && await dienst.Speicher.EinsatzAsync(teilnahme.EinsatzId, ct) is { Laeuft: true } laufend)
+        {
+            var typ = await dienst.Einsatzkonfiguration.EinsatztypAsync(laufend.EinsatztypId, ct);
+            if (typ?.FunktionenAus.Contains(Statusdienst.Funktion) != true && konfig.Funktionen.Contains(Statusdienst.Funktion))
+            {
+                await status.SicherstellenAsync(laufend, teilnahme, ct);
+                statusGeaendert = await status.AutomatikAsync(laufend, teilnahme, alteBreite, alteLaenge, alteZeit, ct);
+            }
         }
 
         if (d is { Breite: { } b, Laenge: { } l })
@@ -550,6 +571,11 @@ public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortE
         }
 
         await dienst.Speicher.SpeichernAsync(ct);
+        if (statusGeaendert)
+        {
+            await dienst.Meldungen.GeaendertAsync(teilnahme.EinsatzId, ct);
+        }
+
         if (d is { Breite: { } breite, Laenge: { } laenge } && empfaenger.Any())
         {
             // Weitergabe z. B. an die abgesuchten Strecken (SG-20); Funktionen des Typs wie im Einsatz

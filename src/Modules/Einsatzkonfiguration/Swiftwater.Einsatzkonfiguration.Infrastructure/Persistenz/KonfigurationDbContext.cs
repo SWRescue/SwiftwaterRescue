@@ -1,4 +1,6 @@
+using System.Text.Json;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Swiftwater.Einsatzkonfiguration.Domain;
 using Swiftwater.Infrastructure.Datenbank;
@@ -90,6 +92,8 @@ internal sealed class VorlageExterneKonfiguration : IEntityTypeConfiguration<Vor
 
 internal sealed class EinsatzeinstellungenKonfiguration : IEntityTypeConfiguration<Einsatzeinstellungen>
 {
+    private static readonly JsonSerializerOptions Json = new(JsonSerializerDefaults.Web);
+
     public void Configure(EntityTypeBuilder<Einsatzeinstellungen> builder)
     {
         builder.ToTable("Einstellungen");
@@ -97,5 +101,14 @@ internal sealed class EinsatzeinstellungenKonfiguration : IEntityTypeConfigurati
         builder.Property(e => e.Id).ValueGeneratedNever();
         builder.Property(e => e.StandardTon).HasMaxLength(30);
         builder.HasIndex(e => e.TenantId).IsUnique();
+        builder.Property(e => e.Status)
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, Json),
+                s => string.IsNullOrEmpty(s) ? Statusvorgaben.Vorgabe : JsonSerializer.Deserialize<Statusvorgaben>(s, Json) ?? Statusvorgaben.Vorgabe,
+                new ValueComparer<Statusvorgaben>(
+                    (a, b) => JsonSerializer.Serialize(a, Json) == JsonSerializer.Serialize(b, Json),
+                    v => JsonSerializer.Serialize(v, Json).GetHashCode(StringComparison.Ordinal),
+                    v => JsonSerializer.Deserialize<Statusvorgaben>(JsonSerializer.Serialize(v, Json), Json)!))
+            .IsRequired();
     }
 }

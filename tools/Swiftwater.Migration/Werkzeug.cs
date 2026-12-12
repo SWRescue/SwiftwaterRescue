@@ -57,7 +57,7 @@ internal static class Werkzeug
                         builder.Services.AddPlattformModul();
                         builder.Services.AddIdentitaetModul();
                         builder.Services.AddOrganisationModul();
-                        builder.Services.AddEinsatzkonfigurationModul();
+                        builder.Services.AddEinsatzkonfigurationModul(builder.Configuration);
                         using var host = builder.Build();
                         await host.StartAsync(); // wendet die Migrationen an
                         var bericht = await new Importeur(host.Services, TimeProvider.System).ImportierenAsync(quellen, paare, CancellationToken.None);
