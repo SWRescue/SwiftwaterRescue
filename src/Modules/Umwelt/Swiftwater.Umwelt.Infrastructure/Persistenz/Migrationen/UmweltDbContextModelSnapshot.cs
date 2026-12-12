@@ -136,6 +136,73 @@ namespace Swiftwater.Umwelt.Infrastructure.Persistenz.Migrationen
 
                     b.ToTable("Einstellungen", "umwelt");
                 });
+
+            modelBuilder.Entity("Swiftwater.Umwelt.Domain.Unwettereinstellungen", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("Melden")
+                        .HasColumnType("bit");
+
+                    b.Property<int>("Mindeststufe")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("OhneEinsatz")
+                        .HasColumnType("bit");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.Property<int>("UmkreisKm")
+                        .HasColumnType("int");
+
+                    b.Property<string>("_typen")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)")
+                        .HasColumnName("Typen");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TenantId")
+                        .IsUnique();
+
+                    b.ToTable("Unwettereinstellungen", "umwelt");
+                });
+
+            modelBuilder.Entity("Swiftwater.Umwelt.Domain.Unwettermeldung", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTimeOffset?>("Bis")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("EinsatzId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Schluessel")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<int>("Stufe")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("TenantId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("TenantId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EinsatzId");
+
+                    b.HasIndex("TenantId");
+
+                    b.ToTable("Unwettermeldungen", "umwelt");
+                });
 #pragma warning restore 612, 618
         }
     }

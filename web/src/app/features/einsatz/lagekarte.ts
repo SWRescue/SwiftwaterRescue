@@ -102,6 +102,17 @@ import { einsatzkonzepteAbfragen } from '../../core/api/generiert/fn/konzepte/ei
 import { konzeptAnschluss } from '../../core/api/generiert/fn/konzepte/konzept-anschluss';
 import { EinsatzkonzepteDto } from '../../core/api/generiert/models/einsatzkonzepte-dto';
 import { KonzepteFenster } from '../konzepte/konzepte-fenster';
+import { unwetterAbfragen } from '../../core/api/generiert/fn/sicherheit/unwetter-abfragen';
+import { einsatzUnwetterAbfragen } from '../../core/api/generiert/fn/sicherheit/einsatz-unwetter-abfragen';
+import { UnwetterwarnungDto } from '../../core/api/generiert/models/unwetterwarnung-dto';
+import {
+  UNWETTER_TYPEN,
+  Unwetter,
+  Unwetterwarnung,
+  unwetterFarbe,
+  unwetterKuenftig,
+  unwetterText,
+} from '../umwelt/unwetter';
 import { besetzung, erreicht } from '../konzepte/konzepte';
 import { Einsatz } from './einsatz';
 import { LagebildFenster, Linienzug } from './lagebild-fenster';
@@ -129,7 +140,8 @@ type Fenster =
   | 'lagebild'
   | 'assistent'
   | 'oeffentlich'
-  | 'partner';
+  | 'partner'
+  | 'unwetter';
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
@@ -150,6 +162,7 @@ type Auswahl =
       rettlingId?: string | null;
     }
   | { art: 'station'; s: MessstationDto }
+  | { art: 'unwetter'; w: UnwetterwarnungDto }
   | { art: 'heli'; h: LuftfahrzeugDto }
   | {
       art: 'strecke';
@@ -169,7 +182,8 @@ type Ebene =
   | 'pegel'
   | 'helikopter'
   | 'fotos'
-  | 'partner';
+  | 'partner'
+  | 'unwetter';
 
 const EBENEN: Ebene[] = [
   'gebiet',
@@ -182,7 +196,10 @@ const EBENEN: Ebene[] = [
   'helikopter',
   'fotos',
   'partner',
+  'unwetter',
 ];
+/** Ansicht-Gruppen mit Unterliste (UW-10). */
+type Gruppe = 'partner' | 'unwetter';
 const GEBIET = '#ff4d2e';
 const sek = (iso: string) => Math.floor(Date.parse(iso) / 1000);
 const symbolOk = (s: string | null | undefined) => !!s && /^[a-z0-9-]{1,40}$/.test(s);
@@ -246,6 +263,8 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
     LagebildFenster,
     AssistentFenster,
     OeffentlichSchalter,
+    Unwetter,
+    Unwetterwarnung,
   ],
   providers: [Gewaessernetze, Sicherheitsstand],
   template: `
@@ -287,6 +306,22 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
             {{ t('aufzeichnung.stand_' + a) }}
           </div>
         }
+      }
+      @if (!modus() && fenster() !== 'unwetter' && unwetterEinsatz.value()?.betroffen?.length) {
+        <div class="leiste unwetter-hinweis" role="status" data-test="unwetter-hinweis">
+          <span
+            >⚠
+            {{
+              t('unwetter.hinweis', {
+                anzahl: unwetterEinsatz.value()!.betroffen.length,
+                stufe: unwetterHoechste(),
+              })
+            }}</span
+          >
+          <button class="primaer" (click)="fenster.set('unwetter')">
+            {{ t('unwetter.ansehen') }}
+          </button>
+        </div>
       }
       @if (!modus() && fenster() !== 'konzepte' && vorschlaege().length) {
         <div class="leiste" role="status" data-test="konzept-vorschlag">
@@ -478,6 +513,11 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                     {{ t('foederation.partnerlage') }}
                   </button>
                 }
+                @if (an('meteo')) {
+                  <button data-test="unwetter-fenster" (click)="fenster.set('unwetter')">
+                    {{ t('unwetter.titel') }}
+                  </button>
+                }
                 @if (an('hydro')) {
                   <button data-test="pegel-fenster" (click)="fenster.set('pegel')">
                     {{ t('umwelt.pegel') }}
@@ -525,32 +565,67 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                 </select>
               </label>
               @for (e of ebenen; track e) {
-                @if (e !== 'partner' || lage.value()?.gemeinsam) {
-                  <label class="zeile">
-                    <input
-                      type="checkbox"
-                      [checked]="sichtbar().has(e)"
-                      (change)="ebeneUmschalten(e)"
-                    />
-                    {{ t('lage.ebene.' + e) }}
-                  </label>
+                @if (
+                  (e !== 'partner' || lage.value()?.gemeinsam) &&
+                  (e !== 'unwetter' || unwetterKarte.value())
+                ) {
+                  <div class="zeile gruppe">
+                    <label class="zeile">
+                      <input
+                        type="checkbox"
+                        [checked]="sichtbar().has(e)"
+                        (change)="ebeneUmschalten(e)"
+                      />
+                      {{ t('lage.ebene.' + e) }}
+                    </label>
+                    @if (e === 'partner' || e === 'unwetter') {
+                      <button
+                        class="link aufklappen"
+                        [attr.data-test]="'aufklappen-' + e"
+                        [attr.aria-expanded]="offen().has(e)"
+                        [attr.aria-label]="t('lage.unterpunkte')"
+                        (click)="aufklappen(e)"
+                      >
+                        {{ offen().has(e) ? '▾' : '▸' }}
+                      </button>
+                    }
+                  </div>
                 }
               }
-              @if (sichtbar().has('partner') && lage.value()?.gemeinsam) {
-                @for (o of partner.value() ?? []; track o.organisation) {
-                  <label class="zeile" data-test="partner-org">
-                    <input
-                      type="checkbox"
-                      [checked]="!partnerAus().has(o.organisation)"
-                      [disabled]="!!o.fehler"
-                      (change)="partnerUmschalten(o.organisation)"
-                    />
-                    <span translate="no">{{ o.organisation }}</span>
-                    @if (o.fehler) {
-                      <small class="hinweis">{{ t('foederation.nicht_erreichbar') }}</small>
-                    }
-                  </label>
-                }
+              @if (offen().has('unwetter') && unwetterKarte.value(); as u) {
+                <div class="unterliste" data-test="unwetter-typen">
+                  @if (!u.erreichbar) {
+                    <p class="hinweis">{{ t('unwetter.nicht_erreichbar') }}</p>
+                  }
+                  @for (ty of unwetterTypen(); track ty.typ) {
+                    <label class="zeile">
+                      <input
+                        type="checkbox"
+                        [checked]="!unwetterAus().has(ty.typ)"
+                        (change)="unwetterTypUmschalten(ty.typ)"
+                      />
+                      {{ t('unwetter.typ.' + ty.typ) }} ({{ ty.anzahl }})
+                    </label>
+                  }
+                </div>
+              }
+              @if (offen().has('partner') && lage.value()?.gemeinsam) {
+                <div class="unterliste">
+                  @for (o of partner.value() ?? []; track o.organisation) {
+                    <label class="zeile" data-test="partner-org">
+                      <input
+                        type="checkbox"
+                        [checked]="!partnerAus().has(o.organisation)"
+                        [disabled]="!!o.fehler"
+                        (change)="partnerUmschalten(o.organisation)"
+                      />
+                      <span translate="no">{{ o.organisation }}</span>
+                      @if (o.fehler) {
+                        <small class="hinweis">{{ t('foederation.nicht_erreichbar') }}</small>
+                      }
+                    </label>
+                  }
+                </div>
               }
               @if (sichtbar().has('objekte') && zoom() < 13) {
                 <p class="hinweis">{{ t('lage.objekte_zoom') }}</p>
@@ -828,6 +903,9 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
             @case ('oeffentlich') {
               <sw-oeffentlich-schalter [mandant]="kontext.kennung()" [einsatzId]="id()" />
             }
+            @case ('unwetter') {
+              <sw-unwetter [daten]="unwetterEinsatz.value() ?? null" />
+            }
             @case ('pegel') {
               <sw-pegel [daten]="pegel.value() ?? null" (waehlen)="stationZeigen($event)" />
             }
@@ -1003,6 +1081,9 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                         {{ t('umwelt.messzeit', { zeit: (a.s.messzeit | date: 'short') }) }}
                       </p>
                     }
+                  }
+                  @case ('unwetter') {
+                    <sw-unwetterwarnung [warnung]="a.w" />
                   }
                   @case ('heli') {
                     <h3 translate="no">
@@ -1260,6 +1341,23 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
       font-size: 0.85rem;
       opacity: 0.8;
     }
+    .zeile.gruppe {
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: nowrap;
+    }
+    .aufklappen {
+      min-width: 2.75rem;
+      min-height: 2.75rem;
+    }
+    .unterliste {
+      padding-left: 1.5rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .unwetter-hinweis {
+      border-left: 4px solid #e3001b;
+    }
     .liste {
       padding-left: 1.1rem;
     }
@@ -1301,7 +1399,7 @@ export class Lagekarte {
     new Set<Ebene>(
       gemerkt(
         'sw_ebenen',
-        'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter,fotos,partner',
+        'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter,fotos,partner,unwetter',
       ).split(',') as Ebene[],
     ),
   );
@@ -1378,6 +1476,41 @@ export class Lagekarte {
     params: () => (this.an('hydro') ? this.params() : undefined),
     loader: ({ params }) => this.api.invoke(einsatzMessstationenAbfragen, params),
   });
+  /** Alle Warnungen für die Kartenebene (UW-01, UW-09). */
+  protected readonly unwetterKarte = resource({
+    params: () => {
+      const p = this.params();
+      return p && this.an('meteo') ? { mandant: p.mandant, einsatz: p.id } : undefined;
+    },
+    loader: ({ params }) => this.api.invoke(unwetterAbfragen, params),
+  });
+  /** Warnungen, die den Einsatz betreffen (UW-04); der Server meldet dabei neue oder höhere (UW-05). */
+  protected readonly unwetterEinsatz = resource({
+    params: () => (this.an('meteo') ? this.params() : undefined),
+    loader: ({ params }) => this.api.invoke(einsatzUnwetterAbfragen, params),
+  });
+  /** Pro Gerät ausgeblendete Gefahrentypen, nur für die Kartenebene (UW-09). */
+  protected readonly unwetterAus = signal(
+    new Set(gemerkt('sw_unwetter_aus', '').split(',').filter(Boolean)),
+  );
+  /** Aufgeklappte Gruppen im Fenster «Ansicht», pro Gerät (UW-10). */
+  protected readonly offen = signal(
+    new Set(gemerkt('sw_ansicht_offen', '').split(',').filter(Boolean) as Gruppe[]),
+  );
+  /** Eingeschaltete Gefahrentypen mit der Zahl aktueller Warnungen, auch ohne Warnung (UW-09). */
+  protected readonly unwetterTypen = computed(() => {
+    const u = this.unwetterKarte.value();
+    if (!u) {
+      return [];
+    }
+    return UNWETTER_TYPEN.filter((ty) => u.typen.includes(ty)).map((typ) => ({
+      typ,
+      anzahl: u.warnungen.filter((w) => w.typ === typ).length,
+    }));
+  });
+  protected readonly unwetterHoechste = computed(() =>
+    Math.max(0, ...(this.unwetterEinsatz.value()?.betroffen ?? []).map((w) => Number(w.stufe))),
+  );
   /** Fotos des Einsatzes mit Standort (FO-01 bis FO-05). */
   protected readonly fotos = resource({
     params: () => {
@@ -1907,6 +2040,12 @@ export class Lagekarte {
       if (sekunden % 300 === 0 && this.an('hydro')) {
         this.pegel.reload();
       }
+      if (sekunden % 120 === 0 && this.an('meteo')) {
+        this.unwetterEinsatz.reload();
+        if (sekunden % 600 === 0) {
+          this.unwetterKarte.reload();
+        }
+      }
     }, 1000);
     effect(() => this.sicherheit.einsatzId.set(this.id()));
     inject(DestroyRef).onDestroy(() => {
@@ -1926,6 +2065,7 @@ export class Lagekarte {
     effect(() => this.kegelZeichnen());
     effect(() => this.objekteZeichnen());
     effect(() => this.pegelZeichnen());
+    effect(() => this.unwetterZeichnen());
     effect(() => this.heliZeichnen());
     effect(() => this.partnerZeichnen());
     effect(() => this.fotosZeichnen());
@@ -2551,6 +2691,79 @@ export class Lagekarte {
       });
       z.addLayer(mk);
     }
+  }
+
+  /** Warngebiete eingefärbt nach Stufe, künftige gestrichelt, ⚠ in der Mitte öffnet die Details (UW-01). */
+  private unwetterZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('unwetter');
+    z.clearLayers();
+    const u = this.unwetterKarte.value();
+    if (!u) {
+      return;
+    }
+    const aus = this.unwetterAus();
+    const gebiete = new Map(u.gebiete.map((g) => [g.schluessel, g]));
+    const sprache = this.transloco.getActiveLang();
+    // höhere Stufen zuletzt, damit sie oben liegen
+    const warnungen = [...u.warnungen]
+      .filter((w) => !aus.has(w.typ))
+      .sort((a, b) => Number(a.stufe) - Number(b.stufe));
+    for (const w of warnungen) {
+      const farbe = unwetterFarbe(Number(w.stufe));
+      const kuenftig = unwetterKuenftig(w);
+      for (const k of w.gebiete) {
+        const g = gebiete.get(k);
+        if (!g) {
+          continue;
+        }
+        const ringe = g.ringe.map((r) =>
+          r.map((p) => [Number(p[0]), Number(p[1])] as L.LatLngTuple),
+        );
+        const poly = L.polygon(ringe, {
+          color: farbe,
+          weight: 2,
+          fillColor: farbe,
+          fillOpacity: kuenftig ? 0.08 : 0.18,
+          dashArray: kuenftig ? '6 6' : undefined,
+          interactive: false,
+        });
+        z.addLayer(poly);
+        const titel = unwetterText(w, sprache)?.ereignis || this.text('unwetter.typ.' + w.typ);
+        const mk = this.textMarker(
+          poly.getBounds().getCenter(),
+          '⚠',
+          farbe,
+          `${titel} (${g.name})`,
+        );
+        mk.on('click', (e) => {
+          L.DomEvent.stopPropagation(e);
+          this.waehlen({ art: 'unwetter', w });
+        });
+        z.addLayer(mk);
+      }
+    }
+  }
+
+  protected unwetterTypUmschalten(typ: string): void {
+    const n = new Set(this.unwetterAus());
+    if (!n.delete(typ)) {
+      n.add(typ);
+    }
+    merken('sw_unwetter_aus', [...n].join(','));
+    this.unwetterAus.set(n);
+  }
+
+  protected aufklappen(g: Gruppe): void {
+    const n = new Set(this.offen());
+    if (!n.delete(g)) {
+      n.add(g);
+    }
+    merken('sw_ansicht_offen', [...n].join(','));
+    this.offen.set(n);
   }
 
   protected partnerUmschalten(organisation: string): void {

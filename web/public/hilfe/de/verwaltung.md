@@ -65,6 +65,8 @@ Standorte wie Bootshaus, Materialdepot oder Einwasserstellen, die in jedem Einsa
 
 Kartenanbieter, Gewässernetz und Vorgaben für Suchgebiet, Fliessgeschwindigkeit und Markierungen.
 
+**Unwetterwarnungen** (Recht «Karte und Daten»): welche Gefahrentypen ab welcher Stufe erscheinen, ob die Warnungen auch ohne Einsatz auf der Seite «Einsätze» stehen, ob Teilnehmende bei einer neuen oder höheren Warnung eine Meldung erhalten und ein Umkreis um das Warngebiet (0–30 km). «Jetzt abrufen» holt die Warnungen sofort und zeigt Status, Anzahl und Zeitpunkt des letzten Abrufs. Quelle: MeteoSchweiz über MeteoAlarm, Lizenz CC BY 4.0.
+
 ## Sicherheit und Umwelt {#sicherheit}
 
 Notruf, Totmann, Richtwerte der Wasserzeit nach Wassertemperatur, Messstationen und Helikopter.

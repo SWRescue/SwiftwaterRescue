@@ -24,6 +24,7 @@ import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 import { Konfiguration } from '../einsatzkonfiguration/konfiguration';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
+import { UnwetterEinstellungen } from '../umwelt/unwetter-einstellungen';
 
 const FARBE = '#1d7fd1';
 
@@ -43,7 +44,7 @@ export function umschalten(liste: string[], wert: string, an: boolean): string[]
 /** Einstellungen der Lage: Karten und Symbole (KA-13 bis KA-15, MB-13), Funktionen (MB-12, AS-05) und Objektarten (MB-16). */
 @Component({
   selector: 'sw-lage-einstellungen',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [TranslocoDirective, FormsModule, Karte, Meldung, UnwetterEinstellungen],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -326,6 +327,9 @@ export function umschalten(liste: string[], wert: string, an: boolean): string[]
         }
       } @else if (!daten.error()) {
         <p>{{ t('allgemein.laedt') }}</p>
+      }
+      @if (karteRecht()) {
+        <sw-unwetter-einstellungen />
       }
     </section>
   `,

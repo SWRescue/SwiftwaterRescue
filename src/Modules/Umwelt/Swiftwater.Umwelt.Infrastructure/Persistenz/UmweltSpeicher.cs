@@ -37,5 +37,22 @@ internal sealed class UmweltSpeicher(UmweltDbContext db) : IUmweltSpeicher
 
     public Task PersonLoeschenAsync(Guid kontoId, CancellationToken ct) => db.Meine.Where(x => x.KontoId == kontoId).ExecuteDeleteAsync(ct);
 
+    public async Task<Unwettereinstellungen> UnwettereinstellungenAsync(CancellationToken ct)
+    {
+        var e = db.Unwettereinstellungen.Local.FirstOrDefault() ?? await db.Unwettereinstellungen.OrderBy(x => x.Id).FirstOrDefaultAsync(ct);
+        if (e is null)
+        {
+            e = Unwettereinstellungen.Neu();
+            db.Unwettereinstellungen.Add(e);
+        }
+
+        return e;
+    }
+
+    public async Task<IReadOnlyList<Unwettermeldung>> UnwettermeldungenAsync(Guid einsatzId, CancellationToken ct) =>
+        await db.Unwettermeldungen.Where(m => m.EinsatzId == einsatzId).ToListAsync(ct);
+
+    public void Hinzufuegen(Unwettermeldung meldung) => db.Unwettermeldungen.Add(meldung);
+
     public Task SpeichernAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
 }

@@ -10,7 +10,7 @@ using Swiftwater.Umwelt.Contracts;
 
 namespace Swiftwater.Api.Endpunkte;
 
-/// <summary>Sicherheit (Notruf, Wasserzeit, Totmann) und Umwelt (Pegel und Abfluss) (Etappe 6).</summary>
+/// <summary>Sicherheit (Notruf, Wasserzeit, Totmann) und Umwelt (Pegel und Abfluss, Unwetterwarnungen) (Etappe 6, 11g).</summary>
 internal static class SicherheitEndpunkte
 {
     public static IEndpointRouteBuilder MapSicherheitEndpunkte(this IEndpointRouteBuilder app)
@@ -71,6 +71,15 @@ internal static class SicherheitEndpunkte
                 (await h.Handle(new MeineStationenBefehl(Akteur(http), daten), ct)).AlsAntwort()),
             "MeineMessstationenSetzen", "Persönliche Messstationen (höchstens 20) (PA-07).");
 
+        // ---------- Unwetterwarnungen ----------
+        Doku<UnwetterDto>(g.MapGet("/umwelt/unwetter", async (Guid? einsatz, HttpContext http, IHandler<UnwetterAbfrage, UnwetterDto> h, CancellationToken ct) =>
+                (await h.Handle(new UnwetterAbfrage(Akteur(http), einsatz), ct)).AlsAntwort()),
+            "UnwetterAbfragen", "Unwetterwarnungen von MeteoSchweiz mit Warngebieten für die Karte; mit Einsatz gemäss Funktion «meteo», ohne gemäss «Auch ohne Einsatz» (UW-01, UW-06).");
+
+        Doku<EinsatzUnwetterDto>(g.MapGet("/einsaetze/{id:guid}/unwetter", async (Guid id, HttpContext http, IHandler<EinsatzUnwetterAbfrage, EinsatzUnwetterDto> h, CancellationToken ct) =>
+                (await h.Handle(new EinsatzUnwetterAbfrage(Akteur(http), id), ct)).AlsAntwort()),
+            "EinsatzUnwetterAbfragen", "Warnungen, die PLS oder Einsatzkräfte betreffen; meldet dabei neue oder höhere Warnungen ins Log und an die Teilnehmenden (UW-04, UW-05).");
+
         // ---------- Persönliche Vorgabe ----------
         Doku<PersoenlicherKaelteschutzDto>(g.MapGet("/ich/kaelteschutz", async (HttpContext http, IHandler<PersoenlicherKaelteschutzAbfrage, PersoenlicherKaelteschutzDto> h, CancellationToken ct) =>
                 (await h.Handle(new PersoenlicherKaelteschutzAbfrage(Akteur(http)), ct)).AlsAntwort()),
@@ -106,6 +115,23 @@ internal static class SicherheitEndpunkte
         Doku<IReadOnlyList<QuellenstandDto>>(v.MapGet("/umwelt/quellen", async (IHandler<QuellenstandAbfrage, IReadOnlyList<QuellenstandDto>> h, CancellationToken ct) =>
                 (await h.Handle(new QuellenstandAbfrage(), ct)).AlsAntwort()),
             "UmweltquellenAbfragen", "Stand der Datenquellen der Messstationen (PA-08).");
+
+        var karte = mandant.MapGroup("/verwaltung").WithTags("Sicherheit-Verwaltung")
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status403Forbidden)
+            .RequireAuthorization(Policies.Recht(Rechte.KarteEinstellen));
+
+        Doku<UnwettereinstellungenDto>(karte.MapGet("/unwetter", async (IHandler<UnwettereinstellungenAbfrage, UnwettereinstellungenDto> h, CancellationToken ct) =>
+                (await h.Handle(new UnwettereinstellungenAbfrage(), ct)).AlsAntwort()),
+            "UnwettereinstellungenAbfragen", "Einstellungen «Unwetterwarnungen»: Gefahrentypen, Mindeststufe, ohne Einsatz, Meldungen, Umkreis (UW-07).");
+
+        Doku<Erledigt>(karte.MapPut("/unwetter", async (UnwettereinstellungenDto daten, IHandler<UnwettereinstellungenAendernBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new UnwettereinstellungenAendernBefehl(daten), ct)).AlsAntwort()),
+            "UnwettereinstellungenAendern", "Einstellungen «Unwetterwarnungen» ändern.");
+
+        Doku<UnwetterstandDto>(karte.MapGet("/unwetter/stand", async (bool? frisch, IHandler<UnwetterstandAbfrage, UnwetterstandDto> h, CancellationToken ct) =>
+                (await h.Handle(new UnwetterstandAbfrage(frisch == true), ct)).AlsAntwort()),
+            "UnwetterstandAbfragen", "Stand der Quelle der Unwetterwarnungen; mit «frisch» sofort abrufen (Testen, «Jetzt abrufen») (UW-03, UW-07).");
 
         return app;
     }

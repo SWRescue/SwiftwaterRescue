@@ -2,7 +2,7 @@
 
 ## Grundkarte und Ebenen {#ebenen}
 
-Im Fenster «Ansicht» wählst du die Grundkarte (Standard: Luftbild swisstopo) und blendest Ebenen ein oder aus: Suchgebiet, Markierungen, Einsatzkräfte, Externe, Fotos, Messstationen, Helikopter, feste Standorte und Partnerorganisationen.
+Im Fenster «Ansicht» wählst du die Grundkarte (Standard: Luftbild swisstopo) und blendest Ebenen ein oder aus: Suchgebiet, Markierungen, Einsatzkräfte, Externe, Fotos, Messstationen, Helikopter, feste Standorte, Partnerorganisationen und Unwetterwarnungen. Gruppen mit Unterpunkten (Partnerorganisationen, Unwetterwarnungen) klappst du mit dem Pfeil rechts auf und zu, ohne das Häkchen zu ändern; das Gerät merkt sich, welche offen sind.
 
 Ebenfalls im Fenster «Ansicht», gespeichert auf diesem Gerät:
 
@@ -41,6 +41,16 @@ Menü → Flussdistanz: Zwei Punkte antippen. Die App zeigt die Distanz entlang 
 ## Abgesuchte Strecken {#abgesucht}
 
 Abgesuchte Abschnitte des Flusses markierst du in der Auswahl der Strecke als «abgesucht». Die Karte zeigt sie grün, mit Zeitpunkt.
+
+## Unwetterwarnungen {#unwetter}
+
+Ist die Funktion beim Einsatztyp eingeschaltet, zeigt die Ebene «Unwetterwarnungen» die amtlichen Warnungen von MeteoSchweiz. Die Warngebiete sind nach Gefahrenstufe gefärbt (gelb 2, orange 3, rot 4, dunkelrot 5); Warnungen, die erst später beginnen, sind gestrichelt. Ein Klick auf ⚠ zeigt Ereignis, Gültigkeit, Beschreibung und Verhaltensempfehlung.
+
+Im Fenster «Ansicht» blendest du unter «Unwetterwarnungen» einzelne Gefahrentypen aus. Das gilt nur für dieses Gerät und nur für die Karte.
+
+Betrifft eine Warnung den PLS oder Einsatzkräfte vor Ort, erscheint oben auf der Karte ein Hinweis und im Register «Einsatz» die Karte «Unwetterwarnungen». Eine neue oder höhere Warnung steht im Einsatzlog; ist es in der Verwaltung eingestellt, erhalten alle Teilnehmenden eine Meldung. Ist die Quelle nicht erreichbar, siehst du den letzten bekannten Stand mit Hinweis.
+
+Ohne Einsatz zeigt die Seite «Einsätze» die aktuellen Warnungen, wenn die Verwaltung das eingeschaltet hat.
 
 ## Pegel und Abfluss {#pegel}
 

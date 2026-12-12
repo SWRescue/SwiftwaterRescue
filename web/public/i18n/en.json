@@ -821,6 +821,12 @@
       "gruppe_verboten": "At least one group is not released for this organisation.",
       "verbund_fremd": "The joint incident belongs to another organisation.",
       "anfrage_ungueltig": "The partner’s request is invalid."
+    },
+    "unwetter": {
+      "typ": "Unknown hazard type.",
+      "stufe": "The minimum level must be between 2 and 5.",
+      "umkreis": "The radius must be between 0 and 30 km.",
+      "ohne_einsatz": "Severe weather warnings without an incident are turned off."
     }
   },
   "recht": {
@@ -1476,7 +1482,9 @@
     "fahrt_innerhalb_unterwegs": "drives within {{ von }} (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h, en route)",
     "fahrt_ohne_ort": "has driven (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h)",
     "fahrt_ohne_ort_unterwegs": "is driving (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h, en route)",
-    "suchgebiet": "has reached the search area"
+    "suchgebiet": "has reached the search area",
+    "unwetter": "Severe weather warning: {{ warnung }}",
+    "unwetter_erhoeht": "Severe weather warning raised (previously level {{ vorher }}): {{ warnung }}"
   },
   "lage": {
     "menue": "Menu",
@@ -1565,7 +1573,8 @@
       "pegel": "Gauging stations",
       "helikopter": "Helicopters",
       "fotos": "Photos",
-      "partner": "Partner organisations"
+      "partner": "Partner organisations",
+      "unwetter": "Severe weather warnings"
     },
     "fenster": {
       "menue": "Menu",
@@ -1585,7 +1594,8 @@
       "checklisten": "Checklists",
       "lagebild": "Situation report",
       "oeffentlich": "Public view",
-      "partner": "Partner organisations"
+      "partner": "Partner organisations",
+      "unwetter": "Severe weather warnings"
     },
     "objekt_uebernehmen": "Adopt as fixed location",
     "objekt_uebernommen": "Adopted as fixed location.",
@@ -1630,7 +1640,8 @@
       "teil": "Sub-area {{n}}"
     },
     "wirkung_sperre": "limits search area",
-    "wirkung_warnung": "Warning"
+    "wirkung_warnung": "Warning",
+    "unterpunkte": "Expand or collapse sub-items"
   },
   "standorte": {
     "titel": "Fixed locations",
@@ -3249,5 +3260,59 @@
     "system": "System",
     "suchen": "Search section …",
     "keine_treffer": "No section found"
+  },
+  "unwetter": {
+    "titel": "Severe weather warnings",
+    "aktuell": "Current severe weather warnings",
+    "typ": {
+      "gewitter": "Thunderstorms",
+      "regen": "Heavy rain",
+      "hochwasser": "Flood",
+      "regen_hochwasser": "Rain and flood",
+      "wind": "Wind",
+      "schnee": "Snow",
+      "nebel": "Fog",
+      "hitze": "Heat",
+      "kaelte": "Cold",
+      "waldbrand": "Forest fire",
+      "lawinen": "Avalanches"
+    },
+    "stufe": {
+      "2": "moderate danger",
+      "3": "considerable danger",
+      "4": "high danger",
+      "5": "very high danger"
+    },
+    "ab": "from {{ zeit }}",
+    "bis": "until {{ zeit }}",
+    "gebiet": "Warning area",
+    "betrifft_pls": "Affects the LKP",
+    "betrifft_kraefte": "Affects responders on site",
+    "quelle": "Source: MeteoSwiss",
+    "nicht_erreichbar": "Severe weather warnings are currently unavailable. Showing the last known state.",
+    "keine": "No severe weather warning for this incident.",
+    "abgerufen": "As of {{ zeit }}",
+    "hinweis": "{{ anzahl }} severe weather warning(s) for this incident, highest level {{ stufe }}",
+    "ansehen": "View",
+    "verwaltung": {
+      "titel": "Severe weather warnings",
+      "hinweis": "MeteoSwiss warnings on the incident map. If a warning affects the LKP or responders on site, it is written to the incident log and, if enabled, sent as a notice to all participants.",
+      "typen": "Hazard types shown",
+      "mindeststufe": "From level",
+      "ohne_einsatz": "Also show warnings without an incident (incident list)",
+      "melden": "Notify participants of new or raised warnings",
+      "umkreis": "Radius around the warning area (km)",
+      "umkreis_hinweis": "0 = only inside the warning area, at most 30 km.",
+      "quelle": "Source: MeteoSwiss via MeteoAlarm, licence CC BY 4.0.",
+      "bedingungen": "Terms of use",
+      "testen": "Fetch now",
+      "status": "Status",
+      "ok": "available",
+      "warnungen": "Warnings",
+      "anzahl": "{{ alle }} in the feed, {{ angezeigt }} after settings",
+      "abgerufen": "Last fetch",
+      "versucht": "Last attempt",
+      "beispiel": "Example"
+    }
   }
 }

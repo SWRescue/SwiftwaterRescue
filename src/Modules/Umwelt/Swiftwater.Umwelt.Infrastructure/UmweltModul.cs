@@ -9,7 +9,7 @@ namespace Swiftwater.Umwelt.Infrastructure;
 
 public static class UmweltModul
 {
-    /// <summary>Registriert das Modul Umwelt: Pegel und Abfluss (Messstationen des BAFU) und Wassertemperatur.</summary>
+    /// <summary>Registriert das Modul Umwelt: Pegel und Abfluss (Messstationen des BAFU), Wassertemperatur und Unwetterwarnungen.</summary>
     public static IServiceCollection AddUmweltModul(this IServiceCollection services, IConfiguration konfiguration)
     {
         services.AddUmweltApplication();
@@ -19,6 +19,13 @@ public static class UmweltModul
         services.AddSingleton<IHydroquelle, ExistenzQuelle>();
         services.AddSingleton<IHydroquelle, HydrodatenQuelle>();
         services.AddSingleton<IMessdatenQuelle, Messdatendienst>();
+        services.AddSingleton<IUnwetterQuelle, Unwetterquelle>();
+        services.AddHttpClient(Unwetterquelle.HttpClientName, c =>
+            {
+                c.Timeout = TimeSpan.FromSeconds(20);
+                c.DefaultRequestHeaders.UserAgent.ParseAdd("SwiftwaterRescue/1.0");
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler { AllowAutoRedirect = false, ConnectTimeout = TimeSpan.FromSeconds(5) });
         services.AddHttpClient(Hydro.HttpClientName, c =>
             {
                 c.Timeout = TimeSpan.FromSeconds(15);

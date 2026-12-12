@@ -821,6 +821,12 @@
       "gruppe_verboten": "Mindestens eine Gruppe ist für diese Organisation nicht freigegeben.",
       "verbund_fremd": "Der gemeinsame Einsatz gehört einer anderen Organisation.",
       "anfrage_ungueltig": "Die Anfrage des Partners ist ungültig."
+    },
+    "unwetter": {
+      "typ": "Unbekannter Gefahrentyp.",
+      "stufe": "Die Mindeststufe muss zwischen 2 und 5 liegen.",
+      "umkreis": "Der Umkreis muss zwischen 0 und 30 km liegen.",
+      "ohne_einsatz": "Unwetterwarnungen ohne Einsatz sind ausgeschaltet."
     }
   },
   "recht": {
@@ -1476,7 +1482,9 @@
     "fahrt_innerhalb_unterwegs": "fährt innerhalb von {{ von }} (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h, unterwegs)",
     "fahrt_ohne_ort": "ist gefahren (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h)",
     "fahrt_ohne_ort_unterwegs": "fährt (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h, unterwegs)",
-    "suchgebiet": "hat das Suchgebiet erreicht"
+    "suchgebiet": "hat das Suchgebiet erreicht",
+    "unwetter": "Unwetterwarnung: {{ warnung }}",
+    "unwetter_erhoeht": "Unwetterwarnung erhöht (vorher Stufe {{ vorher }}): {{ warnung }}"
   },
   "lage": {
     "menue": "Menü",
@@ -1565,7 +1573,8 @@
       "pegel": "Messstationen",
       "helikopter": "Helikopter",
       "fotos": "Fotos",
-      "partner": "Partnerorganisationen"
+      "partner": "Partnerorganisationen",
+      "unwetter": "Unwetterwarnungen"
     },
     "fenster": {
       "menue": "Menü",
@@ -1585,7 +1594,8 @@
       "checklisten": "Checklisten",
       "lagebild": "Lagebild",
       "oeffentlich": "Öffentliche Ansicht",
-      "partner": "Partnerorganisationen"
+      "partner": "Partnerorganisationen",
+      "unwetter": "Unwetterwarnungen"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
     "objekt_uebernommen": "Als fester Standort übernommen.",
@@ -1630,7 +1640,8 @@
       "teil": "Teilgebiet {{n}}"
     },
     "wirkung_sperre": "begrenzt Suchgebiet",
-    "wirkung_warnung": "Warnung"
+    "wirkung_warnung": "Warnung",
+    "unterpunkte": "Unterpunkte ein- oder ausklappen"
   },
   "standorte": {
     "titel": "Feste Standorte",
@@ -3249,5 +3260,59 @@
     "system": "System",
     "suchen": "Bereich suchen …",
     "keine_treffer": "Kein Bereich gefunden"
+  },
+  "unwetter": {
+    "titel": "Unwetterwarnungen",
+    "aktuell": "Aktuelle Unwetterwarnungen",
+    "typ": {
+      "gewitter": "Gewitter",
+      "regen": "Starkregen",
+      "hochwasser": "Hochwasser",
+      "regen_hochwasser": "Regen und Hochwasser",
+      "wind": "Wind",
+      "schnee": "Schnee",
+      "nebel": "Nebel",
+      "hitze": "Hitze",
+      "kaelte": "Kälte",
+      "waldbrand": "Waldbrand",
+      "lawinen": "Lawinen"
+    },
+    "stufe": {
+      "2": "mässige Gefahr",
+      "3": "erhebliche Gefahr",
+      "4": "grosse Gefahr",
+      "5": "sehr grosse Gefahr"
+    },
+    "ab": "ab {{ zeit }}",
+    "bis": "bis {{ zeit }}",
+    "gebiet": "Warngebiet",
+    "betrifft_pls": "Betrifft den PLS",
+    "betrifft_kraefte": "Betrifft Einsatzkräfte vor Ort",
+    "quelle": "Quelle: MeteoSchweiz",
+    "nicht_erreichbar": "Die Unwetterwarnungen sind gerade nicht erreichbar. Angezeigt wird der letzte bekannte Stand.",
+    "keine": "Keine Unwetterwarnung für diesen Einsatz.",
+    "abgerufen": "Stand {{ zeit }}",
+    "hinweis": "{{ anzahl }} Unwetterwarnung(en) für diesen Einsatz, höchste Stufe {{ stufe }}",
+    "ansehen": "Ansehen",
+    "verwaltung": {
+      "titel": "Unwetterwarnungen",
+      "hinweis": "Warnungen von MeteoSchweiz auf der Lagekarte. Betrifft eine Warnung den PLS oder Einsatzkräfte vor Ort, steht sie im Einsatzlog und auf Wunsch als Hinweis an alle Teilnehmenden.",
+      "typen": "Angezeigte Gefahrentypen",
+      "mindeststufe": "Ab Stufe",
+      "ohne_einsatz": "Warnungen auch ohne Einsatz zeigen (Einsatzliste)",
+      "melden": "Teilnehmende bei neuer oder höherer Warnung benachrichtigen",
+      "umkreis": "Umkreis um das Warngebiet (km)",
+      "umkreis_hinweis": "0 = nur innerhalb des Warngebiets, höchstens 30 km.",
+      "quelle": "Quelle: MeteoSchweiz über MeteoAlarm, Lizenz CC BY 4.0.",
+      "bedingungen": "Nutzungsbedingungen",
+      "testen": "Jetzt abrufen",
+      "status": "Status",
+      "ok": "erreichbar",
+      "warnungen": "Warnungen",
+      "anzahl": "{{ alle }} im Feed, {{ angezeigt }} nach Einstellungen",
+      "abgerufen": "Letzter Abruf",
+      "versucht": "Letzter Versuch",
+      "beispiel": "Beispiel"
+    }
   }
 }

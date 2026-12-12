@@ -8,7 +8,7 @@ using Swiftwater.Umwelt.Domain;
 
 namespace Swiftwater.Umwelt.Infrastructure.Persistenz;
 
-/// <summary>Einstellungen, persönliche Stationen und Messwerte der Einsätze; Daten des Mandanten, Schema «umwelt».</summary>
+/// <summary>Einstellungen, persönliche Stationen, Messwerte der Einsätze und gemeldete Unwetterwarnungen; Daten des Mandanten, Schema «umwelt».</summary>
 public sealed class UmweltDbContext(DbContextOptions<UmweltDbContext> options, IMandantKontext mandantKontext)
     : MandantDbContext(options, mandantKontext)
 {
@@ -19,6 +19,43 @@ public sealed class UmweltDbContext(DbContextOptions<UmweltDbContext> options, I
     public DbSet<PersoenlicheStationen> Meine => Set<PersoenlicheStationen>();
 
     public DbSet<Einsatzmessung> Messungen => Set<Einsatzmessung>();
+
+    public DbSet<Unwettereinstellungen> Unwettereinstellungen => Set<Unwettereinstellungen>();
+
+    public DbSet<Unwettermeldung> Unwettermeldungen => Set<Unwettermeldung>();
+}
+
+internal sealed class UnwettereinstellungenKonfiguration : IEntityTypeConfiguration<Unwettereinstellungen>
+{
+    private static readonly JsonSerializerOptions Optionen = new(JsonSerializerDefaults.Web);
+
+    public void Configure(EntityTypeBuilder<Unwettereinstellungen> b)
+    {
+        b.ToTable("Unwettereinstellungen");
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.HasIndex(x => x.TenantId).IsUnique();
+        b.Ignore(x => x.Typen);
+        b.Property<List<string>>("_typen")
+            .HasColumnName("Typen")
+            .HasConversion(
+                v => JsonSerializer.Serialize(v, Optionen),
+                s => JsonSerializer.Deserialize<List<string>>(s, Optionen) ?? new List<string>(),
+                new ValueComparer<List<string>>((a, c) => a!.SequenceEqual(c!), v => string.Join(',', v).GetHashCode(StringComparison.Ordinal), v => v.ToList()))
+            .UsePropertyAccessMode(PropertyAccessMode.Field)
+            .HasMaxLength(400)
+            .IsRequired();
+    }
+}
+
+internal sealed class UnwettermeldungKonfiguration : IEntityTypeConfiguration<Unwettermeldung>
+{
+    public void Configure(EntityTypeBuilder<Unwettermeldung> b)
+    {
+        b.ToTable("Unwettermeldungen");
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.Schluessel).HasMaxLength(250);
+        b.HasIndex(x => x.EinsatzId);
+    }
 }
 
 internal sealed class UmwelteinstellungenKonfiguration : IEntityTypeConfiguration<Umwelteinstellungen>

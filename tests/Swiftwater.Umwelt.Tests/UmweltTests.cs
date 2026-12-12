@@ -210,6 +210,17 @@ internal sealed class SpeicherFake : IUmweltSpeicher
         return Task.CompletedTask;
     }
 
+    public Unwettereinstellungen Unwetter { get; } = Unwettereinstellungen.Neu();
+
+    public List<Unwettermeldung> Unwettermeldungen { get; } = [];
+
+    public Task<Unwettereinstellungen> UnwettereinstellungenAsync(CancellationToken ct) => Task.FromResult(Unwetter);
+
+    public Task<IReadOnlyList<Unwettermeldung>> UnwettermeldungenAsync(Guid einsatzId, CancellationToken ct) =>
+        Task.FromResult<IReadOnlyList<Unwettermeldung>>([.. Unwettermeldungen.Where(m => m.EinsatzId == einsatzId)]);
+
+    public void Hinzufuegen(Unwettermeldung meldung) => Unwettermeldungen.Add(meldung);
+
     public Task SpeichernAsync(CancellationToken ct) => Task.CompletedTask;
 }
 
@@ -235,10 +246,18 @@ internal sealed class EinsatzFake : IEinsatzZugriff
 
     public Task GeaendertAsync(Guid einsatzId, CancellationToken ct) => Task.CompletedTask;
 
-    public Task<Result<IReadOnlyList<EinsatzkraftStandDto>>> EinsatzkraefteAsync(Guid akteur, Guid einsatzId, CancellationToken ct) =>
-        Task.FromResult(Result.Erfolg<IReadOnlyList<EinsatzkraftStandDto>>([]));
+    public List<EinsatzkraftStandDto> Kraefte { get; } = [];
 
-    public Task MeldenAsync(IReadOnlyCollection<Guid> konten, Guid einsatzId, string art, string stufe, string titel, string text, CancellationToken ct) => Task.CompletedTask;
+    public List<(IReadOnlyCollection<Guid> Konten, string Titel, string Text)> Meldungen { get; } = [];
+
+    public Task<Result<IReadOnlyList<EinsatzkraftStandDto>>> EinsatzkraefteAsync(Guid akteur, Guid einsatzId, CancellationToken ct) =>
+        Task.FromResult(Result.Erfolg<IReadOnlyList<EinsatzkraftStandDto>>(Kraefte));
+
+    public Task MeldenAsync(IReadOnlyCollection<Guid> konten, Guid einsatzId, string art, string stufe, string titel, string text, CancellationToken ct)
+    {
+        Meldungen.Add((konten, titel, text));
+        return Task.CompletedTask;
+    }
 
     private static DateTimeOffset Jetzt() => new(2026, 12, 8, 10, 0, 0, TimeSpan.Zero);
 }
