@@ -821,6 +821,12 @@
       "gruppe_verboten": "Au moins un groupe n’est pas autorisé pour cette organisation.",
       "verbund_fremd": "L’intervention commune appartient à une autre organisation.",
       "anfrage_ungueltig": "La requête du partenaire n’est pas valable."
+    },
+    "unwetter": {
+      "typ": "Type de danger inconnu.",
+      "stufe": "Le niveau minimal doit être compris entre 2 et 5.",
+      "umkreis": "Le rayon doit être compris entre 0 et 30 km.",
+      "ohne_einsatz": "Les alertes intempéries sans intervention sont désactivées."
     }
   },
   "recht": {
@@ -1476,7 +1482,9 @@
     "fahrt_innerhalb_unterwegs": "roule dans {{ von }} (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h, en route)",
     "fahrt_ohne_ort": "a roulé (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h)",
     "fahrt_ohne_ort_unterwegs": "roule (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h, en route)",
-    "suchgebiet": "a atteint la zone de recherche"
+    "suchgebiet": "a atteint la zone de recherche",
+    "unwetter": "Alerte intempéries : {{ warnung }}",
+    "unwetter_erhoeht": "Alerte intempéries relevée (avant niveau {{ vorher }}) : {{ warnung }}"
   },
   "lage": {
     "menue": "Menu",
@@ -1565,7 +1573,8 @@
       "pegel": "Stations de mesure",
       "helikopter": "Hélicoptères",
       "fotos": "Photos",
-      "partner": "Organisations partenaires"
+      "partner": "Organisations partenaires",
+      "unwetter": "Alertes intempéries"
     },
     "fenster": {
       "menue": "Menu",
@@ -1585,7 +1594,8 @@
       "checklisten": "Check-lists",
       "lagebild": "Rapport de situation",
       "oeffentlich": "Vue publique",
-      "partner": "Organisations partenaires"
+      "partner": "Organisations partenaires",
+      "unwetter": "Alertes intempéries"
     },
     "objekt_uebernehmen": "Reprendre comme emplacement fixe",
     "objekt_uebernommen": "Repris comme emplacement fixe.",
@@ -1630,7 +1640,8 @@
       "teil": "Sous-zone {{n}}"
     },
     "wirkung_sperre": "limite la zone de recherche",
-    "wirkung_warnung": "Avertissement"
+    "wirkung_warnung": "Avertissement",
+    "unterpunkte": "Déplier ou replier les sous-éléments"
   },
   "standorte": {
     "titel": "Emplacements fixes",
@@ -3249,5 +3260,59 @@
     "system": "Système",
     "suchen": "Rechercher une section …",
     "keine_treffer": "Aucune section trouvée"
+  },
+  "unwetter": {
+    "titel": "Alertes intempéries",
+    "aktuell": "Alertes intempéries en cours",
+    "typ": {
+      "gewitter": "Orages",
+      "regen": "Fortes pluies",
+      "hochwasser": "Crues",
+      "regen_hochwasser": "Pluie et crues",
+      "wind": "Vent",
+      "schnee": "Neige",
+      "nebel": "Brouillard",
+      "hitze": "Canicule",
+      "kaelte": "Froid",
+      "waldbrand": "Feux de forêt",
+      "lawinen": "Avalanches"
+    },
+    "stufe": {
+      "2": "danger limité",
+      "3": "danger marqué",
+      "4": "danger fort",
+      "5": "danger très fort"
+    },
+    "ab": "dès {{ zeit }}",
+    "bis": "jusqu'à {{ zeit }}",
+    "gebiet": "Zone d'alerte",
+    "betrifft_pls": "Concerne le DPC",
+    "betrifft_kraefte": "Concerne les intervenant·e·s sur place",
+    "quelle": "Source : MétéoSuisse",
+    "nicht_erreichbar": "Les alertes intempéries sont momentanément indisponibles. Le dernier état connu est affiché.",
+    "keine": "Aucune alerte intempéries pour cette intervention.",
+    "abgerufen": "État {{ zeit }}",
+    "hinweis": "{{ anzahl }} alerte(s) intempéries pour cette intervention, niveau maximal {{ stufe }}",
+    "ansehen": "Afficher",
+    "verwaltung": {
+      "titel": "Alertes intempéries",
+      "hinweis": "Alertes de MétéoSuisse sur la carte de situation. Si une alerte concerne le DPC ou des intervenant·e·s sur place, elle figure dans le journal d'intervention et, si souhaité, est envoyée comme avis à tous les participant·e·s.",
+      "typen": "Types de danger affichés",
+      "mindeststufe": "À partir du niveau",
+      "ohne_einsatz": "Afficher aussi les alertes sans intervention (liste des interventions)",
+      "melden": "Notifier les participant·e·s en cas d’alerte nouvelle ou plus élevée",
+      "umkreis": "Rayon autour de la zone d'alerte (km)",
+      "umkreis_hinweis": "0 = uniquement dans la zone d'alerte, au maximum 30 km.",
+      "quelle": "Source : MétéoSuisse via MeteoAlarm, licence CC BY 4.0.",
+      "bedingungen": "Conditions d'utilisation",
+      "testen": "Récupérer maintenant",
+      "status": "Statut",
+      "ok": "disponible",
+      "warnungen": "Alertes",
+      "anzahl": "{{ alle }} dans le flux, {{ angezeigt }} selon les réglages",
+      "abgerufen": "Dernière récupération",
+      "versucht": "Dernière tentative",
+      "beispiel": "Exemple"
+    }
   }
 }

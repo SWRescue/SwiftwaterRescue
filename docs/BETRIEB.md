@@ -144,6 +144,8 @@ Messdaten des BAFU (ADR 0021) holt die API für alle Mandanten gemeinsam und hä
 | `Umwelt:Schnittstelle` | Schnittstelle api.existenz.ch verwenden (Standard ein). |
 | `Umwelt:Webseite` | Daten der Karte auf hydrodaten.admin.ch für Gefahrenstufe, Einordnung und als Ersatz (Standard ein). |
 | `Umwelt:ZwischenspeicherS` | Messwerte zwischenspeichern in Sekunden (Standard 300; das BAFU misst alle 10 Minuten). |
+| `Umwelt:Unwetter` | Unwetterwarnungen von MeteoSchweiz über MeteoAlarm abrufen (Standard ein). |
+| `Umwelt:UnwetterAdresse` | Feed der Warnungen (Standard `https://feeds.meteoalarm.org/api/v1/warnings/feeds-switzerland`); der Server muss diesen Host erreichen. |
 
 - Stand der Quellen: «Sicherheit und Umwelt» in der Verwaltung der Organisation (Messstationen und ADS-B).
 - Helikopter: Quellen, Filter und Umkreis stellt jede Organisation ein; fallen alle Quellen aus, pausiert die Abfrage 20 s.

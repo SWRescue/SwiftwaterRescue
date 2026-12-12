@@ -21,6 +21,13 @@ public interface IUmweltSpeicher
 
     Task PersonLoeschenAsync(Guid kontoId, CancellationToken ct);
 
+    /// <summary>Einstellungen «Unwetterwarnungen», beim ersten Zugriff mit Standardwerten angelegt.</summary>
+    Task<Unwettereinstellungen> UnwettereinstellungenAsync(CancellationToken ct);
+
+    Task<IReadOnlyList<Unwettermeldung>> UnwettermeldungenAsync(Guid einsatzId, CancellationToken ct);
+
+    void Hinzufuegen(Unwettermeldung meldung);
+
     Task SpeichernAsync(CancellationToken ct);
 }
 
@@ -34,12 +41,23 @@ public interface IMessdatenQuelle
     IReadOnlyList<QuellenstandDto> Stand();
 }
 
+/// <summary>Unwetterwarnungen von MeteoSchweiz, gemeinsam für alle Mandanten zwischengespeichert (UW-03).</summary>
+public interface IUnwetterQuelle
+{
+    /// <summary>Aktueller Stand; ruft die Quelle ab, wenn der Zwischenspeicher abgelaufen ist oder <paramref name="frisch"/> verlangt wird.</summary>
+    Task<Unwetterdaten> AktuellAsync(bool frisch, CancellationToken ct);
+
+    /// <summary>Letzter Versuch: Zeit, Dauer und Art des Fehlers.</summary>
+    (DateTimeOffset? Versucht, int Millisekunden, string? Fehler) Versuch();
+}
+
 public static class UmweltApplication
 {
     /// <summary>Registriert die Handler der Anwendungsfälle des Moduls.</summary>
     public static IServiceCollection AddUmweltApplication(this IServiceCollection services)
     {
         Handler<Messstationen>(services);
+        Handler<Unwetterwarnungen>(services);
         services.AddScoped<ITeilnahmeBeendet, UmweltEinsatzEnde>();
         services.AddScoped<IWassertemperatur, Wassertemperatur>();
         services.AddScoped<IDatenquellen, UmweltDatenquellen>();

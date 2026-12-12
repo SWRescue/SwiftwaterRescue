@@ -38,7 +38,9 @@ import { spezialrolleSetzen } from '../../core/api/generiert/fn/einsatz/spezialr
 import { vorlagenExterneAbfragen } from '../../core/api/generiert/fn/einsatzkonfiguration/vorlagen-externe-abfragen';
 import { aufgebotOptionenAbfragen } from '../../core/api/generiert/fn/einsatz/aufgebot-optionen-abfragen';
 import { EinsatzlogDto } from '../../core/api/generiert/models/einsatzlog-dto';
+import { einsatzUnwetterAbfragen } from '../../core/api/generiert/fn/sicherheit/einsatz-unwetter-abfragen';
 import { neuLaden } from '../../core/echtzeit/neu-laden';
+import { Unwetter } from '../umwelt/unwetter';
 import { fehlerSchluessel } from '../../core/fehler';
 import { Aktion, leer } from '../../shared/aktion/aktion';
 import { Karte } from '../../shared/karte/karte';
@@ -74,7 +76,16 @@ export function logWerte(
 
 @Component({
   selector: 'sw-einsatz',
-  imports: [TranslocoDirective, FormsModule, DatePipe, RouterLink, Karte, Meldung, PartnerAufgebot],
+  imports: [
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    RouterLink,
+    Karte,
+    Meldung,
+    PartnerAufgebot,
+    Unwetter,
+  ],
   template: `
     <section *transloco="let t">
       <a routerLink="..">← {{ t('einsatz.titel') }}</a>
@@ -141,6 +152,14 @@ export function logWerte(
               }
             </div>
           </sw-karte>
+        }
+
+        @if (hat('meteo') && unwetter.value(); as u) {
+          @if (u.betroffen.length || !u.erreichbar) {
+            <sw-karte [titel]="t('unwetter.titel')" data-test="unwetter-karte">
+              <sw-unwetter [daten]="u" />
+            </sw-karte>
+          }
         }
 
         @if (offen && hat('status') && ich.teilnehmend && meinEintrag(); as mk) {
@@ -793,6 +812,11 @@ export class Einsatz {
     params: () => (this.lage.hasValue() ? this.params() : undefined),
     loader: ({ params }) => this.api.invoke(einsatzlogAbfragen, params),
   });
+  /** Unwetterwarnungen, die den Einsatz betreffen (UW-04); der Server meldet dabei neue (UW-05). */
+  protected readonly unwetter = resource({
+    params: () => (this.hat('meteo') ? this.params() : undefined),
+    loader: ({ params }) => this.api.invoke(einsatzUnwetterAbfragen, params),
+  });
   /** Gross-Modus des Einsatzlogs für einen Bildschirm im Raum (LO-01): neuste Einträge zuerst. */
   protected readonly logGross = signal(false);
   protected readonly logNeusteZuerst = computed(() =>
@@ -836,6 +860,12 @@ export class Einsatz {
       () => this.id(),
     );
     this.standortTeilen();
+    const unwetterZeit = setInterval(() => {
+      if (document.visibilityState === 'visible' && this.hat('meteo')) {
+        this.unwetter.reload();
+      }
+    }, 120_000);
+    inject(DestroyRef).onDestroy(() => clearInterval(unwetterZeit));
     // Gesehene Nachrichten als gelesen melden (NA-04).
     effect(() => {
       const l = this.lage.value();

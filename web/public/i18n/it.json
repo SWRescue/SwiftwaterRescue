@@ -821,6 +821,12 @@
       "gruppe_verboten": "Almeno un gruppo non è autorizzato per questa organizzazione.",
       "verbund_fremd": "L’intervento congiunto appartiene a un’altra organizzazione.",
       "anfrage_ungueltig": "La richiesta del partner non è valida."
+    },
+    "unwetter": {
+      "typ": "Tipo di pericolo sconosciuto.",
+      "stufe": "Il livello minimo deve essere compreso tra 2 e 5.",
+      "umkreis": "Il raggio deve essere compreso tra 0 e 30 km.",
+      "ohne_einsatz": "Le allerte maltempo senza intervento sono disattivate."
     }
   },
   "recht": {
@@ -1476,7 +1482,9 @@
     "fahrt_innerhalb_unterwegs": "viaggia all’interno di {{ von }} (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h, in viaggio)",
     "fahrt_ohne_ort": "ha viaggiato (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h)",
     "fahrt_ohne_ort_unterwegs": "è in viaggio (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h)",
-    "suchgebiet": "ha raggiunto l’area di ricerca"
+    "suchgebiet": "ha raggiunto l’area di ricerca",
+    "unwetter": "Allerta maltempo: {{ warnung }}",
+    "unwetter_erhoeht": "Allerta maltempo aumentata (prima livello {{ vorher }}): {{ warnung }}"
   },
   "lage": {
     "menue": "Menu",
@@ -1565,7 +1573,8 @@
       "pegel": "Stazioni di misura",
       "helikopter": "Elicotteri",
       "fotos": "Foto",
-      "partner": "Organizzazioni partner"
+      "partner": "Organizzazioni partner",
+      "unwetter": "Allerte maltempo"
     },
     "fenster": {
       "menue": "Menu",
@@ -1585,7 +1594,8 @@
       "checklisten": "Checklist",
       "lagebild": "Rapporto sulla situazione",
       "oeffentlich": "Vista pubblica",
-      "partner": "Organizzazioni partner"
+      "partner": "Organizzazioni partner",
+      "unwetter": "Allerte maltempo"
     },
     "objekt_uebernehmen": "Riprendi come luogo fisso",
     "objekt_uebernommen": "Ripreso come luogo fisso.",
@@ -1630,7 +1640,8 @@
       "teil": "Sottoarea {{n}}"
     },
     "wirkung_sperre": "limita l’area di ricerca",
-    "wirkung_warnung": "Avviso"
+    "wirkung_warnung": "Avviso",
+    "unterpunkte": "Espandi o comprimi le sottovoci"
   },
   "standorte": {
     "titel": "Luoghi fissi",
@@ -3249,5 +3260,59 @@
     "system": "Sistema",
     "suchen": "Cerca sezione …",
     "keine_treffer": "Nessuna sezione trovata"
+  },
+  "unwetter": {
+    "titel": "Allerte maltempo",
+    "aktuell": "Allerte maltempo in corso",
+    "typ": {
+      "gewitter": "Temporali",
+      "regen": "Forti piogge",
+      "hochwasser": "Piene",
+      "regen_hochwasser": "Pioggia e piene",
+      "wind": "Vento",
+      "schnee": "Neve",
+      "nebel": "Nebbia",
+      "hitze": "Canicola",
+      "kaelte": "Freddo",
+      "waldbrand": "Incendi boschivi",
+      "lawinen": "Valanghe"
+    },
+    "stufe": {
+      "2": "pericolo moderato",
+      "3": "pericolo marcato",
+      "4": "pericolo forte",
+      "5": "pericolo molto forte"
+    },
+    "ab": "da {{ zeit }}",
+    "bis": "fino a {{ zeit }}",
+    "gebiet": "Regione di allerta",
+    "betrifft_pls": "Riguarda l’UPN",
+    "betrifft_kraefte": "Riguarda le forze d’intervento sul posto",
+    "quelle": "Fonte: MeteoSvizzera",
+    "nicht_erreichbar": "Le allerte maltempo al momento non sono disponibili. Viene mostrato l’ultimo stato noto.",
+    "keine": "Nessuna allerta maltempo per questo intervento.",
+    "abgerufen": "Stato {{ zeit }}",
+    "hinweis": "{{ anzahl }} allerta/e maltempo per questo intervento, livello massimo {{ stufe }}",
+    "ansehen": "Mostra",
+    "verwaltung": {
+      "titel": "Allerte maltempo",
+      "hinweis": "Allerte di MeteoSvizzera sulla carta della situazione. Se un’allerta riguarda l’UPN o forze d’intervento sul posto, viene registrata nel giornale d’intervento e, se desiderato, inviata come avviso a tutte le persone partecipanti.",
+      "typen": "Tipi di pericolo mostrati",
+      "mindeststufe": "Dal livello",
+      "ohne_einsatz": "Mostrare le allerte anche senza intervento (elenco interventi)",
+      "melden": "Avvisare le persone partecipanti in caso di allerta nuova o più alta",
+      "umkreis": "Raggio attorno alla regione di allerta (km)",
+      "umkreis_hinweis": "0 = solo all’interno della regione di allerta, al massimo 30 km.",
+      "quelle": "Fonte: MeteoSvizzera tramite MeteoAlarm, licenza CC BY 4.0.",
+      "bedingungen": "Condizioni d’uso",
+      "testen": "Recupera ora",
+      "status": "Stato",
+      "ok": "disponibile",
+      "warnungen": "Allerte",
+      "anzahl": "{{ alle }} nel feed, {{ angezeigt }} secondo le impostazioni",
+      "abgerufen": "Ultimo recupero",
+      "versucht": "Ultimo tentativo",
+      "beispiel": "Esempio"
+    }
   }
 }

@@ -56,3 +56,62 @@ public sealed record QuellenstandDto(string Quelle, bool Eingeschaltet, bool Err
 
 /// <summary>Persönliche Messstationen.</summary>
 public sealed record MeineStationenAnfrage(IReadOnlyList<string> Stationen);
+
+/// <summary>Texte einer Unwetterwarnung in einer Sprache, unverändert von MeteoSchweiz (UW-01).</summary>
+public sealed record UnwettertextDto(string Sprache, string Ereignis, string Titel, string Beschreibung, string Anweisung);
+
+/// <summary>Eine Unwetterwarnung (UW-01, UW-04).</summary>
+/// <param name="Id">Kennung von MeteoAlarm.</param>
+/// <param name="Typ">Gefahrentyp (Schlüssel, z. B. «gewitter»).</param>
+/// <param name="Stufe">Gefahrenstufe 2 bis 5.</param>
+/// <param name="Beginn">Gültig ab.</param>
+/// <param name="Ende">Gültig bis.</param>
+/// <param name="Gebiet">Bezeichnung der Warngebiete.</param>
+/// <param name="Gebiete">Schlüssel der Warngebiete.</param>
+/// <param name="Texte">Texte je Sprache.</param>
+/// <param name="Pls">Im Einsatz: ein PLS liegt im Gebiet (mit Umkreis).</param>
+/// <param name="Kraefte">Im Einsatz: Einsatzkräfte stehen im Gebiet.</param>
+public sealed record UnwetterwarnungDto(
+    string Id,
+    string Typ,
+    int Stufe,
+    DateTimeOffset? Beginn,
+    DateTimeOffset? Ende,
+    string Gebiet,
+    IReadOnlyList<string> Gebiete,
+    IReadOnlyList<UnwettertextDto> Texte,
+    bool Pls,
+    bool Kraefte);
+
+/// <summary>Warngebiet; Ringe als Listen von [Breite, Länge].</summary>
+public sealed record WarngebietDto(string Schluessel, string Name, IReadOnlyList<IReadOnlyList<double[]>> Ringe);
+
+/// <summary>Warnungen für die Karte (UW-01, UW-06, UW-09).</summary>
+/// <param name="Warnungen">Aktuelle Warnungen der eingeschalteten Typen ab der Mindeststufe.</param>
+/// <param name="Gebiete">Gebiete dieser Warnungen.</param>
+/// <param name="Typen">In der Verwaltung eingeschaltete Gefahrentypen.</param>
+/// <param name="Abgerufen">Letzter erfolgreicher Abruf.</param>
+/// <param name="Erreichbar">Die Quelle hat zuletzt geantwortet.</param>
+public sealed record UnwetterDto(IReadOnlyList<UnwetterwarnungDto> Warnungen, IReadOnlyList<WarngebietDto> Gebiete, IReadOnlyList<string> Typen, DateTimeOffset? Abgerufen, bool Erreichbar);
+
+/// <summary>Warnungen, die einen Einsatz betreffen (UW-04).</summary>
+public sealed record EinsatzUnwetterDto(IReadOnlyList<UnwetterwarnungDto> Betroffen, DateTimeOffset? Abgerufen, bool Erreichbar);
+
+/// <summary>Einstellungen «Unwetterwarnungen» (UW-02, UW-05 bis UW-07).</summary>
+/// <param name="Typen">Eingeschaltete Gefahrentypen.</param>
+/// <param name="Mindeststufe">2 bis 5.</param>
+/// <param name="OhneEinsatz">Warnungen auch ohne Einsatz auf der Karte.</param>
+/// <param name="Melden">Neue oder höhere Warnungen den Teilnehmenden melden.</param>
+/// <param name="UmkreisKm">Umkreis um PLS und Einsatzkräfte (0 bis 30 km).</param>
+public sealed record UnwettereinstellungenDto(IReadOnlyList<string> Typen, int Mindeststufe, bool OhneEinsatz, bool Melden, int UmkreisKm);
+
+/// <summary>Stand der Quelle der Unwetterwarnungen (UW-03, UW-07).</summary>
+/// <param name="Alle">Warnungen im Feed (alle Typen und Stufen ab 2).</param>
+/// <param name="Angezeigt">Davon nach den Einstellungen angezeigt.</param>
+/// <param name="Abgerufen">Letzter erfolgreicher Abruf.</param>
+/// <param name="Versucht">Letzter Versuch.</param>
+/// <param name="Erreichbar">Der letzte Versuch hat geantwortet.</param>
+/// <param name="Millisekunden">Dauer des letzten Versuchs.</param>
+/// <param name="Fehler">Art des letzten Fehlers.</param>
+/// <param name="Beispiel">Erste angezeigte Warnung als Text (Deutsch), nur nach «Jetzt abrufen».</param>
+public sealed record UnwetterstandDto(int Alle, int Angezeigt, DateTimeOffset? Abgerufen, DateTimeOffset? Versucht, bool Erreichbar, int Millisekunden, string? Fehler, string? Beispiel);

@@ -17750,6 +17750,185 @@
         }
       }
     },
+    "/api/t/{mandant}/umwelt/unwetter": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Unwetterwarnungen von MeteoSchweiz mit Warngebieten für die Karte; mit Einsatz gemäss Funktion «meteo», ohne gemäss «Auch ohne Einsatz» (UW-01, UW-06).",
+        "operationId": "UnwetterAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "einsatz",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnwetterDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/unwetter": {
+      "get": {
+        "tags": [
+          "Sicherheit"
+        ],
+        "summary": "Warnungen, die PLS oder Einsatzkräfte betreffen; meldet dabei neue oder höhere Warnungen ins Log und an die Teilnehmenden (UW-04, UW-05).",
+        "operationId": "EinsatzUnwetterAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EinsatzUnwetterDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/ich/kaelteschutz": {
       "get": {
         "tags": [
@@ -18316,6 +18495,257 @@
                   "items": {
                     "$ref": "#/components/schemas/QuellenstandDto"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/unwetter": {
+      "get": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen «Unwetterwarnungen»: Gefahrentypen, Mindeststufe, ohne Einsatz, Meldungen, Umkreis (UW-07).",
+        "operationId": "UnwettereinstellungenAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnwettereinstellungenDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Einstellungen «Unwetterwarnungen» ändern.",
+        "operationId": "UnwettereinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnwettereinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/unwetter/stand": {
+      "get": {
+        "tags": [
+          "Sicherheit-Verwaltung"
+        ],
+        "summary": "Stand der Quelle der Unwetterwarnungen; mit «frisch» sofort abrufen (Testen, «Jetzt abrufen») (UW-03, UW-07).",
+        "operationId": "UnwetterstandAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "frisch",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnwetterstandDto"
                 }
               }
             }
@@ -36345,6 +36775,33 @@
         },
         "description": "Einsatztyp anlegen oder ändern; Werte wie in EinsatztypDto."
       },
+      "EinsatzUnwetterDto": {
+        "required": [
+          "betroffen",
+          "abgerufen",
+          "erreichbar"
+        ],
+        "type": "object",
+        "properties": {
+          "betroffen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnwetterwarnungDto"
+            }
+          },
+          "abgerufen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "erreichbar": {
+            "type": "boolean"
+          }
+        },
+        "description": "Warnungen, die einen Einsatz betreffen (UW-04)."
+      },
       "EinsatzzielDto": {
         "required": [
           "art",
@@ -50043,6 +50500,280 @@
         },
         "description": "Einstellungen «Pegel und Abfluss» (PA-05)."
       },
+      "UnwetterDto": {
+        "required": [
+          "warnungen",
+          "gebiete",
+          "typen",
+          "abgerufen",
+          "erreichbar"
+        ],
+        "type": "object",
+        "properties": {
+          "warnungen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnwetterwarnungDto"
+            },
+            "description": "Aktuelle Warnungen der eingeschalteten Typen ab der Mindeststufe."
+          },
+          "gebiete": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WarngebietDto"
+            },
+            "description": "Gebiete dieser Warnungen."
+          },
+          "typen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "In der Verwaltung eingeschaltete Gefahrentypen."
+          },
+          "abgerufen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter erfolgreicher Abruf.",
+            "format": "date-time"
+          },
+          "erreichbar": {
+            "type": "boolean",
+            "description": "Die Quelle hat zuletzt geantwortet."
+          }
+        },
+        "description": "Warnungen für die Karte (UW-01, UW-06, UW-09)."
+      },
+      "UnwettereinstellungenDto": {
+        "required": [
+          "typen",
+          "mindeststufe",
+          "ohneEinsatz",
+          "melden",
+          "umkreisKm"
+        ],
+        "type": "object",
+        "properties": {
+          "typen": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Eingeschaltete Gefahrentypen."
+          },
+          "mindeststufe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "2 bis 5.",
+            "format": "int32"
+          },
+          "ohneEinsatz": {
+            "type": "boolean",
+            "description": "Warnungen auch ohne Einsatz auf der Karte."
+          },
+          "melden": {
+            "type": "boolean",
+            "description": "Neue oder höhere Warnungen den Teilnehmenden melden."
+          },
+          "umkreisKm": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Umkreis um PLS und Einsatzkräfte (0 bis 30 km).",
+            "format": "int32"
+          }
+        },
+        "description": "Einstellungen «Unwetterwarnungen» (UW-02, UW-05 bis UW-07)."
+      },
+      "UnwetterstandDto": {
+        "required": [
+          "alle",
+          "angezeigt",
+          "abgerufen",
+          "versucht",
+          "erreichbar",
+          "millisekunden",
+          "fehler",
+          "beispiel"
+        ],
+        "type": "object",
+        "properties": {
+          "alle": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Warnungen im Feed (alle Typen und Stufen ab 2).",
+            "format": "int32"
+          },
+          "angezeigt": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Davon nach den Einstellungen angezeigt.",
+            "format": "int32"
+          },
+          "abgerufen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter erfolgreicher Abruf.",
+            "format": "date-time"
+          },
+          "versucht": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Letzter Versuch.",
+            "format": "date-time"
+          },
+          "erreichbar": {
+            "type": "boolean",
+            "description": "Der letzte Versuch hat geantwortet."
+          },
+          "millisekunden": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Dauer des letzten Versuchs.",
+            "format": "int32"
+          },
+          "fehler": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Art des letzten Fehlers."
+          },
+          "beispiel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Erste angezeigte Warnung als Text (Deutsch), nur nach «Jetzt abrufen»."
+          }
+        },
+        "description": "Stand der Quelle der Unwetterwarnungen (UW-03, UW-07)."
+      },
+      "UnwettertextDto": {
+        "required": [
+          "sprache",
+          "ereignis",
+          "titel",
+          "beschreibung",
+          "anweisung"
+        ],
+        "type": "object",
+        "properties": {
+          "sprache": {
+            "type": "string"
+          },
+          "ereignis": {
+            "type": "string"
+          },
+          "titel": {
+            "type": "string"
+          },
+          "beschreibung": {
+            "type": "string"
+          },
+          "anweisung": {
+            "type": "string"
+          }
+        },
+        "description": "Texte einer Unwetterwarnung in einer Sprache, unverändert von MeteoSchweiz (UW-01)."
+      },
+      "UnwetterwarnungDto": {
+        "required": [
+          "id",
+          "typ",
+          "stufe",
+          "beginn",
+          "ende",
+          "gebiet",
+          "gebiete",
+          "texte",
+          "pls",
+          "kraefte"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung von MeteoAlarm."
+          },
+          "typ": {
+            "type": "string",
+            "description": "Gefahrentyp (Schlüssel, z. B. «gewitter»)."
+          },
+          "stufe": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Gefahrenstufe 2 bis 5.",
+            "format": "int32"
+          },
+          "beginn": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gültig ab.",
+            "format": "date-time"
+          },
+          "ende": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Gültig bis.",
+            "format": "date-time"
+          },
+          "gebiet": {
+            "type": "string",
+            "description": "Bezeichnung der Warngebiete."
+          },
+          "gebiete": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Schlüssel der Warngebiete."
+          },
+          "texte": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UnwettertextDto"
+            },
+            "description": "Texte je Sprache."
+          },
+          "pls": {
+            "type": "boolean",
+            "description": "Im Einsatz: ein PLS liegt im Gebiet (mit Umkreis)."
+          },
+          "kraefte": {
+            "type": "boolean",
+            "description": "Im Einsatz: Einsatzkräfte stehen im Gebiet."
+          }
+        },
+        "description": "Eine Unwetterwarnung (UW-01, UW-04)."
+      },
       "VerbindungstestDto": {
         "required": [
           "ok",
@@ -50515,6 +51246,40 @@
           }
         },
         "description": "Ein Vorschlag an die Redaktion (DO-07)."
+      },
+      "WarngebietDto": {
+        "required": [
+          "schluessel",
+          "name",
+          "ringe"
+        ],
+        "type": "object",
+        "properties": {
+          "schluessel": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "ringe": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+                  "type": [
+                    "number",
+                    "string"
+                  ],
+                  "format": "double"
+                }
+              }
+            }
+          }
+        },
+        "description": "Warngebiet; Ringe als Listen von [Breite, Länge]."
       },
       "WassertemperaturAnfrage": {
         "required": [

@@ -27,6 +27,8 @@ import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 import { OrganisationKontext, farbe } from '../organisation/organisation-kontext';
 import { PartnerAufgebot, PartnerWahl, partnerAuswahl } from './partner-aufgebot';
+import { unwetterAbfragen } from '../../core/api/generiert/fn/sicherheit/unwetter-abfragen';
+import { Unwetterwarnung } from '../umwelt/unwetter';
 
 interface Start {
   einsatztypId: string;
@@ -55,6 +57,7 @@ import { Uebungsplan } from '../planungen/uebungsplan';
     Meldung,
     Uebungsplan,
     PartnerAufgebot,
+    Unwetterwarnung,
   ],
   template: `
     <section *transloco="let t">
@@ -73,6 +76,18 @@ import { Uebungsplan } from '../planungen/uebungsplan';
       }
       @if (!demo.aktiv()) {
         <sw-uebungsplan />
+      }
+      @if (unwetter.value(); as u) {
+        @if (u.warnungen.length || !u.erreichbar) {
+          <sw-karte [titel]="t('unwetter.aktuell')" data-test="unwetter-liste">
+            @if (!u.erreichbar) {
+              <sw-meldung>{{ t('unwetter.nicht_erreichbar') }}</sw-meldung>
+            }
+            @for (w of u.warnungen; track w.id) {
+              <sw-unwetterwarnung [warnung]="w" />
+            }
+          </sw-karte>
+        }
       }
       @if (einsaetze.error()) {
         <sw-meldung>{{ t(fehler(einsaetze.error())) }}</sw-meldung>
@@ -269,6 +284,11 @@ export class Einsaetze {
   protected readonly einsaetze = resource({
     params: () => this.kontext.kennung() || undefined,
     loader: ({ params: mandant }) => this.api.invoke(einsaetzeAbfragen, { mandant }),
+  });
+  /** Aktuelle Unwetterwarnungen ohne Einsatz (UW-06); ohne Freigabe liefert der Server 403 und die Liste bleibt weg. */
+  protected readonly unwetter = resource({
+    params: () => (this.demo.aktiv() ? undefined : this.kontext.kennung() || undefined),
+    loader: ({ params: mandant }) => this.api.invoke(unwetterAbfragen, { mandant }),
   });
   private readonly typen = resource({
     params: () => this.kontext.kennung() || undefined,

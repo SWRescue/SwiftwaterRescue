@@ -19,6 +19,12 @@ public sealed class UmweltKonfiguration
 
     /// <summary>Messwerte zwischenspeichern in Sekunden (das BAFU misst alle 10 Minuten).</summary>
     public int ZwischenspeicherS { get; set; } = 300;
+
+    /// <summary>Unwetterwarnungen von MeteoSchweiz über MeteoAlarm abrufen (UW-03).</summary>
+    public bool Unwetter { get; set; } = true;
+
+    /// <summary>Feed von MeteoAlarm für die Schweiz.</summary>
+    public string UnwetterAdresse { get; set; } = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-switzerland";
 }
 
 /// <summary>Eine Quelle der Messdaten.</summary>
