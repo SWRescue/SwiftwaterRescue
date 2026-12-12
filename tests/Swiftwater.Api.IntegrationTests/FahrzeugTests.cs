@@ -67,7 +67,7 @@ public sealed class FahrzeugTests(SwiftwaterApi api) : IClassFixture<SwiftwaterA
             Assert.Contains(log, l => l.Art == art);
         }
 
-        var mangel = await (await admin.SendenAsync($"{Org}/verwaltung/maengel", new MangelAnfrage(boot.Id, "Leck am Bug", true))).LesenAsync<MangelDto>();
+        var mangel = await (await admin.SendenAsync($"{Org}/verwaltung/maengel", new FahrzeugmangelAnfrage(boot.Id, "Leck am Bug", true))).LesenAsync<MangelDto>();
         Assert.Equal(HttpStatusCode.NoContent, (await admin.ErsetzenAsync($"{Org}/verwaltung/maengel/fahrzeuge/{boot.Id}/bereitschaft", new FahrzeugBereitschaftAnfrage("Leck"))).StatusCode);
         lage = await (await admin.HolenAsync($"{Org}/einsaetze/{id}/fahrzeuge")).LesenAsync<FahrzeugeDto>();
         b = lage.Fahrzeuge.Single(f => f.Id == boot.Id);

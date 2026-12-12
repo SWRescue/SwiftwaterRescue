@@ -551,3 +551,8 @@ sw-karte > form > :last-child {
   border-radius: 3px;
   border-style: dashed;
 }
+/* Fahrzeug nicht einsatzbereit (CL-09) */
+.sw-kuerzel.sw-gesperrt {
+  outline: 3px solid #c62828;
+  text-decoration: line-through;
+}

@@ -128,11 +128,11 @@ internal static class MittelEndpunkte
                 (await h.Handle(new MaengellisteAbfrage(), ct)).AlsAntwort()),
             "MaengelAbfragen", "Mängelliste: offene und in den letzten 90 Tagen behobene Mängel (CL-08).");
 
-        Doku<MangelDto>(m.MapPost("/maengel", async (MangelAnfrage daten, HttpContext http, IHandler<MangelSpeichernBefehl, MangelDto> h, CancellationToken ct) =>
+        Doku<MangelDto>(m.MapPost("/maengel", async (FahrzeugmangelAnfrage daten, HttpContext http, IHandler<MangelSpeichernBefehl, MangelDto> h, CancellationToken ct) =>
                 (await h.Handle(new MangelSpeichernBefehl(Akteur(http), null, daten), ct)).AlsAntwort()),
             "MangelErfassen", "Mangel erfassen (CL-08).");
 
-        Doku<MangelDto>(m.MapPut("/maengel/{id:guid}", async (Guid id, MangelAnfrage daten, HttpContext http, IHandler<MangelSpeichernBefehl, MangelDto> h, CancellationToken ct) =>
+        Doku<MangelDto>(m.MapPut("/maengel/{id:guid}", async (Guid id, FahrzeugmangelAnfrage daten, HttpContext http, IHandler<MangelSpeichernBefehl, MangelDto> h, CancellationToken ct) =>
                 (await h.Handle(new MangelSpeichernBefehl(Akteur(http), id, daten), ct)).AlsAntwort()),
             "MangelAendern", "Mangel ändern.");
 

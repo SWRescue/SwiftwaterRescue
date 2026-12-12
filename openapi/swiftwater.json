@@ -20793,7 +20793,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MangelAnfrage"
+                "$ref": "#/components/schemas/FahrzeugmangelAnfrage"
               }
             }
           },
@@ -20893,7 +20893,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MangelAnfrage"
+                "$ref": "#/components/schemas/FahrzeugmangelAnfrage"
               }
             }
           },
@@ -41057,6 +41057,30 @@
         },
         "description": "Ein Fahrzeug auf der Karte (FZ-01, FZ-11)."
       },
+      "FahrzeugmangelAnfrage": {
+        "required": [
+          "fahrzeugId",
+          "text",
+          "einsatzrelevant"
+        ],
+        "type": "object",
+        "properties": {
+          "fahrzeugId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "einsatzrelevant": {
+            "type": "boolean"
+          }
+        },
+        "description": "Mangel erfassen oder ändern."
+      },
       "FahrzeugsichtungAnfrage": {
         "required": [
           "einsatzId",
@@ -45987,27 +46011,26 @@
       },
       "MangelAnfrage": {
         "required": [
-          "fahrzeugId",
-          "text",
+          "punktId",
+          "bemerkung",
           "einsatzrelevant"
         ],
         "type": "object",
         "properties": {
-          "fahrzeugId": {
+          "punktId": {
             "type": "string",
-            "format": "uuid"
+            "description": "Punkt."
           },
-          "text": {
-            "type": [
-              "null",
-              "string"
-            ]
+          "bemerkung": {
+            "type": "string",
+            "description": "Bemerkung (1 bis 500 Zeichen)."
           },
           "einsatzrelevant": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Für den Einsatz relevant."
           }
         },
-        "description": "Mangel erfassen oder ändern."
+        "description": "Mangel melden (CL-05)."
       },
       "MangelBehebenAnfrage": {
         "required": [

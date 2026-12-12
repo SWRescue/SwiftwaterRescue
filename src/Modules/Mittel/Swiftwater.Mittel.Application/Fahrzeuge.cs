@@ -69,7 +69,7 @@ public sealed record FahrzeugVerbundBefehl(Guid Akteur, Guid? EinsatzId, Guid Id
 
 public sealed record MaengellisteAbfrage;
 
-public sealed record MangelSpeichernBefehl(Guid Akteur, Guid? Id, MangelAnfrage Daten);
+public sealed record MangelSpeichernBefehl(Guid Akteur, Guid? Id, FahrzeugmangelAnfrage Daten);
 
 public sealed record MangelLoeschenBefehl(Guid Id);
 

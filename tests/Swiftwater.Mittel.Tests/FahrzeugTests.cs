@@ -277,7 +277,7 @@ public sealed class FahrzeugHandlerTests
     {
         var ct = TestContext.Current.CancellationToken;
         var (_, b) = Flotte();
-        var m = await Handler().Handle(new MangelSpeichernBefehl(Konto, null, new MangelAnfrage(b.Id, "Leck", true)), ct);
+        var m = await Handler().Handle(new MangelSpeichernBefehl(Konto, null, new FahrzeugmangelAnfrage(b.Id, "Leck", true)), ct);
         Assert.Equal("Test Person", m.Wert.ErfasstVon);
         var v = await Handler().Handle(new FahrzeugverwaltungAbfrage(), ct);
         Assert.Equal(1, v.Wert.Fahrzeuge.Single(f => f.Id == b.Id).OffeneMaengel);

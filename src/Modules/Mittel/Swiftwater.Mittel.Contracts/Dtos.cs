@@ -191,7 +191,7 @@ public sealed record MangelfahrzeugDto(Guid Id, string Name, string? Kuerzel, st
 public sealed record MaengellisteDto(IReadOnlyList<MangelfahrzeugDto> Fahrzeuge, IReadOnlyList<MangelDto> Maengel);
 
 /// <summary>Mangel erfassen oder ändern.</summary>
-public sealed record MangelAnfrage(Guid FahrzeugId, string? Text, bool Einsatzrelevant);
+public sealed record FahrzeugmangelAnfrage(Guid FahrzeugId, string? Text, bool Einsatzrelevant);
 
 /// <summary>Mangel als behoben markieren.</summary>
 public sealed record MangelBehebenAnfrage(string? Bemerkung);

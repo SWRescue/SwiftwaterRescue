@@ -26,6 +26,9 @@ import { partnerlageAbfragen } from '../../core/api/generiert/fn/einsatz/partner
 import { PartnerlageDto } from '../../core/api/generiert/models/partnerlage-dto';
 import { helikopterAbfragen } from '../../core/api/generiert/fn/mittel/helikopter-abfragen';
 import { helikopterSchalten } from '../../core/api/generiert/fn/mittel/helikopter-schalten';
+import { fahrzeugeImEinsatz } from '../../core/api/generiert/fn/mittel/fahrzeuge-im-einsatz';
+import { fahrzeugImEinsatzVerladen } from '../../core/api/generiert/fn/mittel/fahrzeug-im-einsatz-verladen';
+import { FahrzeugLageDto } from '../../core/api/generiert/models/fahrzeug-lage-dto';
 import { einsatzMessstationenAbfragen } from '../../core/api/generiert/fn/sicherheit/einsatz-messstationen-abfragen';
 import { LuftfahrzeugDto } from '../../core/api/generiert/models/luftfahrzeug-dto';
 import { MessstationDto } from '../../core/api/generiert/models/messstation-dto';
@@ -165,6 +168,7 @@ type Auswahl =
   | { art: 'station'; s: MessstationDto }
   | { art: 'unwetter'; w: UnwetterwarnungDto }
   | { art: 'heli'; h: LuftfahrzeugDto }
+  | { art: 'fahrzeug'; f: FahrzeugLageDto }
   | {
       art: 'strecke';
       keys: string[];
@@ -182,6 +186,7 @@ type Ebene =
   | 'objekte'
   | 'pegel'
   | 'helikopter'
+  | 'fahrzeuge'
   | 'fotos'
   | 'partner'
   | 'unwetter';
@@ -195,6 +200,7 @@ const EBENEN: Ebene[] = [
   'objekte',
   'pegel',
   'helikopter',
+  'fahrzeuge',
   'fotos',
   'partner',
   'unwetter',
@@ -1124,6 +1130,71 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                       {{ t('heli.gesehen', { zeit: (a.h.gesehen | date: 'mediumTime') }) }}
                     </p>
                   }
+                  @case ('fahrzeug') {
+                    <h3 translate="no">{{ a.f.name }}</h3>
+                    <p>
+                      <span translate="no">{{ a.f.art }}</span>
+                      @if (a.f.gesehen) {
+                        · {{ t('fahrzeug.gesehen', { zeit: (a.f.gesehen | date: 'shortTime') }) }}
+                      }
+                    </p>
+                    @if (a.f.batterieProzent !== null && +a.f.batterieProzent < 20) {
+                      <p class="warnung">
+                        {{ t('fahrzeug.batterie', { n: a.f.batterieProzent }) }}
+                      </p>
+                    }
+                    @if (a.f.nichtEinsatzbereit) {
+                      <p class="warnung" data-test="fz-nicht-bereit">
+                        {{ t('fahrzeug.nicht_einsatzbereit') }}:
+                        <span translate="no">{{ a.f.nichtEinsatzbereit }}</span>
+                      </p>
+                    }
+                    @if (a.f.maengel.length) {
+                      <p>{{ t('mangel.titel') }}:</p>
+                      <ul translate="no">
+                        @for (m of a.f.maengel; track $index) {
+                          <li>{{ m }}</li>
+                        }
+                      </ul>
+                    }
+                    @if (a.f.anBord.length) {
+                      <p>
+                        {{ t('fahrzeug.an_bord') }}:
+                        <span translate="no">{{ personenNamen(a.f.anBord) }}</span>
+                      </p>
+                    }
+                    @if (geladen(a.f.id).length) {
+                      <p>
+                        {{ t('fahrzeug.geladen') }}:
+                        <span translate="no">{{ geladen(a.f.id) }}</span>
+                      </p>
+                    }
+                    @if (fahrzeuge.value()?.verbindbar) {
+                      @if (a.f.traegerId) {
+                        <button data-test="fz-abladen" (click)="fahrzeugVerladen(a.f, null)">
+                          {{ t('fahrzeug.abladen') }}
+                        </button>
+                      } @else if (a.f.traeger.length) {
+                        <label>
+                          {{ t('fahrzeug.verladen') }}
+                          <select
+                            data-test="fz-verladen"
+                            (change)="fahrzeugVerladen(a.f, $any($event.target).value)"
+                          >
+                            <option value=""></option>
+                            @for (id of a.f.traeger; track id) {
+                              <option [value]="id" translate="no">{{ fahrzeugName(id) }}</option>
+                            }
+                          </select>
+                        </label>
+                      }
+                    }
+                    @if (a.f.breite !== null && a.f.laenge !== null) {
+                      <button (click)="zentrieren({ lat: +a.f.breite, lon: +a.f.laenge })">
+                        {{ t('lage.zentrieren') }}
+                      </button>
+                    }
+                  }
                   @case ('strecke') {
                     <h3>{{ t(a.abgesucht ? 'lage.strecke_abgesucht' : 'lage.strecke_offen') }}</h3>
                     <p>{{ t('lage.strecke_laenge', { m: (a.laenge | number: '1.0-0') }) }}</p>
@@ -1419,7 +1490,7 @@ export class Lagekarte {
     new Set<Ebene>(
       gemerkt(
         'sw_ebenen',
-        'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter,fotos,partner,unwetter',
+        'gebiet,absuche,markierungen,standorte,personen,pegel,helikopter,fahrzeuge,fotos,partner,unwetter',
       ).split(',') as Ebene[],
     ),
   );
@@ -1580,6 +1651,12 @@ export class Lagekarte {
     params: () =>
       this.lage.value() && !this.lage.value()!.einsatz.beendet ? this.params() : undefined,
     loader: ({ params }) => this.api.invoke(helikopterAbfragen, params),
+  });
+
+  /** Fahrzeuge mit Beacon im Einsatz (FZ-01 bis FZ-15). */
+  protected readonly fahrzeuge = resource({
+    params: () => (this.lage.value() && this.an('veh') ? this.params() : undefined),
+    loader: ({ params }) => this.api.invoke(fahrzeugeImEinsatz, params),
   });
 
   protected readonly leitung = computed(
@@ -2048,6 +2125,9 @@ export class Lagekarte {
         if (this.lage.value()?.gemeinsam && !this.lage.value()?.gemeinsam?.beendet) {
           this.partner.reload();
         }
+        if (this.an('veh')) {
+          this.fahrzeuge.reload();
+        }
       }
     }, 15_000);
     // Helikopter im eingestellten Intervall, Messwerte alle 2½ Minuten (der Server hält sie zwischen)
@@ -2092,6 +2172,7 @@ export class Lagekarte {
     effect(() => this.pegelZeichnen());
     effect(() => this.unwetterZeichnen());
     effect(() => this.heliZeichnen());
+    effect(() => this.fahrzeugeZeichnen());
     effect(() => this.partnerZeichnen());
     effect(() => this.fotosZeichnen());
     effect(() => this.uebungZeichnen());
@@ -2957,6 +3038,93 @@ export class Lagekarte {
         this.waehlen({ art: 'heli', h: lf });
       });
       z.addLayer(mk);
+    }
+  }
+
+  /** Fahrzeuge: ein Marker je Verbund an der Spitze, aufgenommene im Popup (FZ-07, FZ-10). */
+  private fahrzeugeZeichnen(): void {
+    const m = this.karte();
+    if (!m) {
+      return;
+    }
+    const z = this.gruppe('fahrzeuge');
+    z.clearLayers();
+    const d = this.fahrzeuge.value();
+    if (!d?.sichtbar) {
+      return;
+    }
+    const jetzt = this.jetzt();
+    for (const f of d.fahrzeuge) {
+      if (f.traegerId || f.breite === null || f.laenge === null) {
+        continue;
+      }
+      const alt = f.gesehen ? (jetzt - sek(f.gesehen)) / 60 : Infinity;
+      const blass = alt > Number(d.blassMin);
+      const kurz = esc(f.kuerzel || f.name.slice(0, 3));
+      const zahl = this.kette(f.id).length;
+      const mk = L.marker([Number(f.breite), Number(f.laenge)], {
+        title: f.name,
+        opacity: blass ? 0.45 : 1,
+        icon: L.divIcon({
+          className: 'sw-marke',
+          html: `<span class="sw-kuerzel${f.nichtEinsatzbereit ? ' sw-gesperrt' : ''}" style="background:${farbeOk(f.farbe, '#1565c0')}" translate="no">🚐 ${kurz}${zahl ? ' +' + zahl : ''}</span>`,
+          iconSize: undefined,
+          iconAnchor: [14, 14],
+        }),
+      });
+      mk.on('click', (e) => {
+        L.DomEvent.stopPropagation(e);
+        this.waehlen({ art: 'fahrzeug', f });
+      });
+      z.addLayer(mk);
+    }
+  }
+
+  /** Alle Fahrzeuge, die (auch über Zwischenstufen) auf einem Fahrzeug liegen. */
+  private kette(id: string): FahrzeugLageDto[] {
+    const alle = this.fahrzeuge.value()?.fahrzeuge ?? [];
+    const aus: FahrzeugLageDto[] = [];
+    const offen = [id];
+    while (offen.length && aus.length < alle.length) {
+      const t = offen.shift();
+      for (const f of alle.filter((x) => x.traegerId === t)) {
+        aus.push(f);
+        offen.push(f.id);
+      }
+    }
+    return aus;
+  }
+
+  protected geladen(id: string): string {
+    return this.kette(id)
+      .map((f) => f.name)
+      .join(', ');
+  }
+
+  protected fahrzeugName(id: string): string {
+    return this.fahrzeuge.value()?.fahrzeuge.find((f) => f.id === id)?.name ?? '?';
+  }
+
+  protected personenNamen(ids: string[]): string {
+    const k = this.lage.value()?.einsatzkraefte ?? [];
+    return ids.map((id) => k.find((x) => x.kontoId === id)?.name ?? '?').join(', ');
+  }
+
+  protected async fahrzeugVerladen(f: FahrzeugLageDto, traegerId: string | null): Promise<void> {
+    const p = this.params();
+    if (!p || traegerId === '') {
+      return;
+    }
+    const ok = await this.aktion.ausfuehren(null, () =>
+      this.api.invoke(fahrzeugImEinsatzVerladen, {
+        ...p,
+        fahrzeug: f.id,
+        body: { traegerId },
+      }),
+    );
+    if (ok) {
+      this.fenster.set(null);
+      this.fahrzeuge.reload();
     }
   }
 
