@@ -2657,7 +2657,10 @@
     "einsatzzeit": "Einsatzzeit (h:min)",
     "weg": "Weg (km)",
     "einrueckoptionen": "Einrückoptionen",
-    "hinweis_personen": "Einsatzzeit von der Annahme bis zum Austritt bzw. Einsatzende; Reaktionszeit vom Alarm bis zur ersten Annahme (ohne Übungen); Weg laut Aufzeichnung."
+    "hinweis_personen": "Einsatzzeit von der Annahme bis zum Austritt bzw. Einsatzende; Reaktionszeit vom Alarm bis zur ersten Annahme (ohne Übungen); Weg laut Aufzeichnung.",
+    "suchgebiet": "Suchgebiet erreicht",
+    "fahrten": "Fahrten",
+    "fahrt_km": "Fahrstrecke"
   },
   "meine_einsaetze": {
     "titel": "Meine Einsätze",
@@ -3204,5 +3207,19 @@
     "gruppe_rolle": "Nach Rolle",
     "gruppe_status": "Nach Status",
     "verfuegbar": "{{ n }} von {{ von }} verfügbar"
+  },
+  "verwaltung_nav": {
+    "personen": "Personen",
+    "einsatz": "Einsatz",
+    "funktionen": "Funktionen",
+    "karte": "Karte & Daten",
+    "auswertung": "Auswertung",
+    "uebungen": "Übungen",
+    "rechtliches": "Rechtliches",
+    "dokumente": "Dokumente",
+    "konnektivitaet": "Konnektivität",
+    "system": "System",
+    "suchen": "Bereich suchen …",
+    "keine_treffer": "Kein Bereich gefunden"
   }
 }

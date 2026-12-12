@@ -30,6 +30,12 @@ public sealed partial class Teilnahme
     /// <summary>Letzte schnelle Meldung; leer = keine Fahrt.</summary>
     public DateTimeOffset? FahrtZuletzt { get; private set; }
 
+    /// <summary>Beendete Fahrten dieser Teilnahme (Statistik, LO-05).</summary>
+    public int Fahrten { get; private set; }
+
+    /// <summary>Summe der gemeldeten Fahrtabschnitte in Metern (Luftlinie).</summary>
+    public double FahrtMeter { get; private set; }
+
     /// <summary>Zeitpunkt, zu dem die Person das Suchgebiet erstmals erreicht hat.</summary>
     public DateTimeOffset? SuchgebietErreicht { get; private set; }
 
@@ -79,7 +85,14 @@ public sealed partial class Teilnahme
             (FahrtBreite, FahrtLaenge, FahrtSeit, FahrtZuletzt) = (breite, laenge, jetzt, jetzt);
         }
 
-        return meter >= FahrtMindestMeter ? new Fahrtabschnitt(vb, vl, breite, laenge, meter, dauer, ende) : null;
+        if (meter < FahrtMindestMeter)
+        {
+            return null;
+        }
+
+        FahrtMeter += meter;
+        Fahrten += ende ? 1 : 0;
+        return new Fahrtabschnitt(vb, vl, breite, laenge, meter, dauer, ende);
     }
 
     /// <summary>Hält fest, dass die Person das Suchgebiet erreicht hat; wahr nur beim ersten Mal.</summary>

@@ -35,12 +35,15 @@ describe('Statistik-Werte', () => {
           reaktionMittel: 120,
           meter: 1500,
           einrueckoptionen: [{ name: 'Direkt; Ort', anzahl: 2 }],
+          suchgebiet: 1,
+          fahrten: 2,
+          fahrtMeter: 12300,
         },
       ],
       ['Name', 'Einsätze'],
     );
     expect(csv.startsWith('﻿Name;Einsätze\r\n')).toBe(true);
-    expect(csv).toContain('\'=SUMME(A1);2;1;2:00;2.0;1.5;"Direkt; Ort (2)"');
+    expect(csv).toContain('\'=SUMME(A1);2;1;2:00;2.0;1;2;12.3;1.5;"Direkt; Ort (2)"');
   });
 
   it('schaltet Knöpfe der Einsicht ohne Doppel um', () => {

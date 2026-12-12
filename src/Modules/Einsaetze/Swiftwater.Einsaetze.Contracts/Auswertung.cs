@@ -71,6 +71,9 @@ public sealed record AnzahlDto(string Name, int Anzahl);
 /// <param name="ReaktionMittel">Mittlere Zeit von Alarm bis Annahme in Sekunden; ohne Übungen.</param>
 /// <param name="Meter">Zurückgelegter Weg laut Aufzeichnung.</param>
 /// <param name="Einrueckoptionen">Zuletzt gewählte Einrückoption je Teilnahme.</param>
+/// <param name="Suchgebiet">Teilnahmen, bei denen die Person das Suchgebiet erreicht hat (EK-06).</param>
+/// <param name="Fahrten">Erkannte Fahrten (EK-05).</param>
+/// <param name="FahrtMeter">Fahrstrecke in Metern (Luftlinie je Abschnitt).</param>
 public sealed record PersonKennzahlenDto(
     Guid KontoId,
     string Name,
@@ -79,7 +82,10 @@ public sealed record PersonKennzahlenDto(
     double Sekunden,
     double? ReaktionMittel,
     double Meter,
-    IReadOnlyList<AnzahlDto> Einrueckoptionen);
+    IReadOnlyList<AnzahlDto> Einrueckoptionen,
+    int Suchgebiet = 0,
+    int Fahrten = 0,
+    double FahrtMeter = 0);
 
 /// <summary>Teilnahmen in einem Monat.</summary>
 /// <param name="Monat">Jahr und Monat, z. B. 2026-11.</param>

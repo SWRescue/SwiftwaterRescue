@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { Aktion, leer } from './aktion';
+import { describe, expect, it, vi } from 'vitest';
+import { Aktion, ERFOLG_MS, leer } from './aktion';
 
 describe('Aktion', () => {
   it('meldet Erfolg und gibt die Knöpfe wieder frei', async () => {
@@ -18,6 +18,21 @@ describe('Aktion', () => {
     expect(ok).toBe(false);
     expect(aktion.meldung()?.fehler).toBe(true);
     expect(aktion.meldung()?.text).toMatch(/^fehler\./);
+  });
+
+  it('lässt Erfolgsmeldungen von selbst verschwinden, Fehler nicht', async () => {
+    vi.useFakeTimers();
+    try {
+      const aktion = new Aktion();
+      await aktion.ausfuehren('gespeichert', async () => undefined);
+      vi.advanceTimersByTime(ERFOLG_MS);
+      expect(aktion.meldung()).toBeNull();
+      await aktion.ausfuehren('gespeichert', () => Promise.reject(new Error('x')));
+      vi.advanceTimersByTime(ERFOLG_MS);
+      expect(aktion.meldung()?.fehler).toBe(true);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('wandelt leere Eingaben in null', () => {

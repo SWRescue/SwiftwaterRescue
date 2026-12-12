@@ -30,6 +30,8 @@ public sealed class FahrtTests
         Assert.InRange(f.Meter, 2_000, 2_400);
         Assert.Equal(120, f.Sekunden);
         Assert.Null(t.FahrtZuletzt);
+        Assert.Equal(1, t.Fahrten);
+        Assert.Equal(f.Meter, t.FahrtMeter);
     }
 
     [Fact]

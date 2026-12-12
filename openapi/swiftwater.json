@@ -45430,6 +45430,36 @@
               "$ref": "#/components/schemas/AnzahlDto"
             },
             "description": "Zuletzt gewählte Einrückoption je Teilnahme."
+          },
+          "suchgebiet": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Teilnahmen, bei denen die Person das Suchgebiet erreicht hat (EK-06).",
+            "format": "int32",
+            "default": 0
+          },
+          "fahrten": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Erkannte Fahrten (EK-05).",
+            "format": "int32",
+            "default": 0
+          },
+          "fahrtMeter": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "description": "Fahrstrecke in Metern (Luftlinie je Abschnitt).",
+            "format": "double",
+            "default": 0
           }
         },
         "description": "Kennzahlen einer Person (LO-05, LO-06)."

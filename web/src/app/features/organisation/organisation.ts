@@ -8,7 +8,8 @@ import {
   input,
   resource,
 } from '@angular/core';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import { Bereich, Verwaltungsnavigation } from './verwaltungsnavigation';
 import { TranslocoDirective } from '@jsverse/transloco';
 import { fehlerSchluessel } from '../../core/fehler';
 import { OrganisationKontext } from './organisation-kontext';
@@ -29,8 +30,8 @@ export const FAELLIGKEITEN_MS = 60_000;
   imports: [
     TranslocoDirective,
     RouterLink,
-    RouterLinkActive,
     RouterOutlet,
+    Verwaltungsnavigation,
     Meldung,
     Alarm,
     Versionszeile,
@@ -48,169 +49,12 @@ export const FAELLIGKEITEN_MS = 60_000;
           }
           <h1 translate="no">{{ rechte.value().name }}</h1>
         </div>
-        <nav class="reiter" [attr.aria-label]="t('organisation.bereiche')">
-          <a routerLink="." [routerLinkActiveOptions]="{ exact: true }" routerLinkActive="aktiv">
-            {{ t('organisation.uebersicht') }}
-          </a>
-          <a routerLink="einsaetze" routerLinkActive="aktiv" data-test="nav-einsaetze">{{
-            t('einsatz.titel')
-          }}</a>
-          <a routerLink="dokumente" routerLinkActive="aktiv" data-test="nav-dokumente">{{
-            t('dokumente.titel')
-          }}</a>
-          <a
-            routerLink="meine-einsaetze"
-            routerLinkActive="aktiv"
-            data-test="nav-meine-einsaetze"
-            >{{ t('meine_einsaetze.titel') }}</a
-          >
-          @if (benutzer()) {
-            <a routerLink="mitglieder" routerLinkActive="aktiv">{{
-              t('organisation.mitglieder')
-            }}</a>
-          }
-          @if (benutzer() || rollen()) {
-            <a routerLink="rollen" routerLinkActive="aktiv">{{ t('organisation.rollen') }}</a>
-          }
-          @if (benutzer()) {
-            <a routerLink="richtlinie" routerLinkActive="aktiv">{{
-              t('organisation.richtlinie')
-            }}</a>
-          }
-          @if (gruppen()) {
-            <a routerLink="gruppen" routerLinkActive="aktiv">{{ t('gruppen.titel') }}</a>
-          }
-          @if (abwesenheiten()) {
-            <a routerLink="abwesenheiten" routerLinkActive="aktiv">{{
-              t('verfuegbarkeit.verwaltung_titel')
-            }}</a>
-          }
-          @if (ausbildung()) {
-            <a routerLink="ausbildung" routerLinkActive="aktiv">{{ t('ausbildung.titel') }}</a>
-          }
-          @if (einstellungen()) {
-            <a routerLink="einstellungen" routerLinkActive="aktiv">{{
-              t('einstellungen.titel')
-            }}</a>
-          }
-          @if (einsatz()) {
-            <a routerLink="einsatztypen" routerLinkActive="aktiv">{{ t('einsatztyp.titel') }}</a>
-            <a routerLink="einsatzkraefte" routerLinkActive="aktiv">{{
-              t('einsatzkraefte.titel')
-            }}</a>
-            <a routerLink="vorlagen-externe" routerLinkActive="aktiv">{{ t('vorlage.titel') }}</a>
-            <a routerLink="status" routerLinkActive="aktiv">{{ t('statuseinstellungen.titel') }}</a>
-          }
-          @if (einsatz() || einstellungen()) {
-            <a routerLink="funktionen" routerLinkActive="aktiv">{{ t('funktion.titel') }}</a>
-          }
-          @if (karte() || geo()) {
-            <a routerLink="standorte" routerLinkActive="aktiv">{{ t('standorte.titel') }}</a>
-          }
-          @if (karte() || einstellungen() || geo()) {
-            <a routerLink="lage" routerLinkActive="aktiv">{{ t('lageeinstellungen.titel') }}</a>
-          }
-          @if (karte() || einstellungen()) {
-            <a routerLink="sicherheit" routerLinkActive="aktiv">{{
-              t('sicherheitseinstellungen.titel')
-            }}</a>
-          }
-          @if (konnektivitaet()) {
-            <a routerLink="konnektivitaet" routerLinkActive="aktiv">{{
-              t('konnektivitaet.titel')
-            }}</a>
-          }
-          @if (erreichbarkeit()) {
-            <a routerLink="erreichbarkeit" routerLinkActive="aktiv">{{
-              t('erreichbarkeit.titel')
-            }}</a>
-          }
-          @if (checklisten()) {
-            <a routerLink="checklisten" routerLinkActive="aktiv" data-test="nav-checklisten">{{
-              t('checklisten.titel')
-            }}</a>
-          }
-          @if (planungen()) {
-            <a routerLink="planungen" routerLinkActive="aktiv" data-test="nav-planungen">{{
-              t('planungen.titel')
-            }}</a>
-          }
-          @if (konzepte()) {
-            <a routerLink="konzepte" routerLinkActive="aktiv" data-test="nav-konzepte">{{
-              t('konzepte.titel')
-            }}</a>
-          }
-          @if (dokumente()) {
-            <a routerLink="ablage" routerLinkActive="aktiv">{{ t('ablageverwaltung.titel') }}</a>
-          }
-          @if (einstellungen()) {
-            <a routerLink="fotos" routerLinkActive="aktiv">{{ t('fotoeinstellungen.titel') }}</a>
-          }
-          @if (statistik()) {
-            <a routerLink="statistik" routerLinkActive="aktiv" data-test="nav-statistik">{{
-              t('statistik.titel')
-            }}</a>
-          }
-          @if (reviewEinrichtung()) {
-            <a
-              routerLink="review-einrichtung"
-              routerLinkActive="aktiv"
-              data-test="nav-review-einrichtung"
-              >{{ t('review.einrichtung') }}</a
-            >
-          }
-          @if (einsicht()) {
-            <a routerLink="einsicht" routerLinkActive="aktiv" data-test="nav-einsicht">{{
-              t('einsicht.titel')
-            }}</a>
-          }
-          @if (anonymisierung()) {
-            <a
-              routerLink="anonymisierung"
-              routerLinkActive="aktiv"
-              data-test="nav-anonymisierung"
-              >{{ t('anonymisierung.titel') }}</a
-            >
-          }
-          @if (aufzeichnungen()) {
-            <a
-              routerLink="aufzeichnungen"
-              routerLinkActive="aktiv"
-              data-test="nav-aufzeichnungen"
-              >{{ t('aufzeichnung.verwaltung') }}</a
-            >
-          }
-          @if (rechtliches()) {
-            <a routerLink="rechtliches" routerLinkActive="aktiv" data-test="nav-rechtliches">{{
-              t('rechtliches.verwaltung')
-            }}</a>
-          }
-          @if (datenschutz()) {
-            <a routerLink="datenschutz" routerLinkActive="aktiv" data-test="nav-datenschutz">{{
-              t('datenschutz.titel')
-            }}</a>
-          }
-          @if (konnektivitaet()) {
-            <a routerLink="partner" routerLinkActive="aktiv" data-test="nav-partner">{{
-              t('foederation.titel')
-            }}</a>
-          }
-          @if (assistent()) {
-            <a routerLink="assistent" routerLinkActive="aktiv" data-test="nav-assistent">{{
-              t('assistent.titel')
-            }}</a>
-          }
-          @if (versionen()) {
-            <a routerLink="versionen" routerLinkActive="aktiv" data-test="nav-versionen">{{
-              t('versionen.titel')
-            }}</a>
-          }
-          @if (applog()) {
-            <a routerLink="applog" routerLinkActive="aktiv">{{ t('applog.titel') }}</a>
-          }
-          <a routerLink="kalender" routerLinkActive="aktiv">{{ t('kalender.titel') }}</a>
-        </nav>
-        <router-outlet />
+        <div class="verwaltung">
+          <sw-verwaltungsnavigation [bereiche]="bereiche()" />
+          <div class="inhalt">
+            <router-outlet />
+          </div>
+        </div>
         <sw-alarm [mandant]="mandant()" />
         <footer class="org-fuss">
           <a [routerLink]="['/rechtliches', mandant()]" data-test="link-rechtliches">{{
@@ -235,6 +79,16 @@ export const FAELLIGKEITEN_MS = 60_000;
       background: #fff;
       padding: 0.2rem;
       border-radius: 0.25rem;
+    }
+    .verwaltung {
+      display: grid;
+      gap: 1.2rem;
+    }
+    @media (min-width: 900px) {
+      .verwaltung {
+        grid-template-columns: 15rem minmax(0, 1fr);
+        align-items: start;
+      }
     }
     .org-fuss {
       margin-top: 2rem;
@@ -315,6 +169,95 @@ export class Organisation {
     }, FAELLIGKEITEN_MS);
     inject(DestroyRef).onDestroy(() => clearInterval(zeitgeber));
   }
+
+  /** Bereiche nach Kategorien, soweit die eigenen Rechte sie erlauben (VW-01, VW-02). */
+  protected readonly bereiche = computed<Bereich[]>(() => {
+    const b: Bereich[] = [];
+    const neu = (
+      wenn: boolean,
+      kategorie: Bereich['kategorie'],
+      pfad: string,
+      titel: string,
+      test?: string,
+    ): void => {
+      if (wenn) {
+        b.push({ pfad, titel, kategorie, test });
+      }
+    };
+    neu(true, 'allgemein', '.', 'organisation.uebersicht');
+    neu(true, 'allgemein', 'einsaetze', 'einsatz.titel', 'nav-einsaetze');
+    neu(true, 'allgemein', 'dokumente', 'dokumente.titel', 'nav-dokumente');
+    neu(true, 'allgemein', 'meine-einsaetze', 'meine_einsaetze.titel', 'nav-meine-einsaetze');
+    neu(true, 'allgemein', 'kalender', 'kalender.titel');
+    neu(this.benutzer(), 'personen', 'mitglieder', 'organisation.mitglieder');
+    neu(this.benutzer() || this.rollen(), 'personen', 'rollen', 'organisation.rollen');
+    neu(this.benutzer(), 'personen', 'richtlinie', 'organisation.richtlinie');
+    neu(this.gruppen(), 'personen', 'gruppen', 'gruppen.titel');
+    neu(this.abwesenheiten(), 'personen', 'abwesenheiten', 'verfuegbarkeit.verwaltung_titel');
+    neu(this.ausbildung(), 'personen', 'ausbildung', 'ausbildung.titel');
+    neu(this.einsatz(), 'einsatz', 'einsatztypen', 'einsatztyp.titel');
+    neu(this.einsatz(), 'einsatz', 'einsatzkraefte', 'einsatzkraefte.titel');
+    neu(this.einsatz(), 'einsatz', 'vorlagen-externe', 'vorlage.titel');
+    neu(this.einsatz(), 'einsatz', 'status', 'statuseinstellungen.titel');
+    neu(this.einsatz() || this.einstellungen(), 'funktionen', 'funktionen', 'funktion.titel');
+    neu(this.einstellungen(), 'funktionen', 'einstellungen', 'einstellungen.titel');
+    neu(this.einstellungen(), 'funktionen', 'fotos', 'fotoeinstellungen.titel');
+    neu(this.assistent(), 'funktionen', 'assistent', 'assistent.titel', 'nav-assistent');
+    neu(this.karte() || this.geo(), 'karte', 'standorte', 'standorte.titel');
+    neu(
+      this.karte() || this.einstellungen() || this.geo(),
+      'karte',
+      'lage',
+      'lageeinstellungen.titel',
+    );
+    neu(
+      this.karte() || this.einstellungen(),
+      'karte',
+      'sicherheit',
+      'sicherheitseinstellungen.titel',
+    );
+    neu(this.statistik(), 'auswertung', 'statistik', 'statistik.titel', 'nav-statistik');
+    neu(
+      this.aufzeichnungen(),
+      'auswertung',
+      'aufzeichnungen',
+      'aufzeichnung.verwaltung',
+      'nav-aufzeichnungen',
+    );
+    neu(
+      this.reviewEinrichtung(),
+      'auswertung',
+      'review-einrichtung',
+      'review.einrichtung',
+      'nav-review-einrichtung',
+    );
+    neu(this.einsicht(), 'auswertung', 'einsicht', 'einsicht.titel', 'nav-einsicht');
+    neu(
+      this.anonymisierung(),
+      'auswertung',
+      'anonymisierung',
+      'anonymisierung.titel',
+      'nav-anonymisierung',
+    );
+    neu(this.checklisten(), 'uebungen', 'checklisten', 'checklisten.titel', 'nav-checklisten');
+    neu(this.planungen(), 'uebungen', 'planungen', 'planungen.titel', 'nav-planungen');
+    neu(this.konzepte(), 'uebungen', 'konzepte', 'konzepte.titel', 'nav-konzepte');
+    neu(
+      this.rechtliches(),
+      'rechtliches',
+      'rechtliches',
+      'rechtliches.verwaltung',
+      'nav-rechtliches',
+    );
+    neu(this.datenschutz(), 'rechtliches', 'datenschutz', 'datenschutz.titel', 'nav-datenschutz');
+    neu(this.dokumente(), 'dokumente', 'ablage', 'ablageverwaltung.titel');
+    neu(this.konnektivitaet(), 'konnektivitaet', 'konnektivitaet', 'konnektivitaet.titel');
+    neu(this.erreichbarkeit(), 'konnektivitaet', 'erreichbarkeit', 'erreichbarkeit.titel');
+    neu(this.konnektivitaet(), 'konnektivitaet', 'partner', 'foederation.titel', 'nav-partner');
+    neu(this.versionen(), 'system', 'versionen', 'versionen.titel', 'nav-versionen');
+    neu(this.applog(), 'system', 'applog', 'applog.titel');
+    return b;
+  });
 
   protected readonly fehler = fehlerSchluessel;
 }

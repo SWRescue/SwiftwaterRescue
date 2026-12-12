@@ -2657,7 +2657,10 @@
     "einsatzzeit": "Time on duty (h:min)",
     "weg": "Distance (km)",
     "einrueckoptionen": "Response options",
-    "hinweis_personen": "Time on duty from acceptance until leaving or the end of the incident; response time from alarm to first acceptance (without exercises); distance as recorded."
+    "hinweis_personen": "Time on duty from acceptance until leaving or the end of the incident; response time from alarm to first acceptance (without exercises); distance as recorded.",
+    "suchgebiet": "Search area reached",
+    "fahrten": "Drives",
+    "fahrt_km": "Distance driven"
   },
   "meine_einsaetze": {
     "titel": "My incidents",
@@ -3204,5 +3207,19 @@
     "gruppe_rolle": "By role",
     "gruppe_status": "By status",
     "verfuegbar": "{{ n }} of {{ von }} available"
+  },
+  "verwaltung_nav": {
+    "personen": "People",
+    "einsatz": "Incident",
+    "funktionen": "Features",
+    "karte": "Map & data",
+    "auswertung": "Analysis",
+    "uebungen": "Exercises",
+    "rechtliches": "Legal",
+    "dokumente": "Documents",
+    "konnektivitaet": "Connectivity",
+    "system": "System",
+    "suchen": "Search section …",
+    "keine_treffer": "No section found"
   }
 }

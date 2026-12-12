@@ -7,6 +7,9 @@ export interface AktionMeldung {
   fehler: boolean;
 }
 
+/** Wie lange eine Erfolgsmeldung stehen bleibt (VW-03); Fehler bleiben bis zur nächsten Aktion. */
+export const ERFOLG_MS = 5000;
+
 /**
  * Zustand einer Seite mit Aktionen gegen die API: Knöpfe sperren, solange etwas läuft,
  * danach Erfolg oder Fehler melden.
@@ -22,7 +25,13 @@ export class Aktion {
     try {
       await aufgabe();
       if (erfolg && !this.meldung()) {
-        this.meldung.set({ text: erfolg, fehler: false });
+        const m = { text: erfolg, fehler: false };
+        this.meldung.set(m);
+        setTimeout(() => {
+          if (this.meldung() === m) {
+            this.meldung.set(null);
+          }
+        }, ERFOLG_MS);
       }
       return true;
     } catch (fehler) {

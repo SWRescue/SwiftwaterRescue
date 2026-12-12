@@ -2657,7 +2657,10 @@
     "einsatzzeit": "Temps d'intervention (h:min)",
     "weg": "Distance (km)",
     "einrueckoptionen": "Options d'engagement",
-    "hinweis_personen": "Temps d'intervention de l'acceptation jusqu'à la sortie ou la fin de l'intervention ; temps de réaction de l'alarme à la première acceptation (sans exercices) ; distance selon l'enregistrement."
+    "hinweis_personen": "Temps d'intervention de l'acceptation jusqu'à la sortie ou la fin de l'intervention ; temps de réaction de l'alarme à la première acceptation (sans exercices) ; distance selon l'enregistrement.",
+    "suchgebiet": "Zone de recherche atteinte",
+    "fahrten": "Trajets",
+    "fahrt_km": "Distance parcourue"
   },
   "meine_einsaetze": {
     "titel": "Mes interventions",
@@ -3204,5 +3207,19 @@
     "gruppe_rolle": "Par rôle",
     "gruppe_status": "Par statut",
     "verfuegbar": "{{ n }} sur {{ von }} disponibles"
+  },
+  "verwaltung_nav": {
+    "personen": "Personnes",
+    "einsatz": "Intervention",
+    "funktionen": "Fonctions",
+    "karte": "Carte et données",
+    "auswertung": "Évaluation",
+    "uebungen": "Exercices",
+    "rechtliches": "Juridique",
+    "dokumente": "Documents",
+    "konnektivitaet": "Connectivité",
+    "system": "Système",
+    "suchen": "Rechercher une section …",
+    "keine_treffer": "Aucune section trouvée"
   }
 }

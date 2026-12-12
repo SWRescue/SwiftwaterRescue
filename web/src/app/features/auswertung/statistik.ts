@@ -219,6 +219,8 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
                     <th>{{ t('statistik.art_uebung') }}</th>
                     <th>{{ t('statistik.einsatzzeit') }}</th>
                     <th>{{ t('statistik.reaktion') }}</th>
+                    <th>{{ t('statistik.suchgebiet') }}</th>
+                    <th>{{ t('statistik.fahrten') }}</th>
                     <th>{{ t('statistik.weg') }}</th>
                     <th>{{ t('statistik.einrueckoptionen') }}</th>
                   </tr>
@@ -237,6 +239,8 @@ const lesen = (k: string): string => globalThis.localStorage?.getItem(k) ?? '';
                       <td>{{ p.uebungen }}</td>
                       <td>{{ dauer(p.sekunden) }}</td>
                       <td>{{ minuten(p.reaktionMittel) }}</td>
+                      <td>{{ p.suchgebiet ?? 0 }}</td>
+                      <td>{{ p.fahrten ?? 0 }} · {{ km(+(p.fahrtMeter ?? 0)) }}</td>
                       <td>{{ km(p.meter) }}</td>
                       <td>
                         @for (o of p.einrueckoptionen; track o.name) {
@@ -371,6 +375,9 @@ export class Statistik {
       'statistik.art_uebung',
       'statistik.einsatzzeit',
       'statistik.reaktion',
+      'statistik.suchgebiet',
+      'statistik.fahrten',
+      'statistik.fahrt_km',
       'statistik.weg',
       'statistik.einrueckoptionen',
     ].map((k) => this.transloco.translate(k));

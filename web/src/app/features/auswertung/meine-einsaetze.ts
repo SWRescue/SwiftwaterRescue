@@ -81,6 +81,14 @@ import { Art, Zeitraum, dauer, grenzen, km, minuten } from './statistik-werte';
                 <dd>{{ minuten(p.reaktionMittel) }}</dd>
               </div>
               <div>
+                <dt>{{ t('statistik.suchgebiet') }}</dt>
+                <dd>{{ p.suchgebiet ?? 0 }}</dd>
+              </div>
+              <div>
+                <dt>{{ t('statistik.fahrten') }}</dt>
+                <dd>{{ p.fahrten ?? 0 }} · {{ km(+(p.fahrtMeter ?? 0)) }}</dd>
+              </div>
+              <div>
                 <dt>{{ t('statistik.weg') }}</dt>
                 <dd>{{ km(p.meter) }}</dd>
               </div>
