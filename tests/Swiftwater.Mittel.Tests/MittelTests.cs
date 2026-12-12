@@ -251,6 +251,14 @@ internal sealed class AufzeichnungFake : IAufzeichnungsspur
         Positionen.AddRange(positionen);
         return Task.CompletedTask;
     }
+
+    public List<FahrzeugPosition> Fahrzeuge { get; } = [];
+
+    public Task FahrzeugeAsync(Guid einsatzId, IReadOnlyList<FahrzeugPosition> positionen, CancellationToken ct)
+    {
+        Fahrzeuge.AddRange(positionen);
+        return Task.CompletedTask;
+    }
 }
 
 internal sealed class OrteFake : IEinsatzorte

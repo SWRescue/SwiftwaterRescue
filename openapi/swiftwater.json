@@ -19015,6 +19015,451 @@
         }
       }
     },
+    "/api/t/{mandant}/einsaetze/{id}/fahrzeuge": {
+      "get": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Fahrzeuge im Einsatz gemäss Sichtbarkeit, mit Verbund und Personen im Fahrzeug (FZ-07, FZ-11).",
+        "operationId": "FahrzeugeImEinsatz",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugeDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/einsaetze/{id}/fahrzeuge/{fahrzeug}/traeger": {
+      "put": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Fahrzeug von Hand verladen bzw. anhängen oder abladen; Teilnehmende und Einsatzleitung (FZ-08).",
+        "operationId": "FahrzeugImEinsatzVerladen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "fahrzeug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugTraegerAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/fahrzeuge": {
+      "get": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Fahrzeuge ohne Einsatz gemäss Sichtbarkeit (FZ-07, BE-12).",
+        "operationId": "FahrzeugeOhneEinsatz",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugeDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/fahrzeuge/sichtungen": {
+      "post": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Gesehene Beacons melden (native App, FZ-04, FZ-05, FZ-09, FZ-15).",
+        "operationId": "FahrzeugeMelden",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugsichtungAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugsichtungErgebnisDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/fahrzeuge/beacons": {
+      "get": {
+        "tags": [
+          "Mittel"
+        ],
+        "summary": "Zu suchende UUIDs und Beacons der Fahrzeuge für die native App (FZ-06, FZ-12).",
+        "operationId": "BeaconsAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BeaconkonfigurationDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/t/{mandant}/verwaltung/helikopter": {
       "get": {
         "tags": [
@@ -19258,6 +19703,1612 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeuge": {
+      "get": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeugarten, Fahrzeuge und Einstellungen (FZ-02, FZ-03).",
+        "operationId": "FahrzeugverwaltungAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugverwaltungDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeug anlegen (FZ-03).",
+        "operationId": "FahrzeugAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeuge/einstellungen": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Einstellungen der Fahrzeuge ändern (FZ-04 bis FZ-09).",
+        "operationId": "FahrzeugeinstellungenAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugeinstellungenDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeugarten": {
+      "post": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeugart anlegen (FZ-02).",
+        "operationId": "FahrzeugartAnlegen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugartAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugartDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeugarten/{id}": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeugart ändern.",
+        "operationId": "FahrzeugartAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugartAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugartDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Unbenutzte Fahrzeugart löschen.",
+        "operationId": "FahrzeugartLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeuge/{id}": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeug ändern.",
+        "operationId": "FahrzeugAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FahrzeugDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeug löschen; bleibt für Replay und Einsatzlog erhalten.",
+        "operationId": "FahrzeugLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeuge/{id}/beacon": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Beacon einem Fahrzeug zuordnen («Beacon einlernen», FZ-12).",
+        "operationId": "FahrzeugBeaconZuordnen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugBeaconAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeuge/{id}/standort": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Standort von Hand setzen (FZ-03).",
+        "operationId": "FahrzeugStandortSetzen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugStandortAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/fahrzeuge/{id}/traeger": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Ausserhalb von Einsätzen verladen bzw. abladen (FZ-08).",
+        "operationId": "FahrzeugVerladen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugTraegerAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/maengel": {
+      "get": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Mängelliste: offene und in den letzten 90 Tagen behobene Mängel (CL-08).",
+        "operationId": "MaengelAbfragen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MaengellisteDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Mangel erfassen (CL-08).",
+        "operationId": "MangelErfassen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MangelAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MangelDto"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/maengel/{id}": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Mangel ändern.",
+        "operationId": "MangelAendern",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MangelAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MangelDto"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Mangel löschen.",
+        "operationId": "MangelLoeschen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/maengel/{id}/behoben": {
+      "post": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Mangel als behoben markieren (CL-08).",
+        "operationId": "MangelBeheben",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MangelBehebenAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/maengel/{id}/oeffnen": {
+      "post": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Behobenen Mangel wieder öffnen.",
+        "operationId": "MangelOeffnen",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/verwaltung/maengel/fahrzeuge/{id}/bereitschaft": {
+      "put": {
+        "tags": [
+          "Mittel-Verwaltung"
+        ],
+        "summary": "Fahrzeug als nicht einsatzbereit kennzeichnen oder freigeben (CL-09).",
+        "operationId": "FahrzeugBereitschaft",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FahrzeugBereitschaftAnfrage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
           }
         }
       }
@@ -34443,6 +36494,29 @@
         },
         "description": "Einsatz mit Aufzeichnung in der Verwaltung (AR-04, AR-05)."
       },
+      "AufnahmeDto": {
+        "required": [
+          "artId",
+          "max"
+        ],
+        "type": "object",
+        "properties": {
+          "artId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "max": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        },
+        "description": "Höchstzahl je aufgenommener Fahrzeugart; leer = unbegrenzt (FZ-02)."
+      },
       "AufzeichnungAnfrage": {
         "required": [
           "aktion"
@@ -34659,6 +36733,120 @@
           }
         },
         "description": "Ausschnitt: Umkreis (Radius in Metern um Breite/Länge) oder Rechteck (Süd, West, Nord, Ost)."
+      },
+      "BeaconkonfigurationDto": {
+        "required": [
+          "uuids",
+          "abstandEinsatzS",
+          "ausserhalbErlaubt",
+          "abstandAusserhalbMin",
+          "insassenRssi",
+          "fahrzeuge"
+        ],
+        "type": "object",
+        "properties": {
+          "uuids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Standard-UUID, weitere UUIDs und eigene UUIDs der Fahrzeuge."
+          },
+          "abstandEinsatzS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Kleinster Abstand der Meldungen im Einsatz.",
+            "format": "int32"
+          },
+          "ausserhalbErlaubt": {
+            "type": "boolean",
+            "description": "Meldungen ausserhalb von Einsätzen erlaubt."
+          },
+          "abstandAusserhalbMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Kleinster Abstand ausserhalb von Einsätzen.",
+            "format": "int32"
+          },
+          "insassenRssi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Signalstärke, ab der eine Person als «im Fahrzeug» gilt.",
+            "format": "int32"
+          },
+          "fahrzeuge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FahrzeugbeaconDto"
+            },
+            "description": "Fahrzeuge mit Beacon."
+          }
+        },
+        "description": "Was die native App sucht und wie oft sie meldet (FZ-04 bis FZ-06, FZ-12)."
+      },
+      "BeaconsichtungDto": {
+        "required": [
+          "uuid",
+          "major",
+          "minor",
+          "rssi",
+          "batterieProzent"
+        ],
+        "type": "object",
+        "properties": {
+          "uuid": {
+            "type": "string",
+            "description": "iBeacon-UUID."
+          },
+          "major": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Major.",
+            "format": "int32"
+          },
+          "minor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Minor.",
+            "format": "int32"
+          },
+          "rssi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Signalstärke in dBm.",
+            "format": "int32"
+          },
+          "batterieProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Batteriestand aus «Device Info» bzw. TLM.",
+            "format": "int32"
+          }
+        },
+        "description": "Ein gesehenes Beacon (FZ-04, FZ-15)."
       },
       "BeitrittAnfrage": {
         "required": [
@@ -38088,6 +40276,949 @@
           }
         },
         "description": "Fähigkeit anlegen oder ändern."
+      },
+      "FahrzeugAnfrage": {
+        "required": [
+          "name",
+          "beschreibung",
+          "artId",
+          "kuerzel",
+          "farbe",
+          "uuid",
+          "major",
+          "minor",
+          "mac",
+          "reihenfolge",
+          "gesamtMax"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "artId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "farbe": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "uuid": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "major": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "minor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "mac": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "gesamtMax": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        },
+        "description": "Fahrzeug anlegen oder ändern."
+      },
+      "FahrzeugartAnfrage": {
+        "required": [
+          "name",
+          "symbol",
+          "reihenfolge",
+          "aktiv",
+          "nimmtPersonen",
+          "wasserfahrzeug",
+          "aufnahmen",
+          "gesamtMax"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "aktiv": {
+            "type": "boolean"
+          },
+          "nimmtPersonen": {
+            "type": "boolean"
+          },
+          "wasserfahrzeug": {
+            "type": "boolean"
+          },
+          "aufnahmen": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/AufnahmeDto"
+            }
+          },
+          "gesamtMax": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        },
+        "description": "Fahrzeugart anlegen oder ändern."
+      },
+      "FahrzeugartDto": {
+        "required": [
+          "id",
+          "name",
+          "symbol",
+          "reihenfolge",
+          "aktiv",
+          "nimmtPersonen",
+          "wasserfahrzeug",
+          "aufnahmen",
+          "gesamtMax"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Einsatzsymbol oder leer."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Reihenfolge.",
+            "format": "int32"
+          },
+          "aktiv": {
+            "type": "boolean",
+            "description": "Aktiv."
+          },
+          "nimmtPersonen": {
+            "type": "boolean",
+            "description": "Nimmt Personen auf."
+          },
+          "wasserfahrzeug": {
+            "type": "boolean",
+            "description": "Wasserfahrzeug."
+          },
+          "aufnahmen": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AufnahmeDto"
+            },
+            "description": "Arten, die sie aufnimmt bzw. zieht."
+          },
+          "gesamtMax": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Höchstzahl über alle Arten oder leer.",
+            "format": "int32"
+          }
+        },
+        "description": "Fahrzeugart (FZ-02)."
+      },
+      "FahrzeugBeaconAnfrage": {
+        "required": [
+          "uuid",
+          "major",
+          "minor",
+          "mac"
+        ],
+        "type": "object",
+        "properties": {
+          "uuid": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "major": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "minor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "mac": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Beacon zuordnen («Beacon einlernen», FZ-12)."
+      },
+      "FahrzeugbeaconDto": {
+        "required": [
+          "id",
+          "name",
+          "uuid",
+          "major",
+          "minor",
+          "mac"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "uuid": {
+            "type": "string"
+          },
+          "major": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "minor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "mac": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Beacon eines Fahrzeugs für die native App."
+      },
+      "FahrzeugBereitschaftAnfrage": {
+        "required": [
+          "grund"
+        ],
+        "type": "object",
+        "properties": {
+          "grund": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "«Nicht einsatzbereit» setzen (Grund) oder aufheben (leer, CL-09)."
+      },
+      "FahrzeugDto": {
+        "required": [
+          "id",
+          "name",
+          "beschreibung",
+          "artId",
+          "kuerzel",
+          "farbe",
+          "uuid",
+          "major",
+          "minor",
+          "mac",
+          "reihenfolge",
+          "gesamtMax",
+          "breite",
+          "laenge",
+          "gesehen",
+          "batterieProzent",
+          "traegerId",
+          "nichtEinsatzbereit",
+          "offeneMaengel"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "beschreibung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Beschreibung."
+          },
+          "artId": {
+            "type": "string",
+            "description": "Fahrzeugart.",
+            "format": "uuid"
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel im Marker."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe #rrggbb."
+          },
+          "uuid": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "iBeacon-UUID oder leer = Standard-UUID."
+          },
+          "major": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Major.",
+            "format": "int32"
+          },
+          "minor": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Minor.",
+            "format": "int32"
+          },
+          "mac": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "MAC-Adresse des Beacons (FZ-15)."
+          },
+          "reihenfolge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Reihenfolge.",
+            "format": "int32"
+          },
+          "gesamtMax": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Übersteuert die Gesamtzahl der Art.",
+            "format": "int32"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Letzter Standort.",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Letzter Standort.",
+            "format": "double"
+          },
+          "gesehen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit der letzten Sichtung.",
+            "format": "date-time"
+          },
+          "batterieProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Batteriestand des Beacons.",
+            "format": "int32"
+          },
+          "traegerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Träger im Verbund.",
+            "format": "uuid"
+          },
+          "nichtEinsatzbereit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Grund, wenn nicht einsatzbereit."
+          },
+          "offeneMaengel": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Anzahl offener Mängel.",
+            "format": "int32"
+          }
+        },
+        "description": "Fahrzeug in der Verwaltung (FZ-03, FZ-15, CL-09)."
+      },
+      "FahrzeugeDto": {
+        "required": [
+          "sichtbar",
+          "verbindbar",
+          "blassMin",
+          "fahrzeuge"
+        ],
+        "type": "object",
+        "properties": {
+          "sichtbar": {
+            "type": "boolean",
+            "description": "Die Person darf sie sehen."
+          },
+          "verbindbar": {
+            "type": "boolean",
+            "description": "Die Person darf von Hand verladen und abladen."
+          },
+          "blassMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "description": "Blass nach so vielen Minuten ohne Sichtung.",
+            "format": "int32"
+          },
+          "fahrzeuge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FahrzeugLageDto"
+            },
+            "description": "Fahrzeuge."
+          }
+        },
+        "description": "Fahrzeuge im Einsatz bzw. ohne Einsatz (FZ-07, FZ-11)."
+      },
+      "FahrzeugeinstellungenDto": {
+        "required": [
+          "standardUuid",
+          "weitereUuids",
+          "sichtEinsatz",
+          "sichtOhneEinsatz",
+          "oeffentlich",
+          "blassMin",
+          "abstandEinsatzS",
+          "ausserhalbErlaubt",
+          "abstandAusserhalbMin",
+          "automatik",
+          "personenImFahrzeug",
+          "insassenRssi"
+        ],
+        "type": "object",
+        "properties": {
+          "standardUuid": {
+            "type": "string"
+          },
+          "weitereUuids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "sichtEinsatz": {
+            "type": "string"
+          },
+          "sichtOhneEinsatz": {
+            "type": "string"
+          },
+          "oeffentlich": {
+            "type": "boolean"
+          },
+          "blassMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "abstandEinsatzS": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "ausserhalbErlaubt": {
+            "type": "boolean"
+          },
+          "abstandAusserhalbMin": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "automatik": {
+            "type": "boolean"
+          },
+          "personenImFahrzeug": {
+            "type": "boolean"
+          },
+          "insassenRssi": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          }
+        },
+        "description": "Einstellungen der Fahrzeuge (FZ-04 bis FZ-09)."
+      },
+      "FahrzeugLageDto": {
+        "required": [
+          "id",
+          "name",
+          "kuerzel",
+          "farbe",
+          "artId",
+          "art",
+          "symbol",
+          "wasserfahrzeug",
+          "nimmtPersonen",
+          "breite",
+          "laenge",
+          "genauigkeitM",
+          "gesehen",
+          "batterieProzent",
+          "traegerId",
+          "vonHand",
+          "nichtEinsatzbereit",
+          "maengel",
+          "anBord",
+          "traeger"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "description": "Name."
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Kürzel."
+          },
+          "farbe": {
+            "type": "string",
+            "description": "Farbe."
+          },
+          "artId": {
+            "type": "string",
+            "description": "Art.",
+            "format": "uuid"
+          },
+          "art": {
+            "type": "string",
+            "description": "Name der Art."
+          },
+          "symbol": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Symbol der Art."
+          },
+          "wasserfahrzeug": {
+            "type": "boolean",
+            "description": "Wasserfahrzeug."
+          },
+          "nimmtPersonen": {
+            "type": "boolean",
+            "description": "Nimmt Personen auf."
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort der letzten Sichtung (bei aufgenommenen Fahrzeugen der des Trägers).",
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Standort.",
+            "format": "double"
+          },
+          "genauigkeitM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "description": "Genauigkeit in Metern.",
+            "format": "double"
+          },
+          "gesehen": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Zeit der letzten Sichtung.",
+            "format": "date-time"
+          },
+          "batterieProzent": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "description": "Batteriestand des Beacons.",
+            "format": "int32"
+          },
+          "traegerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Träger im Verbund.",
+            "format": "uuid"
+          },
+          "vonHand": {
+            "type": "boolean",
+            "description": "Verbund von Hand gesetzt."
+          },
+          "nichtEinsatzbereit": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Grund, wenn nicht einsatzbereit (CL-09)."
+          },
+          "maengel": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Einsatzrelevante offene Mängel (CL-09)."
+          },
+          "anBord": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Personen im Fahrzeug (FZ-09)."
+          },
+          "traeger": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Mögliche Träger zum Verladen bzw. Anhängen."
+          }
+        },
+        "description": "Ein Fahrzeug auf der Karte (FZ-01, FZ-11)."
+      },
+      "FahrzeugsichtungAnfrage": {
+        "required": [
+          "einsatzId",
+          "breite",
+          "laenge",
+          "genauigkeitM",
+          "beacons"
+        ],
+        "type": "object",
+        "properties": {
+          "einsatzId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          },
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "genauigkeitM": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "null",
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "beacons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BeaconsichtungDto"
+            }
+          }
+        },
+        "description": "Meldung der nativen App: Beacons an einem Standort; mit Einsatz nur für Teilnehmende, ohne Einsatz ohne Person (FZ-04, FZ-05)."
+      },
+      "FahrzeugsichtungErgebnisDto": {
+        "required": [
+          "erkannt",
+          "uebernommen",
+          "imFahrzeug",
+          "voll"
+        ],
+        "type": "object",
+        "properties": {
+          "erkannt": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Erkannte Fahrzeuge."
+          },
+          "uebernommen": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Fahrzeuge, deren Standort die Meldung gesetzt hat."
+          },
+          "imFahrzeug": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Fahrzeug, in dem die Person gilt (FZ-09), oder leer.",
+            "format": "uuid"
+          },
+          "voll": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Träger, die voll sind (Hinweis, FZ-08)."
+          }
+        },
+        "description": "Ergebnis einer Meldung."
+      },
+      "FahrzeugStandortAnfrage": {
+        "required": [
+          "breite",
+          "laenge"
+        ],
+        "type": "object",
+        "properties": {
+          "breite": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          },
+          "laenge": {
+            "pattern": "^-?(?:0|[1-9]\\d*)(?:\\.\\d+)?(?:[eE][+-]?\\d+)?$",
+            "type": [
+              "number",
+              "string"
+            ],
+            "format": "double"
+          }
+        },
+        "description": "Standort von Hand setzen."
+      },
+      "FahrzeugTraegerAnfrage": {
+        "required": [
+          "traegerId"
+        ],
+        "type": "object",
+        "properties": {
+          "traegerId": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "uuid"
+          }
+        },
+        "description": "Verladen bzw. anhängen (Träger) oder abladen (leer, FZ-08)."
+      },
+      "FahrzeugverwaltungDto": {
+        "required": [
+          "arten",
+          "fahrzeuge",
+          "einstellungen"
+        ],
+        "type": "object",
+        "properties": {
+          "arten": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FahrzeugartDto"
+            }
+          },
+          "fahrzeuge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FahrzeugDto"
+            }
+          },
+          "einstellungen": {
+            "$ref": "#/components/schemas/FahrzeugeinstellungenDto"
+          }
+        },
+        "description": "Fahrzeuge, Arten und Einstellungen für die Verwaltung."
       },
       "FeedbackAnfordernDto": {
         "required": [
@@ -42269,6 +45400,28 @@
         },
         "description": "Ein Luftfahrzeug auf der Karte (HE-01); Einheiten SI."
       },
+      "MaengellisteDto": {
+        "required": [
+          "fahrzeuge",
+          "maengel"
+        ],
+        "type": "object",
+        "properties": {
+          "fahrzeuge": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MangelfahrzeugDto"
+            }
+          },
+          "maengel": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MangelDto"
+            }
+          }
+        },
+        "description": "Mängelliste: offene und in den letzten 90 Tagen behobene Mängel (CL-08)."
+      },
       "MailabrufDto": {
         "required": [
           "anzahl",
@@ -42834,26 +45987,146 @@
       },
       "MangelAnfrage": {
         "required": [
-          "punktId",
-          "bemerkung",
+          "fahrzeugId",
+          "text",
           "einsatzrelevant"
         ],
         "type": "object",
         "properties": {
-          "punktId": {
+          "fahrzeugId": {
             "type": "string",
-            "description": "Punkt."
+            "format": "uuid"
           },
+          "text": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "einsatzrelevant": {
+            "type": "boolean"
+          }
+        },
+        "description": "Mangel erfassen oder ändern."
+      },
+      "MangelBehebenAnfrage": {
+        "required": [
+          "bemerkung"
+        ],
+        "type": "object",
+        "properties": {
           "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Mangel als behoben markieren."
+      },
+      "MangelDto": {
+        "required": [
+          "id",
+          "fahrzeugId",
+          "text",
+          "einsatzrelevant",
+          "erfasst",
+          "erfasstVon",
+          "behoben",
+          "behobenVon",
+          "bemerkung"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
             "type": "string",
-            "description": "Bemerkung (1 bis 500 Zeichen)."
+            "description": "Kennung.",
+            "format": "uuid"
+          },
+          "fahrzeugId": {
+            "type": "string",
+            "description": "Fahrzeug.",
+            "format": "uuid"
+          },
+          "text": {
+            "type": "string",
+            "description": "Beschreibung."
           },
           "einsatzrelevant": {
             "type": "boolean",
-            "description": "Für den Einsatz relevant."
+            "description": "Erscheint im Einsatz beim Fahrzeug."
+          },
+          "erfasst": {
+            "type": "string",
+            "description": "Erfasst am.",
+            "format": "date-time"
+          },
+          "erfasstVon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Erfasst von (Name) oder leer."
+          },
+          "behoben": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Behoben am oder leer.",
+            "format": "date-time"
+          },
+          "behobenVon": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Behoben von (Name) oder leer."
+          },
+          "bemerkung": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Bemerkung zur Behebung."
           }
         },
-        "description": "Mangel melden (CL-05)."
+        "description": "Mangel an einem Fahrzeug (CL-08)."
+      },
+      "MangelfahrzeugDto": {
+        "required": [
+          "id",
+          "name",
+          "kuerzel",
+          "farbe",
+          "nichtEinsatzbereit"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kuerzel": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "farbe": {
+            "type": "string"
+          },
+          "nichtEinsatzbereit": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        },
+        "description": "Fahrzeug in der Mängelliste."
       },
       "MarkierungAnfrage": {
         "required": [
@@ -49142,11 +52415,11 @@
         "properties": {
           "art": {
             "type": "string",
-            "description": "Person, Rettling oder Helikopter."
+            "description": "Person, Rettling, Helikopter oder Fahrzeug."
           },
           "bezug": {
             "type": "string",
-            "description": "Konto, Rettling oder ICAO-Adresse."
+            "description": "Konto, Rettling, ICAO-Adresse oder Fahrzeug."
           },
           "name": {
             "type": "string",

@@ -8,6 +8,7 @@
     <ProjectReference Include="..\Swiftwater.Mittel.Contracts\Swiftwater.Mittel.Contracts.csproj" />
     <ProjectReference Include="..\..\Lage\Swiftwater.Lage.Contracts\Swiftwater.Lage.Contracts.csproj" />
     <ProjectReference Include="..\..\Einsaetze\Swiftwater.Einsaetze.Contracts\Swiftwater.Einsaetze.Contracts.csproj" />
+    <ProjectReference Include="..\..\Identitaet\Swiftwater.Identitaet.Contracts\Swiftwater.Identitaet.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Swiftwater.Mittel.Tests" />

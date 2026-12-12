@@ -8,12 +8,15 @@ namespace Swiftwater.Mittel.Infrastructure;
 
 public static class MittelModul
 {
-    /// <summary>Registriert das Modul Mittel: Helikopter aus offenen ADS-B-Daten (Fahrzeuge folgen mit der nativen App).</summary>
+    /// <summary>Registriert das Modul Mittel: Helikopter aus offenen ADS-B-Daten und Fahrzeuge mit BLE-Beacon.</summary>
     public static IServiceCollection AddMittelModul(this IServiceCollection services)
     {
         services.AddMittelApplication();
         services.AddMandantDbContext<MittelDbContext>();
         services.AddScoped<IMittelSpeicher, MittelSpeicher>();
+        services.AddScoped<IFahrzeugSpeicher, FahrzeugSpeicher>();
+        services.AddScoped<Swiftwater.SharedKernel.IEinsatzAnonymisierung, FahrzeugAnonymisierung>();
+        services.AddScoped<Swiftwater.Einsaetze.Contracts.ITeilnahmeBeendet, FahrzeugTeilnahmeEnde>();
         services.AddSingleton<IAdsbQuelle, Adsbdienst>();
         services.AddHttpClient(Adsbdienst.HttpClientName, c =>
             {
