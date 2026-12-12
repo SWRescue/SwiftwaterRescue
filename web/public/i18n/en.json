@@ -493,7 +493,8 @@
       "station": "This gauging station does not exist.",
       "umkreis": "The radius must be between 1 and 100 km.",
       "zu_viele": "Too many personal gauging stations (max. 20).",
-      "warnung": "A value of the water level warning is outside the allowed range."
+      "warnung": "A value of the water level warning is outside the allowed range.",
+      "fliess": "A flow velocity value is out of range."
     },
     "funk": {
       "audio": "The recording is empty or too large.",
@@ -869,6 +870,9 @@
     "telefon": {
       "ungueltig": "Invalid phone number.",
       "nur_verwaltung": "The phone number is maintained by the administration."
+    },
+    "station": {
+      "unbekannt": "This gauging station is unknown."
     }
   },
   "recht": {
@@ -1220,7 +1224,9 @@
     "status": "Status reports and arrival time of responders",
     "titel": "Functions",
     "hinweis": "Switch functions of the operation app on or off per operation type.",
-    "spalte": "Function"
+    "spalte": "Function",
+    "flow": "Flow velocity from rating curve (FOEN)",
+    "flownote": "Flow velocity alerts"
   },
   "ton": {
     "horn2": "Two-tone horn (emergency vehicle)",
@@ -1561,7 +1567,8 @@
     "fz_verladen": "{{ fahrzeug }} loaded onto {{ traeger }}",
     "fz_abgeladen": "{{ fahrzeug }} unloaded from {{ traeger }}",
     "fz_angehaengt": "{{ fahrzeug }} hitched to {{ traeger }}",
-    "fz_abgehaengt": "{{ fahrzeug }} unhitched from {{ traeger }}"
+    "fz_abgehaengt": "{{ fahrzeug }} unhitched from {{ traeger }}",
+    "fliess_meldung": "Flow velocity: {{ text }}"
   },
   "lage": {
     "menue": "Menu",
@@ -3597,5 +3604,92 @@
     "ausbildung_laeuft_bald_ab": "Training expires soon",
     "ausbildung_fehlt": "Mandatory training missing",
     "checklisten": "{{anzahl}} open checklists after missions"
+  },
+  "fliess": {
+    "zustand": {
+      "bereit": "Ready",
+      "berechnung": "The station's rating curve is being calculated. This takes one to two minutes.",
+      "keine_station": "No gauging station with discharge near the LKP.",
+      "keine_kennlinie": "No rating curve can be determined for this station.",
+      "keine_werte": "The station is currently not reporting discharge.",
+      "kein_pls": "Set the LKP first."
+    },
+    "lage": {
+      "unterhalb": "downstream of the LKP",
+      "oberhalb": "upstream of the LKP",
+      "luft": "other water body, straight line"
+    },
+    "abweichung": "Expected in {{ stunden }} h: {{ spanne }}. The set flow velocity differs significantly.",
+    "diagramm": "Drift range over time",
+    "legende": "Drift range in {{ einheit }} from −12 h to +96 h; solid measured, dashed forecast, red set value.",
+    "abfluss_kurz": "Discharge m³/s",
+    "drift": "Drift range",
+    "in_h": "in {{ h }} h",
+    "jetzt": "now",
+    "vorschlag": "Suggestion: {{ wert }} (range {{ spanne }})",
+    "uebernehmen": "Apply suggestion",
+    "quelle": {
+      "profil": "Rating curve from cross sections and water level",
+      "strickler": "Estimate after Strickler (slope and bed width)",
+      "manuell": "Manual rating curve",
+      "keine": "No rating curve"
+    },
+    "quelle_text": "rating curve {{ station }}",
+    "ausgabe": "FOEN forecast of {{ zeit }}",
+    "ohne_vorhersage": "There is no discharge forecast for this station; the current discharge is carried forward.",
+    "letzte": "Last alert {{ zeit }}:",
+    "hinweis": "Guide value for the drift of a person: mean velocity of the cross section times factors. The situation on site takes precedence.",
+    "manuell": "Set manually",
+    "station": "Flow velocity {{ wert }}, drift {{ tief }} – {{ hoch }}",
+    "station_12h": "in 12 h: {{ tief }} – {{ hoch }}",
+    "verwaltung": {
+      "titel": "Flow velocity",
+      "hinweis": "The drift range is calculated from the discharge of the nearest FOEN station and its rating curve, and projected with the forecast up to 96 h.",
+      "drift": "Drift range",
+      "drift_tief": "Lower bound factor (0.5–1.0)",
+      "drift_hoch": "Upper bound factor (0.6–1.2)",
+      "marge": "Extra upper margin in %",
+      "meldungen": "Alerts",
+      "meldungen_text": "During a running incident with the function «Flow velocity alerts», alerts go to the incident command, at most every 5 minutes.",
+      "abweichung": "Deviation from %",
+      "mindest": "Deviation at least km/h",
+      "horizont": "Horizon in hours",
+      "abfluss": "Discharge changes within 3 h by %",
+      "gefahrenstufe": "Report higher danger level",
+      "neue_vorhersage": "Report new forecast with markedly higher discharge",
+      "alle": "To all participants instead of only the incident command",
+      "kennlinien": "Rating curves",
+      "kennlinien_text": "Rating curves are calculated when needed (FOEN data platform) and renewed at night. A manually set rating curve stays until it is reset.",
+      "station": "Station number",
+      "anzeigen": "Show",
+      "keine": "No rating curves yet.",
+      "uebersteuern": "Set manually",
+      "uebersteuern_text": "v = a · Q^m (v in m/s, Q in m³/s). Typical values are a 0.1–1 and m 0.2–0.5.",
+      "zuruecksetzen": "Reset to calculated",
+      "berechnen": "Recalculate",
+      "berechnen_frage": "The manually set rating curve stays in place; the calculation is for comparison only. Calculate anyway?",
+      "berechnet": "Rating curve calculated."
+    }
+  },
+  "kennlinie": {
+    "manuell": "set manually",
+    "meldung": {
+      "station_fehlt": "The station is missing on the FOEN data platform.",
+      "keine_vermessung": "No survey of the river near the station.",
+      "keine_stundenwerte": "Too few hourly values for a rating curve.",
+      "strickler": "No usable cross section, estimated after Strickler.",
+      "kein_profil": "No cross section near the station.",
+      "berechnung": "Calculating …",
+      "bafu_fehler": "The FOEN data platform is currently unreachable."
+    },
+    "aktuell": "At {{ abfluss }} m³/s: {{ wert }}",
+    "profil": "Cross section",
+    "profil_text": "Width {{ breite }} m, height {{ tiefe }} m",
+    "jetzt": "Water level now",
+    "kurve": "Velocity by discharge",
+    "kurve_text": "Mean velocity in {{ einheit }} over discharge in m³/s; dots from the measurement series, dashed the danger levels, red now.",
+    "pegel": "Level m a.s.l.",
+    "strickler": "Slope {{ gefaelle }} ‰, bed width {{ breite }} m",
+    "quelle_bafu": "Source: FOEN (measurements, river surveys, discharge forecast)"
   }
 }

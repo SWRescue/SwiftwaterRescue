@@ -30,6 +30,7 @@ import { Karte } from '../../shared/karte/karte';
 import { Meldung } from '../../shared/meldung/meldung';
 import { ALARMSTUFEN, Konfiguration } from '../einsatzkonfiguration/konfiguration';
 import { umschalten } from '../lage-verwaltung/lage-einstellungen';
+import { FliessVerwaltung } from '../umwelt/fliess-verwaltung';
 import { OrganisationKontext } from '../organisation/organisation-kontext';
 
 const KAELTESCHUTZE = ['none', 'wet', 'dry'];
@@ -67,6 +68,7 @@ interface HeliEntwurf extends HelikoptereinstellungenDto {
     DatePipe,
     Karte,
     Meldung,
+    FliessVerwaltung,
   ],
   providers: [Konfiguration],
   template: `
@@ -429,6 +431,9 @@ interface HeliEntwurf extends HelikoptereinstellungenDto {
             }
           </ul>
         </sw-karte>
+      }
+      @if (funktionenRecht()) {
+        <sw-fliess-verwaltung />
       }
       @if (karteRecht() && heli(); as h) {
         <sw-karte [titel]="t('heli.titel')">

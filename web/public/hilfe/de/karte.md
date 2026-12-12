@@ -30,6 +30,10 @@ Das Suchgebiet folgt dem Fluss abwärts, über alle Arme, und berücksichtigt di
 
 Menü → Fliessgeschwindigkeit: Den Wert eingeben oder mit zwei Punkten und der Zeit dazwischen messen. Die Geschwindigkeit bestimmt, wie weit das Suchgebiet reicht.
 
+Ist beim Einsatztyp «Fliessgeschwindigkeit nach Kennlinie» eingeschaltet, zeigt das Fenster oben einen Vorschlag: Die App nimmt die nächste BAFU-Station am Gewässer des PLS (zuerst unterhalb, dann oberhalb), rechnet aus ihrem Abfluss über die Kennlinie die mittlere Geschwindigkeit und daraus die Driftspanne einer Person. Das Diagramm zeigt die Spanne von 12 Stunden zurück bis 96 Stunden voraus (gestrichelt die Vorhersage des BAFU, rot der eingestellte Wert), die Tabelle die Werte jetzt und in 3, 12, 24 und 48 Stunden. «Vorschlag übernehmen» setzt die Mitte der Spanne. Ein Tippen auf die Station zeigt die Kennlinie mit Querprofil.
+
+Beim ersten Mal rechnet der Server die Kennlinie der Station; das dauert ein bis zwei Minuten. Mit «Meldungen zur Fliessgeschwindigkeit» erhält die Einsatzleitung eine Meldung, wenn die eingestellte Geschwindigkeit im Horizont deutlich vom Vorschlag abweicht, der Abfluss stark ändert, das BAFU eine höhere Gefahrenstufe meldet oder eine neue Vorhersage deutlich mehr Abfluss erwartet. Die Lage vor Ort hat immer Vorrang.
+
 ## Markierungen {#markierungen}
 
 Markierungen sind Punkte, Linien oder Flächen mit Symbol, Farbe und Text: Posten, Sperren, Sichtungen, Gefahren. Lange auf die Karte tippen oder Menü → neue Markierung. Posten und Flusssperren begrenzen das Suchgebiet.

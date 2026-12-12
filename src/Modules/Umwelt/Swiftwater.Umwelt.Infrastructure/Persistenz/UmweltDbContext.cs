@@ -25,6 +25,51 @@ public sealed class UmweltDbContext(DbContextOptions<UmweltDbContext> options, I
     public DbSet<Unwettermeldung> Unwettermeldungen => Set<Unwettermeldung>();
 
     public DbSet<Pegelueberwachung> Pegelueberwachungen => Set<Pegelueberwachung>();
+
+    public DbSet<Kennlinie> Kennlinien => Set<Kennlinie>();
+
+    public DbSet<Fliessueberwachung> Fliessueberwachungen => Set<Fliessueberwachung>();
+}
+
+/// <summary>Wert als JSON mit Vergleich über das JSON (erkennt Änderungen innerhalb von Listen).</summary>
+internal static class Json
+{
+    private static readonly JsonSerializerOptions Optionen = new(JsonSerializerDefaults.Web);
+
+    public static PropertyBuilder<T> AlsJson<T>(this PropertyBuilder<T> p, Func<T> leer)
+        where T : class =>
+        p.HasConversion(
+            v => JsonSerializer.Serialize(v, Optionen),
+            s => JsonSerializer.Deserialize<T>(s, Optionen) ?? leer(),
+            new ValueComparer<T>(
+                (a, c) => JsonSerializer.Serialize(a, Optionen) == JsonSerializer.Serialize(c, Optionen),
+                v => JsonSerializer.Serialize(v, Optionen).GetHashCode(StringComparison.Ordinal),
+                v => JsonSerializer.Deserialize<T>(JsonSerializer.Serialize(v, Optionen), Optionen)!));
+}
+
+internal sealed class KennlinieKonfiguration : IEntityTypeConfiguration<Kennlinie>
+{
+    public void Configure(EntityTypeBuilder<Kennlinie> b)
+    {
+        b.ToTable("Kennlinien");
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.Property(x => x.StationId).HasMaxLength(12);
+        b.Property(x => x.Name).HasMaxLength(80);
+        b.Property(x => x.Gewaesser).HasMaxLength(80);
+        b.HasIndex(x => new { x.TenantId, x.StationId }).IsUnique();
+        b.Property(x => x.Daten).AlsJson(() => Kennliniendaten.Ohne("berechnung")).IsRequired();
+    }
+}
+
+internal sealed class FliessueberwachungKonfiguration : IEntityTypeConfiguration<Fliessueberwachung>
+{
+    public void Configure(EntityTypeBuilder<Fliessueberwachung> b)
+    {
+        b.ToTable("Fliessueberwachungen");
+        b.Property(x => x.Id).ValueGeneratedNever();
+        b.HasIndex(x => x.EinsatzId).IsUnique();
+        b.Property(x => x.Zustand).AlsJson(() => new Fliesszustand()).IsRequired();
+    }
 }
 
 internal sealed class PegelueberwachungKonfiguration : IEntityTypeConfiguration<Pegelueberwachung>

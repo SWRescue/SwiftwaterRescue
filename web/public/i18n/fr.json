@@ -493,7 +493,8 @@
       "station": "Cette station de mesure n’existe pas.",
       "umkreis": "Le rayon doit être compris entre 1 et 100 km.",
       "zu_viele": "Trop de stations personnelles (20 au plus).",
-      "warnung": "Une valeur de l’alerte de niveau est hors de la plage autorisée."
+      "warnung": "Une valeur de l’alerte de niveau est hors de la plage autorisée.",
+      "fliess": "Une valeur de la vitesse d'écoulement est hors de la plage autorisée."
     },
     "funk": {
       "audio": "L’enregistrement est vide ou trop volumineux.",
@@ -869,6 +870,9 @@
     "telefon": {
       "ungueltig": "Numéro de téléphone invalide.",
       "nur_verwaltung": "Le numéro de téléphone est géré par l’administration."
+    },
+    "station": {
+      "unbekannt": "Cette station de mesure est inconnue."
     }
   },
   "recht": {
@@ -1220,7 +1224,9 @@
     "status": "Messages de statut et heure d'arrivée des intervenants",
     "titel": "Fonctions",
     "hinweis": "Activer ou désactiver les fonctions de l'app d'intervention par type d'intervention.",
-    "spalte": "Fonction"
+    "spalte": "Fonction",
+    "flow": "Vitesse d'écoulement selon la courbe de tarage (OFEV)",
+    "flownote": "Avis sur la vitesse d'écoulement"
   },
   "ton": {
     "horn2": "Avertisseur deux tons (sirène de police)",
@@ -1561,7 +1567,8 @@
     "fz_verladen": "{{ fahrzeug }} chargé sur {{ traeger }}",
     "fz_abgeladen": "{{ fahrzeug }} déchargé de {{ traeger }}",
     "fz_angehaengt": "{{ fahrzeug }} attelé à {{ traeger }}",
-    "fz_abgehaengt": "{{ fahrzeug }} dételé de {{ traeger }}"
+    "fz_abgehaengt": "{{ fahrzeug }} dételé de {{ traeger }}",
+    "fliess_meldung": "Vitesse d'écoulement : {{ text }}"
   },
   "lage": {
     "menue": "Menu",
@@ -3597,5 +3604,92 @@
     "ausbildung_laeuft_bald_ab": "Formation bientôt expirée",
     "ausbildung_fehlt": "Formation obligatoire manquante",
     "checklisten": "{{anzahl}} listes de contrôle ouvertes après des interventions"
+  },
+  "fliess": {
+    "zustand": {
+      "bereit": "Prêt",
+      "berechnung": "La courbe de tarage de la station est en cours de calcul. Cela prend une à deux minutes.",
+      "keine_station": "Aucune station mesurant le débit à proximité du DPC.",
+      "keine_kennlinie": "Aucune courbe de tarage ne peut être déterminée pour cette station.",
+      "keine_werte": "La station ne fournit actuellement aucun débit.",
+      "kein_pls": "Définir d'abord le DPC."
+    },
+    "lage": {
+      "unterhalb": "en aval du DPC",
+      "oberhalb": "en amont du DPC",
+      "luft": "autre cours d'eau, à vol d'oiseau"
+    },
+    "abweichung": "Attendu dans {{ stunden }} h : {{ spanne }}. La vitesse d'écoulement réglée s'en écarte nettement.",
+    "diagramm": "Plage de dérive dans le temps",
+    "legende": "Plage de dérive en {{ einheit }} de −12 h à +96 h ; trait plein mesuré, pointillé prévision, rouge valeur réglée.",
+    "abfluss_kurz": "Débit m³/s",
+    "drift": "Plage de dérive",
+    "in_h": "dans {{ h }} h",
+    "jetzt": "maintenant",
+    "vorschlag": "Proposition : {{ wert }} (plage {{ spanne }})",
+    "uebernehmen": "Reprendre la proposition",
+    "quelle": {
+      "profil": "Courbe de tarage d'après les profils en travers et le niveau",
+      "strickler": "Estimation selon Strickler (pente et largeur du lit)",
+      "manuell": "Courbe de tarage manuelle",
+      "keine": "Aucune courbe de tarage"
+    },
+    "quelle_text": "courbe de tarage {{ station }}",
+    "ausgabe": "Prévision OFEV du {{ zeit }}",
+    "ohne_vorhersage": "Il n'y a pas de prévision de débit pour cette station ; le débit actuel est reporté.",
+    "letzte": "Dernier avis {{ zeit }} :",
+    "hinweis": "Valeur indicative pour la dérive d'une personne : vitesse moyenne de la section multipliée par des facteurs. La situation sur place prime.",
+    "manuell": "Définir manuellement",
+    "station": "Vitesse d'écoulement {{ wert }}, dérive {{ tief }} – {{ hoch }}",
+    "station_12h": "dans 12 h : {{ tief }} – {{ hoch }}",
+    "verwaltung": {
+      "titel": "Vitesse d'écoulement",
+      "hinweis": "La plage de dérive est calculée à partir du débit de la station OFEV la plus proche et de sa courbe de tarage, puis prolongée avec la prévision jusqu'à 96 h.",
+      "drift": "Plage de dérive",
+      "drift_tief": "Facteur limite inférieure (0,5–1,0)",
+      "drift_hoch": "Facteur limite supérieure (0,6–1,2)",
+      "marge": "Marge supplémentaire en haut en %",
+      "meldungen": "Avis",
+      "meldungen_text": "Pendant une intervention en cours avec la fonction « Avis sur la vitesse d'écoulement », les avis sont envoyés à la direction d'intervention, au plus toutes les 5 minutes.",
+      "abweichung": "Écart à partir de %",
+      "mindest": "Écart au moins km/h",
+      "horizont": "Horizon en heures",
+      "abfluss": "Le débit varie en 3 h de %",
+      "gefahrenstufe": "Signaler un degré de danger plus élevé",
+      "neue_vorhersage": "Signaler une nouvelle prévision avec un débit nettement plus élevé",
+      "alle": "À tous les participants au lieu de la seule direction d'intervention",
+      "kennlinien": "Courbes de tarage",
+      "kennlinien_text": "Les courbes de tarage sont calculées au besoin (plateforme de données OFEV) et renouvelées la nuit. Une courbe définie manuellement reste jusqu'à sa réinitialisation.",
+      "station": "Numéro de station",
+      "anzeigen": "Afficher",
+      "keine": "Pas encore de courbes de tarage.",
+      "uebersteuern": "Définir manuellement",
+      "uebersteuern_text": "v = a · Q^m (v en m/s, Q en m³/s). Valeurs typiques : a 0,1–1 et m 0,2–0,5.",
+      "zuruecksetzen": "Revenir à la courbe calculée",
+      "berechnen": "Recalculer",
+      "berechnen_frage": "La courbe définie manuellement reste en place ; le calcul sert uniquement de comparaison. Calculer quand même ?",
+      "berechnet": "Courbe de tarage calculée."
+    }
+  },
+  "kennlinie": {
+    "manuell": "définie manuellement",
+    "meldung": {
+      "station_fehlt": "La station manque sur la plateforme de données OFEV.",
+      "keine_vermessung": "Aucun relevé du cours d'eau à proximité de la station.",
+      "keine_stundenwerte": "Trop peu de valeurs horaires pour une courbe de tarage.",
+      "strickler": "Aucun profil en travers utilisable, estimation selon Strickler.",
+      "kein_profil": "Aucun profil en travers à proximité de la station.",
+      "berechnung": "Calcul en cours …",
+      "bafu_fehler": "La plateforme de données OFEV est actuellement inaccessible."
+    },
+    "aktuell": "À {{ abfluss }} m³/s : {{ wert }}",
+    "profil": "Profil en travers",
+    "profil_text": "Largeur {{ breite }} m, hauteur {{ tiefe }} m",
+    "jetzt": "Niveau actuel",
+    "kurve": "Vitesse selon le débit",
+    "kurve_text": "Vitesse moyenne en {{ einheit }} selon le débit en m³/s ; points de la série de mesures, pointillés les degrés de danger, rouge maintenant.",
+    "pegel": "Niveau m s.m.",
+    "strickler": "Pente {{ gefaelle }} ‰, largeur du lit {{ breite }} m",
+    "quelle_bafu": "Source : OFEV (mesures, relevés des cours d'eau, prévision des débits)"
   }
 }

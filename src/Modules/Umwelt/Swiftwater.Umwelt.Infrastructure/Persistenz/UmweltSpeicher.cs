@@ -60,5 +60,20 @@ internal sealed class UmweltSpeicher(UmweltDbContext db) : IUmweltSpeicher
 
     public void Hinzufuegen(Pegelueberwachung ueberwachung) => db.Pegelueberwachungen.Add(ueberwachung);
 
+    public async Task<Kennlinie?> KennlinieAsync(string stationId, CancellationToken ct) =>
+        db.Kennlinien.Local.FirstOrDefault(x => x.StationId == stationId)
+        ?? await db.Kennlinien.FirstOrDefaultAsync(x => x.StationId == stationId, ct);
+
+    public async Task<IReadOnlyList<Kennlinie>> KennlinienAsync(CancellationToken ct) =>
+        await db.Kennlinien.OrderBy(x => x.Gewaesser).ThenBy(x => x.Name).ToListAsync(ct);
+
+    public void Hinzufuegen(Kennlinie kennlinie) => db.Kennlinien.Add(kennlinie);
+
+    public async Task<Fliessueberwachung?> FliessueberwachungAsync(Guid einsatzId, CancellationToken ct) =>
+        db.Fliessueberwachungen.Local.FirstOrDefault(x => x.EinsatzId == einsatzId)
+        ?? await db.Fliessueberwachungen.FirstOrDefaultAsync(x => x.EinsatzId == einsatzId, ct);
+
+    public void Hinzufuegen(Fliessueberwachung ueberwachung) => db.Fliessueberwachungen.Add(ueberwachung);
+
     public Task SpeichernAsync(CancellationToken ct) => db.SaveChangesAsync(ct);
 }

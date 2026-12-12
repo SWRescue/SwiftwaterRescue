@@ -110,6 +110,8 @@ Notruf, Totmann, Richtwerte der Wasserzeit nach Wassertemperatur, Messstationen 
 
 Unter «Pegel und Abfluss» stellst du auch die Warnung bei steigendem Pegel ein: ein oder aus, Anstieg des Abflusses in Prozent, Anstieg des Pegels in Zentimetern (für Stationen ohne Abfluss), Zeitfenster, Umkreis flussaufwärts (0 = keine Stationen flussaufwärts) und Warnung bei höherer Gefahrenstufe. Die Eigenschaft «Schwallbetrieb (Kraftwerk)» für feste Standorte legt die App beim ersten Öffnen der festen Standorte einmal an; weitere Eigenschaften mit der Wirkung «Schwallbetrieb» sind möglich.
 
+Unter «Fliessgeschwindigkeit» stellst du die Driftspanne (Faktoren für Unter- und Obergrenze, Zusatzmarge) und die Meldungen ein (Abweichung in Prozent und mindestens in km/h, Horizont, Änderung des Abflusses in 3 Stunden, höhere Gefahrenstufe, neue Vorhersage, an alle Teilnehmenden). Darunter stehen die Kennlinien der Stationen: Mit der Stationsnummer lässt sich jede Station anzeigen und berechnen. Eine Kennlinie kannst du von Hand setzen (v = a · Q^m) und später auf die berechnete zurücksetzen; berechnete Kennlinien erneuert der Server nachts nach 30 Tagen.
+
 ## Konnektivität {#konnektivitaet}
 
 Push, E-Mail-Versand, E-Mail-Alarm (Postfach, Regeln), Funk und Konferenz.

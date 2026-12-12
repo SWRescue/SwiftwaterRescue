@@ -294,6 +294,7 @@ internal sealed class HydrodatenQuelle(IHttpClientFactory http, TimeProvider zei
                 {
                     var stufe = 1;
                     var schwellen = false;
+                    var liste = new List<double>();
                     for (var i = 1; i <= 4; i++)
                     {
                         var sText = Hydro.Text(p, $"wl_{i}");
@@ -308,6 +309,7 @@ internal sealed class HydrodatenQuelle(IHttpClientFactory http, TimeProvider zei
                             s /= 1000;
                         }
 
+                        liste.Add(s);
                         if (hauptwert >= s)
                         {
                             stufe = i + 1;
@@ -316,7 +318,7 @@ internal sealed class HydrodatenQuelle(IHttpClientFactory http, TimeProvider zei
 
                     if (schwellen)
                     {
-                        w = w with { Gefahrenstufe = stufe };
+                        w = w with { Gefahrenstufe = stufe, AbflussSchwellen = masl ? null : liste };
                     }
                 }
 

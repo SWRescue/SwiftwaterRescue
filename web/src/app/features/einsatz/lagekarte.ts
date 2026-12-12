@@ -31,6 +31,11 @@ import { fahrzeugeImEinsatz } from '../../core/api/generiert/fn/mittel/fahrzeuge
 import { fahrzeugImEinsatzVerladen } from '../../core/api/generiert/fn/mittel/fahrzeug-im-einsatz-verladen';
 import { FahrzeugLageDto } from '../../core/api/generiert/models/fahrzeug-lage-dto';
 import { einsatzMessstationenAbfragen } from '../../core/api/generiert/fn/sicherheit/einsatz-messstationen-abfragen';
+import { fliessvorhersageAbfragen } from '../../core/api/generiert/fn/sicherheit/fliessvorhersage-abfragen';
+import { fliessgeschwindigkeitenAbfragen } from '../../core/api/generiert/fn/sicherheit/fliessgeschwindigkeiten-abfragen';
+import { kennlinieAbfragen } from '../../core/api/generiert/fn/sicherheit/kennlinie-abfragen';
+import { KennlinieDto } from '../../core/api/generiert/models/kennlinie-dto';
+import { Fliess, Kennlinie } from '../umwelt/fliess';
 import { LuftfahrzeugDto } from '../../core/api/generiert/models/luftfahrzeug-dto';
 import { MessstationDto } from '../../core/api/generiert/models/messstation-dto';
 import { SitzungService } from '../../core/anmeldung/sitzung.service';
@@ -275,6 +280,8 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
     Sicherheitsleiste,
     Wasserzeit,
     Pegel,
+    Fliess,
+    Kennlinie,
     Funk,
     Fotos,
     ChecklistenFenster,
@@ -870,6 +877,23 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
               }
             }
             @case ('fliess') {
+              @if (an('hydro') && an('flow')) {
+                @if (kennlinie(); as k) {
+                  <sw-kennlinie [kennlinie]="k" [einheit]="einheiten.einheit()" />
+                  <button data-test="kennlinie-zurueck" (click)="kennlinie.set(null)">
+                    {{ t('allgemein.zurueck') }}
+                  </button>
+                } @else {
+                  <sw-fliess
+                    [daten]="fliessVorhersage.value() ?? null"
+                    [einheit]="einheiten.einheit()"
+                    [bearbeiten]="teilnehmend()"
+                    (uebernehmen)="vorschlagUebernehmen($event)"
+                    (kennlinie)="kennlinieZeigen($event)"
+                  />
+                }
+                <h3>{{ t('fliess.manuell') }}</h3>
+              }
               <label>
                 {{ t(einheiten.eingabeKmh() ? 'lage.fliess_kmh' : 'lage.fliess_ms') }}
                 <input
@@ -1228,6 +1252,28 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                   @case ('station') {
                     <h3 translate="no">{{ a.s.gewaesser }}, {{ a.s.name }}</h3>
                     <p>{{ stationText(a.s) }}</p>
+                    @if (stationsgeschwindigkeit(a.s.id); as g) {
+                      <p data-test="station-fliess">
+                        {{
+                          t('fliess.station', {
+                            wert: geschwindigkeit(g.geschwindigkeit),
+                            tief: geschwindigkeit(g.drift.tief),
+                            hoch: geschwindigkeit(g.drift.hoch),
+                          })
+                        }}
+                        @if (g.in12h; as d) {
+                          <br />
+                          <small>
+                            {{
+                              t('fliess.station_12h', {
+                                tief: geschwindigkeit(d.tief),
+                                hoch: geschwindigkeit(d.hoch),
+                              })
+                            }}
+                          </small>
+                        }
+                      </p>
+                    }
                     @if (a.s.messzeit) {
                       <p class="hinweis">
                         {{ t('umwelt.messzeit', { zeit: (a.s.messzeit | date: 'short') }) }}
@@ -1783,6 +1829,20 @@ export class Lagekarte {
     params: () => (this.an('hydro') ? this.params() : undefined),
     loader: ({ params }) => this.api.invoke(einsatzMessstationenAbfragen, params),
   });
+  /** Fliessgeschwindigkeit nach Kennlinie und Abflussvorhersage (PA-09, PA-10, PA-12); prüft auch die Meldungen. */
+  protected readonly fliessVorhersage = resource({
+    params: () => (this.an('hydro') && this.an('flow') ? this.params() : undefined),
+    loader: ({ params }) => this.api.invoke(fliessvorhersageAbfragen, params),
+  });
+  /** Geschwindigkeit an den Stationen mit Kennlinie (Anzeige beim Antippen). */
+  protected readonly stationsgeschwindigkeiten = resource({
+    params: () =>
+      this.an('hydro') && this.an('flow') && this.params()
+        ? { mandant: this.params()!.mandant }
+        : undefined,
+    loader: ({ params }) => this.api.invoke(fliessgeschwindigkeitenAbfragen, params),
+  });
+  protected readonly kennlinie = signal<KennlinieDto | null>(null);
   /** Alle Warnungen für die Kartenebene (UW-01, UW-09). */
   protected readonly unwetterKarte = resource({
     params: () => {
@@ -2538,6 +2598,18 @@ export class Lagekarte {
       // Der Server prüft dabei auch die Pegelwarnung (PA-18), höchstens alle 5 Minuten
       if (sekunden % 150 === 0 && this.an('hydro')) {
         this.pegel.reload();
+      }
+      // Fliessgeschwindigkeit: alle 5 Minuten, solange die Kennlinie berechnet wird alle 20 s (PA-12)
+      const fz = this.fliessVorhersage.value()?.zustand;
+      if (
+        this.an('hydro') &&
+        this.an('flow') &&
+        (sekunden % 300 === 0 || (fz === 'berechnung' && sekunden % 20 === 0))
+      ) {
+        this.fliessVorhersage.reload();
+        if (sekunden % 900 === 0) {
+          this.stationsgeschwindigkeiten.reload();
+        }
       }
       if (sekunden % 120 === 0 && this.an('meteo')) {
         this.unwetterEinsatz.reload();
@@ -3927,18 +3999,52 @@ export class Lagekarte {
     this.fenster.set('fliess');
   }
 
+  /** Vorschlag der Kennlinie (Mitte der Driftspanne) als Fliessgeschwindigkeit setzen (PA-10). */
+  protected vorschlagUebernehmen(ms: number): void {
+    this.fliessKmh = Math.round(vonMs(ms, this.einheiten.einheit()) * 10) / 10;
+    const d = this.fliessVorhersage.value();
+    void this.fliessSetzen(
+      ms,
+      this.text('fliess.quelle_text', { station: d ? `${d.gewaesser}, ${d.name}` : '' }),
+    );
+  }
+
+  protected async kennlinieZeigen(station: string): Promise<void> {
+    const p = this.params();
+    if (!p) {
+      return;
+    }
+    try {
+      this.kennlinie.set(await this.api.invoke(kennlinieAbfragen, { mandant: p.mandant, station }));
+    } catch {
+      this.kennlinie.set(null);
+    }
+  }
+
+  protected stationsgeschwindigkeit(id: string) {
+    return this.stationsgeschwindigkeiten.value()?.find((g) => g.stationId === id) ?? null;
+  }
+
+  protected geschwindigkeit(ms: number | string): string {
+    return geschwindigkeitText(ms, this.einheiten.einheit(), this.transloco.getActiveLang());
+  }
+
   protected async fliessSpeichern(): Promise<void> {
-    const kmh = Number(this.fliessKmh);
+    await this.fliessSetzen(nachMs(Number(this.fliessKmh), this.einheiten.einheit()), null);
+  }
+
+  private async fliessSetzen(ms: number, quelle: string | null): Promise<void> {
     if (
       await this.aktion.ausfuehren('lage.gespeichert', () =>
         this.api.invoke(fliessgeschwindigkeitSetzen, {
           ...this.params()!,
-          body: { meterProSekunde: nachMs(kmh, this.einheiten.einheit()), quelle: null },
+          body: { meterProSekunde: ms, quelle },
         }),
       )
     ) {
       this.fenster.set(null);
       this.bild.reload();
+      this.fliessVorhersage.reload();
     }
   }
 

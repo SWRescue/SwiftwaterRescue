@@ -10,6 +10,7 @@ internal sealed class UmweltDatenquellen : IDatenquellen
         [
             new("hydro", "Hydrologische Daten", "Bundesamt für Umwelt BAFU", "https://www.hydrodaten.admin.ch", "Open Government Data, mit Quellenangabe"),
             new("hydro", "existenz.ch API", "BAFU über existenz.ch", "https://api.existenz.ch", "Open Government Data, mit Quellenangabe"),
+            new("hydro", "Datenplattform (Flussvermessung, Stundenwerte) und Abflussvorhersage", "Bundesamt für Umwelt BAFU", "https://data.bafu.admin.ch", "Open Government Data, mit Quellenangabe"),
             new("unwetter", "Unwetterwarnungen über MeteoAlarm", "MeteoSchweiz", "https://meteoalarm.org/en/live/page/redistribution-of-data", "CC BY 4.0"),
         ]);
 }

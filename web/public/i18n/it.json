@@ -493,7 +493,8 @@
       "station": "Questa stazione di misura non esiste.",
       "umkreis": "Il raggio deve essere tra 1 e 100 km.",
       "zu_viele": "Troppe stazioni personali (max. 20).",
-      "warnung": "Un valore dell’avviso di livello è fuori dall’intervallo consentito."
+      "warnung": "Un valore dell’avviso di livello è fuori dall’intervallo consentito.",
+      "fliess": "Un valore della velocità di deflusso è fuori dall'intervallo consentito."
     },
     "funk": {
       "audio": "La registrazione è vuota o troppo grande.",
@@ -869,6 +870,9 @@
     "telefon": {
       "ungueltig": "Numero di telefono non valido.",
       "nur_verwaltung": "Il numero di telefono è gestito dall’amministrazione."
+    },
+    "station": {
+      "unbekannt": "Questa stazione di misura non è nota."
     }
   },
   "recht": {
@@ -1220,7 +1224,9 @@
     "status": "Segnalazioni di stato e ora di arrivo dei soccorritori",
     "titel": "Funzioni",
     "hinweis": "Attivare o disattivare le funzioni dell'app d'intervento per tipo d'intervento.",
-    "spalte": "Funzione"
+    "spalte": "Funzione",
+    "flow": "Velocità di deflusso secondo la scala di deflusso (UFAM)",
+    "flownote": "Avvisi sulla velocità di deflusso"
   },
   "ton": {
     "horn2": "Tromba bitonale (sirena d'emergenza)",
@@ -1561,7 +1567,8 @@
     "fz_verladen": "{{ fahrzeug }} caricato su {{ traeger }}",
     "fz_abgeladen": "{{ fahrzeug }} scaricato da {{ traeger }}",
     "fz_angehaengt": "{{ fahrzeug }} agganciato a {{ traeger }}",
-    "fz_abgehaengt": "{{ fahrzeug }} sganciato da {{ traeger }}"
+    "fz_abgehaengt": "{{ fahrzeug }} sganciato da {{ traeger }}",
+    "fliess_meldung": "Velocità di deflusso: {{ text }}"
   },
   "lage": {
     "menue": "Menu",
@@ -3597,5 +3604,92 @@
     "ausbildung_laeuft_bald_ab": "Formazione in scadenza",
     "ausbildung_fehlt": "Formazione obbligatoria mancante",
     "checklisten": "{{anzahl}} checklist aperte dopo interventi"
+  },
+  "fliess": {
+    "zustand": {
+      "bereit": "Pronto",
+      "berechnung": "La scala di deflusso della stazione è in calcolo. Ci vogliono uno o due minuti.",
+      "keine_station": "Nessuna stazione con portata vicino all'UPV.",
+      "keine_kennlinie": "Per questa stazione non è possibile determinare una scala di deflusso.",
+      "keine_werte": "La stazione al momento non fornisce la portata.",
+      "kein_pls": "Impostare prima l'UPV."
+    },
+    "lage": {
+      "unterhalb": "a valle dell'UPV",
+      "oberhalb": "a monte dell'UPV",
+      "luft": "altro corso d'acqua, in linea d'aria"
+    },
+    "abweichung": "Prevista tra {{ stunden }} h: {{ spanne }}. La velocità di deflusso impostata si discosta nettamente.",
+    "diagramm": "Intervallo di deriva nel tempo",
+    "legende": "Intervallo di deriva in {{ einheit }} da −12 h a +96 h; linea continua misurato, tratteggiata previsione, rosso valore impostato.",
+    "abfluss_kurz": "Portata m³/s",
+    "drift": "Intervallo di deriva",
+    "in_h": "tra {{ h }} h",
+    "jetzt": "ora",
+    "vorschlag": "Proposta: {{ wert }} (intervallo {{ spanne }})",
+    "uebernehmen": "Applica proposta",
+    "quelle": {
+      "profil": "Scala di deflusso da sezioni trasversali e livello",
+      "strickler": "Stima secondo Strickler (pendenza e larghezza dell'alveo)",
+      "manuell": "Scala di deflusso manuale",
+      "keine": "Nessuna scala di deflusso"
+    },
+    "quelle_text": "scala di deflusso {{ station }}",
+    "ausgabe": "Previsione UFAM del {{ zeit }}",
+    "ohne_vorhersage": "Per questa stazione non c'è previsione di portata; vale la portata attuale.",
+    "letzte": "Ultimo avviso {{ zeit }}:",
+    "hinweis": "Valore indicativo per la deriva di una persona: velocità media della sezione per dei fattori. La situazione sul posto ha la precedenza.",
+    "manuell": "Imposta manualmente",
+    "station": "Velocità di deflusso {{ wert }}, deriva {{ tief }} – {{ hoch }}",
+    "station_12h": "tra 12 h: {{ tief }} – {{ hoch }}",
+    "verwaltung": {
+      "titel": "Velocità di deflusso",
+      "hinweis": "L'intervallo di deriva è calcolato dalla portata della stazione UFAM più vicina e dalla sua scala di deflusso, e proiettato con la previsione fino a 96 h.",
+      "drift": "Intervallo di deriva",
+      "drift_tief": "Fattore limite inferiore (0,5–1,0)",
+      "drift_hoch": "Fattore limite superiore (0,6–1,2)",
+      "marge": "Margine aggiuntivo superiore in %",
+      "meldungen": "Avvisi",
+      "meldungen_text": "Durante un intervento in corso con la funzione «Avvisi sulla velocità di deflusso», gli avvisi vanno alla direzione d'intervento, al massimo ogni 5 minuti.",
+      "abweichung": "Scostamento da %",
+      "mindest": "Scostamento almeno km/h",
+      "horizont": "Orizzonte in ore",
+      "abfluss": "La portata varia in 3 h del %",
+      "gefahrenstufe": "Segnalare un grado di pericolo più alto",
+      "neue_vorhersage": "Segnalare una nuova previsione con portata nettamente più alta",
+      "alle": "A tutti i partecipanti invece che solo alla direzione d'intervento",
+      "kennlinien": "Scale di deflusso",
+      "kennlinien_text": "Le scale di deflusso sono calcolate quando servono (piattaforma dati UFAM) e rinnovate di notte. Una scala impostata manualmente resta finché non viene reimpostata.",
+      "station": "Numero di stazione",
+      "anzeigen": "Mostra",
+      "keine": "Ancora nessuna scala di deflusso.",
+      "uebersteuern": "Imposta manualmente",
+      "uebersteuern_text": "v = a · Q^m (v in m/s, Q in m³/s). Valori tipici: a 0,1–1 e m 0,2–0,5.",
+      "zuruecksetzen": "Ripristina quella calcolata",
+      "berechnen": "Ricalcola",
+      "berechnen_frage": "La scala impostata manualmente resta valida; il calcolo serve solo per confronto. Calcolare comunque?",
+      "berechnet": "Scala di deflusso calcolata."
+    }
+  },
+  "kennlinie": {
+    "manuell": "impostata manualmente",
+    "meldung": {
+      "station_fehlt": "La stazione manca sulla piattaforma dati UFAM.",
+      "keine_vermessung": "Nessun rilievo del corso d'acqua vicino alla stazione.",
+      "keine_stundenwerte": "Troppo pochi valori orari per una scala di deflusso.",
+      "strickler": "Nessuna sezione trasversale utilizzabile, stima secondo Strickler.",
+      "kein_profil": "Nessuna sezione trasversale vicino alla stazione.",
+      "berechnung": "Calcolo in corso …",
+      "bafu_fehler": "La piattaforma dati UFAM non è al momento raggiungibile."
+    },
+    "aktuell": "A {{ abfluss }} m³/s: {{ wert }}",
+    "profil": "Sezione trasversale",
+    "profil_text": "Larghezza {{ breite }} m, altezza {{ tiefe }} m",
+    "jetzt": "Livello attuale",
+    "kurve": "Velocità secondo la portata",
+    "kurve_text": "Velocità media in {{ einheit }} rispetto alla portata in m³/s; punti dalla serie di misure, tratteggiati i gradi di pericolo, rosso ora.",
+    "pegel": "Livello m s.l.m.",
+    "strickler": "Pendenza {{ gefaelle }} ‰, larghezza dell'alveo {{ breite }} m",
+    "quelle_bafu": "Fonte: UFAM (misure, rilievi dei corsi d'acqua, previsione delle portate)"
   }
 }

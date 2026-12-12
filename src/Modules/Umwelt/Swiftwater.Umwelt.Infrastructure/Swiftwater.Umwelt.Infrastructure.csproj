@@ -15,6 +15,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\Swiftwater.Infrastructure\Swiftwater.Infrastructure.csproj" />
     <ProjectReference Include="..\Swiftwater.Umwelt.Application\Swiftwater.Umwelt.Application.csproj" />
+    <ProjectReference Include="..\..\Plattform\Swiftwater.Plattform.Contracts\Swiftwater.Plattform.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="Swiftwater.Umwelt.Tests" />
