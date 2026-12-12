@@ -1,3 +1,9 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Deaktiviert } from '../../shared/verwaltung/deaktiviert';
+import { Ladefehler } from '../../shared/verwaltung/ladefehler';
+import { Listenleiste, passt } from '../../shared/verwaltung/listenleiste';
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -37,16 +43,30 @@ interface Entwurf {
 /** Vorlagen für externe Einsatzkräfte (EX-02): Kürzel, Farbe, Spezialrolle und optional fester Standort. */
 @Component({
   selector: 'sw-vorlagen-externe',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [
+    NgTemplateOutlet,
+    Listenleiste,
+    Deaktiviert,
+    Ladefehler,
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    Karte,
+    Meldung,
+  ],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
-      <div class="knoepfe">
-        <h2>{{ t('vorlage.titel') }}</h2>
-        <button type="button" (click)="neu()" data-test="vorlage-neu">
-          {{ t('vorlage.neu') }}
-        </button>
-      </div>
+      <sw-listenleiste
+        [titel]="t('vorlage.titel')"
+        [neuText]="t('vorlage.neu')"
+        [anzahl]="(vorlagen.value() ?? []).length"
+        [(suche)]="suche"
+        test="vorlage-neu"
+        (neu)="neu()"
+      />
+      <sw-ladefehler [fehler]="vorlagen.error()" (erneut)="vorlagen.reload()" />
       <p class="hinweis">{{ t('vorlage.hinweis') }}</p>
       @if (aktion.meldung(); as m) {
         <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'" data-test="meldung">{{
@@ -58,7 +78,7 @@ interface Entwurf {
       }
       @if (entwurf(); as e) {
         <sw-karte>
-          <form (ngSubmit)="speichern(e)" data-test="vorlage-form">
+          <form swAenderungen (ngSubmit)="speichern(e)" data-test="vorlage-form">
             <label class="feld">
               {{ t('vorlage.name') }}
               <input name="name" [(ngModel)]="e.name" required maxlength="80" />
@@ -143,27 +163,8 @@ interface Entwurf {
       <div class="tabelle">
         <table class="liste" data-test="vorlagen">
           <tbody>
-            @for (v of vorlagen.value() ?? []; track v.id) {
-              <tr>
-                <td>
-                  @if (v.farbe) {
-                    <span class="punkt" [style.background]="farbe(v.farbe)"></span>
-                  }
-                  <span translate="no">{{ v.name }}</span>
-                  @if (v.kuerzel) {
-                    <span class="chip" translate="no">{{ v.kuerzel }}</span>
-                  }
-                  @if (!v.aktiv) {
-                    <span class="chip">{{ t('einsatztyp.inaktiv') }}</span>
-                  }
-                </td>
-                <td translate="no">{{ rollenname(v.spezialrolleId) }}</td>
-                <td>
-                  <button type="button" (click)="bearbeiten(v)">
-                    {{ t('organisation.bearbeiten') }}
-                  </button>
-                </td>
-              </tr>
+            @for (v of aktive(); track v.id) {
+              <ng-container *ngTemplateOutlet="zeile; context: { $implicit: v }" />
             } @empty {
               <tr>
                 <td class="hinweis">{{ t('vorlage.keine') }}</td>
@@ -172,6 +173,36 @@ interface Entwurf {
           </tbody>
         </table>
       </div>
+      <sw-deaktiviert [anzahl]="deaktivierte().length" schluessel="vorlagen-externe">
+        <div class="tabelle">
+          <table class="liste" data-test="vorlagen-deaktiviert">
+            <tbody>
+              @for (v of deaktivierte(); track v.id) {
+                <ng-container *ngTemplateOutlet="zeile; context: { $implicit: v }" />
+              }
+            </tbody>
+          </table>
+        </div>
+      </sw-deaktiviert>
+      <ng-template #zeile let-v>
+        <tr>
+          <td>
+            @if (v.farbe) {
+              <span class="punkt" [style.background]="farbe(v.farbe)"></span>
+            }
+            <span translate="no">{{ v.name }}</span>
+            @if (v.kuerzel) {
+              <span class="chip" translate="no">{{ v.kuerzel }}</span>
+            }
+          </td>
+          <td translate="no">{{ rollenname(v.spezialrolleId) }}</td>
+          <td>
+            <button type="button" (click)="bearbeiten(v)">
+              {{ t('organisation.bearbeiten') }}
+            </button>
+          </td>
+        </tr>
+      </ng-template>
     </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -190,6 +221,12 @@ export class VorlagenExterne {
     params: () => this.kontext.kennung() || undefined,
     loader: ({ params: mandant }) => this.api.invoke(vorlagenExterneAbfragen, { mandant }),
   });
+  protected readonly suche = signal('');
+  private readonly gefiltert = computed(() =>
+    (this.vorlagen.value() ?? []).filter((v) => passt(this.suche(), v.name, v.kuerzel)),
+  );
+  protected readonly aktive = computed(() => this.gefiltert().filter((v) => v.aktiv));
+  protected readonly deaktivierte = computed(() => this.gefiltert().filter((v) => !v.aktiv));
   protected readonly spezialrollen = computed(() =>
     (this.konfiguration.daten.value()?.spezialrollen ?? []).filter((r) => r.aktiv),
   );

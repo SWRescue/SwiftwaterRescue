@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -34,7 +36,15 @@ interface Entwurf {
 /** Geodaten-Quellen der Plattform (KA-15): Reihenfolge, Ein/Aus, Overpass-Server, Zwischenspeicher, Test und Statistik. */
 @Component({
   selector: 'sw-geodaten-quellen',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+  ],
   template: `
     <section *transloco="let t">
       <h2>{{ t('geodaten.titel') }}</h2>
@@ -50,7 +60,7 @@ interface Entwurf {
       @if (quellen.value(); as q) {
         @if (entwurf(); as e) {
           <sw-karte>
-            <form (ngSubmit)="speichern(e)" data-test="geodaten-form">
+            <form swAenderungen (ngSubmit)="speichern(e)" data-test="geodaten-form">
               <div class="tabelle">
                 <table class="liste">
                   <tbody>

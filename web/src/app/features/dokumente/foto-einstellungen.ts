@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -21,7 +23,7 @@ import { OrganisationKontext } from '../organisation/organisation-kontext';
 /** Verwaltung «Fotos» mit dem Recht «Funktionen einstellen»: Speicher je Einsatz, Bildgrösse und Qualität (FO-02). */
 @Component({
   selector: 'sw-foto-einstellungen',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [AenderungenMelden, Zahlbereich, TranslocoDirective, FormsModule, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('fotoeinstellungen.titel') }}</h2>
@@ -35,7 +37,7 @@ import { OrganisationKontext } from '../organisation/organisation-kontext';
       }
       @if (wert(); as w) {
         <sw-karte [titel]="t('fotoeinstellungen.titel')">
-          <form (ngSubmit)="speichern(w)" data-test="foto-einstellungen">
+          <form swAenderungen (ngSubmit)="speichern(w)" data-test="foto-einstellungen">
             <label class="feld">
               {{ t('fotoeinstellungen.speicher_mb') }}
               <input

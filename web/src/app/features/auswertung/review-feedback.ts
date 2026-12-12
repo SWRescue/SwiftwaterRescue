@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -42,7 +44,16 @@ export function logFiltern(
  */
 @Component({
   selector: 'sw-review-feedback',
-  imports: [TranslocoDirective, DatePipe, FormsModule, Karte, Meldung, FeedbackFelder],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    DatePipe,
+    FormsModule,
+    Karte,
+    Meldung,
+    FeedbackFelder,
+  ],
   template: `
     <sw-karte *transloco="let t">
       <div class="reiter" role="tablist">
@@ -118,7 +129,12 @@ export function logFiltern(
             }
 
             @if (d.darfAnfordern) {
-              <form (ngSubmit)="anfordern()" class="anfordern" data-test="fb-anfordern-form">
+              <form
+                swAenderungen
+                (ngSubmit)="anfordern()"
+                class="anfordern"
+                data-test="fb-anfordern-form"
+              >
                 <label>
                   {{ t('review.feedback_tage') }}
                   <input

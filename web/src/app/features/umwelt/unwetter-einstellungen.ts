@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -25,7 +27,15 @@ import { UNWETTER_TYPEN } from './unwetter';
 /** Einstellungen der Unwetterwarnungen (UW-07, UW-08) mit Stand und Test der Quelle (UW-03). */
 @Component({
   selector: 'sw-unwetter-einstellungen',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+  ],
   template: `
     <ng-container *transloco="let t">
       <sw-karte [titel]="t('unwetter.verwaltung.titel')" data-test="unwetter-einstellungen">
@@ -36,7 +46,7 @@ import { UNWETTER_TYPEN } from './unwetter';
           <sw-meldung>{{ t(fehler(daten.error())) }}</sw-meldung>
         }
         @if (entwurf(); as e) {
-          <form (ngSubmit)="speichern(e)" data-test="unwetter-form">
+          <form swAenderungen (ngSubmit)="speichern(e)" data-test="unwetter-form">
             <p class="hinweis">{{ t('unwetter.verwaltung.hinweis') }}</p>
             <fieldset>
               <legend>{{ t('unwetter.verwaltung.typen') }}</legend>

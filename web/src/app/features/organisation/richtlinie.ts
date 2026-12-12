@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,10 +22,10 @@ import { Meldung } from '../../shared/meldung/meldung';
 /** Passwortregeln und Pflicht zum zweiten Faktor der Organisation (KO-08, KO-12). */
 @Component({
   selector: 'sw-richtlinie',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [AenderungenMelden, Zahlbereich, TranslocoDirective, FormsModule, Karte, Meldung],
   template: `
     <sw-karte *transloco="let t" [titel]="t('organisation.richtlinie')">
-      <form (ngSubmit)="speichern()" data-test="richtlinie">
+      <form swAenderungen (ngSubmit)="speichern()" data-test="richtlinie">
         @if (entwurf(); as r) {
           <label class="feld">
             {{ t('richtlinie.min_laenge') }}

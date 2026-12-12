@@ -1,3 +1,6 @@
+import { NgTemplateOutlet } from '@angular/common';
+import { Deaktiviert } from '../../shared/verwaltung/deaktiviert';
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -32,7 +35,16 @@ interface Entwurf {
 /** Einsatzgruppen: Name, Farbe, Mitglieder; aktive und deaktivierte getrennt (EI-13, EI-24). */
 @Component({
   selector: 'sw-gruppen',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung, Name],
+  imports: [
+    NgTemplateOutlet,
+    Deaktiviert,
+    AenderungenMelden,
+    TranslocoDirective,
+    FormsModule,
+    Karte,
+    Meldung,
+    Name,
+  ],
   template: `
     <section *transloco="let t">
       <div class="knoepfe">
@@ -47,7 +59,7 @@ interface Entwurf {
 
       @if (entwurf(); as e) {
         <sw-karte>
-          <form (ngSubmit)="speichern()" data-test="gruppe-form">
+          <form swAenderungen (ngSubmit)="speichern()" data-test="gruppe-form">
             <label class="feld">
               {{ t('gruppen.name') }}
               <input name="name" [(ngModel)]="e.name" required maxlength="100" />
@@ -111,57 +123,60 @@ interface Entwurf {
         </sw-karte>
       }
 
-      @for (liste of [aktive(), deaktivierte()]; track $index) {
-        @if ($index === 1 && liste.length) {
-          <h3>{{ t('gruppen.deaktiviert') }}</h3>
-        }
+      <div class="tabelle">
+        <table class="liste" data-test="gruppen">
+          <tbody>
+            @for (gruppe of aktive(); track gruppe.id) {
+              <ng-container *ngTemplateOutlet="zeile; context: { $implicit: gruppe }" />
+            } @empty {
+              <tr>
+                <td class="hinweis">{{ t('gruppen.keine') }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      <sw-deaktiviert [anzahl]="deaktivierte().length" schluessel="gruppen">
         <div class="tabelle">
-          <table class="liste" [attr.data-test]="$index === 0 ? 'gruppen' : 'gruppen-deaktiviert'">
+          <table class="liste" data-test="gruppen-deaktiviert">
             <tbody>
-              @for (gruppe of liste; track gruppe.id) {
-                <tr>
-                  <td>
-                    <span class="punkt" [style.background]="farbe(gruppe.farbe)"></span>
-                    <span translate="no">{{ gruppe.name }}</span>
-                  </td>
-                  <td>
-                    <details>
-                      <summary>
-                        {{ t('gruppen.anzahl', { anzahl: gruppe.mitglieder.length }) }}
-                      </summary>
-                      @for (id of gruppe.mitglieder; track id) {
-                        <div>
-                          <sw-name [kontoId]="id" />
-                          @if (deaktiviert().has(id)) {
-                            <span class="chip schlecht">{{
-                              t('organisation.status_deaktiviert')
-                            }}</span>
-                          } @else if (nichtEinsatzfaehig().get(id); as grund) {
-                            <span class="chip warnung">{{
-                              t('verfuegbarkeit.grund.' + grund)
-                            }}</span>
-                          }
-                        </div>
-                      }
-                    </details>
-                  </td>
-                  <td>
-                    <button type="button" (click)="bearbeiten(gruppe)">
-                      {{ t('organisation.bearbeiten') }}
-                    </button>
-                  </td>
-                </tr>
-              } @empty {
-                @if ($index === 0) {
-                  <tr>
-                    <td class="hinweis">{{ t('gruppen.keine') }}</td>
-                  </tr>
-                }
+              @for (gruppe of deaktivierte(); track gruppe.id) {
+                <ng-container *ngTemplateOutlet="zeile; context: { $implicit: gruppe }" />
               }
             </tbody>
           </table>
         </div>
-      }
+      </sw-deaktiviert>
+      <ng-template #zeile let-gruppe>
+        <tr>
+          <td>
+            <span class="punkt" [style.background]="farbe(gruppe.farbe)"></span>
+            <span translate="no">{{ gruppe.name }}</span>
+          </td>
+          <td>
+            <details>
+              <summary>
+                {{ t('gruppen.anzahl', { anzahl: gruppe.mitglieder.length }) }}
+              </summary>
+              @for (id of gruppe.mitglieder; track id) {
+                <div>
+                  <sw-name [kontoId]="id" />
+                  @if (deaktiviert().has(id)) {
+                    <span class="chip schlecht">{{ t('organisation.status_deaktiviert') }}</span>
+                  } @else if (nichtEinsatzfaehig().get(id); as grund) {
+                    <span class="chip warnung">{{ t('verfuegbarkeit.grund.' + grund) }}</span>
+                  }
+                </div>
+              }
+            </details>
+          </td>
+          <td>
+            <button type="button" (click)="bearbeiten(gruppe)">
+              {{ t('organisation.bearbeiten') }}
+            </button>
+          </td>
+        </tr>
+      </ng-template>
     </section>
   `,
   changeDetection: ChangeDetectionStrategy.OnPush,

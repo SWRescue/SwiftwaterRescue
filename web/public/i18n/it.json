@@ -14,7 +14,10 @@
     "aktiv": "Attivo",
     "inaktiv": "inattivo",
     "bearbeiten": "Modifica",
-    "entfernen": "Rimuovi"
+    "entfernen": "Rimuovi",
+    "deaktiviert": "Disattivati ({{ anzahl }})",
+    "erneut": "Riprova",
+    "standard": "Predefinito {{ wert }}"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3532,5 +3535,11 @@
     "navigation": "Navigazione",
     "laden_fehler": "Impossibile caricare le postazioni fisse.",
     "keine_standorte": "Nessuna postazione fissa attiva."
+  },
+  "verwaltung_aenderungen": {
+    "leiste": "Modifiche non salvate",
+    "frage": "Scartare le modifiche non salvate?\n\nLe modifiche in questa sezione andranno perse.",
+    "verwerfen": "Scarta",
+    "bleiben": "Continua a modificare"
   }
 }

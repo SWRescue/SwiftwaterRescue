@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -55,7 +57,7 @@ const ZUGRIFFE = ['lesen', 'redaktion', 'vorschlagen'] as const;
  */
 @Component({
   selector: 'sw-ablage-verwaltung',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [AenderungenMelden, Zahlbereich, TranslocoDirective, FormsModule, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('ablageverwaltung.titel') }}</h2>
@@ -136,7 +138,7 @@ const ZUGRIFFE = ['lesen', 'redaktion', 'vorschlagen'] as const;
         <sw-karte
           [titel]="t(f.id ? 'ablageverwaltung.ordner_bearbeiten' : 'ablageverwaltung.neuer_ordner')"
         >
-          <form (ngSubmit)="speichern(f)" data-test="ordner-form">
+          <form swAenderungen (ngSubmit)="speichern(f)" data-test="ordner-form">
             <label class="feld">
               {{ t('ablageverwaltung.name') }}
               <input name="name" required maxlength="80" [(ngModel)]="f.name" />
@@ -222,7 +224,7 @@ const ZUGRIFFE = ['lesen', 'redaktion', 'vorschlagen'] as const;
 
       @if (einstellungen(); as e) {
         <sw-karte [titel]="t('ablageverwaltung.einstellungen')">
-          <form (ngSubmit)="einstellungenSpeichern(e)" data-test="einstellungen">
+          <form swAenderungen (ngSubmit)="einstellungenSpeichern(e)" data-test="einstellungen">
             @if (daten.value(); as d) {
               <p class="hinweis">
                 {{ t('ablageverwaltung.belegt', { mb: gr(d.belegtBytes), max: e.speicherMb }) }}

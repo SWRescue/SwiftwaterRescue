@@ -1,3 +1,4 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -50,7 +51,7 @@ const LEER: RechtlichesDto = {
 /** Verwaltung «Rechtliches» (RC-05, RC-06; Recht «legal»): Angaben für Impressum und Datenschutz und Logo. */
 @Component({
   selector: 'sw-rechtliches-verwaltung',
-  imports: [TranslocoDirective, FormsModule, RouterLink, Karte, Meldung],
+  imports: [AenderungenMelden, TranslocoDirective, FormsModule, RouterLink, Karte, Meldung],
   template: `
     <section *transloco="let t">
       <h2>{{ t('rechtliches.verwaltung') }}</h2>
@@ -67,7 +68,7 @@ const LEER: RechtlichesDto = {
         <sw-meldung>{{ t(fehler(e)) }}</sw-meldung>
       }
       <sw-karte>
-        <form (ngSubmit)="speichern()" data-test="rechtliches-form">
+        <form swAenderungen (ngSubmit)="speichern()" data-test="rechtliches-form">
           @for (f of kurz; track f) {
             <label class="feld">
               {{ t('rechtliches.feld_' + f) }}

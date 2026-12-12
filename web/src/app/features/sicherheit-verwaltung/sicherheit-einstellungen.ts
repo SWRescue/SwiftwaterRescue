@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -57,7 +59,15 @@ interface HeliEntwurf extends HelikoptereinstellungenDto {
  */
 @Component({
   selector: 'sw-sicherheit-einstellungen',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Karte, Meldung],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    FormsModule,
+    DatePipe,
+    Karte,
+    Meldung,
+  ],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -69,7 +79,7 @@ interface HeliEntwurf extends HelikoptereinstellungenDto {
       }
       @if (funktionenRecht() && sicherheit(); as e) {
         <sw-karte [titel]="t('sicherheitseinstellungen.notruf')">
-          <form (ngSubmit)="sicherheitSpeichern(e)" data-test="sicherheit-form">
+          <form swAenderungen (ngSubmit)="sicherheitSpeichern(e)" data-test="sicherheit-form">
             <label class="feld">
               {{ t('sicherheitseinstellungen.empfaenger') }}
               <select name="empf" [(ngModel)]="e.daten.notruf.empfaenger">
@@ -333,7 +343,7 @@ interface HeliEntwurf extends HelikoptereinstellungenDto {
       }
       @if (funktionenRecht() && umwelt(); as u) {
         <sw-karte [titel]="t('umwelt.pegel')">
-          <form (ngSubmit)="umweltSpeichern(u)" data-test="umwelt-form">
+          <form swAenderungen (ngSubmit)="umweltSpeichern(u)" data-test="umwelt-form">
             <label class="feld">
               {{ t('sicherheitseinstellungen.umkreis_km') }}
               <input name="uumk" type="number" min="1" max="100" [(ngModel)]="u.umkreisKm" />
@@ -422,7 +432,7 @@ interface HeliEntwurf extends HelikoptereinstellungenDto {
       }
       @if (karteRecht() && heli(); as h) {
         <sw-karte [titel]="t('heli.titel')">
-          <form (ngSubmit)="heliSpeichern(h)" data-test="heli-form">
+          <form swAenderungen (ngSubmit)="heliSpeichern(h)" data-test="heli-form">
             <label class="feld zeile">
               <input name="han" type="checkbox" [(ngModel)]="h.an" />
               {{ t('heli.hauptschalter') }}

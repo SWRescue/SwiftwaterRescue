@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -41,7 +43,7 @@ const TYP_VORGABE: StatustypDto = {
 /** Statusmeldungen und Eintreffzeit (ST-01 bis ST-10): Statusliste, Berechnung, Routingdienst, Radien je Typ, Ziele je Einrückoption. */
 @Component({
   selector: 'sw-status-einstellungen',
-  imports: [TranslocoDirective, FormsModule, Karte, Meldung],
+  imports: [AenderungenMelden, Zahlbereich, TranslocoDirective, FormsModule, Karte, Meldung],
   providers: [Konfiguration],
   template: `
     <section *transloco="let t">
@@ -56,7 +58,7 @@ const TYP_VORGABE: StatustypDto = {
         <sw-meldung>{{ t(fehler(daten.error())) }}</sw-meldung>
       }
       @if (entwurf(); as e) {
-        <form (ngSubmit)="speichern(e)" data-test="status-form">
+        <form swAenderungen (ngSubmit)="speichern(e)" data-test="status-form">
           <sw-karte>
             <h3>{{ t('statuseinstellungen.liste') }}</h3>
             <div class="tabelle">

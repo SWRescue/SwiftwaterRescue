@@ -14,7 +14,10 @@
     "aktiv": "Active",
     "inaktiv": "inactive",
     "bearbeiten": "Edit",
-    "entfernen": "Remove"
+    "entfernen": "Remove",
+    "deaktiviert": "Deactivated ({{ anzahl }})",
+    "erneut": "Try again",
+    "standard": "Default {{ wert }}"
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3532,5 +3535,11 @@
     "navigation": "Navigation",
     "laden_fehler": "The fixed locations could not be loaded.",
     "keine_standorte": "No active fixed locations."
+  },
+  "verwaltung_aenderungen": {
+    "leiste": "Unsaved changes",
+    "frage": "Discard unsaved changes?\n\nThe changes in this section will be lost.",
+    "verwerfen": "Discard",
+    "bleiben": "Keep editing"
   }
 }

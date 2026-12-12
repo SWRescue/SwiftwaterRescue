@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -68,7 +70,16 @@ export function tageLesen(text: unknown): number | null {
 /** Anonymisierung (LO-03, LO-07 bis LO-11, LO-23); Recht «Anonymisieren». */
 @Component({
   selector: 'sw-anonymisierung-verwaltung',
-  imports: [TranslocoDirective, DatePipe, FormsModule, Karte, Meldung, StatistikFilterFelder],
+  imports: [
+    AenderungenMelden,
+    Zahlbereich,
+    TranslocoDirective,
+    DatePipe,
+    FormsModule,
+    Karte,
+    Meldung,
+    StatistikFilterFelder,
+  ],
   template: `
     <section *transloco="let t">
       <h2>{{ t('anonymisierung.titel') }}</h2>
@@ -117,7 +128,7 @@ export function tageLesen(text: unknown): number | null {
 
       @if (reiter() === 'einstellung') {
         <sw-karte>
-          <form (ngSubmit)="speichern()" data-test="anonymisierung-form">
+          <form swAenderungen (ngSubmit)="speichern()" data-test="anonymisierung-form">
             <p class="hinweis">{{ t('anonymisierung.fristen_hinweis') }}</p>
             @for (s of stufen(); track s.stufe; let i = $index) {
               <fieldset [attr.data-test]="'stufe-' + s.stufe">

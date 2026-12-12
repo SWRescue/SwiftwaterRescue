@@ -4,6 +4,14 @@ Die Bereiche der Verwaltung stehen links in der Organisation, gegliedert nach Ka
 
 Hinweise wie «Gespeichert.» verschwinden nach wenigen Sekunden von selbst; Fehler bleiben stehen. Vor dem Entfernen fragt der Knopf nach («Wirklich entfernen?»).
 
+Alle Bereiche sind gleich aufgebaut:
+
+- **Leiste oben**: Titel, «+ Neu …» und bei längeren Listen ein Suchfeld.
+- **Deaktiviert (N)**: Deaktivierte Einträge (z. B. Einsatzgruppen, Einrückoptionen, Spezialrollen, Vorlagen für Externe, Fahrzeugarten, feste Standorte) stehen getrennt in einer zugeklappten Gruppe. Das Gerät merkt sich, welche Gruppen aufgeklappt sind.
+- **Ungespeicherte Änderungen**: Sobald ein Formular geändert ist, zeigt eine gelbe Leiste «Ungespeicherte Änderungen». Wer den Bereich wechselt, wird gefragt, ob die Änderungen verworfen werden sollen; beim Schliessen der Seite fragt der Browser.
+- **Zahlenfelder** zeigen darunter den erlaubten Bereich (und, wo festgelegt, Einheit und Standard).
+- **Ladefehler** erscheinen als Meldung mit «Erneut versuchen».
+
 ## Personen {#mitglieder}
 
 Personen aufnehmen (neues Konto mit vorläufigem Passwort oder Einladung eines bestehenden Kontos), Rollen und Gruppen zuweisen, deaktivieren oder entfernen. Passwort und Zwei-Faktor-Anmeldung lassen sich zurücksetzen. Rollen vergeben kann nur, wer selbst mindestens diese Rechte hat.

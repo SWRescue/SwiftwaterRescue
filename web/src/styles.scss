@@ -556,3 +556,23 @@ sw-karte > form > :last-child {
   outline: 3px solid #c62828;
   text-decoration: line-through;
 }
+
+/* Rückfrage der Verwaltung (VW-11) */
+dialog.rueckfrage {
+  max-width: min(28rem, 90vw);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: inherit;
+  white-space: pre-line;
+}
+dialog.rueckfrage::backdrop {
+  background: rgb(0 0 0 / 40%);
+}
+
+/* Bereich und Standard unter Zahlenfeldern (VW-12) */
+small.zahlbereich {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8em;
+}

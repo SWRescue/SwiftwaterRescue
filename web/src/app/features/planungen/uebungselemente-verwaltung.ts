@@ -1,3 +1,5 @@
+import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -116,7 +118,7 @@ export function elementAnfrage(f: ElementEntwurf): UebungselementAnfrage {
  */
 @Component({
   selector: 'sw-uebungselemente-verwaltung',
-  imports: [TranslocoDirective, FormsModule, DatePipe, Meldung],
+  imports: [AenderungenMelden, Zahlbereich, TranslocoDirective, FormsModule, DatePipe, Meldung],
   template: `
     <div *transloco="let t" data-test="elemente">
       @if (aktion.meldung(); as m) {
@@ -164,7 +166,7 @@ export function elementAnfrage(f: ElementEntwurf): UebungselementAnfrage {
       }
 
       @if (entwurf(); as f) {
-        <form (ngSubmit)="speichern(f)" data-test="element-form">
+        <form swAenderungen (ngSubmit)="speichern(f)" data-test="element-form">
           <label class="feld">
             {{ t('uebung.art_feld') }}
             <select name="art" [(ngModel)]="f.art" [disabled]="!!f.id">
