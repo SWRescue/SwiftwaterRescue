@@ -36,6 +36,9 @@ namespace Swiftwater.Einsatzkonfiguration.Infrastructure.Persistenz.Migrationen
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<bool>("Geloescht")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Kategorie")
                         .IsRequired()
                         .HasMaxLength(20)
@@ -214,6 +217,9 @@ namespace Swiftwater.Einsatzkonfiguration.Infrastructure.Persistenz.Migrationen
                         .HasColumnType("nvarchar(7)");
 
                     b.Property<bool>("FunkSenden")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("Geloescht")
                         .HasColumnType("bit");
 
                     b.Property<string>("Kategorie")

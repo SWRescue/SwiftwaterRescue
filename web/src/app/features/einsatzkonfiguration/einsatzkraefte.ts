@@ -1,14 +1,16 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Deaktiviert } from '../../shared/verwaltung/deaktiviert';
-import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
+import { AenderungenMelden, rueckfrage } from '../../shared/verwaltung/aenderungen';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { einrueckoptionAendern } from '../../core/api/generiert/fn/einsatzkonfiguration/einrueckoption-aendern';
 import { einrueckoptionAnlegen } from '../../core/api/generiert/fn/einsatzkonfiguration/einrueckoption-anlegen';
+import { einrueckoptionLoeschen } from '../../core/api/generiert/fn/einsatzkonfiguration/einrueckoption-loeschen';
 import { spezialrolleAendern } from '../../core/api/generiert/fn/einsatzkonfiguration/spezialrolle-aendern';
 import { spezialrolleAnlegen } from '../../core/api/generiert/fn/einsatzkonfiguration/spezialrolle-anlegen';
+import { spezialrolleLoeschen } from '../../core/api/generiert/fn/einsatzkonfiguration/spezialrolle-loeschen';
 import { EinrueckoptionDto } from '../../core/api/generiert/models/einrueckoption-dto';
 import { SpezialrolleDto } from '../../core/api/generiert/models/spezialrolle-dto';
 import { fehlerSchluessel } from '../../core/fehler';
@@ -194,6 +196,17 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
             <button type="button" (click)="option.set({ ...o })">
               {{ t('organisation.bearbeiten') }}
             </button>
+            @if (!o.aktiv && endgueltig()) {
+              <button
+                type="button"
+                class="gefahr"
+                data-test="option-loeschen"
+                [disabled]="aktion.laeuft()"
+                (click)="optionLoeschen(o)"
+              >
+                {{ t('allgemein.endgueltig_loeschen') }}
+              </button>
+            }
           </td>
         </tr>
       </ng-template>
@@ -221,6 +234,17 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
             <button type="button" (click)="rolle.set({ ...r })">
               {{ t('organisation.bearbeiten') }}
             </button>
+            @if (!r.aktiv && endgueltig()) {
+              <button
+                type="button"
+                class="gefahr"
+                data-test="rolle-loeschen"
+                [disabled]="aktion.laeuft()"
+                (click)="rolleLoeschen(r)"
+              >
+                {{ t('allgemein.endgueltig_loeschen') }}
+              </button>
+            }
           </td>
         </tr>
       </ng-template>
@@ -231,6 +255,7 @@ type Rolle = Omit<SpezialrolleDto, 'id'> & { id: string | null };
 export class Einsatzkraefte {
   private readonly api = inject(Api);
   private readonly kontext = inject(OrganisationKontext);
+  private readonly transloco = inject(TranslocoService);
   protected readonly konfiguration = inject(Konfiguration);
   protected readonly aktion = new Aktion();
   protected readonly farbe = farbe;
@@ -250,6 +275,8 @@ export class Einsatzkraefte {
     'aktiv',
   ] as const;
 
+  /** Spezialrecht «Endgültig löschen» (BE-13). */
+  protected readonly endgueltig = computed(() => this.kontext.darf('purge'));
   protected readonly option = signal<Option | null>(null);
   protected readonly rolle = signal<Rolle | null>(null);
 
@@ -322,5 +349,41 @@ export class Einsatzkraefte {
       this.rolle.set(null);
       this.konfiguration.daten.reload();
     }
+  }
+
+  protected async optionLoeschen(o: EinrueckoptionDto): Promise<void> {
+    if (!(await this.endgueltigFragen(o.name))) {
+      return;
+    }
+    const mandant = this.kontext.kennung();
+    if (
+      await this.aktion.ausfuehren('allgemein.geloescht', () =>
+        this.api.invoke(einrueckoptionLoeschen, { mandant, id: o.id }),
+      )
+    ) {
+      this.konfiguration.daten.reload();
+    }
+  }
+
+  protected async rolleLoeschen(r: SpezialrolleDto): Promise<void> {
+    if (!(await this.endgueltigFragen(r.name))) {
+      return;
+    }
+    const mandant = this.kontext.kennung();
+    if (
+      await this.aktion.ausfuehren('allgemein.geloescht', () =>
+        this.api.invoke(spezialrolleLoeschen, { mandant, id: r.id }),
+      )
+    ) {
+      this.konfiguration.daten.reload();
+    }
+  }
+
+  private endgueltigFragen(name: string): Promise<boolean> {
+    return rueckfrage(
+      this.transloco.translate('allgemein.endgueltig_frage', { name }),
+      this.transloco.translate('allgemein.endgueltig_loeschen'),
+      this.transloco.translate('allgemein.abbrechen'),
+    );
   }
 }

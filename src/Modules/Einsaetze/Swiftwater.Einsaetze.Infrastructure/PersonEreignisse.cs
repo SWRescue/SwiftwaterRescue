@@ -10,8 +10,10 @@ namespace Swiftwater.Einsaetze.Infrastructure;
 /// behalten ihre Teilnahmen und Logeinträge; der Name kommt aus dem Konto und fehlt nach dessen Löschen (anonym).
 /// Wird das Konto ganz gelöscht, gehen auch seine Push-Geräte.
 /// </summary>
-internal sealed class PersonEreignisse(IEinsatzVerzeichnis einsaetze, PushDbContext push) : IPersonDeaktiviert, IPersonEntfernt
+internal sealed class PersonEreignisse(IEinsatzVerzeichnis einsaetze, PushDbContext push) : IPersonDeaktiviert, IPersonEntfernt, IPersonVerwendet
 {
+    public Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct) => einsaetze.KommtVorAsync(kontoId, ct);
+
     public Task DeaktiviertAsync(Guid kontoId, CancellationToken ct) => einsaetze.AustragenAsync(kontoId, ct);
 
     public async Task EntferntAsync(Guid kontoId, bool kontoGeloescht, CancellationToken ct)

@@ -17,7 +17,10 @@
     "entfernen": "Rimuovi",
     "deaktiviert": "Disattivati ({{ anzahl }})",
     "erneut": "Riprova",
-    "standard": "Predefinito {{ wert }}"
+    "standard": "Predefinito {{ wert }}",
+    "endgueltig_loeschen": "Elimina definitivamente",
+    "endgueltig_frage": "Eliminare definitivamente «{{ name }}»? Gli interventi passati mantengono il nome. L’operazione è irreversibile.",
+    "geloescht": "Eliminato."
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3506,7 +3509,8 @@
     "an_bord": "A bordo",
     "geladen": "Carico",
     "abladen": "Scaricare",
-    "verladen": "Caricare su"
+    "verladen": "Caricare su",
+    "art_endgueltig_frage": "Questo tipo ha {{ anzahl }} veicoli. Eliminare definitivamente il tipo e i suoi veicoli, difetti compresi? L’operazione è irreversibile."
   },
   "mangel": {
     "titel": "Difetti",

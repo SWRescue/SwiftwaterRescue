@@ -4,6 +4,7 @@ import { Ladefehler } from '../../shared/verwaltung/ladefehler';
 import { Listenleiste, passt } from '../../shared/verwaltung/listenleiste';
 import { AenderungenMelden } from '../../shared/verwaltung/aenderungen';
 import { Zahlbereich } from '../../shared/verwaltung/zahlbereich';
+import { rueckfrage } from '../../shared/verwaltung/aenderungen';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -14,7 +15,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoDirective } from '@jsverse/transloco';
+import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import { Api } from '../../core/api/generiert/api';
 import { fahrzeugAendern } from '../../core/api/generiert/fn/mittel-verwaltung/fahrzeug-aendern';
 import { fahrzeugAnlegen } from '../../core/api/generiert/fn/mittel-verwaltung/fahrzeug-anlegen';
@@ -542,6 +543,7 @@ const zahl = (w: number | string | null | undefined): number | null =>
 export class Fahrzeugverwaltung {
   private readonly api = inject(Api);
   private readonly kontext = inject(OrganisationKontext);
+  private readonly transloco = inject(TranslocoService);
   protected readonly aktion = new Aktion();
   protected readonly farbe = farbe;
   protected readonly fehler = fehlerSchluessel;
@@ -759,7 +761,18 @@ export class Fahrzeugverwaltung {
   }
 
   protected async artLoeschen(id: string): Promise<void> {
-    if (this.nachfrage() !== id) {
+    // BE-13: mit «Endgültig löschen» samt Fahrzeugen, nach Rückfrage mit den Folgen
+    const anzahl = this.fahrzeuge().filter((f) => f.artId === id).length;
+    if (anzahl > 0 && this.kontext.darf('purge')) {
+      const ja = await rueckfrage(
+        this.transloco.translate('fahrzeug.art_endgueltig_frage', { anzahl }),
+        this.transloco.translate('allgemein.endgueltig_loeschen'),
+        this.transloco.translate('allgemein.abbrechen'),
+      );
+      if (!ja) {
+        return;
+      }
+    } else if (this.nachfrage() !== id) {
       this.nachfrage.set(id);
       return;
     }

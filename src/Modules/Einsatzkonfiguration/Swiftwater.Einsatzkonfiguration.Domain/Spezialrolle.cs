@@ -37,6 +37,9 @@ public sealed class Spezialrolle : Entity<Guid>, IMandantGebunden
 
     public bool Aktiv { get; private set; }
 
+    /// <summary>Endgültig gelöscht (BE-13): bleibt für bisherige Einsätze stehen, erscheint nirgends mehr.</summary>
+    public bool Geloescht { get; private set; }
+
     public int Reihenfolge { get; private set; }
 
     public static Result<Spezialrolle> Anlegen(string? name, string? farbe, Kategorie kategorie, bool leitung, bool posten, bool nachrichten, bool funk, int reihenfolge)
@@ -72,5 +75,12 @@ public sealed class Spezialrolle : Entity<Guid>, IMandantGebunden
         FunkSenden = funk;
         Aktiv = aktiv;
         return Result.Erfolg();
+    }
+
+    /// <summary>Endgültig löschen (BE-13); nur deaktivierte, damit sie nirgends mehr zur Wahl stehen.</summary>
+    public void Loeschen()
+    {
+        Geloescht = true;
+        Aktiv = false;
     }
 }

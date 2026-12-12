@@ -45,6 +45,9 @@ public sealed class Einrueckoption : Entity<Guid>, IMandantGebunden
 
     public bool Aktiv { get; private set; }
 
+    /// <summary>Endgültig gelöscht (BE-13): bleibt für bisherige Einsätze stehen, erscheint nirgends mehr.</summary>
+    public bool Geloescht { get; private set; }
+
     public int Reihenfolge { get; private set; }
 
     public static Result<Einrueckoption> Anlegen(string? code, string? name, Kategorie kategorie, bool standortTeilen, bool leitungsrechte, bool zaehlt, int reihenfolge)
@@ -76,5 +79,12 @@ public sealed class Einrueckoption : Entity<Guid>, IMandantGebunden
         Zaehlt = zaehlt;
         Aktiv = aktiv;
         return Result.Erfolg();
+    }
+
+    /// <summary>Endgültig löschen (BE-13); nur deaktivierte, damit sie nirgends mehr zur Wahl stehen.</summary>
+    public void Loeschen()
+    {
+        Geloescht = true;
+        Aktiv = false;
     }
 }

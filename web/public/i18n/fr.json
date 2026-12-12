@@ -17,7 +17,10 @@
     "entfernen": "Retirer",
     "deaktiviert": "Désactivés ({{ anzahl }})",
     "erneut": "Réessayer",
-    "standard": "Par défaut {{ wert }}"
+    "standard": "Par défaut {{ wert }}",
+    "endgueltig_loeschen": "Supprimer définitivement",
+    "endgueltig_frage": "Supprimer définitivement «{{ name }}» ? Les interventions passées conservent le nom. Cette action est irréversible.",
+    "geloescht": "Supprimé."
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3506,7 +3509,8 @@
     "an_bord": "À bord",
     "geladen": "Chargé",
     "abladen": "Décharger",
-    "verladen": "Charger sur"
+    "verladen": "Charger sur",
+    "art_endgueltig_frage": "Ce type compte {{ anzahl }} véhicules. Supprimer définitivement le type et ses véhicules, défauts compris ? Cette action est irréversible."
   },
   "mangel": {
     "titel": "Défauts",

@@ -17,7 +17,10 @@
     "entfernen": "Entfernen",
     "deaktiviert": "Deaktiviert ({{ anzahl }})",
     "erneut": "Erneut versuchen",
-    "standard": "Standard {{ wert }}"
+    "standard": "Standard {{ wert }}",
+    "endgueltig_loeschen": "Endgültig löschen",
+    "endgueltig_frage": "«{{ name }}» endgültig löschen? Bisherige Einsätze behalten den Namen. Das lässt sich nicht rückgängig machen.",
+    "geloescht": "Gelöscht."
   },
   "sprachen": {
     "de": "Deutsch",
@@ -3506,7 +3509,8 @@
     "an_bord": "An Bord",
     "geladen": "Geladen",
     "abladen": "Abladen",
-    "verladen": "Verladen auf"
+    "verladen": "Verladen auf",
+    "art_endgueltig_frage": "Diese Art hat {{ anzahl }} Fahrzeuge. Art und Fahrzeuge samt Mängeln endgültig löschen? Das lässt sich nicht rückgängig machen."
   },
   "mangel": {
     "titel": "Mängel",

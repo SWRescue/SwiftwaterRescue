@@ -23,7 +23,7 @@ public sealed class EinrueckoptionSpeichernHandler(IKonfigurationSpeicher speich
         Einrueckoption option;
         if (anfrage.Id is { } id)
         {
-            if (alle.FirstOrDefault(o => o.Id == id) is not { } vorhanden)
+            if (alle.FirstOrDefault(o => o.Id == id && !o.Geloescht) is not { } vorhanden)
             {
                 return Fehler.NichtGefunden("einrueckoption.nicht_gefunden", "Die Einrückoption gibt es nicht.");
             }
@@ -77,7 +77,7 @@ public sealed class SpezialrolleSpeichernHandler(IKonfigurationSpeicher speicher
 
         await speicher.EinstellungenAsync(ct);
         var alle = await speicher.SpezialrollenAsync(ct);
-        if (alle.Any(r => r.Id != anfrage.Id && r.Kategorie == kategorie.Wert && string.Equals(r.Name, d.Name?.Trim(), StringComparison.OrdinalIgnoreCase)))
+        if (alle.Any(r => !r.Geloescht && r.Id != anfrage.Id && r.Kategorie == kategorie.Wert && string.Equals(r.Name, d.Name?.Trim(), StringComparison.OrdinalIgnoreCase)))
         {
             return Fehler.Konflikt("spezialrolle.name_vergeben", "Es gibt in dieser Kategorie bereits eine Spezialrolle mit diesem Namen.");
         }
@@ -85,7 +85,7 @@ public sealed class SpezialrolleSpeichernHandler(IKonfigurationSpeicher speicher
         Spezialrolle rolle;
         if (anfrage.Id is { } id)
         {
-            if (alle.FirstOrDefault(r => r.Id == id) is not { } vorhanden)
+            if (alle.FirstOrDefault(r => r.Id == id && !r.Geloescht) is not { } vorhanden)
             {
                 return Fehler.NichtGefunden("spezialrolle.nicht_gefunden", "Die Spezialrolle gibt es nicht.");
             }
@@ -113,6 +113,54 @@ public sealed class SpezialrolleSpeichernHandler(IKonfigurationSpeicher speicher
         await speicher.SpeichernAsync(ct);
         await log.SchreibenAsync(Logstufe.Info, "spezialrollen", $"Spezialrolle «{rolle.Name}» {(anfrage.Id is null ? "angelegt" : "geändert")}", anfrage.Akteur, ct);
         return rolle.AlsDto();
+    }
+}
+
+/// <summary>Deaktivierte Einrückoption endgültig löschen (BE-13); bisherige Einsätze behalten den Namen.</summary>
+public sealed record EinrueckoptionLoeschenBefehl(Guid Akteur, Guid Id);
+
+public sealed class EinrueckoptionLoeschenHandler(IKonfigurationSpeicher speicher, IApplikationslog log) : IHandler<EinrueckoptionLoeschenBefehl, Erledigt>
+{
+    public async Task<Result<Erledigt>> Handle(EinrueckoptionLoeschenBefehl anfrage, CancellationToken ct)
+    {
+        if ((await speicher.EinrueckoptionenAsync(ct)).FirstOrDefault(o => o.Id == anfrage.Id && !o.Geloescht) is not { } option)
+        {
+            return Fehler.NichtGefunden("einrueckoption.nicht_gefunden", "Die Einrückoption gibt es nicht.");
+        }
+
+        if (option.Aktiv)
+        {
+            return Fehler.Validierung("einrueckoption.erst_deaktivieren", "Nur deaktivierte Einrückoptionen lassen sich löschen.");
+        }
+
+        option.Loeschen();
+        await speicher.SpeichernAsync(ct);
+        await log.SchreibenAsync(Logstufe.Warnung, "einrueckoptionen", $"Einrückoption «{option.Name}» endgültig gelöscht", anfrage.Akteur, ct);
+        return Erledigt.Wert;
+    }
+}
+
+/// <summary>Deaktivierte Spezialrolle endgültig löschen (BE-13); bisherige Einsätze behalten den Namen.</summary>
+public sealed record SpezialrolleLoeschenBefehl(Guid Akteur, Guid Id);
+
+public sealed class SpezialrolleLoeschenHandler(IKonfigurationSpeicher speicher, IApplikationslog log) : IHandler<SpezialrolleLoeschenBefehl, Erledigt>
+{
+    public async Task<Result<Erledigt>> Handle(SpezialrolleLoeschenBefehl anfrage, CancellationToken ct)
+    {
+        if ((await speicher.SpezialrollenAsync(ct)).FirstOrDefault(r => r.Id == anfrage.Id && !r.Geloescht) is not { } rolle)
+        {
+            return Fehler.NichtGefunden("spezialrolle.nicht_gefunden", "Die Spezialrolle gibt es nicht.");
+        }
+
+        if (rolle.Aktiv)
+        {
+            return Fehler.Validierung("spezialrolle.erst_deaktivieren", "Nur deaktivierte Spezialrollen lassen sich löschen.");
+        }
+
+        rolle.Loeschen();
+        await speicher.SpeichernAsync(ct);
+        await log.SchreibenAsync(Logstufe.Warnung, "spezialrollen", $"Spezialrolle «{rolle.Name}» endgültig gelöscht", anfrage.Akteur, ct);
+        return Erledigt.Wert;
     }
 }
 

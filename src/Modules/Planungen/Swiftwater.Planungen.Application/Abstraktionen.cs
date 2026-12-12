@@ -53,6 +53,13 @@ internal sealed class PlanungenPersonEntfernt(IPlanungenSpeicher speicher) : IPe
     }
 }
 
+/// <summary>Person kommt in Übungsdaten vor: Anmeldung zu einer Übung (BE-07); Aufgebot und Übungsleitung sind nur Vorbereitung.</summary>
+internal sealed class PlanungenPersonVerwendet(IPlanungenSpeicher speicher) : IPersonVerwendet
+{
+    public async Task<bool> KommtVorAsync(Guid kontoId, CancellationToken ct) =>
+        (await speicher.AnmeldungenVonAsync(kontoId, ct)).Count > 0;
+}
+
 public static class PlanungenApplication
 {
     /// <summary>Registriert die Handler der Anwendungsfälle des Moduls.</summary>
@@ -65,6 +72,7 @@ public static class PlanungenApplication
         Handler<Partneruebungen>(services);
         services.AddScoped<Foederation.Contracts.IPartnerroute, PlanungenLeitungRoute>();
         services.AddScoped<IPersonEntfernt, PlanungenPersonEntfernt>();
+        services.AddScoped<IPersonVerwendet, PlanungenPersonVerwendet>();
         services.AddScoped<Organisation.Contracts.IKalenderQuelle, PlanungKalenderquelle>();
         return services;
     }
