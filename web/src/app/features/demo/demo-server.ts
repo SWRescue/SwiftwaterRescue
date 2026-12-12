@@ -376,6 +376,9 @@ export class DemoServer {
       }
       return null;
     }
+    if (a === 'suchgebiet-erreicht' && m === 'POST') {
+      return ok();
+    }
     if (a === 'standort' && m === 'POST') {
       return this.standort(b);
     }

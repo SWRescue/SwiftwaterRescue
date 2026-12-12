@@ -20,7 +20,15 @@ Welche Punkte erscheinen, hängt vom Einsatztyp und deinen Rechten ab.
 
 ## Teilnahme und Standort {#teilnahme}
 
-Mit der Teilnahme teilst du deinen Standort mit allen Teilnehmenden. Die Karte zeigt die Einsatzkräfte mit Namen und Rolle. Ohne Teilnahme siehst du die Lage nur, wenn dein Recht das erlaubt.
+Mit der Teilnahme teilst du deinen Standort mit allen Teilnehmenden. Die Karte zeigt die Einsatzkräfte mit Namen und Rolle. Ohne Teilnahme siehst du die Lage nur, wenn dein Recht das erlaubt; ein Hinweis oben auf der Karte führt dann zur Teilnahme.
+
+Dein eigener Standort erscheint als blauer Punkt mit einem Kreis für die Genauigkeit, auch wenn du ihn nicht teilst. Unten im Menü steht er unter «Mein Standort» in Schweizer Koordinaten (LV95) und in Grad, Minuten und Sekunden. Funktioniert die Ortung nicht, setzt du deinen Standort im Menü mit «Standort von Hand setzen» und einem Tipp auf die Karte.
+
+Tippst du eine Person an, zeigt die Karte Rolle, Einrückoption, Status und Eintreffzeit. «Zentrieren» holt sie in die Mitte, «Folgen» hält sie dort, bis du ✕ tippst, die Karte verschiebst oder die Person den Einsatz verlässt. Externe Einsatzkräfte sind eckig und gestrichelt umrandet.
+
+Fährst du mit einem Fahrzeug, hält das Einsatzlog die Fahrt fest («fährt von A nach B, ca. X km Luftlinie»). Erreichst du das Suchgebiet, steht das einmal im Log.
+
+Laufen mehrere Einsätze, wählst du im Menü unter «Laufender Einsatz», welchen die Karte zeigt. Der PLS der übrigen laufenden Einsätze erscheint grau.
 
 ## Status und Eintreffzeit {#status}
 
@@ -34,7 +42,7 @@ Nachrichten gehen an alle Teilnehmenden. Wen du als Empfänger markierst, der wi
 
 ## Rettlinge und Externe {#rettlinge}
 
-Die Einsatzleitung führt die gesuchten Personen (Rettlinge) mit Name, Beschreibung und Fundort und markiert sie als gerettet. Externe Einsatzkräfte (Polizei, Feuerwehr, Helikopter) erscheinen mit Vorlage, Standort und Bemerkung.
+Die Einsatzleitung führt die gesuchten Personen (Rettlinge) mit Name, Beschreibung und Fundort und markiert sie als gerettet. Den Fundort setzt du auch auf der Karte: Rettling antippen, «Fundort auf der Karte setzen» und die Stelle antippen. Externe Einsatzkräfte (Polizei, Feuerwehr, Helikopter) erscheinen mit Vorlage, Standort und Bemerkung.
 
 ## Notruf (SOS) {#sos}
 

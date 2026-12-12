@@ -8414,7 +8414,7 @@
         "tags": [
           "Einsatz"
         ],
-        "summary": "Eigenen Standort an den Einsatz melden, an dem man teilnimmt (EI-05).",
+        "summary": "Eigenen Standort an den Einsatz melden, an dem man teilnimmt (EI-05); erkennt Fahrten (EK-05).",
         "operationId": "StandortMelden",
         "parameters": [
           {
@@ -8489,6 +8489,60 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/t/{mandant}/suchgebiet-erreicht": {
+      "post": {
+        "tags": [
+          "Einsatz"
+        ],
+        "summary": "Das Gerät meldet, dass die Person das Suchgebiet erreicht hat; einmal je Teilnahme im Einsatzlog (EK-06).",
+        "operationId": "SuchgebietErreicht",
+        "parameters": [
+          {
+            "name": "mandant",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "204": {
+            "description": "No Content"
           }
         }
       }

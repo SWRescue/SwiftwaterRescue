@@ -120,6 +120,7 @@ public sealed partial class Teilnahme : Entity<Guid>, IMandantGebunden
         Laenge = null;
         Genauigkeit = null;
         StandortZeit = null;
+        (FahrtBreite, FahrtLaenge, FahrtSeit, FahrtZuletzt) = (null, null, null, null);
     }
 
     /// <summary>Teilnahme vom Konto lösen (Stufe «Teilnahmen vom Konto lösen», LO-07).</summary>

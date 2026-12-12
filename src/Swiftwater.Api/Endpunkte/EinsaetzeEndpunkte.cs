@@ -149,10 +149,17 @@ internal static class EinsaetzeEndpunkte
         g.MapPost("/standort", async (StandortAnfrage daten, HttpContext http, IHandler<StandortBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new StandortBefehl(Akteur(http), daten), ct)).AlsAntwort())
             .WithName("StandortMelden")
-            .WithSummary("Eigenen Standort an den Einsatz melden, an dem man teilnimmt (EI-05).")
+            .WithSummary("Eigenen Standort an den Einsatz melden, an dem man teilnimmt (EI-05); erkennt Fahrten (EK-05).")
             .Produces(StatusCodes.Status204NoContent)
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status409Conflict);
+
+        g.MapPost("/suchgebiet-erreicht", async (HttpContext http, IHandler<SuchgebietErreichtBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new SuchgebietErreichtBefehl(Akteur(http)), ct)).AlsAntwort())
+            .WithName("SuchgebietErreicht")
+            .WithSummary("Das Gerät meldet, dass die Person das Suchgebiet erreicht hat; einmal je Teilnahme im Einsatzlog (EK-06).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status403Forbidden);
 
         Befehl<NachrichtAnfrage, NachrichtSendenBefehl, NachrichtDto>(g, "/einsaetze/{id:guid}/nachrichten", "NachrichtSenden",
             "Nachricht an Teilnehmende; alle sehen sie, benachrichtigt werden die Empfänger (NA-01).",

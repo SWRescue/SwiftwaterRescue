@@ -85,7 +85,7 @@ Regeln:
 | EI-22 | Einsatz | 4 | entfällt | entfallen: Die Vorauswahl der Einsatzgruppen steht beim Einsatztyp (EI-16) | in der PHP-Version entfallen |
 | EI-23 | Einsatz | 4 | umgesetzt | Einzelpersonen fürs Aufgebot werden aus einer filterbaren Liste aller Personen gewählt, ohne Texteingabe | Filterbare Liste ohne Texteingabe der Namen |
 | EI-24 | Einsatz | 2 | umgesetzt | In der Verwaltung steht beim Namen einer Person ein Farbpunkt je Einsatzgruppe (Benutzer, Einsatzgruppen, … | Personen, Einsatzgruppen, Abwesenheiten, Ausbildung, Kalender; weitere Listen mit ihren Modulen |
-| EI-25 | Einsatz | 4 | offen | Läuft ein Einsatz, den man sehen darf, aber nicht angenommen hat (auch nach dem Verlassen), steht oben auf … | Web: Hinweis «nicht angenommen» in der Liste; Hinweis über der Karte mit Etappe 5 |
+| EI-25 | Einsatz | 4 | umgesetzt | Läuft ein Einsatz, den man sehen darf, aber nicht angenommen hat (auch nach dem Verlassen), steht oben auf … | Web: Hinweis in der Liste und über der Karte (öffnet das Fenster «Einsatz») – 11d |
 | EI-26 | Einsatz | 4 | umgesetzt | Die Stufe der Meldungen stellt man je Einsatztyp und Meldungstyp ein: Alarm (EI-03), Nachrichten (auch … | Stufen je Meldungstyp für Alarm, Nachrichten und Ende |
 | EI-27 | Einsatz | 4 | umgesetzt | Einsatztypen lassen sich als Sekundäreinsatz einstellen: Er startet ohne Alarm (kein Push, kein Alarm in … | Sekundäreinsätze ohne Alarm und Push; eigene Karte in der Einsatz-App mit Etappe 5 |
 | EI-28 | Einsatz | 4 | offen | Ein Sekundäreinsatz kann sich beim Start auf einen beendeten, nicht anonymisierten Einsatz der letzten 30 … | Bezug beim Start mit Prüfung (beendet, letzte 30 Tage); Übernahme von PLS, Fliessgeschwindigkeit und Rettlingen mit Etappe 5 |
@@ -95,9 +95,9 @@ Regeln:
 | EI-32 | Einsatz | 4 | umgesetzt | Dritte Kategorie «Freies Ereignis» (z. B. Veranstaltung, Bereitschaft): Alarmstufe frei wählbar wie bei … | Freie Ereignisse mit Alarmstufe und Bezug; Planung mit Etappe 8 |
 | EI-33 | Einsatz | 4 | offen | Die Verwaltung nennt vorbereitete Übungen und geplante Einsätze gemeinsam «Planungen» (Kategorie und … | teilweise: Modul `Planungen` für Typen mit «Planungen erlaubt»; geplante Einsätze (Sekundär) offen |
 | EI-34 | Einsatz | 4 | umgesetzt | Mehrere Einsätze können parallel laufen; ein weiterer Einsatz (bzw. eine Planung) lässt sich auch starten, … | |
-| EI-35 | Einsatz | 4 | offen | Laufen mehrere Einsätze, wählt man im Menü (Karte «Laufende Einsätze») den angezeigten; die Wahl bleibt … | Web: Liste der Einsätze, Alarm zu anderem Einsatz als Banner; Auswahl in der Einsatz-App mit Etappe 5 |
+| EI-35 | Einsatz | 4 | offen | Laufen mehrere Einsätze, wählt man im Menü (Karte «Laufende Einsätze») den angezeigten; die Wahl bleibt … | Web: Liste der Einsätze, Alarm zu anderem Einsatz als Banner; Auswahl «Laufender Einsatz» im Menü der Karte (11d). Merken der Wahl auf dem Gerät offen |
 | EI-36 | Einsatz | 4 | umgesetzt | Man nimmt höchstens an einem Einsatz gleichzeitig teil: Wer einen anderen annimmt, verlässt nach Rückfrage … | Wechsel mit Bestätigung und Log; Standort geht an den Einsatz mit Teilnahme |
-| EI-37 | Einsatz | 4 | offen | Die Lage der übrigen laufenden Einsätze (PLS, Markierungen, Bereiche, Linien, Rettlinge mit Standort, … | Mit Etappe 5 (Karte) |
+| EI-37 | Einsatz | 4 | offen | Die Lage der übrigen laufenden Einsätze (PLS, Markierungen, Bereiche, Linien, Rettlinge mit Standort, … | Teilweise in 11d: PLS und Rettling-PLS der übrigen laufenden Einsätze blass auf der Karte; Markierungen, Externe, Einsatzkräfte und Ausblenden je Einsatz offen |
 | EI-38 | Einsatz | 4 | umgesetzt | Jede Person kann regelmässige Einsatzzeiten festlegen, je Regel Wochentage, Uhrzeit von–bis (auch über … | Etappe 2: Regeln; Etappe 4: ausserhalb der Einsatzzeit kein Alarm. Nativ mit Etappe 5 |
 | EI-39 | Einsatz | 2 | umgesetzt | Mit dem Recht «Abwesenheiten verwalten» erfasst, ändert und entfernt man die Regeln aller Personen in der … | Filter «Nur nicht einsatzfähige» |
 | EI-40 | Einsatz | 8 | offen | Kalender (admin.html#kalender, ohne Verwaltungsrecht): Monatsansicht und Liste mit allen terminlichen … | Etappe 2: Monatsansicht mit Abwesenheiten, Regeln und Ausbildungen; Einsätze im Kalender und Übungsplan mit Etappe 8 |
@@ -120,19 +120,19 @@ Regeln:
 | KA-15 | Lage | 5 | umgesetzt | Kartenanbieter in der Verwaltung einstellbar: ein/aus, Reihenfolge, Standard, Test einer Beispielkachel im … | Verwaltung → Lage; je Einsatztyp |
 | KA-16 | Lage | 5 | umgesetzt | Geodaten-Ebene: Objekte am Gewässer aus OpenStreetMap (Wehre, Staumauern, Kraftwerke, Schleusen, Brücken … | Geodaten-Ebene mit Übernahme als fester Standort (Recht `geo`) |
 | KA-17 | Lage | 5 | offen | Richtungskegel am eigenen Standort (#317): Am blauen Punkt zeigt ein nach aussen verblassender blauer … |  |
-| EK-01 | Einsatz | 4 | offen | Teilnehmende teilen ihren Standort (sofern die Einrückoption es vorsieht) und können ihn manuell setzen … | Standort teilen im Web (alle 20 s, gemäss Einrückoption); von Hand setzen mit der Karte (Etappe 5) |
+| EK-01 | Einsatz | 4 | umgesetzt | Teilnehmende teilen ihren Standort (sofern die Einrückoption es vorsieht) und können ihn manuell setzen … | Standort teilen im Web (alle 20 s, gemäss Einrückoption); von Hand setzen im Menü der Karte (`manuell`) – 11d |
 | EK-02 | Einsatz | 4 | offen | Fenster «Einsatzkräfte»: Liste nach Spezialrolle gruppiert (Reihenfolge wie in der Verwaltung, ohne Rolle … | Liste mit Spezialrolle und Einrückoption; Gruppierung und Zähler am Knopf mit Etappe 5 |
-| EK-03 | Einsatz | 4 | offen | «Zentrieren» und «Folgen» je Person; Folgen endet über ✕, beim Verschieben von Hand und beim Austreten (AG). | Mit Etappe 5 (Karte) |
-| EK-04 | Einsatz | 4 | offen | «Mein Standort» unten im Menü immer in LV95 und WGS84 Grad/Min/Sek | Mit Etappe 5 (Karte) |
-| EK-05 | Einsatz | 4 | offen | Fahrten mit Fahrzeug werden erkannt und im Log festgehalten («fährt von A nach B, ca. X km Luftlinie, Ø Y … | Mit Etappe 5 (Karte) |
-| EK-06 | Einsatz | 4 | offen | «Suchgebiet erreicht» wird geloggt (AG). | Mit Etappe 5 (Karte) |
-| EK-07 | Einsatz | 4 | offen | Der eigene Standort ist immer gesondert auf der Karte sichtbar (blauer Punkt mit Genauigkeitskreis), auch … | Mit Etappe 5 (Karte) |
-| EK-08 | Einsatz | 4 | offen | Im Einsatz erscheint man selbst nur als blauer Punkt, nicht zusätzlich mit dem eigenen Personen-Icon; ohne … | Mit Etappe 5 (Karte) |
-| EK-09 | Einsatz | 4 | offen | Personeninfo: Antippen einer Einsatzkraft (auch Externe) auf der Karte öffnet ein Infofenster mit … | Mit Etappe 5 (Karte) |
+| EK-03 | Einsatz | 4 | umgesetzt | «Zentrieren» und «Folgen» je Person; Folgen endet über ✕, beim Verschieben von Hand und beim Austreten (AG). | «Zentrieren» und «Folgen» in der Personeninfo; Folgen endet über ✕, beim Verschieben und wenn die Person nicht mehr teilnimmt – 11d |
+| EK-04 | Einsatz | 4 | umgesetzt | «Mein Standort» unten im Menü immer in LV95 und WGS84 Grad/Min/Sek | «Mein Standort» unten im Menü: LV95 und WGS84 Grad/Min/Sek mit Genauigkeit (`lv95Text`, `gms`) – 11d |
+| EK-05 | Einsatz | 4 | umgesetzt | Fahrten mit Fahrzeug werden erkannt und im Log festgehalten («fährt von A nach B, ca. X km Luftlinie, Ø Y … | Serverseitig in `StandortHandler`/`Teilnahme.FahrtVerfolgen` (ab 7 m/s, Ende nach 90 s, alle 10 min «unterwegs», ab 500 m); Ortschaften aus dem Ortschaftenverzeichnis von swisstopo, ohne Antwort ohne Ort; Logarten `fahrt*` – 11d |
+| EK-06 | Einsatz | 4 | umgesetzt | «Suchgebiet erreicht» wird geloggt (AG). | Web erkennt das Suchgebiet am eigenen Standort (`imSuchgebiet`), meldet es mit `POST /suchgebiet-erreicht`; einmal je Teilnahme im Log – 11d |
+| EK-07 | Einsatz | 4 | umgesetzt | Der eigene Standort ist immer gesondert auf der Karte sichtbar (blauer Punkt mit Genauigkeitskreis), auch … | Eigener Standort als blauer Punkt mit Genauigkeitskreis auf der Lagekarte, auch ohne Teilen – 11d |
+| EK-08 | Einsatz | 4 | umgesetzt | Im Einsatz erscheint man selbst nur als blauer Punkt, nicht zusätzlich mit dem eigenen Personen-Icon; ohne … | Mit eigenem Standort kein zusätzliches Personensymbol – 11d |
+| EK-09 | Einsatz | 4 | umgesetzt | Personeninfo: Antippen einer Einsatzkraft (auch Externe) auf der Karte öffnet ein Infofenster mit … | Personeninfo im Auswahlfenster: Name, Spezialrolle, Einrückoption, Status, Standortzeit, Eintreffzeit, «Zentrieren», «Folgen»; Externe mit Rolle und Beschreibung. Profilbild und Gruppen folgen mit der nativen App – 11d |
 | EK-10 | Einsatz | 4 | offen | Direktanruf: Jede Person kann eine Telefonnummer hinterlegen (im Profil, sofern die Verwaltung das … | Telefonnummer im Profil und Anrufen im Einsatz mit Etappe 5 |
 | EX-01 | Einsatz | 4 | offen | Einsatzkräfte ohne App-Konto mit festem Standort (z. B. Posten anderer Organisationen), erfasst, … | Erfassen und entfernen durch die Einsatzleitung (auch aus Vorlage); Verschieben auf der Karte mit Etappe 5 |
 | EX-02 | Einsatz | 4 | umgesetzt | Vorlagen in der Verwaltung (Name, Beschreibung, Spezialrolle, Kürzel, Farbe, optional Standort in … | Etappe 3: Verwaltung; Etappe 4: Übernahme beim Erfassen |
-| EX-03 | Einsatz | 4 | offen | Eigene Darstellung auf der Karte (eckig, gestrichelt, Farbe, Kürzel); Posten-Rollen begrenzen das Suchgebiet | Mit Etappe 5 (Karte) |
+| EX-03 | Einsatz | 4 | umgesetzt | Eigene Darstellung auf der Karte (eckig, gestrichelt, Farbe, Kürzel); Posten-Rollen begrenzen das Suchgebiet | Externe eckig und gestrichelt mit Farbe und Kürzel; Posten-Rollen begrenzen das Suchgebiet (`posten()`) – 11d |
 | EX-04 | Einsatz | 4 | umgesetzt | Ein- und ausschaltbar als Funktion | Funktion `ext` |
 | SG-01 | Lage | 5 | umgesetzt | Point last seen (PLS) des Einsatzes optional; die Einsatzleitung setzt, verschiebt oder entfernt ihn | Berechnung im Client (ADR 0020) |
 | SG-02 | Lage | 5 | umgesetzt | Jeder Rettling kann einen eigenen PLS mit Zeitpunkt haben | Berechnung im Client (ADR 0020) |
@@ -161,7 +161,7 @@ Regeln:
 | SG-25 | Lage | 5 | offen | Das gespeicherte Standortraster (Zeitpunkt und wer) erscheint im Datenschutzauszug, wird mit dem Einsatz … | Raster gespeichert und anonymisierbar; Datenschutzauszug und Bereinigung mit Etappe 9 |
 | SG-26 | Lage | 5 | offen | Offen: Abdeckung im Replay über die Zeit | mit dem Replay (Etappe 9) |
 | RE-01 | Einsatz | 4 | umgesetzt | Mehrere Rettlinge pro Einsatz mit Name und Beschreibung; ohne Namen «Unbekannter Rettling» fortlaufend … | Fortlaufende Nummer; «Unbekannter Rettling» übersetzt die Oberfläche |
-| RE-02 | Einsatz | 4 | offen | Erfassen, bearbeiten, Fundort markieren (eigener Standort oder Karte) und «gerettet» melden bzw. … | Erfassen, gerettet und zurücknehmen durch Teilnehmende, entfernen durch die Leitung; Fundort über die Karte mit Etappe 5 |
+| RE-02 | Einsatz | 4 | umgesetzt | Erfassen, bearbeiten, Fundort markieren (eigener Standort oder Karte) und «gerettet» melden bzw. … | Erfassen, gerettet und zurücknehmen durch Teilnehmende, entfernen durch die Leitung; Fundort über die Karte (Personeninfo des Rettlings) – 11d |
 | RE-03 | Einsatz | 4 | offen | Fenster «Rettlinge» gruppiert Vermisst → Standort bekannt → Gerettet (einklappbar), Zähler = nicht … | Liste mit Stand; Gruppierung und Zähler im Seitenfenster mit Etappe 5 |
 | RE-04 | Einsatz | 4 | offen | Je Rettling eine Knopfzeile (Fundort, Gerettet, Suchgebiet, Zeigen, Navigation, ⋯); unter ⋯ Fundort … | Mit Etappe 5 (Karte) |
 | NA-01 | Einsatz | 4 | umgesetzt | Nachrichten an Personen, die den Einsatz angenommen haben; alle Teilnehmenden sehen alle Nachrichten, … | Alle Teilnehmenden sehen alle Nachrichten; benachrichtigt werden die gewählten, ohne Auswahl alle |

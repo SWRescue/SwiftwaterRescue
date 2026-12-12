@@ -1469,7 +1469,14 @@
     "konferenz_gemeinsam_austritt": "a quitté la conférence commune",
     "status": "Statut {{ person }} : {{ status }}",
     "eta": "{{ person }} arrive dans {{ minuten }} min",
-    "ziel": "Nouvelle destination pour {{ person }} : {{ ziel }}"
+    "ziel": "Nouvelle destination pour {{ person }} : {{ ziel }}",
+    "fahrt": "roule de {{ von }} à {{ nach }} (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h)",
+    "fahrt_unterwegs": "roule de {{ von }} en direction de {{ nach }} (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h, en route)",
+    "fahrt_innerhalb": "roule dans {{ von }} (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h)",
+    "fahrt_innerhalb_unterwegs": "roule dans {{ von }} (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h, en route)",
+    "fahrt_ohne_ort": "a roulé (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h)",
+    "fahrt_ohne_ort_unterwegs": "roule (env. {{ km }} km à vol d’oiseau, moy. {{ kmh }} km/h, en route)",
+    "suchgebiet": "a atteint la zone de recherche"
   },
   "lage": {
     "menue": "Menu",
@@ -1581,7 +1588,21 @@
       "partner": "Organisations partenaires"
     },
     "objekt_uebernehmen": "Reprendre comme emplacement fixe",
-    "objekt_uebernommen": "Repris comme emplacement fixe."
+    "objekt_uebernommen": "Repris comme emplacement fixe.",
+    "standort_tippen": "Touchez la carte pour définir votre position.",
+    "fundort_tippen": "Touchez la carte pour définir le lieu de découverte.",
+    "nicht_angenommen": "Vous ne participez pas encore à cette intervention. Participer maintenant ?",
+    "folgen_aktiv": "La carte suit {{ name }}",
+    "folgen_ende": "Arrêter de suivre",
+    "einsatz_wechseln": "Intervention en cours",
+    "standort_hand": "Définir la position manuellement",
+    "mein_standort": "Ma position",
+    "zentrieren": "Centrer",
+    "folgen": "Suivre",
+    "fundort_karte": "Définir le lieu de découverte sur la carte",
+    "standort_gesetzt": "Position définie.",
+    "fundort_gesetzt": "Lieu de découverte défini.",
+    "anderer_einsatz": "DPC d’une autre intervention : {{ name }}"
   },
   "standorte": {
     "titel": "Emplacements fixes",

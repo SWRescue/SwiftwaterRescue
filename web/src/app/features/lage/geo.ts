@@ -1132,3 +1132,50 @@ export function flussweg(
   }
   return best && { d: best.d, pts: [A.p, ...best.nodes.map((n) => g.get(n)!), B.p] };
 }
+
+/** WGS84 in Schweizer Landeskoordinaten LV95 (Näherung von swisstopo, auf etwa 1 m genau; EK-04). */
+export function lv95(p: LL): { e: number; n: number } {
+  const phi = (p.lat * 3600 - 169028.66) / 10000;
+  const lam = (p.lon * 3600 - 26782.5) / 10000;
+  const e =
+    2600072.37 +
+    211455.93 * lam -
+    10938.51 * lam * phi -
+    0.36 * lam * phi * phi -
+    44.54 * lam * lam * lam;
+  const n =
+    1200147.07 +
+    308807.95 * phi +
+    3745.25 * lam * lam +
+    76.63 * phi * phi -
+    194.56 * lam * lam * phi +
+    119.79 * phi * phi * phi;
+  return { e: Math.round(e), n: Math.round(n) };
+}
+
+/** LV95 als «2 600 000 / 1 200 000». */
+export function lv95Text(p: LL): string {
+  const { e, n } = lv95(p);
+  const f = (x: number) => String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  return `${f(e)} / ${f(n)}`;
+}
+
+/** Grad, Minuten und Sekunden, z. B. «47° 3′ 2.5″ N, 8° 18′ 0.0″ E». */
+export function gms(p: LL): string {
+  const teil = (x: number, pos: string, neg: string) => {
+    const a = Math.abs(x);
+    let g = Math.floor(a);
+    let m = Math.floor((a - g) * 60);
+    let s = Math.round(((a - g) * 60 - m) * 600) / 10;
+    if (s >= 60) {
+      s = 0;
+      m += 1;
+    }
+    if (m >= 60) {
+      m = 0;
+      g += 1;
+    }
+    return `${g}° ${m}′ ${s.toFixed(1)}″ ${x < 0 ? neg : pos}`;
+  };
+  return `${teil(p.lat, 'N', 'S')}, ${teil(p.lon, 'E', 'W')}`;
+}

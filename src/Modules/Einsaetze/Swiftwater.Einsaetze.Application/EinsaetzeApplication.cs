@@ -102,6 +102,7 @@ public static class EinsaetzeApplication
         services.AddScoped<IHandler<BeitrittBefehl, Erledigt>, BeitrittHandler>();
         services.AddScoped<IHandler<BeendenBefehl, Erledigt>, BeendenHandler>();
         services.AddScoped<IHandler<StandortBefehl, Erledigt>, StandortHandler>();
+        services.AddScoped<IHandler<SuchgebietErreichtBefehl, Erledigt>, SuchgebietErreichtHandler>();
         services.AddScoped<IHandler<NachrichtSendenBefehl, NachrichtDto>, NachrichtSendenHandler>();
         services.AddScoped<IHandler<GelesenBefehl, Erledigt>, GelesenHandler>();
         services.AddScoped<RettlingHandler>();

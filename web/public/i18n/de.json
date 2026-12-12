@@ -1469,7 +1469,14 @@
     "konferenz_gemeinsam_austritt": "hat die gemeinsame Konferenz verlassen",
     "status": "Status {{ person }}: {{ status }}",
     "eta": "{{ person }} trifft in {{ minuten }} min ein",
-    "ziel": "Neues Ziel für {{ person }}: {{ ziel }}"
+    "ziel": "Neues Ziel für {{ person }}: {{ ziel }}",
+    "fahrt": "fährt von {{ von }} nach {{ nach }} (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h)",
+    "fahrt_unterwegs": "fährt von {{ von }} Richtung {{ nach }} (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h, unterwegs)",
+    "fahrt_innerhalb": "fährt innerhalb von {{ von }} (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h)",
+    "fahrt_innerhalb_unterwegs": "fährt innerhalb von {{ von }} (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h, unterwegs)",
+    "fahrt_ohne_ort": "ist gefahren (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h)",
+    "fahrt_ohne_ort_unterwegs": "fährt (ca. {{ km }} km Luftlinie, Ø {{ kmh }} km/h, unterwegs)",
+    "suchgebiet": "hat das Suchgebiet erreicht"
   },
   "lage": {
     "menue": "Menü",
@@ -1581,7 +1588,21 @@
       "partner": "Partnerorganisationen"
     },
     "objekt_uebernehmen": "Als festen Standort übernehmen",
-    "objekt_uebernommen": "Als fester Standort übernommen."
+    "objekt_uebernommen": "Als fester Standort übernommen.",
+    "standort_tippen": "Tippe auf die Karte, um deinen Standort zu setzen.",
+    "fundort_tippen": "Tippe auf die Karte, um den Fundort zu setzen.",
+    "nicht_angenommen": "Du nimmst an diesem Einsatz noch nicht teil. Jetzt teilnehmen?",
+    "folgen_aktiv": "Karte folgt {{ name }}",
+    "folgen_ende": "Folgen beenden",
+    "einsatz_wechseln": "Laufender Einsatz",
+    "standort_hand": "Standort von Hand setzen",
+    "mein_standort": "Mein Standort",
+    "zentrieren": "Zentrieren",
+    "folgen": "Folgen",
+    "fundort_karte": "Fundort auf der Karte setzen",
+    "standort_gesetzt": "Standort gesetzt.",
+    "fundort_gesetzt": "Fundort gesetzt.",
+    "anderer_einsatz": "PLS eines anderen Einsatzes: {{ name }}"
   },
   "standorte": {
     "titel": "Feste Standorte",

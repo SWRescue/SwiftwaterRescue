@@ -10,6 +10,7 @@ Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organi
 | 2 | Anzeigemodi | Nachtmodus rot (fest oder nach Sonnenstand), Handschuhmodus, Bildschirm wach halten | FS-04, FS-06 bis FS-08 | 11a umgesetzt (Web) |
 | 3 | Bedienungsanleitung | Bereich «Hilfe» mit zehn Kapiteln in Markdown, Anzeige ohne Anmeldung, «?» in der Kopfzeile je Bereich, Bildschirmfotos aus dem Demo-Modus, Rückfall auf Deutsch | BA-01 bis BA-04, ML-06, ML-07 | 11b umgesetzt (Kapitel deutsch) |
 | 4 | Statusmeldungen und Eintreffzeit | Statusliste und Einstellungen («Status»), Automatik anhand des Standorts, Eintreffzeit über Luftlinie oder Routingdienst (OSRM, Valhalla), Ziel je Einrückoption und durch die Einsatzleitung, Kopplung mit der Wasserzeit, «Mein Status» und Gruppierung im Einsatz, Demo | ST-01 bis ST-10, ST-12, ST-13 | 11c umgesetzt (Web); ST-11 mit der Auswertung |
+| 5 | Einsatz auf der Lagekarte | Eigener Standort (blauer Punkt, Genauigkeit, LV95/GMS), Standort von Hand, Personeninfo mit Zentrieren und Folgen, Fundort über die Karte, Externe eckig, Hinweis «nicht teilgenommen», Wahl des laufenden Einsatzes, PLS anderer Einsätze, Fahrterkennung mit Ortschaften und «Suchgebiet erreicht» im Log | EK-01, EK-03 bis EK-09, EX-03, RE-02, EI-25; teilweise EI-35, EI-37 | 11d umgesetzt (Web und Server) |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Anzeigemodi je Gerät**: Nacht, Handschuh und Wachhalten gelten für das Gerät, nicht für das Konto.

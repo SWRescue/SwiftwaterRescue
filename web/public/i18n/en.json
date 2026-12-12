@@ -1469,7 +1469,14 @@
     "konferenz_gemeinsam_austritt": "left the joint conference",
     "status": "Status {{ person }}: {{ status }}",
     "eta": "{{ person }} arrives in {{ minuten }} min",
-    "ziel": "New destination for {{ person }}: {{ ziel }}"
+    "ziel": "New destination for {{ person }}: {{ ziel }}",
+    "fahrt": "drives from {{ von }} to {{ nach }} (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h)",
+    "fahrt_unterwegs": "drives from {{ von }} towards {{ nach }} (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h, en route)",
+    "fahrt_innerhalb": "drives within {{ von }} (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h)",
+    "fahrt_innerhalb_unterwegs": "drives within {{ von }} (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h, en route)",
+    "fahrt_ohne_ort": "has driven (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h)",
+    "fahrt_ohne_ort_unterwegs": "is driving (approx. {{ km }} km as the crow flies, avg. {{ kmh }} km/h, en route)",
+    "suchgebiet": "has reached the search area"
   },
   "lage": {
     "menue": "Menu",
@@ -1581,7 +1588,21 @@
       "partner": "Partner organisations"
     },
     "objekt_uebernehmen": "Adopt as fixed location",
-    "objekt_uebernommen": "Adopted as fixed location."
+    "objekt_uebernommen": "Adopted as fixed location.",
+    "standort_tippen": "Tap the map to set your position.",
+    "fundort_tippen": "Tap the map to set the place of discovery.",
+    "nicht_angenommen": "You are not yet taking part in this incident. Join now?",
+    "folgen_aktiv": "Map follows {{ name }}",
+    "folgen_ende": "Stop following",
+    "einsatz_wechseln": "Running incident",
+    "standort_hand": "Set position manually",
+    "mein_standort": "My position",
+    "zentrieren": "Centre",
+    "folgen": "Follow",
+    "fundort_karte": "Set place of discovery on the map",
+    "standort_gesetzt": "Position set.",
+    "fundort_gesetzt": "Place of discovery set.",
+    "anderer_einsatz": "LKP of another incident: {{ name }}"
   },
   "standorte": {
     "titel": "Fixed locations",
