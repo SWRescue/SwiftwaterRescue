@@ -20,4 +20,7 @@ public interface IEinsatzkonfiguration
 
     /// <summary>Alle Vorlagen für Externe (aktive und deaktivierte).</summary>
     Task<IReadOnlyList<VorlageExterneDto>> VorlagenAsync(CancellationToken ct);
+
+    /// <summary>Statusmeldungen und Eintreffzeit (ST-01 bis ST-09).</summary>
+    Task<StatusvorgabenDto> StatusAsync(CancellationToken ct);
 }

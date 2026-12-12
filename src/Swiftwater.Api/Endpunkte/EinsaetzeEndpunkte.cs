@@ -130,6 +130,22 @@ internal static class EinsaetzeEndpunkte
             .Produces(StatusCodes.Status204NoContent)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        g.MapPut("/einsaetze/{id:guid}/status", async (Guid id, StatusSetzenAnfrage daten, HttpContext http, IHandler<StatusSetzenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new StatusSetzenBefehl(Akteur(http), id, daten), ct)).AlsAntwort())
+            .WithName("StatusSetzen")
+            .WithSummary("Eigenen Status setzen oder «Eintreffen in X min» angeben; für andere nur Einsatzleitung (ST-05, ST-06).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        g.MapPut("/einsaetze/{id:guid}/ziel", async (Guid id, ZielSetzenAnfrage daten, HttpContext http, IHandler<ZielSetzenBefehl, Erledigt> h, CancellationToken ct) =>
+                (await h.Handle(new ZielSetzenBefehl(Akteur(http), id, daten), ct)).AlsAntwort())
+            .WithName("ZielSetzen")
+            .WithSummary("Neues Ziel: Einsatzleitung für alle, die Person selbst nur Punkt (Navigation) und kein Ziel (ST-08).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
         g.MapPost("/standort", async (StandortAnfrage daten, HttpContext http, IHandler<StandortBefehl, Erledigt> h, CancellationToken ct) =>
                 (await h.Handle(new StandortBefehl(Akteur(http), daten), ct)).AlsAntwort())
             .WithName("StandortMelden")

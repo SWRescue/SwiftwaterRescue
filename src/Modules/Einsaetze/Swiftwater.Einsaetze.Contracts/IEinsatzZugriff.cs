@@ -88,6 +88,18 @@ public sealed record EinsatzZugriffDto(
 /// <param name="Stand">Vermisst, StandortBekannt oder Gerettet.</param>
 public sealed record RettlingKurzDto(Guid Id, int Nummer, string Stand);
 
+/// <summary>Erfährt, wenn jemand den Status «Im Wasser» setzt oder verlässt (ST-07); das Modul Sicherheit startet bzw. beendet die Wasserzeit.</summary>
+public interface IStatusEmpfaenger
+{
+    Task WasserAsync(Guid einsatzId, Guid kontoId, bool imWasser, Guid akteur, CancellationToken ct);
+}
+
+/// <summary>Status einer Teilnahme aus anderen Modulen nachführen (ST-07: Wasserzeit gestartet oder beendet).</summary>
+public interface ITeilnahmestatus
+{
+    Task WasserAsync(Guid einsatzId, Guid kontoId, bool imWasser, Guid? akteur, CancellationToken ct);
+}
+
 /// <summary>Empfängt die Standortmeldungen der Teilnehmenden (z. B. für die abgesuchten Strecken, SG-20).</summary>
 public interface IStandortEmpfaenger
 {

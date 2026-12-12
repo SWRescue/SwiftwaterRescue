@@ -157,7 +157,8 @@ public sealed record EinsatzDto(
 /// <param name="NachrichtenLesen">Darf Nachrichten lesen (NA-03).</param>
 /// <param name="AndererEinsatzId">Nimmt an diesem anderen Einsatz teil (EI-36).</param>
 /// <param name="GelesenBis">Nachrichten gelesen bis.</param>
-public sealed record IchImEinsatzDto(bool Teilnehmend, Guid? EinrueckoptionId, Guid? SpezialrolleId, bool Leitung, bool NachrichtenSenden, bool NachrichtenLesen, Guid? AndererEinsatzId, DateTimeOffset? GelesenBis);
+/// <param name="KontoId">Eigenes Konto (für den eigenen Status, ST-04).</param>
+public sealed record IchImEinsatzDto(bool Teilnehmend, Guid? EinrueckoptionId, Guid? SpezialrolleId, bool Leitung, bool NachrichtenSenden, bool NachrichtenLesen, Guid? AndererEinsatzId, DateTimeOffset? GelesenBis, Guid? KontoId = null);
 
 /// <summary>Teilnehmende Einsatzkraft (EK-02).</summary>
 /// <param name="KontoId">Konto.</param>
@@ -169,7 +170,58 @@ public sealed record IchImEinsatzDto(bool Teilnehmend, Guid? EinrueckoptionId, G
 /// <param name="Breite">Standort.</param>
 /// <param name="Laenge">Standort.</param>
 /// <param name="StandortZeit">Zeit des Standorts.</param>
-public sealed record EinsatzkraftDto(Guid KontoId, string Name, Guid EinrueckoptionId, Guid? SpezialrolleId, DateTimeOffset Angenommen, bool Leitung, double? Breite, double? Laenge, DateTimeOffset? StandortZeit);
+/// <param name="Status">Statuscode (ST-01) oder leer, wenn die Funktion aus ist.</param>
+/// <param name="StatusSeit">Seit wann.</param>
+/// <param name="Ziel">Ziel der Person (ST-03, ST-08) oder leer.</param>
+/// <param name="Eta">Erwartetes Eintreffen (ST-05).</param>
+/// <param name="EtaQuelle">luftlinie, schaetzung, routing oder manuell.</param>
+public sealed record EinsatzkraftDto(
+    Guid KontoId,
+    string Name,
+    Guid EinrueckoptionId,
+    Guid? SpezialrolleId,
+    DateTimeOffset Angenommen,
+    bool Leitung,
+    double? Breite,
+    double? Laenge,
+    DateTimeOffset? StandortZeit,
+    string? Status = null,
+    DateTimeOffset? StatusSeit = null,
+    EinsatzzielDto? Ziel = null,
+    DateTimeOffset? Eta = null,
+    string? EtaQuelle = null);
+
+/// <summary>Ziel einer Einsatzkraft (ST-03, ST-08).</summary>
+/// <param name="Art">pls, posten, standort, markierung, punkt oder keins.</param>
+/// <param name="Id">Markierung oder fester Standort.</param>
+/// <param name="Name">Bezeichnung.</param>
+/// <param name="Breite">Zuletzt aufgelöste Lage (WGS84).</param>
+/// <param name="Laenge">Zuletzt aufgelöste Lage.</param>
+/// <param name="Folgeziel">Art des Folgeziels nach dem Stützpunkt.</param>
+public sealed record EinsatzzielDto(string Art, Guid? Id, string? Name, double? Breite, double? Laenge, string? Folgeziel);
+
+/// <summary>Status im Einsatz, wie ihn der Einsatztyp anbietet (ST-02).</summary>
+/// <param name="Code">Code.</param>
+/// <param name="Name">Name.</param>
+/// <param name="Farbe">#rrggbb.</param>
+/// <param name="Verfuegbar">Zählt als verfügbar.</param>
+/// <param name="System">Systemstatus der Automatik.</param>
+public sealed record StatusImEinsatzDto(string Code, string Name, string Farbe, bool Verfuegbar, bool System);
+
+/// <summary>Status setzen oder Eintreffen angeben (ST-05, ST-06).</summary>
+/// <param name="KontoId">Andere Person (nur Einsatzleitung) oder leer für sich selbst.</param>
+/// <param name="Code">Neuer Status oder leer, um nur die Eintreffzeit anzugeben.</param>
+/// <param name="EtaMinuten">«Eintreffen in X min» (0 bis 600) oder leer.</param>
+public sealed record StatusSetzenAnfrage(Guid? KontoId, string? Code, int? EtaMinuten);
+
+/// <summary>Neues Ziel (ST-08): Einsatzleitung für alle, die Person selbst nur «punkt» (Navigation) und «keins».</summary>
+/// <param name="KontoId">Andere Person oder leer für sich selbst.</param>
+/// <param name="Art">pls, posten, standort, markierung, punkt oder keins.</param>
+/// <param name="Id">Markierung, Posten oder fester Standort.</param>
+/// <param name="Breite">Punkt (WGS84).</param>
+/// <param name="Laenge">Punkt (WGS84).</param>
+/// <param name="Name">Bezeichnung des Punkts.</param>
+public sealed record ZielSetzenAnfrage(Guid? KontoId, string Art, Guid? Id, double? Breite, double? Laenge, string? Name);
 
 /// <summary>Externe Einsatzkraft (EX-01).</summary>
 /// <param name="Id">Kennung.</param>
@@ -257,6 +309,7 @@ public sealed record RolleImEinsatzDto(Guid Id, string Name, string Farbe, bool 
 /// <param name="Rettlinge">Rettlinge.</param>
 /// <param name="Nachrichten">Nachrichten, neuste zuletzt.</param>
 /// <param name="Gemeinsam">Gemeinsamer Einsatz mit Partnerorganisationen oder null.</param>
+/// <param name="Status">Status zur Auswahl (ST-02), leer wenn die Funktion aus ist.</param>
 public sealed record EinsatzLageDto(
     EinsatzDto Einsatz,
     IReadOnlyList<string> Funktionen,
@@ -267,7 +320,8 @@ public sealed record EinsatzLageDto(
     IReadOnlyList<ExterneDto> Externe,
     IReadOnlyList<RettlingDto> Rettlinge,
     IReadOnlyList<NachrichtDto> Nachrichten,
-    GemeinsamDto? Gemeinsam = null);
+    GemeinsamDto? Gemeinsam = null,
+    IReadOnlyList<StatusImEinsatzDto>? Status = null);
 
 /// <summary>Lage einer Partnerorganisation im gemeinsamen Einsatz (PO-06, PO-07); nur lesend.</summary>
 /// <param name="Organisation">Name der Organisation.</param>

@@ -155,8 +155,10 @@ Funk, E-Mail-Alarm und Erreichbarkeit (ADR 0022) stellt jede Organisation in der
 |---|---|
 | `DataProtection:Pfad` | Ordner für die Schlüssel von ASP.NET Data Protection. Damit verschlüsselt die API Postfach-Passwort, LiveKit-Geheimnis und Schlüssel der Transkription. **Muss dauerhaft und für alle Instanzen gleich sein**, sonst sind gespeicherte Geheimnisse nach einem Neustart unlesbar und müssen neu eingegeben werden. Nur für das Konto des App-Pools lesbar, nie im Repository. |
 | `Kommunikation:InterneAdressenErlaubt` | Nur Entwicklung und Tests: Postfach, Medienserver und Transkription auch im internen Netz erlauben (Standard aus). |
+| `Einsatzkonfiguration:InterneAdressenErlaubt` | Routingdienst für die Eintreffzeit (OSRM, Valhalla) auch im internen Netz erlauben, z. B. für einen eigenen OSRM-Server neben der API (Standard aus). |
 
 - **Medienserver**: Für Live-Konferenzen braucht es einen eigenen [LiveKit](https://livekit.io)-Server (selbst betrieben oder LiveKit Cloud). Adresse (`wss://…`), API-Schlüssel und Geheimnis trägt die Organisation ein; «Medienserver testen» prüft die Anmeldung. Ohne Medienserver gibt es nur Durchsagen.
+- **Routingdienst** (optional): Für die Eintreffzeit über die Strasse trägt die Organisation unter «Status» einen OSRM- oder Valhalla-Server ein. Der Server schickt ihm Start- und Zielkoordinaten der Einsatzkräfte, höchstens einmal pro Minute und Person. Die Datenschutzerklärung der Organisation muss den Dienst nennen. Ohne Routingdienst gilt die Luftlinie mal Umwegfaktor.
 - **Transkription**: Dienst mit OpenAI-kompatibler Schnittstelle (`/audio/transcriptions`), z. B. OpenAI oder ein eigener Whisper-Server.
 - **E-Mail-Alarm**: Postfach über IMAP (SSL/TLS oder STARTTLS) oder Weiterleitung der rohen E-Mail an den Webhook. «Neuen Schlüssel erzeugen» zeigt die Adressen von Webhook und Cron-Job einmal an.
 - **Cron-Job**: `POST https://<server>/api/t/<mandant>/faelligkeiten/cron?schluessel=<schlüssel>` jede Minute. Er ruft das Postfach ab und sendet stillen Test und Probealarm, auch wenn niemand die App offen hat. Ohne Cron-Job erledigen das die offenen Apps und Seiten.

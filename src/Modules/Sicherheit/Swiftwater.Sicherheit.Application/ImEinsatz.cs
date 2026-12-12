@@ -35,7 +35,8 @@ public sealed class SicherheitImEinsatz(
     IEinsatzZugriff einsaetze,
     IEinsatzorte orte,
     IWassertemperatur temperatur,
-    TimeProvider zeit) :
+    TimeProvider zeit,
+    ITeilnahmestatus? teilnahmestatus = null) :
     IHandler<SicherheitsstandAbfrage, SicherheitsstandDto>,
     IHandler<NotrufAusloesenBefehl, Erledigt>,
     IHandler<NotrufQuittierenBefehl, Erledigt>,
@@ -45,7 +46,8 @@ public sealed class SicherheitImEinsatz(
     IHandler<KaelteschutzSetzenBefehl, Erledigt>,
     IHandler<WassertemperaturSetzenBefehl, Erledigt>,
     IHandler<TotmannAntwortBefehl, Erledigt>,
-    IStandortEmpfaenger
+    IStandortEmpfaenger,
+    IStatusEmpfaenger
 {
     public const string FunktionNotruf = "sos";
     public const string FunktionWasserzeit = "wtime";
@@ -256,6 +258,23 @@ public sealed class SicherheitImEinsatz(
     }
 
     // ---------- Wasserzeit ----------
+
+    /// <summary>ST-07: Status «Im Wasser» gesetzt oder verlassen; ohne Funktion Wasserzeit bleibt es ein normaler Status.</summary>
+    public async Task WasserAsync(Guid einsatzId, Guid kontoId, bool imWasser, Guid akteur, CancellationToken ct)
+    {
+        var daten = new WasserzeitAnfrage(kontoId == akteur ? null : kontoId, null);
+        _ = imWasser
+            ? await Handle(new WasserzeitStartenBefehl(akteur, einsatzId, daten), ct)
+            : await Handle(new WasserzeitBeendenBefehl(akteur, einsatzId, daten), ct);
+    }
+
+    private async Task WasserstatusAsync(Guid einsatzId, Guid kontoId, bool imWasser, Guid? akteur, CancellationToken ct)
+    {
+        if (teilnahmestatus is not null)
+        {
+            await teilnahmestatus.WasserAsync(einsatzId, kontoId, imWasser, akteur, ct);
+        }
+    }
     public async Task<Result<Erledigt>> Handle(WasserzeitStartenBefehl anfrage, CancellationToken ct)
     {
         var k = await WasserzeitKontextAsync(anfrage.Akteur, anfrage.EinsatzId, anfrage.Daten.KontoId, ct);
@@ -301,6 +320,7 @@ public sealed class SicherheitImEinsatz(
             ["kaelteschutz"] = schutz,
             ["minuten"] = (w.RichtwertS / 60).ToString(System.Globalization.CultureInfo.InvariantCulture),
         }, ct);
+        await WasserstatusAsync(z.Id, ziel, true, anfrage.Akteur, ct);
         await einsaetze.GeaendertAsync(z.Id, ct);
         return Erledigt.Wert;
     }
@@ -327,6 +347,7 @@ public sealed class SicherheitImEinsatz(
             ["person"] = Name(kraefte, ziel),
             ["minuten"] = Minuten(laufend.Dauer(Jetzt)),
         }, ct);
+        await WasserstatusAsync(z.Id, ziel, false, anfrage.Akteur, ct);
         await einsaetze.GeaendertAsync(z.Id, ct);
         return Erledigt.Wert;
     }
@@ -712,6 +733,7 @@ public sealed class SicherheitImEinsatz(
                 ["kaelteschutz"] = schutz,
                 ["minuten"] = (w.RichtwertS / 60).ToString(System.Globalization.CultureInfo.InvariantCulture),
             }, ct);
+            await WasserstatusAsync(meldung.EinsatzId, meldung.KontoId, true, null, ct);
             geaendert = true;
         }
         else if (wasserAktion == "stopp" && laufend is not null)
@@ -720,6 +742,7 @@ public sealed class SicherheitImEinsatz(
             zustand.WasserZuruecksetzen();
             await speicher.SpeichernAsync(ct);
             await einsaetze.LoggenAsync(meldung.EinsatzId, meldung.KontoId, "wz_auto_ende", new Dictionary<string, string> { ["person"] = name, ["minuten"] = Minuten(laufend.Dauer(jetzt)) }, ct);
+            await WasserstatusAsync(meldung.EinsatzId, meldung.KontoId, false, null, ct);
             geaendert = true;
         }
         else

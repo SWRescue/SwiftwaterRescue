@@ -45,3 +45,4 @@ Jeder Architekturentscheid steht in einer eigenen Datei `NNNN-titel.md` mit Stat
 | [0039](0039-ai-assistent.md) | AI-Assistent | vorgeschlagen |
 | [0040](0040-foederation.md) | Partnerorganisationen (Föderation) | vorgeschlagen |
 | [0041](0041-versionen-und-anzeige.md) | Versionen, Release und Anzeigemodi | vorgeschlagen |
+| [0042](0042-statusmeldungen.md) | Statusmeldungen und Eintreffzeit | vorgeschlagen |

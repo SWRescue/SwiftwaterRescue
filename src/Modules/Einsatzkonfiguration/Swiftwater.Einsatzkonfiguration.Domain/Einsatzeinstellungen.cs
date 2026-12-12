@@ -27,6 +27,9 @@ public sealed class Einsatzeinstellungen : Entity<Guid>, IMandantGebunden
     /// <summary>Alle angemeldeten Personen dürfen die Nachrichten laufender Einsätze lesen, nicht nur Teilnehmende.</summary>
     public bool AlleNachrichtenLesen { get; private set; }
 
+    /// <summary>Statusmeldungen und Eintreffzeit (ST-01 bis ST-09).</summary>
+    public Statusvorgaben Status { get; private set; } = Statusvorgaben.Vorgabe;
+
     public static Einsatzeinstellungen Standard() => new();
 
     public Result Aendern(string? standardTon, bool nachrichtenOhneRolle, bool alleNachrichtenLesen)
@@ -41,4 +44,6 @@ public sealed class Einsatzeinstellungen : Entity<Guid>, IMandantGebunden
         AlleNachrichtenLesen = alleNachrichtenLesen;
         return Result.Erfolg();
     }
+
+    public void StatusSetzen(Statusvorgaben status) => Status = status;
 }

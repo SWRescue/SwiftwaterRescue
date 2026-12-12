@@ -42,6 +42,15 @@ Spezialrollen im Einsatz (Boot, Schwimmer, Sicherung …) und Einstellungen zum 
 
 Vorlagen für externe Einsatzkräfte wie Polizei, Feuerwehr oder Helikopter, mit Symbol und Farbe.
 
+## Status {#status}
+
+Statusmeldungen und Eintreffzeit der Einsatzkräfte. Die Funktion «Statusmeldungen» schaltest du unter «Funktionen» je Einsatztyp ein.
+
+- **Statusliste**: Name, Farbe, Reihenfolge und ob der Status als verfügbar zählt. Die Systemstatus (Unterwegs, Am Stützpunkt, Vor Ort, Im Auftrag, Im Wasser, Pause, Abgelöst, Kein Standort, Ziel unbekannt) lassen sich umbenennen, aber nicht löschen; eigene Status kommen dazu.
+- **Eintreffzeit**: Luftlinie mal Umwegfaktor geteilt durch die gemessene Geschwindigkeit; steht die Person, gilt die eingestellte Geschwindigkeit. Mit einem Routingdienst (OSRM oder Valhalla) rechnet der Server die Fahrzeit über die Strasse; «Verbindung testen» zeigt Antwortzeit, Fahrzeit und Strecke.
+- **Je Einsatztyp**: Radien um PLS, Posten, feste Standorte und Markierungen, ab denen jemand «Vor Ort» ist, die Warnung «Ziel unbekannt» und ausgeblendete Status.
+- **Ziel je Einrückoption**: PLS, Posten, fester Standort (ein bestimmter oder der nächste) oder kein Ziel, das Folgeziel nach dem Stützpunkt und der Status beim Einrücken.
+
 ## Funktionen {#funktionen}
 
 Welche Funktionen der App für die Organisation grundsätzlich zur Verfügung stehen.

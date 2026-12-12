@@ -1,6 +1,6 @@
 # Etappe 11: Parität und Umschaltung
 
-Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organisationen, App-Version mit neuer Server-Adresse**. Die Etappe kommt in aufbauenden PRs: 11a Plattform (Versionen, Anzeigemodi), danach die übrigen offenen Punkte der Paritätsliste nach Fachgebiet, zuletzt Lasttest und Umschaltung. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0041](../adr/0041-versionen-und-anzeige.md).
+Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organisationen, App-Version mit neuer Server-Adresse**. Die Etappe kommt in aufbauenden PRs: 11a Plattform (Versionen, Anzeigemodi), danach die übrigen offenen Punkte der Paritätsliste nach Fachgebiet, zuletzt Lasttest und Umschaltung. Übersicht aller Etappen in [README.md](README.md), Entscheide in [ADR 0041](../adr/0041-versionen-und-anzeige.md) und [ADR 0042](../adr/0042-statusmeldungen.md).
 
 ## Umfang
 
@@ -9,6 +9,7 @@ Ziel laut Konzept: **Paritätsliste schliessen, Lasttest, Migration aller Organi
 | 1 | Versionen und Release | Datei `VERSION`, Workflow «Release» mit `aenderungen.json`, Stand zwischen Releases, öffentliche Systeminfo mit Kennung, Hinweis «Neue Version verfügbar», «Was ist neu», Versionswechsel im Applikationslog, Verwaltung «Versionen» | VS-01 bis VS-07, VS-09 bis VS-11 | 11a umgesetzt (ohne native App) |
 | 2 | Anzeigemodi | Nachtmodus rot (fest oder nach Sonnenstand), Handschuhmodus, Bildschirm wach halten | FS-04, FS-06 bis FS-08 | 11a umgesetzt (Web) |
 | 3 | Bedienungsanleitung | Bereich «Hilfe» mit zehn Kapiteln in Markdown, Anzeige ohne Anmeldung, «?» in der Kopfzeile je Bereich, Bildschirmfotos aus dem Demo-Modus, Rückfall auf Deutsch | BA-01 bis BA-04, ML-06, ML-07 | 11b umgesetzt (Kapitel deutsch) |
+| 4 | Statusmeldungen und Eintreffzeit | Statusliste und Einstellungen («Status»), Automatik anhand des Standorts, Eintreffzeit über Luftlinie oder Routingdienst (OSRM, Valhalla), Ziel je Einrückoption und durch die Einsatzleitung, Kopplung mit der Wasserzeit, «Mein Status» und Gruppierung im Einsatz, Demo | ST-01 bis ST-10, ST-12, ST-13 | 11c umgesetzt (Web); ST-11 mit der Auswertung |
 
 ## Annahmen zum Umfang (Vorschlag, durch den Auftraggeber änderbar)
 - **Anzeigemodi je Gerät**: Nacht, Handschuh und Wachhalten gelten für das Gerät, nicht für das Konto.

@@ -147,6 +147,13 @@ export const routes: Routes = [
           import('./features/einsatzkonfiguration/vorlagen-externe').then((m) => m.VorlagenExterne),
       },
       {
+        path: 'status',
+        loadComponent: () =>
+          import('./features/einsatzkonfiguration/status-einstellungen').then(
+            (m) => m.StatusEinstellungen,
+          ),
+      },
+      {
         path: 'standorte',
         loadComponent: () =>
           import('./features/lage-verwaltung/standorte').then((m) => m.FesteStandorte),

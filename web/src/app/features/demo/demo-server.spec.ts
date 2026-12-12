@@ -51,6 +51,27 @@ describe('DemoServer', () => {
     expect(geaendert).toContain(kurz.id);
   });
 
+  it('setzt den eigenen Status und meldet die Eintreffzeit (ST-04, ST-06)', () => {
+    const { s } = server(false);
+    const { id } = s.bearbeiten('POST', basis + 'einsaetze', { meldung: 'Test' })?.body as {
+      id: string;
+    };
+    expect(s.bearbeiten('PUT', basis + `einsaetze/${id}/status`, { code: 'xyz' })?.status).toBe(
+      400,
+    );
+    s.bearbeiten('PUT', basis + `einsaetze/${id}/status`, { code: 'travel', etaMinuten: 12 });
+    const lage = s.bearbeiten('GET', basis + `einsaetze/${id}`, null)?.body as {
+      ich: { kontoId: string };
+      status: { code: string }[];
+      einsatzkraefte: { kontoId: string; status: string; eta: string; etaQuelle: string }[];
+    };
+    const ich = lage.einsatzkraefte.find((k) => k.kontoId === lage.ich.kontoId)!;
+    expect(ich.status).toBe('travel');
+    expect(ich.etaQuelle).toBe('manuell');
+    expect(Date.parse(ich.eta)).toBe(Date.parse('2026-12-11T10:12:00Z'));
+    expect(lage.status.length).toBeGreaterThan(5);
+  });
+
   it('verweigert Leitungsfunktionen als gewöhnliche Einsatzkraft (DM-06)', () => {
     const { s } = server(false);
     const { id } = s.bearbeiten('POST', basis + 'einsaetze', { meldung: 'Test' })?.body as {

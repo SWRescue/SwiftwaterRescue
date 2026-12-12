@@ -26,6 +26,7 @@ import {
   TYP_ID,
   TYP_UEBUNG_ID,
   standorte,
+  DEMO_STATUS,
 } from './demo-daten';
 
 /** Ein Einsatz im Demo mit allem, was die Einsatz-App abfragt. */
@@ -228,6 +229,11 @@ function kraftAnlegen(
     breite: ort?.lat ?? null,
     laenge: ort?.lon ?? null,
     standortZeit: ort ? iso(zeit) : null,
+    status: ort ? 'site' : 'nopos',
+    statusSeit: iso(zeit),
+    ziel: { art: 'pls', id: null, name: null, breite: null, laenge: null, folgeziel: null },
+    eta: null,
+    etaQuelle: null,
   };
   e.kraefte.push(k);
   loggen(e, p.id, 'annahme', { option: OPTIONEN.find((o) => o.id === option)?.name ?? '' }, zeit);
@@ -486,6 +492,7 @@ export class DemoServer {
       einrueckoptionen: OPTIONEN,
       spezialrollen: ROLLEN,
       einsatzkraefte: e.kraefte,
+      status: DEMO_STATUS,
       externe: e.externe,
       rettlinge: e.rettlinge,
       nachrichten: e.nachrichten.map((n) => ({
@@ -503,6 +510,7 @@ export class DemoServer {
         nachrichtenSenden: !!ich,
         gelesenBis: e.gelesenBis,
         andererEinsatzId: null,
+        kontoId: this.stand.ich.id,
       },
     };
   }
@@ -866,6 +874,52 @@ export class DemoServer {
         if (x) {
           loggen(e, ich, 'extern_entfernt', { name: x.name }, jetzt);
         }
+        return ok();
+      }
+      case 'PUT status': {
+        const konto = (b['kontoId'] as string | null) ?? ich;
+        if (konto !== ich && !this.leitung(e)) {
+          return fehler(403, 'einsatz.keine_leitung');
+        }
+        const k = e.kraefte.find((z) => z.kontoId === konto);
+        if (!k) {
+          return fehler(404, 'einsatz.nicht_teilnehmend');
+        }
+        const code = b['code'] as string | null;
+        if (code) {
+          const s = DEMO_STATUS.find((x) => x.code === code);
+          if (!s) {
+            return fehler(400, 'status.unbekannt');
+          }
+          k.status = code;
+          k.statusSeit = iso(jetzt);
+          k.eta = code === 'travel' ? k.eta : null;
+          loggen(e, ich, 'status', { person: k.name, status: s.name, code }, jetzt);
+        }
+        const min = b['etaMinuten'] as number | null;
+        if (min != null) {
+          k.eta = iso(jetzt + Number(min) * 60_000);
+          k.etaQuelle = 'manuell';
+          loggen(e, ich, 'eta', { person: k.name, minuten: String(min) }, jetzt);
+        }
+        return ok();
+      }
+      case 'PUT ziel': {
+        const konto = (b['kontoId'] as string | null) ?? ich;
+        if (konto !== ich && !this.leitung(e)) {
+          return fehler(403, 'einsatz.keine_leitung');
+        }
+        const k = e.kraefte.find((z) => z.kontoId === konto);
+        if (!k) {
+          return fehler(404, 'einsatz.nicht_teilnehmend');
+        }
+        const art = String(b['art'] ?? 'keins');
+        k.ziel = { art, id: null, name: null, breite: null, laenge: null, folgeziel: null };
+        if (art !== 'keins' && k.status === 'site') {
+          k.status = 'travel';
+          k.statusSeit = iso(jetzt);
+        }
+        loggen(e, ich, 'ziel', { person: k.name, art, ziel: art }, jetzt);
         return ok();
       }
       case 'PUT einsatzkraefte/x/rolle': {
