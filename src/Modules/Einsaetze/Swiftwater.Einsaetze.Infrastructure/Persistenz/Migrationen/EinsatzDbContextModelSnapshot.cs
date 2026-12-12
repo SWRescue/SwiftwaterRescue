@@ -814,6 +814,18 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
+                    b.Property<double?>("FahrtBreite")
+                        .HasColumnType("float");
+
+                    b.Property<double?>("FahrtLaenge")
+                        .HasColumnType("float");
+
+                    b.Property<DateTimeOffset?>("FahrtSeit")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<DateTimeOffset?>("FahrtZuletzt")
+                        .HasColumnType("datetimeoffset");
+
                     b.Property<Guid?>("FolgezielId")
                         .HasColumnType("uniqueidentifier");
 
@@ -861,6 +873,9 @@ namespace Swiftwater.Einsaetze.Infrastructure.Persistenz.Migrationen
                     b.Property<string>("StatusVorher")
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
+
+                    b.Property<DateTimeOffset?>("SuchgebietErreicht")
+                        .HasColumnType("datetimeoffset");
 
                     b.Property<double?>("Tempo")
                         .HasColumnType("float");

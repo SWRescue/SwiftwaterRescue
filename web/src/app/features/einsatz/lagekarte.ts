@@ -15,7 +15,7 @@ import {
 } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { TranslocoDirective, TranslocoService } from '@jsverse/transloco';
 import * as L from 'leaflet';
 import { Api } from '../../core/api/generiert/api';
@@ -41,6 +41,10 @@ import { festeStandorteAbfragen } from '../../core/api/generiert/fn/lage/feste-s
 import { fliessgeschwindigkeitSetzen } from '../../core/api/generiert/fn/lage/fliessgeschwindigkeit-setzen';
 import { flusssperrenSetzen } from '../../core/api/generiert/fn/lage/flusssperren-setzen';
 import { lagebildAbfragen } from '../../core/api/generiert/fn/lage/lagebild-abfragen';
+import { einsaetzeAbfragen } from '../../core/api/generiert/fn/einsatz/einsaetze-abfragen';
+import { fundortSetzen } from '../../core/api/generiert/fn/einsatz/fundort-setzen';
+import { standortMelden } from '../../core/api/generiert/fn/einsatz/standort-melden';
+import { suchgebietErreicht } from '../../core/api/generiert/fn/einsatz/suchgebiet-erreicht';
 import { markierungEntfernen } from '../../core/api/generiert/fn/lage/markierung-entfernen';
 import { markierungSetzen } from '../../core/api/generiert/fn/lage/markierung-setzen';
 import { plsEntfernen } from '../../core/api/generiert/fn/lage/pls-entfernen';
@@ -72,6 +76,9 @@ import {
   netzWunsch,
   strecken,
   suchgebiet,
+  imSuchgebiet,
+  gms,
+  lv95Text,
 } from '../lage/geo';
 import { Gewaessernetze, schluessel } from '../lage/gewaessernetze';
 import { esc, farbeOk, grundkarte } from '../lage/grundkarte';
@@ -120,12 +127,22 @@ type Fenster =
 type Modus =
   | { art: 'pls'; rettlingId: string | null; zeit: string | null }
   | { art: 'markierung'; punkte: LL[] }
-  | { art: 'distanz'; a: LL | null };
+  | { art: 'distanz'; a: LL | null }
+  | { art: 'standort' }
+  | { art: 'fundort'; rettlingId: string };
 type Auswahl =
   | { art: 'markierung'; m: MarkierungDto }
   | { art: 'standort'; f: FesterStandortDto }
   | { art: 'objekt'; o: ObjektDto }
-  | { art: 'person'; name: string; p: LL; zeit: string | null }
+  | {
+      art: 'person';
+      name: string;
+      p: LL;
+      zeit: string | null;
+      kontoId?: string | null;
+      externId?: string | null;
+      rettlingId?: string | null;
+    }
   | { art: 'station'; s: MessstationDto }
   | { art: 'heli'; h: LuftfahrzeugDto }
   | {
@@ -299,6 +316,12 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
             @case ('distanz') {
               <span>{{ t(m.a ? 'lage.distanz_b' : 'lage.distanz_a') }}</span>
             }
+            @case ('standort') {
+              <span>{{ t('lage.standort_tippen') }}</span>
+            }
+            @case ('fundort') {
+              <span>{{ t('lage.fundort_tippen') }}</span>
+            }
           }
           <button (click)="modusEnde()">{{ t('allgemein.abbrechen') }}</button>
         </div>
@@ -307,6 +330,18 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
       @if (aktion.meldung(); as m) {
         <div class="meldung-oben">
           <sw-meldung [art]="m.fehler ? 'fehler' : 'erfolg'">{{ t(m.text) }}</sw-meldung>
+        </div>
+      }
+
+      @if (nichtAngenommen()) {
+        <button class="hinweis-oben" data-test="nicht-angenommen" (click)="fenster.set('einsatz')">
+          {{ t('lage.nicht_angenommen') }}
+        </button>
+      }
+      @if (folgen(); as f) {
+        <div class="folgen-chip" data-test="folgen">
+          {{ t('lage.folgen_aktiv', { name: kontoName(f) }) }}
+          <button [attr.aria-label]="t('lage.folgen_ende')" (click)="folgen.set(null)">✕</button>
         </div>
       }
 
@@ -332,6 +367,27 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                   >? {{ t('hilfe.titel') }}</a
                 >
                 <button (click)="fenster.set('einsatz')">{{ t('lage.einsatz') }}</button>
+                @if (andereEinsaetze().length) {
+                  <label>
+                    {{ t('lage.einsatz_wechseln') }}
+                    <select
+                      data-test="einsatz-wahl"
+                      [ngModel]="id()"
+                      (ngModelChange)="einsatzWechseln($event)"
+                    >
+                      @for (e of laufende(); track e.id) {
+                        <option [value]="e.id" translate="no">
+                          {{ e.typname }} · {{ e.meldung }}
+                        </option>
+                      }
+                    </select>
+                  </label>
+                }
+                @if (teilnehmend()) {
+                  <button data-test="standort-hand" (click)="modusStart({ art: 'standort' })">
+                    {{ t('lage.standort_hand') }}
+                  </button>
+                }
                 @if (gebiet()) {
                   <button (click)="gebietZeigen()">{{ t('lage.gebiet_zeigen') }}</button>
                 }
@@ -423,6 +479,14 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                   <button data-test="distanz" (click)="distanzStarten()">
                     {{ t('lage.distanz') }}
                   </button>
+                }
+                @if (eigenePos(); as e) {
+                  <div class="mein-standort" data-test="mein-standort">
+                    <b>{{ t('lage.mein_standort') }}</b>
+                    <small>LV95 {{ lv95Text(e) }}</small>
+                    <small>{{ gms(e) }}</small>
+                    <small class="hinweis">± {{ e.acc | number: '1.0-0' }} m</small>
+                  </div>
                 }
               </nav>
             }
@@ -791,12 +855,35 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
                   }
                   @case ('person') {
                     <h3 translate="no">{{ a.name }}</h3>
+                    @if (personInfo(a); as i) {
+                      @for (z of i; track $index) {
+                        <p translate="no">{{ z }}</p>
+                      }
+                    }
                     @if (a.zeit) {
                       <p>{{ t('lage.standort_zeit', { zeit: (a.zeit | date: 'shortTime') }) }}</p>
                     }
                     @if (eta([[a.p.lat, a.p.lon]]); as e) {
                       <p class="eta">⏱ {{ e }}</p>
                     }
+                    <div class="zeile">
+                      <button data-test="person-zentrieren" (click)="zentrieren(a.p)">
+                        {{ t('lage.zentrieren') }}
+                      </button>
+                      @if (a.kontoId) {
+                        <button data-test="person-folgen" (click)="folgenStarten(a.kontoId)">
+                          {{ t('lage.folgen') }}
+                        </button>
+                      }
+                      @if (a.rettlingId && teilnehmend() && an('res')) {
+                        <button
+                          data-test="fundort-karte"
+                          (click)="modusStart({ art: 'fundort', rettlingId: a.rettlingId })"
+                        >
+                          {{ t('lage.fundort_karte') }}
+                        </button>
+                      }
+                    </div>
                   }
                   @case ('station') {
                     <h3 translate="no">{{ a.s.gewaesser }}, {{ a.s.name }}</h3>
@@ -945,6 +1032,34 @@ import { bildschirmWachHalten } from '../../shared/farbschema/wachhalten';
       color: #fff;
       font-size: 0.85rem;
       pointer-events: none;
+    }
+    .hinweis-oben,
+    .folgen-chip {
+      position: absolute;
+      top: max(0.6rem, env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      max-width: min(28rem, calc(100% - 7rem));
+      padding: 0.4rem 0.7rem;
+      border-radius: 1rem;
+      border: 1px solid #c62828;
+      background: var(--bg, #fff);
+      color: inherit;
+    }
+    .folgen-chip {
+      top: max(3rem, calc(env(safe-area-inset-top) + 2.4rem));
+      border-color: #1a73e8;
+      display: flex;
+      gap: 0.4rem;
+      align-items: center;
+    }
+    .mein-standort {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding: 0.4rem 0;
+      border-top: 1px solid var(--rand, #ddd);
     }
     .gebiet-hinweis {
       position: absolute;
@@ -1192,6 +1307,159 @@ export class Lagekarte {
   protected readonly teilnehmend = computed(
     () => !!this.lage.value()?.ich.teilnehmend && !this.lage.value()?.einsatz.beendet,
   );
+  /* ---------- Einsatzkräfte auf der Karte (EK-01 bis EK-09, EI-25, EI-35, EI-37) ---------- */
+  private readonly router = inject(Router);
+  protected readonly lv95Text = lv95Text;
+  protected readonly gms = gms;
+  /** Eigener Standort des Geräts, nur zur Anzeige (das Teilen regelt die Einsatzansicht). */
+  protected readonly eigenePos = signal<(LL & { acc: number }) | null>(null);
+  /** Konto, dem die Karte folgt (EK-03). */
+  protected readonly folgen = signal<string | null>(null);
+  protected readonly nichtAngenommen = computed(() => {
+    const l = this.lage.value();
+    return !!l && !l.einsatz.beendet && !l.ich.teilnehmend;
+  });
+  private readonly einsaetze = resource({
+    params: () => this.kontext.kennung() || undefined,
+    loader: ({ params: mandant }) => this.api.invoke(einsaetzeAbfragen, { mandant }),
+  });
+  protected readonly laufende = computed(() =>
+    (this.einsaetze.value() ?? []).filter((e) => !e.beendet),
+  );
+  protected readonly andereEinsaetze = computed(() =>
+    this.laufende().filter((e) => e.id !== this.id()),
+  );
+  /** Lage der übrigen laufenden Einsätze (EI-37): PLS und Rettlinge, abgeschwächt. */
+  private readonly andereBilder = resource({
+    params: () => {
+      const mandant = this.kontext.kennung();
+      const ids = this.andereEinsaetze().map((e) => e.id);
+      return mandant && ids.length ? { mandant, ids } : undefined;
+    },
+    loader: ({ params }) =>
+      Promise.all(
+        params.ids.map((id) =>
+          this.api.invoke(lagebildAbfragen, { mandant: params.mandant, id }).catch(() => null),
+        ),
+      ),
+  });
+
+  protected einsatzWechseln(id: string): void {
+    if (id && id !== this.id()) {
+      this.fenster.set(null);
+      const pfad = this.router.url.split(/[?#]/)[0].replace(/[^/]+$/, encodeURIComponent(id));
+      void this.router.navigateByUrl(pfad);
+    }
+  }
+
+  protected zentrieren(p: LL): void {
+    this.karte()?.setView([p.lat, p.lon], Math.max(this.karte()!.getZoom(), 16));
+  }
+
+  protected folgenStarten(kontoId: string): void {
+    this.folgen.set(kontoId);
+    this.fenster.set(null);
+  }
+
+  /** Personeninfo (EK-09): Rolle, Einrückoption und bei Rettlingen der Stand. */
+  protected personInfo(a: Extract<Auswahl, { art: 'person' }>): string[] {
+    const l = this.lage.value();
+    if (!l) {
+      return [];
+    }
+    const rolle = (id: string | null | undefined) =>
+      l.spezialrollen.find((r) => r.id === id)?.name ?? '';
+    if (a.kontoId) {
+      const k = l.einsatzkraefte.find((x) => x.kontoId === a.kontoId);
+      const option = l.einrueckoptionen.find((o) => o.id === k?.einrueckoptionId)?.name ?? '';
+      const status = l.status?.find((s) => s.code === k?.status)?.name ?? '';
+      return [[rolle(k?.spezialrolleId), option].filter((x) => x).join(' · '), status].filter(
+        (x) => x,
+      );
+    }
+    if (a.externId) {
+      const x = l.externe.find((e) => e.id === a.externId);
+      return [rolle(x?.spezialrolleId), x?.beschreibung ?? ''].filter((z) => z);
+    }
+    return [];
+  }
+
+  private async standortVonHand(p: LL): Promise<void> {
+    this.modusEnde();
+    await this.aktion.ausfuehren('lage.standort_gesetzt', () =>
+      this.api.invoke(standortMelden, {
+        mandant: this.kontext.kennung(),
+        body: { breite: p.lat, laenge: p.lon, genauigkeit: null, manuell: true },
+      }),
+    );
+    this.lage.reload();
+  }
+
+  private async fundortSpeichern(rettlingId: string, p: LL): Promise<void> {
+    this.modusEnde();
+    await this.aktion.ausfuehren('lage.fundort_gesetzt', () =>
+      this.api.invoke(fundortSetzen, {
+        ...this.params()!,
+        rid: rettlingId,
+        body: { breite: p.lat, laenge: p.lon },
+      }),
+    );
+    this.lage.reload();
+  }
+
+  private eigenenStandortBeobachten(): void {
+    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
+      return;
+    }
+    const id = navigator.geolocation.watchPosition(
+      (p) =>
+        this.eigenePos.set({
+          lat: p.coords.latitude,
+          lon: p.coords.longitude,
+          acc: p.coords.accuracy,
+        }),
+      () => this.eigenePos.set(null),
+      { enableHighAccuracy: true, maximumAge: 10_000 },
+    );
+    inject(DestroyRef).onDestroy(() => navigator.geolocation.clearWatch(id));
+  }
+
+  private andereZeichnen(): void {
+    const m = this.karte();
+    const bilder = this.andereBilder.value() ?? [];
+    this.andereEbene ??= m ? L.layerGroup().addTo(m) : null;
+    const z = this.andereEbene;
+    if (!z) {
+      return;
+    }
+    z.clearLayers();
+    const name = (id: string) => this.laufende().find((e) => e.id === id)?.typname ?? '';
+    for (const b of bilder) {
+      if (b?.pls) {
+        z.addLayer(
+          L.circleMarker([Number(b.pls.breite), Number(b.pls.laenge)], {
+            radius: 8,
+            color: '#666',
+            dashArray: '3',
+            fillOpacity: 0.3,
+          }).bindTooltip(
+            this.transloco.translate('lage.anderer_einsatz', { name: name(b.einsatzId) }),
+          ),
+        );
+      }
+      for (const r of b?.rettlingPls ?? []) {
+        z.addLayer(
+          L.circleMarker([Number(r.breite), Number(r.laenge)], {
+            radius: 5,
+            color: '#888',
+            fillOpacity: 0.3,
+          }),
+        );
+      }
+    }
+  }
+  private andereEbene: L.LayerGroup | null = null;
+
   protected readonly darfPls = computed(
     () => this.leitung() || (this.teilnehmend() && this.an('res')),
   );
@@ -1316,6 +1584,45 @@ export class Lagekarte {
   constructor() {
     // FS-08: Bildschirm wach halten, solange die Karte offen ist; FS-06: Sonnenuntergang am Einsatzort.
     bildschirmWachHalten();
+    this.eigenenStandortBeobachten();
+    // EK-06: einmal melden, sobald der eigene Standort im Suchgebiet liegt (der Server loggt es nur einmal)
+    let gemeldet = '';
+    effect(() => {
+      const e = this.eigenePos();
+      const g = this.gebiet();
+      const l = this.lage.value();
+      if (
+        !e ||
+        !g ||
+        !l?.ich.teilnehmend ||
+        l.einsatz.beendet ||
+        gemeldet === l.einsatz.id ||
+        e.acc > 100
+      ) {
+        return;
+      }
+      if (imSuchgebiet(g, e)) {
+        gemeldet = l.einsatz.id;
+        void this.api
+          .invoke(suchgebietErreicht, { mandant: this.kontext.kennung() })
+          .catch(() => (gemeldet = ''));
+      }
+    });
+    effect(() => this.andereZeichnen());
+    // EK-03: der gewählten Person folgen; endet, wenn sie nicht mehr teilnimmt
+    effect(() => {
+      const f = this.folgen();
+      const l = this.lage.value();
+      if (!f || !l) {
+        return;
+      }
+      const k = l.einsatzkraefte.find((x) => x.kontoId === f);
+      if (!k) {
+        this.folgen.set(null);
+      } else if (k.breite != null && k.laenge != null) {
+        this.karte()?.panTo([Number(k.breite), Number(k.laenge)]);
+      }
+    });
     effect(() => {
       const pls = this.bild.value()?.pls;
       if (pls) {
@@ -1425,6 +1732,7 @@ export class Lagekarte {
     }
     m.on('click', (e: L.LeafletMouseEvent) => this.klick({ lat: e.latlng.lat, lon: e.latlng.lng }));
     m.on('zoomend moveend', () => this.zoom.set(m.getZoom()));
+    m.on('dragstart', () => this.folgen.set(null));
     this.zoom.set(m.getZoom());
     this.karte.set(m);
   }
@@ -1483,7 +1791,11 @@ export class Lagekarte {
       }
       return;
     }
-    if (m.art === 'pls') {
+    if (m.art === 'standort') {
+      void this.standortVonHand(p);
+    } else if (m.art === 'fundort') {
+      void this.fundortSpeichern(m.rettlingId, p);
+    } else if (m.art === 'pls') {
       void this.plsSpeichern(m.rettlingId, m.zeit, p);
     } else if (m.art === 'markierung') {
       if (this.form === 'Punkt') {
@@ -1748,8 +2060,31 @@ export class Lagekarte {
     }
     const farbe = (rolle: string | null) =>
       farbeOk(l.spezialrollen.find((r) => r.id === rolle)?.farbe, '#2a7de1');
+    const eigen = this.eigenePos();
+    if (eigen) {
+      // EK-07, EK-08: eigener Standort als blauer Punkt mit Genauigkeitskreis statt eigenem Symbol
+      z.addLayer(
+        L.circle([eigen.lat, eigen.lon], {
+          radius: eigen.acc,
+          color: '#1a73e8',
+          weight: 1,
+          fillOpacity: 0.12,
+          interactive: false,
+        }),
+      );
+      z.addLayer(
+        L.circleMarker([eigen.lat, eigen.lon], {
+          radius: 7,
+          color: '#fff',
+          weight: 2,
+          fillColor: '#1a73e8',
+          fillOpacity: 1,
+          interactive: false,
+        }),
+      );
+    }
     for (const k of l.einsatzkraefte) {
-      if (k.breite == null || k.laenge == null) {
+      if (k.breite == null || k.laenge == null || (eigen && k.kontoId === l.ich.kontoId)) {
         continue;
       }
       const p = { lat: Number(k.breite), lon: Number(k.laenge) };
@@ -1761,7 +2096,13 @@ export class Lagekarte {
       );
       mk.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
-        this.waehlen({ art: 'person', name: k.name, p, zeit: k.standortZeit });
+        this.waehlen({
+          art: 'person',
+          name: k.name,
+          p,
+          zeit: k.standortZeit,
+          kontoId: k.kontoId,
+        });
       });
       z.addLayer(mk);
     }
@@ -1775,10 +2116,11 @@ export class Lagekarte {
         (x.kuerzel || x.name).slice(0, 3),
         farbeOk(x.farbe, '#555'),
         x.name,
+        true,
       );
       mk.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
-        this.waehlen({ art: 'person', name: x.name, p, zeit: null });
+        this.waehlen({ art: 'person', name: x.name, p, zeit: null, externId: x.id });
       });
       z.addLayer(mk);
     }
@@ -1795,7 +2137,7 @@ export class Lagekarte {
       );
       mk.on('click', (e) => {
         L.DomEvent.stopPropagation(e);
-        this.waehlen({ art: 'person', name: this.name(r), p, zeit: null });
+        this.waehlen({ art: 'person', name: this.name(r), p, zeit: null, rettlingId: r.id });
       });
       z.addLayer(mk);
     }
@@ -2241,12 +2583,18 @@ export class Lagekarte {
     }
   }
 
-  private textMarker(p: L.LatLngExpression, kurz: string, farbe: string, titel: string): L.Marker {
+  private textMarker(
+    p: L.LatLngExpression,
+    kurz: string,
+    farbe: string,
+    titel: string,
+    eckig = false,
+  ): L.Marker {
     return L.marker(p, {
       title: titel,
       icon: L.divIcon({
         className: 'sw-marke',
-        html: `<span class="sw-kuerzel" style="background:${farbeOk(farbe)}" translate="no">${esc(kurz)}</span>`,
+        html: `<span class="sw-kuerzel${eckig ? ' eckig' : ''}" style="background:${farbeOk(farbe)}" translate="no">${esc(kurz)}</span>`,
         iconSize: [30, 30],
         iconAnchor: [15, 15],
       }),
@@ -2354,7 +2702,7 @@ export class Lagekarte {
     this.element().nativeElement.style.cursor = '';
   }
 
-  private modusStart(m: Modus): void {
+  protected modusStart(m: Modus): void {
     this.fenster.set(null);
     this.auswahl.set(null);
     this.modus.set(m);

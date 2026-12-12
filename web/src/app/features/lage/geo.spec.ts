@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  gms,
+  lv95,
+  lv95Text,
   absucheZusammenfassung,
   abdeckungRechnen,
   abschnitte,
@@ -150,5 +153,19 @@ describe('Flussdistanz', () => {
     );
     expect(flussweg(g, b, a, true)).toBeNull();
     expect(flussweg(g, b, a, false)!.d).toBeCloseTo(w.d, 3);
+  });
+});
+
+describe('Koordinaten (EK-04)', () => {
+  it('rechnet WGS84 in LV95 um', () => {
+    // Referenzpunkt von swisstopo: alte Sternwarte Bern
+    const { e, n } = lv95({ lat: 46.9510811, lon: 7.4386372 });
+    expect(Math.abs(e - 2600000)).toBeLessThan(3);
+    expect(Math.abs(n - 1200000)).toBeLessThan(3);
+    expect(lv95Text({ lat: 46.9510811, lon: 7.4386372 })).toMatch(/^2 600 00\d \/ 1 200 00\d$/);
+  });
+
+  it('schreibt Grad, Minuten und Sekunden', () => {
+    expect(gms({ lat: 47.5, lon: -8.25 })).toBe('47° 30′ 0.0″ N, 8° 15′ 0.0″ W');
   });
 });

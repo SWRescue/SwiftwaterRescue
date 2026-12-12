@@ -2,9 +2,11 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Swiftwater.Einsaetze.Application;
 using Swiftwater.Einsaetze.Infrastructure.Echtzeit;
+using Swiftwater.Einsaetze.Infrastructure.Orte;
 using Swiftwater.Einsaetze.Infrastructure.Persistenz;
 using Swiftwater.Einsaetze.Infrastructure.Persistenz.Push;
 using Swiftwater.Einsaetze.Infrastructure.Push;
+using Swiftwater.Infrastructure;
 using Swiftwater.Infrastructure.Datenbank;
 using Swiftwater.SharedKernel;
 
@@ -31,6 +33,14 @@ public static class EinsaetzeModul
         services.AddSingleton<PushWarteschlange>();
         services.AddHttpClient(FirebaseVersand.HttpClientName, c => c.Timeout = TimeSpan.FromSeconds(15));
         services.AddHostedService<FirebaseVersand>();
+        services.AddMemoryCache();
+        services.AddSingleton<IOrtsnamen, Ortsnamen>();
+        services.AddHttpClient(Ortsnamen.HttpClientName, c =>
+            {
+                c.Timeout = TimeSpan.FromSeconds(5);
+                c.DefaultRequestHeaders.UserAgent.ParseAdd("SwiftwaterRescue/1.0");
+            })
+            .ConfigurePrimaryHttpMessageHandler(() => Netzschutz.Handler(false));
         services.AddSignalR();
         return services;
     }

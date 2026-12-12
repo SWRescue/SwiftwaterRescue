@@ -1469,7 +1469,14 @@
     "konferenz_gemeinsam_austritt": "ha lasciato la conferenza comune",
     "status": "Stato {{ person }}: {{ status }}",
     "eta": "{{ person }} arriva tra {{ minuten }} min",
-    "ziel": "Nuova destinazione per {{ person }}: {{ ziel }}"
+    "ziel": "Nuova destinazione per {{ person }}: {{ ziel }}",
+    "fahrt": "viaggia da {{ von }} a {{ nach }} (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h)",
+    "fahrt_unterwegs": "viaggia da {{ von }} in direzione di {{ nach }} (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h, in viaggio)",
+    "fahrt_innerhalb": "viaggia all’interno di {{ von }} (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h)",
+    "fahrt_innerhalb_unterwegs": "viaggia all’interno di {{ von }} (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h, in viaggio)",
+    "fahrt_ohne_ort": "ha viaggiato (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h)",
+    "fahrt_ohne_ort_unterwegs": "è in viaggio (ca. {{ km }} km in linea d’aria, media {{ kmh }} km/h)",
+    "suchgebiet": "ha raggiunto l’area di ricerca"
   },
   "lage": {
     "menue": "Menu",
@@ -1581,7 +1588,21 @@
       "partner": "Organizzazioni partner"
     },
     "objekt_uebernehmen": "Riprendi come luogo fisso",
-    "objekt_uebernommen": "Ripreso come luogo fisso."
+    "objekt_uebernommen": "Ripreso come luogo fisso.",
+    "standort_tippen": "Tocca la mappa per impostare la tua posizione.",
+    "fundort_tippen": "Tocca la mappa per impostare il luogo del ritrovamento.",
+    "nicht_angenommen": "Non partecipi ancora a questo intervento. Partecipare ora?",
+    "folgen_aktiv": "La mappa segue {{ name }}",
+    "folgen_ende": "Smetti di seguire",
+    "einsatz_wechseln": "Intervento in corso",
+    "standort_hand": "Imposta la posizione manualmente",
+    "mein_standort": "La mia posizione",
+    "zentrieren": "Centra",
+    "folgen": "Segui",
+    "fundort_karte": "Imposta il luogo del ritrovamento sulla mappa",
+    "standort_gesetzt": "Posizione impostata.",
+    "fundort_gesetzt": "Luogo del ritrovamento impostato.",
+    "anderer_einsatz": "UPN di un altro intervento: {{ name }}"
   },
   "standorte": {
     "titel": "Luoghi fissi",

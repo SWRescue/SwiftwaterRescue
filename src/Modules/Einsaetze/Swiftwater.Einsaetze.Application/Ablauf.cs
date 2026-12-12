@@ -1,3 +1,4 @@
+using System.Globalization;
 using Swiftwater.Einsaetze.Contracts;
 using Swiftwater.Einsaetze.Domain;
 using Swiftwater.Einsatzkonfiguration.Contracts;
@@ -527,7 +528,7 @@ public sealed class BeendenHandler(EinsatzDienst dienst, IEnumerable<ITeilnahmeB
 /// <summary>Eigenen Standort setzen (EK-01); geteilt nur, wenn die Einrückoption es vorsieht oder von Hand gesetzt.</summary>
 public sealed record StandortBefehl(Guid Akteur, StandortAnfrage Daten);
 
-public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortEmpfaenger> empfaenger, Statusdienst? status = null) : IHandler<StandortBefehl, Erledigt>
+public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortEmpfaenger> empfaenger, Statusdienst? status = null, IOrtsnamen? orte = null) : IHandler<StandortBefehl, Erledigt>
 {
     public async Task<Result<Erledigt>> Handle(StandortBefehl anfrage, CancellationToken ct)
     {
@@ -564,6 +565,14 @@ public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortE
             }
         }
 
+        if (d is { Breite: { } fb, Laenge: { } fl }
+            && teilnahme.FahrtVerfolgen(alteBreite, alteLaenge, alteZeit, fb, fl, dienst.Jetzt, !d.Manuell && d.AbstandGewaesser is not < Fahrten.UferMeter) is { } fahrt)
+        {
+            // EK-05: Fahrt ins Einsatzlog, mit Ortschaften statt Koordinaten
+            var (art, daten) = await Fahrten.ArtAsync(fahrt, orte, ct);
+            dienst.Loggen(teilnahme.EinsatzId, anfrage.Akteur, art, daten);
+        }
+
         if (d is { Breite: { } b, Laenge: { } l })
         {
             // AR-03: jede Standortmeldung, solange die Aufzeichnung läuft
@@ -591,6 +600,62 @@ public sealed class StandortHandler(EinsatzDienst dienst, IEnumerable<IStandortE
             }
         }
 
+        return Erledigt.Wert;
+    }
+}
+
+/// <summary>Ortschaft zu einem Punkt (EK-05); null, wenn keine bekannt ist oder der Dienst nicht antwortet.</summary>
+public interface IOrtsnamen
+{
+    Task<string?> OrtschaftAsync(double breite, double laenge, CancellationToken ct);
+}
+
+/// <summary>Logeintrag einer erkannten Fahrt (EK-05): «fährt von A nach B (ca. X km Luftlinie, Ø Y km/h)».</summary>
+internal static class Fahrten
+{
+    /// <summary>Näher an der Gewässerachse gilt eine schnelle Bewegung als Boot, nicht als Fahrt.</summary>
+    public const double UferMeter = 30;
+
+    public static async Task<(string Art, Dictionary<string, string> Daten)> ArtAsync(Fahrtabschnitt f, IOrtsnamen? orte, CancellationToken ct)
+    {
+        var daten = new Dictionary<string, string>
+        {
+            ["km"] = (f.Meter / 1000).ToString("0.0", CultureInfo.InvariantCulture),
+            ["kmh"] = Math.Round(f.Meter / f.Sekunden * 3.6).ToString(CultureInfo.InvariantCulture),
+        };
+        var von = orte is null ? null : await orte.OrtschaftAsync(f.VonBreite, f.VonLaenge, ct);
+        var nach = orte is null ? null : await orte.OrtschaftAsync(f.NachBreite, f.NachLaenge, ct);
+        if (von is null || nach is null)
+        {
+            return (f.Beendet ? "fahrt_ohne_ort" : "fahrt_ohne_ort_unterwegs", daten);
+        }
+
+        daten["von"] = von;
+        daten["nach"] = nach;
+        return (von == nach ? f.Beendet ? "fahrt_innerhalb" : "fahrt_innerhalb_unterwegs" : f.Beendet ? "fahrt" : "fahrt_unterwegs", daten);
+    }
+}
+
+public sealed record SuchgebietErreichtBefehl(Guid Akteur);
+
+/// <summary>«Suchgebiet erreicht» (EK-06): das Gerät erkennt es am Suchgebiet, der Server loggt es einmal je Teilnahme.</summary>
+public sealed class SuchgebietErreichtHandler(EinsatzDienst dienst) : IHandler<SuchgebietErreichtBefehl, Erledigt>
+{
+    public async Task<Result<Erledigt>> Handle(SuchgebietErreichtBefehl anfrage, CancellationToken ct)
+    {
+        if (await dienst.Speicher.AktiveTeilnahmenAsync(anfrage.Akteur, ct) is not [var teilnahme, ..])
+        {
+            return EinsatzDienst.KeineTeilnahme;
+        }
+
+        if (await dienst.Speicher.EinsatzAsync(teilnahme.EinsatzId, ct) is not { Laeuft: true } || !teilnahme.SuchgebietErreichen(dienst.Jetzt))
+        {
+            return Erledigt.Wert;
+        }
+
+        dienst.Loggen(teilnahme.EinsatzId, anfrage.Akteur, "suchgebiet");
+        await dienst.Speicher.SpeichernAsync(ct);
+        await dienst.Meldungen.GeaendertAsync(teilnahme.EinsatzId, ct);
         return Erledigt.Wert;
     }
 }
